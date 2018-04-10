@@ -1,0 +1,154 @@
+package appModules.Panorama;
+
+import java.awt.RenderingHints.Key;
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.ElementNotVisibleException;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
+
+import ae.common.data.Client;
+import appModules.BaseAction;
+import pageObjects.BasePage;
+import pageObjects.Panorama.IMMPage;
+import utility.Properties;
+import utility.Util;
+
+public class IMM_WarningsAction extends BaseAction{	
+
+	public static void AddWarning(WebDriver driver,ExtentTest test) throws Exception{
+		String action = "";
+		boolean isPass = true;
+		try{
+			  pageObjects.Panorama.IMM_Warnings warnings=(pageObjects.Panorama.IMM_Warnings)BasePage.getWebPage(pageObjects.Panorama.IMM_Warnings.PAGE, driver);
+			  pageObjects.Panorama.IMMPage iMMPage=(pageObjects.Panorama.IMMPage)BasePage.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
+			  pageObjects.Panorama.IMMPage258 iMMPage258=(pageObjects.Panorama.IMMPage258)BasePage.getWebPage(pageObjects.Panorama.IMMPage258.PAGE, driver);
+			  Util.initResultSwitch(true);
+			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+			  action = "Navigate to Warnings Page";
+			  //iMMPage.click_ClientWarningsLink();
+			  try {
+			       iMMPage.click_ClientWarningsLink();
+			  } catch (ElementNotVisibleException e1)
+			  {
+				  iMMPage.click_ClientLink();
+				  Thread.sleep(Properties.waitShort);
+				  iMMPage.click_ClientWarningsLink();
+			  } catch (NoSuchElementException e1)
+			  { 
+				  try {
+				  iMMPage258.click_ClientWarningsLink();
+				  } catch (ElementNotVisibleException e2)
+				  {
+					  iMMPage258.click_ClientLink();
+					  Thread.sleep(Properties.waitShort);
+					  iMMPage258.click_ClientWarningsLink();
+				  }
+			  }
+			  
+			  if(Util.isAlertPresent()){
+		            System.out.println(Util.isAlertPresent());
+		            Properties.driver.switchTo().alert().accept();
+		            Thread.sleep(Properties.waitLong * 2);
+		        }
+			  
+			  if(warnings.verifyPresent_WarningsLabel()!= null) {
+				  if(warnings.verifyText_WarningsLabel(warnings.defaultvalue_WarningsLabel())) {
+					  test.pass(action + " - verified");
+				  }else {
+					  test.fail(action + " - Title [" + warnings.getText_WarningsLabel() 
+					  				+ "] doesn't match expected [" + warnings.defaultvalue_WarningsLabel() + "]");
+				  }
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			  
+			  action = "Click Add button";
+			  if(warnings.verifyPresent_AddButton()!= null) {
+				  warnings.click_AddButton();
+					  test.pass(action + " - Clicked");
+				}else {
+				  test.fail(action + " - not present");
+			  }
+			  
+			  action = "Verify Add warnings window title";
+			  if(warnings.verifyPresent_AddWarningWindowLabel()!= null) {
+				  if(warnings.verifyText_AddWarningWindowLabel(warnings.defaultvalue_AddWarningWindowLabel())) {
+					  test.pass(action + " - verified");
+				  }else {
+					  test.fail(action + " - Title [" + warnings.getText_AddWarningWindowLabel() 
+					  				+ "] doesn't match expected [" + warnings.defaultvalue_AddWarningWindowLabel() + "]");
+				  }
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			  
+			  action = "Enter Message";
+			  if(warnings.verifyPresent_MessageTextBox()!= null) {
+				  warnings.fill_MessageTextBox("Privacy Disclaimer: Access to the System is governed and restricted by organizational privacy and protection policies. Privacy Legislation applies to all use and/or disclosure of health information.", 100);
+				  test.pass(action + " - entered");
+			 }else {
+			  test.fail(action + " - not present");
+		     }
+			  
+			  action = "Click Apply button";
+			  if(warnings.verifyPresent_ApplyButton()!= null) {
+				  warnings.click_ApplyButton();
+				  test.pass(action + " - Clicked");
+			 }else {
+			  test.fail(action + " - not present");
+		     }
+			  
+			  action = "Verify Warning added";
+			  if(warnings.verifyPresent_SelectRadioButton()!= null) {
+				  test.pass(action + " - verified");
+			 }else {
+			  test.fail(action + " - not present");
+		     }
+			 
+		  	  action = "Click Save button";
+			  if(warnings.verifyPresent_SaveButton()!= null) {
+				  warnings.click_SaveButton();
+				  test.pass(action + " - clicked");
+			 } else {
+			   test.fail(action + " - not present");
+			 }
+			  Thread.sleep(Properties.waitShort);
+			  WebDriverWait wait = new WebDriverWait(driver, 10); 
+			  WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
+			  
+			  action = "Verify warning saved successfully";
+			  if(warnings.verifyPresent_WarningSavedLabel()!= null) {
+				  if(warnings.verifyText_WarningSavedLabel(warnings.defaultvalue_WarningSavedLabel())) {
+					  test.pass(action + " - verified");
+				  }else {
+					  test.fail(action + " - Title [" + warnings.getText_WarningSavedLabel() 
+					  				+ "] doesn't match expected [" + warnings.defaultvalue_WarningSavedLabel() + "]");
+				  }
+			  }else {
+				  test.fail(action + " - not present");
+			  }  
+			  
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			//Util.isUIblocked();
+			throw e;
+		}
+	}
+	
+}

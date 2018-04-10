@@ -1,0 +1,89 @@
+package testCases.Panorama;
+
+import java.awt.Robot;
+import java.awt.Toolkit;
+import java.awt.datatransfer.Clipboard;
+import java.awt.datatransfer.StringSelection;
+import java.awt.event.KeyEvent;
+import java.io.IOException;
+//import java.util.concurrent.TimeUnit;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.NoAlertPresentException;
+import org.openqa.selenium.UnhandledAlertException;
+//import org.openqa.selenium.By;
+//import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.WebDriver;
+//import org.openqa.selenium.WebElement;
+//import org.openqa.selenium.support.PageFactory;
+
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
+
+import appModules.BaseAction;
+import testCases.BaseTestCase;
+//import appModules.EnterPINAction;
+//import pageObjects.EnterPINPage;
+//import pageObjects.UserPolicyPage;
+import utility.ExcelUtils;
+import utility.ScreenShot;
+import utility.Util;
+
+public class ImmReports extends BaseTestCase{
+	
+	public String RO10229(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+		String action = ""; 
+		try {
+ 		   //Thread.sleep(10000);
+ 		   Boolean testPass = true;
+ 		   result = "Pass";
+ 		    		   
+ 		   action = "RO10229";
+ 		   appModules.Panorama.IMM_RO10229Action.RO10229(driver, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6)));
+		  
+		  if(test.getStatus() != Status.PASS){
+			  result = "Fail";
+		  }
+		}catch (Exception e) {
+			result = this.reportException(action, test, e, driver, reportFolder);
+   		}
+		Util.printLog(test,action + " - " + result,5);
+		return result; 
+	
+	}
+	
+	public String RO6016(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+		String action = ""; 
+		try {
+ 		   //Thread.sleep(10000);
+ 		   Boolean testPass = true;
+ 		   result = "Pass";
+ 		    		   
+ 		   action = "RO10229";
+ 		   appModules.Panorama.IMM_RO6016Action.RO6016(driver, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 7)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 8)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 9)));
+		  
+		  if(test.getStatus() != Status.PASS){
+			  result = "Fail";
+		  }
+		}catch (Exception e) {
+			result = this.reportException(action, test, e, driver, reportFolder);
+   		}
+		Util.printLog(test,action + " - " + result,5);
+		return result; 
+	
+	}
+}

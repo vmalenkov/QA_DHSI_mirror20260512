@@ -1,0 +1,78 @@
+package appModules.eHealthPortal;
+
+//import org.junit.Assert;
+import org.openqa.selenium.WebDriver;
+//import org.openqa.selenium.WebElement;
+//import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.PageFactory;
+
+import com.aventstack.extentreports.ExtentTest;
+
+import appModules.BaseAction;
+import pageObjects.BasePage;
+import utility.Properties;
+
+//import utility.ExcelUtils;
+
+public class eHealthPortalAction extends BaseAction{
+	
+	public static void LoginPPE(WebDriver driver,ExtentTest test, String user, String psw) throws Exception{
+		String action = "";
+		
+		try{
+			pageObjects.eHealthPortal.eHealthPortalPage eHealthPortalPage = (pageObjects.eHealthPortal.eHealthPortalPage)BasePage.getWebPage(pageObjects.eHealthPortal.eHealthPortalPage.PAGE, driver);
+			
+//			action = "LoginPage_PPE [eHealth Portal]";
+//			eHealthPortalPage.validatePageLoaded(driver);
+//			test.pass(action + " - loaded");
+			
+			action = "LoginPage_PPE [eHealth Portal - Login Button]";
+			eHealthPortalPage.click_LoginButton();  
+			test.pass(action + " - selected");
+			  
+			action = "LoginPage_PPE [eHealth Portal - Login Credentials]";
+			EnterCredentialsAndLogin(eHealthPortalPage,new String[]{ user, psw});
+			test.pass(action + " - submitted");
+			
+			
+//			action = "LoginPage_PPE [eHealth Portal - Application Menu]";
+//			eHealthPortalPage.hoverover_ApplicationMenuLink(driver);
+//			test.pass(action + " - hovered over");
+//		  
+//			action = "LoginPage_PPE [eHealth Portal - Panorama Menu]";
+//			eHealthPortalPage.click_PanoramaMenuLink();
+//			test.pass(action + " - clicked");
+			
+			action = "LoginPage_PPE [eHealth Portal - Panorama 3.1 Link]";
+			//eHealthPortalPage.wait_PanoramaLink(driver);
+			//eHealthPortalPage.click_PanoramaLink();  AK
+			eHealthPortalPage.hoverover_ApplicationMenuLink(driver);
+			eHealthPortalPage.click_PanoramaMenu31Link();
+			test.pass(action + " - clicked");
+		  
+		    action = "LoginPage_PPE [eHealth Portal - Panorama Immunization 3.1 Link]";
+		    //for(int i = 0; i < Properties.numberOfRetries;i++){
+		    	
+		    	//eHealthPortalPage.click_PanoramaImmunizationLink(); AK
+		    eHealthPortalPage.click_PanoramaImmunization31Link();
+		    //	if(eHealthPortalPage.verifyPresent_PanoramaImmunizationLink()== null){
+		    //		break;
+		    //	}else{
+		    //		Thread.sleep(Properties.waitLong);
+		    //	}
+		    //}
+		    
+			test.pass(action + " - clicked");
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void EnterCredentialsAndLogin(pageObjects.eHealthPortal.eHealthPortalPage eHealthPortalPage,String [] credentials) throws Exception{
+		eHealthPortalPage.fill_LoginTextBox(credentials[0],0);
+		eHealthPortalPage.fill_PasswordTextBox(credentials[1],0);
+		eHealthPortalPage.click_PanoramaLoginButton();
+	}
+
+}

@@ -1,0 +1,229 @@
+package pageObjects;
+
+import java.lang.reflect.Constructor;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.NoSuchWindowException;
+import org.openqa.selenium.TimeoutException;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.pagefactory.ElementLocatorFactory;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import com.aventstack.extentreports.ExtentTest;
+import com.google.gson.JsonObject;
+
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import utility.ObjectRepository;
+import utility.Properties;
+import utility.Util;
+
+public class BasePage {
+	
+	public static enum IdentifierType {
+		id,name,xpath,link,css,frameindex;
+	}
+	
+	protected WebElement element = null;
+	//public static boolean isElementFound = false;
+	
+	public void waitForElement(WebDriver driver, WebElement we){
+		Util.printLog(null,"**************"+ we.getTagName() +" checking..............",6);
+		WebDriverWait wait = new WebDriverWait(driver, 60);
+		wait.until(ExpectedConditions.elementToBeClickable(we));
+		Util.printLog(null,"**************"+ we.getTagName() +" is ready**************",6);
+
+	}
+	
+//	public WebElement findObj(WebDriver driver, IdentifierType identifierType, String identifier, boolean doHighlight,long MaxWaitSec) throws Exception {
+//		//System.out.println("HERE");
+//		if (element!=null) element = null; 
+//		Util.printLog(null,"IDENTIFIER TYPE "+ identifierType + " "+ "IDENTIFIER "+identifier,6);
+//		WebDriverWait wait = new WebDriverWait(driver, MaxWaitSec);	
+//		//System.out.println("HERE3");
+//		try{
+//			//waitForPageLoaded(wait);
+//			
+//			if (identifier.length() > 0) {
+//				if (identifierType == IdentifierType.id) {					
+//					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.id(identifier)));
+//				} else if (identifierType == IdentifierType.name) {
+//					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.name(identifier)));
+//				} else if (identifierType == IdentifierType.xpath) {
+//					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(identifier)));
+//				} else if (identifierType == IdentifierType.link) {
+//					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.linkText(identifier)));
+//				} else if (identifierType == IdentifierType.css) {
+//					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector(identifier)));
+//				} else if (identifierType == IdentifierType.frameindex) {
+//					int frameIndex = Integer.parseInt(identifier);
+//					driver.switchTo().defaultContent();
+//					List<WebElement> frameset=driver.findElements(By.tagName("frame"));
+//					if(Properties.reportingLevel>1){
+//						Util.printLog(null,"Current FrameSet:",6);
+//						for (WebElement framename :frameset)
+//						{
+//							Util.printLog(null,"frame id:" + framename.getAttribute("name"),6);
+//				        }
+//					}
+//					if(frameset.size()>=frameIndex){
+//						element = frameset.get(frameIndex);
+//					}
+//				} 
+//			}
+//		} catch(NoSuchElementException ex){
+//			return null;
+//		}catch (TimeoutException ex){
+//			return null;
+//		}
+//		
+//		if (doHighlight) highlightElement(driver,element);
+//		
+//		return element;
+//	}
+	
+	
+    
+	private static void waitForPageLoaded(WebDriverWait wait){
+		
+		ExpectedCondition<Boolean> pageLoadCondition = new
+		        ExpectedCondition<Boolean>() {
+		            public Boolean apply(WebDriver driver) {
+		                return ((JavascriptExecutor)driver).executeScript("return document.readyState").equals("complete");
+		            }
+		        };
+		wait.until(pageLoadCondition);
+	}
+	
+	public static void highlightElement(WebDriver driver, WebElement element) {
+		JavascriptExecutor js = (JavascriptExecutor) driver;
+		
+		for (int i = 0; i < 2; i++) {
+			js.executeScript("arguments[0].setAttribute('style', arguments[1]);", element, "color: yellow; border: 2px solid yellow;");
+			js.executeScript("arguments[0].setAttribute('style', arguments[1]);", element, "color: transparent; border: none;");
+			
+		}
+	}
+	
+	public static boolean superClick(WebElement we, WebDriver driver) throws Exception {
+		Actions actions = new Actions(driver);
+		JavascriptExecutor executor = (JavascriptExecutor) driver;
+
+		driver.manage().timeouts().implicitlyWait(Properties.waitLong, TimeUnit.MILLISECONDS);
+		for (int i = 0; i <= Properties.numberOfRetries; i++) {
+			Util.printLog(null,"SuperClick[# " + Integer.toString(i) + "]",6);
+
+			if (verifyPresent(we) == null)
+				break;
+			we.click();
+			Thread.sleep(1000);
+			if (verifyPresent(we) == null)
+				break;
+			actions.moveToElement(we).click(we).perform();
+			Thread.sleep(1000);
+			if (verifyPresent(we) == null)
+				break;
+			executor.executeScript("arguments[0].click();window.focus();", we);
+			Thread.sleep(1000);			
+		}
+		driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		return (verifyPresent(we) == null);
+	}
+	
+	public static WebElement verifyPresent(WebElement we) {
+		try {
+			we.isDisplayed();
+			return we;
+		} catch (org.openqa.selenium.NoSuchElementException e) {
+			return null;
+		}
+	}
+	
+	public static boolean clickButton(WebElement button, WebDriver driver, ExtentTest test, int nbOfReTries, String action)
+			throws Exception {
+		JavascriptExecutor executor = (JavascriptExecutor) driver;
+		boolean isClicled = false;
+		try {
+			driver.manage().timeouts().implicitlyWait(500, TimeUnit.MILLISECONDS);
+			for (int i = 0; i <= nbOfReTries; i++) {
+				executor.executeScript("arguments[0].click();window.focus();", button);
+				Util.printLog(null,action + " - clickButton [# " + Integer.toString(i) + "]",6);
+				Thread.sleep(Properties.waitLong);
+				if (verifyPresent(button) == null) {					
+					Util.printLog(null,action + " NULL",6);
+					test.pass(action + " - clicked");
+					isClicled = true;
+					break;
+				}
+			}
+			return isClicled;
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		}
+	}
+
+	public static WebElement waitForObject(String pageName, String objectName) {
+		WebDriverWait wait = new WebDriverWait(Properties.driver, Properties.waitImplicit/1000);	
+		By by = null;
+		JsonObject testObject = ObjectRepository.findObject(pageName, objectName);
+		if(testObject == null) {
+			throw new RuntimeException("Test Objects Repository doesn't have the object["+pageName+"." + objectName +"]");
+		}
+		String locator = testObject.get("locator").getAsString();
+		switch(testObject.get("locateUsing").getAsString().toUpperCase()) {
+			case "XPATH":
+				by = By.xpath(locator);
+				break;
+			case "ID":
+				by = By.id(locator);
+				break;
+			case "NAME":
+				by = By.name(locator);
+				break;
+			case "CSSSELECTOR":
+				by = By.cssSelector(locator);
+				break;
+			default:
+				throw new RuntimeException("locateUsing [" + testObject.get("locateUsing").getAsString() + "] not implemented");
+		}
+		return wait.until(ExpectedConditions.presenceOfElementLocated(by));
+	}	
+	
+	private static HashMap<String,BasePage> webPages = new HashMap<String,BasePage>();
+	
+	public static BasePage getWebPage (String pageName,WebDriver driver) throws Exception {
+		BasePage page = null;
+		if(webPages.containsKey(pageName)) {
+			page = webPages.get(pageName) ;
+		}else {
+			//pageObjects.Panorama.SecurityWebPortalPage SecurityWebPortalPage = new pageObjects.Panorama.SecurityWebPortalPage();// PageFactory.initElements(driver,
+			//page = new pageObjects.Panorama.SecurityWebPortalPage(driver);
+			Class<?> c = Class.forName("pageObjects." + pageName);
+			Constructor<?> cons = c.getConstructor();
+			page = (BasePage) cons.newInstance();
+			
+			ElementLocatorFactory factory = new FileBasedElementLocatorFactory(driver);
+			PageFactory.initElements(factory, page);
+			
+			webPages.put(pageName, page);			
+		}
+		
+		return page;
+	}
+}

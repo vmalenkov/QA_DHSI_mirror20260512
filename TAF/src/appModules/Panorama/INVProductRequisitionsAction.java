@@ -1,0 +1,49 @@
+package appModules.Panorama;
+
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
+
+import appModules.BaseAction;
+import utility.Properties;
+import utility.Util;
+
+public class INVProductRequisitionsAction extends BaseAction {
+
+	public static void NavigateProductRequisitions(WebDriver driver, ExtentTest test) throws Exception {
+
+		String action = "";
+		try {
+			pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+
+			driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
+
+			if (INVPage.verifyPresent_InventoryReplenishmentButton() != null) {
+				action = "Inventory [Inventory Replenishmentp]";
+				INVPage.click_InventoryReplenishmentButton();
+				test.pass(action + " - clicked");
+			}
+
+			if (INVPage.verifyPresent_ProductRequisitionsButton() != null) {
+				action = "Inventory [Product Delivery Request]";
+				INVPage.click_ProductRequisitionsButton();
+				test.pass(action + " - clicked");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		}
+	}
+
+}
