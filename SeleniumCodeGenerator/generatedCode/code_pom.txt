@@ -1,0 +1,12 @@
+
+public void click_HeaderTitle_Lbl(){
+driver.findElement(HeaderTitle_Lbl).click();
+}
+
+public String getLabelText_HeaderTitle_Lbl(){
+return driver.findElement(HeaderTitle_Lbl).getText();
+}
+
+public void click_FileUploadButton_Btn(){
+driver.findElement(FileUploadButton_Btn).click();
+}

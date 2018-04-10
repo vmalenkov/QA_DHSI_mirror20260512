@@ -1,0 +1,1 @@
+insert into code values (6,	'd',	'debug',	'log');

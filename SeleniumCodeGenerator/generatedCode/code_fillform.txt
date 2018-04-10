@@ -1,0 +1,11 @@
+
+@DataProvider
+public Object[][] getData(){
+//Use CSVReader class bundled along the project to make use of functions to read from excel file
+
+CSVReader datatable=new CSVReader("change sheet path here");
+int rowcount=datatable.getRowCount();
+Object[][] 	data = new Object[rowcount-1][1];
+for (int i=2; i<rowcount+1; i++){
+HashMap<String,String> hm = new HashMap<String,String>();
+hm.put("Expected", datatable.getCellData("Expected", i));

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<data-sources>
+	<data-source id="sqlite_jdbc-15ce5565a7a-509f4686288037b2" provider="generic" driver="sqlite_jdbc" name="SQLite - test.sqlite" save-password="true" show-system-objects="true" read-only="false">
+		<connection server="" database="C:\Users\malenkovva\sqlite_dbs\test.sqlite" url="jdbc:sqlite:C:\Users\malenkovva\sqlite_dbs\test.sqlite" type="dev"/>
+		<virtual-meta-data>
+			<container name="model">
+				<entity name="users">
+					<constraint name="PRIMARY" type="VIRTUAL KEY">
+						<attribute name="id"/>
+						<attribute name="name"/>
+					</constraint>
+				</entity>
+			</container>
+		</virtual-meta-data>
+	</data-source>
+	<data-source id="sqlite_jdbc-15ce5812ad8-655ec9df6ebee7b5" provider="generic" driver="sqlite_jdbc" name="SQLite - taf.db" save-password="true" show-system-objects="true" read-only="false">
+		<connection server="" database="C:\01.MOH\02.Func\02.Automation\PHIX\framework\TAF\common\testdata\taf.db" url="jdbc:sqlite:C:\01.MOH\02.Func\02.Automation\PHIX\framework\TAF\common\testdata\taf.db" type="dev"/>
+		<virtual-meta-data>
+			<container name="model">
+				<entity name="status">
+					<constraint name="PRIMARY" type="VIRTUAL KEY">
+						<attribute name="id"/>
+						<attribute name="code"/>
+						<attribute name="desc"/>
+					</constraint>
+				</entity>
+				<entity name="runlog">
+					<constraint name="PRIMARY" type="VIRTUAL KEY">
+						<attribute name="id"/>
+						<attribute name="user"/>
+						<attribute name="sart_dtt"/>
+						<attribute name="end_dtt"/>
+						<attribute name="comments"/>
+						<attribute name="status"/>
+					</constraint>
+				</entity>
+				<entity name="run">
+					<constraint name="PRIMARY" type="VIRTUAL KEY">
+						<attribute name="id"/>
+						<attribute name="created_by"/>
+						<attribute name="sart_dtt"/>
+						<attribute name="end_dtt"/>
+						<attribute name="comments"/>
+						<attribute name="status"/>
+					</constraint>
+				</entity>
+				<entity name="sqlite_sequence">
+					<constraint name="PRIMARY" type="VIRTUAL KEY">
+						<attribute name="name"/>
+						<attribute name="seq"/>
+					</constraint>
+				</entity>
+			</container>
+		</virtual-meta-data>
+	</data-source>
+</data-sources>
