@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns="http://ibo.integration.ephs.pdc.ibm.com/Comment/" xmlns:cns="http://ibo.integration.ephs.pdc.ibm.com/Common/" xmlns:tns="http://ibo.integration.ephs.pdc.ibm.com/Comment/" elementFormDefault="unqualified" targetNamespace="http://ibo.integration.ephs.pdc.ibm.com/Comment/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:import schemaLocation="Common.xsd" namespace="http://ibo.integration.ephs.pdc.ibm.com/Common/" />
+  <xsd:annotation>
+    <xsd:documentation>TODO</xsd:documentation>
+  </xsd:annotation>
+  <xsd:simpleType name="CommentID">
+    <xsd:annotation>
+      <xsd:documentation>Unique internal identifier for a comment. </xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="cns:InternalIdentifier" />
+  </xsd:simpleType>
+  <xsd:simpleType name="CommentText">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="4000" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:complexType name="CommentLookup">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="id" type="tns:CommentID" />
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="CommentReference">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="id" type="tns:CommentID" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="CommentReferences">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="comment" type="tns:CommentReference" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="Comments">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="comment" type="tns:Comment" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="CommentUploads">
+    <xsd:annotation>
+      <xsd:documentation>Comments can only be added to the system.</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element maxOccurs="unbounded" name="comment" type="tns:CommentUpload" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="CommentCommon">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="text" type="tns:CommentText" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="CommentUpload">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:CommentCommon">
+        <xsd:sequence />
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="Comment">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:CommentCommon">
+        <xsd:sequence>
+          <xsd:element name="id" type="tns:CommentID" />
+          <xsd:element name="createdBy" type="cns:CreatedBy" />
+          <xsd:element name="createdOn" type="cns:CreatedOn" />
+          <xsd:element minOccurs="0" name="modifiedBy" type="cns:ModifiedBy" />
+          <xsd:element minOccurs="0" name="modifiedOn" type="cns:ModifiedOn" />
+          <xsd:element minOccurs="0" name="deleted" type="cns:Deleted" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+</xsd:schema>

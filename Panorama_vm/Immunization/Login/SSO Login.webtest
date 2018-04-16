@@ -1,0 +1,966 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebTest Name="SSO Login" Id="0fa4b4e0-f8ee-451b-b48f-db090d7c891b" Owner="" Priority="2147483647" Enabled="True" CssProjectStructure="" CssIteration="" Timeout="0" WorkItemIds="" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" Description="" CredentialUserName="{{SSO.SSO#csv.USERID}}" CredentialPassword="tFUkqx3V86U9XSLQ7x5pstCXcUxR8Sp1" PreAuthenticate="True" Proxy="default" StopOnError="False" RecordedResultFile="SSO Login.92e46ca3-8274-43e3-b4fc-ec8fcf9c8d9b.rec.webtestresult" ResultsLocale="">
+  <Items>
+    <Request Method="GET" Guid="bf95d408-c217-4589-a796-ecd7795f406e" Version="1.1" Url="{{QA}}/IONGate" ThinkTime="6" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False" />
+    <Request Method="GET" Guid="6a1c91bb-d8c0-4ebf-a7b9-5ade2ca1096f" Version="1.1" Url="{{QA}}/IONGate" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+    </Request>
+    <Request Method="POST" Guid="429f4209-1b56-42f2-84df-ae6c4b162401" Version="1.1" Url="https://federationbroker.ehealthontario.ca/fed/idp/samlv20" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://federationbroker.ehealthontario.ca/OIF.BROKER.MODULES/idpselection.jsp?entityID=https%3A%2F%2Ffederationbroker.ehealthontario.ca%2Ffed%2Fsp&amp;returnIDParam=providerid&amp;return=https%3A%2F%2Ffederationbroker.ehealthontario.ca%2Ffed%2Fsp%2Fdiscsso%3Frefid%3Did-7Y7QX7Jyom1no4kIva5GyRm-Kis-" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="{{QA}}/IONGate" />
+        <Header Name="Cookie" Value="ONEID_IdP_Discovery_Selection=https://federation.ehealthontario.ca/fed/idp" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam1.refid" DisplayName="Extract Text" Description="Extract text from the response and place it into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="?refid=" />
+            <RuleParameter Name="EndsWith" Value="&quot;" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam5.providerid" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; id=" />
+            <RuleParameter Name="Index" Value="4" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam3.globalslo" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="?globalslo=" />
+            <RuleParameter Name="EndsWith" Value="&quot;" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+      <FormPostHttpBody>
+        <FormPostParameter Name="SAMLRequest" Value="{{$HIDDEN1.SAMLRequest}}" RecordedValue="PHNhbWxwOkF1dGhuUmVxdWVzdCBEZXN0aW5hdGlvbj0iaHR0cHM6Ly9mZWRlcmF0aW9uYnJva2VyLmVoZWFsdGhvbnRhcmlvLmNhL2ZlZC9pZHAvc2FtbHYyMCIgSUQ9IjI0YzVhMzBkLTllNjgtNGI3MS05ZWVmLTU5OTYyODU2Y2JkYyIgSXNQYXNzaXZlPSJmYWxzZSIgSXNzdWVJbnN0YW50PSIyMDE3LTA5LTI5VDEzOjE0OjM2WiIgUHJvdG9jb2xCaW5kaW5nPSJ1cm46b2FzaXM6bmFtZXM6dGM6U0FNTDoyLjA6YmluZGluZ3M6SFRUUC1QT1NUIiBWZXJzaW9uPSIyLjAiIHhtbG5zOnNhbWxwPSJ1cm46b2FzaXM6bmFtZXM6dGM6U0FNTDoyLjA6cHJvdG9jb2wiIHhtbG5zOnNhbWw9InVybjpvYXNpczpuYW1lczp0YzpTQU1MOjIuMDphc3NlcnRpb24iPjxzYW1sOklzc3VlciBGb3JtYXQ9InVybjpvYXNpczpuYW1lczp0YzpTQU1MOjIuMDpuYW1laWQtZm9ybWF0OmVudGl0eSI+SU9OLUdBVEUtUEFOT1JBTUEtUUE0PC9zYW1sOklzc3Vlcj48U2lnbmF0dXJlIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwLzA5L3htbGRzaWcjIj4KPFNpZ25lZEluZm8+CiAgPENhbm9uaWNhbGl6YXRpb25NZXRob2QgQWxnb3JpdGhtPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzEwL3htbC1leGMtYzE0biMiLz4KICA8U2lnbmF0dXJlTWV0aG9kIEFsZ29yaXRobT0iaHR0cDovL3d3dy53My5vcmcvMjAwMS8wNC94bWxkc2lnLW1vcmUjcnNhLXNoYTI1NiIvPgogIDxSZWZlcmVuY2UgVVJJPSIjMjRjNWEzMGQtOWU2OC00YjcxLTllZWYtNTk5NjI4NTZjYmRjIj4KICAgIDxUcmFuc2Zvcm1zPgogICAgICA8VHJhbnNmb3JtIEFsZ29yaXRobT0iaHR0cDovL3d3dy53My5vcmcvMjAwMC8wOS94bWxkc2lnI2VudmVsb3BlZC1zaWduYXR1cmUiLz4KICAgICAgPFRyYW5zZm9ybSBBbGdvcml0aG09Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvMTAveG1sLWV4Yy1jMTRuIyIvPgogICAgPC9UcmFuc2Zvcm1zPgogICAgPERpZ2VzdE1ldGhvZCBBbGdvcml0aG09Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvMDQveG1sZW5jI3NoYTI1NiIvPgogICAgPERpZ2VzdFZhbHVlPlpCUjduMUI2TnZ1MWN4cTU2Ulk4RmorazlPTkliMmN3YWJoU0FVMW9nbzQ9PC9EaWdlc3RWYWx1ZT4KICA8L1JlZmVyZW5jZT4KPC9TaWduZWRJbmZvPgogICAgPFNpZ25hdHVyZVZhbHVlPk9jNlN2clE1SWt4YzJPYU4zMjVWbExuWmhBMDlCMmplNWNPb3luNW5pQmZSbmRkT1ZGd244MHZ3SmkxTUgwT3R6NzJSbzJra3l5SG9rcytTQXhFNjdLSlhNeDBTcUdnUkVIWENwaFVlVTFCVGd4d3VZcElNRHd0dU5YMks0dmlOVFFpK1lMZG5Od2ZMa2NFcFBrclJ3N0tDWWZRd2syck43ZGl0WkxIQTE1Mm9relF0V2Vybkd5bm9CZU0zTC9RSkJpT09ndTFHMzJabHNSNUx5ZmYvZC9hSXdaakwydEwyeHo1NHFUamNGVHJsQlRNZTdtbndBaGpIMUM4VW84N3hONjZhY2lKQUNHdVV5RHRSVGI4TERhUGY5cEMrYlVWQVlkbzV1eDAySzRvdXFxWno3cm5aMTJXZjV2SEs1RnVqaXBnN3E2YW1TWGMvM1lDUWNwMTlmdz09PC9TaWduYXR1cmVWYWx1ZT48S2V5SW5mbz48WDUwOURhdGE+PFg1MDlDZXJ0aWZpY2F0ZT5NSUlHUmpDQ0JTNmdBd0lCQWdJRVdCell0ekFOQmdrcWhraUc5dzBCQVFzRkFEQjZNUXN3Q1FZRFZRUUdFd0pEUVRFZE1Cc0dBMVVFQ2hNVVpVaGxZV3gwYUNCUGJuUmhjbWx2SUVWdWREVXhJakFnQmdOVkJBc1RHVU5sY25ScFptbGpZWFJwYjI0Z1FYVjBhRzl5YVhScFpYTXhLREFtQmdOVkJBTVRIMlZJWldGc2RHZ2dUMjUwWVhKcGJ5QkZiblExSUVsemMzVnBibWNnUTBFd0hoY05NVGN3T1RJeU1UUTBNVEl4V2hjTk1qQXdPVEl5TVRVeE1USXhXakNCa3pFVE1CRUdDZ21TSm9tVDhpeGtBUmtXQTNOemFERWJNQmtHQ2dtU0pvbVQ4aXhrQVJrV0MzTjFZbk5qY21saVpYSnpNUlF3RWdZRFZRUUxFd3RUZFdKelkzSnBZbVZ5Y3pFVk1CTUdBMVVFQ3hNTVpVaGxZV3gwYUZWelpYSnpNUlV3RXdZRFZRUUxFd3hCY0hCc2FXTmhkR2x2Ym5NeEd6QVpCZ05WQkFNVEVrbFBUa2RCVkVVdVVVRlFRVTVQVWtGTlFUQ0NBU0l3RFFZSktvWklodmNOQVFFQkJRQURnZ0VQQURDQ0FRb0NnZ0VCQU1nV1FJbWFTbVJzemxLVHdIbUVmdjRnU0NLVVVUSjRTbFBieE5kbWtQTzA2ZjBEUHR4MEhEOWVjVmVzYklTT0FpVDNXQW9iVWVtOTdXOVRocEJDNElyMVppVkJrMDFaT3RUNU00OTI4eDV1Nk53RzFSaUx2Zm9vYWdVUkpaZDliNUZmMm1WelNtMTVhYzJPSVlkcHZpbERpTVp1SHUxMzVXazZlRGxMYUVUanA4SDJ2QllaekFsRjZSTDFMaWJsMWkyWGE4Q1NPVjMrYm5IMjl4a0czd2FmWjVIZVEwdFBuejlNYS8yUEFBbG5rREpjenNZSVV0aTNjMUVVYmsvL0VENWRPdEJaNU1GRXhrOEFNd25yanZ1bEN6OGwyNmsxYmUwMmEwZWhHVzdValNHb2hhcWg1R1JlR2pGdTRweVgrVjlrNXo0QmlkbS9Ld3E1d3dnell1c0NBd0VBQWFPQ0FyZ3dnZ0swTUFzR0ExVWREd1FFQXdJRm9EQnZCZ2dyQmdFRkJRY0JBUVJqTUdFd1h3WUlLd1lCQlFVSE1BS0dVMmgwZEhBNkx5OWxiblExWldobFlXeDBhR055YkM1dFlXNWhaMlZrTG1WdWRISjFjM1F1WTI5dEwwRkpRUzlEWlhKMGMwbHpjM1ZsWkhSdlpVaGxZV3gwYUVWdWREVkpjM04xYVc1blEwRXVjRGRqTUIwR0ExVWRKUVFXTUJRR0NDc0dBUVVGQndNQkJnZ3JCZ0VGQlFjREFqQWNCZ05WSFNBRUZUQVRNQkVHRDJDR1NBR0crbXVCU0FNS0Npb0ZBakNDQWJVR0ExVWRId1NDQWF3d2dnR29NSUlCREtDQ0FRaWdnZ0VFaG9HNGJHUmhjRG92TDJWdWNtOXNiR1ZvWldGc2RHaDNaV0psYm5RMUxtMWhibUZuWldRdVpXNTBjblZ6ZEM1amIyMHZZMjQ5WlVobFlXeDBhQ1V5TUU5dWRHRnlhVzhsTWpCRmJuUTFKVEl3U1hOemRXbHVaeVV5TUVOQkxHOTFQVU5sY25ScFptbGpZWFJwYjI0bE1qQkJkWFJvYjNKcGRHbGxjeXh2UFdWSVpXRnNkR2dsTWpCUGJuUmhjbWx2SlRJd1JXNTBOU3hqUFVOQlAyTmxjblJwWm1sallYUmxVbVYyYjJOaGRHbHZia3hwYzNRL1ltRnpaWVpIYUhSMGNEb3ZMMlZ1ZERWbGFHVmhiSFJvWTNKc0xtMWhibUZuWldRdVpXNTBjblZ6ZEM1amIyMHZRMUpNY3k5bFNHVmhiSFJvUlc1ME5VbHpjM1ZwYm1kRFFTNWpjbXd3Z1pXZ2daS2dnWStrZ1l3d2dZa3hDekFKQmdOVkJBWVRBa05CTVIwd0d3WURWUVFLRXhSbFNHVmhiSFJvSUU5dWRHRnlhVzhnUlc1ME5URWlNQ0FHQTFVRUN4TVpRMlZ5ZEdsbWFXTmhkR2x2YmlCQmRYUm9iM0pwZEdsbGN6RW9NQ1lHQTFVRUF4TWZaVWhsWVd4MGFDQlBiblJoY21sdklFVnVkRFVnU1hOemRXbHVaeUJEUVRFTk1Bc0dBMVVFQXhNRVExSk1NVEFmQmdOVkhTTUVHREFXZ0JTV1ZuRXlWcHRNSG82UmJCZDVUdCt2cDVTeWdEQWRCZ05WSFE0RUZnUVVVU0U2SHZQd2g5dExJR01YQWwzemlQMTZHOEF3RFFZSktvWklodmNOQVFFTEJRQURnZ0VCQUpLeGxPWVRDN0lwQUxzL3BDNzhvdm1vQlF5c0FnNkRlM2lza2U0eUxObkdYK0NsSmE5Nzk4L1JicEF3N2E1WXBRcENPMDZOQUgxSDFTSmE1cCs2c0ZKZG9KRjJCZ1IyQ1dWUnBZbjhnWUlrZzc3TmJVMlkvT2pzejVJWmZOTWd2VVdYVWE0ZVRxdG9rV0d6aEdoS3JtQ1B6cWhiYlJVMSt0d1JVbnpacGF0WmlPZytFQTVST3M0V0pZbjU2TTZWL09TcHZ1bCs2NXJ2cVJSZVh4VVZCMjJ0b1F2c1VORi82a0szRlBIYTBwRkJldEN0b1RrYjgvMlAzZys5WGpURFdTdzN6WlFzenFudDlOQ2c1OVRhMWRpbjcraURoamtKeVgvWDVWRENsUS8wM0FZZXJuMEJ3TEhUc08wWHlHYTZpK0xCbW9EdFJTU3psUXZNbmJoZ1g3OD08L1g1MDlDZXJ0aWZpY2F0ZT48WDUwOUlzc3VlclNlcmlhbD48WDUwOUlzc3Vlck5hbWU+Q049ZUhlYWx0aCBPbnRhcmlvIEVudDUgSXNzdWluZyBDQSwgT1U9Q2VydGlmaWNhdGlvbiBBdXRob3JpdGllcywgTz1lSGVhbHRoIE9udGFyaW8gRW50NSwgQz1DQTwvWDUwOUlzc3Vlck5hbWU+PFg1MDlTZXJpYWxOdW1iZXI+MTQ3ODI4NTQ5NTwvWDUwOVNlcmlhbE51bWJlcj48L1g1MDlJc3N1ZXJTZXJpYWw+PC9YNTA5RGF0YT48L0tleUluZm8+PC9TaWduYXR1cmU+PHNhbWxwOk5hbWVJRFBvbGljeSBBbGxvd0NyZWF0ZT0idHJ1ZSIgRm9ybWF0PSJ1cm46b2FzaXM6bmFtZXM6dGM6U0FNTDoxLjE6bmFtZWlkLWZvcm1hdDp1bnNwZWNpZmllZCIvPjxzYW1scDpSZXF1ZXN0ZWRBdXRobkNvbnRleHQ+PHNhbWw6QXV0aG5Db250ZXh0Q2xhc3NSZWY+dXJuOmVoZWFsdGg6bmFtZXM6aWRtOm9uZWlkOnNhbWwyLjA6YWM6Y2xhc3NlczpGZWRlcmF0ZWRJRFA8L3NhbWw6QXV0aG5Db250ZXh0Q2xhc3NSZWY+PC9zYW1scDpSZXF1ZXN0ZWRBdXRobkNvbnRleHQ+PC9zYW1scDpBdXRoblJlcXVlc3Q+" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="15549e9d-a266-4ee6-88c4-4a7ef90032ba" Version="1.1" Url="https://federationbroker.ehealthontario.ca/fed/user/logout" ThinkTime="12" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://federationbroker.ehealthontario.ca/OIF.BROKER.MODULES/idpselection.jsp?entityID=https%3A%2F%2Ffederationbroker.ehealthontario.ca%2Ffed%2Fsp&amp;returnIDParam=providerid&amp;return=https%3A%2F%2Ffederationbroker.ehealthontario.ca%2Ffed%2Fsp%2Fdiscsso%3Frefid%3Did-7Y7QX7Jyom1no4kIva5GyRm-Kis-" />
+        <Header Name="Cookie" Value="ONEID_IdP_Discovery_Selection=https://federation.ehealthontario.ca/fed/idp" />
+      </Headers>
+      <QueryStringParameters>
+        <QueryStringParameter Name="globalslo" Value="false" RecordedValue="false" CorrelationBinding="{{QueryStringParam3.globalslo}}" UrlEncode="False" UseToGroupResults="False" />
+      </QueryStringParameters>
+    </Request>
+    <Comment CommentText="Select Org" />
+    <Request Method="POST" Guid="dc7dc1dc-7116-4786-aa2f-6aa52bffe894" Version="1.1" Url="https://federationbroker.ehealthontario.ca/fed/sp/discsso" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="iso-8859-1" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://federationbroker.ehealthontario.ca/OIF.BROKER.MODULES/idpselection.jsp?entityID=https%3A%2F%2Ffederationbroker.ehealthontario.ca%2Ffed%2Fsp&amp;returnIDParam=providerid&amp;return=https%3A%2F%2Ffederationbroker.ehealthontario.ca%2Ffed%2Fsp%2Fdiscsso%3Frefid%3Did-7Y7QX7Jyom1no4kIva5GyRm-Kis-" />
+        <Header Name="Cookie" Value="ONEID_IdP_Discovery_Selection=https://federation.ehealthontario.ca/fed/idp" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <QueryStringParameters>
+        <QueryStringParameter Name="refid" Value="{{QueryStringParam1.refid}}" RecordedValue="id-7Y7QX7Jyom1no4kIva5GyRm-Kis-" CorrelationBinding="{{QueryStringParam1.refid}}" UrlEncode="False" UseToGroupResults="False" />
+      </QueryStringParameters>
+      <FormPostHttpBody>
+        <FormPostParameter Name="providerid" Value="https://federation.ehealthontario.ca/fed/idp" RecordedValue="https://federation.ehealthontario.ca/fed/idp" CorrelationBinding="{{FormPostParam5.providerid}}" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="POST" Guid="35dd98fe-8858-4c98-97bf-907255a00ce8" Version="1.1" Url="https://federation.ehealthontario.ca/fed/idp/samlv20" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://federation.ehealthontario.ca/sso/login.htm" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://federationbroker.ehealthontario.ca/fed/sp/discsso?refid={{QueryStringParam1.refid}}" />
+      </Headers>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam4.btnSubmit" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="btnSubmit2" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam4.globalslo" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="?globalslo=" />
+            <RuleParameter Name="EndsWith" Value="'" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+      <FormPostHttpBody>
+        <FormPostParameter Name="SAMLRequest" Value="{{$HIDDEN1.SAMLRequest}}" RecordedValue="PHNhbWxwOkF1dGhuUmVxdWVzdCB4bWxuczpzYW1scD0idXJuOm9hc2lzOm5hbWVz&#xD;&#xA;OnRjOlNBTUw6Mi4wOnByb3RvY29sIiBEZXN0aW5hdGlvbj0iaHR0cHM6Ly9mZWRl&#xD;&#xA;cmF0aW9uLmVoZWFsdGhvbnRhcmlvLmNhL2ZlZC9pZHAvc2FtbHYyMCIgSUQ9Imlk&#xD;&#xA;LS0xenlhaVFSNEpiRDVQb1cxeUVlM3MtaWxEVS0iIElzUGFzc2l2ZT0iZmFsc2Ui&#xD;&#xA;IElzc3VlSW5zdGFudD0iMjAxNy0wOS0yOVQxMzoxNDo1NFoiIFByb3RvY29sQmlu&#xD;&#xA;ZGluZz0idXJuOm9hc2lzOm5hbWVzOnRjOlNBTUw6Mi4wOmJpbmRpbmdzOkhUVFAt&#xD;&#xA;UE9TVCIgVmVyc2lvbj0iMi4wIj48c2FtbDpJc3N1ZXIgeG1sbnM6c2FtbD0idXJu&#xD;&#xA;Om9hc2lzOm5hbWVzOnRjOlNBTUw6Mi4wOmFzc2VydGlvbiIgRm9ybWF0PSJ1cm46&#xD;&#xA;b2FzaXM6bmFtZXM6dGM6U0FNTDoyLjA6bmFtZWlkLWZvcm1hdDplbnRpdHkiPmh0&#xD;&#xA;dHBzOi8vZmVkZXJhdGlvbmJyb2tlci5laGVhbHRob250YXJpby5jYS9mZWQvc3A8&#xD;&#xA;L3NhbWw6SXNzdWVyPjxkc2lnOlNpZ25hdHVyZSB4bWxuczpkc2lnPSJodHRwOi8v&#xD;&#xA;d3d3LnczLm9yZy8yMDAwLzA5L3htbGRzaWcjIj48ZHNpZzpTaWduZWRJbmZvPjxk&#xD;&#xA;c2lnOkNhbm9uaWNhbGl6YXRpb25NZXRob2QgQWxnb3JpdGhtPSJodHRwOi8vd3d3&#xD;&#xA;LnczLm9yZy8yMDAxLzEwL3htbC1leGMtYzE0biMiLz48ZHNpZzpTaWduYXR1cmVN&#xD;&#xA;ZXRob2QgQWxnb3JpdGhtPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwLzA5L3htbGRz&#xD;&#xA;aWcjcnNhLXNoYTEiLz48ZHNpZzpSZWZlcmVuY2UgVVJJPSIjaWQtLTF6eWFpUVI0&#xD;&#xA;SmJENVBvVzF5RWUzcy1pbERVLSI+PGRzaWc6VHJhbnNmb3Jtcz48ZHNpZzpUcmFu&#xD;&#xA;c2Zvcm0gQWxnb3JpdGhtPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwLzA5L3htbGRz&#xD;&#xA;aWcjZW52ZWxvcGVkLXNpZ25hdHVyZSIvPjxkc2lnOlRyYW5zZm9ybSBBbGdvcml0&#xD;&#xA;aG09Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvMTAveG1sLWV4Yy1jMTRuIyIvPjwv&#xD;&#xA;ZHNpZzpUcmFuc2Zvcm1zPjxkc2lnOkRpZ2VzdE1ldGhvZCBBbGdvcml0aG09Imh0&#xD;&#xA;dHA6Ly93d3cudzMub3JnLzIwMDAvMDkveG1sZHNpZyNzaGExIi8+PGRzaWc6RGln&#xD;&#xA;ZXN0VmFsdWU+Qmo5dlJUdERnZ2RrTEtNMzhQUjg1dThBWmZFPTwvZHNpZzpEaWdl&#xD;&#xA;c3RWYWx1ZT48L2RzaWc6UmVmZXJlbmNlPjwvZHNpZzpTaWduZWRJbmZvPjxkc2ln&#xD;&#xA;OlNpZ25hdHVyZVZhbHVlPkY0VFBXSGZMdC9Fb0tIUjdvKzEvZmxWTWg1UEdFcWNP&#xD;&#xA;bzhKNzdRRUFUNmxERVJDMkc2bEQrdUdLSVFOWHZadE5jUzIzaHQ3ZzR6c1dEYnRk&#xD;&#xA;YkVVM2djWFJoTit5S0ozVDBRQ0FpWmk0cE9hcG9aWTk0WlJUdTQ4ZnV3dTVDam55&#xD;&#xA;M1dBV1MybzUrdkUzTjlHSkM1dTdWTzh6Yll4b01BbmdZbTQ4NWJieWFpWWVTcGJ6&#xD;&#xA;WGFSaTRuN0xzM1dFRWl1RmN2dXJDdHhDSHF4R0liTXNvbHlNK0wwVUJBYlBXQVpn&#xD;&#xA;b3dzM25VaGs3Ky92T3d2TERBRXlyUEVQSWUzQ2o4ODMrb0VEelE5K1dCRXk5UnN3&#xD;&#xA;TlM0blpBNFRyb0RsOHZDM1FGZTJGQ0V1RHk3NGgyVHRtOXRQcFFpVnF0VnFmd3RW&#xD;&#xA;N21oWEZNN1JyYnY3NVZxZ2MvYVlwQT09PC9kc2lnOlNpZ25hdHVyZVZhbHVlPjxk&#xD;&#xA;c2lnOktleUluZm8+PGRzaWc6WDUwOURhdGE+PGRzaWc6WDUwOUNlcnRpZmljYXRl&#xD;&#xA;Pk1JSUc4ekNDQmR1Z0F3SUJBZ0lFUnZyTCtEQU5CZ2txaGtpRzl3MEJBUVVGQURD&#xD;&#xA;QnJ6RVRNQkVHQ2dtU0pvbVQ4aXhrQVJrV0EzTnphREViTUJrR0NnbVNKb21UOGl4&#xD;&#xA;a0FSa1dDM04xWW5OamNtbGlaWEp6TVJVd0V3WURWUVFMRXd4VFUwZ2dVMlZ5ZG1s&#xD;&#xA;alpYTXhFVEFQQmdOVkJBc1RDRk5sWTNWeWFYUjVNUXd3Q2dZRFZRUUxFd05RUzBr&#xD;&#xA;eFF6QkJCZ05WQkFNVE9sTnRZWEowSUZONWMzUmxiWE1nWm05eUlFaGxZV3gwYUNC&#xD;&#xA;QloyVnVZM2tnVW05dmRDQkRaWEowYVdacFkyRjBaU0JCZFhSb2IzSnBkSGt3SGhj&#xD;&#xA;Tk1UWXdNakkyTVRneE5EQTJXaGNOTWpFd01qSTJNVGcwTkRBMldqQ0JrekVUTUJF&#xD;&#xA;R0NnbVNKb21UOGl4a0FSa1dBM056YURFYk1Ca0dDZ21TSm9tVDhpeGtBUmtXQzNO&#xD;&#xA;MVluTmpjbWxpWlhKek1SVXdFd1lEVlFRTEV3eFRVMGdnVTJWeWRtbGpaWE14RERB&#xD;&#xA;S0JnTlZCQXNUQTA5SlJqRVJNQThHQTFVRUN4TUlVMlZ5ZG1salpYTXhKekFsQmdO&#xD;&#xA;VkJBTVRIbk56YUc5cFpqRmhNREF3TVM1bGFHVmhiSFJvYjI1MFlYSnBieTVqWVRD&#xD;&#xA;Q0FTSXdEUVlKS29aSWh2Y05BUUVCQlFBRGdnRVBBRENDQVFvQ2dnRUJBTjluamFo&#xD;&#xA;emNmNFRaL1NMQnVvcW5QUVB6UklkalJrUFNuZ0I3SllNb0Q0d1JWODkwSHdqSmFk&#xD;&#xA;N0wwcFcxMmlDMkxZUmNqSDNaUUFBV1d2TzJJQzdsTlFxejErdVFWQk5CNXhGNEVO&#xD;&#xA;YVBzTlBhTEoyMVIxWnp3eGRNYUw4RzBZb3hBMUo1czRFQlRlY1MrNlRMQ2F3RHdz&#xD;&#xA;dHI4RU05OVNzbjUzSXpwTTA0LzdiWUpiWjY3NFowcUx4Z0p3SlRQN1kzTUlza1NW&#xD;&#xA;MjQvOGtwMC9DZ1lNbG0vb2U5dTBtZVdHdnJGTjlkSUh3VWJaVkhRMk5NTEdlUldC&#xD;&#xA;Q25hYU5VdDVoYTYrQzBnZ3pKRFBjK3IrVUswS2t4dVJZSi9GS1d0QTNYVVpxTzg1&#xD;&#xA;ZUJZYjZsWktKQit2Vmc4Ukpjdys2ajFNb0pPeDdCbWlZRVZyVU1LRmJwYjRSdzE4&#xD;&#xA;Q0F3RUFBYU9DQXk4d2dnTXJNQXNHQTFVZER3UUVBd0lGb0RBZEJnTlZIU1VFRmpB&#xD;&#xA;VUJnZ3JCZ0VGQlFjREFRWUlLd1lCQlFVSEF3SXdnY3dHQ0NzR0FRVUZCd0VCQklH&#xD;&#xA;L01JRzhNSUc1QmdnckJnRUZCUWN3QW9hQnJHeGtZWEE2THk5amNtd3VjM05vWVM1&#xD;&#xA;allTOWpiajFUYldGeWRDVXlNRk41YzNSbGJYTWxNakJtYjNJbE1qQklaV0ZzZEdn&#xD;&#xA;bE1qQkJaMlZ1WTNrbE1qQlNiMjkwSlRJd1EyVnlkR2xtYVdOaGRHVWxNakJCZFhS&#xD;&#xA;b2IzSnBkSGtzYjNVOVVFdEpMRzkxUFZObFkzVnlhWFI1TEc5MVBWTlRTQ1V5TUZO&#xD;&#xA;bGNuWnBZMlZ6TEdSalBYTjFZbk5qY21saVpYSnpMR1JqUFhOemFEOWpZVU5sY25S&#xD;&#xA;cFptbGpZWFJsUDJKaGMyVXdnZ0daQmdOVkhSOEVnZ0dRTUlJQmpEQ0J5cUNCeDZD&#xD;&#xA;QnhLU0J3VENCdmpFVE1CRUdDZ21TSm9tVDhpeGtBUmtXQTNOemFERWJNQmtHQ2dt&#xD;&#xA;U0pvbVQ4aXhrQVJrV0MzTjFZbk5qY21saVpYSnpNUlV3RXdZRFZRUUxFd3hUVTBn&#xD;&#xA;Z1UyVnlkbWxqWlhNeEVUQVBCZ05WQkFzVENGTmxZM1Z5YVhSNU1Rd3dDZ1lEVlFR&#xD;&#xA;TEV3TlFTMGt4UXpCQkJnTlZCQU1UT2xOdFlYSjBJRk41YzNSbGJYTWdabTl5SUVo&#xD;&#xA;bFlXeDBhQ0JCWjJWdVkza2dVbTl2ZENCRFpYSjBhV1pwWTJGMFpTQkJkWFJvYjNK&#xD;&#xA;cGRIa3hEVEFMQmdOVkJBTVRCRU5TVERJd2dieWdnYm1nZ2JhR2diTnNaR0Z3T2k4&#xD;&#xA;dlkzSnNMbk56YUdFdVkyRXZZMjQ5VTIxaGNuUWxNakJUZVhOMFpXMXpKVEl3Wm05&#xD;&#xA;eUpUSXdTR1ZoYkhSb0pUSXdRV2RsYm1ONUpUSXdVbTl2ZENVeU1FTmxjblJwWm1s&#xD;&#xA;allYUmxKVEl3UVhWMGFHOXlhWFI1TEc5MVBWQkxTU3h2ZFQxVFpXTjFjbWwwZVN4&#xD;&#xA;dmRUMVRVMGdsTWpCVFpYSjJhV05sY3l4a1l6MXpkV0p6WTNKcFltVnljeXhrWXox&#xD;&#xA;emMyZy9ZMlZ5ZEdsbWFXTmhkR1ZTWlhadlkyRjBhVzl1VEdsemREQXJCZ05WSFJB&#xD;&#xA;RUpEQWlnQTh5TURFMk1ESXlOakU0TVRRd05scUJEekl3TVRrd09ESTRNVFUwTkRB&#xD;&#xA;MldqQWZCZ05WSFNNRUdEQVdnQlQ2bkJwbjZYOFVFYXloNFB2QzVnTFE5bEhRQmpB&#xD;&#xA;ZEJnTlZIUTRFRmdRVWp6R0lzTnAwbUpQejhwSlZsdzlDS3RiY0Fac3dDUVlEVlIw&#xD;&#xA;VEJBSXdBREFaQmdrcWhraUc5bjBIUVFBRUREQUtHd1JXT0M0eEF3SURxREFOQmdr&#xD;&#xA;cWhraUc5dzBCQVFVRkFBT0NBUUVBbzNCekR4bGJhaytGeTdsc0kyWWhTc1RQZmdD&#xD;&#xA;YTFQb0dEaFFhUDE3cWM1TSs3S1MvQjU4bStLQ05Mb3IrdXVHWjJaZ1ZyMjk2V0xz&#xD;&#xA;WHpFYWMrUzFlam55YzRBTGV6M2V0WngrWDhVdjZuS0hrV29KZFRJQzcrMXR0Q2c5&#xD;&#xA;NXNwWUFWUVVTZmtqRGVFZjRib1R2V3RRMGUyRys4ZGFEUFkrR1pZYmNGRHlidm9B&#xD;&#xA;QnNGT2kycEdIRFhqdGxYdmVsTzYvd1BJdVJUK2VpbnFoWnJRdysvQXRXVWExaWN0&#xD;&#xA;SG1ydGFlQWYrbjBwejMrZHE3aE5Qay9FWGlDYTUyd2xHaGlRTDhKbHhjZHVIVnRI&#xD;&#xA;TThoYUNBcUVvUzA5eEREN3A4K245dFRid3R5b1dwVHNaUnNTYWpWdER6THhMbXBH&#xD;&#xA;OUM3RXB6MHUxdFppWVMvTmUxaldaaWlsbFVnPT08L2RzaWc6WDUwOUNlcnRpZmlj&#xD;&#xA;YXRlPjwvZHNpZzpYNTA5RGF0YT48L2RzaWc6S2V5SW5mbz48L2RzaWc6U2lnbmF0&#xD;&#xA;dXJlPjxzYW1scDpOYW1lSURQb2xpY3kgQWxsb3dDcmVhdGU9InRydWUiIEZvcm1h&#xD;&#xA;dD0idXJuOm9hc2lzOm5hbWVzOnRjOlNBTUw6MS4xOm5hbWVpZC1mb3JtYXQ6dW5z&#xD;&#xA;cGVjaWZpZWQiLz48c2FtbHA6UmVxdWVzdGVkQXV0aG5Db250ZXh0PjxzYW1sOkF1&#xD;&#xA;dGhuQ29udGV4dENsYXNzUmVmIHhtbG5zOnNhbWw9InVybjpvYXNpczpuYW1lczp0&#xD;&#xA;YzpTQU1MOjIuMDphc3NlcnRpb24iPnVybjpvYXNpczpuYW1lczp0YzpTQU1MOjIu&#xD;&#xA;MDphYzpjbGFzc2VzOlBhc3N3b3JkUHJvdGVjdGVkVHJhbnNwb3J0PC9zYW1sOkF1&#xD;&#xA;dGhuQ29udGV4dENsYXNzUmVmPjwvc2FtbHA6UmVxdWVzdGVkQXV0aG5Db250ZXh0&#xD;&#xA;Pjwvc2FtbHA6QXV0aG5SZXF1ZXN0Pg==&#xD;&#xA;" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="RelayState" Value="{{$HIDDEN1.RelayState}}" RecordedValue="id--J6xUCRpfg-8so-NpTo4XtFH0Dg-" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="7a252b82-be33-488f-a9e7-cbb5eb7f6db8" Version="1.1" Url="https://federation.ehealthontario.ca/fed/user/logout" ThinkTime="35" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://federation.ehealthontario.ca/sso/login.htm" />
+      </Headers>
+      <QueryStringParameters>
+        <QueryStringParameter Name="globalslo" Value="false" RecordedValue="false" CorrelationBinding="{{QueryStringParam4.globalslo}}" UrlEncode="False" UseToGroupResults="False" />
+      </QueryStringParameters>
+    </Request>
+    <Comment CommentText="Enter credentials" />
+    <Request Method="POST" Guid="4258984d-2a1e-4b2e-abaa-a60c790c8914" Version="1.1" Url="https://federation.ehealthontario.ca/access/oblix/apps/webgate/bin/webgate.dll" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="False" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://federation.ehealthontario.ca/sso/login.htm" />
+        <Header Name="Cookie" Value="ObFormLoginCookie=wh%3Dfederation.ehealthontario.ca%20wu%3D%2FOIF.EAS.CustAuthEngine%2Fforward.jsp%20wo%3D1%20rh%3Dhttps%3A%2F%2Ffederation.ehealthontario.ca%20ru%3D%252FOIF.EAS.CustAuthEngine%252Fforward.jsp; ObSSOCookie=Gb1JBSSvVoiAXNZuYZk9fFHrW9OzwHAKUZEACm8dCBLwaUG7XTw3hvygvCLoTvoOmmfvnOvjo%2Febi5ECY0e0wCjyBERBkgDlkxw7LYnQ0xn344ZnLm8z8dexBZrsVAsA2KEJJTH9cn2KryZqtTj8DBs6edrLdu4LFZVpIqftKVpacePcslM9G%2FNHwJCq8uAgZqlQ4OLunvF1IiXJmeZxfDsXIU2se1U%2BCtScU3EaQooL67IrBIne9SMTuhMThYvzFtqAKI0bYFB5VLNRphsuZCRWx9XQvmX2xQLLVEdZb9%2Ba2mh3aafp19TY6UNwziP%2FXGIMUd3%2BsFQ45hM%2B45I8N1Cn5FUIOkybshoFGNJan1zmjlEvP8JeudpjhQRXDOlbyTEDy5ha41DN2j8S8%2B8GM07SLkExEptKdqDI6u8A46JOzuEHynTkfGxkVKpc%2FejZ3wXQ8xUEUr%2Fek6ac%2FDcsi9TWLFg7n03ultzuAsL%2FfR1dzg%3D%3D; JSESSIONID=JSPIziU62r-xpEW-NDXVcJiyxYrFvurOYowewhqFIQ0wc7J8AFkM!-838569264!-25555705; oracle.security.fed.authn.refid={{QueryStringParam1.refid}}; oracle.security.fed.authn.providerid=https://federationbroker.ehealthontario.ca/fed/sp; oracle.security.fed.authn.providerdescription=OIF Broker SP V2; ENGINE_ID=E8174AC9A6; AUTHN_MECH=oracle:fed:authentication:password-protected" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="login" Value="{{SSO.SSO#csv.USERID}}" RecordedValue="Tatjana.Varicak10@oneid.on.ca" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="password" Value="{{SSO.SSO#csv.PSW}}" RecordedValue="Password1" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="btnSubmit" Value="Login" RecordedValue="Login" CorrelationBinding="{{FormPostParam4.btnSubmit}}" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="220a7347-e31a-408e-9428-a52a7ca97c59" Version="1.1" Url="https://federation.ehealthontario.ca/OIF.EAS.CustAuthEngine/forward.jsp" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="False" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False" />
+    <Request Method="GET" Guid="b29f32a7-9ea0-43f6-bd79-d3b07109ab5e" Version="1.1" Url="https://federation.ehealthontario.ca/OIF.EAS.CustAuthEngine/eas.jsp" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="False" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <QueryStringParameters>
+        <QueryStringParameter Name="ProviderId" Value="https://federationbroker.ehealthontario.ca/fed/sp" RecordedValue="" CorrelationBinding="" UrlEncode="True" UseToGroupResults="False" />
+      </QueryStringParameters>
+    </Request>
+    <Request Method="GET" Guid="bcd25f61-6ac6-4ee9-94f5-ed04380bc717" Version="1.1" Url="https://eas.ehealthontario.ca/Default.aspx" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="False" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Cookie" Value="ora_oaam_vsc=3812_0e629434171bec2915ee85975b013fee1e5198c6aa6e454e5dfa37998703780b; ObSSOCookie=Gb1JBSWvVoiAXNZuYZk9fFHrW9OzwHAKUbYSFncRFQDwaUG7XQtmxbmMiGzpXvtf%2BzK1vs%2FSkcLgjIIOfT3SgUiKZAxbtECl1QMQK%2F%2BqwximtP5RKnEx8OGnE8TbO2FnyKBYZSDMdHyLpTZmpS6iO3RbCMrKJ64cDsU5YYDxFR0MZ9O%2B0yItGqIH14ur97Zhc98Lh%2Fe8yoMXSELZmLcWeRwYMlWkPQJ4FKufFzFGEo8ylcQ1fu7L70JtjBcGmuaHCsT%2FLs1bIwp%2BZLMYkCsnGURAkZOWuHPd0grFRV1%2FMP6rjHYND%2BaokY%2Bc80YvinCjADJHEZri2iUo4AZe1LV0ZBb0oApaaAvYrX4Vb7RSnQ2lyw8%2FQYdTvcoe1UUKV7IFrmcLzooxhjTH3DoS9%2Fl7Qi%2BzJlJUcP9XC9yriOQA%2B%2BYal6gwznPyKClIo8p7JKTmLSaSQO%2BUmoyzm4C8qU13y62SXTEpvgS2%2F8f%2FO%2BLfVQ0F80skXWoqWUJoI4deNBd0is%2F3F2CkP5%2Bad4C3Ya%2FLbrFmoDHIRgVRqf%2BjHA%3D%3D; oracle.security.fed.authn.refid={{QueryStringParam1.refid}}; oracle.security.fed.authn.providerid=https://federationbroker.ehealthontario.ca/fed/sp; oracle.security.fed.authn.providerdescription=OIF Broker SP V2; ENGINE_ID=E8174AC9A6; AUTHN_MECH=oracle:fed:authentication:password-protected; UID=TATJANA.VARICAK3@ONEID.ON.CA" />
+      </Headers>
+      <RequestPlugins>
+        <RequestPlugin Classname="Plugins.ExtractHeader, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="ExtractHeader" Description="">
+          <RuleParameters>
+            <RuleParameter Name="REGEX" Value="(?&lt;=\(S\()(.*?)(?=\))" />
+            <RuleParameter Name="CONTEXT_PARAM" Value="sessionID1" />
+          </RuleParameters>
+        </RequestPlugin>
+      </RequestPlugins>
+      <QueryStringParameters>
+        <QueryStringParameter Name="AG_APP" Value="OIFBROKERSP" RecordedValue="" CorrelationBinding="" UrlEncode="True" UseToGroupResults="False" />
+        <QueryStringParameter Name="AG_DURL" Value="https://federation.ehealthontario.ca/OIF.EAS.CustAuthEngine/eas.jsp?ProviderId=https://federationbroker.ehealthontario.ca/fed/sp" RecordedValue="" CorrelationBinding="" UrlEncode="True" UseToGroupResults="False" />
+      </QueryStringParameters>
+    </Request>
+    <Request Method="GET" Guid="8926ea8b-c84a-4dc2-8761-dd24ee04afd7" Version="1.1" Url="https://eas.ehealthontario.ca/(S({{sessionID1}}))/Default.aspx" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="False" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Cookie" Value="ora_oaam_vsc=3812_0e629434171bec2915ee85975b013fee1e5198c6aa6e454e5dfa37998703780b; ObSSOCookie=Gb1JBSWvVoiAXNZuYZk9fFHrW9OzwHAKUbYSFncRFQDwaUG7XQtmxbmMiGzpXvtf%2BzK1vs%2FSkcLgjIIOfT3SgUiKZAxbtECl1QMQK%2F%2BqwximtP5RKnEx8OGnE8TbO2FnyKBYZSDMdHyLpTZmpS6iO3RbCMrKJ64cDsU5YYDxFR0MZ9O%2B0yItGqIH14ur97Zhc98Lh%2Fe8yoMXSELZmLcWeRwYMlWkPQJ4FKufFzFGEo8ylcQ1fu7L70JtjBcGmuaHCsT%2FLs1bIwp%2BZLMYkCsnGURAkZOWuHPd0grFRV1%2FMP6rjHYND%2BaokY%2Bc80YvinCjADJHEZri2iUo4AZe1LV0ZBb0oApaaAvYrX4Vb7RSnQ2lyw8%2FQYdTvcoe1UUKV7IFrmcLzooxhjTH3DoS9%2Fl7Qi%2BzJlJUcP9XC9yriOQA%2B%2BYal6gwznPyKClIo8p7JKTmLSaSQO%2BUmoyzm4C8qU13y62SXTEpvgS2%2F8f%2FO%2BLfVQ0F80skXWoqWUJoI4deNBd0is%2F3F2CkP5%2Bad4C3Ya%2FLbrFmoDHIRgVRqf%2BjHA%3D%3D; oracle.security.fed.authn.refid={{QueryStringParam1.refid}}; oracle.security.fed.authn.providerid=https://federationbroker.ehealthontario.ca/fed/sp; oracle.security.fed.authn.providerdescription=OIF Broker SP V2; ENGINE_ID=E8174AC9A6; AUTHN_MECH=oracle:fed:authentication:password-protected; UID=TATJANA.VARICAK3@ONEID.ON.CA" />
+      </Headers>
+      <QueryStringParameters>
+        <QueryStringParameter Name="AG_APP" Value="OIFBROKERSP" RecordedValue="" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+        <QueryStringParameter Name="AG_DURL" Value="https://federation.ehealthontario.ca/OIF.EAS.CustAuthEngine/eas.jsp?ProviderId=https://federationbroker.ehealthontario.ca/fed/sp" RecordedValue="" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+      </QueryStringParameters>
+    </Request>
+    <Request Method="GET" Guid="1fc160df-39d9-4cf1-9265-7368d5c1156c" Version="1.1" Url="http://eas.ehealthontario.ca/(S({{sessionID1}}))/BharosaWeb/Flash/bharosa.swf" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="http://eas.ehealthontario.ca/(S({{sessionID1}}))/Default.aspx?AG_APP=OIFBROKERSP&amp;AG_DURL=https://federation.ehealthontario.ca/OIF." />
+        <Header Name="Cookie" Value="ora_oaam_vsc=3812_0e629434171bec2915ee85975b013fee1e5198c6aa6e454e5dfa37998703780b; ObSSOCookie=Gb1JBSWvVoiAXNZuYZk9fFHrW9OzwHAKUbYSFncRFQDwaUG7XQtmxbmMiGzpXvtf%2BzK1vs%2FSkcLgjIIOfT3SgUiKZAxbtECl1QMQK%2F%2BqwximtP5RKnEx8OGnE8TbO2FnyKBYZSDMdHyLpTZmpS6iO3RbCMrKJ64cDsU5YYDxFR0MZ9O%2B0yItGqIH14ur97Zhc98Lh%2Fe8yoMXSELZmLcWeRwYMlWkPQJ4FKufFzFGEo8ylcQ1fu7L70JtjBcGmuaHCsT%2FLs1bIwp%2BZLMYkCsnGURAkZOWuHPd0grFRV1%2FMP6rjHYND%2BaokY%2Bc80YvinCjADJHEZri2iUo4AZe1LV0ZBb0oApaaAvYrX4Vb7RSnQ2lyw8%2FQYdTvcoe1UUKV7IFrmcLzooxhjTH3DoS9%2Fl7Qi%2BzJlJUcP9XC9yriOQA%2B%2BYal6gwznPyKClIo8p7JKTmLSaSQO%2BUmoyzm4C8qU13y62SXTEpvgS2%2F8f%2FO%2BLfVQ0F80skXWoqWUJoI4deNBd0is%2F3F2CkP5%2Bad4C3Ya%2FLbrFmoDHIRgVRqf%2BjHA%3D%3D; oracle.security.fed.authn.refid={{QueryStringParam1.refid}}; oracle.security.fed.authn.providerid=https://federationbroker.ehealthontario.ca/fed/sp; oracle.security.fed.authn.providerdescription=OIF Broker SP V2; ENGINE_ID=E8174AC9A6; AUTHN_MECH=oracle:fed:authentication:password-protected; UID=TATJANA.VARICAK3@ONEID.ON.CA" />
+      </Headers>
+    </Request>
+    <Request Method="POST" Guid="c71c9b1e-3ad3-4845-ba69-ad2d3f826547" Version="1.1" Url="http://eas.ehealthontario.ca/(S({{sessionID1}}))/CookieManager.aspx" ThinkTime="4" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="http://eas.ehealthontario.ca/(S({{sessionID1}}))/BharosaWeb/Flash/bharosa.swf" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="id" Value="1506690939818" RecordedValue="1506690939818" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="fp" Value="A=t&amp;SA=t&amp;SV=t&amp;EV=t&amp;MP3=t&amp;AE=t&amp;VE=t&amp;ACC=t&amp;PR=t&amp;SP=f&amp;SB=f&amp;DEB=f&amp;V=WIN%2027%2C0%2C0%2C130&amp;M=Adobe%20Windows&amp;R=1920x1080&amp;COL=color&amp;AR=1.0&amp;OS=Windows%2010&amp;ARCH=x86&amp;L=en&amp;IME=t&amp;PR32=t&amp;PR64=t&amp;PT=ActiveX&amp;AVD=f&amp;LFD=f&amp;WD=f&amp;TLS=t&amp;ML=5.1&amp;DP=72" RecordedValue="A=t&amp;SA=t&amp;SV=t&amp;EV=t&amp;MP3=t&amp;AE=t&amp;VE=t&amp;ACC=t&amp;PR=t&amp;SP=f&amp;SB=f&amp;DEB=f&amp;V=WIN%2027%2C0%2C0%2C130&amp;M=Adobe%20Windows&amp;R=1920x1080&amp;COL=color&amp;AR=1.0&amp;OS=Windows%2010&amp;ARCH=x86&amp;L=en&amp;IME=t&amp;PR32=t&amp;PR64=t&amp;PT=ActiveX&amp;AVD=f&amp;LFD=f&amp;WD=f&amp;TLS=t&amp;ML=5.1&amp;DP=72" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="v" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="client" Value="vfc" RecordedValue="vfc" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="action" Value="fp" RecordedValue="fp" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="74cf8ffe-07f1-41b5-97ad-ee1aa678a6af" Version="1.1" Url="http://eas.ehealthontario.ca/(S({{sessionID1}}))/OaamAuthzHandler.aspx" ThinkTime="12" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="http://eas.ehealthontario.ca/(S({{sessionID1}}))/Default.aspx?AG_APP=OIFBROKERSP&amp;AG_DURL=https://federation.ehealthontario.ca/OIF.EAS.CustAuthEngine/eas.jsp?ProviderId=https://federationbroker.ehealthontario.ca/fed/sp" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractRegularExpression, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="Question" DisplayName="Extract Regular Expression" Description="Extract text from the response matching a regular expression and place it into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="RegularExpression" Value="(?&lt;=ctl00_EasContentPlaceHolder_lblQuestionDesc\&quot;&gt;).*(?=&lt;/span)" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="UseGroups" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractRegularExpression, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="HerePageType" DisplayName="Extract Regular Expression" Description="Extract text from the response matching a regular expression and place it into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="RegularExpression" Value="(?&lt;=action=&quot;).*(?=Challenge)" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="HtmlDecode" Value="False" />
+            <RuleParameter Name="UseGroups" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam3.__EVENTTARGET" DisplayName="Extract Text" Description="Extract text from the response and place it into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; /&gt;&#xD;" />
+            <RuleParameter Name="Index" Value="3" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+    </Request>
+    <Condition UniqueStringId="764d0383-56b2-45a6-88f6-7ce1ac18acf1">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="HerePageType" />
+          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+          <RuleParameter Name="Value" Value="OOB" />
+          <RuleParameter Name="IgnoreCase" Value="True" />
+          <RuleParameter Name="UseRegularExpression" Value="False" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <Request Method="POST" Guid="b0653cf0-666a-46f5-a913-eab666a194fe" Version="1.1" Url="https://ooba.ehealthontario.ca/" ThinkTime="19" Timeout="300" ParseDependentRequests="True" FollowRedirects="False" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Referer" Value="https://eas.ehealthontario.ca/(S({{sessionID1}}))/OOB/OOBChallengePre.aspx" />
+            </Headers>
+            <CorrelationExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam4.ctl00$CenterPlaceHolder$rbListAuthnType" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="Name" Value="CenterPlaceHolder_rbListAuthnType_0" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                  <RuleParameter Name="Index" Value="0" />
+                </RuleParameters>
+              </ExtractionRule>
+            </CorrelationExtractionRules>
+            <FormPostHttpBody>
+              <FormPostParameter Name="__VIEWSTATE" Value="{{$HIDDEN1.__VIEWSTATE}}" RecordedValue="/wEPDwULLTEyOTI2NzU2MDgPZBYCZg9kFgICAw9kFgICAw9kFgQCAQ8PFgIeB1Zpc2libGVoZBYCAgEPDxYCHgRUZXh0ZWRkAgMPDxYCHwEFG1ZhbGlkYXRpbmcsIHBsZWFzZSB3YWl0IC4uLmRkZFri054aSSFVt+6uSR6mhR/Iu7zugi+z5W7Dmo4RLkyV" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="OOBAMessage" Value="{{$HIDDEN1.OOBAMessage}}" RecordedValue="3mzsbBAh8y9H7t0N99GGEpgD87YE8SA75WXRWs5PauNxyPXl3psPG58YSSuV3Hm/Kn9OVt3hmB1GrPJW5kXnx21GN2LZgiOlM6GaNMvoWALF9iT6cB6xWtyPWP+6TC8NqXg/ncIBW91NSj3ZwXkUP1p7+fYCHHG18dynDMe3oD6ci0lFMcCg9cwReJ5zE+gRNqH+ITQ3VjB088zNSHypDgdSaeeTo6vNDBN5wRshRYFXYSoKCyi/1+53Z8Vdktf4mftxz0C0Kgz41m6Kua1qa3JFbYGd5xrQ7cTArQDNJGcxPOZVtxeGOqQ1vdmUNJEQzaTDcXjDTFEgYDbr9Vh5uniRNzx3k3y+GyPlUR36ReaW+L8gPftli3Kj0VMBcrsNYIfn7ZbHeErLwE4Acd0a5SWXqsXRSjKMta4Of0o3ToK+Sv41jXvogCGztheY8dXfyaNlIul9bdKyDdUsIpK0i7Aw1kg1KGqnZEanLfFsnejgwIaig7FTUZ6/pMTDog4vYQOqLGFMiQu3NC8RwLK7tQeCZsBT8gephNrn/oSNYlX6EgSWS+xkLxqgiMvPWlTsEaxIjcBpkaT5orI/pdnk54RXlxPDX5RDn3M3vMI71cnEjFDyQ/ED+ucO4h6LAovRzSLszW7e7ohNbQ9UiNqL4tY1u0FKfhCcVZantvZFoVOwh7KI0CbqcSZu0Y2UVeKnaDx87sQ1iPlvtKpUCvb5j2oRIMdkFHISV9zqb87cJzIx+dcXbNfFXfPciOwFiePbNJYiDDTLxiDa4DQqzlKTBQTJVkyuGvsmSsY3PAILzDrVaBepyz5ufc6cjotLG2z5ZSI0kwQdoftl30GrVqlsvjRvxniFJmTFTBSpnfkxT1gJ7FGmx+N1lNM2m5ge5OKFdJdjjmt9w6HWZf3JeOLcXQ==" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="OOBADigitalSignature" Value="{{$HIDDEN1.OOBADigitalSignature}}" RecordedValue="OuXWTUP5nxrKb38OjkFC785q8vytfWrpaMI6+RJf4xJUz3kdZpWOdyPflCFIorfZQukbWIlKGG2HLsXPBfkv4EC0qh7aMM6F59Qih6h/Bp1JaqyqQ/LNPsYkTWP+mrAR4MpxTo5tSYSEt8RLESqCc38KemFZyaxYTFsZ6h4BFMGVlWkfesKo3ar8Mzs4VvLPHuBzKJrbqBSpdcfhKpgC7bI8WUHpXajgcsoE30sG40aLR0x21iFcBT5HB6tRHgfhmosw0SC7F1HiM2pcFwDwu1xHOyR5kWATP/cpuTzdMXEOs1ntIIT0cr0JxE6W726V1Q5r3kakCecvqwrIZKoWiw==" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="OOBASecureToken" Value="{{$HIDDEN1.OOBASecureToken}}" RecordedValue="V486+M2SCr0V/sP0Pb5crK3ORy7BL+Ux+lH6+V0zQT4IZajfm1Ql/alFdwJHt5EH0POhVijU18HUt/hSg1hI9ZMHwifuiKIZuLphm/UCJdPQomJIRUw+BXAGrXCMdTWIFzzBvaUYV19f4GKeGanzwwHBGYeMetWbteB4E5IGY38MRtugOrZNMA5B6OwqZkItfVxV3ufzCyOSQMw9O3rP2c1H6zNI02f8hT/6nucWiVntGeybcBTaCh1lSVBQawa09aWAeoFjUgM21SJIafkHQZHH2jnwRZJ8+eovfIEtu+rxeAdzHpARL66vOIr+ygBANyeaJKwWrLAVjNWlUpxdEw==" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="OOBAClientGuid" Value="{{$HIDDEN1.OOBAClientGuid}}" RecordedValue="eas-oneid" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="OOBAAdditionalPara" Value="{{$HIDDEN1.OOBAAdditionalPara}}" RecordedValue="ijpik5t1szfa4u5nba1akd3m" CorrelationBinding="" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+          <Request Method="GET" Guid="c777bfa4-e5ba-4ab0-8687-93adf26ac578" Version="1.1" Url="https://ooba.ehealthontario.ca/OOBAMain.aspx" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Referer" Value="https://eas.ehealthontario.ca/(S({{sessionID1}}))/OOB/OOBChallengePre.aspx" />
+              <Header Name="Accept-Language" Value="en-CA" />
+              <Header Name="Content-Type" Value="application/x-www-form-urlencoded" />
+              <Header Name="Accept-Encoding" Value="gzip, deflate" />
+            </Headers>
+            <ExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                <RuleParameters>
+                  <RuleParameter Name="Required" Value="True" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                </RuleParameters>
+              </ExtractionRule>
+            </ExtractionRules>
+          </Request>
+          <Comment CommentText="Click here for question answer" />
+          <Request Method="POST" Guid="f7ca967a-dbcb-4425-9c09-ac07b61d5dc8" Version="1.1" Url="https://ooba.ehealthontario.ca/OOBAMain.aspx" ThinkTime="12" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://ooba.ehealthontario.ca/OOBAOverride.aspx" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Referer" Value="https://ooba.ehealthontario.ca/OOBAMain.aspx" />
+            </Headers>
+            <ExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                <RuleParameters>
+                  <RuleParameter Name="Required" Value="True" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                </RuleParameters>
+              </ExtractionRule>
+            </ExtractionRules>
+            <CorrelationExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam3.__EVENTTARGET" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="ame=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot; val" />
+                  <RuleParameter Name="Index" Value="5" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+            </CorrelationExtractionRules>
+            <FormPostHttpBody>
+              <FormPostParameter Name="__EVENTTARGET" Value="ctl00$CenterPlaceHolder$lbByPass" RecordedValue="ctl00$CenterPlaceHolder$lbByPass" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="__EVENTARGUMENT" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="__VIEWSTATE" Value="{{$HIDDEN1.__VIEWSTATE}}" RecordedValue="/wEPDwUKMTIxMTUzMDU0OQ9kFgJmD2QWAgIDD2QWAgIDD2QWBgIBDxYCHglpbm5lcmh0bWwFFVBob25lLUJhc2VkIENoYWxsZW5nZWQCAw8PFgIeBFRleHQFS0NsaWNrICZsdDtOZXh0Jmd0OyBmb3IgT05FJiMxNzQ7IElEIHRvIGNvbnRhY3QgeW91IG5vdyBhdCB0aGUgbnVtYmVyIGJlbG93LmRkAgcPZBYMAgEPZBYCZg8QZGQWAWZkAgMPDxYCHwEFFFBsZWFzZSBjb250YWN0IG1lIGJ5ZGQCBw8PFgIfAQVWSWYgeW91IGNhbm5vdCB1c2UgdGhlIHRlbGVwaG9uZSBudW1iZXIocykgYXZhaWxhYmxlIGZvciBzZWxlY3Rpb24gYXQgdGhpcyB0aW1lLCBjbGljayBkZAIJDw8WAh8BBQRoZXJlZGQCCw8PFgIfAQV5UGxlYXNlIG5vdGUgdGhhdCBPTkUgSUQgZG9lcyBub3Qgc3VwcG9ydCBjYWxscyB0byBUZXh0IFRlbGVwaG9uZXMgKFRUWXMpLiBZb3UgY2FuIHNlbGVjdCBjb250YWN0IGJ5IFRleHQgbWVzc2FnZSBpbnN0ZWFkLmRkAg0PDxYCHwEFBE5leHQWAh4Hb25jbGljawVlamF2YXNjcmlwdDpDZW50ZXJQbGFjZUhvbGRlcl9idG5OZXh0LmRpc2FibGVkPXRydWU7X19kb1Bvc3RCYWNrKCdjdGwwMCRDZW50ZXJQbGFjZUhvbGRlciRidG5OZXh0JywnJylkZEnYyWq3BlURKSkU+q8hhBJhkH84kAFan8CHj2llLMIV" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="__VIEWSTATEGENERATOR" Value="{{$HIDDEN1.__VIEWSTATEGENERATOR}}" RecordedValue="90979904" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="__EVENTVALIDATION" Value="{{$HIDDEN1.__EVENTVALIDATION}}" RecordedValue="/wEdAAh5n1tmDKDUHx2OppXSAmFNmWJm9RfHq+3SbkEHAJO727gFh4sGrNamOEp2N9CLfwCVe4Ffjd09g61i0bM+euc0U0YJ1kbkjq5EwDVJrQhlyrciTx54qqt0oNQDXniOVFy7lY0Te+Pp981FOrojaeI9fo91ELlPPa4nQEZIdB0OXMe79zv2+hfJN0K1FydvsAps0UsrFwbyrm4kHPSaX+N7" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="ctl00$CenterPlaceHolder$rbListAuthnType" Value="SMS" RecordedValue="SMS" CorrelationBinding="{{FormPostParam4.ctl00$CenterPlaceHolder$rbListAuthnType}}" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+          <Comment CommentText="Click Next for KBC" />
+          <Request Method="POST" Guid="f138ef4b-d7c1-4362-9d21-5f8310cbba2b" Version="1.1" Url="https://ooba.ehealthontario.ca/OOBAOverride.aspx" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://ooba.ehealthontario.ca/OOBASubmitResponse.aspx" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Referer" Value="https://ooba.ehealthontario.ca/OOBAOverride.aspx" />
+            </Headers>
+            <ExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                <RuleParameters>
+                  <RuleParameter Name="Required" Value="True" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                </RuleParameters>
+              </ExtractionRule>
+            </ExtractionRules>
+            <FormPostHttpBody>
+              <FormPostParameter Name="__EVENTTARGET" Value="ctl00$CenterPlaceHolder$btnNext" RecordedValue="ctl00$CenterPlaceHolder$btnNext" CorrelationBinding="{{FormPostParam3.__EVENTTARGET}}" UrlEncode="True" />
+              <FormPostParameter Name="__EVENTARGUMENT" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="__VIEWSTATE" Value="{{$HIDDEN1.__VIEWSTATE}}" RecordedValue="/wEPDwUJODQxODM1ODE0D2QWAmYPZBYCAgMPZBYCAgMPZBYKAgEPFgIeCWlubmVyaHRtbAUZS25vd2xlZGdlLUJhc2VkIENoYWxsZW5nZWQCAw9kFgICAQ8PFgIeBFRleHQFoQJZb3Ugd2lsbCBiZSBhdXRoZW50aWNhdGVkIGJ5IGFuc3dlcmluZyB0aGUgQ2hhbGxlbmdlIFF1ZXN0aW9ucyB5b3UgaGF2ZSBzZXQgZm9yIHlvdXIgT05Fwq4gSUQgYWNjb3VudC4gVG8gY29udGludWUsIGNsaWNrICZsdDtOZXh0Jmd0Oy48YnIvPjxici8+UHJlc3MgJmx0O0JhY2smZ3Q7IHRvIHJldHVybiB0byB0aGUgcHJldmlvdXMgc2NyZWVuLjxici8+PGJyLz5Gb3IgYXNzaXN0YW5jZSwgcGxlYXNlIGNvbnRhY3QgdGhlIGVIZWFsdGggT250YXJpbyBTZXJ2aWNlIERlc2sgYXQgMS04NjYtMjUwLTE1NTQuZGQCBQ8PFgIfAQUETmV4dBYCHgdvbmNsaWNrBWVqYXZhc2NyaXB0OkNlbnRlclBsYWNlSG9sZGVyX2J0bk5leHQuZGlzYWJsZWQ9dHJ1ZTtfX2RvUG9zdEJhY2soJ2N0bDAwJENlbnRlclBsYWNlSG9sZGVyJGJ0bk5leHQnLCcnKWQCBw8PFgIfAQUEQmFja2RkAgkPDxYCHwEFBkNhbmNlbBYCHwIFZ2phdmFzY3JpcHQ6Q2VudGVyUGxhY2VIb2xkZXJfYnRuQ2FuY2VsLmRpc2FibGVkPXRydWU7X19kb1Bvc3RCYWNrKCdjdGwwMCRDZW50ZXJQbGFjZUhvbGRlciRidG5OZXh0JywnJylkZO6GFcAQe0SVzVW9ckZsIFNCLg23jIdWSY//gwcQNZx6" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="__VIEWSTATEGENERATOR" Value="{{$HIDDEN1.__VIEWSTATEGENERATOR}}" RecordedValue="6C545107" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="__EVENTVALIDATION" Value="{{$HIDDEN1.__EVENTVALIDATION}}" RecordedValue="/wEdAAMx5pI5K/3PeI2g+fw6uT4Afo91ELlPPa4nQEZIdB0OXJO8xKuEA7u8+0m4U9t54h0iBgUT3OA0mNKcHAsYcpQS2yyIG6KSAgPGO+KlAaVZyw==" CorrelationBinding="" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+          <Request Method="POST" Guid="f901c91a-1c1c-4c7d-bca3-b50c334dc2d5" Version="1.1" Url="https://eas.ehealthontario.ca/(S({{sessionID1}}))/oob/oobachallengepost.aspx" ThinkTime="18" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://eas.ehealthontario.ca/(S({{sessionID1}}))/KBA/KBAChallenge.aspx" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Referer" Value="https://ooba.ehealthontario.ca/OOBASubmitResponse.aspx" />
+            </Headers>
+            <ExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                <RuleParameters>
+                  <RuleParameter Name="Required" Value="True" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractRegularExpression, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="Question" DisplayName="Extract Regular Expression" Description="Extract text from the response matching a regular expression and place it into the test context.">
+                <RuleParameters>
+                  <RuleParameter Name="RegularExpression" Value="(?&lt;=ctl00_EasContentPlaceHolder_lblQuestionDesc\&quot;&gt;).*(?=&lt;/span)" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="Required" Value="True" />
+                  <RuleParameter Name="Index" Value="0" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="UseGroups" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+            </ExtractionRules>
+            <CorrelationExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam2.__EVENTTARGET" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot; /&gt;&#xD;" />
+                  <RuleParameter Name="Index" Value="3" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+            </CorrelationExtractionRules>
+            <FormPostHttpBody>
+              <FormPostParameter Name="OOBAMessage" Value="{{$HIDDEN1.OOBAMessage}}" RecordedValue="8XQy9MbL17GVmLknLlnhJMak1oLQODTJeSJs5ZVoierb9Ra1ZFD/L4L5ZXHVdbgg2ZtW/r/JnwymMXPum5xkeRmRZ9/DaeMYbjEfR3rkEufnU2uL8u/S54hwMmENI7Xz9MuD5jSAZX2e+yQ4wTxK41lemsNB885c5pfU2EcoFlvDzM2NkPCCXfgULcwGPs7iQ+prAtsc8OHS1w1Alfd89zoLDLhVO0lyD2kLO8wtZk/FCKtxw3/UBFyrzb7fDSh/B5pr5HQ+k7vk7j1ZMSH+CMiTBrP2DP+rYkHdVNR7r4dJumtR66GvTMbM5G46I2Gfv51v2AggqeVv3njV88f+p+rnATWGiRvqaAfQbcTdWe8nQTJnXi74bHnrfn4GrTTNZfLtrQxdWgmtz+VJfVDidteif1p2TT/3Wc3vIp0Xv6e8ccSOi2WktrQmI31yRqoUcXGNZpbG6KOklxDMvQ+mwp2bKpVLbAlXxrIgOScihPew9v/urcbVRFE6Zs6LgTIxUOaJhfJqqg6wBFYys8xjUAEMx8rS95gIkDM1Lp7BIjSnNHrv4sbQJPkf4bDDpQ255dHZrBFo8JtUfxcDZuANmzkWUH9iLqg3KUghg/9JWECcYF6nro5f+FhS8wbJJwWT9/JJ9eCNaAmEDijZQzTlAFJvBBONLbOckLSvBNcAB2G7fel5Ou8+ADwgsNz0zCRWxbQtLdgQjnK7tU/oLwYoaRpbjbW4G4KkkNU0DKknSf+DSOVE1DPQ2VTVpttJ3E25SPSKfRn1zYaYQMSnk3OuXExMm9j8U3dNi0CdZNPoUNTj5p6g+NJOzIzSs80SDKKkgDbSaQ6swJp9SNoqUbcufQ==" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="OOBADigitalSignature" Value="{{$HIDDEN1.OOBADigitalSignature}}" RecordedValue="eU/5TGWWw9k1R1/EplwScMpmSBKWwTfdIP/igr4FwWMUTwJG9cIbJrpbihzTlonE7ZmPWRDe87kcbNda+iMnEJYgGOWH3JjxMGU3T2Kuk2w0LdxSSj4whJPd/9lxTOOsM4YSrTwlpZdW+Wu0YfeBTay3sTnka2qp0cU1LE+8yfXwm4CnuIODpMpr7pACQbC2ueexSBc+GQ6gUM28ujC0z7B4udHVB2lBnte1iPZzULKpu8C3To8OJB8j5H4UyFhXR3Cu5/ytzWD/sRaSd07Dqc4fw/Hurof6PX10IWe50jyst8DBY6bBrh96mUtRbt7MiuC/9G5EPyH1K/udn2Yn2g==" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="OOBASecureToken" Value="{{$HIDDEN1.OOBASecureToken}}" RecordedValue="cpYWsmC2Tw587rFHtXXsGXmp86bgWwcclLiTWNNKmZ+GRJ8Fs2/jMX10NwycKaKq2b4ufvcs5T+P/EXtIaNWEoFwZVcJ9rsVm6lKk8kdt0M0/eeFXBlRcERTjZ0EGiv9GueqTCo71FGZKA6dZ1GVaIS54hjNu51ARRgiThKEpnw1NTyM5HX4TPDlQR7o70EbpY4OQ4oKr2GJE2cEFegX/cSETtz0X8jEgFVBr1dd2Wx08P7XI9XsfqNthy0DYFTyGtwh2BApt/TiurWXVTT2pGR0fcd2UlkocKbcBkorIS5oiigKuSHbooYgZfBJCSj9Bne6tVL2EKmxAn6gyuzyAQ==" CorrelationBinding="" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+    <Request Method="GET" Guid="214eab9b-a23f-4965-8b14-f81f8dcefe37" Version="1.1" Url="http://localhost/" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="404" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <RequestPlugins>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.ResolveSecurityQuestion, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="ResolveSecurityQuestion" Description="">
+          <RuleParameters>
+            <RuleParameter Name="BEFORE" Value="False" />
+            <RuleParameter Name="AFTER" Value="True" />
+            <RuleParameter Name="ContextParamFrom" Value="SSO.SSO#csv.Questions" />
+            <RuleParameter Name="ContextParamTo" Value="Question" />
+          </RuleParameters>
+        </RequestPlugin>
+      </RequestPlugins>
+    </Request>
+    <Comment CommentText="Enter Q1 and click next" />
+    <Request Method="POST" Guid="cadea89f-e09a-4b11-a401-6c5ae8e41e07" Version="1.1" Url="http://eas.ehealthontario.ca/(S({{sessionID1}}))/KBA/KBAChallenge.aspx" ThinkTime="9" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="http://eas.ehealthontario.ca/(S({{sessionID1}}))/KBA/KBAChallenge.aspx" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractRegularExpression, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="Question" DisplayName="Extract Regular Expression" Description="Extract text from the response matching a regular expression and place it into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="RegularExpression" Value="(?&lt;=ctl00_EasContentPlaceHolder_lblQuestionDesc\&quot;&gt;).*(?=&lt;/span)" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="UseGroups" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam2.__EVENTTARGET" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; /&gt;&#xD;" />
+            <RuleParameter Name="Index" Value="3" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+      <FormPostHttpBody>
+        <FormPostParameter Name="__EVENTTARGET" Value="ctl00$EasContentPlaceHolder$btnNext" RecordedValue="ctl00$EasContentPlaceHolder$btnNext" CorrelationBinding="{{FormPostParam3.__EVENTTARGET}}" UrlEncode="True" />
+        <FormPostParameter Name="__EVENTARGUMENT" Value="{{$HIDDEN1.__EVENTARGUMENT}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="__LASTFOCUS" Value="{{$HIDDEN1.__LASTFOCUS}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="btnNextUniqueId" Value="{{$HIDDEN1.btnNextUniqueId}}" RecordedValue="ctl00$EasContentPlaceHolder$btnNext" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="__VIEWSTATE" Value="{{$HIDDEN1.__VIEWSTATE}}" RecordedValue="/wEPDwUKLTE3NTIxNTIzMA9kFgJmD2QWAgIDD2QWAgIDD2QWBAIBDw8WAh4HVmlzaWJsZWhkFgICAQ8PFgIeBFRleHRlZGQCAw9kFggCAQ8PFgIfAQUKUXVlc3Rpb24gMWRkAgMPDxYCHwEFBkFuc3dlcmRkAgUPDxYCHwEFIU1ha2UgYW5kIG1vZGVsIG9mIHlvdXIgZmlyc3QgY2FyP2RkAgkPD2QWAh4Hb25jbGljawVzamF2YXNjcmlwdDpjdGwwMF9FYXNDb250ZW50UGxhY2VIb2xkZXJfYnRuTmV4dC5kaXNhYmxlZD10cnVlO19fZG9Qb3N0QmFjaygnY3RsMDAkRWFzQ29udGVudFBsYWNlSG9sZGVyJGJ0bk5leHQnLCcnKWRkIRJpzLE8IXSciV5VxXRUqJ84yg4fOq2pGw7Y45z5YUM=" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="__EVENTVALIDATION" Value="{{$HIDDEN1.__EVENTVALIDATION}}" RecordedValue="/wEWAwLUsITvDAKMx6zfBQLo3/fhC+CGGY3zx/KowEqUhZ0bjPZb4cDK672O3jsiUFTy7OTb" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="ctl00$EasContentPlaceHolder$txtAnswer" Value="{{Question}}" RecordedValue="car1" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="hiddenText" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="214eab9b-a23f-4965-8b14-f81f8dcefe37" Version="1.1" Url="http://localhost/" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="404" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <RequestPlugins>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.ResolveSecurityQuestion, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="ResolveSecurityQuestion" Description="">
+          <RuleParameters>
+            <RuleParameter Name="BEFORE" Value="False" />
+            <RuleParameter Name="AFTER" Value="True" />
+            <RuleParameter Name="ContextParamFrom" Value="SSO.SSO#csv.Questions" />
+            <RuleParameter Name="ContextParamTo" Value="Question" />
+          </RuleParameters>
+        </RequestPlugin>
+      </RequestPlugins>
+    </Request>
+    <Comment CommentText="Enter Q2 and click Next" />
+    <Request Method="POST" Guid="3e4b9247-b88b-4ad3-8faf-a92588dc6089" Version="1.1" Url="http://eas.ehealthontario.ca/(S({{sessionID1}}))/KBA/KBAChallenge.aspx" ThinkTime="10" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="http://eas.ehealthontario.ca/(S({{sessionID1}}))/CR/ComputerRecognitionService.aspx" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="http://eas.ehealthontario.ca/(S({{sessionID1}}))/KBA/KBAChallenge.aspx" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam1.__EVENTTARGET" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="ame=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; val" />
+            <RuleParameter Name="Index" Value="9" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+      <FormPostHttpBody>
+        <FormPostParameter Name="__EVENTTARGET" Value="ctl00$EasContentPlaceHolder$btnNext" RecordedValue="ctl00$EasContentPlaceHolder$btnNext" CorrelationBinding="{{FormPostParam2.__EVENTTARGET}}" UrlEncode="True" />
+        <FormPostParameter Name="__EVENTARGUMENT" Value="{{$HIDDEN1.__EVENTARGUMENT}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="__LASTFOCUS" Value="{{$HIDDEN1.__LASTFOCUS}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="btnNextUniqueId" Value="{{$HIDDEN1.btnNextUniqueId}}" RecordedValue="ctl00$EasContentPlaceHolder$btnNext" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="__VIEWSTATE" Value="{{$HIDDEN1.__VIEWSTATE}}" RecordedValue="/wEPDwUKLTE3NTIxNTIzMA9kFgJmD2QWAgIDD2QWAgIDD2QWBAIBDw8WAh4HVmlzaWJsZWhkFgICAQ8PFgIeBFRleHRlZGQCAw9kFggCAQ8PFgIfAQUKUXVlc3Rpb24gMmRkAgMPDxYCHwEFBkFuc3dlcmRkAgUPDxYCHwEFR1doYXQgaXMgdGhlIGJpcnRoZGF5IG1vbnRoIGFuZCB5ZWFyIG9mIHRoZSBzaWJsaW5nIGNsb3Nlc3QgdG8geW91ciBhZ2U/ZGQCCQ8PZBYCHgdvbmNsaWNrBXNqYXZhc2NyaXB0OmN0bDAwX0Vhc0NvbnRlbnRQbGFjZUhvbGRlcl9idG5OZXh0LmRpc2FibGVkPXRydWU7X19kb1Bvc3RCYWNrKCdjdGwwMCRFYXNDb250ZW50UGxhY2VIb2xkZXIkYnRuTmV4dCcsJycpZGRxVqLeHt1diBi7twjbnotfEi1cDR/vQliGvzxe9O0nFw==" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="__EVENTVALIDATION" Value="{{$HIDDEN1.__EVENTVALIDATION}}" RecordedValue="/wEWAwKCwIGeDAKMx6zfBQLo3/fhC7Ir/fKNqutzwXumoR3hXYlFH/EUS+ZgSoouL8Ih335r" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="ctl00$EasContentPlaceHolder$txtAnswer" Value="{{Question}}" RecordedValue="age1" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="hiddenText" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Comment CommentText="Select checkbox to not recognize" />
+    <Request Method="POST" Guid="a8d5e681-55a9-45df-897d-295c67a0ee71" Version="1.1" Url="http://eas.ehealthontario.ca/(S({{sessionID1}}))/CR/ComputerRecognitionService.aspx" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://federation.ehealthontario.ca/OIF.EAS.CustAuthEngine/eas.jsp?ProviderId=https://federationbroker.ehealthontario.ca/fed/sp" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="http://eas.ehealthontario.ca/(S({{sessionID1}}))/CR/ComputerRecognitionService.aspx" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <FormPostHttpBody>
+        <FormPostParameter Name="CancelMessage" Value="{{$HIDDEN1.CancelMessage}}" RecordedValue="If you wish to access your requested service then press the Cancel button below, followed by the Continue button on the main page (Computer Recognition).   If you do not wish to access your requested service at this time then press the OK button below" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="OverrideCancel" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="__EVENTTARGET" Value="ctl00$EasContentPlaceHolder$btnContinue" RecordedValue="ctl00$EasContentPlaceHolder$btnContinue" CorrelationBinding="{{FormPostParam1.__EVENTTARGET}}" UrlEncode="True" />
+        <FormPostParameter Name="__EVENTARGUMENT" Value="{{$HIDDEN1.__EVENTARGUMENT}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="__VIEWSTATE" Value="{{$HIDDEN1.__VIEWSTATE}}" RecordedValue="/wEPDwUJOTc0MjgzNzY4D2QWAmYPZBYCAgMPZBYCAgMPZBYEAgEPDxYCHgdWaXNpYmxlaGRkAgMPZBYCAgMPD2QWAh4Hb25jbGljawWpAWphdmFzY3JpcHQ6Y3RsMDBfRWFzQ29udGVudFBsYWNlSG9sZGVyX2J0bkNvbnRpbnVlLmRpc2FibGVkPXRydWU7ZG9jdW1lbnQuZm9ybXNbMF0uT3ZlcnJpZGVDYW5jZWwudmFsdWU9J3RydWUnO19fZG9Qb3N0QmFjaygnY3RsMDAkRWFzQ29udGVudFBsYWNlSG9sZGVyJGJ0bkNvbnRpbnVlJywnJylkGAEFHl9fQ29udHJvbHNSZXF1aXJlUG9zdEJhY2tLZXlfXxYBBS9jdGwwMCRFYXNDb250ZW50UGxhY2VIb2xkZXIkY2hrTm90UmVjb2duaXplVGhpc40Y+sKZvb922va87EKcgXAQGWrynp3RlX/6ipLB2fqz" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="__EVENTVALIDATION" Value="{{$HIDDEN1.__EVENTVALIDATION}}" RecordedValue="/wEWAwLa6ojQAwLEyv/SBwK5nY6MA9pzxO3jsmsdKi48g6lIGZ/k+OyHKXPgS6bOfw/TnGmr" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="ctl00$EasContentPlaceHolder$chkNotRecognizeThis" Value="on" RecordedValue="on" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="POST" Guid="ac343b06-ccf0-4541-9845-9daa9eed118c" Version="1.1" Url="https://federationbroker.ehealthontario.ca/fed/sp/authnResponse20" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://federation.ehealthontario.ca/OIF.EAS.CustAuthEngine/eas.jsp?ProviderId=https://federationbroker.ehealthontario.ca/fed/sp" />
+        <Header Name="Cookie" Value="ONEID_IdP_Discovery_Selection=https://federation.ehealthontario.ca/fed/idp; JSESSIONID=V3nOxX0CGzm-x6qrKfvch0JaAyGyiIAZtG2whiPnCzmW5YSTTYl9!-159101479!NONE; ObSSOCookie=Gb1JBSWvVoiAXNZuYZk9fFHrW9OzwHAKUbYSFncRFQDwaUG7XQtmxbmMiGzrS%2BxY%2FDCtwtbXjtP%2F94JgeF7I8V%2BNYltqklay1FxzMY%2B9xB7xtdN8Lnwp7NyBBdPaZAJ9uLdfY3f7UmuatSd9rim1OiszD6zdIKhLGcMucJDgDhYLcNLhuyVLDaUBgJyr7Pt2cashvIeqnaQaI1XenuAmTAkGOVqreRV%2FE6n5ICJdGI04zdA3bu7O9SYIihcImubyZa%2BZV6c8MwsvAqQokT15JT0q9oOX6SXx0iPMUFleK86qmigxdozPgY7Nk1cejHGiCiJLAYy87UpJkRZfhfVldRD1oQBKZBvO80l6DsVCnFzl3BRsYNcv%2F45YqRpULOIIyThOn9gRug6bmWBQhaFuSXmjIUJOT9sPSJr00LNErKZrzN037TikciIGq9syf9W4aEDrM5DHkuWToraa5xEvmundYy0zrhy1u5SsZ8LWRBwSvWNkTAX2r7oVEvbmVMZe7e33H2XtYObZMvv9bru6Nfc73XzrQBgo0a6uKh2fojL21miuZNtngrFVt2mAUidmNErQiJkR2pNkCJei6Zg%2FcYSGebl7geiROiNkE6%2BeLnNonUIngVmjS%2BvH5wRdTBEds7vJGVvn86HKAxDrCMXaSwzclw%3D%3D; oracle.security.fed.authn.refid={{QueryStringParam1.refid}}; oracle.security.fed.authn.providerid=https://federationbroker.ehealthontario.ca/fed/sp; oracle.security.fed.authn.providerdescription=OIF Broker SP V2; ENGINE_ID=E8174AC9A6; AUTHN_MECH=oracle:fed:authentication:password-protected; UID=TATJANA.VARICAK10@ONEID.ON.CA; EasCookie=xEq9SJfyY-SCnLlEe5ciLRgW301dZEq39i55bDihVwM=|1506707709|636422901891556475|20vmh12tnidyaqjzcbojrnuo@636422901112955484_2|OIFBROKERSP|KBA|-5pgHeg_5oQh5hIF1V2ml-5WGDqLRScz1snSWNkOdGM=" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <FormPostHttpBody>
+        <FormPostParameter Name="SAMLResponse" Value="{{$HIDDEN1.SAMLResponse}}" RecordedValue="PHNhbWxwOlJlc3BvbnNlIHhtbG5zOnNhbWxwPSJ1cm46b2FzaXM6bmFtZXM6dGM6&#xD;&#xA;U0FNTDoyLjA6cHJvdG9jb2wiIERlc3RpbmF0aW9uPSJodHRwczovL2ZlZGVyYXRp&#xD;&#xA;b25icm9rZXIuZWhlYWx0aG9udGFyaW8uY2EvZmVkL3NwL2F1dGhuUmVzcG9uc2Uy&#xD;&#xA;MCIgSUQ9ImlkLWZlcUMtZlJNWC02NzhVVmhaWS1HYy0tZjAyTS0iIEluUmVzcG9u&#xD;&#xA;c2VUbz0iaWQtLTF6eWFpUVI0SmJENVBvVzF5RWUzcy1pbERVLSIgSXNzdWVJbnN0&#xD;&#xA;YW50PSIyMDE3LTA5LTI5VDEzOjE3OjA2WiIgVmVyc2lvbj0iMi4wIj48c2FtbDpJ&#xD;&#xA;c3N1ZXIgeG1sbnM6c2FtbD0idXJuOm9hc2lzOm5hbWVzOnRjOlNBTUw6Mi4wOmFz&#xD;&#xA;c2VydGlvbiIgRm9ybWF0PSJ1cm46b2FzaXM6bmFtZXM6dGM6U0FNTDoyLjA6bmFt&#xD;&#xA;ZWlkLWZvcm1hdDplbnRpdHkiPmh0dHBzOi8vZmVkZXJhdGlvbi5laGVhbHRob250&#xD;&#xA;YXJpby5jYS9mZWQvaWRwPC9zYW1sOklzc3Vlcj48ZHNpZzpTaWduYXR1cmUgeG1s&#xD;&#xA;bnM6ZHNpZz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC8wOS94bWxkc2lnIyI+PGRz&#xD;&#xA;aWc6U2lnbmVkSW5mbz48ZHNpZzpDYW5vbmljYWxpemF0aW9uTWV0aG9kIEFsZ29y&#xD;&#xA;aXRobT0iaHR0cDovL3d3dy53My5vcmcvMjAwMS8xMC94bWwtZXhjLWMxNG4jIi8+&#xD;&#xA;PGRzaWc6U2lnbmF0dXJlTWV0aG9kIEFsZ29yaXRobT0iaHR0cDovL3d3dy53My5v&#xD;&#xA;cmcvMjAwMC8wOS94bWxkc2lnI3JzYS1zaGExIi8+PGRzaWc6UmVmZXJlbmNlIFVS&#xD;&#xA;ST0iI2lkLWZlcUMtZlJNWC02NzhVVmhaWS1HYy0tZjAyTS0iPjxkc2lnOlRyYW5z&#xD;&#xA;Zm9ybXM+PGRzaWc6VHJhbnNmb3JtIEFsZ29yaXRobT0iaHR0cDovL3d3dy53My5v&#xD;&#xA;cmcvMjAwMC8wOS94bWxkc2lnI2VudmVsb3BlZC1zaWduYXR1cmUiLz48ZHNpZzpU&#xD;&#xA;cmFuc2Zvcm0gQWxnb3JpdGhtPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzEwL3ht&#xD;&#xA;bC1leGMtYzE0biMiLz48L2RzaWc6VHJhbnNmb3Jtcz48ZHNpZzpEaWdlc3RNZXRo&#xD;&#xA;b2QgQWxnb3JpdGhtPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwLzA5L3htbGRzaWcj&#xD;&#xA;c2hhMSIvPjxkc2lnOkRpZ2VzdFZhbHVlPjVYcVFmRkpjeEdlb2tFVVhSa29Zdm5y&#xD;&#xA;ZVZibz08L2RzaWc6RGlnZXN0VmFsdWU+PC9kc2lnOlJlZmVyZW5jZT48L2RzaWc6&#xD;&#xA;U2lnbmVkSW5mbz48ZHNpZzpTaWduYXR1cmVWYWx1ZT50VWtOOFEyNUszMHY1MnYz&#xD;&#xA;MVBSN25laWlEdVRLYWVWR2xmTk5ERFVRQTBFcWdNbVkxYTF1TjBzS0p0bUh1UXdW&#xD;&#xA;a29ORFNaeTg5b3dURHVEb2dJdDRpYkVpV2VRcGR3TTRIeExHMEpkU0E3WERwSFp6&#xD;&#xA;N3NDWVd4RUdLOHdrZ05KYWtHalN4dHorRGRRZGhITHM4UjhyaHM1OVBzQnFBcHBs&#xD;&#xA;a1hqYlN2bjhXKys5ZnR1U1hjY3hxcDh0bURVNFlmTXBuNU94c0h3VVNXa01Mc2RO&#xD;&#xA;T1krMTV2QVBvNDh1b1RGUE1BcDQwZkh3U3d5L0lnT2dOQTl5NHVQSzF0VUpsQnIw&#xD;&#xA;VXU2c1pEWk5zcVdtdGRTekl5ajBJRi9Ya2JlMCtxZUFnQUdzN081SEQrU2RJMHBm&#xD;&#xA;eWRSR00xN1NLK3BVMGNSSlBjdGdpRUZmS1h3VUpOblNQWHlyWHc9PTwvZHNpZzpT&#xD;&#xA;aWduYXR1cmVWYWx1ZT48ZHNpZzpLZXlJbmZvPjxkc2lnOlg1MDlEYXRhPjxkc2ln&#xD;&#xA;Olg1MDlDZXJ0aWZpY2F0ZT5NSUlHOHpDQ0JkdWdBd0lCQWdJRVJ2ckwrREFOQmdr&#xD;&#xA;cWhraUc5dzBCQVFVRkFEQ0JyekVUTUJFR0NnbVNKb21UOGl4a0FSa1dBM056YURF&#xD;&#xA;Yk1Ca0dDZ21TSm9tVDhpeGtBUmtXQzNOMVluTmpjbWxpWlhKek1SVXdFd1lEVlFR&#xD;&#xA;TEV3eFRVMGdnVTJWeWRtbGpaWE14RVRBUEJnTlZCQXNUQ0ZObFkzVnlhWFI1TVF3&#xD;&#xA;d0NnWURWUVFMRXdOUVMwa3hRekJCQmdOVkJBTVRPbE50WVhKMElGTjVjM1JsYlhN&#xD;&#xA;Z1ptOXlJRWhsWVd4MGFDQkJaMlZ1WTNrZ1VtOXZkQ0JEWlhKMGFXWnBZMkYwWlNC&#xD;&#xA;QmRYUm9iM0pwZEhrd0hoY05NVFl3TWpJMk1UZ3hOREEyV2hjTk1qRXdNakkyTVRn&#xD;&#xA;ME5EQTJXakNCa3pFVE1CRUdDZ21TSm9tVDhpeGtBUmtXQTNOemFERWJNQmtHQ2dt&#xD;&#xA;U0pvbVQ4aXhrQVJrV0MzTjFZbk5qY21saVpYSnpNUlV3RXdZRFZRUUxFd3hUVTBn&#xD;&#xA;Z1UyVnlkbWxqWlhNeEREQUtCZ05WQkFzVEEwOUpSakVSTUE4R0ExVUVDeE1JVTJW&#xD;&#xA;eWRtbGpaWE14SnpBbEJnTlZCQU1USG5OemFHOXBaakZoTURBd01TNWxhR1ZoYkhS&#xD;&#xA;b2IyNTBZWEpwYnk1allUQ0NBU0l3RFFZSktvWklodmNOQVFFQkJRQURnZ0VQQURD&#xD;&#xA;Q0FRb0NnZ0VCQU45bmphaHpjZjRUWi9TTEJ1b3FuUFFQelJJZGpSa1BTbmdCN0pZ&#xD;&#xA;TW9ENHdSVjg5MEh3akphZDdMMHBXMTJpQzJMWVJjakgzWlFBQVdXdk8ySUM3bE5R&#xD;&#xA;cXoxK3VRVkJOQjV4RjRFTmFQc05QYUxKMjFSMVp6d3hkTWFMOEcwWW94QTFKNXM0&#xD;&#xA;RUJUZWNTKzZUTENhd0R3c3RyOEVNOTlTc241M0l6cE0wNC83YllKYlo2NzRaMHFM&#xD;&#xA;eGdKd0pUUDdZM01Jc2tTVjI0LzhrcDAvQ2dZTWxtL29lOXUwbWVXR3ZyRk45ZElI&#xD;&#xA;d1ViWlZIUTJOTUxHZVJXQkNuYWFOVXQ1aGE2K0MwZ2d6SkRQYytyK1VLMEtreHVS&#xD;&#xA;WUovRktXdEEzWFVacU84NWVCWWI2bFpLSkIrdlZnOFJKY3crNmoxTW9KT3g3Qm1p&#xD;&#xA;WUVWclVNS0ZicGI0UncxOENBd0VBQWFPQ0F5OHdnZ01yTUFzR0ExVWREd1FFQXdJ&#xD;&#xA;Rm9EQWRCZ05WSFNVRUZqQVVCZ2dyQmdFRkJRY0RBUVlJS3dZQkJRVUhBd0l3Z2N3&#xD;&#xA;R0NDc0dBUVVGQndFQkJJRy9NSUc4TUlHNUJnZ3JCZ0VGQlFjd0FvYUJyR3hrWVhB&#xD;&#xA;Nkx5OWpjbXd1YzNOb1lTNWpZUzlqYmoxVGJXRnlkQ1V5TUZONWMzUmxiWE1sTWpC&#xD;&#xA;bWIzSWxNakJJWldGc2RHZ2xNakJCWjJWdVkza2xNakJTYjI5MEpUSXdRMlZ5ZEds&#xD;&#xA;bWFXTmhkR1VsTWpCQmRYUm9iM0pwZEhrc2IzVTlVRXRKTEc5MVBWTmxZM1Z5YVhS&#xD;&#xA;NUxHOTFQVk5UU0NVeU1GTmxjblpwWTJWekxHUmpQWE4xWW5OamNtbGlaWEp6TEdS&#xD;&#xA;alBYTnphRDlqWVVObGNuUnBabWxqWVhSbFAySmhjMlV3Z2dHWkJnTlZIUjhFZ2dH&#xD;&#xA;UU1JSUJqRENCeXFDQng2Q0J4S1NCd1RDQnZqRVRNQkVHQ2dtU0pvbVQ4aXhrQVJr&#xD;&#xA;V0EzTnphREViTUJrR0NnbVNKb21UOGl4a0FSa1dDM04xWW5OamNtbGlaWEp6TVJV&#xD;&#xA;d0V3WURWUVFMRXd4VFUwZ2dVMlZ5ZG1salpYTXhFVEFQQmdOVkJBc1RDRk5sWTNW&#xD;&#xA;eWFYUjVNUXd3Q2dZRFZRUUxFd05RUzBreFF6QkJCZ05WQkFNVE9sTnRZWEowSUZO&#xD;&#xA;NWMzUmxiWE1nWm05eUlFaGxZV3gwYUNCQloyVnVZM2tnVW05dmRDQkRaWEowYVda&#xD;&#xA;cFkyRjBaU0JCZFhSb2IzSnBkSGt4RFRBTEJnTlZCQU1UQkVOU1RESXdnYnlnZ2Jt&#xD;&#xA;Z2diYUdnYk5zWkdGd09pOHZZM0pzTG5OemFHRXVZMkV2WTI0OVUyMWhjblFsTWpC&#xD;&#xA;VGVYTjBaVzF6SlRJd1ptOXlKVEl3U0dWaGJIUm9KVEl3UVdkbGJtTjVKVEl3VW05&#xD;&#xA;dmRDVXlNRU5sY25ScFptbGpZWFJsSlRJd1FYVjBhRzl5YVhSNUxHOTFQVkJMU1N4&#xD;&#xA;dmRUMVRaV04xY21sMGVTeHZkVDFUVTBnbE1qQlRaWEoyYVdObGN5eGtZejF6ZFdK&#xD;&#xA;elkzSnBZbVZ5Y3l4a1l6MXpjMmcvWTJWeWRHbG1hV05oZEdWU1pYWnZZMkYwYVc5&#xD;&#xA;dVRHbHpkREFyQmdOVkhSQUVKREFpZ0E4eU1ERTJNREl5TmpFNE1UUXdObHFCRHpJ&#xD;&#xA;d01Ua3dPREk0TVRVME5EQTJXakFmQmdOVkhTTUVHREFXZ0JUNm5CcG42WDhVRWF5&#xD;&#xA;aDRQdkM1Z0xROWxIUUJqQWRCZ05WSFE0RUZnUVVqekdJc05wMG1KUHo4cEpWbHc5&#xD;&#xA;Q0t0YmNBWnN3Q1FZRFZSMFRCQUl3QURBWkJna3Foa2lHOW4wSFFRQUVEREFLR3dS&#xD;&#xA;V09DNHhBd0lEcURBTkJna3Foa2lHOXcwQkFRVUZBQU9DQVFFQW8zQnpEeGxiYWsr&#xD;&#xA;Rnk3bHNJMlloU3NUUGZnQ2ExUG9HRGhRYVAxN3FjNU0rN0tTL0I1OG0rS0NOTG9y&#xD;&#xA;K3V1R1oyWmdWcjI5NldMc1h6RWFjK1MxZWpueWM0QUxlejNldFp4K1g4VXY2bktI&#xD;&#xA;a1dvSmRUSUM3KzF0dENnOTVzcFlBVlFVU2ZrakRlRWY0Ym9Udld0UTBlMkcrOGRh&#xD;&#xA;RFBZK0daWWJjRkR5YnZvQUJzRk9pMnBHSERYanRsWHZlbE82L3dQSXVSVCtlaW5x&#xD;&#xA;aFpyUXcrL0F0V1VhMWljdEhtcnRhZUFmK24wcHozK2RxN2hOUGsvRVhpQ2E1Mnds&#xD;&#xA;R2hpUUw4Smx4Y2R1SFZ0SE04aGFDQXFFb1MwOXhERDdwOCtuOXRUYnd0eW9XcFRz&#xD;&#xA;WlJzU2FqVnREekx4TG1wRzlDN0VwejB1MXRaaVlTL05lMWpXWmlpbGxVZz09PC9k&#xD;&#xA;c2lnOlg1MDlDZXJ0aWZpY2F0ZT48L2RzaWc6WDUwOURhdGE+PC9kc2lnOktleUlu&#xD;&#xA;Zm8+PC9kc2lnOlNpZ25hdHVyZT48c2FtbHA6U3RhdHVzPjxzYW1scDpTdGF0dXND&#xD;&#xA;b2RlIFZhbHVlPSJ1cm46b2FzaXM6bmFtZXM6dGM6U0FNTDoyLjA6c3RhdHVzOlN1&#xD;&#xA;Y2Nlc3MiLz48L3NhbWxwOlN0YXR1cz48c2FtbDpFbmNyeXB0ZWRBc3NlcnRpb24g&#xD;&#xA;eG1sbnM6c2FtbD0idXJuOm9hc2lzOm5hbWVzOnRjOlNBTUw6Mi4wOmFzc2VydGlv&#xD;&#xA;biI+PHhlbmM6RW5jcnlwdGVkRGF0YSB4bWxuczp4ZW5jPSJodHRwOi8vd3d3Lncz&#xD;&#xA;Lm9yZy8yMDAxLzA0L3htbGVuYyMiIElkPSJpZC1DTnktVzB3OUNmdzNhYXA1QmFZ&#xD;&#xA;SkVrYS1wWHctIiBUeXBlPSJodHRwOi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGVu&#xD;&#xA;YyNFbGVtZW50Ij48eGVuYzpFbmNyeXB0aW9uTWV0aG9kIEFsZ29yaXRobT0iaHR0&#xD;&#xA;cDovL3d3dy53My5vcmcvMjAwMS8wNC94bWxlbmMjYWVzMTI4LWNiYyIvPjxLZXlJ&#xD;&#xA;bmZvIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwLzA5L3htbGRzaWcjIiB4&#xD;&#xA;bWxuczpkc2lnPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwLzA5L3htbGRzaWcjIj48&#xD;&#xA;ZHNpZzpSZXRyaWV2YWxNZXRob2QgVHlwZT0iaHR0cDovL3d3dy53My5vcmcvMjAw&#xD;&#xA;MS8wNC94bWxlbmMjRW5jcnlwdGVkS2V5IiBVUkk9IiNpZC1Eazg5YUFXdDlEQWIw&#xD;&#xA;RS1IeXFkd3NObjVJOFUtIi8+PC9LZXlJbmZvPjx4ZW5jOkNpcGhlckRhdGE+PHhl&#xD;&#xA;bmM6Q2lwaGVyVmFsdWU+anJJejhIZTFOcnloelhVeUliVG5Cb3FDMWJ2K2FyU3NC&#xD;&#xA;K2xZQlYvcStsVzdxdDR1eDVXTVc0ZTQzRGY1RDBxaEJ3V3lVWTViaWVqRXYza3VT&#xD;&#xA;TXZydlRQclVob2xmSHN0U1pqWUFZM3JhUmRjM0RCOFUxUXJiaWh5RVVmcWVXa0JI&#xD;&#xA;aEw2Z3hjaC9IWHpVZCthUm1WK2pnaGR4azB3OVBGWUQ4NGt4S3FFWDJDNzJnUy9W&#xD;&#xA;YU1Nc2FvQ1ZQR2kzS3hRVis5azZUMDU4TGlCa1JyQVBWNDk5VjdBWG9XU1BpaXl0&#xD;&#xA;ZGhxcWZ1YTZNL2MzRHl0RnBRZTlLL254UkVjakVKSGc3Zk1CQU1IOHo5dDlBVDBy&#xD;&#xA;M3NmMlJVSHUxMWJyVUNOdmFRWDBPMkJCRkVCbDI3bGpTYnhvQUJjVkVwWmpSL3Ux&#xD;&#xA;YnNuOE9zMFVxbStHYjR4UXdWTmdZWFJkQ3ZXdHdQdmZEdVQvbEpMWkFkdWlkS1Rp&#xD;&#xA;UVNzdGhOeXI2dTM5Z3BxNW92YWtHTDNaYklvQklGUk92d3JKV1paSmx0RmUrSFp4&#xD;&#xA;bVF2VFo2RGwvYmJ4N2svcGVTVzJEaVFQSGNaVjdMNlFZTFEvSnBRdVFyWHFLaVhK&#xD;&#xA;MzhpeCtJSEhBVEJrV1RmU0xXQTUvS1hVLzgwQk94L2E2QTF4akpvMEZrdUpFU2lW&#xD;&#xA;S2VzdUJNUHQyd0psdVhwaXRMejFxZzByQ2plNHFvVlhUamtYZld1RWJIS1JJL2or&#xD;&#xA;K2xtcHROYzROTlJCNlhKOUl0VUU5NVFnWTNoVU1Odi9UUHFVSHNYeHB5ZlpnSUhr&#xD;&#xA;RVhKUnBCOXdrTFNiTHg1RjViNlhSQlBpb2JCUElYc01QOVhnenR5cW1WcUd1ZjZl&#xD;&#xA;RDJUVUlINFRMUkxjb2lqcC9ORXIvTG51R25CdWRpemRqNmFaN3c2aDFwMUNVRnN3&#xD;&#xA;cStEV01EbTVZNFRJMS9FYmlKK2RZQmpjTGkwR25TWjlod0RLMzlOUGlVN1JQTFMv&#xD;&#xA;bzhVTHU4YXkxNjF5ZHNHSHJOOU5xZ2Y0cTRDQjVNNUR1SjlEM3BwMy9aOVcrbFhB&#xD;&#xA;VHN5K0VOUEpYZG5rbnlFV05xRkgrdTJzMVRDZGVZUlBncGlRRFJsVHZjbFl0UUU0&#xD;&#xA;SWtOSTZlcGZjVmFFMmd6dFJhWXd2VlY5dUovSnFrOXZibHRXMGlOOG5qNUlUUUVG&#xD;&#xA;aTlmK0ZMajFQcXpTS0RLZDFjajduZk91MkhxdmVZZzNPNXY1SE0xeURrN3dDRXdk&#xD;&#xA;aGp2S1I2eWJtTWF4QUJEa2pwNU9uREFheXNiRFdVUCtnTHB4bUh1K25FR3ppZ2Zn&#xD;&#xA;NGxRdTZteTlQL0xnQkRvVmlYZU5XTk1sVE95ZCtLbUFDSm9XK0l0UnBXYmhramRS&#xD;&#xA;VmhqSmpKSi9FSmVMWG1pcWRnQ0xWVGROdmNUMTFmNGdNNjdyNmpiVnAvM096VHlT&#xD;&#xA;QW9wdEszaUtZdjJnMVhRUzljTUd5U2c3eC9Fc0RCUkhEQk1jZVJDU2tIQit1bDZt&#xD;&#xA;clVra3ZiUTF1UnFCSExrbXBYQ0tsSlRSYm8yc3doQ1h1UDdjaHpUSHpwZ2lxVnRn&#xD;&#xA;WVhjRlNxYUpQOEtNcWNZMit1N2kvS3pYY3BkRjlSNy91cmk4QzA4a0tNL0U2d2Ro&#xD;&#xA;Y05JNDd5a3lSZDZ6TkZwdm1SZXBpVzg3T3o5TEMyZDllQ0ovUkw0Ukh6TmZzVnFx&#xD;&#xA;Q2RNUU0vNTd0VzNabEFHUm1YK01TOFcxUjlJeWVyUGFJRUk2L0pLS0FLeS9YK1FC&#xD;&#xA;c3JZd05MYjB3ZjE1dzhDZm1EM0Y3akF3VjhIRHhTOGs0TXhoMTZUUWFaN3lRSTM4&#xD;&#xA;ZVFtUUtCWGl0ZHBRdUFmZzZRK1VicGcrS2VuSzREQUhzZzBqcTJySjJ4UTlNVk5O&#xD;&#xA;dG9TUzBRSC9OQnJMMHc3eWQrc3FrUzBuSTA5blFQS2YydnZwQ3l2VXl2bVBqc2k0&#xD;&#xA;Qkp2aHF0SDdxRHlZN0VJaHVOcDE1N2FucDA5eXhxcE5mdmhwZjdTZkM1ZjRGVk5p&#xD;&#xA;cTRqS3htTW03dWF4Rko4K2s2SVRxbTgya1hrMWtPNHFiQWNkcHA0bnhyRTc2eHI2&#xD;&#xA;OExRRW9xMVhZMzVGeDYvOGhUZXVrMFdpYWswQXBHeWdndE4xTkJuMjBaZWtzcnFM&#xD;&#xA;TTkxMFpQNTlNaHp4cnR3MzN2blRzNWdvemF0SEdkME9OOWJlVUJaWmpxdEtLdGI4&#xD;&#xA;QnpFNDhtUUtXeGdkZ3Z5VFJqeXJyV1E1ODFFS0F6RUVpS2I2Q0FqUlJEYUdKakVD&#xD;&#xA;NmV3bFg4ZDNBTmxaMmhENHYwQzhMMkZPbUxMYkxRT3RkWjdYL1Z0MlcrQlNHN0sz&#xD;&#xA;Tzd5OStzbWhzUDNMWkM3YzZWN1JqaHI0OC9IUDI2ZzIrbVFEYWYrcitFSnloU1lV&#xD;&#xA;ckY0S1RTN0Z5OWdpWU90cFp4aFlZMWJzcTNqNml6SWlDQXZsQ0lYMzZCRXlZTkR3&#xD;&#xA;TDYvL1RzdURzazRxWTVDdHQ2ekVudE5iUi94RmFGVUhmUW85cUpjR3FGcWtqeUdi&#xD;&#xA;OXMrTTY1c2EwVFR4QzVLS0JOQnFLRnJndnBuUE9MU0VPUGhkRk4zUXh3TkFiRzRD&#xD;&#xA;RWNwdXFQV0tMS2Z3M3NHQlV1QzRNY2l2VG1zMjBYSWdqSzVQVStJTUZhZEIxajN2&#xD;&#xA;OFJqUmNvRWg1aUlvOGNvNGFzZ0FNSHVab0dtVVNxUHhMWkNFbFYrM1ZxajZTc0p5&#xD;&#xA;SmZ0OXpWNmtLbXZVNkpmbm9aRU1zcGxZVzc5WEp3OENuYy9IMmtSV2wwdGc4L3R2&#xD;&#xA;eHh3TFZUdWJFQW9BNXZuK1lEeEg0Z1VPOTF4YWlhOWdGSTJrTk9rcDBqZU1Va1U5&#xD;&#xA;a1ZNVEtVVnZna3ZrSnNKV0c1R1pTK3NQNmJnNDRlQVhrUCtEQS9XeUsyVm9acmt4&#xD;&#xA;SzNYbHZPeVd3cFpYMUZkVkFzWWcxcXBsc2VKZm9xWkZUOXg0ckN3dDNKbkhTeVVQ&#xD;&#xA;YWVTUUgvbmJDZkRONXE1a3hhaFl6Q1hkVXMvREtOclNtRXV3TUt6bUIzVTlZRTZ1&#xD;&#xA;VU1idzM1aFZObnlHcFFWVGZoZUtQeGVOckQrWDhlaGhzUUR3U2hWWUlpZ2RjejFG&#xD;&#xA;T1NQVVRuTVBtcE5LWms5WG9naXg0U2t4dkNkUVZEWkVBMjl5RHZkcW5zMWFGOG5l&#xD;&#xA;cjdWSWdUakhZQU5jNHpGLy82RE5jeEoxR2VzdkRUdGpSNTEvUjdvZ0lOc3VoMXhR&#xD;&#xA;U2ZYZzJ2YWxGZmt0eEVwWDdURFBHTXIweE5KSlhLRndUTHFqZ0YyTzBJTWdRU2or&#xD;&#xA;MmlCUk4xZFRxekxNc042akVrR1BDbzVIWTJibThUdHFxb3ExMEE5cUlYaEJ0ZXVy&#xD;&#xA;anBqR0Z0a2lIc01vZjJpRUFIeVFCMjJMVW1aQ29yUUJ5bVNSdXhSZWUvZlFubXM5&#xD;&#xA;MnRpSm5ZNTllS3RMUG1PYUNpQVF2RjZUdXhzYnpsMC9qL3l3SXVXV25EWnQ5L0dD&#xD;&#xA;OVNONnQrTlkrYmFMZm1IQ1doRVF3b05qNnAzaHZvbjltdUtTb0xtakgwTEFrYVNi&#xD;&#xA;eG4zaW45YUxQNGhzcjAwMmJORW1WZC9PVnhZbzdOY3ppNmRSTkZOa3V0MTdjT2xh&#xD;&#xA;RkJBckg3V3VvRWhFMjBQVVNidllTYkhkZnRXZ20xSE1CTEZONGZ5cnZwcVFTaVdm&#xD;&#xA;dHZGL2szTlkvNm5VMmFRNmFmeXFsbkR0U3RlMVJnd3plSVVGV0pVcTFqU00vU0ZS&#xD;&#xA;S0l3cVhrU2xyY2xBT1ZhNnR4QkVuL2F5c2hVLzRyN1pqTmM5eWcra2VjMWFwaGVU&#xD;&#xA;b3BJRTZGTlpxSWF1cFY5enJSV01rRnZUZ0JzejFSM2t6c0ZZamtuQ1RsYmtCenU3&#xD;&#xA;L0hncGJHcThJZUVTUGZ4NkZvbkMzQURuSUJiMG9JWURKK2N2bnVYRTJ5c0Z6Sy9Q&#xD;&#xA;OEQxcU5vSTdQQ3hoZ1RuOE1DQUJTakhBSW9Bdlg1M3U2MDZiQm5KSm0yL0dNM2x6&#xD;&#xA;OU4xbU9ob1pBQTNPbmg3S0lQeHFCRjlkSFRadzBxS0xlSUhLbTA0QTZKWDZyaENS&#xD;&#xA;bWdXcXVLOE1hMWZPamtXSG5NcnJYZEVIODlYSTdqemlMcmFpbE4vb0JXMVZRNkhF&#xD;&#xA;bjN6QTU5UU5TeHRNRmdwNW9sdTlLRE9Vb1NWL2JiRW5WcE9zTWtxMGpITVcvZ01M&#xD;&#xA;b1ZDOTNZVW9HOUwxNFMyWEJUZy80OVF2K0d6Uzl6c0t0dGRHbWpZL25CUFVWNE5k&#xD;&#xA;ME1IdFRkaFNwUW5UNCtCL29QL1htdUFaUkp5SEVjaUlLTG5SNlYrMTZ6R2QzcWtG&#xD;&#xA;QXJqdkIyNDR4dWRTa1ArU3NBMU1URkJQVUF4K3BuSERld1lvNDlGdXpuYWVNM3ho&#xD;&#xA;ZWtlUjhtZE1QL3lWeTZob2U5ZUpoaDczVS9iQVk0a0cxMnJqanczWlY5ejJmRjhK&#xD;&#xA;Y3ZEeUFBUnhkTWZFWStLK256QXJWNkFSM0RhcG1MbmEwWE4zV0E5bFlmTXhsOHhG&#xD;&#xA;NjNuZUFMT1JEcnVCTkNZU2haaFVoV2ZWcTJPUC94UlFIUTVkVEV1WU9FNWFsNjhs&#xD;&#xA;U3d5Z2xxSzF4dEVWM3JhWlBPVjFmejlmL2g0RlJxRFRieTZWOC9oV0E1d0lTQ3FM&#xD;&#xA;cE9rS2RlMEZoWWxxVDlVVWVXdnNyVm5CcmlLci8xbzhhaC9tTjUyajBkQVJoMnlV&#xD;&#xA;TFVTQVJFYncxZzIwTWFySWszTjBZRDlac2FEZHRpbCswWldXcDdWRHBzK1pRQkkw&#xD;&#xA;Z0JoeS9pb0QvRWpkUmFhbFJRSmRpSXF4UnpBajZTZ2R2QWNZNDZZTDUrZ3Q2QmNR&#xD;&#xA;dGt3K3REaUw5cFdjLzAwWUxOZy9JdmY1WW5FRmJrMktZa1QyM1JuYlVpYXdRcFNP&#xD;&#xA;VS90ZVZpUXBmTjJGV2RFUGNqWlVLOFREam4vVHJXN2V1NFlyOU1nR1ErcXUxK2dq&#xD;&#xA;Y3pMbGloRkNHQW5NT3BVVVdwOXg3QlpxSmdoSStuT0RnbjVML05kZWU2azkvVWJL&#xD;&#xA;eEVVditwdVlObUs4WTh4eTFvSXptUXJsZjFRQkpjMkl1V2tiVTV2U2hQYnJJbGdo&#xD;&#xA;b0hleDY1SFNQYVBRdE9RK0Q4Z3g2aC9xekZUaXNoZGJpQnlyQzdDS1JnUkRqY015&#xD;&#xA;Y2h5dHpPOFRoTnRXWXN0SzMzRFNFREJsUmFQeExLelNxZlBzS01KVGJvSTRPbHR1&#xD;&#xA;RTF2eUcrSHNGQnJHa2x0RHlKL09WSGw1UUVYZjlHbzdFc1Q5ZWFBQU16VjhGL2c1&#xD;&#xA;YlpyaXB3U0VtUElaWGZ5TGVUNjNLOGpZTU53Y0lOYXUwRjA2RUVyV0FkTDV2aU5v&#xD;&#xA;Y24zY1N3MjhhVnJNeVZRQXJhRVlWQTRJUVhCT2FicVlBQ3p6V0E1S2xDeUpvd1Ft&#xD;&#xA;K1lEMkZjemN2MG1uRFM0N2pnMFZWV2EwMG8rS1VNN1ZEeHozR3dBY2RDbTdmY2hR&#xD;&#xA;bWlHMzhDa2NvTDB5M1pZSnlPU0JnWTd4eCtXZEdzV1p2RmxMc2s5TktGY1dVTS9h&#xD;&#xA;M0lrQ2hNV245cEZhbjNvNFhjRmo4YXNIZS9XMnlRNWhyazdNVElkeFJDOWhmQWxX&#xD;&#xA;RWk0bGtFZi9yT3hMbE42bXNYYTZWZXhpQm5kUkZJVktWaFNGMXJJU1Z0OThQZm9X&#xD;&#xA;TVN1OGsvRFljazh2ZEc3em5rOFRFUnU1ZSt6elpreGx2Zzg2ODJWdFh5SjJYciti&#xD;&#xA;T1ZieHUyejdEaTdRTFlmSG96VzZReTJzTlN3Wml5cGpYN2RjRzFVODBQdDI2LzUz&#xD;&#xA;VWVUZlRPNTJXN1VaS2VDcHNxbkttT3pGNVQxdDhnUnJGaDVJKzBZbUhqSGplSndU&#xD;&#xA;YjhDWnJYaVhJYkk2b0ZkSlg2ZXh5Y2x6SWFXZ0RrakwyUFdUc3V6OG5SMjZjeWRl&#xD;&#xA;cjRnU09SUGtXZmhHeWZEaFF3d3J6NE5MTGFrNE4zVEoyK21ITE5nZmxHdC9sTmdV&#xD;&#xA;cWlRWldWZW5IdzFZM1B0dXIyQXB0RjYxczRVQjZpSTMxODJNWW9TZTFZMUJtZkh2&#xD;&#xA;RUp1SjJGZ29tajNlYWVMc0JMY3VRVjdSNmZLVEwwTEdUSERSQ1FDaEYyMDU1YU5y&#xD;&#xA;Qk5CZldHeWZjOG1hRFJFTTZDVXNQMVRVV0lDM2lLWlpuTUpEZHBGZ0cxQ0pvVmU1&#xD;&#xA;T3FVdUxWM2ExSGVqd3A3UGlLbVoyRDNzNFE2QWNMOUdNd3lMN0hROVE4VUtQMHE4&#xD;&#xA;UDRLWlNNemZrVmhBNmpxdVNuZm44djBYcFkwVUJWdzZQWXBucnpkU3lPUlgxMjhi&#xD;&#xA;c3llSWtoUW9FVDNMVDE4RGVOMDVlNm5ZSTFKNnpDLzZBM0NGVmZLdGNEZUtoMW12&#xD;&#xA;MzBRUXlyRmlvVWx5cGtRMnlnUU1hS3luSHV6bUVoeWJWSlFFTDc3UmQ2bTMyYWxW&#xD;&#xA;dHRibjVLQkIrbnFML240MWtWRURvRDhtaUQ3NmNOUHAvNllibTNTd2JTK3NQeGJW&#xD;&#xA;WERoNng5L1JiWVZmZ2VlK0RxaUZWK25jVnZJSlpuVSt6R2o5UHN6UVJ0dUdST2p5&#xD;&#xA;N2ZGakdZS0hxdUZZdjQ2akNRQVlLUjRWTDNuZFh4TlZGRS9vcmdwUSsvMUlDZkhN&#xD;&#xA;cXljalBTZ2h3TSsvK0w4YkhCM2d3UFJXMXhUaWN1MkVtN2RkOTEyL1AvZkNHTDQv&#xD;&#xA;QVpweE5MTlVreW5uRTZOS0xFUHgzN1ZiTW5GZVpXcmNFSXpWdUdya1RhQkNKd1No&#xD;&#xA;SjQwTmJnMUVUZDk3RmdlWStHL1R2bXZlSzFUNnBMUEpwQWVpN0pKc0JUL0VOY0d6&#xD;&#xA;OW1HSEZzN1lyeWlnK29xV3VxcWNjUlRYc3c3SEZMb3N0SFZtcmNKVW13Zm42VERT&#xD;&#xA;cUM0c090QmNlQ3NXRGNlckFPbzI5c2o1VWV5M2J1WDZWVmVMd2U1MDRLQjhsTUhm&#xD;&#xA;ZTEvK3c0NGtvSTZMQjZaN201Wi9zRWtEdHdLdWdmNGlqQmVlVUxHZy9sdWNOdXdW&#xD;&#xA;ZWNjWGtYOURRb3pRQnNDbE9FS2FBT1hiSDBaWUNxdnFyNXprNzIrd0NHWkhtVERv&#xD;&#xA;cURNWm1MNkhFMWFqOUZvK3doM0JjVUtZMUpabnJlWitKb21ITWJGelc4MEZaMXR2&#xD;&#xA;NXZWRkxSVmNCaEx0UGlrRkFxQlFWelJ3citmZG1JNG9JUlRwNHpDcG13ZkNweVd5&#xD;&#xA;cW9vUWxsZ24vS1EyU2lvUExGYXdSS1ZjQ0hFUFdlbGpKbzVwNjRuNHJOUGpEKy9u&#xD;&#xA;ME5nMGYvYlV1ZkxOK1F5dkRLN2RSOEhlVWw4MG5pUmVMUWxTL0p5WHFDNTRaTlQ5&#xD;&#xA;cStkcFU3VjNvaTZQL2dWTFFNa2d4T0hzM1MrN1d3SmgwZUh2alErMGV5MjVBeDZy&#xD;&#xA;emp2RkR5SXJvT05rem9jS0EvS0oxMU5aUTVBSDNoVzRMZnV6bzJBQkVidTBraXM5&#xD;&#xA;RlVUR0xRUWFiUFkyZGRJSUFWRkxtR0JPVkJ2T0orYStidWxtN05EMnZ3aEgrMU5U&#xD;&#xA;QWwxVW84ZUxxU3VZNlM2b0FuTzFURE1VWUI2RzVJaFROZFJ3bStXQVZvaU4rNGJC&#xD;&#xA;bExtMFBtTW5SQXZsbHg4OWRVUXRocVluQzdiT1NQNEVMSlQ1d3pycnFuUDd1ejlh&#xD;&#xA;WVZ1eEM2bng3d2l1T2VIVHdMbkc3dXNWTEo3bERxUzYrVkx2WXc5blhQTUpDc3hm&#xD;&#xA;bzNQYTh3Nm5SMDUrd3hQbWh0VDJYTnNaTC8vYUFadk82NWsyVHhlYzRkcGwzSlU2&#xD;&#xA;RWhhY0JxTUI2R3R1R0lWdTY5WWFXNHpSY1IzWnNPR3dLbzdVUnBuUjdxMW9MSHdS&#xD;&#xA;MExxaDYxRVRQZXdPRjl6N0RuQTVFeUtBTkcxVWoyWkZ0eVdsOU1nVkl2alpVaDZK&#xD;&#xA;d01YaXAzSENiQTBvOVEwdkUrZFdIS2h5aHJFR205emppTHVPSVdQd0ZQNWxVKzRI&#xD;&#xA;UWVxVENnb2k4UWI4NW5lZ3dFTTFSNmtodnhPK0x2N2ZRbjNPblhKelEzSkRmcTU5&#xD;&#xA;Z3hjeXZ2Z2dUUWUxSE5mYXJUWVRET2RDb3lVcGZMZi9nelZZUXIvaFdnUHlrSVFh&#xD;&#xA;N3ZwODR6RUpNYWZla0MvWitZK1djY3Vya09NbmhIOTdINkF4a0RXY0xBT0dBanBP&#xD;&#xA;UHNKYmo4ZmoxS3Vtdi93N2F4dnR4amdvYVpsQ0R1ZVRieXBMeXlDanZidmQxNUZk&#xD;&#xA;YWNOdlErRkttZ1doaENjRitXZmx0TU1Ib3JXMVk1WHJ5a2hMZmh6Z1NzSEFPK3p6&#xD;&#xA;UUJwUEw2Q1B2ZjZTYkEwRTlQR29lUW4wQldmSlBMMkZuMlBucXZDMmRROW9LRXVi&#xD;&#xA;TEZSTmNONFJtTTlqZktSaE9SZk45SVQxUzdMdkRrTy8rRStacHc2TFhQN2pIL0ZM&#xD;&#xA;emFWOGFBTzZBbnhBS2p4aW5aVmpjSmxnaHkveUxZNTZiT3c0dDFOYVVrRnNabFFX&#xD;&#xA;cDh4bytMRDkrYWNOelhHbVdISlhZN3VBUks1U3F3ZjJ5NW1raWlweWVFUXVDdzZF&#xD;&#xA;VXVVTHRRUGtKZnMvZDFnVU45TTVqdUUvOFJxZGh1WG1Oa0FOKytoZFZ5QUlPbVV4&#xD;&#xA;NE9IbWNKb1FheUNRRVJ1U3RCYzcwYURKNGtFS0UzNkdnbUhkMTJIRTBtZHFQaDZI&#xD;&#xA;cEhuWi9rVWhXOGx5WUxvYmQyR2RVeVY4cXQ0dnZzM1YxNzkzcGNBdWhzVUY0ZUZI&#xD;&#xA;emtXSkFpZHBtc2FEcWNLczJOdnhENkdMUlh1UEdudXhFOTdGaVRvVHMvWjhFaFZz&#xD;&#xA;Z0t6UWVRUUZ4RWExZXJPU3VQb1lqOE9pU2JXbENFdCtVYXdoMUFJeTIwNzI3eVFX&#xD;&#xA;bjRpL3ZzNC8reWNpYU1BUnh2dmIxd1VNa1pOd2YyTzlTS25jWGNncG5VNHhaNVpj&#xD;&#xA;TWN0eHU0NmxFNWpuR0UydnM4YWtoWlZoT2doRTZTZjFjckFUck5hd1dmU3VrVXoy&#xD;&#xA;aE9OU3NCNGVhbEgzT2M5UFNReGo3eUFFRzB2RGJPZ3E0RGpiaGJiMHNNbDdhNGd3&#xD;&#xA;R1h0aHZPcEtLeXFPRHY4aldrMVBxdG1sVGUxSUs0NDZRbHhwcnExWmdqUWxNZEU5&#xD;&#xA;bHJoNnlnVFFNQ3BWNmtBL0I2RlFkdzFHL2VjTHNyVkkvWTNXZ0EwcTNiMHJOazIr&#xD;&#xA;b292RmU0Y3UvMUZZZjhLK2JzSnpQNG9CdlJSbFlGQS9QanR0S2s1WFE0YUVhT21i&#xD;&#xA;dExUUDVodnRsSis5S3U3WEtxTElzbjZ2TWVielVHb2NWQ2xpRUxmQjBvZUY1SkZv&#xD;&#xA;MXNwbDJNRThlYUVaMWhpYUJIMEJXWGNVbzFXR2h1Tm1ZaEkyaFBhMjBWNHdUanh5&#xD;&#xA;Nm9lY25yYjA3T0xxbWlWVUdOWnV0RGpkYkxZM0NxRkczblFxSG1GblhuUkd2Q096&#xD;&#xA;M0U0aHNzV1pacFRaUGlMb0RLSzVETzF5TWpVbmdoTlpHYUhYZkgwdWt5YTlrUC83&#xD;&#xA;TDJRckpjbTJ2amRjNWEyTUgwUm5oazh0T3dqaEt3WTZBVmQrRDNrekJZYlhxYm5I&#xD;&#xA;NC9aN1lkT1hBYUgvVE9nVFFJNXRXT01samFrSHRmZDgrV0xHWTQ1SVRoR1NHZUtl&#xD;&#xA;bUUzQTcwVFFRRUFNVkJmMzR0cE45UTNoWk1ZbGtXYW4xM2h3eGNKelBBd2dERFFw&#xD;&#xA;a1ZHcFlxM21jVURSWmZmSHgrVGl4M3lYRm9zYllqUFBaV0RpOStpYmZYVllEcVpF&#xD;&#xA;TStZZC8weGJXYkpuKy83NFV4OVVHbCthMFR5bGIxWk5lenk0eXdFM0NWbTl2MFR4&#xD;&#xA;QTNERmZFN1NUWDJxaW80QzIrNDRNUXNWM0JuK0NFWWtzK2JXNWp3dWdCbXh5RTVL&#xD;&#xA;b1ZhU2g1djJyYnJTTDZPU2NTbzIzbGNTOFZuejV4WDI0L2k1Ti9xWE1GVlVOQ25W&#xD;&#xA;TFlxRHRWMXJ0a1NiV2U4ZTVYNTFERWlxaDI5ZEtsOHUzRWFOTEV5ZGo0SnUvTEtX&#xD;&#xA;aWI2ZjVZdytlYWFJNVJhTlRMUkJyR080OTFYai9jZk9xMGYzNDduSDNaV0lpaEtx&#xD;&#xA;TXpMMTB5OTJuaDRpVlE2aDFRRElYR0RZTWRZWXVrc1BvM2F0ZW1VaWw2dUUxNUFs&#xD;&#xA;ZjJRTjFtNHZWdkJJQXVZRXBPKzg5VkFvaDFMVGRjeGc1Tm4wMjVhTmNRV0Q1bTQy&#xD;&#xA;SktlUlVBZHVpVmxqemUzYy83V1M4ZkoxMy9LalVWN2hUWTUyRC9ycXZnV0R4MWZY&#xD;&#xA;dlM2Q1Rib1crU0hFbnU5RjdwUk15NEl4WGtJRTgwK0Q4QS9JU2lhV1pnNi9ydVVY&#xD;&#xA;d09rWG5oRGtRbW5QR0xDdGc4WXZZZ0lINlJYYmM2K2UxNTJyNlpyYVhMbExVN0lC&#xD;&#xA;eUtDL3dxRWVmZitIVGlVT2VOaWN3R3BMaTUvOEc1Q0k2Z1lPOVVwRkp3YU9zaENo&#xD;&#xA;elBOK0l5Zy9HeDZFK1RQOExzTGkyNnZvTDc0Z0FVTzdaU3pVd3FVcldJWkdDaVUy&#xD;&#xA;ODI4RFZ1MmhvS0NmanloZmtSbjJ6allBcXFrVDVHQktOOW5pcHlxVFBaKzd0U1dE&#xD;&#xA;ejluZWFUYWpVYXdsQVdka1AvbTMxZVNJS1pQb0tQcFhtYW9QVFBzOHg2S0hpVzhE&#xD;&#xA;VUo1eWZRU0hJaWFleWpDNFp6bTFIR0V3RXdNZFdyTHJEcEFYalU5eVcvZWRYaDYw&#xD;&#xA;N3JXQkVZZXZHTUJuTGJORWhQREV2QlUyMHgrZmFHZmY5dnpJNFdMcTV0cjdzNy9p&#xD;&#xA;S09JVVc2NCtpcE0waVd4cHErN2hCSDRYNzZGVk9kUGV4V0FVOER6cnJrYjVUUnZh&#xD;&#xA;MnlFWGlLU1JGYklQVUkvUG5wSUFhZHV3YzdPVEhpN2g4dnFXV0hKam9JRjVDT1Vu&#xD;&#xA;OUVQWlZVZVlQY09namwrUWttQzhqWVQwREpYOG5BWHA3RW8yendMUUE0VnBMNFh4&#xD;&#xA;SUN6ZEdnQ2dBMFNvdk00Rk1Nd0FWb21IcW01eW9tUHhzam9GMXp0Vkp4NnpCZzdr&#xD;&#xA;cTR6akMyUkxBM0lkcE03blZlWjMrZmpQK3dCSXg0VU1XdklrcWpGbzNBaGNlcVJ2&#xD;&#xA;RWNFbVJvM0RnKzdwaFpvZ3pTcGVJQW9kUDZieW1mWUUxNlZrR0IwV05zNGJMcEdh&#xD;&#xA;OEZMK1dpVy9hUEpjbE1jTXVsNUtITGtHb21seHZMc2puUTIvcitlVVYzaTMwRVRk&#xD;&#xA;VzFxQzFrQTdMa3pHTDlFR2xKWldCYk9GTmFIVXRyaWUrL2c2dXFUSGhWWjZBSHp4&#xD;&#xA;c3J4QUVoRCtuNm96SVhPVXZEY1o5aUF2Q1NNMExvNnpwSkEvM0QxMjhuaG1WTVRr&#xD;&#xA;ZUxYSm9qQWZSRW1FWFJoa1l1TGg0Z3I5RWk2M2xJSFgrWGlKcHREaWRLQXZYcmwx&#xD;&#xA;czlRVmpLSndCSUZDNXFjblplWWVQMWVXUDlrSTdlYWpSTlpUcnkyeUwraUVJOGRF&#xD;&#xA;WW54RlFJdks4Z09jRThGaEpjMjF4aHlQZ1l6c2RDWmM4NmFOSm04d3hZS2x4Q3Fq&#xD;&#xA;eGFSRlJ4b1ppWEx6NWdHR1lsSU0zeW9lQzdCTURocVEzVElhbk5SMExaNFE5YzZS&#xD;&#xA;NmROdndoSHVpMExUTjI2dzVMZkJRN2M3WHgzR25LbXArcGRuL1dDR1ltRERJeEp2&#xD;&#xA;TDdYbzg0TElMNlNZMER1a1RVa2h2TjU1eWkwU0NobXhUaW9TVXEyQ0tWbFNtWjQz&#xD;&#xA;b1lYUk9vZS85ckVNbzFCL0JSSXJzNnZnWlp2aE5xdEZwV0NwLzkrbXRYOUhoRFZR&#xD;&#xA;S0cwZGdBUTV1ckZXVWVQOE1ZY2NCemhoN0lXK2k2QVVFTFRjTWEyZU9xWExuUnhr&#xD;&#xA;ZVZOdU1BNk5oQ0toVHdTdWQ0U2gzSERQdWlweDdCbWRvTU1vMm0wbXdoMDZsOEZ0&#xD;&#xA;RHZ1dXdjb0sxUWtNZW1XaUVrZGV5T0ltT3lnQzFQK3dkNVQ4eDMreW9nK2pXYkFV&#xD;&#xA;RDdibmZaZW42MGpUcEVQdjFtRnlzNnZYUFZtVThoZVZ5ZU91VEg0bklaQU03UEdN&#xD;&#xA;dEVnNU5TQ09MOVRDTWozTkROamhLelQxeUlqR2V2bGNiZVlKNDBYcXlpYkhxZTNW&#xD;&#xA;ckd3NkhQb2s5YUhnbVV6YUdVNWlRWWdLdFNRbjJCbjBzTFVzZmhWNitiTEJZWVZF&#xD;&#xA;SGZFeFNDU2R3OVhEQmtZZ1dta0ExTVJLajUvWUk5ZXpaNzkzSXdXb3lUZ3d5c1Bt&#xD;&#xA;c0RDNDRSb0oxemNzRU5GLytUTXJ5d0V3ZW9oeFVpdldGcUlkR0ZITEdxV3hKVkNr&#xD;&#xA;amhwZ1FocTJjNEFFZ3RZRlhrVVBSLzJCcTV2aHozYzg3QS9ML3lqZzlVWUpuYVl2&#xD;&#xA;a0oxTHhxNjRFVzdKWGhpTGJJUWlCQWNVdmVoenFBQThXMTRyZHhXQ1QzVUJHUHJp&#xD;&#xA;a24yMUZlT0Z5WlIxK2phSUxwYXdzdExYRzAwYlZoWmFKSGlkRnpGMTV6VndiaHR1&#xD;&#xA;QU5FS25zQjNNWnd6c1c5R285M2hwNUZjTWRVcjJ6a0IvWE4vY2p4WVpsVHJSR3lL&#xD;&#xA;eFhXNVY2YWFEdnM5bW5tL1dkUm54eFFMak5zTFVBWExDYnhPcm5XQjl5RWJhSUhm&#xD;&#xA;SEJzd2tIclpiTTBNZVlUWWR0VXJWM2NMQVNKYzVPeVN2MlB3UWVaZ0hkYzN3Q3Jk&#xD;&#xA;NTA4QUZzeWVrK2FEc3E5NStPTFBIU0Via2w0ZXVXMXNxcDNyV3prQ2d3UXQ4ZW0r&#xD;&#xA;eWVwOHBob2pDekp4dVcrVy8vNmc0SWYrc3NHU2xOVEJIRVJ2aGZlcjVNb0lHL05Z&#xD;&#xA;OC8rcUtiQXhHa0Fxb0FLM0lrZTRDZ242ejhmb3R0Z2xXdVRZbW5aWG4xQVhVeWlD&#xD;&#xA;Q1RpbVk4TTBuRTVINVhValAyQkhqc3MrRXpjQnRlTng0ZnZRTGo1RG1Yc1dPTFNH&#xD;&#xA;c3pKYXhaek1MSnkvTDgxamErUld2UnNRVEduZ1BZUkdLbUFUeHAwTzB4d1JLSFlq&#xD;&#xA;WS81L01ialZSMVkrQ1pYaHM1UTd4M0NFUGU1VXJhY2FaeFZaUGh1ZkxIQ2tQVW9S&#xD;&#xA;WEZWVXJPSVJ6TzlEQ211cTV1SlkrYTlxUnhLdTZqelJKOVhIMjJRTVZGdk40ME9V&#xD;&#xA;eDUxbGhNbWVoWFpEaW9zc2E3RFY4UDZySTJ1VkRMN2FEYjNwQVpuMXM5dFJlQmpm&#xD;&#xA;UHowSk5LckJZTnZUQ1VwKzh0VjlHVklaNFo5RjVDK0RYVHBUVUFVcG1venUwQzBl&#xD;&#xA;TGRFd1ZGYzRlZngzMjN0b0RyalJtcG55ZTZNYWpQdmJVNjJtVUhoYVlMMi9CMFFH&#xD;&#xA;NEYxbGM0MjVGZlFzSWgrejJYWDRXVDd3a3JyUk9TMnM1bDYyekV0SVhDOEUxVmo4&#xD;&#xA;UmwzTWl0S2pEblJqdmU0ZThibUNqWUZPWTlTQmM2SDJ5aGtIYXN2K3hzRG1jMDZN&#xD;&#xA;UUN6K1cydmNLakE0L243QnUxb1RBOUdHZ3VHQmtYeXAzbGw1RGFjNGlpNWFxS2NU&#xD;&#xA;NllST01wY0FoTTBObG9IaTh4TnpsOTFEWkZSNGZGaUE4VGVBVW52UmdzaHRxL3I0&#xD;&#xA;cngwdnE3VGFvTXF6NzJtYTM4ZTBxL2hJTlhyUXRLRThncE9TUDBmR2hJd3M5YjU4&#xD;&#xA;cGYzYytaVzR1RFNoSUJ5TmJwK2lDUHYzRGd5QUNlUE92Ty9YdG01R2MwMlhlSmpO&#xD;&#xA;RUNKNnZaandTN0RYcG91Z296NU10dk9SaWlNVTFOWHJKSHhMemR1UDdDbnM0ek5E&#xD;&#xA;VWQ1YWxBdDY0aHNKV29TSXQwN1lLNTEraGppU1pYYWF5WU1LY2h3WlQySzc4Qkov&#xD;&#xA;RGV3Slh0dWpZSmpmSmRtZ09XUDN2NXFMczIwQmdLK0NRYjNuaUhoVFd0eldYdXNa&#xD;&#xA;V2t2bjdGOWl2bVc1VXE4MkpKRy9wTnpHNkdYSFUya21KTy8rWXhkZVROS1VFS3JP&#xD;&#xA;SFg4cW1tMERvK1BEelo2NFk5TUNEa2pjdVBWSi9ySzZSV0ZsZk10M01hdzN0YVl0&#xD;&#xA;ZlNQOVJ1L0FmaGxYVFhaTElGUVlLZ3hBb3lDaXdYMy94YjQ1T0QrRVZxbGJEcXg0&#xD;&#xA;VUxLTjY4NkF4WW9kb3dpU1dydk5BY0VYbUhHZm50VHB5YVpxMllQYjEzTkRVRzNG&#xD;&#xA;Sm45NEdQYm1YVkR1M3dLZnFnUFh6SWV2b3dTRVFjdlo5OUJ5MjVrU0dPUWE5UDRN&#xD;&#xA;SzFrTWFjRkVqWk1VS0xCWk1hbm0zSS9NbU9oeFR5a0J5QzVIVE9mRkFRPTwveGVu&#xD;&#xA;YzpDaXBoZXJWYWx1ZT48L3hlbmM6Q2lwaGVyRGF0YT48L3hlbmM6RW5jcnlwdGVk&#xD;&#xA;RGF0YT48eGVuYzpFbmNyeXB0ZWRLZXkgeG1sbnM6eGVuYz0iaHR0cDovL3d3dy53&#xD;&#xA;My5vcmcvMjAwMS8wNC94bWxlbmMjIiBJZD0iaWQtRGs4OWFBV3Q5REFiMEUtSHlx&#xD;&#xA;ZHdzTm41SThVLSI+PHhlbmM6RW5jcnlwdGlvbk1ldGhvZCBBbGdvcml0aG09Imh0&#xD;&#xA;dHA6Ly93d3cudzMub3JnLzIwMDEvMDQveG1sZW5jI3JzYS0xXzUiLz48eGVuYzpD&#xD;&#xA;aXBoZXJEYXRhPjx4ZW5jOkNpcGhlclZhbHVlPkNnVlIwNW9rNy8zVGpyZ05pYXdI&#xD;&#xA;V3BiSU11WC9rREFDZ3Zkc1Y4a2daRXUvKzJ6ME91bktVZHV4NmlPRWoxd3o3V05Q&#xD;&#xA;ZVQweG80Vk1VVElCK0JRUWNsZ2dtdXh5MmtYYUlaK0hSYmRPVzVEL3Y4ekNLck9i&#xD;&#xA;L0FYdURlZWNJV0VZRE9DOUU5WGtVUWdsc1poMzczS2FaTGxxY01yeXZZcU03eTZY&#xD;&#xA;M1oxMUEwV0NNMFVnNHhmNDJlUzQ4MUl1N2xneDZqeHBLVEJBeFRVOXlOT2FvWG5M&#xD;&#xA;T0pXLzZUQUlQMEZOOGI1TGJqUmsxaUZiNkxlcWdwWElkZXd2c08vSWNSN1ZRS2pY&#xD;&#xA;b3F4Qit6d3FVY2xMa1FWK3p2NDBuT09XQjYxQ0ZVdXNCdWtlcXZTRTNTYkdLd1li&#xD;&#xA;cnIyckJEanMwS3hyUWwrbmNhVDgrRk5rY0I3ME1BOXV1QT09PC94ZW5jOkNpcGhl&#xD;&#xA;clZhbHVlPjwveGVuYzpDaXBoZXJEYXRhPjx4ZW5jOlJlZmVyZW5jZUxpc3Q+PHhl&#xD;&#xA;bmM6RGF0YVJlZmVyZW5jZSBVUkk9IiNpZC1DTnktVzB3OUNmdzNhYXA1QmFZSkVr&#xD;&#xA;YS1wWHctIi8+PC94ZW5jOlJlZmVyZW5jZUxpc3Q+PC94ZW5jOkVuY3J5cHRlZEtl&#xD;&#xA;eT48L3NhbWw6RW5jcnlwdGVkQXNzZXJ0aW9uPjwvc2FtbHA6UmVzcG9uc2U+&#xD;&#xA;" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="RelayState" Value="{{$HIDDEN1.RelayState}}" RecordedValue="id--J6xUCRpfg-8so-NpTo4XtFH0Dg-" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="POST" Guid="1a980203-5774-436c-a491-7cac0032480c" Version="1.1" Url="{{QA}}/IONGate" ThinkTime="3" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://federationbroker.ehealthontario.ca/fed/sp/authnResponse20" />
+        <Header Name="Accept" Value="text/html, application/xhtml+xml, image/jxr, */*" />
+        <Header Name="Accept-Language" Value="en-CA" />
+        <Header Name="Content-Type" Value="application/x-www-form-urlencoded" />
+        <Header Name="Accept-Encoding" Value="gzip, deflate" />
+        <Header Name="User-Agent" Value="Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 10.0; WOW64; Trident/7.0)" />
+        <Header Name="Connection" Value="Keep-Alive" />
+        <Header Name="Cache-Control" Value="no-cache" />
+      </Headers>
+      <RequestPlugins>
+        <RequestPlugin Classname="Plugins.ExtractHeader, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="ExtractHeader" Description="">
+          <RuleParameters>
+            <RuleParameter Name="REGEX" Value="(?&lt;=sid=)(.*?)(?=;)" />
+            <RuleParameter Name="CONTEXT_PARAM" Value="sid" />
+          </RuleParameters>
+        </RequestPlugin>
+        <RequestPlugin Classname="Plugins.ExtractHeader, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="ExtractHeader" Description="">
+          <RuleParameters>
+            <RuleParameter Name="REGEX" Value="(?&lt;=LtpaToken2=)(.*?)(?=\r)" />
+            <RuleParameter Name="CONTEXT_PARAM" Value="LtpaToken2" />
+          </RuleParameters>
+        </RequestPlugin>
+      </RequestPlugins>
+      <FormPostHttpBody>
+        <FormPostParameter Name="SAMLResponse" Value="{{$HIDDEN1.SAMLResponse}}" RecordedValue="PHNhbWxwOlJlc3BvbnNlIHhtbG5zOnNhbWxwPSJ1cm46b2FzaXM6bmFtZXM6dGM6&#xD;&#xA;U0FNTDoyLjA6cHJvdG9jb2wiIERlc3RpbmF0aW9uPSJodHRwczovLzEwLjY5LjEx&#xD;&#xA;LjI0NToxNTAwMy9JT05HYXRlIiBJRD0iaWQtOThEcVF6cENqRG1ITDV2VkdVWHFs&#xD;&#xA;aEwwWm84LSIgSW5SZXNwb25zZVRvPSIyNGM1YTMwZC05ZTY4LTRiNzEtOWVlZi01&#xD;&#xA;OTk2Mjg1NmNiZGMiIElzc3VlSW5zdGFudD0iMjAxNy0wOS0yOVQxMzoxNzowN1oi&#xD;&#xA;IFZlcnNpb249IjIuMCI+PHNhbWw6SXNzdWVyIHhtbG5zOnNhbWw9InVybjpvYXNp&#xD;&#xA;czpuYW1lczp0YzpTQU1MOjIuMDphc3NlcnRpb24iIEZvcm1hdD0idXJuOm9hc2lz&#xD;&#xA;Om5hbWVzOnRjOlNBTUw6Mi4wOm5hbWVpZC1mb3JtYXQ6ZW50aXR5Ij5odHRwczov&#xD;&#xA;L2ZlZGVyYXRpb25icm9rZXIuZWhlYWx0aG9udGFyaW8uY2EvZmVkL2lkcDwvc2Ft&#xD;&#xA;bDpJc3N1ZXI+PGRzaWc6U2lnbmF0dXJlIHhtbG5zOmRzaWc9Imh0dHA6Ly93d3cu&#xD;&#xA;dzMub3JnLzIwMDAvMDkveG1sZHNpZyMiPjxkc2lnOlNpZ25lZEluZm8+PGRzaWc6&#xD;&#xA;Q2Fub25pY2FsaXphdGlvbk1ldGhvZCBBbGdvcml0aG09Imh0dHA6Ly93d3cudzMu&#xD;&#xA;b3JnLzIwMDEvMTAveG1sLWV4Yy1jMTRuIyIvPjxkc2lnOlNpZ25hdHVyZU1ldGhv&#xD;&#xA;ZCBBbGdvcml0aG09Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvMDkveG1sZHNpZyNy&#xD;&#xA;c2Etc2hhMSIvPjxkc2lnOlJlZmVyZW5jZSBVUkk9IiNpZC05OERxUXpwQ2pEbUhM&#xD;&#xA;NXZWR1VYcWxoTDBabzgtIj48ZHNpZzpUcmFuc2Zvcm1zPjxkc2lnOlRyYW5zZm9y&#xD;&#xA;bSBBbGdvcml0aG09Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvMDkveG1sZHNpZyNl&#xD;&#xA;bnZlbG9wZWQtc2lnbmF0dXJlIi8+PGRzaWc6VHJhbnNmb3JtIEFsZ29yaXRobT0i&#xD;&#xA;aHR0cDovL3d3dy53My5vcmcvMjAwMS8xMC94bWwtZXhjLWMxNG4jIi8+PC9kc2ln&#xD;&#xA;OlRyYW5zZm9ybXM+PGRzaWc6RGlnZXN0TWV0aG9kIEFsZ29yaXRobT0iaHR0cDov&#xD;&#xA;L3d3dy53My5vcmcvMjAwMC8wOS94bWxkc2lnI3NoYTEiLz48ZHNpZzpEaWdlc3RW&#xD;&#xA;YWx1ZT5KbGtGZWFSZEhRb2RXVHFFenptUWFOWGNiT1U9PC9kc2lnOkRpZ2VzdFZh&#xD;&#xA;bHVlPjwvZHNpZzpSZWZlcmVuY2U+PC9kc2lnOlNpZ25lZEluZm8+PGRzaWc6U2ln&#xD;&#xA;bmF0dXJlVmFsdWU+bmJwT1hLMVNhb2RwVnBYN0FpUTRuK21waHh6MEFvTll0YUto&#xD;&#xA;MGYxMFJOUm9yZ0xPM25NbGk4Yy9yZlp3dVZzV0hVeHBOY011TE9pRUx3a2tEb3ZI&#xD;&#xA;aVQ4dkFwNlFmbHREUFRnR3NZeGN6Nkd1UHdDelJDZXExRGx3MGVUaUdxWFF0SXdQ&#xD;&#xA;Mldjdm5YNGE3NDU1d2U0aFdCNEc3VmpQTUloeExuM3liMTliTnBmeEtLc09DVDdT&#xD;&#xA;cWVRM3pyMUxjbGJkVkNWSFNKaEFrMm1zbXhoRDd5TGdISVJTZ3I5TC9ZVmwzYVJX&#xD;&#xA;NjVLR1h6UUZkdktHeEZTZS9DVWxPNnk2VDhldTZRMlIxRTRmenBFZ1FPQWZIY3pJ&#xD;&#xA;MUlOTmE4NFIzQlJjT1h4S2hFcDYyME83ZmVyQ25TVUVxRWZBS2V0QkhpcFNlcENt&#xD;&#xA;WitHVFhOSDBBL1RocVBudU1nPT08L2RzaWc6U2lnbmF0dXJlVmFsdWU+PGRzaWc6&#xD;&#xA;S2V5SW5mbz48ZHNpZzpYNTA5RGF0YT48ZHNpZzpYNTA5Q2VydGlmaWNhdGU+TUlJ&#xD;&#xA;Rzh6Q0NCZHVnQXdJQkFnSUVSdnJMK0RBTkJna3Foa2lHOXcwQkFRVUZBRENCcnpF&#xD;&#xA;VE1CRUdDZ21TSm9tVDhpeGtBUmtXQTNOemFERWJNQmtHQ2dtU0pvbVQ4aXhrQVJr&#xD;&#xA;V0MzTjFZbk5qY21saVpYSnpNUlV3RXdZRFZRUUxFd3hUVTBnZ1UyVnlkbWxqWlhN&#xD;&#xA;eEVUQVBCZ05WQkFzVENGTmxZM1Z5YVhSNU1Rd3dDZ1lEVlFRTEV3TlFTMGt4UXpC&#xD;&#xA;QkJnTlZCQU1UT2xOdFlYSjBJRk41YzNSbGJYTWdabTl5SUVobFlXeDBhQ0JCWjJW&#xD;&#xA;dVkza2dVbTl2ZENCRFpYSjBhV1pwWTJGMFpTQkJkWFJvYjNKcGRIa3dIaGNOTVRZ&#xD;&#xA;d01qSTJNVGd4TkRBMldoY05NakV3TWpJMk1UZzBOREEyV2pDQmt6RVRNQkVHQ2dt&#xD;&#xA;U0pvbVQ4aXhrQVJrV0EzTnphREViTUJrR0NnbVNKb21UOGl4a0FSa1dDM04xWW5O&#xD;&#xA;amNtbGlaWEp6TVJVd0V3WURWUVFMRXd4VFUwZ2dVMlZ5ZG1salpYTXhEREFLQmdO&#xD;&#xA;VkJBc1RBMDlKUmpFUk1BOEdBMVVFQ3hNSVUyVnlkbWxqWlhNeEp6QWxCZ05WQkFN&#xD;&#xA;VEhuTnphRzlwWmpGaE1EQXdNUzVsYUdWaGJIUm9iMjUwWVhKcGJ5NWpZVENDQVNJ&#xD;&#xA;d0RRWUpLb1pJaHZjTkFRRUJCUUFEZ2dFUEFEQ0NBUW9DZ2dFQkFOOW5qYWh6Y2Y0&#xD;&#xA;VFovU0xCdW9xblBRUHpSSWRqUmtQU25nQjdKWU1vRDR3UlY4OTBId2pKYWQ3TDBw&#xD;&#xA;VzEyaUMyTFlSY2pIM1pRQUFXV3ZPMklDN2xOUXF6MSt1UVZCTkI1eEY0RU5hUHNO&#xD;&#xA;UGFMSjIxUjFaend4ZE1hTDhHMFlveEExSjVzNEVCVGVjUys2VExDYXdEd3N0cjhF&#xD;&#xA;TTk5U3NuNTNJenBNMDQvN2JZSmJaNjc0WjBxTHhnSndKVFA3WTNNSXNrU1YyNC84&#xD;&#xA;a3AwL0NnWU1sbS9vZTl1MG1lV0d2ckZOOWRJSHdVYlpWSFEyTk1MR2VSV0JDbmFh&#xD;&#xA;TlV0NWhhNitDMGdnekpEUGMrcitVSzBLa3h1UllKL0ZLV3RBM1hVWnFPODVlQlli&#xD;&#xA;NmxaS0pCK3ZWZzhSSmN3KzZqMU1vSk94N0JtaVlFVnJVTUtGYnBiNFJ3MThDQXdF&#xD;&#xA;QUFhT0NBeTh3Z2dNck1Bc0dBMVVkRHdRRUF3SUZvREFkQmdOVkhTVUVGakFVQmdn&#xD;&#xA;ckJnRUZCUWNEQVFZSUt3WUJCUVVIQXdJd2djd0dDQ3NHQVFVRkJ3RUJCSUcvTUlH&#xD;&#xA;OE1JRzVCZ2dyQmdFRkJRY3dBb2FCckd4a1lYQTZMeTlqY213dWMzTm9ZUzVqWVM5&#xD;&#xA;amJqMVRiV0Z5ZENVeU1GTjVjM1JsYlhNbE1qQm1iM0lsTWpCSVpXRnNkR2dsTWpC&#xD;&#xA;QloyVnVZM2tsTWpCU2IyOTBKVEl3UTJWeWRHbG1hV05oZEdVbE1qQkJkWFJvYjNK&#xD;&#xA;cGRIa3NiM1U5VUV0SkxHOTFQVk5sWTNWeWFYUjVMRzkxUFZOVFNDVXlNRk5sY25a&#xD;&#xA;cFkyVnpMR1JqUFhOMVluTmpjbWxpWlhKekxHUmpQWE56YUQ5allVTmxjblJwWm1s&#xD;&#xA;allYUmxQMkpoYzJVd2dnR1pCZ05WSFI4RWdnR1FNSUlCakRDQnlxQ0J4NkNCeEtT&#xD;&#xA;QndUQ0J2akVUTUJFR0NnbVNKb21UOGl4a0FSa1dBM056YURFYk1Ca0dDZ21TSm9t&#xD;&#xA;VDhpeGtBUmtXQzNOMVluTmpjbWxpWlhKek1SVXdFd1lEVlFRTEV3eFRVMGdnVTJW&#xD;&#xA;eWRtbGpaWE14RVRBUEJnTlZCQXNUQ0ZObFkzVnlhWFI1TVF3d0NnWURWUVFMRXdO&#xD;&#xA;UVMwa3hRekJCQmdOVkJBTVRPbE50WVhKMElGTjVjM1JsYlhNZ1ptOXlJRWhsWVd4&#xD;&#xA;MGFDQkJaMlZ1WTNrZ1VtOXZkQ0JEWlhKMGFXWnBZMkYwWlNCQmRYUm9iM0pwZEhr&#xD;&#xA;eERUQUxCZ05WQkFNVEJFTlNUREl3Z2J5Z2dibWdnYmFHZ2JOc1pHRndPaTh2WTNK&#xD;&#xA;c0xuTnphR0V1WTJFdlkyNDlVMjFoY25RbE1qQlRlWE4wWlcxekpUSXdabTl5SlRJ&#xD;&#xA;d1NHVmhiSFJvSlRJd1FXZGxibU41SlRJd1VtOXZkQ1V5TUVObGNuUnBabWxqWVhS&#xD;&#xA;bEpUSXdRWFYwYUc5eWFYUjVMRzkxUFZCTFNTeHZkVDFUWldOMWNtbDBlU3h2ZFQx&#xD;&#xA;VFUwZ2xNakJUWlhKMmFXTmxjeXhrWXoxemRXSnpZM0pwWW1WeWN5eGtZejF6YzJn&#xD;&#xA;L1kyVnlkR2xtYVdOaGRHVlNaWFp2WTJGMGFXOXVUR2x6ZERBckJnTlZIUkFFSkRB&#xD;&#xA;aWdBOHlNREUyTURJeU5qRTRNVFF3TmxxQkR6SXdNVGt3T0RJNE1UVTBOREEyV2pB&#xD;&#xA;ZkJnTlZIU01FR0RBV2dCVDZuQnBuNlg4VUVheWg0UHZDNWdMUTlsSFFCakFkQmdO&#xD;&#xA;VkhRNEVGZ1FVanpHSXNOcDBtSlB6OHBKVmx3OUNLdGJjQVpzd0NRWURWUjBUQkFJ&#xD;&#xA;d0FEQVpCZ2txaGtpRzluMEhRUUFFRERBS0d3UldPQzR4QXdJRHFEQU5CZ2txaGtp&#xD;&#xA;Rzl3MEJBUVVGQUFPQ0FRRUFvM0J6RHhsYmFrK0Z5N2xzSTJZaFNzVFBmZ0NhMVBv&#xD;&#xA;R0RoUWFQMTdxYzVNKzdLUy9CNThtK0tDTkxvcit1dUdaMlpnVnIyOTZXTHNYekVh&#xD;&#xA;YytTMWVqbnljNEFMZXozZXRaeCtYOFV2Nm5LSGtXb0pkVElDNysxdHRDZzk1c3BZ&#xD;&#xA;QVZRVVNma2pEZUVmNGJvVHZXdFEwZTJHKzhkYURQWStHWlliY0ZEeWJ2b0FCc0ZP&#xD;&#xA;aTJwR0hEWGp0bFh2ZWxPNi93UEl1UlQrZWlucWhaclF3Ky9BdFdVYTFpY3RIbXJ0&#xD;&#xA;YWVBZituMHB6MytkcTdoTlBrL0VYaUNhNTJ3bEdoaVFMOEpseGNkdUhWdEhNOGhh&#xD;&#xA;Q0FxRW9TMDl4REQ3cDgrbjl0VGJ3dHlvV3BUc1pSc1NhalZ0RHpMeExtcEc5QzdF&#xD;&#xA;cHowdTF0WmlZUy9OZTFqV1ppaWxsVWc9PTwvZHNpZzpYNTA5Q2VydGlmaWNhdGU+&#xD;&#xA;PC9kc2lnOlg1MDlEYXRhPjwvZHNpZzpLZXlJbmZvPjwvZHNpZzpTaWduYXR1cmU+&#xD;&#xA;PHNhbWxwOlN0YXR1cz48c2FtbHA6U3RhdHVzQ29kZSBWYWx1ZT0idXJuOm9hc2lz&#xD;&#xA;Om5hbWVzOnRjOlNBTUw6Mi4wOnN0YXR1czpTdWNjZXNzIi8+PC9zYW1scDpTdGF0&#xD;&#xA;dXM+PHNhbWw6RW5jcnlwdGVkQXNzZXJ0aW9uIHhtbG5zOnNhbWw9InVybjpvYXNp&#xD;&#xA;czpuYW1lczp0YzpTQU1MOjIuMDphc3NlcnRpb24iPjx4ZW5jOkVuY3J5cHRlZERh&#xD;&#xA;dGEgeG1sbnM6eGVuYz0iaHR0cDovL3d3dy53My5vcmcvMjAwMS8wNC94bWxlbmMj&#xD;&#xA;IiBJZD0iaWQtV0dKc0dGUURjVFJkSnpXcW9kMTNUbGg0ejJNLSIgVHlwZT0iaHR0&#xD;&#xA;cDovL3d3dy53My5vcmcvMjAwMS8wNC94bWxlbmMjRWxlbWVudCI+PHhlbmM6RW5j&#xD;&#xA;cnlwdGlvbk1ldGhvZCBBbGdvcml0aG09Imh0dHA6Ly93d3cudzMub3JnLzIwMDEv&#xD;&#xA;MDQveG1sZW5jI2FlczEyOC1jYmMiLz48S2V5SW5mbyB4bWxucz0iaHR0cDovL3d3&#xD;&#xA;dy53My5vcmcvMjAwMC8wOS94bWxkc2lnIyIgeG1sbnM6ZHNpZz0iaHR0cDovL3d3&#xD;&#xA;dy53My5vcmcvMjAwMC8wOS94bWxkc2lnIyI+PGRzaWc6UmV0cmlldmFsTWV0aG9k&#xD;&#xA;IFR5cGU9Imh0dHA6Ly93d3cudzMub3JnLzIwMDEvMDQveG1sZW5jI0VuY3J5cHRl&#xD;&#xA;ZEtleSIgVVJJPSIjaWQtRlZYbXZQRzQ4dlpjR3JpM3JKa292Q2RNcGxrLSIvPjwv&#xD;&#xA;S2V5SW5mbz48eGVuYzpDaXBoZXJEYXRhPjx4ZW5jOkNpcGhlclZhbHVlPis5WGMz&#xD;&#xA;NHNiQzE3TU1Hak9LRHdic0NlRWRwQzRjV3ZWS2JzMW5rNVJtL2M2QUY5NkFBTnpa&#xD;&#xA;WUxYWHFBMWpaNjdRMk9kNUk2cjVwS2pNcnByc2piTnREcW8yNXZvc1ErODFjdXU3&#xD;&#xA;OUxQV2NlVDJqT0JkSWlQY3pHUDlSenpjM1I1NDhrMzdNdGE0R1hXUEdMblJqU21l&#xD;&#xA;akpmRkxrTTJpaWNXMlpGTGRlSXZkams1TmQra1VFcm5DUk5aOXMvMytGUDlZa014&#xD;&#xA;WEtQa2pNK0Fqb0FJelZvL1ZQOG9mZ1doSmxqWmZOY1RKSXV5SHpoMWxjYWIrRkdj&#xD;&#xA;cHpKeVNMUUR3M3V5dDd5U2N1em41VkdtT3EzOTYzQ3JkcWhjTDluaW9uUk5KN2hT&#xD;&#xA;UFNwM2tyVEluOGYvWDBmWVppVTNva2NpNUNDNzgwMlFkTkpWZWtMM3N3WGdmYVd2&#xD;&#xA;Zk5WZXdRZmlMdXBWZHppeFhWZUFLUCtjSHgycTlBQlkvTGRxM1I2UG9BekhqVFd0&#xD;&#xA;cWRUMVJ2TlJFR0xiSkZFbWx2NU1SdTFaUVRTUVNXQzV6L3cwVmlLVlRvR3QyTCs1&#xD;&#xA;ZVJhMXYwTWhkamtnRm9kYXF4Rzk2RDRocGloMGNIUG9TUHBrcjRPUnh3bHY0Y004&#xD;&#xA;b1prUndGMFV0RVI0SXY2a3lsMCtSOVNMeWw5VTFBUzRwOFhpcVZ6SlRkUUdEaU1k&#xD;&#xA;b0hCMlVZeHVGZXIvMlc2Q2J6dUJSNkVxL2NoQXc1R3I3d3JWbkN2dzBpYTFEdklq&#xD;&#xA;T2NHSVlWakQwemYyeFR0UFI0MFlKdlQ5d3lmOWJMT2E4NnkzRmZzV3cyMFdVQXpr&#xD;&#xA;Uk9oZWlWMUNKUXVQMnJ5WG9DcUxyNmh0WEN5a1dkRDc2cC81ajhmWUdySVVydUxv&#xD;&#xA;ZE9yWlk3V2Z2TFI2TXRLMXdPUWJ2bW90Y2lVb2p0TjJjOGtZdW5vMHFxOVN6NHhL&#xD;&#xA;amYyaTlzekphOW5VM2RUbzZta2xlcUg4OU9xL09jOWx6UHFVcTRiWWhLKzFqcVIx&#xD;&#xA;b3dkV3dYOE44c3JEdVBKallFRjdkZ3Y3Q3RXa3J5bXM3VHBMTnRGMDRIbGl4cXN4&#xD;&#xA;QzFiZlhhVGtyNHN5TzNRMEp2aDk3YUd0eFpGMTZMQ0FYMXg3cGtrL2pZbTlOTXhV&#xD;&#xA;cmVHb2V2ZUN2U0c3TDFaN0t0THFIdEV2SklYRHdadW5PeEJhdFI1SFczODIwVllW&#xD;&#xA;b2xscnEyQXV2WTMzRFFON0NSanRtdkc1ZnhrZnBVUGNtWmloK3ZOdlBlRnpkc2E5&#xD;&#xA;a0JWOVlEbWkxK0VCcWt0alorM2xBcVVFWllBTWZiRDFxNmhVSzlROFNPUnBTdFJw&#xD;&#xA;aEhSN1krVUczZDFGTWlrSzRPOWdQK3lWakVEbmM3dHBmQzlFd2tsL1RJdUtHells&#xD;&#xA;Q1NOaGx4a2RZZTk5dk9EbHhFSzlqbHRheWVrYVRnWVhEL0FxcHNlZGtmZ2VxVVBH&#xD;&#xA;YlNoMXZmbndMY0s1ZU14dUk5azRpUEtsRGpEcWtmR1hFeGdQODNmdGVlSjYzM1NX&#xD;&#xA;NWJuZUpRaUtYdTlxNHhSNFVMU2lKL29QdFlkc1RFTXN0WWxhbGRUUjRTV3J4UFRw&#xD;&#xA;WTN2NmMwWlFyV1IxNlF3WFMzbHVvN1Q5WG0yM3JKbU9RQlhDZWNNRHoyc3hOWkMy&#xD;&#xA;NFVoVkZITDV2eFJ3ZWFoSjNvaUovb0R5Z0NxSGVMbFF0cjVkNVpSVnFsME10S0Fp&#xD;&#xA;ZUZVVHkxSzl0emNNanVDOE1CUnBwdnBlbkpVczRwRURMUFZXN0MydFhqN0JuUHZv&#xD;&#xA;U3NRU1lERnRxMlBtWklWeDA5NXFSWDdRKzF1US9wS1Y0RzlmSmRSYkVqRXQ5N212&#xD;&#xA;eW1OMXl2TzlKdXF1RGZZZmJ2dTRWYTBLMWhqMjdaUmZuWmt4RTVmVnRYR2tZSVE1&#xD;&#xA;UXd3K3FlTEt0UElzME5YV3dKdXhWYURKR21TMnd0Q21UanVIYmpFd1lhNW9YSXQ3&#xD;&#xA;VEVpcmRnVDNKQVQ2aGhPTWpBdjJmUzNLS2pnY01lNXJZVmI2ajkxRFVVTU5hN2tD&#xD;&#xA;NkpQYWxNVHY4KzhoTzc3b2hPRGZ2MDdQdC9NeHdTWFBoQzMvS2t1MUFQMGxnMkZC&#xD;&#xA;cFR4MTd3UnFMWE5wNVdhVnFxN0hRNU95Tm5ZcUFOK0tIKzYwckhHVWJZMUlBWFdY&#xD;&#xA;SW5qS3Q0YkRoQitZajRUd2MyOWQwRkdyemUxT1dTMHZOOUF3bHg3blFaTGtlVUlR&#xD;&#xA;Qk5nV3BTWHJRR1lCR20yVVVDZFd1M0NvUDZqcE9zNVROamF6MmVDSlY4MkFUb2tm&#xD;&#xA;WVF1dUc4OHkzbXYvOUNFb0lzYThCL1BwTSthVmtyWXQxQnFheFIzYXJhWDdCcUpj&#xD;&#xA;cmNYUWRiUGR1RkxVS3FSU0J2dEJXU3lTeW9mc1FHRFBBa0JWMnd4U05Ja09Pc2RH&#xD;&#xA;SEw3NmpzYnpKSDEzN0NRVWxDU1kwN1ZUby9YbHZoNlVmdWc2RjNja3dEVkxDTWhV&#xD;&#xA;Q1VFcmIrcTM2Y29ocnBMMHVmWmtRZ1RZWWYxMUNWNTFBWmk0aU5KYXJ1bG1LcTdR&#xD;&#xA;Qkh5RnowbDZIci9tcHp4cWpEVk5pWmVVY2JRUFZ3K3Byb1F0V1hJQy84eG0wMWxR&#xD;&#xA;YWo3U1lxalMyY2lLZ0VicFdDZEhMcXpWbGJOL2xFZld2bHpiNXM5UTE1WFBpc3lL&#xD;&#xA;eFJ5UnRwSmFRNkpSNXhaWTVpVE1kVGVZZmpPcE4wVXpmUkROcW5VTlJlcHNhc3Nv&#xD;&#xA;c00vYkpHaG9KNUtEbFlMNjZ1OUMrK0F0eHduUVA1b0s2QVlGQldtdU9sdW80ci9O&#xD;&#xA;YWpOS0doUEZMaGxUdkRLS1ZqVWZLaXRDYUlaemZ6VUd5YjRFRzA4TExGeHlGbUVa&#xD;&#xA;RkxkeklWanI5TElSejVQNWFoQkxTc1orT1JUS1dKQVVpZU5lZTZQcjd5bURSbVh2&#xD;&#xA;QUFwcWYxdzZBdjVXR1pmVjdHc1pXYVBDMWhvQUZHOEFLQ0hRcy9xMEtIbHVSUW8w&#xD;&#xA;ZGsxdG1PWkxHNVljTEZ0NTd3RGZ5U01lSTVzN29hdURINEFoYWkyR1Y5RU1zZnpS&#xD;&#xA;K3FSbnV2Y0x4KzIxR3NqaDR2QTc4bis0cTFOa1pGamhGd1cwTEhDVlJXL0p5aGY5&#xD;&#xA;dXZiWGZXS1F4Q1Z3a0R3amUzaENxY3BqdHY2ZXkwR09aUDlJVHVudFN6dGVhUENL&#xD;&#xA;NVFRN3pmVURISU96bmJhWFk2NDRmZUtMMXFyUnhQY1ZGbExMVWhReURKNkszUk5u&#xD;&#xA;Rlp6THhwNGZOdEFrVGk5VlFTZXJ3dHFHMWZ2R1hkcjZ4V3kvdU1hSUJDbTNnNHRL&#xD;&#xA;enJ5VnhST2NBMFN3bVpSZC8wT0U0STQ5QVNBZkQzZFZOd0FWSm5URWw5b3kyTzc5&#xD;&#xA;K2hqVktPek84NzBad1I1UUFOd0dnWFV6NWc3eTJkZUpwVzVEWDN5cjY5RmNIbWN0&#xD;&#xA;M2ZJTE10SGRzdm1LSDNxUFBoWUwzQnQ3WEQrZzlMOFFIVzdHRXpxQjk0d0kwbjJQ&#xD;&#xA;bDhDcmlndTN6SHlVdW0wbU9sOFM4WDZLVitRTFBvS1EydHdTeWh6RXpjdTdxSXNh&#xD;&#xA;UDR2Z0E3U2pKbGFVWFhsSnBDR09pdVNyTWRoWGppTnMxTTlIVkZPRHBXL3F5djd0&#xD;&#xA;RTFrd3lxY2xkbk8wUC81cHh3NUpoZnJCa1ZOZXM1eGVXMURxemRHRElhZy9lZVVw&#xD;&#xA;ZEl6c2U2c1h3cjRLQmZHN2Q5amwrM0xrRmlpbFJCVlQwRko1bUR5S2tPVVplaFdJ&#xD;&#xA;VnA3TGJ6RTBWYUJ4ZktOemVUbHRZSDN3NzhnS0FtUytOVXJVZzdvb0ZMczZsVWZY&#xD;&#xA;VWxuTUpFMS9LOFdNbW9DTitTYXNSRUVmVHBGSVc1RjYwK2JhUzNaekJUa28vcnls&#xD;&#xA;ZEJhczd1VGl6Zkl6OFBwekU3L3lhdUFYOWRRRm4xU2dMeU1sTWdGaGtvUVJoYmRq&#xD;&#xA;WXlzbnRmdTY0d0FxVnFaMmVibHRrWU5WUXpRbVAzYVF1MVNLNFVpUG5hMUVjM2hv&#xD;&#xA;aHlHeHliNHdSN0liREkvbW96NSsya205VWMzc3k2VXBubVRjK0R0ZXV0ZCtpUHJh&#xD;&#xA;T1UxbUN4Ymk2UlZhZ2NQUUdRbk1jM3pXMG12dkVqTURQbitNY2JnZGNSYXQ3M1Fu&#xD;&#xA;YlpSSmRUMi9ZSW5zOTZabHBXQ1ZKd3ArZ1F0NHQ4WkF1cE0vb3JOUE0wMW1Oemlk&#xD;&#xA;UTFnYVJZdHkxL2k4MEZjZEVWYktjMzBzTG4yUm9GMk1MTHZ1b2FOc2xtRHIxSU9J&#xD;&#xA;OU5lYkVvZC8zcXFJeHl4ck5EUENKVTNYNUVVcEswWG9FL3A5ZWxZSUZiQ2VWaXo0&#xD;&#xA;c3BHOEZCS1dsUFNGNzRYQUNOSEZuMGxpaS9zZHU0blVGYjRtWFhWVFliUzQ3WFFK&#xD;&#xA;ekh3aFptS29ma1ZBam5wM0kzRlBBbXJ1ZVpYMVJrMVpRZkpSUXJxY1Fmbll5YmdC&#xD;&#xA;bHlyTFlFSzBtRS90SmFsdlhSaVlCYVQwK212Z2pyRjg0dE82b05SaUVsYXhudnpC&#xD;&#xA;eWJNb1dvWUpoelRMSkczQllzdzZUTjNGcTJSdW5JRkRsQ3doR0FJZUdlck9HbnhK&#xD;&#xA;QkxqK2dpMlAvNS9KZ1ZCU3lIS1Q3cFBJbmw3cGsrVFl6QWJ3VUlZVVpqZXFrd2dO&#xD;&#xA;SVJGQ3ZKcmVuL3BWUUxnZjlGTXprOFViQ2ttVzZjU3ZmUXVhdXhaQ2NZOUdyeXU3&#xD;&#xA;NGpGNTFnTVhmamdGdk1ndW1hR0htT1NvSWE0ZnVkTlBldEs1TzNqbWtocTc3M3Nv&#xD;&#xA;TG1yRm5rZlRKWjc4ZTR6U3luaFh0ajRXdDdseTYzUU1TS1lEWjRZMkh5VkZrNnlZ&#xD;&#xA;c2tmSVZqN0ZpUnY4blIrUTQwR3VWaUNRQUs0bE9sQzZTb2xpTFlqSk5KVGUzNXdC&#xD;&#xA;eGZMVDhlM0Q0cll5NHhNaXdybFBSTktkN1FaUWFGb0FEK0Y2WG1tM2pVQ1dwWUVM&#xD;&#xA;MzJod01TQ29Hd3RyeUZwUVo3Smp1L2ZkdGdRcWd3aWcreHJicmVmOFdwN3NhdVBo&#xD;&#xA;UFZCTFI5a2pqZk9VL29yQmhpRXI1UVRuRFJxcFZYZDJ3VmJmcnNxRGtCVzVCcXBM&#xD;&#xA;NzNvV1gxdlErTkdMME0yUGEvZUVJNGNtREFYd2dlNyt4RTRlM3FKM2o2RUlHb0sv&#xD;&#xA;cDhRTU9HbGhMN0w5ZWJWOUFQanBXQWhmUjEwU3FlQk13T0kvMThjclBrS3VUWTFJ&#xD;&#xA;eW1icjF3YUh6RzhnSGhjZlUwNDhyZlNyMkZJUjlaMHJhU2JYTDZOdjczeSswME5U&#xD;&#xA;c3cvdkpoRGxvRWc2VENmQS9ZMVdaSVdBZFZxYXptQUNxVDV4YVRWbnJ4RFQwZ3cw&#xD;&#xA;MzIvdE9VbzlxL2thMkgzWE1iU01PelNBZC9RM3JTNzlNR2s0SnBzSjUrbWRVTjJO&#xD;&#xA;bUVCd0oxZHdjSk5lZGpycUpXdDUzUXRCYzNMRVpHK0QxT3FVNHlDd2hzQnZQU21D&#xD;&#xA;WmRPbzJDbm54SHdOd3NmSHhic2dqbVo2SHZtVzJCczlyVC9aa2RUamVvM0tadFhm&#xD;&#xA;c1VuVVUzaHBEMTEwN0RJZUp1MzM4WnNZNUJVZ3NVLzN1ZjFPWmYyTlp3U3RBTld3&#xD;&#xA;M3VwZzBlLzlLcThGZVZEZ25qSlZ4SG55ZldRWVp6QldIczNicjZETTlHQXI0K3dV&#xD;&#xA;VjRYc1A3SEhVNXZ4YjUrWnlTa2htR004ZkRZbHVObVN3WWxjSjFnRXQyYVQ0WGps&#xD;&#xA;TmgwN3ZCZ0dSRlUzUFh5dk55eGlhV1dUa25vVzl6K3c5U21DRTY1QThueU5tNTlm&#xD;&#xA;WGdIMStkZlhOd3VyNmN6ajR6NGpONS9uK1daaVhrYXhna3pKSlpjWURKbUhtNHE4&#xD;&#xA;YTRseDFnTjdtNGQ2ZlkwbkF4MGwrTzhCUlp4eHpkMFBjOEVBQmRRajE4UXFGdkRW&#xD;&#xA;Y0kyREdEZ3RIMVBEdnp0V0pGTUVOajVTbjAwQ1hxZ1JiMnZxMVF5NWZyWHlHR1BT&#xD;&#xA;a0xad0pDV3hPQjFuVUdSVnhsazNobFU1aVNWTkZWZHBoRmZtRG8xTUZlVCthZ0t4&#xD;&#xA;WjBUdXNVN2Fldnc3SDhSVDJOM2taOUltTGhPcWRlTTJQMW9paWlKSHBiZlpPZU5V&#xD;&#xA;WUprWE4xTG11V05Uc1pENEtUVDd5RDEwT1lUZHVMbG8wMXNGeHFSQ3J3RytvR0du&#xD;&#xA;NFFmVDBoUEpoSjVJUGh5Y0ZSVGREczVIREUvLzV5SDFldjB1V2lwOUhybGxJK2Z4&#xD;&#xA;VmVYanUvMXdUc3ZPZVhsMmg3L3o5MWtmS3JCRDFUTHgrOS90TE8rdDd2OVFjZTRQ&#xD;&#xA;M1RpZmpVYnZFMi9idkt1VGpNUGxMN2lYbEcycm5LaTJkcWNJYVRja2NneHd4K21M&#xD;&#xA;Zm55ZVBnTlVvMDM4b3hzeWtaZTNTamZaSnNSTHpaNjQ2djBrcmdGaDRzOXBva0cx&#xD;&#xA;L25mbCs4ejV2Vml6SHB4clRjRk1yZ1UxaTdNY21VT0NabmNIeXhwaW1aL1h0TDhv&#xD;&#xA;WkJqekFTMEM3bjVPVk8wYXVRb29IWENoNFk2bVlPbkZNREk2OGZ1TytWcWFCMUdM&#xD;&#xA;b3gxQ09RSzhoNkR3dG02WmVzeE5MbEdDdnl5ZHBpK1NzdEpHL0czbm5rNzJRaUk3&#xD;&#xA;ZGJ1Q2IrN1NqaEdCR3QvQ3VFUC9LcEozT1BPNHNJWUZyaTVQZHB5ODNURFkzUnpI&#xD;&#xA;UG1PUmpGUGZZOHpxNjNWalc0U0xJK1hUOVczRDZqR2NVd3RMZmpRcXBNWTREeGZw&#xD;&#xA;bk5hSG9HYlJaMUZOek55dnFKNms4M0FIcTFEYmpFYjI1cktZbXNqZ3dFTW42VDVQ&#xD;&#xA;Sk4rdGIxdm53Z1hsUkNIb2tTcTZXTWt5ZTVTalN4RjdWMDFsUUJLQXQ4bDIyRHpF&#xD;&#xA;WGxoQSs3YlcrUXhPVHY4cW9UVS92YmZINEpGN1k0bitLVWI0dWRuMnpaaWJ5T1BY&#xD;&#xA;ZDRXNlFKNUVlbTYvakxzaFN0WktDT2NYRTcyTnNBN1BwcGx0bGJnUDZaaThraHN0&#xD;&#xA;cnhJRDJ3eG5OR0VEVTh4RlZHaWNnVzlxZ0NnbmYxR0lOckJoekgzUzJvMXJ2OXFD&#xD;&#xA;MnBLN0xvME11WG9VbkovUUVJT0V2S0JZTVZJZmlXbUQ3Ni9yVVlUeWR1N3V3VTYv&#xD;&#xA;TllIOStSMEJQZ0JzYXVaR0RaS3ordXRSeVB2bHJRU05CcUN6TnBBRTA1Q1hZN29J&#xD;&#xA;dklXcU1EWUVXT2NHNkVucTRzVXlwUWM3RUFtaHJBRDFianhLR1hvOUhyb1RmYk94&#xD;&#xA;QkQxK0NGQnJ4OWwzcjRrSEx0ZWgrOWQ1SzdlZjcvK0txVndXK3RQTG9HQWxGbUdK&#xD;&#xA;TUpZeVhwNGw3a0ZGMURSdzJ4a1BGcnEwOWlGb3BmcGs4STFjaTNJeWNkR28zRTB3&#xD;&#xA;eDJpcGFScU5TeStvRTduUExlcnM1UzhOOTc5VFcyc05RclU5bWNqcHlienpFaEFy&#xD;&#xA;YzdRMkFQRWhOQm5XL0pTVzhua1pzQVQzSGJZK09KY2ErK0xFSVNpUFRJZkR0MWpa&#xD;&#xA;bmNiNkY3Y0o1SDBtajAyUVJDOWx5NitpTEVwYVRCV202dWw1Q1Z5T0UzRGIvQlNL&#xD;&#xA;M1ZPZ2pYM3k2MlJlSE94Z1VzRWRXcGMxakVlWnBtTU9OZGxjUGtua1laaFpacG1o&#xD;&#xA;eVl3bVZ2SnlsVDJFemwrd0l4VnVHUWJLVkhEMGl0NjZ2dmczVUlBYUlJL0x3cnJY&#xD;&#xA;V1BzNXB0YkY0ZTcvVWhCQUJObXRTa0FJNXQrVjh3NDA4WjdlZnBIZmYvRkFzOGlO&#xD;&#xA;QU5CendtSjliYXJHTU5PMlIycGdIdFRaZXplcE8yZloxTnAyUUxsd1NSanJ4SUd2&#xD;&#xA;eHp3dlU1VlpvajZVSHhFSTdhRTdQTzNjZ0xmZ3pCMFpoTDZhVWsweERFaVFBYjZR&#xD;&#xA;TlcxVU5xcFlObzhQbGdvNUFsZnRTb2JVajVuVURnQ3dDSWpWQWJmVE5MQ0luMzU5&#xD;&#xA;SXRLUXRHNnBmQ2luSjNyTWVWRlVON2dXT2swSVExeVZRZE9PNVFkZE9VZE52eW1i&#xD;&#xA;cFM2bStaS3ZNMm9KemVzMDFxY1pCK3JwdjZrSElwN3V5a0QzTXFyem8wejZZOG9i&#xD;&#xA;Q2gvK0RGZ2tYU1I3RHlMN0cxVDZHZFFkSmpETE1NUkZPeWNGUkh4WGY2Tmc4cE53&#xD;&#xA;bkxHL2ZlZlMxSHdrL1lPbkNQMSsrZjNFeFZUbCtaRjY2WEFZWTRsMzl3clVHZTdF&#xD;&#xA;bk4vb1Z2OTAzWjVGZkxUSTFuU1R1eFNtTUt0MHdlTjN4TTFJUllGZnBQVVpDdXl6&#xD;&#xA;Z0d2YVhqVDRzeStNY3FZRkc5bWN1UnRpaWM0OTl6LzhsTkNSZTdXNHRDdlIxVklt&#xD;&#xA;bHMvMXUzVXovVzIyUW1lNXFTVlkzbDE4blNSOHUyeEdZckZFVFF2T0tnS1N5R3hm&#xD;&#xA;eVFpR2l0ZXZEcGtnMXZTMXdSWEk5QktaTFYyODAvMU8yZXBScHJ4NUZLenB3cmxG&#xD;&#xA;WDBNR2ZEZitPYVhxTmUwUit3UzJBZDV3ZThqZ05RM2xGcktQc1FoekFJdlJ1V2ti&#xD;&#xA;WjFWVzhsQWhPS2lLZlMvWnhoWDhza2RkNmFmQTRQeXR3d213a2pwbWx6TGpEZG96&#xD;&#xA;MFY2dGdNLzAvMXZpWDEvc3ZOYXFnclNvRGZydGJ6aWl6aHBYRklyc3hadG1LZEVL&#xD;&#xA;bWNOZWRpblhIbFREckQ1cStWMHd4ajlqTTQvb0JEYm55RUk3ZHpIZzQ4NG8zMHp4&#xD;&#xA;WE9FUWhwSEdlYncvOExBZTNiTXFXU0RFZVIyWVlpUUxLSG01VWZ4Y3FkUFhxc1Yz&#xD;&#xA;VVNZMERXUitEMEwvSkdKQTZqSnlPTHphOFh6TnNHcW84ZzVseVpJUEtLTXBwU1VK&#xD;&#xA;TWZzQnJPdWZRMEx4MUVtdkg0akhMNWtLTjBmMTJjY0lPK2NnenpqcU5pVmp2aUhh&#xD;&#xA;VnNCUlRaREMzQUc2Umx6cW9kVmkxSXd6RVRYOTFYWkVwWVczS2huUzFLYm5VSmJn&#xD;&#xA;cVBET1BndFpLZGhyT24wTUttdXdaTy9oMENmK3Y3M3BJR0tLSUltVklSZ0tpNjMv&#xD;&#xA;SG4zWUhYNU5aQ3FMTjNqN2J5bE83TU52RGJ4RkZ3Yk1EQVlraHg1eVVMSldVR09L&#xD;&#xA;S2U4UUx5MDB5T0lIOEVNRndaZ0VDQ2dsb0dxSUlpVitzMUtLZEY4MmNULzVZalZ0&#xD;&#xA;bk5YYkJyMHU5ZVBtTUN1dktncmpuTUdxb2NpS2N5ZmRRcEhna01rTnNuZitoeEJU&#xD;&#xA;cFlVeVpXcjNVL0lGdjdEVml1TzJSZjJWREx2aGtJcUhNL09qQXo1L3ZGbGFSZVJ1&#xD;&#xA;V2hwTlY0YW9OcFZYbFdHVnVFV3FOQmZmb3Z3ZHpudllib3ZsSVlqR3hlMFRtdTNY&#xD;&#xA;V3dOMi9PS1NZQmdHSldNODdBVlBhNE8xcHlhK0ZiNzg2cXlXOC8wTzdFaFlhOTUv&#xD;&#xA;cDZON3NMVm9ZN28zSzRja0xRSDBGTytrTS91Y0IvWElxZVFxa2Yyc0srSFNRSHdQ&#xD;&#xA;OXNPRG9NOWQvRXRZbk9rOGpOejA3a2kveHBHd0dWbUtiaVVOTDAvNXlNQjRGWFRp&#xD;&#xA;VXVlOG9tNUk3OGx2TlRmdHVVWVg1Uy9lSmp6NTUxT2dhRUIvS2Y3R2pmbUlHVG9s&#xD;&#xA;V2l6azgxMnY0SXI2ZTVCWlZaSnUyZVh3OU1EcTQrZ004TXM2MjNSYzVWODhCNE56&#xD;&#xA;bTlwSTE5S2NkNUkxYmNsMW9jbGpsZVN4YVc5dlQxSzRxbjEyQ210N2RkZEVpQ2ZD&#xD;&#xA;ZEY4alRSbmkxQ25nVjBGcGNQY0RIT1cwQVBhN05TVmZhZWZLci94b3hSUTJkOUky&#xD;&#xA;NXRZUldEVk92bmdPL2lyc201SXpzcGRROEh5T21hODAyamhOMlpoa1FPSUFGSElW&#xD;&#xA;OHFnWnVjRGdjV01KeDV6RDFROFF5UEpaL2Z5RmV2MXVHM1UydlFZRVhxRGdBU0Za&#xD;&#xA;QmpMWFZhajFJRFlaQlIwdFdQekhkNnltL3lwbkFzWFpTbXVCMzcvRndTWDhzUHFC&#xD;&#xA;aU9hekRSMEo4eHArVHpYa2dNbFo1ek96TW14NzE1YWdNYW9OSmt2Y2hrbnkvTHpH&#xD;&#xA;WDgvSEoydVprNWJ5S1dFa0ZNWlhSRUlCZE5menF4QkZqMEV0QnhPcGp0OTAxWE1t&#xD;&#xA;MVlicC8wcWxFUkkrRU1KN1I3bXMxQWJHWS9YSVpyZmpqRmJkTGZ5SWdvZFI0WG1u&#xD;&#xA;eVVOenpySUhTWG9Ydm9sSTlTaFlIU0FpcDM3WjR4OHVCbkVpV0FXNlZYOTd0S2gw&#xD;&#xA;MDB2a1Z4UEptK0psdnhIYzdtYkFlU1d3RVJhR3pXdGdBVzdXT2dCL3oxMmRFSUhK&#xD;&#xA;aDBGc0pOY0xFUHlxY0psbmNzd1lYZXhHYTU3TGJ4S2RDWW93ZWFocVVIcC9tNk00&#xD;&#xA;M2lFWDhjMEM3V0xibmhFMTltTFN6VGJZeTZPRjhnRTkvMmVqUXpRcjlrdC9uMlNa&#xD;&#xA;NHQycG9xRkVXWno5WDN3MzdiU3RHNGMzTVczV0JPbFJBVmtZcjVJbTNQbWxmUmZq&#xD;&#xA;Yzdsck84cGpPQys2Mm9LZnhlSXNkNTQ4SHZvKzhhSC9XblF4cWd3dmg2RnI2eXcz&#xD;&#xA;TW5sRlVaQ3lyYUJMd2prdkhmeFNpZlVmZTJvdDdEVTlRSUlHSVFINWc5cnFENTMw&#xD;&#xA;SjdsQVBxcFMrWVBwdytXc000ejRQYUtjVm5HL09GenVCcGY5dTZlUGdYZHgzaTFO&#xD;&#xA;WVMvbGRMWTYweUNuUjQveEpKTEtML0ZSUTNvU242c1dlTjZlTGgrakpsaHhKSzd5&#xD;&#xA;c1ArbTRzS2tvN1VjZ0QxWEMrcDFROGJYZlFILzNHejd0clA0dGV0aGRNcVJKeTd0&#xD;&#xA;RnlKSzE0Z2tCWGZCTnA3bTRxRllrZmNjZ3JOTVF3UUJrcEtWRWlOaWl2VGlkd0hO&#xD;&#xA;b2c1a3dNZHFGWnVnRTloN1F3U1F2eEQvZms5R0hQN0t5L2RIbFJ3TkZZcUNkaFRj&#xD;&#xA;d0dTRE1LdXJjTlFKeDhVUVM4clRDM1p5K0V4cnVLZGZiTzA5K3o1OHJFVXdHaUww&#xD;&#xA;UnU4a3VLSnJDVUVYUGxhK1U4ZnVIQWFxUlpzZFNaS2ZOZTBKajNHamJRNzI4WjM0&#xD;&#xA;eE1TY2szWVRHTkZhMjdhbHdyK1pzU3YxejVPWXIzTFNyV3pUSXhaOVJwdkhsR0FS&#xD;&#xA;NHBzeE5oZ1AwakFQNTR6bmUzWENPaFdhWDFvaDVwSzVDWHZTNzhZeXFPcDVSWDVP&#xD;&#xA;Z1BFMkxhNlNEYStGRTVPQzYwOS9lenhndHYzMmw0alZma2x5NUJBbG4zVWtsY0xs&#xD;&#xA;Z3QxMzNNYXNPcEZOY3dzemJ4eHFCbnNCbWtYK1pXQkhYZmhhRXJTcXF2dlRLTGF4&#xD;&#xA;SW04eEtiN1NyVEFyWHE2YnlQMU50VGtXUnlIb1lqVElCNU9UQTdHUnZNQmppaTFT&#xD;&#xA;ZHJjVzdZejQrZDZxUlZXSHNMNWxqSkUrL2ZQQjVzWURtZ3lBYUwxZ0pwdHlKMkIy&#xD;&#xA;SDBnSUNDZ1ovQ21kcVJoR0swVEJQR0pWNjg1djhWRXVhcS93dWp3WWRCWmVIY3la&#xD;&#xA;aEJEUHJSMHRnYXpTMEtjY1dxb2Q2cWxaSW9Wb2tzeW5CWjI4VUIxVkRvTVNGcTRE&#xD;&#xA;K0tFQjhPUi9mSWJVSUgrQ0VSZXBqK2FmU3l1ckRWV1ozbG9RQTBNUmtGd1hjbkdo&#xD;&#xA;NVVpNnhQVTRib3E1d0k4T3FzbkY4aXBUeU5ZTmxiUERZL2piMUt6Tzl6T2FpNWJq&#xD;&#xA;T0VNbElYUHZwVGxJMWd0T2dOcXpBL0FkZzNBWjJ2Wnk4SzErSWljQklVRFdGYlA5&#xD;&#xA;YUtGYjRVMXpocUtDYVRsbjN6NTVzajI4ZmxoVHp5cXAvSkNmMEtJdjBWWEpQSFRu&#xD;&#xA;dXVWNWx5MW05dS92WTRTcW9yUGFuK0syU01RUUFRZnBpUGpoR0RDOFp3dm11MGR2&#xD;&#xA;bisyeXVyR0FnbHJ0VkR6V0UxU1BOMXVITHVYVlNLRzMza2kwMDV1ejRzVmc0Tngr&#xD;&#xA;eTF4OWpjaFB0c2hNQTVxTGNicUVvVDBva3p6Z01mbXFZMFZJMVh6WWpCTjF5c3VT&#xD;&#xA;bHdpTTh2TGd0VTRSNEd6TnR2YkdERWlIM3RnS2NtQWVnRStWY2JmR2VNWlg5NWtz&#xD;&#xA;RElRNnoyMFZWVU01US9yT3RWSW96VFdlQzBwZjU1ZmZMNk1rQkxrUFNJd2tFY0xK&#xD;&#xA;ZGJId0ZrOHhXTC85Q1FvY054a2NyamFIdXFnTHFJVy9wcU1kMmtFa1plb0YrS3RX&#xD;&#xA;N29vUHBEek5PYjFhOGpvVHYwVkJRTnhMNk8xaXd1dVhNUXJxSGRYcURmZ09QdS9F&#xD;&#xA;RTE0L0hOS0lXTFF6bk1HU0JHOGN6WTFLOWU2QkFjc2RmMndsS0h0TW93N1hRbkdm&#xD;&#xA;Q2Q2Y3gwd1ZJRGxwNnBPLzlGek01bGlwOTZGQVk0YzFsTDRVSmN0S3dwTjJac0p2&#xD;&#xA;V0RveWlranVSVkhmZ0Z0bHh1Lzl1Yy90THVSOXZObHFJR1JBcHQ3L1NFQ0pCZnlj&#xD;&#xA;UzBEb2kwVEVTOFNpTUxwQUZnMTFyMzljUWtCYjNjSVV3bFcrcy8zQnBkZGlXQ0xT&#xD;&#xA;QThIRDRuR09BMVBoVVFWNnNTREFYUVdOYjV0dVJ6YVJZTGV3dGsydzdjbGZEcmVn&#xD;&#xA;QVZmQTV6L2tXVlZVNW5UV2p2dmVkdXJweFd1aDFHYTc2MUxJbkNpcHNVRWo1UUYr&#xD;&#xA;di9FcVplTEdpOFBwampQK2ZvMDM2djVQeUkzUWNMVjR1cUxERWE4NDBIV0xSUWNQ&#xD;&#xA;Ui9GWFIxbk0veUliejZjaTRXMTNrbXZCamtwS3o2THkwV0Z3R1lxKzBKbmFBY3RH&#xD;&#xA;TGRKTFU5L3pVMUVuUnNDOWZuU0ZPazFjenBhZWREekU2T1JhUmY0OGNaVlJycy85&#xD;&#xA;dkRSZWo1VzFPdUdhZmlBdkwvTVh0Vi9KUk5xdE1EOFVQcDhrWmtwMzJCNzh0a3ZC&#xD;&#xA;c2dqUVJZSE4vSXprcmxYeWVKSThERmN3dUh4ZXJKYWt0NzR5Z2tXaE95MmFDOXdL&#xD;&#xA;TXl4T01teHBYZkwxM0VicHQ2ZzBxRExrSmdMNE4wdmhSVWRMQkFGbUpkYWdvUWtR&#xD;&#xA;WExkK0x5RnE0bU8rckNoeUVIdTlmdm1rcWw1QzJxV1NNVEpjU1Z4Zi8xRjJmWE5Z&#xD;&#xA;b3pOOXlNVjg3L3FJZkZNVGx3ajJaMkFiYTRsYVN6alNmZXdVcHNFOTd0clpsZzlu&#xD;&#xA;QVNsN3loUGJpZ3J6QnE5VkJIdm9CY1lldHRocldPaFpValQ0SFpqZDI2YitLTUxL&#xD;&#xA;Qit6MUlXWVRuc3htdnRpMDdXU01IbVBsYTB6ZlAzdHB6cW5DbWtVUEdWZnhud3Bt&#xD;&#xA;UnZlWTJBbjhEcVpXeFFaSWZDUHZHczJZczF6RHA4Ui9uQnd1a0t5U3U1dHVUaWkx&#xD;&#xA;VDdBU0habGZoejQ0c0R4TG0zNmsvYlk5TnBZSGlHbFFnZS9YRjFHbVUxTmQ5Rktw&#xD;&#xA;S1JBRG05ZU1rMytqbGFUT2J5aURCTGQ5Ym9Pa0FEZ05aVTdlVlZnZGMwbkNEcXNN&#xD;&#xA;YVJTQndLZGxNSC9NNldOMlhhcTczVDhINXd3UkgycmF1SDc4ZUxXSDFwS1dtSzBL&#xD;&#xA;ci8rNnVUbDc2MnpzUjdrby92dHo5ZUs1RTlYWXRRbzhUSFZXZUVra200MUJoVUdV&#xD;&#xA;OGtiTU5HSnl1S1haWC9HNFlVWG04ZDd3RlRVY1YwWHBlYkJuNWtHaTJvdGExWUw3&#xD;&#xA;TGFBS2t2M2RQbXYwbENMV01hZC8wNmc4UWVQcDdidzRNV0pTZVF3WHBGRUZJVnhh&#xD;&#xA;Um40OEFyOGFSTzRPdnhMNGhxK2RTZzg1ZkJPS0RtdkxGcmZlTHE2V3pUL0FpcnRC&#xD;&#xA;ZXdLR0t4VDRGUHlyVFdLczU5Ny9HSnlMT0dsOXJhTUZpTkFpdWdxRytWZ09WTGZs&#xD;&#xA;RlpCekJyMnRXSCtvei9ScE8zRFJQNjZEb3VOSXorSVNhenNYekY2RnNhVitkRUZo&#xD;&#xA;WnpGaGU0cXp0YjlWcWlPdVR0c2F0TzNFeUVDWkFUZUp2RGpiU0JONWVjcEs3b0pp&#xD;&#xA;MGc1aDd1TlRmV00vTndCZnBnaS93SzRXRnVZSm13bXU2Uml5Tit5elpqUFRud3NF&#xD;&#xA;Y0Q2T1pyNjZHc2R0Mzh3QXM1OFdUeUI0VHNZSlFhdDVNSTdXcnhDYlF3QUFHbk9M&#xD;&#xA;TlZGMzBsZXoyS0grM0lCV0pPYURVVldPMnBrK2tEcWg3azJnS0NiM2NrUVY1em1l&#xD;&#xA;dDdIZitmTTBiK0NPUjdlcEhRWjlEMXhDWU1Ya2NTbWMvcDRjREdqK3NxRjMyV2pj&#xD;&#xA;RXpVd01TY0FwZ0c4OE5XOWpUT21BZlFEWCtVZm5sTkQ1ZVhGODNRek5kUVRQUUFS&#xD;&#xA;OFZpRHNkNC9aQ0o5a3RIUFI3cXpoaVhyUUhENjB1a0J0bGtld2dnSE1Pc0MxQnFF&#xD;&#xA;eWl0dUQ3cUJHYlEwTHRYaXh5WXloaXhlRjZkQTB4NzJRanlSR1BZZ3NLbnRVTGR6&#xD;&#xA;L0JIWGxUOURPTzJCbTZqdnRlcjRPL2RBWllhdTFveUo3OVZvams4bDkzMlc5enRI&#xD;&#xA;Mmd5UkZsR3lZNkxlS2srMEl1VkNvZ0w5Zi94cnZPS2tyTk1LTnl6bkJKZ24ydkxq&#xD;&#xA;RlRZazhIWWl5M3JBN1dpcURRWWozSFFMWVdEMTlsQVR2ekt2ZFBoTUNQb3k4T0pE&#xD;&#xA;RE1OTVFxTDRhcld6ZURTWU44RXVuZFF3ZjRYV1NaZkZ6SVU0OU1NaVJ5RFEwcStO&#xD;&#xA;UnpOMWVZN1BWSWpjSEZVLzlsL0tWYS9ud2QwYXVxdWdQc0tpNkhBenpnVnQ1Qjly&#xD;&#xA;MnQ2Tkc1L2xVdVR0YU9MMTk4L3dta054SGU5TTEyNlFXUmV5WXQwVjNISFpyN3Az&#xD;&#xA;VlcrcXRLUXNMYVV6eGc0Ri9QL3JZeWIrQS9xRjVlc2FtL0ZzalhvSDQ5eldUVkJE&#xD;&#xA;NENxVGFRaUNWc2hVWGxPSHNkcFMvWU5hZU90MW1hS0hjWmg0VU9VbkVZcXRKazFY&#xD;&#xA;VktNNWl1QjhJbDBpYXlvRTJYMTVtYW9tRjROZUFJaTZhTFlaSkZXMW9TeUwybDNm&#xD;&#xA;eDBEWUpaMmxTWk9OOFc0OW1mT0hreEw3RUdhOGRzNDczM0tTRFRIQmgvZFFEc3dn&#xD;&#xA;ZWphRVBsVVRpZHUrSHN6dllqek5CL2pjV3l4YnF5THFEMWdyZWx0WDl3VVhWUkhH&#xD;&#xA;cU5GL3JXM1NIZjdrNSt2R3JDSUNGRXBqYU05ZHEwV2s3REIxbEZHelNhWmtzZWhX&#xD;&#xA;MGg4c0hsajRaZmxWR2VJRTg1UGJMTHJuTnE1eXRaK2FzZXFLV2hXQ2tlei95QjU0&#xD;&#xA;cy9XMnduTUpQa3JUZEtLYS9QVU82cEcwTDRVY2lTRlFtZjN3b0pHaHlhd3hia25o&#xD;&#xA;RTh0Y0paMWtzeE9qdTRad3VtZHkwbUNWQjl1dkpmcjZseWdkVW9mbFNWZmdtUlE1&#xD;&#xA;bkp5RXRSQ09mYldUTXhrZDJ3ZElEdjh4MDAyWW1iV252Y01YU0NUS1VXckpmdmpx&#xD;&#xA;RW8vWlJkL1dHVGE5Y1pHckhuSTVtSXpucUtlK0I3WHFQRVVMeE5NbExPVURDa0Yy&#xD;&#xA;dEtoeE9SZVZUZlpQKzhGU3ZtRkhaMURtU1RsN1hZMlBtdkZlMnVnaFdscW9pN25r&#xD;&#xA;ZFhzdWdtMDlrSHRRbmZTQmFidHZDRUNnRUF3NjRscEtQd2daMUZaMHE2R25UV0Nl&#xD;&#xA;dnIzM3FkNFlSOUQvZWNDcUhFSkU1dzNyRHg2S3JuREJqbWg4NnFxQ0NvTFo1cm16&#xD;&#xA;QT09PC94ZW5jOkNpcGhlclZhbHVlPjwveGVuYzpDaXBoZXJEYXRhPjwveGVuYzpF&#xD;&#xA;bmNyeXB0ZWREYXRhPjx4ZW5jOkVuY3J5cHRlZEtleSB4bWxuczp4ZW5jPSJodHRw&#xD;&#xA;Oi8vd3d3LnczLm9yZy8yMDAxLzA0L3htbGVuYyMiIElkPSJpZC1GVlhtdlBHNDh2&#xD;&#xA;WmNHcmkzckprb3ZDZE1wbGstIj48eGVuYzpFbmNyeXB0aW9uTWV0aG9kIEFsZ29y&#xD;&#xA;aXRobT0iaHR0cDovL3d3dy53My5vcmcvMjAwMS8wNC94bWxlbmMjcnNhLTFfNSIv&#xD;&#xA;Pjx4ZW5jOkNpcGhlckRhdGE+PHhlbmM6Q2lwaGVyVmFsdWU+Z2U4cTk2QUxxcHo4&#xD;&#xA;MTNTYmdXUWNmQTF6cFk5Mjg2cUsxT3dtUFI4YmFEeGo3dzBWd29UNWpwcUQyYU9t&#xD;&#xA;Uk1jMHZHY2tmTUVBUHFuQVJBd0FodXRmSE1SWEovUk9UZXhVSmc1aWdzVEk0WkpV&#xD;&#xA;d21GZnhIV3BVODBwQlJKSk5NbGZHbm1LbGFWT3R5RlVmOXJLVkNYQUZXYWdsa3k4&#xD;&#xA;Y25VYjNUQm0yc2dpL3picE1KeXREUUdoVy80UUhiRW9od2xmWERMVzQ3Z0ZWb01w&#xD;&#xA;WmdxQ1lkcy9ybmZUcHp5RmZqNGkwOWVqL1A3S0x1ZVlJZUhLY0FBaWlkNVZDY1hI&#xD;&#xA;bVRGRXlENjhaU0E4TVlrK2FQSzUxd3NTNGRRb0ZpM3NJdDg5L3E2eEFhSnhRUWov&#xD;&#xA;WlRyM1JUZWtwVG53L0NpOUIxRTJDUHpQWFBpNlJIWnNIbml1azd3TFdRPT08L3hl&#xD;&#xA;bmM6Q2lwaGVyVmFsdWU+PC94ZW5jOkNpcGhlckRhdGE+PHhlbmM6UmVmZXJlbmNl&#xD;&#xA;TGlzdD48eGVuYzpEYXRhUmVmZXJlbmNlIFVSST0iI2lkLVdHSnNHRlFEY1RSZEp6&#xD;&#xA;V3FvZDEzVGxoNHoyTS0iLz48L3hlbmM6UmVmZXJlbmNlTGlzdD48L3hlbmM6RW5j&#xD;&#xA;cnlwdGVkS2V5Pjwvc2FtbDpFbmNyeXB0ZWRBc3NlcnRpb24+PC9zYW1scDpSZXNw&#xD;&#xA;b25zZT4=&#xD;&#xA;" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="413a7621-eab1-4f7b-bc74-772913012589" Version="1.1" Url="{{QA}}/UI/bootstrap/css/bootstrap.min.css" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="text/css, */*" />
+        <Header Name="Referer" Value="{{QA}}/IONGate" />
+        <Header Name="Accept-Language" Value="en-CA" />
+        <Header Name="Accept-Encoding" Value="gzip, deflate" />
+        <Header Name="User-Agent" Value="Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 10.0; WOW64; Trident/7.0)" />
+        <Header Name="Connection" Value="Keep-Alive" />
+        <Header Name="Cookie" Value="language=en-US; this.sid={{sid}}; LtpaToken2={{LtpaToken2}}=" />
+      </Headers>
+    </Request>
+    <Request Method="GET" Guid="141b795b-8f15-4056-817c-0df5eb62a59f" Version="1.1" Url="{{QA}}/UI/css/styles.css" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="text/css, */*" />
+        <Header Name="Referer" Value="{{QA}}/IONGate" />
+        <Header Name="Accept-Language" Value="en-CA" />
+        <Header Name="Accept-Encoding" Value="gzip, deflate" />
+        <Header Name="User-Agent" Value="Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 10.0; WOW64; Trident/7.0)" />
+        <Header Name="Connection" Value="Keep-Alive" />
+        <Header Name="Cookie" Value="language=en-US; this.sid={{sid}}; LtpaToken2={{LtpaToken2}}=" />
+      </Headers>
+    </Request>
+    <Request Method="GET" Guid="47b28deb-12f4-4f98-82f0-c833b1933f8e" Version="1.1" Url="{{QA}}/UI/ajax/service_status_brief.html" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="text/html, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{QA}}/IONGate" />
+        <Header Name="Cookie" Value="language=en-US; this.sid={{sid}}; LtpaToken2={{LtpaToken2}}=" />
+        <Header Name="Accept-Language" Value="en-CA" />
+        <Header Name="Accept-Encoding" Value="gzip, deflate" />
+        <Header Name="User-Agent" Value="Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 10.0; WOW64; Trident/7.0)" />
+        <Header Name="Connection" Value="Keep-Alive" />
+      </Headers>
+    </Request>
+    <Request Method="GET" Guid="529da0c6-0bd5-4ed5-840a-a272301927b9" Version="1.1" Url="{{QA}}/UI/ajax/service_status_brief.html" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="text/html, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{QA}}/IONGate" />
+        <Header Name="Cookie" Value="language=en-US; this.sid={{sid}}; LtpaToken2={{LtpaToken2}}=" />
+        <Header Name="Accept-Language" Value="en-CA" />
+        <Header Name="Accept-Encoding" Value="gzip, deflate" />
+        <Header Name="User-Agent" Value="Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 10.0; WOW64; Trident/7.0)" />
+        <Header Name="Connection" Value="Keep-Alive" />
+      </Headers>
+    </Request>
+    <Request Method="GET" Guid="a898164d-a7b5-41dd-9e58-4299c3539f5c" Version="1.1" Url="{{QA}}/UI/ajax/service_status_brief.html" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="text/html, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{QA}}/IONGate" />
+        <Header Name="Cookie" Value="language=en-US; this.sid={{sid}}; LtpaToken2={{LtpaToken2}}=" />
+        <Header Name="Accept-Language" Value="en-CA" />
+        <Header Name="Accept-Encoding" Value="gzip, deflate" />
+        <Header Name="User-Agent" Value="Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 10.0; WOW64; Trident/7.0)" />
+        <Header Name="Connection" Value="Keep-Alive" />
+      </Headers>
+    </Request>
+    <Request Method="GET" Guid="67085829-0969-4deb-858a-bfdc0fe48edd" Version="1.1" Url="{{QA}}/UI/images/bkgrnd_btn_RO.png" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="{{QA}}/UI/css/styles.css" />
+        <Header Name="Cookie" Value="language=en-US; this.sid={{sid}}; LtpaToken2={{LtpaToken2}}=" />
+      </Headers>
+    </Request>
+    <Request Method="GET" Guid="ff434911-e9b3-4327-af4a-686cffb782bb" Version="1.1" Url="{{QA}}/UI/images/checkbox_chkd.png" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="{{QA}}/IONGate" />
+        <Header Name="Cookie" Value="language=en-US; this.sid={{sid}}; LtpaToken2={{LtpaToken2}}=" />
+        <Header Name="User-Agent" Value="Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 10.0; WOW64; Trident/7.0)" />
+        <Header Name="Accept-Encoding" Value="gzip, deflate, br" />
+        <Header Name="Accept-Language" Value="en-US,en;q=0.5" />
+        <Header Name="Connection" Value="keep-alive" />
+        <Header Name="If-Modified-Since" Value="Sat, 30 Sep 2017 21:10:18 GMT" />
+        <Header Name="Host" Value="10.69.11.245:15003" />
+        <Header Name="Accept" Value="image/png, image/svg+xml, image/jxr, image/*;q=0.8, */*;q=0.5" />
+      </Headers>
+    </Request>
+    <Comment CommentText="Click Launch Panorama Immunization" />
+    <Request Method="GET" Guid="86800cc7-b55d-44dd-bc5c-0a2f3d3ffdf2" Version="1.1" Url="{{QA}}/SecurityWeb/Portal" ThinkTime="14" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="True" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="{{QA}}/IONGate" />
+        <Header Name="Cookie" Value="language=en-US" />
+        <Header Name="Accept" Value="text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8" />
+        <Header Name="Accept-Encoding" Value="gzip, deflate" />
+        <Header Name="Accept-Language" Value="en-CA" />
+        <Header Name="Connection" Value="keep-alive" />
+        <Header Name="User-Agent" Value="Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 10.0; WOW64; Trident/7.0)" />
+        <Header Name="Host" Value="10.69.11.245:15003" />
+        <Header Name="Cookie" Value="this.sid={{sid}}" />
+        <Header Name="Cookie" Value="LtpaToken2={{LtpaToken2}}" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam6.loginForm:submitButton" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="loginForm:submitButton" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam7.loginForm:roleSelect" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; sel" />
+            <RuleParameter Name="Index" Value="3" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam8.loginForm:languageSelect" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; sel" />
+            <RuleParameter Name="Index" Value="5" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam9.loginForm" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; nam" />
+            <RuleParameter Name="Index" Value="3" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam10.loginForm:roleSelect" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; sel" />
+            <RuleParameter Name="Index" Value="3" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam11.loginForm:languageSelect" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; sel" />
+            <RuleParameter Name="Index" Value="5" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam12.loginForm:submitButton" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; id=" />
+            <RuleParameter Name="Index" Value="7" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam13.javax.faces.ViewState" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; /&gt;&#xA;" />
+            <RuleParameter Name="Index" Value="8" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+    </Request>
+    <Condition UniqueStringId="85642bbb-2e72-49f8-968b-0be7267984b4">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="SSO.SSO#csv.Org" />
+          <RuleParameter Name="ComparisonOperator" Value="Not Equals" />
+          <RuleParameter Name="Value" Value="" />
+          <RuleParameter Name="IgnoreCase" Value="True" />
+          <RuleParameter Name="UseRegularExpression" Value="False" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <Request Method="POST" Guid="d34e3ea8-f122-4764-b37e-8b711badb41e" Version="1.1" Url="{{QA}}/SecurityWeb/roleSelect/loginRoleSelect.xhtml" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="{{QA}}/DashBoard/pages/dashBoard.xhtml.xwar" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Referer" Value="{{QA}}/SecurityWeb/Portal" />
+              <Header Name="Cookie" Value="language=en-US;" />
+              <Header Name="Cookie" Value="this.sid={{sid}}" />
+              <Header Name="Cookie" Value="LtpaToken2={{LtpaToken2}}=" />
+            </Headers>
+            <CorrelationExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam2.ctx" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="?ctx=" />
+                  <RuleParameter Name="EndsWith" Value="&quot;" />
+                  <RuleParameter Name="Index" Value="0" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam5.type" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="?type=" />
+                  <RuleParameter Name="EndsWith" Value="'" />
+                  <RuleParameter Name="Index" Value="0" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+            </CorrelationExtractionRules>
+            <FormPostHttpBody>
+              <FormPostParameter Name="loginForm" Value="{{$HIDDEN1.loginForm}}" RecordedValue="loginForm" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="loginForm:orgSelect" Value="{{SSO.SSO#csv.Org}}" RecordedValue="3531" CorrelationBinding="{{FormPostParam7.loginForm:roleSelect}}" UrlEncode="True" />
+              <FormPostParameter Name="loginForm:languageSelect" Value="en_CA" RecordedValue="en_CA" CorrelationBinding="{{FormPostParam8.loginForm:languageSelect}}" UrlEncode="True" />
+              <FormPostParameter Name="loginForm:submitButton" Value="Continue/Continuer" RecordedValue="Continue/Continuer" CorrelationBinding="{{FormPostParam6.loginForm:submitButton}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="j_id1:j_id2" CorrelationBinding="" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+    <Request Method="POST" Guid="d34e3ea8-f122-4764-b37e-8b711badb41e" Version="1.1" Url="{{QA}}/SecurityWeb/roleSelect/loginRoleSelect.xhtml" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="{{QA}}/DashBoard/pages/dashBoard.xhtml.xwar" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="{{QA}}/SecurityWeb/Portal" />
+        <Header Name="Cookie" Value="language=en-US;" />
+        <Header Name="Cookie" Value="this.sid={{sid}}" />
+        <Header Name="Cookie" Value="LtpaToken2={{LtpaToken2}}=" />
+      </Headers>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam2.ctx" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="?ctx=" />
+            <RuleParameter Name="EndsWith" Value="&quot;" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam5.type" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="?type=" />
+            <RuleParameter Name="EndsWith" Value="'" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+      <FormPostHttpBody>
+        <FormPostParameter Name="loginForm" Value="{{$HIDDEN1.loginForm}}" RecordedValue="loginForm" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="loginForm:orgSelect" Value="{{SSO.SSO#csv.Org}}" RecordedValue="3531" CorrelationBinding="{{FormPostParam7.loginForm:roleSelect}}" UrlEncode="True" />
+        <FormPostParameter Name="loginForm:roleSelect" Value="{{SSO.SSO#csv.Role}}" RecordedValue="3531" CorrelationBinding="{{FormPostParam7.loginForm:roleSelect}}" UrlEncode="True" />
+        <FormPostParameter Name="loginForm:languageSelect" Value="en_CA" RecordedValue="en_CA" CorrelationBinding="{{FormPostParam8.loginForm:languageSelect}}" UrlEncode="True" />
+        <FormPostParameter Name="loginForm:submitButton" Value="Continue/Continuer" RecordedValue="Continue/Continuer" CorrelationBinding="{{FormPostParam6.loginForm:submitButton}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="j_id1:j_id2" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="70b6e46a-c9c6-4436-a1f1-4b6fda126f93" Version="1.1" Url="{{QA}}/DashBoard/UIContextHeaderServlet" ThinkTime="4" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="{{QA}}/DashBoard/pages/dashBoard.xhtml.xwar" />
+        <Header Name="Cookie" Value="language=en-US;" />
+        <Header Name="Cookie" Value="this.sid={{sid}}" />
+        <Header Name="Cookie" Value="LtpaToken2={{LtpaToken2}}=" />
+      </Headers>
+      <QueryStringParameters>
+        <QueryStringParameter Name="type" Value="tnCount" RecordedValue="tnCount" CorrelationBinding="{{QueryStringParam5.type}}" UrlEncode="False" UseToGroupResults="False" />
+      </QueryStringParameters>
+    </Request>
+    <Condition UniqueStringId="ef038ff2-810d-4027-8c1d-b1975b1680cd">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="Module" />
+          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+          <RuleParameter Name="Value" Value="IMM" />
+          <RuleParameter Name="IgnoreCase" Value="True" />
+          <RuleParameter Name="UseRegularExpression" Value="False" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <Request Method="GET" Guid="f9e14ef6-23ce-45ae-820c-b8111571f83f" Version="1.1" Url="{{QA}}/ClientIndicesWeb/pages/client/clientSearch.faces" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Referer" Value="{{QA}}/DashBoard/pages/dashBoard.xhtml.xwar" />
+              <Header Name="Cookie" Value="language=en-US;" />
+              <Header Name="Cookie" Value="this.sid={{sid}}" />
+              <Header Name="Cookie" Value="LtpaToken2={{LtpaToken2}}=" />
+            </Headers>
+            <CorrelationExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam6.ctx" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="?ctx=" />
+                  <RuleParameter Name="EndsWith" Value="&quot;" />
+                  <RuleParameter Name="Index" Value="0" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam7.type" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="?type=" />
+                  <RuleParameter Name="EndsWith" Value="'" />
+                  <RuleParameter Name="Index" Value="0" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+            </CorrelationExtractionRules>
+            <QueryStringParameters>
+              <QueryStringParameter Name="ctx" Value="com.ibm.pdc.ephs.immunization" RecordedValue="com.ibm.pdc.ephs.immunization" CorrelationBinding="{{QueryStringParam2.ctx}}" UrlEncode="False" UseToGroupResults="False" />
+            </QueryStringParameters>
+          </Request>
+          <Request Method="GET" Guid="9f622138-73c4-4313-b783-366d26aaa9a1" Version="1.1" Url="{{QA}}/ClientIndicesWeb/UIContextHeaderServlet" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Referer" Value="{{QA}}/ClientIndicesWeb/pages/client/clientSearch.faces?ctx=com.ibm.pdc.ephs.immunization" />
+              <Header Name="Cookie" Value="language=en-US;" />
+              <Header Name="Cookie" Value="this.sid={{sid}}" />
+              <Header Name="Cookie" Value="LtpaToken2={{LtpaToken2}}=" />
+            </Headers>
+            <QueryStringParameters>
+              <QueryStringParameter Name="type" Value="tnCount" RecordedValue="tnCount" CorrelationBinding="{{QueryStringParam7.type}}" UrlEncode="False" UseToGroupResults="False" />
+            </QueryStringParameters>
+          </Request>
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+    <Condition UniqueStringId="5251f8f1-a47e-4121-8148-d27a951bdae8">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="Module" />
+          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+          <RuleParameter Name="Value" Value="INV" />
+          <RuleParameter Name="IgnoreCase" Value="True" />
+          <RuleParameter Name="UseRegularExpression" Value="False" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <Comment CommentText="To Inventory" />
+          <Request Method="GET" Guid="8775a257-fc0d-42a4-af41-37f2ea9ffdee" Version="1.1" Url="https://10.69.11.245:15003/Inventory/pages/catalogue/CatalogueItemSearch.xhtml" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Referer" Value="{{QA}}/DashBoard/pages/dashBoard.xhtml.xwar" />
+              <Header Name="Cookie" Value="language=en-US;" />
+              <Header Name="Cookie" Value="this.sid={{sid}}" />
+              <Header Name="Cookie" Value="LtpaToken2={{LtpaToken2}}=" />
+            </Headers>
+            <QueryStringParameters>
+              <QueryStringParameter Name="menu" Value="1" RecordedValue="1" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+            </QueryStringParameters>
+          </Request>
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+  </Items>
+  <DataSources>
+    <DataSource Name="SSO" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\..\Data\SSO.csv">
+      <Tables>
+        <DataSourceTable Name="SSO#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+  </DataSources>
+  <ContextParameters>
+    <ContextParameter Name="sessionID1" Value="" />
+    <ContextParameter Name="Question" Value="" />
+    <ContextParameter Name="sid" Value="" />
+    <ContextParameter Name="LtpaToken2" Value="" />
+    <ContextParameter Name="QA" Value="https://10.69.11.245:15003" />
+    <ContextParameter Name="PPE" Value="" />
+    <ContextParameter Name="HerePageType" Value="" />
+    <ContextParameter Name="Module" Value="INV" />
+  </ContextParameters>
+</WebTest>

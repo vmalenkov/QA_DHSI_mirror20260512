@@ -1,0 +1,415 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebTest Name="Adhoc Query INV" Id="ead503c9-949e-426b-836e-198050de6418" Owner="" Priority="2147483647" Enabled="True" CssProjectStructure="" CssIteration="" Timeout="0" WorkItemIds="" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" Description="" CredentialUserName="" CredentialPassword="" PreAuthenticate="True" Proxy="default" StopOnError="False" RecordedResultFile="Adhoc Query.51b9d4b9-e495-4e24-953d-4548463851fd.rec.webtestresult" ResultsLocale="">
+  <Items>
+    <IncludedWebTest Name="PPE4 PEAR INV Adhoc Login" Path="ppe4 pear inv adhoc login.webtest" Id="496e0a6e-04a4-4865-8965-f98feff50718" IsCodedWebTest="False" InheritWebTestSettings="False" />
+    <Loop UniqueStringId="811ce6e6-6cc1-4caf-82af-ae0aca25fa27">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.CountingLoopRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Counting Loop" Description="Executes the requests contained in the loop a specified number of times." MaxIterations="-1" AdvanceDataCursors="False">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="Loop Counter" />
+          <RuleParameter Name="IterationsCount" Value="1" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Items>
+        <Request Method="GET" Guid="a0a69833-1192-4f9a-9322-278e4b04dbf4" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" ThinkTime="4" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <RequestPlugins>
+            <RequestPlugin Classname="PanoramaPlagins.RQ.ClearContextParameters, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="ClearContextParameters" Description="" />
+          </RequestPlugins>
+          <QueryStringParameters>
+            <QueryStringParameter Name="b_action" Value="xts.run" RecordedValue="xts.run" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+            <QueryStringParameter Name="m" Value="portal/cc.xts" RecordedValue="portal/cc.xts" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+            <QueryStringParameter Name="m_folder" Value="i9409721DA4874A0581FEC12ACE8FCFE8" RecordedValue="i9409721DA4874A0581FEC12ACE8FCFE8" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+          </QueryStringParameters>
+        </Request>
+        <Request Method="GET" Guid="01ae9538-bbaf-44b9-8d7a-9a57cea975c3" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" ReportingName="" IgnoreHttpStatusCode="False">
+          <QueryStringParameters>
+            <QueryStringParameter Name="b_action" Value="xts.run" RecordedValue="xts.run" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+            <QueryStringParameter Name="m" Value="portal/cc.xts" RecordedValue="portal/cc.xts" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+            <QueryStringParameter Name="m_folder" Value="i9409721DA4874A0581FEC12ACE8FCFE8" RecordedValue="i9409721DA4874A0581FEC12ACE8FCFE8" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+          </QueryStringParameters>
+        </Request>
+        <Request Method="POST" Guid="5a0dd16b-b371-44aa-9dc3-6650c04ba5a8" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder=i9409721DA4874A0581FEC12ACE8FCFE8" />
+          </Headers>
+          <ExtractionRules>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="CacheContext" DisplayName="Extract Text" Description="Extract text from the response and place it into the test context.">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;&gt;&lt;in" />
+                <RuleParameter Name="Index" Value="6" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+          </ExtractionRules>
+          <CorrelationExtractionRules>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam34.generic.http://developer.cognos.com/ceba/constants/contentManagerCacheOptionEnum#context" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;&gt;&lt;in" />
+                <RuleParameter Name="Index" Value="6" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+          </CorrelationExtractionRules>
+          <FormPostHttpBody>
+            <FormPostParameter Name="b_action" Value="xts.run" RecordedValue="xts.run" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="m" Value="portal/launch.xts" RecordedValue="portal/launch.xts" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="ui.gateway" Value="/ibmcognos/cgi-bin/cognos.cgi" RecordedValue="/ibmcognos/cgi-bin/cognos.cgi" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="ui.tool" Value="QueryStudio" RecordedValue="QueryStudio" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="ui.backURL" Value="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder=i9409721DA4874A0581FEC12ACE8FCFE8" RecordedValue="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder=i9409721DA4874A0581FEC12ACE8FCFE8" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="ui.object" Value="/content/folder[@name='PEAR']/folder[@name='INV Adhoc Query']/query[@name='INV Adhoc Query']" RecordedValue="/content/folder[@name='PEAR']/folder[@name='INV Adhoc Query']/query[@name='INV Adhoc Query']" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="ui.drillThroughTargetParameterValues" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="ui.action" Value="edit" RecordedValue="edit" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="run.prompt" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="launch.openJSStudioInFrame" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+          </FormPostHttpBody>
+        </Request>
+        <Request Method="GET" Guid="cf1ca637-9530-41f5-af66-dfdde5191a84" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/qs/closedialog.html" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" />
+          </Headers>
+        </Request>
+        <Request Method="GET" Guid="70bec9c9-2918-446c-a3c2-b5fda1986117" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/skins/corporate/prompting/images/spacer.gif" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" />
+          </Headers>
+        </Request>
+        <Request Method="GET" Guid="4467ae42-7e80-4a35-9f37-d175ed22cc69" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/skins/corporate/prompting/images/spacer.gif" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" />
+          </Headers>
+        </Request>
+        <Loop UniqueStringId="456cde00-e66c-4076-8b64-277e95eed110">
+          <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter." MaxIterations="20" AdvanceDataCursors="False">
+            <RuleParameters>
+              <RuleParameter Name="ContextParameterName" Value="ReportGenerated" />
+              <RuleParameter Name="ComparisonOperator" Value="Not Equals" />
+              <RuleParameter Name="Value" Value="Title" />
+              <RuleParameter Name="IgnoreCase" Value="True" />
+              <RuleParameter Name="UseRegularExpression" Value="False" />
+            </RuleParameters>
+          </ConditionalRule>
+          <Items>
+            <Request Method="POST" Guid="abd4953c-073f-4a09-8af9-18ea58043c30" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Adhoc report" IgnoreHttpStatusCode="False">
+              <Headers>
+                <Header Name="Referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" />
+              </Headers>
+              <ExtractionRules>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="3" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                  <RuleParameters>
+                    <RuleParameter Name="Required" Value="True" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="ReportGenerated" DisplayName="Extract Text" Description="Extract text from the response and place it into the test context.">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="eQS&quot;&gt;" />
+                    <RuleParameter Name="EndsWith" Value="&lt;/spa" />
+                    <RuleParameter Name="Index" Value="0" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+              </ExtractionRules>
+              <CorrelationExtractionRules>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam1.b_action" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                    <RuleParameter Name="Index" Value="4" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam2.cv.actionState" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="e&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                    <RuleParameter Name="Index" Value="2" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam3.cv.catchLogOnFault" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                    <RuleParameter Name="Index" Value="1" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam4.cv.responseFormat" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="t&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;e" />
+                    <RuleParameter Name="Index" Value="2" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam5.cv.showFaultPage" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                    <RuleParameter Name="Index" Value="1" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam6.errURL" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="L&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                    <RuleParameter Name="Index" Value="1" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam7.executionParameters" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="s&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;m" />
+                    <RuleParameter Name="Index" Value="1" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam8.m_tracking" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="g&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;m" />
+                    <RuleParameter Name="Index" Value="1" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam9.specificationType" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="e&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;u" />
+                    <RuleParameter Name="Index" Value="0" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam10.ui.action" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="ack(&quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;,fun" />
+                    <RuleParameter Name="Index" Value="1" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam11.ui.cafcontextid" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="ext(&quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;);&#xA;w" />
+                    <RuleParameter Name="Index" Value="0" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam12.ui.conversation" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;m" />
+                    <RuleParameter Name="Index" Value="5" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam13.ui.primaryAction" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;q" />
+                    <RuleParameter Name="Index" Value="0" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam14.qs.firstRun" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                    <RuleParameter Name="Index" Value="1" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam15.cmQueryModelReportName" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="e&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;u" />
+                    <RuleParameter Name="Index" Value="1" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam16.metadataInformationURI" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="I&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                    <RuleParameter Name="Index" Value="0" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam17.CV_jsID" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="D&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;u" />
+                    <RuleParameter Name="Index" Value="0" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam18.cmQueryModelMetadataModelSearchPath" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;/&gt;&#xA;&lt;" />
+                    <RuleParameter Name="Index" Value="17" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam19.cv.useAjax" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="x&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                    <RuleParameter Name="Index" Value="0" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam20.cmLastModelSearchPath" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;/&gt;&#xA;&lt;" />
+                    <RuleParameter Name="Index" Value="17" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam21.sel" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;q" />
+                    <RuleParameter Name="Index" Value="0" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam22.reportTitle" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="e&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;v" />
+                    <RuleParameter Name="Index" Value="3" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam23.viewerTitle" DisplayName="" Description="">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="e&quot;: &quot;" />
+                    <RuleParameter Name="EndsWith" Value="&quot;, &quot;v" />
+                    <RuleParameter Name="Index" Value="3" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+              </CorrelationExtractionRules>
+              <FormPostHttpBody>
+                <FormPostParameter Name="ui.gateway" Value="/ibmcognos/cgi-bin/cognos.cgi" RecordedValue="/ibmcognos/cgi-bin/cognos.cgi" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.tool" Value="QueryStudio" RecordedValue="QueryStudio" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.object" Value="/content/folder[@name='PEAR']/folder[@name='INV Adhoc Query']/query[@name='INV Adhoc Query']" RecordedValue="/content/folder[@name='PEAR']/folder[@name='INV Adhoc Query']/query[@name='INV Adhoc Query']" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.spec" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.errURL" Value="javascript:parent.cancelErrorPage();" RecordedValue="javascript:parent.cancelErrorPage();" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.conversation" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.action" Value="edit" RecordedValue="edit" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.cafcontextid" Value="{{ContextID}}" RecordedValue="CAFW000000a0Q0FGQTYwMDAwMDAwMDlBaFFBQUFDNk80QTdXSEs2Q2dMc2VNLTJiVFB2MEJtZHVBY0FBQUJUU0VFdE1qVTJJQUFBQUtWd3gzYzd0Vnc0bU1PVFl0RHlHT1JoTFRQQWI1QjhqSi1TRm5VLUR5OGE0MDQ4OTZ8cXM_" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.backURL" Value="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder=i9409721DA4874A0581FEC12ACE8FCFE8" RecordedValue="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder=i9409721DA4874A0581FEC12ACE8FCFE8" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.cacheContext" Value="{{CacheContext}}" RecordedValue="https://10.247.245.41:9300/p2pd/servlet/dispatch__!%%!__reportQuery__!%%!__/content/folder[@name='PEAR']/folder[@name='INV Adhoc Query']/query[@name='INV Adhoc Query']__!%%!__9d7ff28da5577ea00c4e58bb99ff7e98fcbe2536c26ebb4f5a25e621f6030de2__!%%!__packageQuery__!%%!__/content/folder[@name='PEAR']/folder[@name='INVENTORY']/folder[@name='INV_Package']/package[@name='PEAR_Inventory']__!%%!__d08cbe9fb3184d91002fe40d36e28e7876d2cb36e0fbdb09084bb9f284fb1e50__!%%!__accountQuery__!%%!__1193741348__!%%!__3b69290fd6a1eaff3062d06782309bf4726f6d42f75925f5dae5bb474e53db51__!%%!__" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="run.prompt" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="sel" Value="edit" RecordedValue="edit" CorrelationBinding="{{FormPostParam24.sel}}" UrlEncode="True" />
+                <FormPostParameter Name="cmLastModelSearchPath" Value="/content/folder[@name='PEAR']/folder[@name='INVENTORY']/folder[@name='INV_Package']/package[@name='PEAR_Inventory']/model[@name='model']" RecordedValue="/content/folder[@name='PEAR']/folder[@name='INVENTORY']/folder[@name='INV_Package']/package[@name='PEAR_Inventory']/model[@name='model']" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="cmQueryModelMetadataModelSearchPath" Value="/content/folder[@name='PEAR']/folder[@name='INVENTORY']/folder[@name='INV_Package']/package[@name='PEAR_Inventory']/model[@name='model']" RecordedValue="/content/folder[@name='PEAR']/folder[@name='INVENTORY']/folder[@name='INV_Package']/package[@name='PEAR_Inventory']/model[@name='model']" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="cmQueryModelReportName" Value="en-us:::INV Adhoc Query" RecordedValue="en-us:::INV Adhoc Query" CorrelationBinding="{{FormPostParam25.cmQueryModelReportName}}" UrlEncode="True" />
+                <FormPostParameter Name="b_action" Value="cognosViewer" RecordedValue="cognosViewer" CorrelationBinding="{{FormPostParam26.b_action}}" UrlEncode="True" />
+                <FormPostParameter Name="generic.http://developer.cognos.com/ceba/constants/contentManagerCacheOptionEnum#context" Value="https://10.247.245.41:9300/p2pd/servlet/dispatch__!%%!__reportQuery__!%%!__/content/folder[@name='PEAR']/folder[@name='INV Adhoc Query']/query[@name='INV Adhoc Query']__!%%!__9d7ff28da5577ea00c4e58bb99ff7e98fcbe2536c26ebb4f5a25e621f6030de2__!%%!__packageQuery__!%%!__/content/folder[@name='PEAR']/folder[@name='INVENTORY']/folder[@name='INV_Package']/package[@name='PEAR_Inventory']__!%%!__d08cbe9fb3184d91002fe40d36e28e7876d2cb36e0fbdb09084bb9f284fb1e50__!%%!__accountQuery__!%%!__1193741348__!%%!__3b69290fd6a1eaff3062d06782309bf4726f6d42f75925f5dae5bb474e53db51__!%%!__" RecordedValue="https://10.247.245.41:9300/p2pd/servlet/dispatch__!%%!__reportQuery__!%%!__/content/folder[@name='PEAR']/folder[@name='INV Adhoc Query']/query[@name='INV Adhoc Query']__!%%!__9d7ff28da5577ea00c4e58bb99ff7e98fcbe2536c26ebb4f5a25e621f6030de2__!%%!__packageQuery__!%%!__/content/folder[@name='PEAR']/folder[@name='INVENTORY']/folder[@name='INV_Package']/package[@name='PEAR_Inventory']__!%%!__d08cbe9fb3184d91002fe40d36e28e7876d2cb36e0fbdb09084bb9f284fb1e50__!%%!__accountQuery__!%%!__1193741348__!%%!__3b69290fd6a1eaff3062d06782309bf4726f6d42f75925f5dae5bb474e53db51__!%%!__" CorrelationBinding="{{FormPostParam34.generic.http://developer.cognos.com/ceba/constants/contentManagerCacheOptionEnum#context}}" UrlEncode="True" />
+                <FormPostParameter Name="cv.responseFormat" Value="qs" RecordedValue="qs" CorrelationBinding="{{FormPostParam27.cv.responseFormat}}" UrlEncode="True" />
+                <FormPostParameter Name="run.outputFormat" Value="HTMLFragment" RecordedValue="HTMLFragment" CorrelationBinding="{{FormPostParam28.run.outputFormat}}" UrlEncode="True" />
+                <FormPostParameter Name="run.xslURL" Value="qs.xsl" RecordedValue="qs.xsl" CorrelationBinding="{{FormPostParam29.run.xslURL}}" UrlEncode="True" />
+                <FormPostParameter Name="specificationType" Value="reportServiceQuerySpecification" RecordedValue="reportServiceQuerySpecification" CorrelationBinding="{{FormPostParam30.specificationType}}" UrlEncode="True" />
+                <FormPostParameter Name="cv.id" Value="QS" RecordedValue="QS" CorrelationBinding="{{FormPostParam31.cv.id}}" UrlEncode="True" />
+                <FormPostParameter Name="cv.useAjax" Value="false" RecordedValue="false" CorrelationBinding="{{FormPostParam32.cv.useAjax}}" UrlEncode="True" />
+                <FormPostParameter Name="qs.firstRun" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam33.qs.firstRun}}" UrlEncode="True" />
+                <FormPostParameter Name="run.prompt" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+              </FormPostHttpBody>
+            </Request>
+          </Items>
+        </Loop>
+      </Items>
+    </Loop>
+  </Items>
+  <ContextParameters>
+    <ContextParameter Name="ContextID" Value="" />
+    <ContextParameter Name="ReportGenerated" Value="" />
+    <ContextParameter Name="CacheContext" Value="" />
+  </ContextParameters>
+</WebTest>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy/" xmlns:i18np="http://www.w3.org/2005/09/ws-i18np" xmlns:wsa="http://www.w3.org/2005/08/addressing" xmlns:fns="http://wsbo.webservice.ephs.pdc.ibm.com/Framework/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:i18n="http://www.w3.org/2005/09/ws-i18n" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns="http://wsbo.webservice.ephs.pdc.ibm.com/Framework/" name="Common" targetNamespace="http://wsbo.webservice.ephs.pdc.ibm.com/Framework/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema>
+      <xsd:import schemaLocation="../Framework/Framework.xsd" namespace="http://wsbo.webservice.ephs.pdc.ibm.com/Framework/" />
+      <xsd:import schemaLocation="../../Standards/WS-I18N/ws-i18np.xsd" namespace="http://www.w3.org/2005/09/ws-i18np" />
+      <xsd:import schemaLocation="../../Standards/WS-I18N/ws-i18n.xsd" namespace="http://www.w3.org/2005/09/ws-i18n" />
+      <xsd:import schemaLocation="../../Standards/WS-Addressing/ws-addr.xsd" namespace="http://www.w3.org/2005/08/addressing" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="RequestHeaders">
+    <wsdl:part name="International" element="i18n:international" />
+    <wsdl:part name="MessageID" element="wsa:MessageID" />
+    <wsdl:part name="User" element="fns:user" />
+    <wsdl:part name="Role" element="fns:role" />
+  </wsdl:message>
+</wsdl:definitions>

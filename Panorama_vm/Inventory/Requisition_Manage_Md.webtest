@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebTest Name="Requisition_Manage_Md" Id="4ef0167b-829b-4245-9040-44b4d72c67d4" Owner="" Priority="2147483647" Enabled="True" CssProjectStructure="" CssIteration="" Timeout="0" WorkItemIds="" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" Description="" CredentialUserName="{{ENV.ENV#csv.USERID}}" CredentialPassword="0HKn+Lh2rFjzm9X54RUIwx6XQKn99XCK" PreAuthenticate="True" Proxy="default" StopOnError="False" RecordedResultFile="WebTest1.ac7403d2-dc95-47d7-b9e3-3d663988b30d.rec.webtestresult" ResultsLocale="">
+  <Items>
+    <Comment CommentText="Action - Login Inventory" />
+    <Condition UniqueStringId="3681546c-ded3-4f92-b625-20679f89f6ec">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="Requisition_Manage_Login" />
+          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+          <RuleParameter Name="Value" Value="true" />
+          <RuleParameter Name="IgnoreCase" Value="True" />
+          <RuleParameter Name="UseRegularExpression" Value="False" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <IncludedWebTest Name="LoginInventory_QA" Path="..\login\logininventory_qa.webtest" Id="86331af3-7626-4bb9-897d-d37a6d5a8083" IsCodedWebTest="False" InheritWebTestSettings="False" />
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+    <Loop UniqueStringId="81eb1ef2-3650-4286-aa38-1ba63b141d4a">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.CountingLoopRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Counting Loop" Description="Executes the requests contained in the loop a specified number of times." MaxIterations="-1" AdvanceDataCursors="False">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="Loop Counter" />
+          <RuleParameter Name="IterationsCount" Value="1" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Items>
+        <Comment CommentText="Action - Req Submit" />
+        <IncludedWebTest Name="Requisition_Submit" Path="requisition_submit.webtest" Id="8137c807-0a3a-4e09-8393-b721ab98de36" IsCodedWebTest="False" InheritWebTestSettings="False" />
+        <Condition UniqueStringId="5fa8eb0f-424b-4506-a726-9236da1fadd3">
+          <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+            <RuleParameters>
+              <RuleParameter Name="ContextParameterName" Value="infoMessage" />
+              <RuleParameter Name="ComparisonOperator" Value="Equals" />
+              <RuleParameter Name="Value" Value="Requisition successfully submitted" />
+              <RuleParameter Name="IgnoreCase" Value="True" />
+              <RuleParameter Name="UseRegularExpression" Value="True" />
+            </RuleParameters>
+          </ConditionalRule>
+          <Then>
+            <Items>
+              <Comment CommentText="Action - Req Approve" />
+              <IncludedWebTest Name="Requisition_Approve" Path="requisition_approve.webtest" Id="840b5cb7-80d1-404a-8e63-785c75c0db2b" IsCodedWebTest="False" InheritWebTestSettings="False" />
+            </Items>
+          </Then>
+          <Else />
+        </Condition>
+        <Condition UniqueStringId="e1bbf882-e822-457a-bbe0-a8c42dd3fb4e">
+          <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+            <RuleParameters>
+              <RuleParameter Name="ContextParameterName" Value="infoMessage" />
+              <RuleParameter Name="ComparisonOperator" Value="Equals" />
+              <RuleParameter Name="Value" Value="selected requisition has been approved" />
+              <RuleParameter Name="IgnoreCase" Value="True" />
+              <RuleParameter Name="UseRegularExpression" Value="True" />
+            </RuleParameters>
+          </ConditionalRule>
+          <Then>
+            <Items>
+              <Comment CommentText="Action - Req Pick Pack Ship Deliver" />
+              <IncludedWebTest Name="Requisition_PPSD" Path="requisition_ppsd.webtest" Id="7da2c701-b34a-4b43-ac37-87a234cdaa93" IsCodedWebTest="False" InheritWebTestSettings="False" />
+            </Items>
+          </Then>
+          <Else />
+        </Condition>
+        <Condition UniqueStringId="7cc92c6c-b352-4fb8-aec0-67c0077e3241">
+          <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+            <RuleParameters>
+              <RuleParameter Name="ContextParameterName" Value="infoMessage" />
+              <RuleParameter Name="ComparisonOperator" Value="Equals" />
+              <RuleParameter Name="Value" Value="have been delivered successfully" />
+              <RuleParameter Name="IgnoreCase" Value="True" />
+              <RuleParameter Name="UseRegularExpression" Value="True" />
+            </RuleParameters>
+          </ConditionalRule>
+          <Then>
+            <Items>
+              <Comment CommentText="Action - Not Delivered and to Packed" />
+              <IncludedWebTest Name="Requisition_ResetTpPack" Path="requisition_resettppack.webtest" Id="21153ba0-762b-447b-a605-017a7de30f53" IsCodedWebTest="False" InheritWebTestSettings="False" />
+            </Items>
+          </Then>
+          <Else />
+        </Condition>
+        <Comment CommentText="Action - Req Cancel" />
+        <IncludedWebTest Name="Requisition_Cancel" Path="requisition_cancel.webtest" Id="0fbd1295-8d5c-40cd-9239-0b8147cb6f98" IsCodedWebTest="False" InheritWebTestSettings="False" />
+      </Items>
+    </Loop>
+  </Items>
+  <DataSources>
+    <DataSource Name="ENV" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\Data\ENV.csv">
+      <Tables>
+        <DataSourceTable Name="ENV#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+    <DataSource Name="Requisition" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\Data\Requisition.csv">
+      <Tables>
+        <DataSourceTable Name="Requisition#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+  </DataSources>
+  <ContextParameters>
+    <ContextParameter Name="NewReqID" Value="" />
+    <ContextParameter Name="Requisition_Manage_Login" Value="true" />
+    <ContextParameter Name="infoMessage" Value="" />
+  </ContextParameters>
+  <ValidationRules>
+    <ValidationRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ValidateResponseUrl, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Response URL" Description="Validates that the response URL after redirects are followed is the same as the recorded response URL.  QueryString parameters are ignored." Level="Low" ExectuionOrder="BeforeDependents" />
+    <ValidationRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ValidationRuleResponseTimeGoal, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Response Time Goal" Description="Validates that the response time for the request is less than or equal to the response time goal as specified on the request.  Response time goals of zero will be ignored." Level="Low" ExectuionOrder="AfterDependents">
+      <RuleParameters>
+        <RuleParameter Name="Tolerance" Value="0" />
+      </RuleParameters>
+    </ValidationRule>
+  </ValidationRules>
+</WebTest>

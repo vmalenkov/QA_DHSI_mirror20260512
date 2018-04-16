@@ -1,0 +1,312 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebTest Name="WebTest1" Id="b7a6fd86-c82f-4702-a5af-8db0b9047a42" Owner="" Priority="2147483647" Enabled="True" CssProjectStructure="" CssIteration="" Timeout="0" WorkItemIds="" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" Description="" CredentialUserName="" CredentialPassword="" PreAuthenticate="True" Proxy="default" StopOnError="False" RecordedResultFile="WebTest1.f146dacc-b4e8-4adf-ab4e-01f3df835c0f.rec.webtestresult" ResultsLocale="">
+  <Items>
+    <Request Method="POST" Guid="311b3d94-eb3b-4e0b-9d57-308376686f03" Version="1.1" Url="https://10.69.18.20/Inventory/pages/pickpackship/PackRequisition.xhtml" ThinkTime="92" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Pragma" Value="no-cache" />
+        <Header Name="Referer" Value="https://10.69.18.20/Inventory/pages/pickpackship/PickShipRequisitionSearch.xhtml" />
+      </Headers>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam1.form:pts_formDirty" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; max" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam2.form:shippingContainerLabelNumberOfReportsTxtID" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; max" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam3.form:shippingContainerLabelLabelMenuId" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; sel" />
+            <RuleParameter Name="Index" Value="2" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam4.javax.faces.ViewState" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; /&gt;&#xA;" />
+            <RuleParameter Name="Index" Value="6" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam5.form:pts_formDirty" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; max" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam6.form:shippingContainerLabelNumberOfReportsTxtID" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; max" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam7.form:shippingContainerLabelLabelMenuId" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; sel" />
+            <RuleParameter Name="Index" Value="2" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam8.form:shippingContainerLabelPrintLabelIdAjax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; id=" />
+            <RuleParameter Name="Index" Value="5" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam9.javax.faces.ViewState" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; /&gt;&#xA;" />
+            <RuleParameter Name="Index" Value="6" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam10.form:pts_formDirty" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; max" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam11.form:shippingContainerLabelNumberOfReportsTxtID" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; max" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam12.form:shippingContainerLabelLabelMenuId" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; sel" />
+            <RuleParameter Name="Index" Value="2" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam13.form:shippingContainerLabelPrintLabelIdAjax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; id=" />
+            <RuleParameter Name="Index" Value="5" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam14.javax.faces.ViewState" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; /&gt;&#xA;" />
+            <RuleParameter Name="Index" Value="6" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+      <QueryStringParameters>
+        <QueryStringParameter Name="%24%24ajaxid" Value="form%3AshippingContainerLabelLabelPanelGroup" RecordedValue="form%3AshippingContainerLabelLabelPanelGroup" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+        <QueryStringParameter Name="%24%24ajaxmode" Value="axfull" RecordedValue="axfull" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+      </QueryStringParameters>
+      <FormPostHttpBody>
+        <FormPostParameter Name="form" Value="form" RecordedValue="form" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:pts_formDirty" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:j_id105.HIDDEN" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingPaymentTypeRequisition" Value=" " RecordedValue=" " CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:deliveryMethodRequisition" Value="1327702" RecordedValue="1327702" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:carrierTrackingNumberRequisition" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingCommentsRequisition" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:newids8754" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal_year" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal_month" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal_year" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal_month" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ManifetNumberRequisition" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:newids5229.HIDDEN" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTableHiddenMultiSelectIndex" Value="-1" RecordedValue="-1" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTableHiddenDetailDisplayIndex" Value="-1" RecordedValue="-1" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTableHiddenSortColumn" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingContainerLabelNumberOfReportsTxtID" Value="1" RecordedValue="1" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingContainerLabelLabelMenuId" Value="8052" RecordedValue="8052" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:packingReportLabelMenuId" Value="7990" RecordedValue="7990" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="customButtonType" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTable:0:actualWeight" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:newids5346ab.HIDDEN" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="j_id8:j_id11" RecordedValue="j_id8:j_id11" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Comment CommentText="shipping labels" />
+    <Comment CommentText="packing report" />
+    <Request Method="POST" Guid="26c1dbdb-003f-4748-aa56-8b1f9997edd6" Version="1.1" Url="https://10.69.18.20/Inventory/pages/pickpackship/PackRequisition.xhtml" ThinkTime="13" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://10.69.18.20/Inventory/servlets/LabelsServlet?hORG_ID_PROMPT=57&amp;hUSER_FIRSTNAME=valery&amp;hORG_NAME=Durham%20Region%20Health%20Department&amp;hUSER_ROLE=Superuser%20Ontario&amp;hUSER_LASTNAME=malenkov&amp;hDAS_NAME=Durham%20Region%20Health%20Department&amp;hORG_USER_ID_PROMPT=8147&amp;hDAS_ID=57&amp;reportId=7990&amp;hLANGUAGE=en&amp;objectId=3915360&amp;Language=English&amp;hUSER_ROLE_ID=37&amp;labelName=91003_Mailing%20Label" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://10.69.18.20/Inventory/pages/pickpackship/PickShipRequisitionSearch.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="form" Value="form" RecordedValue="form" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:pts_formDirty" Value="1" RecordedValue="1" CorrelationBinding="{{FormPostParam1.form:pts_formDirty}}" UrlEncode="True" />
+        <FormPostParameter Name="form:j_id105.HIDDEN" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingPaymentTypeRequisition" Value=" " RecordedValue=" " CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:deliveryMethodRequisition" Value="1327702" RecordedValue="1327702" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:carrierTrackingNumberRequisition" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingCommentsRequisition" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:newids8754" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal_year" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal_month" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal_year" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal_month" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ManifetNumberRequisition" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:newids5229.HIDDEN" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTableHiddenMultiSelectIndex" Value="-1" RecordedValue="-1" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTableHiddenDetailDisplayIndex" Value="-1" RecordedValue="-1" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTableHiddenSortColumn" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingContainerLabelNumberOfReportsTxtID" Value="1" RecordedValue="1" CorrelationBinding="{{FormPostParam2.form:shippingContainerLabelNumberOfReportsTxtID}}" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingContainerLabelLabelMenuId" Value="8052" RecordedValue="8052" CorrelationBinding="{{FormPostParam3.form:shippingContainerLabelLabelMenuId}}" UrlEncode="True" />
+        <FormPostParameter Name="form:packingReportLabelMenuId" Value="7990" RecordedValue="7990" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:packingReportPrintLabelIdAjax" Value="Print Report" RecordedValue="Print Report" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="customButtonType" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTable:0:actualWeight" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:newids5346ab.HIDDEN" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="j_id8:j_id12" RecordedValue="j_id8:j_id12" CorrelationBinding="{{FormPostParam4.javax.faces.ViewState}}" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Comment CommentText="shipping lebel" />
+    <Request Method="POST" Guid="5a7d4764-8731-4621-b1cc-4c268d8b515e" Version="1.1" Url="https://10.69.18.20/Inventory/pages/pickpackship/PackRequisition.xhtml" ThinkTime="7" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://10.69.18.20/Inventory/servlets/LabelsServlet?hORG_ID_PROMPT=57&amp;hUSER_FIRSTNAME=valery&amp;hORG_NAME=Durham%20Region%20Health%20Department&amp;hUSER_ROLE=Superuser%20Ontario&amp;NumberOfReports=1&amp;hUSER_LASTNAME=malenkov&amp;hDAS_NAME=Durham%20Region%20Health%20Department&amp;hORG_USER_ID_PROMPT=8147&amp;hDAS_ID=57&amp;reportId=8052&amp;hLANGUAGE=en&amp;objectId=3915360&amp;Language=English&amp;hUSER_ROLE_ID=37&amp;labelName=91003_Shipping%20Label" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://10.69.18.20/Inventory/pages/pickpackship/PickShipRequisitionSearch.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="form" Value="form" RecordedValue="form" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:pts_formDirty" Value="1" RecordedValue="1" CorrelationBinding="{{FormPostParam5.form:pts_formDirty}}" UrlEncode="True" />
+        <FormPostParameter Name="form:j_id105.HIDDEN" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingPaymentTypeRequisition" Value=" " RecordedValue=" " CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:deliveryMethodRequisition" Value="1327702" RecordedValue="1327702" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:carrierTrackingNumberRequisition" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingCommentsRequisition" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:newids8754" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal_year" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal_month" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal_year" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal_month" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ManifetNumberRequisition" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:newids5229.HIDDEN" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTableHiddenMultiSelectIndex" Value="-1" RecordedValue="-1" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTableHiddenDetailDisplayIndex" Value="-1" RecordedValue="-1" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTableHiddenSortColumn" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingContainerLabelNumberOfReportsTxtID" Value="1" RecordedValue="1" CorrelationBinding="{{FormPostParam6.form:shippingContainerLabelNumberOfReportsTxtID}}" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingContainerLabelLabelMenuId" Value="8052" RecordedValue="8052" CorrelationBinding="{{FormPostParam7.form:shippingContainerLabelLabelMenuId}}" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingContainerLabelPrintLabelIdAjax" Value="Print Labels" RecordedValue="Print Labels" CorrelationBinding="{{FormPostParam8.form:shippingContainerLabelPrintLabelIdAjax}}" UrlEncode="True" />
+        <FormPostParameter Name="form:packingReportLabelMenuId" Value="7990" RecordedValue="7990" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="customButtonType" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTable:0:actualWeight" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:newids5346ab.HIDDEN" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="j_id8:j_id12" RecordedValue="j_id8:j_id12" CorrelationBinding="{{FormPostParam9.javax.faces.ViewState}}" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="POST" Guid="6be8eaf8-9cb7-4d75-9161-0d3dfa34b649" Version="1.1" Url="https://10.69.18.20/Inventory/pages/pickpackship/PackRequisition.xhtml" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://10.69.18.20/Inventory/servlets/LabelsServlet?hORG_ID_PROMPT=57&amp;hUSER_FIRSTNAME=valery&amp;hORG_NAME=Durham%20Region%20Health%20Department&amp;hUSER_ROLE=Superuser%20Ontario&amp;NumberOfReports=1&amp;hUSER_LASTNAME=malenkov&amp;hDAS_NAME=Durham%20Region%20Health%20Department&amp;hORG_USER_ID_PROMPT=8147&amp;hDAS_ID=57&amp;reportId=8052&amp;hLANGUAGE=en&amp;objectId=3915360&amp;Language=English&amp;hUSER_ROLE_ID=37&amp;labelName=91003_Shipping%20Label" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://10.69.18.20/Inventory/pages/pickpackship/PickShipRequisitionSearch.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="form" Value="form" RecordedValue="form" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:pts_formDirty" Value="1" RecordedValue="1" CorrelationBinding="{{FormPostParam10.form:pts_formDirty}}" UrlEncode="True" />
+        <FormPostParameter Name="form:j_id105.HIDDEN" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingPaymentTypeRequisition" Value=" " RecordedValue=" " CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:deliveryMethodRequisition" Value="1327702" RecordedValue="1327702" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:carrierTrackingNumberRequisition" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingCommentsRequisition" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:newids8754" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal_year" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal_month" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actulaDateShippedVal_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal_year" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal_month" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:actualDateDeliveredVal_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ManifetNumberRequisition" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:newids5229.HIDDEN" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTableHiddenMultiSelectIndex" Value="-1" RecordedValue="-1" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTableHiddenDetailDisplayIndex" Value="-1" RecordedValue="-1" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTableHiddenSortColumn" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingContainerLabelNumberOfReportsTxtID" Value="1" RecordedValue="1" CorrelationBinding="{{FormPostParam11.form:shippingContainerLabelNumberOfReportsTxtID}}" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingContainerLabelLabelMenuId" Value="8052" RecordedValue="8052" CorrelationBinding="{{FormPostParam12.form:shippingContainerLabelLabelMenuId}}" UrlEncode="True" />
+        <FormPostParameter Name="form:shippingContainerLabelPrintLabelIdAjax" Value="Print Labels" RecordedValue="Print Labels" CorrelationBinding="{{FormPostParam13.form:shippingContainerLabelPrintLabelIdAjax}}" UrlEncode="True" />
+        <FormPostParameter Name="form:packingReportLabelMenuId" Value="7990" RecordedValue="7990" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="customButtonType" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ContainerTable:0:actualWeight" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:newids5346ab.HIDDEN" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="j_id8:j_id12" RecordedValue="j_id8:j_id12" CorrelationBinding="{{FormPostParam14.javax.faces.ViewState}}" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+  </Items>
+</WebTest>

@@ -1,0 +1,692 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebTest Name="RO7030B" Id="c83af2ea-bbdb-4233-8a34-34be2ac3f66e" Owner="" Priority="2147483647" Enabled="True" CssProjectStructure="" CssIteration="" Timeout="0" WorkItemIds="" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" Description="" CredentialUserName="Irene.Yeschin@oneid.on.ca" CredentialPassword="8qI1DGwc7TUuMo4SA0rz7A==" PreAuthenticate="True" Proxy="default" StopOnError="False" RecordedResultFile="WebTest1.185cb07f-b39a-44a7-af7f-19a74941ba1a.rec.webtestresult" ResultsLocale="">
+  <Items>
+    <Comment CommentText="go to 7030B" />
+    <Loop UniqueStringId="5eda1ff6-71b8-4a3d-9d6d-d66a3ecf5989">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.CountingLoopRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Counting Loop" Description="Executes the requests contained in the loop a specified number of times." MaxIterations="-1" AdvanceDataCursors="False">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="Loop Counter" />
+          <RuleParameter Name="IterationsCount" Value="1" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Items>
+        <Request Method="GET" Guid="8fb2df3b-1655-4a46-960d-240c26dc0bc2" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder={{IMM_Standard_Reports_folderID}}" />
+          </Headers>
+          <ExtractionRules>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+              <RuleParameters>
+                <RuleParameter Name="Required" Value="True" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+              </RuleParameters>
+            </ExtractionRule>
+          </ExtractionRules>
+          <CorrelationExtractionRules>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam1.b_action" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                <RuleParameter Name="Index" Value="3" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam2.cv.actionState" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="e&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;m" />
+                <RuleParameter Name="Index" Value="2" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam3.cv.catchLogOnFault" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="t&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;u" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam4.cv.objectPermissions" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="s&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;u" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam5.cv.showFaultPage" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="t&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;u" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam6.errURL" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="L&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam7.executionParameters" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="s&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;m" />
+                <RuleParameter Name="Index" Value="3" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam8.m_tracking" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="g&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;m" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam9.ui.action" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="ack(&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;,fun" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam10.ui.cafcontextid" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="ext(&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;);&#xA;w" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam11.ui.conversation" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;m" />
+                <RuleParameter Name="Index" Value="4" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam12.ui.objectClass" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="s&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;e" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam13.ui.primaryAction" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;e" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam14.b_action" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                <RuleParameter Name="Index" Value="3" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam15.cv.actionState" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="e&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;m" />
+                <RuleParameter Name="Index" Value="2" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam16.cv.catchLogOnFault" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="t&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;u" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam17.cv.objectPermissions" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="s&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;u" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam18.cv.showFaultPage" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="t&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;u" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam19.errURL" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="L&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam20.ui.cafcontextid" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="ext(&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;);&#xA;w" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam21.ui.objectClass" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="s&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;e" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam22.ui.primaryAction" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;e" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam23.b_action" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                <RuleParameter Name="Index" Value="3" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam24.cv.actionState" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="e&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;m" />
+                <RuleParameter Name="Index" Value="2" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam25.cv.catchLogOnFault" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="t&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;u" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam26.cv.objectPermissions" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="s&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;u" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam27.cv.showFaultPage" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="t&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;u" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam28.errURL" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="L&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam29.ui.cafcontextid" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="ext(&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;);&#xA;w" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam30.ui.objectClass" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="s&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;e" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam31.ui.primaryAction" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;e" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam32.b_action" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                <RuleParameter Name="Index" Value="3" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam33.cv.actionState" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="e&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;m" />
+                <RuleParameter Name="Index" Value="2" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam34.cv.catchLogOnFault" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="t&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;u" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam35.cv.showFaultPage" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="t&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;u" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam36.errURL" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="L&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;c" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam37.m_tracking" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="g&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;m" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam38.ui.action" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="ack(&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;,fun" />
+                <RuleParameter Name="Index" Value="1" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam39.ui.primaryAction" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="n&quot;: &quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;, &quot;e" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+          </CorrelationExtractionRules>
+          <RequestPlugins>
+            <RequestPlugin Classname="PanoramaPlagins.RQ.ClearContextParameters, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="ClearContextParameters" Description="" />
+          </RequestPlugins>
+          <QueryStringParameters>
+            <QueryStringParameter Name="b_action" Value="cognosViewer" RecordedValue="cognosViewer" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+            <QueryStringParameter Name="ui.action" Value="run" RecordedValue="run" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+            <QueryStringParameter Name="ui.object" Value="%2fcontent%2ffolder%5b%40name%3d%27PEAR%27%5d%2ffolder%5b%40name%3d%27IMMUNIZATION%27%5d%2ffolder%5b%40name%3d%27IMMS_Standard_Reports%27%5d%2freport%5b%40name%3d%27RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School%27%5d" RecordedValue="%2fcontent%2ffolder%5b%40name%3d%27PEAR%27%5d%2ffolder%5b%40name%3d%27IMMUNIZATION%27%5d%2ffolder%5b%40name%3d%27IMMS_Standard_Reports%27%5d%2freport%5b%40name%3d%27RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School%27%5d" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+            <QueryStringParameter Name="ui.name" Value="RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School" RecordedValue="RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+            <QueryStringParameter Name="run.outputFormat" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+            <QueryStringParameter Name="run.prompt" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+            <QueryStringParameter Name="ui.backURL" Value="%2fibmcognos%2fcgi-bin%2fcognos.cgi%3fb_action%3dxts.run%26m%3dportal%2fcc.xts%26m_folder%3d{{IMM_Standard_Reports_folderID}}" RecordedValue="%2fibmcognos%2fcgi-bin%2fcognos.cgi%3fb_action%3dxts.run%26m%3dportal%2fcc.xts%26m_folder%3di676AE601D54E4216A13E90A7722B9AF1" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+          </QueryStringParameters>
+        </Request>
+        <Request Method="POST" Guid="b4e576f0-07b2-40e2-9fa6-05baea04103a" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi?b_action=cognosViewer&amp;ui.action=run&amp;ui.object=%2fcontent%2ffolder%5b%40name%3d%27PEAR%27%5d%2ffolder%5b%40name%3d%27IMMUNIZATION%27%5d%2ffolder%5b%40name%3d%27IMMS_Standard_Reports%27%5d%2freport%5b%40name%3d%27RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School%27%5d&amp;ui.name=RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School&amp;run.outputFormat=&amp;run.prompt=true&amp;ui.backURL=%2fibmcognos%2fcgi-bin%2fcognos.cgi%3fb_action%3dxts.run%26m%3dportal%2fcc.xts%26m_folder%3d{{IMM_Standard_Reports_folderID}}" />
+          </Headers>
+          <FormPostHttpBody>
+            <FormPostParameter Name="b_action" Value="cognosViewer" RecordedValue="cognosViewer" CorrelationBinding="{{FormPostParam1.b_action}}" UrlEncode="True" />
+            <FormPostParameter Name="cv.actionState" Value="CAFS60000002d0AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAACHw9lwDT9VYbd4QpGJDBLB2366BTPcEuBVjZXlcw7v*H4sIAAAAAAAAAM1VW2-aMBT*K3ka3QMx0A5WLWQLNylSCyiUPqyqIsc*pe4SG9kG2n*-Q7xKJKpSddKkPcU5t*87Fx8HbB8xK5RcWWohDAzdAy-PJAwelC5mAnJuwkBYKMJA0gLCnfAzyn6tk6uAlIJgT-MdhERkBVMbqQxhG9HOhCTu18ff71lKS6DhszW*3slPtNh*K4ZbpS3NCWM*yp0sfVA5Bz0U-UE-mvY73cmXi*lFr9uPuufTy040GPR6o8to1g2IAw6IY3fCke19lT0Bs0vQhTAGgU2VLTwD21nwNFDuWY15awNeQ0hM24WsZc2UtCAtcazvfhyVw9ZyGiWt*5owvr5ez*Of0U28mL*lXKVYesmp5mkCx8oYtNLl6dUqWQw6551Re6Y0MGosaG*sim0uqGTgYce8iTBAMZXsxYs24KFkxR6Vylv3zclttSiofnHjUM0R29Xg6yqJTkuNTGrlsXoHzbj0w4DbEmchEyjtPgBXgKWcWhrL42zTI-A6iWsNzYUEuoF1vAK9F6wpHo6Z4FX3dL5Km7jjzcHgI*zQv5yjpYNB5R-A03gpoguWoqF5byiO3yrPvx-ABqTxbfpk4kkV6SAkVwdfobK5pq*rperuds*tgAPoppFQHPIltY--RztIyecux8qefX6nOW4djdG2ttvcymi6spIpLuSm6ra*mbW-1r3I6StAqs-Fb4oWkdE*BgAA" RecordedValue="CAFS60000002d0AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAACHw9lwDT9VYbd4QpGJDBLB2366BTPcEuBVjZXlcw7v*H4sIAAAAAAAAAM1VW2-aMBT*K3ka3QMx0A5WLWQLNylSCyiUPqyqIsc*pe4SG9kG2n*-Q7xKJKpSddKkPcU5t*87Fx8HbB8xK5RcWWohDAzdAy-PJAwelC5mAnJuwkBYKMJA0gLCnfAzyn6tk6uAlIJgT-MdhERkBVMbqQxhG9HOhCTu18ff71lKS6DhszW*3slPtNh*K4ZbpS3NCWM*yp0sfVA5Bz0U-UE-mvY73cmXi*lFr9uPuufTy040GPR6o8to1g2IAw6IY3fCke19lT0Bs0vQhTAGgU2VLTwD21nwNFDuWY15awNeQ0hM24WsZc2UtCAtcazvfhyVw9ZyGiWt*5owvr5ez*Of0U28mL*lXKVYesmp5mkCx8oYtNLl6dUqWQw6551Re6Y0MGosaG*sim0uqGTgYce8iTBAMZXsxYs24KFkxR6Vylv3zclttSiofnHjUM0R29Xg6yqJTkuNTGrlsXoHzbj0w4DbEmchEyjtPgBXgKWcWhrL42zTI-A6iWsNzYUEuoF1vAK9F6wpHo6Z4FX3dL5Km7jjzcHgI*zQv5yjpYNB5R-A03gpoguWoqF5byiO3yrPvx-ABqTxbfpk4kkV6SAkVwdfobK5pq*rperuds*tgAPoppFQHPIltY--RztIyecux8qefX6nOW4djdG2ttvcymi6spIpLuSm6ra*mbW-1r3I6StAqs-Fb4oWkdE*BgAA" CorrelationBinding="{{FormPostParam2.cv.actionState}}" UrlEncode="True" />
+            <FormPostParameter Name="cv.catchLogOnFault" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam3.cv.catchLogOnFault}}" UrlEncode="True" />
+            <FormPostParameter Name="cv.id" Value="_NS_" RecordedValue="_NS_" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="cv.objectPermissions" Value="execute read traverse " RecordedValue="execute read traverse " CorrelationBinding="{{FormPostParam4.cv.objectPermissions}}" UrlEncode="True" />
+            <FormPostParameter Name="cv.responseFormat" Value="data" RecordedValue="data" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="cv.showFaultPage" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam5.cv.showFaultPage}}" UrlEncode="True" />
+            <FormPostParameter Name="errURL" Value="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder={{IMM_Standard_Reports_folderID}}" RecordedValue="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder=i676AE601D54E4216A13E90A7722B9AF1" CorrelationBinding="{{FormPostParam6.errURL}}" UrlEncode="True" />
+            <FormPostParameter Name="executionParameters" Value="CAFS6000000100AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAOx8U5KaYPfF1C5aJscubCGJrKw40yE0m3mA8ujI94YhH4sIAAAAAAAAAFWPzQqDMAyAX2V417h5K3MgY7f9gWMMxg5Vgxa0LU2d*varosJOCUm*L8k*a4lpbniDFg1t*qaWxFwx9iprNQMo8Iu10miCXJVSkQsNUF5hwwky4UYhAm8GexIr2HVd0EWBMiXswnALr8s5nTBfSLJc5ugoEswOGmMvvSV3-3Q9ssQYPiy*pbpK58WBa5PierKPCaDMVSFk6U5ZVXxUPSb935tPXrf4Dj8eHH7WTuKpAAEAAA__" RecordedValue="CAFS6000000100AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAOx8U5KaYPfF1C5aJscubCGJrKw40yE0m3mA8ujI94YhH4sIAAAAAAAAAFWPzQqDMAyAX2V417h5K3MgY7f9gWMMxg5Vgxa0LU2d*varosJOCUm*L8k*a4lpbniDFg1t*qaWxFwx9iprNQMo8Iu10miCXJVSkQsNUF5hwwky4UYhAm8GexIr2HVd0EWBMiXswnALr8s5nTBfSLJc5ugoEswOGmMvvSV3-3Q9ssQYPiy*pbpK58WBa5PierKPCaDMVSFk6U5ZVXxUPSb935tPXrf4Dj8eHH7WTuKpAAEAAA__" CorrelationBinding="{{FormPostParam7.executionParameters}}" UrlEncode="True" />
+            <FormPostParameter Name="m_tracking" Value="CAFS6000000178AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAMCQ8vPIdW9Em2mRKb34S3LGiZ27CYA0sqU4cjZrD96UH4sIAAAAAAAAAHWQQW*DIBTHz9unWLxPqHWpGuvFJWbJPPWyqxWquArKo6DffrQsjVssFwjv9-s-eOnxAkktuKYSKsUEzwVXdFIvU3-mkNjq3muVGhKECNX0LAYq-Vo0XIDdegR1S-sK0JFZFG2R9ytOwO6iMcY3W1-IBgUYb9BX*Xm4aa*Mg6p4Ta0FLFHzQPfegwd52fPTdaXXenU6Mc7UfFCS8ka1C32ChHFLv2GMU7QGL4MY*auCkow3XlaWYx7NYxfmpOjGOdBRGwa6iLQ2cUzmPOwKCI0uXAdGlplcEPrxvp4bOMEhS2mQoqYA-73bVza7GO*ceMeWrp2husB6QyPktz0424FOdTcrg85*ACfZe9QTAgAA" RecordedValue="CAFS6000000178AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAMCQ8vPIdW9Em2mRKb34S3LGiZ27CYA0sqU4cjZrD96UH4sIAAAAAAAAAHWQQW*DIBTHz9unWLxPqHWpGuvFJWbJPPWyqxWquArKo6DffrQsjVssFwjv9-s-eOnxAkktuKYSKsUEzwVXdFIvU3-mkNjq3muVGhKECNX0LAYq-Vo0XIDdegR1S-sK0JFZFG2R9ytOwO6iMcY3W1-IBgUYb9BX*Xm4aa*Mg6p4Ta0FLFHzQPfegwd52fPTdaXXenU6Mc7UfFCS8ka1C32ChHFLv2GMU7QGL4MY*auCkow3XlaWYx7NYxfmpOjGOdBRGwa6iLQ2cUzmPOwKCI0uXAdGlplcEPrxvp4bOMEhS2mQoqYA-73bVza7GO*ceMeWrp2husB6QyPktz0424FOdTcrg85*ACfZe9QTAgAA" CorrelationBinding="{{FormPostParam8.m_tracking}}" UrlEncode="True" />
+            <FormPostParameter Name="ui.action" Value="wait" RecordedValue="wait" CorrelationBinding="{{FormPostParam9.ui.action}}" UrlEncode="True" />
+            <FormPostParameter Name="ui.backURL" Value="{{$HIDDEN1.ui.backURL}}" RecordedValue="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder=i676AE601D54E4216A13E90A7722B9AF1" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="ui.cafcontextid" Value="CAFW000000a0Q0FGQTYwMDAwMDAwMDlBaFFBQUFCRS1OTkZBeklEaURqcVQqOEtGSzAtT016dDRRY0FBQUJUU0VFdE1qVTJJQUFBQUhIcHQyeEdiZUVRaTZhWnUwbGYzR0hieHllTjJSVldVZUFqTjZrelljUXI0MDQ1NjF8cnY_" RecordedValue="CAFW000000a0Q0FGQTYwMDAwMDAwMDlBaFFBQUFCRS1OTkZBeklEaURqcVQqOEtGSzAtT016dDRRY0FBQUJUU0VFdE1qVTJJQUFBQUhIcHQyeEdiZUVRaTZhWnUwbGYzR0hieHllTjJSVldVZUFqTjZrelljUXI0MDQ1NjF8cnY_" CorrelationBinding="{{FormPostParam10.ui.cafcontextid}}" UrlEncode="True" />
+            <FormPostParameter Name="ui.conversation" Value="CAFS6000000814AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAB5Zu9hJmJ*rwssqoWvnsuy3U1jwcNMKYM-uEKvNyyQdH4sIAAAAAAAAANVZ6VPbOBT-3P0rKDttP*wQH-JJobOO7UBYAmnCUcowGVlWEre*Ksk59q9fOY5NAikl4ZitP7QZ6b2n37v1xJ6X0d2UBBEk0w7*kWHKtiZRGNNdvrG-PWQs3RUEH49wmKSY1FAyiBPK-4sEioY4glTwAk4qAGF7zjihQcU4Ho9rY1BLyECQRVESvrSOuzO2nSCmDMYIcy4a7LJpive3cyyQTmM0nEPZ-vTHm-zby3diGOEF4gndpYwE8WD7E8niPaEkWWRJvG8YsTZkwzunUAwJGuYbXS4hxKczwu1PAkpihmMm9JPQx*T671zi-oe2a3U*3NxZbLZa5yfNr9ZZ8-Rk1Wa31*Ua*pD4vQ5OE8IopyKzXyVV51QXgVjfaSQEI0gZJlt2EqVhkFtmq5*QLSfgUCne8qZb1gBv8RVuvyQJP9wUGt9quKR3yoIkpgtKd0*t9o57Yu9ahMBp6apytfLX3Kc1vk0TmM4cl-8QcIwSn5uKe7kSBXNRZ5VNi0OvJeWmdNubvYDh6I7pubNOZ5R1rgaGcUW80stLHG6cRdzbmGUkPs1YmrHLIY6tEQxC6IX4XgzMRY5gmN2JHK88m5FszjejqoALOfKH1CjitMDVjNmvtVhkKBSZp90lDNjZkGA65BG0hg5BfirYCPwAx5gEqADDc9LNvYt9-uthPRZy7qHKgLAH80zKM5zRMqdaMIYDTGzIY*zWDH-OdifssYrnazw6FxHnUCjHIok1zaxJUk1SzV1JlEVZSOXUFygmoxAzwQ9oChka9npv37172*sVufg5w2RaLv1G*V9C9pGhGlofA4yxrxuGCPW*5-mqjPtAhrIEgdyXJVHSTRXoniTJCBuGb2rQ8HwF6HIpJ4XoO-fPC5qjXZzAN*dnLcrr1SENUI8T0lvdPA9AoEPTV8y*hDSgI1XSTLmvyKKBfE3EqqroWNckH0KEJMWQsagBD4kYeYaoi6Ucvplk8bKrJVmVdEXUTb1cwYbOjQMg8iVdMwxZ9XQTAN2UfFOBumkYBkQeF6UDzM3n6SKUPB-qkgZEJYdUytkoJasiVxQ2Ht8wpVkI86W1S2RyX8Y6*bWCvZAbJ-Fm1bLC152Vj6IJbaYVz5UIPrpc3O17q5pXVdWupdvWdV*PheJ3eNY6bhA4iHhuLCv-5mnmOeEKXeS8m1loQsM2JJyMVxL6nCYqJc2wXesPmWmJdIHuVw3FviguYR3cX4H8522w5B8HsZ*Ma4l9scIFd53wfLDH2Oskyap4-DVkIfCiom2*KmT7oms-l6279qtCP6fYdqwzq8vB5zfcjdD-5M73ggaf*fgiwGNMms5GmHsn3VV95eUw5zv8uoRwc9Wd9H8ImIdGIwvDNolYfocKQrwZ8D4M6aPC48ljgzufqTaZHSBj-B6d959SyjoNvpzmClmtZst9sjKPnuZW6BKO4ZQ2YxRmPm4vvUW86khXNVMrnp53mpt03-PO8RqQq-eLUY3zPg3zptN0Sniy-F52Lu6Bxwla62K72ezK0fOBjQdk0TDLQ2eTaz5XYtLglaY75bNb9PRR-DEGeYkZnAaDGLKMrPOEUoIQZUkRZ5*iNGwHKKoIgCwCwwCGaykNtyFakmI5oAEM23YdV*KD2exTgWIokuwAGahAk4tFscEZTUd2dFsBkmaYsqbLoq5oeqNed1Sb-*OqrmPZpm1Jkghste6YqmUrDcfQG7alPC0kj2E8yLiJnjKh5EHy*Neol5lQcLyD4HM0rKX4fFSR2SxAvcAJSHGrg*FCaC6tN-AsSqkb5*996zyWVVXrZ*19yRLzt9XiFXXxYTWtpqvXfVutzi0GMPFmW1iERVOMgn5Q1KbXRVa08*4igPvwGGTYgQw*-I73PmQfK9L3A-bxUKFNa-4JE3A0-vzDalpjSzz4azo*cID33R0IV86R*08bRWF7qo-bffPqy5HlMm102D30jMvgwLi8QtEkGqajoB8qV*Zp0JpcHTlHrBHp9eGB8TVJvkmTgXBWP*9cWf2v-ujfb2ErP3I-ByQsISoCo1oqlCwWl-*I8uk-nstug1kZAAA_" RecordedValue="CAFS6000000814AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAB5Zu9hJmJ*rwssqoWvnsuy3U1jwcNMKYM-uEKvNyyQdH4sIAAAAAAAAANVZ6VPbOBT-3P0rKDttP*wQH-JJobOO7UBYAmnCUcowGVlWEre*Ksk59q9fOY5NAikl4ZitP7QZ6b2n37v1xJ6X0d2UBBEk0w7*kWHKtiZRGNNdvrG-PWQs3RUEH49wmKSY1FAyiBPK-4sEioY4glTwAk4qAGF7zjihQcU4Ho9rY1BLyECQRVESvrSOuzO2nSCmDMYIcy4a7LJpive3cyyQTmM0nEPZ-vTHm-zby3diGOEF4gndpYwE8WD7E8niPaEkWWRJvG8YsTZkwzunUAwJGuYbXS4hxKczwu1PAkpihmMm9JPQx*T671zi-oe2a3U*3NxZbLZa5yfNr9ZZ8-Rk1Wa31*Ua*pD4vQ5OE8IopyKzXyVV51QXgVjfaSQEI0gZJlt2EqVhkFtmq5*QLSfgUCne8qZb1gBv8RVuvyQJP9wUGt9quKR3yoIkpgtKd0*t9o57Yu9ahMBp6apytfLX3Kc1vk0TmM4cl-8QcIwSn5uKe7kSBXNRZ5VNi0OvJeWmdNubvYDh6I7pubNOZ5R1rgaGcUW80stLHG6cRdzbmGUkPs1YmrHLIY6tEQxC6IX4XgzMRY5gmN2JHK88m5FszjejqoALOfKH1CjitMDVjNmvtVhkKBSZp90lDNjZkGA65BG0hg5BfirYCPwAx5gEqADDc9LNvYt9-uthPRZy7qHKgLAH80zKM5zRMqdaMIYDTGzIY*zWDH-OdifssYrnazw6FxHnUCjHIok1zaxJUk1SzV1JlEVZSOXUFygmoxAzwQ9oChka9npv37172*sVufg5w2RaLv1G*V9C9pGhGlofA4yxrxuGCPW*5-mqjPtAhrIEgdyXJVHSTRXoniTJCBuGb2rQ8HwF6HIpJ4XoO-fPC5qjXZzAN*dnLcrr1SENUI8T0lvdPA9AoEPTV8y*hDSgI1XSTLmvyKKBfE3EqqroWNckH0KEJMWQsagBD4kYeYaoi6Ucvplk8bKrJVmVdEXUTb1cwYbOjQMg8iVdMwxZ9XQTAN2UfFOBumkYBkQeF6UDzM3n6SKUPB-qkgZEJYdUytkoJasiVxQ2Ht8wpVkI86W1S2RyX8Y6*bWCvZAbJ-Fm1bLC152Vj6IJbaYVz5UIPrpc3O17q5pXVdWupdvWdV*PheJ3eNY6bhA4iHhuLCv-5mnmOeEKXeS8m1loQsM2JJyMVxL6nCYqJc2wXesPmWmJdIHuVw3FviguYR3cX4H8522w5B8HsZ*Ma4l9scIFd53wfLDH2Oskyap4-DVkIfCiom2*KmT7oms-l6279qtCP6fYdqwzq8vB5zfcjdD-5M73ggaf*fgiwGNMms5GmHsn3VV95eUw5zv8uoRwc9Wd9H8ImIdGIwvDNolYfocKQrwZ8D4M6aPC48ljgzufqTaZHSBj-B6d959SyjoNvpzmClmtZst9sjKPnuZW6BKO4ZQ2YxRmPm4vvUW86khXNVMrnp53mpt03-PO8RqQq-eLUY3zPg3zptN0Sniy-F52Lu6Bxwla62K72ezK0fOBjQdk0TDLQ2eTaz5XYtLglaY75bNb9PRR-DEGeYkZnAaDGLKMrPOEUoIQZUkRZ5*iNGwHKKoIgCwCwwCGaykNtyFakmI5oAEM23YdV*KD2exTgWIokuwAGahAk4tFscEZTUd2dFsBkmaYsqbLoq5oeqNed1Sb-*OqrmPZpm1Jkghste6YqmUrDcfQG7alPC0kj2E8yLiJnjKh5EHy*Neol5lQcLyD4HM0rKX4fFSR2SxAvcAJSHGrg*FCaC6tN-AsSqkb5*996zyWVVXrZ*19yRLzt9XiFXXxYTWtpqvXfVutzi0GMPFmW1iERVOMgn5Q1KbXRVa08*4igPvwGGTYgQw*-I73PmQfK9L3A-bxUKFNa-4JE3A0-vzDalpjSzz4azo*cID33R0IV86R*08bRWF7qo-bffPqy5HlMm102D30jMvgwLi8QtEkGqajoB8qV*Zp0JpcHTlHrBHp9eGB8TVJvkmTgXBWP*9cWf2v-ujfb2ErP3I-ByQsISoCo1oqlCwWl-*I8uk-nstug1kZAAA_" CorrelationBinding="{{FormPostParam11.ui.conversation}}" UrlEncode="True" />
+            <FormPostParameter Name="ui.object" Value="/content/folder[@name='PEAR']/folder[@name='IMMUNIZATION']/folder[@name='IMMS_Standard_Reports']/report[@name='RO7030B-Forecaster Compliance for Disease by Age or School']" RecordedValue="/content/folder[@name='PEAR']/folder[@name='IMMUNIZATION']/folder[@name='IMMS_Standard_Reports']/report[@name='RO7030B-Forecaster Compliance for Disease by Age or School']" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="ui.objectClass" Value="report" RecordedValue="report" CorrelationBinding="{{FormPostParam12.ui.objectClass}}" UrlEncode="True" />
+            <FormPostParameter Name="ui.primaryAction" Value="run" RecordedValue="run" CorrelationBinding="{{FormPostParam13.ui.primaryAction}}" UrlEncode="True" />
+          </FormPostHttpBody>
+        </Request>
+        <Request Method="GET" Guid="f33d1544-6f4d-4b03-b213-af7e5558f50e" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/prompting/reportskin/prompting/images/spacer.gif" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi?b_action=cognosViewer&amp;ui.action=run&amp;ui.object=%2fcontent%2ffolder%5b%40name%3d%27PEAR%27%5d%2ffolder%5b%40name%3d%27IMMUNIZATION%27%5d%2ffolder%5b%40name%3d%27IMMS_Standard_Reports%27%5d%2freport%5b%40name%3d%27RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School%27%5d&amp;ui.name=RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School&amp;run.outputFormat=&amp;run.prompt=true&amp;ui.backURL=%2fibmcognos%2fcgi-bin%2fcognos.cgi%3fb_action%3dxts.run%26m%3dportal%2fcc.xts%26m_folder%3d{{IMM_Standard_Reports_folderID}}" />
+          </Headers>
+        </Request>
+        <Request Method="GET" Guid="d694fef3-3faa-43df-aa24-d87aa98e4886" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/prompting/reportskin/prompting/images/spacer.gif" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi?b_action=cognosViewer&amp;ui.action=run&amp;ui.object=%2fcontent%2ffolder%5b%40name%3d%27PEAR%27%5d%2ffolder%5b%40name%3d%27IMMUNIZATION%27%5d%2ffolder%5b%40name%3d%27IMMS_Standard_Reports%27%5d%2freport%5b%40name%3d%27RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School%27%5d&amp;ui.name=RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School&amp;run.outputFormat=&amp;run.prompt=true&amp;ui.backURL=%2fibmcognos%2fcgi-bin%2fcognos.cgi%3fb_action%3dxts.run%26m%3dportal%2fcc.xts%26m_folder%3d{{IMM_Standard_Reports_folderID}}" />
+          </Headers>
+        </Request>
+        <Comment CommentText="provide filters" />
+        <Request Method="GET" Guid="bf0c3e85-707c-4452-9d0d-97906a04ad63" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/common/images/spacer.gif" ThinkTime="49" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi?b_action=cognosViewer&amp;ui.action=run&amp;ui.object=%2fcontent%2ffolder%5b%40name%3d%27PEAR%27%5d%2ffolder%5b%40name%3d%27IMMUNIZATION%27%5d%2ffolder%5b%40name%3d%27IMMS_Standard_Reports%27%5d%2freport%5b%40name%3d%27RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School%27%5d&amp;ui.name=RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School&amp;run.outputFormat=&amp;run.prompt=true&amp;ui.backURL=%2fibmcognos%2fcgi-bin%2fcognos.cgi%3fb_action%3dxts.run%26m%3dportal%2fcc.xts%26m_folder%3d{{IMM_Standard_Reports_folderID}}" />
+          </Headers>
+        </Request>
+        <Request Method="POST" Guid="0b0287cd-364f-4560-b2b9-aa9a6c53a977" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi?b_action=cognosViewer&amp;ui.action=run&amp;ui.object=%2fcontent%2ffolder%5b%40name%3d%27PEAR%27%5d%2ffolder%5b%40name%3d%27IMMUNIZATION%27%5d%2ffolder%5b%40name%3d%27IMMS_Standard_Reports%27%5d%2freport%5b%40name%3d%27RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School%27%5d&amp;ui.name=RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School&amp;run.outputFormat=&amp;run.prompt=true&amp;ui.backURL=%2fibmcognos%2fcgi-bin%2fcognos.cgi%3fb_action%3dxts.run%26m%3dportal%2fcc.xts%26m_folder%3d{{IMM_Standard_Reports_folderID}}" />
+          </Headers>
+          <FormPostHttpBody>
+            <FormPostParameter Name="_promptControl" Value="reprompt" RecordedValue="reprompt" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="b_action" Value="cognosViewer" RecordedValue="cognosViewer" CorrelationBinding="{{FormPostParam14.b_action}}" UrlEncode="True" />
+            <FormPostParameter Name="cv.actionState" Value="CAFS60000002d0AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAACHw9lwDT9VYbd4QpGJDBLB2366BTPcEuBVjZXlcw7v*H4sIAAAAAAAAAM1VW2-aMBT*K3ka3QMx0A5WLWQLNylSCyiUPqyqIsc*pe4SG9kG2n*-Q7xKJKpSddKkPcU5t*87Fx8HbB8xK5RcWWohDAzdAy-PJAwelC5mAnJuwkBYKMJA0gLCnfAzyn6tk6uAlIJgT-MdhERkBVMbqQxhG9HOhCTu18ff71lKS6DhszW*3slPtNh*K4ZbpS3NCWM*yp0sfVA5Bz0U-UE-mvY73cmXi*lFr9uPuufTy040GPR6o8to1g2IAw6IY3fCke19lT0Bs0vQhTAGgU2VLTwD21nwNFDuWY15awNeQ0hM24WsZc2UtCAtcazvfhyVw9ZyGiWt*5owvr5ez*Of0U28mL*lXKVYesmp5mkCx8oYtNLl6dUqWQw6551Re6Y0MGosaG*sim0uqGTgYce8iTBAMZXsxYs24KFkxR6Vylv3zclttSiofnHjUM0R29Xg6yqJTkuNTGrlsXoHzbj0w4DbEmchEyjtPgBXgKWcWhrL42zTI-A6iWsNzYUEuoF1vAK9F6wpHo6Z4FX3dL5Km7jjzcHgI*zQv5yjpYNB5R-A03gpoguWoqF5byiO3yrPvx-ABqTxbfpk4kkV6SAkVwdfobK5pq*rperuds*tgAPoppFQHPIltY--RztIyecux8qefX6nOW4djdG2ttvcymi6spIpLuSm6ra*mbW-1r3I6StAqs-Fb4oWkdE*BgAA" RecordedValue="CAFS60000002d0AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAACHw9lwDT9VYbd4QpGJDBLB2366BTPcEuBVjZXlcw7v*H4sIAAAAAAAAAM1VW2-aMBT*K3ka3QMx0A5WLWQLNylSCyiUPqyqIsc*pe4SG9kG2n*-Q7xKJKpSddKkPcU5t*87Fx8HbB8xK5RcWWohDAzdAy-PJAwelC5mAnJuwkBYKMJA0gLCnfAzyn6tk6uAlIJgT-MdhERkBVMbqQxhG9HOhCTu18ff71lKS6DhszW*3slPtNh*K4ZbpS3NCWM*yp0sfVA5Bz0U-UE-mvY73cmXi*lFr9uPuufTy040GPR6o8to1g2IAw6IY3fCke19lT0Bs0vQhTAGgU2VLTwD21nwNFDuWY15awNeQ0hM24WsZc2UtCAtcazvfhyVw9ZyGiWt*5owvr5ez*Of0U28mL*lXKVYesmp5mkCx8oYtNLl6dUqWQw6551Re6Y0MGosaG*sim0uqGTgYce8iTBAMZXsxYs24KFkxR6Vylv3zclttSiofnHjUM0R29Xg6yqJTkuNTGrlsXoHzbj0w4DbEmchEyjtPgBXgKWcWhrL42zTI-A6iWsNzYUEuoF1vAK9F6wpHo6Z4FX3dL5Km7jjzcHgI*zQv5yjpYNB5R-A03gpoguWoqF5byiO3yrPvx-ABqTxbfpk4kkV6SAkVwdfobK5pq*rperuds*tgAPoppFQHPIltY--RztIyecux8qefX6nOW4djdG2ttvcymi6spIpLuSm6ra*mbW-1r3I6StAqs-Fb4oWkdE*BgAA" CorrelationBinding="{{FormPostParam15.cv.actionState}}" UrlEncode="True" />
+            <FormPostParameter Name="cv.catchLogOnFault" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam16.cv.catchLogOnFault}}" UrlEncode="True" />
+            <FormPostParameter Name="cv.id" Value="_NS_" RecordedValue="_NS_" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="cv.objectPermissions" Value="execute read traverse " RecordedValue="execute read traverse " CorrelationBinding="{{FormPostParam17.cv.objectPermissions}}" UrlEncode="True" />
+            <FormPostParameter Name="cv.responseFormat" Value="data" RecordedValue="data" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="cv.showFaultPage" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam18.cv.showFaultPage}}" UrlEncode="True" />
+            <FormPostParameter Name="errURL" Value="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder={{IMM_Standard_Reports_folderID}}" RecordedValue="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder=i676AE601D54E4216A13E90A7722B9AF1" CorrelationBinding="{{FormPostParam19.errURL}}" UrlEncode="True" />
+            <FormPostParameter Name="executionParameters" Value="CAFS6000000178AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAEWCRGRBvV2msFBuVcjhY8iHSdjyKk*vuOkzh*-VixekH4sIAAAAAAAAAN1TW0vDMBR*nr9C8r6eat9CVxgiIniDiQhjSNYeukBzISdbu39vGte6IexNBPOScM53fUi*3hK3wgmFHh1ddqrRxMNwxjbeWw5Q4Q4bY9Elpam1oXApoHKDShCsZYBCBuxA7EiOxLZtkzZLjKvhOk2v4P3xYRFpU6nJC11iYJHkfm9xxhbP85fp7dMNnzsn9oPeMB1FD8ZJWJMRNqr3D0BdmkrqOkQZpUQv9RrlT2q*iWaLy2zFiotJPLn0qI7C-ESP0EneL3VYHeE74uRdcGdFqGhME8k5DNBT8q4XPFP9TH4Vw9yHtMt0xWDMD32BX2hjP2rUFbp-UeXOiQr-qMmX7fdHKz4BTuzJiHkDAAA_" RecordedValue="CAFS6000000178AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAEWCRGRBvV2msFBuVcjhY8iHSdjyKk*vuOkzh*-VixekH4sIAAAAAAAAAN1TW0vDMBR*nr9C8r6eat9CVxgiIniDiQhjSNYeukBzISdbu39vGte6IexNBPOScM53fUi*3hK3wgmFHh1ddqrRxMNwxjbeWw5Q4Q4bY9Elpam1oXApoHKDShCsZYBCBuxA7EiOxLZtkzZLjKvhOk2v4P3xYRFpU6nJC11iYJHkfm9xxhbP85fp7dMNnzsn9oPeMB1FD8ZJWJMRNqr3D0BdmkrqOkQZpUQv9RrlT2q*iWaLy2zFiotJPLn0qI7C-ESP0EneL3VYHeE74uRdcGdFqGhME8k5DNBT8q4XPFP9TH4Vw9yHtMt0xWDMD32BX2hjP2rUFbp-UeXOiQr-qMmX7fdHKz4BTuzJiHkDAAA_" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="m_tracking" Value="CAFS600000017cAhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAGuSmFR4N-h9iRx5najfvbeSdQu-WSXgs*iuZmWYQaY2H4sIAAAAAAAAAHWRsW6DMBCG5-YpKvZiQqgCiLBQCVUqU5auBC5gBDZwFwNvXyeuIlpRL5Z83-effY7OVwwLKRSMmBOXIpGCYKaXuWsFhrp6tGqiPmSsBAWt7GG0C1kJiXrrGBY1dDmyM9co2zPrR5yRP8Rpmuxpb8uxYq7j7NhX9nm6a69cIOWiAG0hD2np4Wj9cyErfn66rehWzy8XLjgtJxpBVFSv9BlDLjT95jhOxLbgdRAvf6tIIxeVFWfZkPjL0HhJmTbD4iq-9lyV*kpNQVAuidek6E0qNR14uc4UsoSP9*1c1wgGWUv9KAtA-Ovdn7I7BM7BiA9s7eoZ0hW3G*o-6lsgMLohjWtONiYdfwPCWUzrFAIAAA__" RecordedValue="CAFS600000017cAhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAGuSmFR4N-h9iRx5najfvbeSdQu-WSXgs*iuZmWYQaY2H4sIAAAAAAAAAHWRsW6DMBCG5-YpKvZiQqgCiLBQCVUqU5auBC5gBDZwFwNvXyeuIlpRL5Z83-effY7OVwwLKRSMmBOXIpGCYKaXuWsFhrp6tGqiPmSsBAWt7GG0C1kJiXrrGBY1dDmyM9co2zPrR5yRP8Rpmuxpb8uxYq7j7NhX9nm6a69cIOWiAG0hD2np4Wj9cyErfn66rehWzy8XLjgtJxpBVFSv9BlDLjT95jhOxLbgdRAvf6tIIxeVFWfZkPjL0HhJmTbD4iq-9lyV*kpNQVAuidek6E0qNR14uc4UsoSP9*1c1wgGWUv9KAtA-Ovdn7I7BM7BiA9s7eoZ0hW3G*o-6lsgMLohjWtONiYdfwPCWUzrFAIAAA__" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="p_GroupBy" Value="&lt;selectChoices&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="p_Schoolparam" Value="&lt;selectChoices&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="p_p_DateFrom" Value="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;2016-02-25T00:00:00.000&quot; displayValue=&quot;25-Feb-16&quot;/&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;2016-02-25T00:00:00.000&quot; displayValue=&quot;25-Feb-16&quot;/&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="p_p_DateTo" Value="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;2016-02-25T00:00:00.000&quot; displayValue=&quot;25-Feb-16&quot;/&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;2016-02-25T00:00:00.000&quot; displayValue=&quot;25-Feb-16&quot;/&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="p_p_Disease" Value="&lt;selectChoices&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="p_p_Grade" Value="&lt;selectChoices&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="p_p_gender" Value="&lt;selectChoices&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="p_p_noncompliant" Value="&lt;selectChoices&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="p_schoolboardParam" Value="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;8877&quot; displayValue=&quot;XXSupportSchoolBoard1&quot;/&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;8877&quot; displayValue=&quot;XXSupportSchoolBoard1&quot;/&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="ui.action" Value="forward" RecordedValue="forward" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="ui.backURL" Value="{{$HIDDEN1.ui.backURL}}" RecordedValue="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder=i676AE601D54E4216A13E90A7722B9AF1" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="ui.cafcontextid" Value="CAFW000000a0Q0FGQTYwMDAwMDAwMDlBaFFBQUFCRS1OTkZBeklEaURqcVQqOEtGSzAtT016dDRRY0FBQUJUU0VFdE1qVTJJQUFBQUhIcHQyeEdiZUVRaTZhWnUwbGYzR0hieHllTjJSVldVZUFqTjZrelljUXI0MDQ1NjF8cnY_" RecordedValue="CAFW000000a0Q0FGQTYwMDAwMDAwMDlBaFFBQUFCRS1OTkZBeklEaURqcVQqOEtGSzAtT016dDRRY0FBQUJUU0VFdE1qVTJJQUFBQUhIcHQyeEdiZUVRaTZhWnUwbGYzR0hieHllTjJSVldVZUFqTjZrelljUXI0MDQ1NjF8cnY_" CorrelationBinding="{{FormPostParam20.ui.cafcontextid}}" UrlEncode="True" />
+            <FormPostParameter Name="ui.conversation" Value="CAFS6000000ac4AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAO0X2Q987ujVY6LAjxWpqW*m1axK6Nh6GSM5et*9OzedH4sIAAAAAAAAAN1YW3PaSBZ*zv4Kj7dm8uCKdb95ktQKCRkBAozA2KRSrpbUAoFuqCWE-Ou3hYCA4zg2dlI7qweb6j7n9HfuffqjlaGLOPECkBR9uMggSk9WgR*iC7zx6XSapvEFQThwCf0ohsm5HU3CCOF-AYHsKQwAIiwPkxIMcbphXCFvx5jn*XnOnEfJhKBJkiJujLa5ZvvghSgFoQ0xF-Iu0iKGn05LLAAVoT3dQDn9-K935fex3AlBAPeIV*gCpYkXTk4-J1n4kdiS7LNE1gzaaQ*k0wenIAgSe1pumFiCD7trwtPPhB2FKQxTwo18ByZf-lNK-PS*V5f7778*WNQNY9jRx-JA73Ye2zTvTKyhAxLnrg-jKEkRpkrWv7ZU-a5AMmTtgxYl0AYohcmJEgWx75WWOXGj5ET1MFQET6ziRJ7AE7yC7RdF-vuvlcbfNDzQO069KER7Sptdufeh3lEu5CQBxdZV29WdvzY*PcfbKALx2nHlDwKGduRgU2Ev70SBUtRgZ9Pq0C8U*3XrtncfvRQGD0yPndVdU9awGhCEO*JHvXzAUQ*zAHsbplkSdrM0ztLRFIbyEng*sHz4XQxsRC6Bnz2IHGt7dppkG7411Q44USJ-So0qTitcepj*XIt9hkqRTdqNgJcOpglEUxxBL9DBK09ljgI-gSFMPLsCg3OyXnoXOvjX03rs5dxTlcGGFigzqczwFG1zygAhmMBEATjGvpnh3*vdVfpcxcs1HJ37iEsoCGOhyHNeOqeoc4qTLiiSJmkipmOHQDBZ*jAlHA-FILWnd3d--PnnH3d3VS5eZTAptkv-oPzfQnZskRN5FzIQQkcQRRIIrmU5HA1dhgY0BRjapSmSEiSOESyKom0oio7EA9FyWEagt3JiYM*xf36hOXrVCXhzc9a*vLsaQJ59hwnRN90siwGMACSHlVzK5hnB5iheol2WJkXb4UnIcawABZ5yALBtihVpSPKMZZPQtkRSILdy8GaUhYeupmiOElhSkITtChQFbBwG2A4l8KJIc5YgMYwgUY7EAkESRRHYFhYlMBCbzxJIQFkOECieIdkS0lbOUSm5K3JVYcPxDWKU*aBcenGJjL6X8ZL8eoS9khtG4XHVcofPXJePqgkdpxXOlQA8u1w87HuPNa9dVftCfWtd3*uxV-waA6OtJWAS4Nw4VP7d68zTwQpdl7zHWWiF-B5IMBmuJOgtTbSVtMb2RXjKTAeke3Q-ayjKdXUJ60P3EeQ-boNb-twLnSg-j5TrR1zw0AlvBzuHVj*KHovHn0MmPCuo2uZvhaxcm8pb2dpUfiv0IYKKKg9kE4Mvb7hHof-Bne8XGnzt42sP5jDR1aMw33XMx-rKr8Nc7uDrkg31x*6k-4OAcWhome-3kiAt71CeD48D7gIfPSs8Xj021Dcz1TGzA0hTfI8u*89Wyksa-Haaq2QZulF-tTLPnuYe0cXPQYH00PYzB-YO3iJ*60i3a6ZyWAz7*jHdd9hvvwDy7v1ieY55X4f52Gk6TnCy-LPsXN0D25H9oovtcbMrRo8HNhyQVcPcHrqeXMu5EiYarjRmgWe34PWj*HMM8itmcORNQpBmyUueULYgSJpiyfXHspqiMixHMgxNMqLIiHWZ1eoaKVOsrDIaIypKXa1TeDBbfxzDiixFqwzNcAxPV4ukhhkllVYFhWUoXpRoXqBJgeUFrVZTOQX-qXN1VVYkRaYoklG4mipxssJqqihoisy*LiTbIJxk2ESvmVDKIHn*a9SvmVBg*MEGb9GwDuLzWUXmuAC1PNVLqlsd8PdC82Bdg*soRfWwfO97yWPZrmr9qL0fWGLztlq9ou4-rMa76er3vq3uzq0GMObpJ9ZD6md7q3pZWjO-9eyIhQZrMDpG*4X8eko8PwKP1Ca*w6HrwOT-QpXLBDhvWlFeoEl17LfI388HFEPbc72qKf7elKjukeY*gH0dKngpSKEKUvD0A-Jffvr3jvSvSfp3g0W6vPkInu6PWAIYNUUj2MQFNXHRq8-1cStuqVdZZBqpNu5Bv8WahpGbjDdmwGyyJJaTmKRulzzdtschcWnfi7YpN1yNiheBBJatqTe7JINZq8uItI8WAqoNrzNoxLncT1i36Dr1YFTMnVVnTC67*m10Nu*xDshkpSs6PJXKyqCRLdSbkUab6jy9ElIEBtI8GY5oTbviBDSaDeaXETedGaxlitnYoztDfqR3I3JYDKTm2J-dG2c3V2TggXaN43r9xCAvz*xIH7Z4qCA4uB7GN7dDo**GzaLF5NyKJXMRDK97bqKwk0GjvpjBM2JaOFc*PYY9fB55aykOJyxrxIJQuVFCLTXu7D4*GwXEiFh1W7nmtpLFpZc3BIvhl4405f3cnPKjBTe0BN1mZk37LFWdpZTX2SAzbuaJEDqqcknkqxFsae1be6n23AjmHX5B8aEzRqtZL6QZownmdpNF8L7WGRXZtGldDtCoCBqy3xAaUx8Ob4yRZunovkHd6mIhB0UKIlMSsqnVF3kinogramEBpinQziXTjAci0SNr-JBaFLmXzawz-ZZbQTM04VC5jm7oaW3V7s7nWRrdXDd7qElRtZuwbsjaFFw7bk*wVyJVZN3b2yapu8H8MtSv9MKcdfTAs4y2O*Pl3kjPJos4G8tkbZK3W0MZGmjQUSlaW5jy-KrZwKxp1xdpIriK*iZf17XCIUy9lytug440QzZwdH76VAYvcRC9VcLulqqE2GTxwXT1*b9B3uEO-h0AAA__" RecordedValue="CAFS6000000ac4AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAO0X2Q987ujVY6LAjxWpqW*m1axK6Nh6GSM5et*9OzedH4sIAAAAAAAAAN1YW3PaSBZ*zv4Kj7dm8uCKdb95ktQKCRkBAozA2KRSrpbUAoFuqCWE-Ou3hYCA4zg2dlI7qweb6j7n9HfuffqjlaGLOPECkBR9uMggSk9WgR*iC7zx6XSapvEFQThwCf0ohsm5HU3CCOF-AYHsKQwAIiwPkxIMcbphXCFvx5jn*XnOnEfJhKBJkiJujLa5ZvvghSgFoQ0xF-Iu0iKGn05LLAAVoT3dQDn9-K935fex3AlBAPeIV*gCpYkXTk4-J1n4kdiS7LNE1gzaaQ*k0wenIAgSe1pumFiCD7trwtPPhB2FKQxTwo18ByZf-lNK-PS*V5f7778*WNQNY9jRx-JA73Ye2zTvTKyhAxLnrg-jKEkRpkrWv7ZU-a5AMmTtgxYl0AYohcmJEgWx75WWOXGj5ET1MFQET6ziRJ7AE7yC7RdF-vuvlcbfNDzQO069KER7Sptdufeh3lEu5CQBxdZV29WdvzY*PcfbKALx2nHlDwKGduRgU2Ev70SBUtRgZ9Pq0C8U*3XrtncfvRQGD0yPndVdU9awGhCEO*JHvXzAUQ*zAHsbplkSdrM0ztLRFIbyEng*sHz4XQxsRC6Bnz2IHGt7dppkG7411Q44USJ-So0qTitcepj*XIt9hkqRTdqNgJcOpglEUxxBL9DBK09ljgI-gSFMPLsCg3OyXnoXOvjX03rs5dxTlcGGFigzqczwFG1zygAhmMBEATjGvpnh3*vdVfpcxcs1HJ37iEsoCGOhyHNeOqeoc4qTLiiSJmkipmOHQDBZ*jAlHA-FILWnd3d--PnnH3d3VS5eZTAptkv-oPzfQnZskRN5FzIQQkcQRRIIrmU5HA1dhgY0BRjapSmSEiSOESyKom0oio7EA9FyWEagt3JiYM*xf36hOXrVCXhzc9a*vLsaQJ59hwnRN90siwGMACSHlVzK5hnB5iheol2WJkXb4UnIcawABZ5yALBtihVpSPKMZZPQtkRSILdy8GaUhYeupmiOElhSkITtChQFbBwG2A4l8KJIc5YgMYwgUY7EAkESRRHYFhYlMBCbzxJIQFkOECieIdkS0lbOUSm5K3JVYcPxDWKU*aBcenGJjL6X8ZL8eoS9khtG4XHVcofPXJePqgkdpxXOlQA8u1w87HuPNa9dVftCfWtd3*uxV-waA6OtJWAS4Nw4VP7d68zTwQpdl7zHWWiF-B5IMBmuJOgtTbSVtMb2RXjKTAeke3Q-ayjKdXUJ60P3EeQ-boNb-twLnSg-j5TrR1zw0AlvBzuHVj*KHovHn0MmPCuo2uZvhaxcm8pb2dpUfiv0IYKKKg9kE4Mvb7hHof-Bne8XGnzt42sP5jDR1aMw33XMx-rKr8Nc7uDrkg31x*6k-4OAcWhome-3kiAt71CeD48D7gIfPSs8Xj021Dcz1TGzA0hTfI8u*89Wyksa-Haaq2QZulF-tTLPnuYe0cXPQYH00PYzB-YO3iJ*60i3a6ZyWAz7*jHdd9hvvwDy7v1ieY55X4f52Gk6TnCy-LPsXN0D25H9oovtcbMrRo8HNhyQVcPcHrqeXMu5EiYarjRmgWe34PWj*HMM8itmcORNQpBmyUueULYgSJpiyfXHspqiMixHMgxNMqLIiHWZ1eoaKVOsrDIaIypKXa1TeDBbfxzDiixFqwzNcAxPV4ukhhkllVYFhWUoXpRoXqBJgeUFrVZTOQX-qXN1VVYkRaYoklG4mipxssJqqihoisy*LiTbIJxk2ESvmVDKIHn*a9SvmVBg*MEGb9GwDuLzWUXmuAC1PNVLqlsd8PdC82Bdg*soRfWwfO97yWPZrmr9qL0fWGLztlq9ou4-rMa76er3vq3uzq0GMObpJ9ZD6md7q3pZWjO-9eyIhQZrMDpG*4X8eko8PwKP1Ca*w6HrwOT-QpXLBDhvWlFeoEl17LfI388HFEPbc72qKf7elKjukeY*gH0dKngpSKEKUvD0A-Jffvr3jvSvSfp3g0W6vPkInu6PWAIYNUUj2MQFNXHRq8-1cStuqVdZZBqpNu5Bv8WahpGbjDdmwGyyJJaTmKRulzzdtschcWnfi7YpN1yNiheBBJatqTe7JINZq8uItI8WAqoNrzNoxLncT1i36Dr1YFTMnVVnTC67*m10Nu*xDshkpSs6PJXKyqCRLdSbkUab6jy9ElIEBtI8GY5oTbviBDSaDeaXETedGaxlitnYoztDfqR3I3JYDKTm2J-dG2c3V2TggXaN43r9xCAvz*xIH7Z4qCA4uB7GN7dDo**GzaLF5NyKJXMRDK97bqKwk0GjvpjBM2JaOFc*PYY9fB55aykOJyxrxIJQuVFCLTXu7D4*GwXEiFh1W7nmtpLFpZc3BIvhl4405f3cnPKjBTe0BN1mZk37LFWdpZTX2SAzbuaJEDqqcknkqxFsae1be6n23AjmHX5B8aEzRqtZL6QZownmdpNF8L7WGRXZtGldDtCoCBqy3xAaUx8Ob4yRZunovkHd6mIhB0UKIlMSsqnVF3kinogramEBpinQziXTjAci0SNr-JBaFLmXzawz-ZZbQTM04VC5jm7oaW3V7s7nWRrdXDd7qElRtZuwbsjaFFw7bk*wVyJVZN3b2yapu8H8MtSv9MKcdfTAs4y2O*Pl3kjPJos4G8tkbZK3W0MZGmjQUSlaW5jy-KrZwKxp1xdpIriK*iZf17XCIUy9lytug440QzZwdH76VAYvcRC9VcLulqqE2GTxwXT1*b9B3uEO-h0AAA__" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="ui.object" Value="{{$HIDDEN1.ui.object}}" RecordedValue="/content/folder[@name='PEAR']/folder[@name='IMMUNIZATION']/folder[@name='IMMS_Standard_Reports']/report[@name='RO7030B-Forecaster Compliance for Disease by Age or School']" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="ui.objectClass" Value="report" RecordedValue="report" CorrelationBinding="{{FormPostParam21.ui.objectClass}}" UrlEncode="True" />
+            <FormPostParameter Name="ui.primaryAction" Value="run" RecordedValue="run" CorrelationBinding="{{FormPostParam22.ui.primaryAction}}" UrlEncode="True" />
+          </FormPostHttpBody>
+        </Request>
+        <Request Method="GET" Guid="dbc01ca2-4f50-4eaf-8f51-e95b20f1d375" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/prompting/reportskin/prompting/images/spacer.gif" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi?b_action=cognosViewer&amp;ui.action=run&amp;ui.object=%2fcontent%2ffolder%5b%40name%3d%27PEAR%27%5d%2ffolder%5b%40name%3d%27IMMUNIZATION%27%5d%2ffolder%5b%40name%3d%27IMMS_Standard_Reports%27%5d%2freport%5b%40name%3d%27RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School%27%5d&amp;ui.name=RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School&amp;run.outputFormat=&amp;run.prompt=true&amp;ui.backURL=%2fibmcognos%2fcgi-bin%2fcognos.cgi%3fb_action%3dxts.run%26m%3dportal%2fcc.xts%26m_folder%3d{{IMM_Standard_Reports_folderID}}" />
+          </Headers>
+        </Request>
+        <Request Method="GET" Guid="dd41426a-cb16-40d9-804f-ca263ffadf4c" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/prompting/reportskin/prompting/images/spacer.gif" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi?b_action=cognosViewer&amp;ui.action=run&amp;ui.object=%2fcontent%2ffolder%5b%40name%3d%27PEAR%27%5d%2ffolder%5b%40name%3d%27IMMUNIZATION%27%5d%2ffolder%5b%40name%3d%27IMMS_Standard_Reports%27%5d%2freport%5b%40name%3d%27RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School%27%5d&amp;ui.name=RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School&amp;run.outputFormat=&amp;run.prompt=true&amp;ui.backURL=%2fibmcognos%2fcgi-bin%2fcognos.cgi%3fb_action%3dxts.run%26m%3dportal%2fcc.xts%26m_folder%3d{{IMM_Standard_Reports_folderID}}" />
+          </Headers>
+        </Request>
+        <Comment CommentText="generate report" />
+        <Request Method="GET" Guid="c051ef5e-39ee-442f-8bde-4fe42a1a8829" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/common/images/spacer.gif" ThinkTime="75" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi?b_action=cognosViewer&amp;ui.action=run&amp;ui.object=%2fcontent%2ffolder%5b%40name%3d%27PEAR%27%5d%2ffolder%5b%40name%3d%27IMMUNIZATION%27%5d%2ffolder%5b%40name%3d%27IMMS_Standard_Reports%27%5d%2freport%5b%40name%3d%27RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School%27%5d&amp;ui.name=RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School&amp;run.outputFormat=&amp;run.prompt=true&amp;ui.backURL=%2fibmcognos%2fcgi-bin%2fcognos.cgi%3fb_action%3dxts.run%26m%3dportal%2fcc.xts%26m_folder%3d{{IMM_Standard_Reports_folderID}}" />
+          </Headers>
+          <RequestPlugins>
+            <RequestPlugin Classname="PanoramaPlagins.RQ.FormatContextParameter, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatContextParameter" Description="">
+              <RuleParameters>
+                <RuleParameter Name="Source" Value="" />
+                <RuleParameter Name="Name" Value="Filter.RO7030B#csv.p_p_DateFrom" />
+                <RuleParameter Name="Type" Value="date" />
+                <RuleParameter Name="Format" Value="yyyy-MM-dd" />
+                <RuleParameter Name="AFTER" Value="True" />
+                <RuleParameter Name="BEFORE" Value="False" />
+              </RuleParameters>
+            </RequestPlugin>
+            <RequestPlugin Classname="PanoramaPlagins.RQ.FormatContextParameter, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatContextParameter" Description="">
+              <RuleParameters>
+                <RuleParameter Name="Source" Value="" />
+                <RuleParameter Name="Name" Value="Filter.RO7030B#csv.p_p_DateTo" />
+                <RuleParameter Name="Type" Value="date" />
+                <RuleParameter Name="Format" Value="yyyy-MM-dd" />
+                <RuleParameter Name="AFTER" Value="True" />
+                <RuleParameter Name="BEFORE" Value="False" />
+              </RuleParameters>
+            </RequestPlugin>
+          </RequestPlugins>
+        </Request>
+        <Loop UniqueStringId="a0ee05e7-eab2-4b08-a902-4ef6c092e1bb">
+          <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter." MaxIterations="20" AdvanceDataCursors="False">
+            <RuleParameters>
+              <RuleParameter Name="ContextParameterName" Value="ReportGenerated" />
+              <RuleParameter Name="ComparisonOperator" Value="Not Equals" />
+              <RuleParameter Name="Value" Value="RO7030B-Forecaster Compliance for Disease by Age or School" />
+              <RuleParameter Name="IgnoreCase" Value="True" />
+              <RuleParameter Name="UseRegularExpression" Value="False" />
+            </RuleParameters>
+          </ConditionalRule>
+          <Items>
+            <Request Method="POST" Guid="e3cd004f-38c5-4d33-8b7c-061cf235ff2d" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="RO7030 Report" IgnoreHttpStatusCode="False">
+              <Headers>
+                <Header Name="referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi?b_action=cognosViewer&amp;ui.action=run&amp;ui.object=%2fcontent%2ffolder%5b%40name%3d%27PEAR%27%5d%2ffolder%5b%40name%3d%27IMMUNIZATION%27%5d%2ffolder%5b%40name%3d%27IMMS_Standard_Reports%27%5d%2freport%5b%40name%3d%27RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School%27%5d&amp;ui.name=RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School&amp;run.outputFormat=&amp;run.prompt=true&amp;ui.backURL=%2fibmcognos%2fcgi-bin%2fcognos.cgi%3fb_action%3dxts.run%26m%3dportal%2fcc.xts%26m_folder%3d{{IMM_Standard_Reports_folderID}}" />
+              </Headers>
+              <FormPostHttpBody>
+                <FormPostParameter Name="_promptControl" Value="prompt" RecordedValue="prompt" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="b_action" Value="cognosViewer" RecordedValue="cognosViewer" CorrelationBinding="{{FormPostParam23.b_action}}" UrlEncode="True" />
+                <FormPostParameter Name="cv.actionState" Value="CAFS60000002d0AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAACHw9lwDT9VYbd4QpGJDBLB2366BTPcEuBVjZXlcw7v*H4sIAAAAAAAAAM1VW2-aMBT*K3ka3QMx0A5WLWQLNylSCyiUPqyqIsc*pe4SG9kG2n*-Q7xKJKpSddKkPcU5t*87Fx8HbB8xK5RcWWohDAzdAy-PJAwelC5mAnJuwkBYKMJA0gLCnfAzyn6tk6uAlIJgT-MdhERkBVMbqQxhG9HOhCTu18ff71lKS6DhszW*3slPtNh*K4ZbpS3NCWM*yp0sfVA5Bz0U-UE-mvY73cmXi*lFr9uPuufTy040GPR6o8to1g2IAw6IY3fCke19lT0Bs0vQhTAGgU2VLTwD21nwNFDuWY15awNeQ0hM24WsZc2UtCAtcazvfhyVw9ZyGiWt*5owvr5ez*Of0U28mL*lXKVYesmp5mkCx8oYtNLl6dUqWQw6551Re6Y0MGosaG*sim0uqGTgYce8iTBAMZXsxYs24KFkxR6Vylv3zclttSiofnHjUM0R29Xg6yqJTkuNTGrlsXoHzbj0w4DbEmchEyjtPgBXgKWcWhrL42zTI-A6iWsNzYUEuoF1vAK9F6wpHo6Z4FX3dL5Km7jjzcHgI*zQv5yjpYNB5R-A03gpoguWoqF5byiO3yrPvx-ABqTxbfpk4kkV6SAkVwdfobK5pq*rperuds*tgAPoppFQHPIltY--RztIyecux8qefX6nOW4djdG2ttvcymi6spIpLuSm6ra*mbW-1r3I6StAqs-Fb4oWkdE*BgAA" RecordedValue="CAFS60000002d0AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAACHw9lwDT9VYbd4QpGJDBLB2366BTPcEuBVjZXlcw7v*H4sIAAAAAAAAAM1VW2-aMBT*K3ka3QMx0A5WLWQLNylSCyiUPqyqIsc*pe4SG9kG2n*-Q7xKJKpSddKkPcU5t*87Fx8HbB8xK5RcWWohDAzdAy-PJAwelC5mAnJuwkBYKMJA0gLCnfAzyn6tk6uAlIJgT-MdhERkBVMbqQxhG9HOhCTu18ff71lKS6DhszW*3slPtNh*K4ZbpS3NCWM*yp0sfVA5Bz0U-UE-mvY73cmXi*lFr9uPuufTy040GPR6o8to1g2IAw6IY3fCke19lT0Bs0vQhTAGgU2VLTwD21nwNFDuWY15awNeQ0hM24WsZc2UtCAtcazvfhyVw9ZyGiWt*5owvr5ez*Of0U28mL*lXKVYesmp5mkCx8oYtNLl6dUqWQw6551Re6Y0MGosaG*sim0uqGTgYce8iTBAMZXsxYs24KFkxR6Vylv3zclttSiofnHjUM0R29Xg6yqJTkuNTGrlsXoHzbj0w4DbEmchEyjtPgBXgKWcWhrL42zTI-A6iWsNzYUEuoF1vAK9F6wpHo6Z4FX3dL5Km7jjzcHgI*zQv5yjpYNB5R-A03gpoguWoqF5byiO3yrPvx-ABqTxbfpk4kkV6SAkVwdfobK5pq*rperuds*tgAPoppFQHPIltY--RztIyecux8qefX6nOW4djdG2ttvcymi6spIpLuSm6ra*mbW-1r3I6StAqs-Fb4oWkdE*BgAA" CorrelationBinding="{{FormPostParam24.cv.actionState}}" UrlEncode="True" />
+                <FormPostParameter Name="cv.catchLogOnFault" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam25.cv.catchLogOnFault}}" UrlEncode="True" />
+                <FormPostParameter Name="cv.id" Value="{{$HIDDEN1.cv.id}}" RecordedValue="_NS_" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="cv.objectPermissions" Value="execute read traverse " RecordedValue="execute read traverse " CorrelationBinding="{{FormPostParam26.cv.objectPermissions}}" UrlEncode="True" />
+                <FormPostParameter Name="cv.responseFormat" Value="data" RecordedValue="data" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="cv.showFaultPage" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam27.cv.showFaultPage}}" UrlEncode="True" />
+                <FormPostParameter Name="errURL" Value="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder={{IMM_Standard_Reports_folderID}}" RecordedValue="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder=i676AE601D54E4216A13E90A7722B9AF1" CorrelationBinding="{{FormPostParam28.errURL}}" UrlEncode="True" />
+                <FormPostParameter Name="executionParameters" Value="CAFS6000000278AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAADC9GPxu1zv9t8kvcrTkl7SCrECI2D3LK48aLMOatKeRH4sIAAAAAAAAAO1WbWvbMBD*nP2K4e*2ZJe*zKSBtltLoV0DCSMQypDtIxXYktDJefn3leXEddKXDxuGzdQYbHT3PLrndCdumJQYK6ZZAQY0fl0XucDYLp57T8aomJAMlpBLBTpI5UJItJ*CYPoEBUOScOtKjoi3Ba6RN8DVahWsjgKpFySiNCSz*7uJg-lcoGEiBYtCHpuNgnNv8nAx9n-8vIovtGabHd9utSHdbhxYM0qmHHv1Q0CkMuNiYUNpqFhFNXX0ezJ-sbyE*bdHb-Rl4J4hN1C0gnnt3bgOhpVRWFPLf40xGm1390ZWopS5Aw-JznUfvKwIP5D*QfyFC*bWRjunjx5p4ieVgA7UqN8LEBnoXkj5zgxMZbdSwpeiejt65IXKYdwGtRB1KFykeYl8eaAksYUFTHgjo0uoZTSehxQZR5WzzdupiI79a0j88KQm2foeUpT4TiYjGp74NPKj4ymlsXsDSmlNZlGtBOwd5qD2cInu-LhvtCzV5aYXhSukvdxs2XAmTC8EVZ14rWXHN*RnL-4jvWgPnCMwhF4U741mWR*UoJtUEsl0Nu5*XPkvmnE2m5RKSW3qKe6yyk34Z415dnZ6*vddWNtf5vPRM8X5PlSwCwAA" RecordedValue="CAFS6000000278AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAADC9GPxu1zv9t8kvcrTkl7SCrECI2D3LK48aLMOatKeRH4sIAAAAAAAAAO1WbWvbMBD*nP2K4e*2ZJe*zKSBtltLoV0DCSMQypDtIxXYktDJefn3leXEddKXDxuGzdQYbHT3PLrndCdumJQYK6ZZAQY0fl0XucDYLp57T8aomJAMlpBLBTpI5UJItJ*CYPoEBUOScOtKjoi3Ba6RN8DVahWsjgKpFySiNCSz*7uJg-lcoGEiBYtCHpuNgnNv8nAx9n-8vIovtGabHd9utSHdbhxYM0qmHHv1Q0CkMuNiYUNpqFhFNXX0ezJ-sbyE*bdHb-Rl4J4hN1C0gnnt3bgOhpVRWFPLf40xGm1390ZWopS5Aw-JznUfvKwIP5D*QfyFC*bWRjunjx5p4ieVgA7UqN8LEBnoXkj5zgxMZbdSwpeiejt65IXKYdwGtRB1KFykeYl8eaAksYUFTHgjo0uoZTSehxQZR5WzzdupiI79a0j88KQm2foeUpT4TiYjGp74NPKj4ymlsXsDSmlNZlGtBOwd5qD2cInu-LhvtCzV5aYXhSukvdxs2XAmTC8EVZ14rWXHN*RnL-4jvWgPnCMwhF4U741mWR*UoJtUEsl0Nu5*XPkvmnE2m5RKSW3qKe6yyk34Z415dnZ6*vddWNtf5vPRM8X5PlSwCwAA" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="m_tracking" Value="CAFS600000017cAhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAGuSmFR4N-h9iRx5najfvbeSdQu-WSXgs*iuZmWYQaY2H4sIAAAAAAAAAHWRsW6DMBCG5-YpKvZiQqgCiLBQCVUqU5auBC5gBDZwFwNvXyeuIlpRL5Z83-effY7OVwwLKRSMmBOXIpGCYKaXuWsFhrp6tGqiPmSsBAWt7GG0C1kJiXrrGBY1dDmyM9co2zPrR5yRP8Rpmuxpb8uxYq7j7NhX9nm6a69cIOWiAG0hD2np4Wj9cyErfn66rehWzy8XLjgtJxpBVFSv9BlDLjT95jhOxLbgdRAvf6tIIxeVFWfZkPjL0HhJmTbD4iq-9lyV*kpNQVAuidek6E0qNR14uc4UsoSP9*1c1wgGWUv9KAtA-Ovdn7I7BM7BiA9s7eoZ0hW3G*o-6lsgMLohjWtONiYdfwPCWUzrFAIAAA__" RecordedValue="CAFS600000017cAhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAGuSmFR4N-h9iRx5najfvbeSdQu-WSXgs*iuZmWYQaY2H4sIAAAAAAAAAHWRsW6DMBCG5-YpKvZiQqgCiLBQCVUqU5auBC5gBDZwFwNvXyeuIlpRL5Z83-effY7OVwwLKRSMmBOXIpGCYKaXuWsFhrp6tGqiPmSsBAWt7GG0C1kJiXrrGBY1dDmyM9co2zPrR5yRP8Rpmuxpb8uxYq7j7NhX9nm6a69cIOWiAG0hD2np4Wj9cyErfn66rehWzy8XLjgtJxpBVFSv9BlDLjT95jhOxLbgdRAvf6tIIxeVFWfZkPjL0HhJmTbD4iq-9lyV*kpNQVAuidek6E0qNR14uc4UsoSP9*1c1wgGWUv9KAtA-Ovdn7I7BM7BiA9s7eoZ0hW3G*o-6lsgMLohjWtONiYdfwPCWUzrFAIAAA__" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="p_GroupBy" Value="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;{{Filter.RO7030B#csv.p_GroupBy}}&quot; displayValue=&quot;{{Filter.RO7030B#csv.p_GroupBy}}&quot;/&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;BirthYear&quot; displayValue=&quot;BirthYear&quot;/&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="p_Schoolparam" Value="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;{{Filter.RO7030B#csv.p_Schoolparam}}&quot; displayValue=&quot;1XXSupportElementary3 ADDJan31 - XX321ADDJan31&quot;/&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;8993&quot; displayValue=&quot;XXSupportElementary3 ADDJan31 - XX321ADDJan31&quot;/&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="p_p_DateFrom" Value="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;{{Filter.RO7030B#csv.p_p_DateFrom}}T00:00:00.000&quot; displayValue=&quot;25-Feb-15&quot;/&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;2015-02-25T00:00:00.000&quot; displayValue=&quot;25-Feb-15&quot;/&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="p_p_DateTo" Value="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;{{Filter.RO7030B#csv.p_p_DateTo}}T00:00:00.000&quot; displayValue=&quot;125-Feb-16&quot;/&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;2016-02-25T00:00:00.000&quot; displayValue=&quot;25-Feb-16&quot;/&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="p_p_Disease" Value="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;{{Filter.RO7030B#csv.p_p_Disease}}&quot; displayValue=&quot;1Type B viral hepatitis&quot;/&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;1327306&quot; displayValue=&quot;Type B viral hepatitis&quot;/&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="p_p_Grade" Value="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;{{Filter.RO7030B#csv.p_p_Grade}}&quot; displayValue=&quot;18&quot;/&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;8&quot; displayValue=&quot;8&quot;/&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="p_p_gender" Value="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;{{Filter.RO7030B#csv.p_p_gender}}&quot; displayValue=&quot;1Female&quot;/&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;Female&quot; displayValue=&quot;Female&quot;/&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="p_p_noncompliant" Value="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;{{Filter.RO7030B#csv.p_p_noncompliant}}&quot; displayValue=&quot;1Due&quot;/&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;Due&quot; displayValue=&quot;Due&quot;/&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="run.prompt" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="p_schoolboardParam" Value="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;{{Filter.RO7030B#csv.p_schoolboardParam}}&quot; displayValue=&quot;1XXSupportSchoolBoard1&quot;/&gt;&lt;/selectChoices&gt;" RecordedValue="&lt;selectChoices&gt;&lt;selectOption useValue=&quot;8877&quot; displayValue=&quot;XXSupportSchoolBoard1&quot;/&gt;&lt;/selectChoices&gt;" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.action" Value="forward" RecordedValue="forward" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.backURL" Value="{{$HIDDEN1.ui.backURL}}" RecordedValue="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder=i676AE601D54E4216A13E90A7722B9AF1" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.cafcontextid" Value="{{ContextID}}" RecordedValue="CAFW000000a0Q0FGQTYwMDAwMDAwMDlBaFFBQUFCRS1OTkZBeklEaURqcVQqOEtGSzAtT016dDRRY0FBQUJUU0VFdE1qVTJJQUFBQUhIcHQyeEdiZUVRaTZhWnUwbGYzR0hieHllTjJSVldVZUFqTjZrelljUXI0MDQ1NjF8cnY_" CorrelationBinding="{{FormPostParam29.ui.cafcontextid}}" UrlEncode="True" />
+                <FormPostParameter Name="ui.conversation" Value="CAFS6000000bb8AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAANgcIPcdvKbQVt2Hg8FgNUoPN7eCmz8-N14xtwNf9E-sH4sIAAAAAAAAAO1Z6XPaShL-nP0r-Lz1Xj64bN2XX5JaoQOLG4TBdirlGkmDENaFRkLAX78jBAQcx7Gxnd1kl0rF1ExPz6-P6W4*WBk6jxMvAMmiB6cZROnRPPBDdI43Ph6P0zQ*JwgHzqAfxTA5syM3jBD*ExDIHsMAIMLyMCnBEMfrg3PkbQ-meX6WM2dR4hI0SVLEVbNhro6deiFKQWhDfAp55*kihh*PCywALUJ7vIZy-Okf74rPh2InBAHcIZ6jc5QmXugef0qy8AOxIdk9ElkTaKcdkI7v3YIgSOxxsWFiDj5srwiPPxF2FKYwTIlR5Dsw*fyvguPH9x1N7r3-cm-RaDYvW8aN3DfarYc2zVsTS*iAxLntwThKUoSpktW3DVWvLZAMWTnVowTaAKUwOVKiIPa9QjNHoyg5Uj0MFcEja3Eku-AIr2D9RZH--ksp8VcJ9*SOUy8K0Y7QZlvunGot5VxOErDYmGqzurXX2qZneBtFIF4ZrvhCwNCOHKwqbOUtK1Cw6m91Wl76mWK-bMz27oOXwuCe6rGx2ivKChYDgnBL-KCV905oYRZga8M0S8J2lsZZOhzDUJ4BzweWD7-xgTXLGfCze55jbe5Ok2x9bkW1BU4UyB8To-TTEpcRpj*WYvdAKcg67IbAS-vjBKIx9qBnyOAVtzIHgXdhCBPPLsHgmNQK60IHf3tcjp2Yeywz2NACRSQVEZ6iTUw1QQhcmCgA*9hXNfxztTtPnyp4sYa9cxdxAQVhLBR5xktnFHVGcdI5RdIkTcR07BAIJjMfpoTjoRik9vj29o8---zj9raMxW4Gk8Vm6ReK-w1kxxY5kR9BBkLoCKJIAmFkWQ5HwxFDA5oCDD2iKZISJI4RLIqibSiKjsQD0XJYRqA3fGJg32H7vKE6OuUNeHN91y6-2wpAnn2LCdFX2SyLAYwAJIeVRpTNM4LNUbxEj1iaFG2HJyHHsQIUeMoBwLYpVqQhyTOWTULbEkmB3PDBm1EW7puaojlKYElBEjYrUBSwchhgO5TAiyLNWYLEMIJEORILBEkURWBbmJXAQKw*SyABZTlAoHiGZAtIGz4HheQ2yZWJDfs3iFHmg2Lp2Sky*pbHc*LrgeMl3zAKD8uWW3zmKn2Uj9BhUuFYCcCT08X9d**hx2ub1T5TX5*ub*XYSX4X-WZDT4Ab4NjYF-7dy9TTwgINirOHaWiO-A5IMBnOJOg1VbThtML2WXhMTXukO3Q-elCUQVmE9eDoAeTffwY353MvdKL8LFIGD5jgvhFeD3YOrV4UPeSPP4ZMeFZQPps-FbIyMJXX0rWp-FTolwgqqtyXTQy*qHAPQv*dmu8NFb6y8cCDOUwM9SDMty3zoXfl7TAXO7hcsqHxUE36XwgYu4ae*X4nCdKihvJ8eBjwEfDRk9zjxW2Dtu6pDukdQJriOrp4fzZcnvPAb7q5klfTaGovFubJ3dwDsvg5WCAjtP3MgZ29WcRPbem2j6kcLi57xiGv72Wv8QzI2-nF7AyffRnmQ7vpOMHB8mvpuawDG5H9rML2sN4Vo8cNG3bI8sHcXLrqXIu*EiY6zjTmAvduwctb8aco5C16cOS5IUiz5DkjlA0IkqZYcvVhWV1RGZYjGYYmGVFkRE1mdU0nZYqVVUZnREXRVI3CjdnqwzGsyFK0ytAMx-B0uUjq*KCk0qqgsAzFixLNCzQpsLygVyoqp*D-NE5TZUVSZIoiGYWrqBInK6yuioKuyOzLXLIBQjfDKnpJh1I4ydOnUW-TocDw1Aav8WDt*eeTksxhDmp5qpeUVR3wd1xzb12HKy9FWljM*54zLNtmre8973uaWM9Wyynq7mA13nZXP3e2ur23bMCkx0es*9RPtlY5WVodfu3eETMNVmAMjPYz*eWYeLoHHihNfItd14HJbyGKClLYj95WlEdTS0GOvCD2YWf30Df1uVdUccib-bho2FLeZ1GMaX2weFgVNHeqQ*uU4ksma9r7LDL0HU3SJMWfkvQpzfVJ8nz17wy-OSUzfOp1i-0DzV1NoiyuLH4Lxw0jnNzKifarzuz*o5Go45r5-7H4PxGL2ODlLzC-hfNWE*D8DpKgVaViRSBxOm9frvwSwXh1ZWZx8dtiWcVVCt1QhwWmKArCy6Ow3P9aMO*W0SiGtjfyyl7651bS5fjJ3AWw67MlvBQneZzoweO-O--lp39vSf9y078vWGTI6w-BU*aCFaymvBR1hzAvotgYeYPgEqhtJadzutufC9Nhw6hW7ub*xVXqz2uDiUNciZNYii4hXDS5amiwflu2JTRoT3mwDMip0DRqZnrTZ6SpQfp9xx3PhzekFM7rTi8SagK4m5gDhxkPZiZ5namqKBMTvR66RrpY5vXuqGJI434sdFNTRfFCI5Bfvxqa0zkzbWhjk4hgdWm05KVdueaGgWTXNM0ek7j2rNV9ocqb9QZHItrkajez2nQ5qkWIDBameyKPSWM2gHU4NRMwWORqo08miNR5kZRzMBg0Unpui16gYUnScCKeTBt3d8RouJhH3ZMJ02*MJjlH6A60lrAjnYSdE9QSIJEjNJmgyyU16fGqmlnpxYy4Zpct3bApLmtVe0zVZfPQkqZWmo8uqmDS1*eNIb-sifnsZImaNW-IG9lkOUpmXVnq1U9mUopqnjRBzGUca4GL*KGSBVN*SMtRfXkXXSj0naF2hyHgKle64jp6u*4NVJJ3ZZdz9Iie1iXhJJ32ESAyMR9PB0P6gurx2cVNSM4Jzenn8M5gqeE0vJZrQkU0HN2Sx1W1NeWWHaPav0Riiw-g8jKJK2A*YS3CW554stUcA2vpNscu12jTLUhHtalm0XkdpbVlu9YD1GwwSSl1RLuk2soHvNG-yGG3K-ZTg1UbzRhyUj5iRQw8r1rXN0tW1jpo0nfl7szWjeUIjS-vurlaqfawPdtUSlHZlWsrdFeDXHsQyALhqdeQG8m5LBeOTex5dhnM26UyWNYRvjew-fRv-AL1LlEmAAA_" RecordedValue="CAFS6000000bb8AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAANgcIPcdvKbQVt2Hg8FgNUoPN7eCmz8-N14xtwNf9E-sH4sIAAAAAAAAAO1Z6XPaShL-nP0r-Lz1Xj64bN2XX5JaoQOLG4TBdirlGkmDENaFRkLAX78jBAQcx7Gxnd1kl0rF1ExPz6-P6W4*WBk6jxMvAMmiB6cZROnRPPBDdI43Ph6P0zQ*JwgHzqAfxTA5syM3jBD*ExDIHsMAIMLyMCnBEMfrg3PkbQ-meX6WM2dR4hI0SVLEVbNhro6deiFKQWhDfAp55*kihh*PCywALUJ7vIZy-Okf74rPh2InBAHcIZ6jc5QmXugef0qy8AOxIdk9ElkTaKcdkI7v3YIgSOxxsWFiDj5srwiPPxF2FKYwTIlR5Dsw*fyvguPH9x1N7r3-cm-RaDYvW8aN3DfarYc2zVsTS*iAxLntwThKUoSpktW3DVWvLZAMWTnVowTaAKUwOVKiIPa9QjNHoyg5Uj0MFcEja3Eku-AIr2D9RZH--ksp8VcJ9*SOUy8K0Y7QZlvunGot5VxOErDYmGqzurXX2qZneBtFIF4ZrvhCwNCOHKwqbOUtK1Cw6m91Wl76mWK-bMz27oOXwuCe6rGx2ivKChYDgnBL-KCV905oYRZga8M0S8J2lsZZOhzDUJ4BzweWD7-xgTXLGfCze55jbe5Ok2x9bkW1BU4UyB8To-TTEpcRpj*WYvdAKcg67IbAS-vjBKIx9qBnyOAVtzIHgXdhCBPPLsHgmNQK60IHf3tcjp2Yeywz2NACRSQVEZ6iTUw1QQhcmCgA*9hXNfxztTtPnyp4sYa9cxdxAQVhLBR5xktnFHVGcdI5RdIkTcR07BAIJjMfpoTjoRik9vj29o8---zj9raMxW4Gk8Vm6ReK-w1kxxY5kR9BBkLoCKJIAmFkWQ5HwxFDA5oCDD2iKZISJI4RLIqibSiKjsQD0XJYRqA3fGJg32H7vKE6OuUNeHN91y6-2wpAnn2LCdFX2SyLAYwAJIeVRpTNM4LNUbxEj1iaFG2HJyHHsQIUeMoBwLYpVqQhyTOWTULbEkmB3PDBm1EW7puaojlKYElBEjYrUBSwchhgO5TAiyLNWYLEMIJEORILBEkURWBbmJXAQKw*SyABZTlAoHiGZAtIGz4HheQ2yZWJDfs3iFHmg2Lp2Sky*pbHc*LrgeMl3zAKD8uWW3zmKn2Uj9BhUuFYCcCT08X9d**hx2ub1T5TX5*ub*XYSX4X-WZDT4Ab4NjYF-7dy9TTwgINirOHaWiO-A5IMBnOJOg1VbThtML2WXhMTXukO3Q-elCUQVmE9eDoAeTffwY353MvdKL8LFIGD5jgvhFeD3YOrV4UPeSPP4ZMeFZQPps-FbIyMJXX0rWp-FTolwgqqtyXTQy*qHAPQv*dmu8NFb6y8cCDOUwM9SDMty3zoXfl7TAXO7hcsqHxUE36XwgYu4ae*X4nCdKihvJ8eBjwEfDRk9zjxW2Dtu6pDukdQJriOrp4fzZcnvPAb7q5klfTaGovFubJ3dwDsvg5WCAjtP3MgZ29WcRPbem2j6kcLi57xiGv72Wv8QzI2-nF7AyffRnmQ7vpOMHB8mvpuawDG5H9rML2sN4Vo8cNG3bI8sHcXLrqXIu*EiY6zjTmAvduwctb8aco5C16cOS5IUiz5DkjlA0IkqZYcvVhWV1RGZYjGYYmGVFkRE1mdU0nZYqVVUZnREXRVI3CjdnqwzGsyFK0ytAMx-B0uUjq*KCk0qqgsAzFixLNCzQpsLygVyoqp*D-NE5TZUVSZIoiGYWrqBInK6yuioKuyOzLXLIBQjfDKnpJh1I4ydOnUW-TocDw1Aav8WDt*eeTksxhDmp5qpeUVR3wd1xzb12HKy9FWljM*54zLNtmre8973uaWM9Wyynq7mA13nZXP3e2ur23bMCkx0es*9RPtlY5WVodfu3eETMNVmAMjPYz*eWYeLoHHihNfItd14HJbyGKClLYj95WlEdTS0GOvCD2YWf30Df1uVdUccib-bho2FLeZ1GMaX2weFgVNHeqQ*uU4ksma9r7LDL0HU3SJMWfkvQpzfVJ8nz17wy-OSUzfOp1i-0DzV1NoiyuLH4Lxw0jnNzKifarzuz*o5Go45r5-7H4PxGL2ODlLzC-hfNWE*D8DpKgVaViRSBxOm9frvwSwXh1ZWZx8dtiWcVVCt1QhwWmKArCy6Ow3P9aMO*W0SiGtjfyyl7651bS5fjJ3AWw67MlvBQneZzoweO-O--lp39vSf9y078vWGTI6w-BU*aCFaymvBR1hzAvotgYeYPgEqhtJadzutufC9Nhw6hW7ub*xVXqz2uDiUNciZNYii4hXDS5amiwflu2JTRoT3mwDMip0DRqZnrTZ6SpQfp9xx3PhzekFM7rTi8SagK4m5gDhxkPZiZ5namqKBMTvR66RrpY5vXuqGJI434sdFNTRfFCI5Bfvxqa0zkzbWhjk4hgdWm05KVdueaGgWTXNM0ek7j2rNV9ocqb9QZHItrkajez2nQ5qkWIDBameyKPSWM2gHU4NRMwWORqo08miNR5kZRzMBg0Unpui16gYUnScCKeTBt3d8RouJhH3ZMJ02*MJjlH6A60lrAjnYSdE9QSIJEjNJmgyyU16fGqmlnpxYy4Zpct3bApLmtVe0zVZfPQkqZWmo8uqmDS1*eNIb-sifnsZImaNW-IG9lkOUpmXVnq1U9mUopqnjRBzGUca4GL*KGSBVN*SMtRfXkXXSj0naF2hyHgKle64jp6u*4NVJJ3ZZdz9Iie1iXhJJ32ESAyMR9PB0P6gurx2cVNSM4Jzenn8M5gqeE0vJZrQkU0HN2Sx1W1NeWWHaPav0Riiw-g8jKJK2A*YS3CW554stUcA2vpNscu12jTLUhHtalm0XkdpbVlu9YD1GwwSSl1RLuk2soHvNG-yGG3K-ZTg1UbzRhyUj5iRQw8r1rXN0tW1jpo0nfl7szWjeUIjS-vurlaqfawPdtUSlHZlWsrdFeDXHsQyALhqdeQG8m5LBeOTex5dhnM26UyWNYRvjew-fRv-AL1LlEmAAA_" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.object" Value="{{$HIDDEN1.ui.object}}" RecordedValue="/content/folder[@name='PEAR']/folder[@name='IMMUNIZATION']/folder[@name='IMMS_Standard_Reports']/report[@name='RO7030B-Forecaster Compliance for Disease by Age or School']" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.objectClass" Value="report" RecordedValue="report" CorrelationBinding="{{FormPostParam30.ui.objectClass}}" UrlEncode="True" />
+                <FormPostParameter Name="ui.primaryAction" Value="run" RecordedValue="run" CorrelationBinding="{{FormPostParam31.ui.primaryAction}}" UrlEncode="True" />
+              </FormPostHttpBody>
+            </Request>
+            <Request Method="GET" Guid="097c9c9e-c94f-4253-b0bb-8601524f0b67" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/common/images/spacer.gif" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+              <Headers>
+                <Header Name="Referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi?b_action=cognosViewer&amp;ui.action=run&amp;ui.object=%2fcontent%2ffolder%5b%40name%3d%27PEAR%27%5d%2ffolder%5b%40name%3d%27IMMUNIZATION%27%5d%2ffolder%5b%40name%3d%27IMMS_Standard_Reports%27%5d%2freport%5b%40name%3d%27RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School%27%5d&amp;ui.name=RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School&amp;run.outputFormat=&amp;run.prompt=true&amp;ui.backURL=%2fibmcognos%2fcgi-bin%2fcognos.cgi%3fb_action%3dxts.run%26m%3dportal%2fcc.xts%26m_folder%3d{{IMM_Standard_Reports_folderID}}" />
+              </Headers>
+            </Request>
+            <Request Method="POST" Guid="902a1f08-e732-4b1b-bb0b-6ed4fe0e59da" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Report: 7030B" IgnoreHttpStatusCode="False">
+              <Headers>
+                <Header Name="referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi?b_action=cognosViewer&amp;ui.action=run&amp;ui.object=%2fcontent%2ffolder%5b%40name%3d%27PEAR%27%5d%2ffolder%5b%40name%3d%27IMMUNIZATION%27%5d%2ffolder%5b%40name%3d%27IMMS_Standard_Reports%27%5d%2freport%5b%40name%3d%27RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School%27%5d&amp;ui.name=RO7030B-Forecaster%20Compliance%20for%20Disease%20by%20Age%20or%20School&amp;run.outputFormat=&amp;run.prompt=true&amp;ui.backURL=%2fibmcognos%2fcgi-bin%2fcognos.cgi%3fb_action%3dxts.run%26m%3dportal%2fcc.xts%26m_folder%3d{{IMM_Standard_Reports_folderID}}" />
+              </Headers>
+              <ExtractionRules>
+                <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="ReportGenerated" DisplayName="Extract Text" Description="Extract text from the response and place it into the test context.">
+                  <RuleParameters>
+                    <RuleParameter Name="StartsWith" Value="nbsp;" />
+                    <RuleParameter Name="EndsWith" Value="&lt;/spa" />
+                    <RuleParameter Name="Index" Value="0" />
+                    <RuleParameter Name="IgnoreCase" Value="False" />
+                    <RuleParameter Name="UseRegularExpression" Value="False" />
+                    <RuleParameter Name="HtmlDecode" Value="True" />
+                    <RuleParameter Name="Required" Value="False" />
+                  </RuleParameters>
+                </ExtractionRule>
+              </ExtractionRules>
+              <FormPostHttpBody>
+                <FormPostParameter Name="b_action" Value="cognosViewer" RecordedValue="cognosViewer" CorrelationBinding="{{FormPostParam32.b_action}}" UrlEncode="True" />
+                <FormPostParameter Name="cv.actionState" Value="CAFS60000002d0AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAACHw9lwDT9VYbd4QpGJDBLB2366BTPcEuBVjZXlcw7v*H4sIAAAAAAAAAM1VW2-aMBT*K3ka3QMx0A5WLWQLNylSCyiUPqyqIsc*pe4SG9kG2n*-Q7xKJKpSddKkPcU5t*87Fx8HbB8xK5RcWWohDAzdAy-PJAwelC5mAnJuwkBYKMJA0gLCnfAzyn6tk6uAlIJgT-MdhERkBVMbqQxhG9HOhCTu18ff71lKS6DhszW*3slPtNh*K4ZbpS3NCWM*yp0sfVA5Bz0U-UE-mvY73cmXi*lFr9uPuufTy040GPR6o8to1g2IAw6IY3fCke19lT0Bs0vQhTAGgU2VLTwD21nwNFDuWY15awNeQ0hM24WsZc2UtCAtcazvfhyVw9ZyGiWt*5owvr5ez*Of0U28mL*lXKVYesmp5mkCx8oYtNLl6dUqWQw6551Re6Y0MGosaG*sim0uqGTgYce8iTBAMZXsxYs24KFkxR6Vylv3zclttSiofnHjUM0R29Xg6yqJTkuNTGrlsXoHzbj0w4DbEmchEyjtPgBXgKWcWhrL42zTI-A6iWsNzYUEuoF1vAK9F6wpHo6Z4FX3dL5Km7jjzcHgI*zQv5yjpYNB5R-A03gpoguWoqF5byiO3yrPvx-ABqTxbfpk4kkV6SAkVwdfobK5pq*rperuds*tgAPoppFQHPIltY--RztIyecux8qefX6nOW4djdG2ttvcymi6spIpLuSm6ra*mbW-1r3I6StAqs-Fb4oWkdE*BgAA" RecordedValue="CAFS60000002d0AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAACHw9lwDT9VYbd4QpGJDBLB2366BTPcEuBVjZXlcw7v*H4sIAAAAAAAAAM1VW2-aMBT*K3ka3QMx0A5WLWQLNylSCyiUPqyqIsc*pe4SG9kG2n*-Q7xKJKpSddKkPcU5t*87Fx8HbB8xK5RcWWohDAzdAy-PJAwelC5mAnJuwkBYKMJA0gLCnfAzyn6tk6uAlIJgT-MdhERkBVMbqQxhG9HOhCTu18ff71lKS6DhszW*3slPtNh*K4ZbpS3NCWM*yp0sfVA5Bz0U-UE-mvY73cmXi*lFr9uPuufTy040GPR6o8to1g2IAw6IY3fCke19lT0Bs0vQhTAGgU2VLTwD21nwNFDuWY15awNeQ0hM24WsZc2UtCAtcazvfhyVw9ZyGiWt*5owvr5ez*Of0U28mL*lXKVYesmp5mkCx8oYtNLl6dUqWQw6551Re6Y0MGosaG*sim0uqGTgYce8iTBAMZXsxYs24KFkxR6Vylv3zclttSiofnHjUM0R29Xg6yqJTkuNTGrlsXoHzbj0w4DbEmchEyjtPgBXgKWcWhrL42zTI-A6iWsNzYUEuoF1vAK9F6wpHo6Z4FX3dL5Km7jjzcHgI*zQv5yjpYNB5R-A03gpoguWoqF5byiO3yrPvx-ABqTxbfpk4kkV6SAkVwdfobK5pq*rperuds*tgAPoppFQHPIltY--RztIyecux8qefX6nOW4djdG2ttvcymi6spIpLuSm6ra*mbW-1r3I6StAqs-Fb4oWkdE*BgAA" CorrelationBinding="{{FormPostParam33.cv.actionState}}" UrlEncode="True" />
+                <FormPostParameter Name="cv.catchLogOnFault" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam34.cv.catchLogOnFault}}" UrlEncode="True" />
+                <FormPostParameter Name="cv.responseFormat" Value="data" RecordedValue="data" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="cv.showFaultPage" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam35.cv.showFaultPage}}" UrlEncode="True" />
+                <FormPostParameter Name="errURL" Value="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder={{IMM_Standard_Reports_folderID}}" RecordedValue="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder=i676AE601D54E4216A13E90A7722B9AF1" CorrelationBinding="{{FormPostParam36.errURL}}" UrlEncode="True" />
+                <FormPostParameter Name="m_tracking" Value="CAFS6000000178AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAMCQ8vPIdW9Em2mRKb34S3LGiZ27CYA0sqU4cjZrD96UH4sIAAAAAAAAAHWQQW*DIBTHz9unWLxPqHWpGuvFJWbJPPWyqxWquArKo6DffrQsjVssFwjv9-s-eOnxAkktuKYSKsUEzwVXdFIvU3-mkNjq3muVGhKECNX0LAYq-Vo0XIDdegR1S-sK0JFZFG2R9ytOwO6iMcY3W1-IBgUYb9BX*Xm4aa*Mg6p4Ta0FLFHzQPfegwd52fPTdaXXenU6Mc7UfFCS8ka1C32ChHFLv2GMU7QGL4MY*auCkow3XlaWYx7NYxfmpOjGOdBRGwa6iLQ2cUzmPOwKCI0uXAdGlplcEPrxvp4bOMEhS2mQoqYA-73bVza7GO*ceMeWrp2husB6QyPktz0424FOdTcrg85*ACfZe9QTAgAA" RecordedValue="CAFS6000000178AhQAAABE-NNFAzIDiDjqT*8KFK0-OMzt4QcAAABTSEEtMjU2IAAAAMCQ8vPIdW9Em2mRKb34S3LGiZ27CYA0sqU4cjZrD96UH4sIAAAAAAAAAHWQQW*DIBTHz9unWLxPqHWpGuvFJWbJPPWyqxWquArKo6DffrQsjVssFwjv9-s-eOnxAkktuKYSKsUEzwVXdFIvU3-mkNjq3muVGhKECNX0LAYq-Vo0XIDdegR1S-sK0JFZFG2R9ytOwO6iMcY3W1-IBgUYb9BX*Xm4aa*Mg6p4Ta0FLFHzQPfegwd52fPTdaXXenU6Mc7UfFCS8ka1C32ChHFLv2GMU7QGL4MY*auCkow3XlaWYx7NYxfmpOjGOdBRGwa6iLQ2cUzmPOwKCI0uXAdGlplcEPrxvp4bOMEhS2mQoqYA-73bVza7GO*ceMeWrp2husB6QyPktz0424FOdTcrg85*ACfZe9QTAgAA" CorrelationBinding="{{FormPostParam37.m_tracking}}" UrlEncode="True" />
+                <FormPostParameter Name="ui.action" Value="wait" RecordedValue="wait" CorrelationBinding="{{FormPostParam38.ui.action}}" UrlEncode="True" />
+                <FormPostParameter Name="ui.backURL" Value="{{$HIDDEN1.ui.backURL}}" RecordedValue="/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder=i676AE601D54E4216A13E90A7722B9AF1" CorrelationBinding="" UrlEncode="True" />
+                <FormPostParameter Name="ui.primaryAction" Value="run" RecordedValue="run" CorrelationBinding="{{FormPostParam39.ui.primaryAction}}" UrlEncode="True" />
+              </FormPostHttpBody>
+            </Request>
+          </Items>
+        </Loop>
+        <Comment CommentText="Return to Report List" />
+        <Request Method="GET" Guid="e44219d7-39d4-4818-bbfd-2625e6f86759" Version="1.1" Url="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV_PEAR#csv.HOST}}/ibmcognos/cgi-bin/cognos.cgi?b_action=xts.run&amp;m=portal/cc.xts&amp;m_folder={{IMM_folderID}}" />
+          </Headers>
+          <QueryStringParameters>
+            <QueryStringParameter Name="b_action" Value="xts.run" RecordedValue="xts.run" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+            <QueryStringParameter Name="m" Value="portal/cc.xts" RecordedValue="portal/cc.xts" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+            <QueryStringParameter Name="m_folder" Value="{{IMM_Standard_Reports_folderID}}" RecordedValue="i676AE601D54E4216A13E90A7722B9AF1" CorrelationBinding="{{QueryStringParam1.m_folder}}" UrlEncode="False" UseToGroupResults="False" />
+          </QueryStringParameters>
+        </Request>
+      </Items>
+    </Loop>
+  </Items>
+  <DataSources>
+    <DataSource Name="Filter" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\Data\RO7030B.csv">
+      <Tables>
+        <DataSourceTable Name="RO7030B#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+  </DataSources>
+  <ContextParameters>
+    <ContextParameter Name="IMM_Standard_Reports_folderID" Value="i676AE601D54E4216A13E90A7722B9AF1" />
+    <ContextParameter Name="Module" Value="IMM" />
+    <ContextParameter Name="ContextID" Value="" />
+    <ContextParameter Name="ReportGenerated" Value="" />
+    <ContextParameter Name="IterationCount" Value="1" />
+  </ContextParameters>
+</WebTest>

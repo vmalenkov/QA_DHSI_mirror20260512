@@ -1,0 +1,232 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebTest Name="PPE2 Login_Imm2" Id="626ba7ff-033f-4464-b41f-9fefbe67e10e" Owner="" Priority="2147483647" Enabled="True" CssProjectStructure="" CssIteration="" Timeout="0" WorkItemIds="" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" Description="" CredentialUserName="" CredentialPassword="" PreAuthenticate="True" Proxy="default" StopOnError="False" RecordedResultFile="PPE2 Login_Imm2.344ae20f-8ec7-4c01-b4a6-697265930715.rec.webtestresult" ResultsLocale="">
+  <Items>
+    <Request Method="GET" Guid="ab4d06df-15cc-4820-8f4b-c12d6638b4f1" Version="1.1" Url="https://www.ehealthontario.ca/portal/server.pt/community/home/204" ThinkTime="2" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <DependentRequests>
+        <Request Method="GET" Guid="e47d9a64-ffec-40a0-9178-34d376b503cc" Version="1.1" Url="https://www.ehealthontario.ca/imageserver/plumtree/portal/public/js/divhider.js" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="404" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False" />
+      </DependentRequests>
+    </Request>
+    <Request Method="GET" Guid="9d07b2af-6c17-4168-bfa7-f3e61e16c6d6" Version="1.1" Url="https://www.ehealthontario.ca/sso/" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://www.ehealthontario.ca/portal/server.pt?space=CommunityPage&amp;control=SetCommunity&amp;PageID=0&amp;CommunityID=223&amp;loginaction=Undefined" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://www.ehealthontario.ca/portal/server.pt/community/home/204" />
+      </Headers>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam1.btnLogin" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="btnLogin" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+    </Request>
+    <Request Method="GET" Guid="2fc19d2d-4c5d-4555-a049-6b6217fa855d" Version="1.1" Url="https://www.ehealthontario.ca/sso/RMS/CreateToken.aspx" ThinkTime="20" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://oneid.ehealthontario.ca/login" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://www.ehealthontario.ca/portal/server.pt?space=CommunityPage&amp;control=SetCommunity&amp;PageID=0&amp;CommunityID=223&amp;loginaction=Undefined" />
+      </Headers>
+    </Request>
+    <Request Method="POST" Guid="f91e21dc-3133-4c3e-86db-09cf86bb547b" Version="1.1" Url="https://www.ehealthontario.ca/access/oblix/apps/webgate/bin/webgate.dll" ThinkTime="0" Timeout="300" ParseDependentRequests="False" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://eas.ehealthontario.ca/(S({{sessionID}}))/Default.aspx?AG_APP=EHO&amp;AG_DURL=https://www.ehealthontario.ca/portal/sso/SSOLogin.aspx" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://www.ehealthontario.ca/portal/server.pt?space=CommunityPage&amp;control=SetCommunity&amp;PageID=0&amp;CommunityID=223&amp;loginaction=Undefined" />
+      </Headers>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam2.w:lm" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="?w:lm=" />
+            <RuleParameter Name="EndsWith" Value="&quot;" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+      <RequestPlugins>
+        <RequestPlugin Classname="GetSessionID.ReadResponce, GetSessionID, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="ReadResponce" Description="">
+          <RuleParameters>
+            <RuleParameter Name="REGEX" Value="(?&lt;=%2f\(S\().*?(?=\))" />
+            <RuleParameter Name="CONTEXT_PARAM" Value="sessionID" />
+          </RuleParameters>
+        </RequestPlugin>
+      </RequestPlugins>
+      <FormPostHttpBody>
+        <FormPostParameter Name="login" Value="VALERIE.MALENKOVFNSAP@ONEID.ON.CA" RecordedValue="AMOL.KAPADIAFNSAP@ONEID.ON.CA" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="password" Value="1Petrovka37" RecordedValue="Ministry01" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="btnLogin" Value="  LOG IN  " RecordedValue="  LOG IN  " CorrelationBinding="{{FormPostParam1.btnLogin}}" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="410bc38d-c971-480d-a4ba-5ee24de49b0f" Version="1.1" Url="https://eas.ehealthontario.ca/(S({{sessionID}}))/BharosaWeb/Flash/bharosa.swf" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://eas.ehealthontario.ca/(S(cv10ay45eiutxtyxgy5aw4u4))/Default.aspx?AG_APP=EHO&amp;AG_DURL=https://www.ehealthontario.ca/portal/sso/SSOLogi" />
+      </Headers>
+    </Request>
+    <Request Method="POST" Guid="b609ea7b-b6c2-45b1-a85b-2fbe5509059f" Version="1.1" Url="https://eas.ehealthontario.ca/(S({{sessionID}}))/CookieManager.aspx" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://eas.ehealthontario.ca/(S(cv10ay45eiutxtyxgy5aw4u4))/BharosaWeb/Flash/bharosa.swf" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="id" Value="1396376943055" RecordedValue="1396376943055" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="fp" Value="A=t&amp;SA=t&amp;SV=t&amp;EV=t&amp;MP3=t&amp;AE=t&amp;VE=t&amp;ACC=t&amp;PR=t&amp;SP=f&amp;SB=f&amp;DEB=f&amp;V=WIN%2012%2C0%2C0%2C70&amp;M=Adobe%20Windows&amp;R=1366x768&amp;COL=color&amp;AR=1.0&amp;OS=Windows%207&amp;ARCH=x86&amp;L=en&amp;IME=t&amp;PR32=t&amp;PR64=f&amp;PT=ActiveX&amp;AVD=f&amp;LFD=f&amp;WD=f&amp;TLS=t&amp;ML=5.1&amp;DP=72" RecordedValue="A=t&amp;SA=t&amp;SV=t&amp;EV=t&amp;MP3=t&amp;AE=t&amp;VE=t&amp;ACC=t&amp;PR=t&amp;SP=f&amp;SB=f&amp;DEB=f&amp;V=WIN%2012%2C0%2C0%2C70&amp;M=Adobe%20Windows&amp;R=1366x768&amp;COL=color&amp;AR=1.0&amp;OS=Windows%207&amp;ARCH=x86&amp;L=en&amp;IME=t&amp;PR32=t&amp;PR64=f&amp;PT=ActiveX&amp;AVD=f&amp;LFD=f&amp;WD=f&amp;TLS=t&amp;ML=5.1&amp;DP=72" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="v" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="client" Value="vfc" RecordedValue="vfc" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="action" Value="fp" RecordedValue="fp" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="c6f22e3b-01e4-4ff8-8473-5055dd5500da" Version="1.1" Url="https://eas.ehealthontario.ca/(S({{sessionID}}))/OaamAuthzHandler.aspx" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://www.ehealthontario.ca/portal/server.pt?space=CommunityPage&amp;control=SetCommunity&amp;PageID=0&amp;CommunityID=206&amp;loginaction=Login" ReportingName="" IgnoreHttpStatusCode="False">
+      <DependentRequests>
+        <Request Method="GET" Guid="7a8a5a0c-1c8a-4e6d-87d7-329d2c2d4e3c" Version="1.1" Url="https://www.ehealthontario.ca/imageserver/plumtree/portal/public/js/divhider.js" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="404" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False" />
+      </DependentRequests>
+      <Headers>
+        <Header Name="Referer" Value="https://eas.ehealthontario.ca/(S(cv10ay45eiutxtyxgy5aw4u4))/Default.aspx?AG_APP=EHO&amp;AG_DURL=https://www.ehealthontario.ca/portal/sso/SSOLogin.aspx" />
+      </Headers>
+    </Request>
+    <Request Method="GET" Guid="ebecaea8-c6a6-4f3a-9268-5082c9f47120" Version="1.1" Url="https://www.ehealthontario.ca/" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://www.ehealthontario.ca/portal/server.pt" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://www.ehealthontario.ca/portal/server.pt?space=CommunityPage&amp;control=SetCommunity&amp;PageID=0&amp;CommunityID=206&amp;loginaction=Login" />
+      </Headers>
+    </Request>
+    <Request Method="GET" Guid="b8150308-862b-4693-99bb-5a7d7443a913" Version="1.1" Url="https://www.ehealthontario.ca/portal/server.pt/community/home/204" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <DependentRequests>
+        <Request Method="GET" Guid="2688700a-3425-4a99-90cc-3e30dc2e79b9" Version="1.1" Url="https://www.ehealthontario.ca/imageserver/plumtree/portal/public/js/divhider.js" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="404" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False" />
+      </DependentRequests>
+    </Request>
+    <Request Method="GET" Guid="9d0c9ef1-8d4b-4902-9bee-3dfc17a836e5" Version="1.1" Url="https://www.ehealthontario.ca/sso/RMS/CreateToken.aspx" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://oneid.ehealthontario.ca/?ObSSOCookie=Gb1JBSWvVoiAXNZuYZk9fFHrW9OzwHAKUaMeDXFVSVTnaz%252FoHTxj3rHK2zLoS%252BErhzWr3tLU862bi5ECY0e0wC%252FMMhp962qCgx1qTb79vk6jvcJcHm4g6sf4OeONJRsBicEYNDf8c3eaozZ86w%252BTbWoqeIuLZ%252F8LHsIycIbxD1MtVoWgolJsW%252BRclsro2%252F0GZqgBkZyqnPVqCTGBxL9nKl1AY3CkaFEpT%252FrsRHYdQcYY6NYxf4yv8j8MkRVl%252F5vyR73DHpoaOnZPFPJI0TxuHnQEz9LNiWXwxRiFfmAPca7qmwk3OLD51tWaxUE%252B1VeSTGIXUI296wR%252BsUEE0qNzdUnTkUYKOErP8kk%252BascS2gGf1RdWbMon54pVkgRLC%252BdB7yd6lI9RsUXI3UZPsao5CXLocgZoUO8Eb73dhvcDp%252FRu1%252FwL4m3xFA9io8p7XvGlfWfRGLfC28OMh5qssU0l3q%252BCWBUKj0v1sN%252F%252FI%252BTJYTAkm1hMFVSquc8VJp6FJtBK7KfvZjviYfakVJ3ubbyzLfY532WNKmxYqcjKIRmZpTXmowGwebUBn9Ex02SRLVcDU0DShY9wqJQ8StH7sMFGIo6Ac6wY1K3QZn0qLKrPdCE50R4uqr3dZOi86RtckBrj6vbLFmE%253D" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://www.ehealthontario.ca/portal/server.pt/community/home/204" />
+      </Headers>
+    </Request>
+    <Request Method="GET" Guid="6d78b66b-79fe-43c7-bf96-34be1c17344a" Version="1.1" Url="https://www.ehealthontario.ca/portal/server.pt" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <DependentRequests>
+        <Request Method="GET" Guid="d61878ac-f537-43e7-bf0b-800f79d0a833" Version="1.1" Url="https://www.ehealthontario.ca/imageserver/plumtree/portal/public/js/divhider.js" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="404" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False" />
+      </DependentRequests>
+      <QueryStringParameters>
+        <QueryStringParameter Name="open" Value="512" RecordedValue="512" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+        <QueryStringParameter Name="objID" Value="1115" RecordedValue="1115" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+        <QueryStringParameter Name="PageID" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+        <QueryStringParameter Name="cached" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+        <QueryStringParameter Name="mode" Value="2" RecordedValue="2" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+        <QueryStringParameter Name="userID" Value="50556" RecordedValue="50556" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+      </QueryStringParameters>
+    </Request>
+    <Request Method="GET" Guid="48b87a75-7df4-4142-8264-a51d38f91d04" Version="1.1" Url="https://www.ehealthontario.ca/sso/RMS/CreateToken.aspx" ThinkTime="5" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://oneid.ehealthontario.ca/?ObSSOCookie=Gb1JBSWvVoiAXNZuYZk9fFHrW9OzwHAKUaMeDXFVSVTnaz%252FoHTxj3rHK2zLoS%252BErhzWr3tLU862bi5ECY0e0wC%252FMMhp962qCgx1qTb79vk6jvcJcHm4g6sf4OeONJRsBicEYNDf8c3eaozZ86w%252BTbWoqeIuLZ%252F8LHsIycIbxD1MtVoWgolJsW%252BRclsro2%252F0GZqgBkZyqnPVqCTGBxL9nKl1AY3CkaFEpT%252FrsRHYdQcYY6NYxf4yv8j8MkRVl%252F5vyR73DHpoaOnZPFPJI0TxuHnQEz9LNiWXwxRiFfmAPca7qmwk3OLD51tWaxUE%252B1VeSTGIXUI296wR%252BsUEE0qNzdUnTkUYKOErP8kk%252BascS2gGf1RdWbMon54pVkgRLC%252BdB7yd6lI9RsUXI3UZPsao5CXLocgZoUO8Eb73dhvcDp%252FRu1%252FwL4m3xFA9io8p7XvGlfWfRGLfC28OMh5qssU0l3q%252BCWBUKj0v1sN%252F%252FI%252BTJYTAkm1hMFVSquc8VJp6FJtBK7KfvZjviYfakVJ3ubbyzLfY22GyNI2xYqcjKIRuXpTXmowGwebUKn9Ex02SRLVcDU0%252FVjI9xqJQ8StH7sMFGIo6Ac6wY1avRZn4qLKrPdCE50R4uRRapTgLM6nUNmxa5ZksVT2E%253D" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://www.ehealthontario.ca/portal/server.pt?open=512&amp;objID=1115&amp;PageID=0&amp;cached=true&amp;mode=2&amp;userID=50556" />
+      </Headers>
+    </Request>
+    <Request Method="GET" Guid="15a1d789-b97f-4b8f-b4aa-08412e5e41d4" Version="1.1" Url="https://www.ehealthontario.ca/portal/server.pt/gateway/PTARGS_0_50556_5711_1115_0_43/Eho.Application.Portlet.Panorama.INV/PanoramaInv-SplashPage.html" ThinkTime="6" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False" />
+    <Request Method="POST" Guid="e7845921-36b1-449d-879a-0b4c6ee9276b" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/SecurityWeb/Portal" ThinkTime="0" Timeout="300" ParseDependentRequests="False" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://eas.ehealthontario.ca/(S({{sessionID2}}))/Default.aspx?AG_APP=Panorama&amp;UID=AMOL.KAPADIAFNSAP@ONEID.ON.CA&amp;GUID=9d355f8b-ba27-4485-895c-a89753682cae&amp;AG_DURL=https://paninv.ppe.ehealthontario.ca:8005/SecurityWeb/Portal&amp;ObSSOCookie=Gb1JBSWvVoiAXNZuYZk9fFHrW9OzwHAKUaMeDXFVSVTnaz%2FoHTxj3rHK2zLoS%2BErhzWr3tLU862bi5ECY0e0wC%2FMMhp962qCgx1qTb79vk6jvcJcHm4g6sf4OeONJRsBicEYNDf8c3eaozZ86w%2BTbWoqeIuLZ%2F8LHsIycIbxD1MtVoWgolJsW%2BRclsro2%2F0GZqgBkZyqnPVqCTGBxL9nKl1AY3CkaFEpT%2FrsRHYdQcYY6NYxf4yv8j8MkRVl%2F5vyR73DHpoaOnZPFPJI0TxuHnQEz9LNiWXwxRiFfmAPca7qmwk3OLD51tWaxUE%2B1VeSTGIXUI296wR%2BsUEE0qNzdUnTkUYKOErP8kk%2BascS2gGf1RdWbMon54pVkgRLC%2BdB7yd6lI9RsUXI3UZPsao5CXLocgZoUO8Eb73dhvcDp%2FRu1%2FwL4m3xFA9io8p7XvGlfWfRGLfC28OMh5qssU0l3q%2BCWBUKj0v1sN%2F%2FI%2BTJYTAkm1hMFVSquc8VJp6FJtBK7KfvZjviYfakVJ3ubbyzLfY22GyNI2xYqcjKIRuXpTXmowGwebUCi6Iw1Q2dL10MVkTcjYl1v%2BcKXNHhtsBhD9eMe6Ad1KrSYHo8er3CcSw8xA92hYjfFXigXXCTS21D5rwcZ%2FjQ&amp;EasCookie=" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://www.ehealthontario.ca/portal/server.pt/gateway/PTARGS_0_50556_5711_1115_0_43/Eho.Application.Portlet.Panorama.INV/PanoramaInv-SplashPage.html" />
+      </Headers>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam3.w:lm" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="?w:lm=" />
+            <RuleParameter Name="EndsWith" Value="&quot;" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+      <RequestPlugins>
+        <RequestPlugin Classname="GetSessionID.ReadResponce, GetSessionID, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="ReadResponce" Description="">
+          <RuleParameters>
+            <RuleParameter Name="REGEX" Value="(?&lt;=%2f\(S\().*?(?=\))" />
+            <RuleParameter Name="CONTEXT_PARAM" Value="sessionID2" />
+          </RuleParameters>
+        </RequestPlugin>
+      </RequestPlugins>
+      <FormPostHttpBody>
+        <FormPostParameter Name="agreecheck1" Value="on" RecordedValue="on" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="93ba98e6-114e-40fd-9f07-faa168d66578" Version="1.1" Url="https://eas.ehealthontario.ca/(S({{sessionID2}}))/OaamAuthzHandler.aspx" ThinkTime="5" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://paninv.ppe.ehealthontario.ca:8005/SecurityWeb/Portal" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://eas.ehealthontario.ca/(S(i5owluff135iv1m0p4c5qi55))/Default.aspx?AG_APP=Panorama&amp;UID=AMOL.KAPADIAFNSAP@ONEID.ON.CA&amp;GUID=9d355f8b-ba27-4485-895c-a89753682cae&amp;AG_DURL=https://paninv.ppe.ehealthontario.ca:8005/SecurityWeb/Portal&amp;ObSSOCookie=Gb1JBSWvVoiAXNZuYZk9fFHrW9OzwHAKUaMeDXFVSVTnaz%2FoHTxj3rHK2zLoS%2BErhzWr3tLU862bi5ECY0e0wC%2FMMhp962qCgx1qTb79vk6jvcJcHm4g6sf4OeONJRsBicEYNDf8c3eaozZ86w%2BTbWoqeIuLZ%2F8LHsIycIbxD1MtVoWgolJsW%2BRclsro2%2F0GZqgBkZyqnPVqCTGBxL9nKl1AY3CkaFEpT%2FrsRHYdQcYY6NYxf4yv8j8MkRVl%2F5vyR73DHpoaOnZPFPJI0TxuHnQEz9LNiWXwxRiFfmAPca7qmwk3OLD51tWaxUE%2B1VeSTGIXUI296wR%2BsUEE0qNzdUnTkUYKOErP8kk%2BascS2gGf1RdWbMon54pVkgRLC%2BdB7yd6lI9RsUXI3UZPsao5CXLocgZoUO8Eb73dhvcDp%2FRu1%2FwL4m3xFA9io8p7XvGlfWfRGLfC28OMh5qssU0l3q%2BCWBUKj0v1sN%2F%2FI%2BTJYTAkm1hMFVSquc8VJp6FJtBK7KfvZjviYfakVJ3ubbyzLfY22GyNI2xYqcjKIRuXpTXmowGwebUCi6Iw1Q2dL10MVkTcjYl1v%2BcKXNHhtsBhD9eMe6Ad1KrSYHo8er3CcSw8xA92hYjfFXigXXCTS21D5rwcZ%2FjQ&amp;EasCookie=" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam2.loginForm:submitButton" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="loginForm:submitButton" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam3.loginForm:languageSelect" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; sel" />
+            <RuleParameter Name="Index" Value="1" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+    </Request>
+    <Request Method="POST" Guid="badad188-cf00-4c8f-9fd5-bac7ef92212b" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/SecurityWeb/roleSelect/loginRoleSelect.xhtml" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://paninv.ppe.ehealthontario.ca:8005/DashBoard/pages/dashBoard.xhtml.xwar" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://paninv.ppe.ehealthontario.ca:8005/SecurityWeb/Portal" />
+      </Headers>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam4.type" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="?type=" />
+            <RuleParameter Name="EndsWith" Value="'" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+      <FormPostHttpBody>
+        <FormPostParameter Name="loginForm" Value="{{$HIDDEN1.loginForm}}" RecordedValue="loginForm" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="loginForm:languageSelect" Value="en_CA" RecordedValue="en_CA" CorrelationBinding="{{FormPostParam3.loginForm:languageSelect}}" UrlEncode="True" />
+        <FormPostParameter Name="loginForm:submitButton" Value="Continue/Continuer" RecordedValue="Continue/Continuer" CorrelationBinding="{{FormPostParam2.loginForm:submitButton}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="j_id1:j_id2" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="c4c066d9-2943-45ab-be72-c29018a9e29f" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/DashBoard/UIContextHeaderServlet" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="iso-8859-1" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="referer" Value="https://paninv.ppe.ehealthontario.ca:8005/DashBoard/pages/dashBoard.xhtml.xwar" />
+      </Headers>
+      <QueryStringParameters>
+        <QueryStringParameter Name="type" Value="tnCount" RecordedValue="tnCount" CorrelationBinding="{{QueryStringParam4.type}}" UrlEncode="False" UseToGroupResults="False" />
+      </QueryStringParameters>
+    </Request>
+    <Request Method="GET" Guid="98323059-0f2e-41f1-91f1-fa4378a057d0" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/ClientIndicesWeb/pages/client/clientSearch.faces" ThinkTime="2" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <QueryStringParameters>
+        <QueryStringParameter Name="ctx" Value="com.ibm.pdc.ephs.immunization" RecordedValue="com.ibm.pdc.ephs.immunization" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+      </QueryStringParameters>
+    </Request>
+    <Request Method="GET" Guid="e83ff960-bcb3-4f31-8cbc-733ad997713d" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/ClientIndicesWeb/UIContextHeaderServlet" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="iso-8859-1" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="referer" Value="https://paninv.ppe.ehealthontario.ca:8005/ClientIndicesWeb/pages/client/clientSearch.faces?ctx=com.ibm.pdc.ephs.immunization" />
+      </Headers>
+      <QueryStringParameters>
+        <QueryStringParameter Name="type" Value="tnCount" RecordedValue="tnCount" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+      </QueryStringParameters>
+    </Request>
+  </Items>
+  <ContextParameters>
+    <ContextParameter Name="sessionID" Value="" />
+    <ContextParameter Name="sessionID2" Value="" />
+  </ContextParameters>
+</WebTest>

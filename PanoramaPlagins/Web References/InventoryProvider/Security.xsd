@@ -1,0 +1,748 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns:itermns="http://ibo.integration.ephs.pdc.ibm.com/ITerm/" xmlns:cns="http://ibo.integration.ephs.pdc.ibm.com/Common/" xmlns:tns="http://ibo.integration.ephs.pdc.ibm.com/Security/" xmlns:orgns="http://ibo.integration.ephs.pdc.ibm.com/Organization/" xmlns:locationns="http://ibo.integration.ephs.pdc.ibm.com/Location/" xmlns="http://ibo.integration.ephs.pdc.ibm.com/Security/" elementFormDefault="unqualified" targetNamespace="http://ibo.integration.ephs.pdc.ibm.com/Security/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:import schemaLocation="Common.xsd" namespace="http://ibo.integration.ephs.pdc.ibm.com/Common/" />
+  <xsd:import schemaLocation="Location.xsd" namespace="http://ibo.integration.ephs.pdc.ibm.com/Location/" />
+  <xsd:import schemaLocation="Organization.xsd" namespace="http://ibo.integration.ephs.pdc.ibm.com/Organization/" />
+  <xsd:import schemaLocation="TerminologyServices.xsd" namespace="http://ibo.integration.ephs.pdc.ibm.com/ITerm/" />
+  <xsd:annotation>
+    <xsd:documentation>Security integration data model. </xsd:documentation>
+  </xsd:annotation>
+  <xsd:simpleType name="AccountHolderID">
+    <xsd:annotation>
+      <xsd:documentation>Unique internal identifier for an account holder.
+			</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="cns:InternalIdentifier" />
+  </xsd:simpleType>
+  <xsd:simpleType name="OrganizationUserRoleID">
+    <xsd:annotation>
+      <xsd:documentation>Unique internal identifier for an organization user role. Table: SECEPHS.ORGANIZATION_USER_ROLE.ORGANIZATION_USER_ROLE_ID.
+			</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="cns:InternalIdentifier" />
+  </xsd:simpleType>
+  <xsd:simpleType name="UserIDName">
+    <xsd:annotation>
+      <xsd:documentation> The user id name. </xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="GUID">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="AccountHolderStatus">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="1" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="AccountHolderName">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="AccountHolderType">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="1" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="RoleName">
+    <xsd:annotation>
+      <xsd:documentation> The role name. </xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="UserIdentifierID">
+    <xsd:annotation>
+      <xsd:documentation>Unique internal identifier for a user identifier.
+			</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="cns:InternalIdentifier" />
+  </xsd:simpleType>
+  <xsd:simpleType name="AuthenticationNamespaceID">
+    <xsd:annotation>
+      <xsd:documentation>Unique internal identifier for an authentication namespace.
+			</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="cns:InternalIdentifier" />
+  </xsd:simpleType>
+  <xsd:simpleType name="AuthenticationNamespaceURL">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="AuthenticationNamespaceShortName">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="UserDemographicID">
+    <xsd:annotation>
+      <xsd:documentation>Unique internal identifier for a user demographic.
+			</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="cns:InternalIdentifier" />
+  </xsd:simpleType>
+  <xsd:simpleType name="FirstName">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="MiddleName">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="LastName">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="Initials">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="SystemAdministrator">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="SystemDescription">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="TargetService">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="OrganizationUserID">
+    <xsd:annotation>
+      <xsd:documentation>Unique internal identifier for a organization user.
+			</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="cns:InternalIdentifier" />
+  </xsd:simpleType>
+  <xsd:simpleType name="OrganizationUserDescription">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="OrganizationUserStatus">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="1" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="OrganizationUserEmail">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="WorkgroupID">
+    <xsd:annotation>
+      <xsd:documentation>Unique internal identifier for a workgroup.
+			</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="cns:InternalIdentifier" />
+  </xsd:simpleType>
+  <xsd:simpleType name="WorkgroupName">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="WorkgroupDescription">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:minLength value="1" />
+      <xsd:maxLength value="250" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:complexType name="AccountHolderReferences">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="accountHolder" type="tns:AccountHolderReference" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AccountHolders">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="accountHolder" type="tns:AccountHolder" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AccountHolderUploads">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="accountHolder" type="tns:AccountHolderUpload" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AccountHolderLookup">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="id" type="tns:AccountHolderID" />
+      <xsd:element name="name" type="tns:AccountHolderName" />
+      <xsd:element name="guid" type="tns:GUID" />
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="AccountHolderReference">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="id" type="tns:AccountHolderID" />
+      <xsd:element name="name" type="tns:AccountHolderName" />
+      <xsd:element name="guid" type="tns:GUID" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AccountHolderCommon">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="id" type="tns:AccountHolderID" />
+      <xsd:element name="name" type="tns:AccountHolderName" />
+      <xsd:element name="guid" type="tns:GUID" />
+      <xsd:element name="type" type="tns:AccountHolderType" />
+      <xsd:element name="effectiveFrom" type="cns:SystemDate" />
+      <xsd:element minOccurs="0" name="effectiveTo" nillable="true" type="cns:SystemDate" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AccountHolderUpload">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:AccountHolderCommon">
+        <xsd:sequence>
+          <xsd:element name="languagePreference" type="itermns:CodedConceptLookup" />
+          <xsd:element name="authenticationNamespace" type="tns:AuthenticationNamespaceLookup" />
+          <xsd:element name="userIdentifiers" type="tns:UserIdentifierUploads" />
+          <xsd:element name="userDemographics" type="tns:UserDemographicUploads" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="AccountHolder">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:AccountHolderCommon">
+        <xsd:sequence>
+          <xsd:element name="languagePreference" type="itermns:CodedConceptReference" />
+          <xsd:element name="userIdentifiers" type="tns:UserIdentifierReferences" />
+          <xsd:element name="userDemographics" type="tns:UserDemographicReferences" />
+          <xsd:element name="authenticationNamespace" type="tns:AuthenticationNamespaceReference" />
+          <xsd:element name="status" type="tns:AccountHolderStatus" />
+          <xsd:element name="incomplete" type="xsd:boolean" />
+          <xsd:element name="createdBy" type="cns:CreatedBy" />
+          <xsd:element name="createdOn" type="cns:CreatedOn" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="modifiedBy" type="cns:ModifiedBy" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="modifiedOn" type="cns:ModifiedOn" />
+          <xsd:element minOccurs="0" name="deleted" type="cns:Deleted" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="UserIdentifierReferences">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="userIdentifier" type="tns:UserIdentifierReference" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="UserIdentifiers">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="userIdentifier" type="tns:UserIdentifier" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="UserIdentifierUploads">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="userIdentifier" type="tns:UserIdentifierUpload" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="UserIdentifierLookup">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="id" type="tns:UserIdentifierID" />
+      <xsd:element name="name" type="tns:UserIDName" />
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="UserIdentifierReference">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="id" type="tns:UserIdentifierID" />
+      <xsd:element name="name" type="tns:UserIDName" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="UserIdentifierCommon">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="id" type="tns:UserIdentifierID" />
+      <xsd:element name="name" type="tns:UserIDName" />
+      <xsd:element name="effectiveFrom" type="cns:SystemDate" />
+      <xsd:element minOccurs="0" name="effectiveTo" nillable="true" type="cns:SystemDate" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="UserIdentifierUpload">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:UserIdentifierCommon">
+        <xsd:sequence />
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="UserIdentifier">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:UserIdentifierCommon">
+        <xsd:sequence>
+          <xsd:element name="createdBy" type="cns:CreatedBy" />
+          <xsd:element name="createdOn" type="cns:CreatedOn" />
+          <xsd:element minOccurs="0" name="modifiedBy" type="cns:ModifiedBy" />
+          <xsd:element minOccurs="0" name="modifiedOn" type="cns:ModifiedOn" />
+          <xsd:element minOccurs="0" name="deleted" type="cns:Deleted" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="AuthenticationNamespaceReferences">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="authenticationNamespace" type="tns:AuthenticationNamespaceReference" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AuthenticationNamespaces">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="authenticationNamespace" type="tns:AuthenticationNamespace" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AuthenticationNamespaceUploads">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="authenticationNamespace" type="tns:AuthenticationNamespaceUpload" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AuthenticationNamespaceLookup">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="id" type="tns:AuthenticationNamespaceID" />
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="AuthenticationNamespaceReference">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="id" type="tns:AuthenticationNamespaceID" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AuthenticationNamespaceCommon">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="id" type="tns:AuthenticationNamespaceID" />
+      <xsd:element name="url" type="tns:AuthenticationNamespaceURL" />
+      <xsd:element name="shortName" type="tns:AuthenticationNamespaceShortName" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AuthenticationNamespaceUpload">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:AuthenticationNamespaceCommon">
+        <xsd:sequence />
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="AuthenticationNamespace">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:AuthenticationNamespaceCommon">
+        <xsd:sequence>
+          <xsd:element name="createdBy" type="cns:CreatedBy" />
+          <xsd:element name="createdOn" type="cns:CreatedOn" />
+          <xsd:element minOccurs="0" name="modifiedBy" type="cns:ModifiedBy" />
+          <xsd:element minOccurs="0" name="modifiedOn" type="cns:ModifiedOn" />
+          <xsd:element minOccurs="0" name="deleted" type="cns:Deleted" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="UserDemographicReferences">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="userDemographic" type="tns:UserDemographicReference" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="UserDemographics">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="userDemographic" type="tns:UserDemographic" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="UserDemographicUploads">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="userDemographic" type="tns:UserDemographicUpload" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="UserDemographicLookup">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="id" type="tns:UserDemographicID" />
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="UserDemographicReference">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="id" type="tns:UserDemographicID" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="UserDemographicCommon">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="id" type="tns:UserDemographicID" />
+      <xsd:element name="firstName" type="tns:FirstName" />
+      <xsd:element minOccurs="0" name="middleName" nillable="true" type="tns:MiddleName" />
+      <xsd:element name="lastName" type="tns:LastName" />
+      <xsd:element minOccurs="0" name="initials" nillable="true" type="tns:Initials" />
+      <xsd:element minOccurs="0" name="systemAdministrator" nillable="true" type="tns:SystemAdministrator" />
+      <xsd:element minOccurs="0" name="systemDescription" nillable="true" type="tns:SystemDescription" />
+      <xsd:element minOccurs="0" name="targetService" nillable="true" type="tns:TargetService" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="UserDemographicUpload">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:UserDemographicCommon">
+        <xsd:sequence>
+          <xsd:element name="title" type="itermns:CodedConceptLookup" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="UserDemographic">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:UserDemographicCommon">
+        <xsd:sequence>
+          <xsd:element name="title" type="itermns:CodedConceptReference" />
+          <xsd:element name="createdBy" type="cns:CreatedBy" />
+          <xsd:element name="createdOn" type="cns:CreatedOn" />
+          <xsd:element minOccurs="0" name="modifiedBy" type="cns:ModifiedBy" />
+          <xsd:element minOccurs="0" name="modifiedOn" type="cns:ModifiedOn" />
+          <xsd:element minOccurs="0" name="deleted" type="cns:Deleted" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="OrganizationUserReferences">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="organizationUser" type="tns:OrganizationUserReference" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="OrganizationUsers">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="organizationUser" type="tns:OrganizationUser" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="OrganizationUserUploads">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="organizationUser" type="tns:OrganizationUserUpload" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="OrganizationUserLookup">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="id" type="tns:OrganizationUserID" />
+      <xsd:element name="accountHolder" type="tns:AccountHolderLookup" />
+      <xsd:element name="identifier" type="tns:UserIdentifierLookup" />
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="OrganizationUserReference">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="id" type="tns:OrganizationUserID" />
+      <xsd:element name="accountHolder" type="tns:AccountHolderReference" />
+      <xsd:element name="identifier" type="tns:UserIdentifierReference" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="OrganizationUserCommon">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="id" type="tns:OrganizationUserID" />
+      <xsd:element minOccurs="0" name="description" nillable="true" type="tns:OrganizationUserDescription" />
+      <xsd:element name="effectiveFrom" type="cns:SystemDate" />
+      <xsd:element minOccurs="0" name="effectiveTo" nillable="true" type="cns:SystemDate" />
+      <xsd:element minOccurs="0" name="email" nillable="true" type="tns:OrganizationUserEmail" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="OrganizationUserUpload">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:OrganizationUserCommon">
+        <xsd:sequence>
+          <xsd:element name="dataAccessOrganization" type="orgns:OrganizationLookup" />
+          <xsd:element name="organizationUnit" type="orgns:OrganizationLookup" />
+          <xsd:element name="sdl" type="locationns:LocationLookup" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="OrganizationUser">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:OrganizationUserCommon">
+        <xsd:sequence>
+          <xsd:element name="dataAccessOrganization" type="orgns:OrganizationReference" />
+          <xsd:element name="organizationUnit" type="orgns:OrganizationReference" />
+          <xsd:element name="sdl" type="locationns:LocationReference" />
+          <xsd:element name="status" type="tns:OrganizationUserStatus" />
+          <xsd:element name="createdBy" type="cns:CreatedBy" />
+          <xsd:element name="createdOn" type="cns:CreatedOn" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="modifiedBy" type="cns:ModifiedBy" />
+          <xsd:element minOccurs="0" maxOccurs="1" name="modifiedOn" type="cns:ModifiedOn" />
+          <xsd:element minOccurs="0" name="deleted" type="cns:Deleted" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="WorkgroupReferences">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="workgroup" type="tns:WorkgroupReference" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="Workgroups">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="workgroup" type="tns:Workgroup" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="WorkgroupUploads">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="workgroup" type="tns:WorkgroupUpload" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="WorkgroupLookup">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="id" type="tns:WorkgroupID" />
+      <xsd:element name="name" type="tns:WorkgroupName" />
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="WorkgroupReference">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="id" type="tns:WorkgroupID" />
+      <xsd:element name="name" type="tns:WorkgroupName" />
+      <xsd:element minOccurs="0" name="description" nillable="true" type="tns:WorkgroupDescription" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="WorkgroupCommon">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="id" type="tns:WorkgroupID" />
+      <xsd:element name="name" type="tns:WorkgroupName" />
+      <xsd:element minOccurs="0" name="description" nillable="true" type="tns:WorkgroupDescription" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="WorkgroupUpload">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:WorkgroupCommon">
+        <xsd:sequence>
+          <xsd:element name="organizationUnit" type="orgns:OrganizationLookup" />
+          <xsd:element minOccurs="0" name="administrator" nillable="true" type="tns:OrganizationUserLookup" />
+          <xsd:element minOccurs="0" name="backupAdministrator" nillable="true" type="tns:OrganizationUserLookup" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="Workgroup">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:WorkgroupCommon">
+        <xsd:sequence>
+          <xsd:element name="organizationUnit" type="orgns:OrganizationReference" />
+          <xsd:element minOccurs="0" name="administrator" type="tns:OrganizationUserReference" />
+          <xsd:element minOccurs="0" name="backupAdministrator" type="tns:OrganizationUserReference" />
+          <xsd:element name="createdBy" type="cns:CreatedBy" />
+          <xsd:element name="createdOn" type="cns:CreatedOn" />
+          <xsd:element minOccurs="0" name="modifiedBy" type="cns:ModifiedBy" />
+          <xsd:element minOccurs="0" name="modifiedOn" type="cns:ModifiedOn" />
+          <xsd:element minOccurs="0" name="deleted" type="cns:Deleted" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+</xsd:schema>

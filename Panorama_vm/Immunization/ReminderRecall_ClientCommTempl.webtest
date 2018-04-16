@@ -1,0 +1,627 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebTest Name="ReminderRecall_ClientCommTempl" Id="2947dfc5-3d25-4fca-a31b-8eb2d2bbe480" Owner="" Priority="2147483647" Enabled="True" CssProjectStructure="" CssIteration="" Timeout="0" WorkItemIds="" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" Description="" CredentialUserName="{{ENV.ENV#csv.USERID}}" CredentialPassword="0HKn+Lh2rFjzm9X54RUIwx6XQKn99XCK" PreAuthenticate="True" Proxy="default" StopOnError="False" RecordedResultFile="WebTest1.d00614fc-c5c4-4c9e-b469-4b890603d6c8.rec.webtestresult" ResultsLocale="">
+  <Items>
+    <Condition UniqueStringId="ad6e3bc2-f0d8-4f15-b853-1fb38b53cd56">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="TestLogin" />
+          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+          <RuleParameter Name="Value" Value="true" />
+          <RuleParameter Name="IgnoreCase" Value="True" />
+          <RuleParameter Name="UseRegularExpression" Value="False" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <IncludedWebTest Name="PPE4 Login" Path="..\login\ppe4 login.webtest" Id="3211a99a-f0ea-4833-bbd3-be57b2b0d6b2" IsCodedWebTest="False" InheritWebTestSettings="False" />
+          <Condition UniqueStringId="b3913271-49aa-46c9-bb15-42a398bfb751">
+            <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+              <RuleParameters>
+                <RuleParameter Name="ContextParameterName" Value="TestLogin" />
+                <RuleParameter Name="ComparisonOperator" Value="Equals" />
+                <RuleParameter Name="Value" Value="aaa" />
+                <RuleParameter Name="IgnoreCase" Value="True" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+              </RuleParameters>
+            </ConditionalRule>
+            <Then>
+              <Items>
+                <IncludedWebTest Name="LoginImm_QA_Generic" Path="..\login\loginimm_qa_generic.webtest" Id="21b81d2a-366e-4f91-ab36-8f87bf1e9892" IsCodedWebTest="False" InheritWebTestSettings="False" />
+              </Items>
+            </Then>
+            <Else />
+          </Condition>
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+    <Loop UniqueStringId="eed7774f-4135-4f7b-b3b4-5151a49c8d00">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.CountingLoopRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Counting Loop" Description="Executes the requests contained in the loop a specified number of times." MaxIterations="-1" AdvanceDataCursors="False">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="Loop Counter" />
+          <RuleParameter Name="IterationsCount" Value="1" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Items>
+        <Request Method="GET" Guid="1e6db499-8a07-4122-991d-00f8214d31b3" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/ClientIndicesWeb/pages/client/clientSearch.faces" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/DashBoard/pages/dashBoard.xhtml.xwar" />
+          </Headers>
+          <ExtractionRules>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+              <RuleParameters>
+                <RuleParameter Name="Required" Value="True" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+              </RuleParameters>
+            </ExtractionRule>
+          </ExtractionRules>
+          <CorrelationExtractionRules>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam3.type" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="?type=" />
+                <RuleParameter Name="EndsWith" Value="'" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam8.dobAgeRadioGroup" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="Name" Value="searchForm:dobAgeNotApplicableRadio" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+                <RuleParameter Name="Index" Value="0" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam9.searchForm:searchButton" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="Name" Value="searchForm:searchButton" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+                <RuleParameter Name="Index" Value="0" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam10.searchForm:clientNumberTypeInput" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="ize=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;&gt; &lt;o" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam11.searchForm:genderInput" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="dth=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot; scr" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+          </CorrelationExtractionRules>
+          <QueryStringParameters>
+            <QueryStringParameter Name="ctx" Value="com.ibm.pdc.ephs.immunization" RecordedValue="com.ibm.pdc.ephs.immunization" CorrelationBinding="{{QueryStringParam1.ctx}}" UrlEncode="False" UseToGroupResults="False" />
+          </QueryStringParameters>
+        </Request>
+        <Request Method="GET" Guid="e87dd278-4d77-4002-bee9-d19646b4c60b" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/ClientIndicesWeb/UIContextHeaderServlet" ThinkTime="10" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="iso-8859-1" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="referer" Value="{{ENV.ENV#csv.HOST}}/ClientIndicesWeb/pages/client/clientSearch.faces?ctx=com.ibm.pdc.ephs.immunization" />
+          </Headers>
+          <QueryStringParameters>
+            <QueryStringParameter Name="type" Value="tnCount" RecordedValue="tnCount" CorrelationBinding="{{QueryStringParam3.type}}" UrlEncode="False" UseToGroupResults="False" />
+          </QueryStringParameters>
+        </Request>
+        <Request Method="POST" Guid="c09335f7-96ee-43a0-a9ce-873d8eaf7c5f" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/ClientIndicesWeb/pages/client/clientSearch.faces" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/ClientIndicesWeb/pages/client/clientSearch.faces?ctx=com.ibm.pdc.ephs.immunization" />
+          </Headers>
+          <ExtractionRules>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+              <RuleParameters>
+                <RuleParameter Name="Required" Value="True" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+              </RuleParameters>
+            </ExtractionRule>
+          </ExtractionRules>
+          <CorrelationExtractionRules>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam1.searchForm:clientNumberInput" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="Name" Value="searchForm:clientNumberInput" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+                <RuleParameter Name="Index" Value="0" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam2.dobAgeRadioGroup" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="Name" Value="searchForm:dobAgeNotApplicableRadio" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+                <RuleParameter Name="Index" Value="0" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam3.searchForm:clientResults:setInContext" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="Name" Value="searchForm:clientResults:setInContext" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+                <RuleParameter Name="Index" Value="0" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam4.searchForm:clientNumberTypeInput" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="ize=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;&gt; &lt;o" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam5.searchForm:genderInput" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="dth=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot; scr" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam4.type" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="?type=" />
+                <RuleParameter Name="EndsWith" Value="'" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam12.searchForm:clientNumberInput" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot; cla" />
+                <RuleParameter Name="Index" Value="3" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam13.searchForm:clientNumberTypeInput" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="ize=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;&gt; &lt;o" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam14.searchForm:genderInput" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="dth=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot; scr" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam15.dobAgeRadioGroup" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="dth=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot; scr" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam16.searchForm:clientResults:clientBasicSearchResultTableHiddenMultiSelectIndex" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="dth=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot; scr" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam17.javax.faces.ViewState" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot; /&gt;&#xA;" />
+                <RuleParameter Name="Index" Value="46" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+          </CorrelationExtractionRules>
+          <FormPostHttpBody>
+            <FormPostParameter Name="searchForm" Value="searchForm" RecordedValue="searchForm" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:includeInactiveClientsInput" Value="on" RecordedValue="on" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientNumberInput" Value="{{RR_Clients.RR_Clients#csv.Subject ID}}" RecordedValue="1000061510" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientNumberTypeInput" Value="1" RecordedValue="1" CorrelationBinding="{{FormPostParam10.searchForm:clientNumberTypeInput}}" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:lastNameInput" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:firstNameInput" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:middleNameInput" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:genderInput" Value="0" RecordedValue="0" CorrelationBinding="{{FormPostParam11.searchForm:genderInput}}" UrlEncode="True" />
+            <FormPostParameter Name="dobAgeRadioGroup" Value="0" RecordedValue="0" CorrelationBinding="{{FormPostParam8.dobAgeRadioGroup}}" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:dateTimePicker1_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:dobRangeFromDateTimePicker1_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:dobRangeToDateTimePicker1_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:searchButton" Value="Search" RecordedValue="Search" CorrelationBinding="{{FormPostParam9.searchForm:searchButton}}" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:xwarId" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:refreshIndicator" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="j_id5:j_id6" CorrelationBinding="" UrlEncode="True" />
+          </FormPostHttpBody>
+        </Request>
+        <Request Method="GET" Guid="1263f69e-63b0-4b5d-bebf-21ac9dfa6786" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/ClientIndicesWeb/UIContextHeaderServlet" ThinkTime="2" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="iso-8859-1" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="referer" Value="{{ENV.ENV#csv.HOST}}/ClientIndicesWeb/pages/client/clientSearch.faces" />
+          </Headers>
+          <QueryStringParameters>
+            <QueryStringParameter Name="type" Value="tnCount" RecordedValue="tnCount" CorrelationBinding="{{QueryStringParam4.type}}" UrlEncode="False" UseToGroupResults="False" />
+          </QueryStringParameters>
+        </Request>
+        <Request Method="POST" Guid="7041c3bf-a39c-4f48-ac66-8ec16bb8e26c" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/ClientIndicesWeb/pages/client/clientSearch.faces" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Pragma" Value="no-cache" />
+            <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/ClientIndicesWeb/pages/client/clientSearch.faces#result" />
+          </Headers>
+          <CorrelationExtractionRules>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam18.javax.faces.ViewState" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot; /&gt;&#xA;" />
+                <RuleParameter Name="Index" Value="13" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+          </CorrelationExtractionRules>
+          <QueryStringParameters>
+            <QueryStringParameter Name="%24%24ajaxid" Value="searchForm%3AclientResults%3AclientBasicSearchResultTableAjaxDataTable" RecordedValue="searchForm%3AclientResults%3AclientBasicSearchResultTableAjaxDataTable" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+            <QueryStringParameter Name="%24%24ajaxmode" Value="axfull" RecordedValue="axfull" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+          </QueryStringParameters>
+          <FormPostHttpBody>
+            <FormPostParameter Name="searchForm" Value="searchForm" RecordedValue="searchForm" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:includeInactiveClientsInput" Value="on" RecordedValue="on" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientNumberInput" Value="{{RR_Clients.RR_Clients#csv.Subject ID}}" RecordedValue="1000061510" CorrelationBinding="{{FormPostParam12.searchForm:clientNumberInput}}" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientNumberTypeInput" Value="1" RecordedValue="1" CorrelationBinding="{{FormPostParam13.searchForm:clientNumberTypeInput}}" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:lastNameInput" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:firstNameInput" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:middleNameInput" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:genderInput" Value="0" RecordedValue="0" CorrelationBinding="{{FormPostParam14.searchForm:genderInput}}" UrlEncode="True" />
+            <FormPostParameter Name="dobAgeRadioGroup" Value="0" RecordedValue="0" CorrelationBinding="{{FormPostParam15.dobAgeRadioGroup}}" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:dateTimePicker1_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:dobRangeFromDateTimePicker1_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:dobRangeToDateTimePicker1_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientResults:clientBasicSearchResultTableHiddenMultiSelectIndex" Value="0" RecordedValue="0" CorrelationBinding="{{FormPostParam16.searchForm:clientResults:clientBasicSearchResultTableHiddenMultiSelectIndex}}" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientResults:clientBasicSearchResultTableHiddenSortColumn" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientResults:clientBasicSearchResultTableHiddenPaginationAction" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="customButtonType" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientResults:clientBasicSearchResultTable:0:selection" Value="on" RecordedValue="on" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:xwarId" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:refreshIndicator" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="j_id5:j_id7" CorrelationBinding="{{FormPostParam17.javax.faces.ViewState}}" UrlEncode="True" />
+          </FormPostHttpBody>
+        </Request>
+        <Request Method="POST" Guid="c559d266-c3a5-4830-b1f9-8c271157899c" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/ClientIndicesWeb/pages/client/clientSearch.faces" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/ClientIndicesWeb/pages/client/clientSearch.faces" />
+          </Headers>
+          <CorrelationExtractionRules>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam19.type" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="?type=" />
+                <RuleParameter Name="EndsWith" Value="'" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+          </CorrelationExtractionRules>
+          <FormPostHttpBody>
+            <FormPostParameter Name="searchForm" Value="searchForm" RecordedValue="searchForm" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:includeInactiveClientsInput" Value="on" RecordedValue="on" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientNumberInput" Value="{{RR_Clients.RR_Clients#csv.Subject ID}}" RecordedValue="1000061510" CorrelationBinding="{{FormPostParam1.searchForm:clientNumberInput}}" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientNumberTypeInput" Value="1" RecordedValue="1" CorrelationBinding="{{FormPostParam4.searchForm:clientNumberTypeInput}}" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:lastNameInput" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:firstNameInput" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:middleNameInput" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:genderInput" Value="0" RecordedValue="0" CorrelationBinding="{{FormPostParam5.searchForm:genderInput}}" UrlEncode="True" />
+            <FormPostParameter Name="dobAgeRadioGroup" Value="0" RecordedValue="0" CorrelationBinding="{{FormPostParam2.dobAgeRadioGroup}}" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:dateTimePicker1_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:dobRangeFromDateTimePicker1_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:dobRangeToDateTimePicker1_hidden" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientResults:clientBasicSearchResultTableHiddenMultiSelectIndex" Value="-1" RecordedValue="-1" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientResults:clientBasicSearchResultTableHiddenSortColumn" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientResults:clientBasicSearchResultTableHiddenPaginationAction" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientResults:setInContext" Value="Set in Context" RecordedValue="Set in Context" CorrelationBinding="{{FormPostParam3.searchForm:clientResults:setInContext}}" UrlEncode="True" />
+            <FormPostParameter Name="customButtonType" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:clientResults:clientBasicSearchResultTable:0:selection" Value="on" RecordedValue="on" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:xwarId" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="searchForm:refreshIndicator" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+            <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="j_id5:j_id8" CorrelationBinding="{{FormPostParam18.javax.faces.ViewState}}" UrlEncode="True" />
+          </FormPostHttpBody>
+        </Request>
+        <Request Method="GET" Guid="ea5fec6d-9a2a-437d-ab97-7d6d863f1caf" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/ClientIndicesWeb/UIContextHeaderServlet" ThinkTime="5" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="iso-8859-1" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="referer" Value="{{ENV.ENV#csv.HOST}}/ClientIndicesWeb/pages/client/clientSearch.faces" />
+          </Headers>
+          <QueryStringParameters>
+            <QueryStringParameter Name="type" Value="tnCount" RecordedValue="tnCount" CorrelationBinding="{{QueryStringParam19.type}}" UrlEncode="False" UseToGroupResults="False" />
+          </QueryStringParameters>
+        </Request>
+        <Request Method="GET" Guid="c1bf847e-5849-47a0-8a02-940ab7058d5a" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/CaseMgmtWeb/subjectSummary/ViewSubjectSummary.xhtml" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <ExtractionRules>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+              <RuleParameters>
+                <RuleParameter Name="Required" Value="True" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+              </RuleParameters>
+            </ExtractionRule>
+          </ExtractionRules>
+        </Request>
+        <Request Method="GET" Guid="017dc901-6426-418b-a05e-a0f677bbda4b" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/CaseMgmtWeb/subjectSummary/ViewSubjectSummary.xhtml" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+          <Headers>
+            <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/ClientIndicesWeb/pages/client/clientSearch.faces" />
+          </Headers>
+          <CorrelationExtractionRules>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam20.type" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="?type=" />
+                <RuleParameter Name="EndsWith" Value="'" />
+                <RuleParameter Name="Index" Value="0" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam19.viewSubjectSummaryForm:tableEncounterGroupList_:0:encGroupSectionId_:selectNonInvEncDestination__listbox" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;&gt;Una" />
+                <RuleParameter Name="Index" Value="13" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam20.viewSubjectSummaryForm:tableEncounterGroupList_:1:encGroupSectionId_:selectNonInvEncDestination__listbox" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;&gt;Una" />
+                <RuleParameter Name="Index" Value="13" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam21.viewSubjectSummaryForm:tableEncounterGroupList_:2:encGroupSectionId_:selectNonInvEncDestination__listbox" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;&gt;Una" />
+                <RuleParameter Name="Index" Value="13" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam22.viewSubjectSummaryForm:tableEncounterGroupList_:3:encGroupSectionId_:selectNonInvEncDestination__listbox" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot;&gt;Una" />
+                <RuleParameter Name="Index" Value="13" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam23.viewSubjectSummaryForm:tableEncounterGroupList_:3:encGroupSectionId_:tableNonInvNonEpEncounters:0:nonInvNonEpisodeEncounterLink" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot; hre" />
+                <RuleParameter Name="Index" Value="119" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+            <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam24.selectedEncounterId" DisplayName="" Description="">
+              <RuleParameters>
+                <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                <RuleParameter Name="EndsWith" Value="&quot; typ" />
+                <RuleParameter Name="Index" Value="31" />
+                <RuleParameter Name="IgnoreCase" Value="False" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+                <RuleParameter Name="HtmlDecode" Value="True" />
+                <RuleParameter Name="Required" Value="False" />
+              </RuleParameters>
+            </ExtractionRule>
+          </CorrelationExtractionRules>
+          <RequestPlugins>
+            <RequestPlugin Classname="PanoramaPlagins.RQ.CustomPropertyExtract, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="CustomPropertyExtract" Description="">
+              <RuleParameters>
+                <RuleParameter Name="ParamNM" Value="EncounterId" />
+                <RuleParameter Name="XPATH" Value=".//*[@id='viewSubjectSummaryForm:tableEncounterGroupList_:3:encGroupSectionId_:tableNonInvNonEpEncounters:0:nonInvNonEpisodeEncounterLink']" />
+                <RuleParameter Name="REGEX" Value="(?&lt;=selectedEncounterId':').*(?=','subjectSummaryEncounter')" />
+                <RuleParameter Name="IDSTRING" Value="2015 Jun 10" />
+                <RuleParameter Name="BEFORE" Value="False" />
+                <RuleParameter Name="AFTER" Value="True" />
+              </RuleParameters>
+            </RequestPlugin>
+            <RequestPlugin Classname="PanoramaPlagins.RQ.ValidateEncounterID, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="ValidateEncounterID" Description="">
+              <RuleParameters>
+                <RuleParameter Name="REGEX" Value="" />
+                <RuleParameter Name="CONTEXT_PARAM" Value="" />
+              </RuleParameters>
+            </RequestPlugin>
+          </RequestPlugins>
+        </Request>
+        <Condition UniqueStringId="19253788-4bca-4afb-8497-aa8c7d2a1a40">
+          <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+            <RuleParameters>
+              <RuleParameter Name="ContextParameterName" Value="EncounterId" />
+              <RuleParameter Name="ComparisonOperator" Value="Not Equals" />
+              <RuleParameter Name="Value" Value="NA" />
+              <RuleParameter Name="IgnoreCase" Value="True" />
+              <RuleParameter Name="UseRegularExpression" Value="False" />
+            </RuleParameters>
+          </ConditionalRule>
+          <Then>
+            <Items>
+              <Comment CommentText="ViewDocumentDetails" />
+              <Request Method="POST" Guid="6f56c649-dc2e-4264-833a-cbe66921fad4" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/CaseMgmtWeb/subjectSummary/ViewSubjectSummary.xhtml" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+                <Headers>
+                  <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/CaseMgmtWeb/subjectSummary/ViewSubjectSummary.xhtml" />
+                </Headers>
+                <ExtractionRules>
+                  <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractRegularExpression, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="DocUID" DisplayName="Extract Regular Expression" Description="Extract text from the response matching a regular expression and place it into the test context.">
+                    <RuleParameters>
+                      <RuleParameter Name="RegularExpression" Value="(?&lt;=DocUID=).*(?=\&quot;)" />
+                      <RuleParameter Name="IgnoreCase" Value="False" />
+                      <RuleParameter Name="Required" Value="True" />
+                      <RuleParameter Name="Index" Value="0" />
+                      <RuleParameter Name="HtmlDecode" Value="True" />
+                      <RuleParameter Name="UseGroups" Value="False" />
+                    </RuleParameters>
+                  </ExtractionRule>
+                  <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractRegularExpression, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="EncounterDTT" DisplayName="Extract Regular Expression" Description="Extract text from the response matching a regular expression and place it into the test context.">
+                    <RuleParameters>
+                      <RuleParameter Name="RegularExpression" Value="(?&lt;=dateTimeCreatedBy\&quot;&gt;).*(?=&lt;/span&gt;)" />
+                      <RuleParameter Name="IgnoreCase" Value="False" />
+                      <RuleParameter Name="Required" Value="True" />
+                      <RuleParameter Name="Index" Value="0" />
+                      <RuleParameter Name="HtmlDecode" Value="True" />
+                      <RuleParameter Name="UseGroups" Value="False" />
+                    </RuleParameters>
+                  </ExtractionRule>
+                </ExtractionRules>
+                <CorrelationExtractionRules>
+                  <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam21.type" DisplayName="" Description="">
+                    <RuleParameters>
+                      <RuleParameter Name="StartsWith" Value="?type=" />
+                      <RuleParameter Name="EndsWith" Value="'" />
+                      <RuleParameter Name="Index" Value="0" />
+                      <RuleParameter Name="IgnoreCase" Value="False" />
+                      <RuleParameter Name="UseRegularExpression" Value="False" />
+                      <RuleParameter Name="HtmlDecode" Value="True" />
+                      <RuleParameter Name="Required" Value="False" />
+                    </RuleParameters>
+                  </ExtractionRule>
+                  <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam22.DocUID" DisplayName="" Description="">
+                    <RuleParameters>
+                      <RuleParameter Name="StartsWith" Value="?DocUID=" />
+                      <RuleParameter Name="EndsWith" Value="&quot;" />
+                      <RuleParameter Name="Index" Value="0" />
+                      <RuleParameter Name="IgnoreCase" Value="False" />
+                      <RuleParameter Name="UseRegularExpression" Value="False" />
+                      <RuleParameter Name="HtmlDecode" Value="True" />
+                      <RuleParameter Name="Required" Value="False" />
+                    </RuleParameters>
+                  </ExtractionRule>
+                </CorrelationExtractionRules>
+                <FormPostHttpBody>
+                  <FormPostParameter Name="viewSubjectSummaryForm" Value="{{$HIDDEN1.viewSubjectSummaryForm}}" RecordedValue="viewSubjectSummaryForm" CorrelationBinding="" UrlEncode="True" />
+                  <FormPostParameter Name="viewSubjectSummaryForm:pts_formDirty" Value="{{$HIDDEN1.viewSubjectSummaryForm:pts_formDirty}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                  <FormPostParameter Name="viewSubjectSummaryForm:consentOverrideReason_SubjectSummary" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                  <FormPostParameter Name="viewSubjectSummaryForm:consentComment_SubjectSummary" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                  <FormPostParameter Name="pageAnchorId" Value="{{$HIDDEN1.pageAnchorId}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                  <FormPostParameter Name="encounterGroupId" Value="{{$HIDDEN1.encounterGroupId}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                  <FormPostParameter Name="encounterId" Value="{{$HIDDEN1.encounterId}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                  <FormPostParameter Name="investigationId" Value="{{$HIDDEN1.investigationId}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                  <FormPostParameter Name="episodeId" Value="{{$HIDDEN1.episodeId}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                  <FormPostParameter Name="selectedEncGrpDestinationRowIndex" Value="{{$HIDDEN1.selectedEncGrpDestinationRowIndex}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                  <FormPostParameter Name="selectedInvDestinationRowIndex" Value="{{$HIDDEN1.selectedInvDestinationRowIndex}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                  <FormPostParameter Name="viewSubjectSummaryForm:tableEncounterGroupList_:0:encGroupSectionId_:selectNonInvEncDestination__listbox" Value="NONE" RecordedValue="NONE" CorrelationBinding="{{FormPostParam19.viewSubjectSummaryForm:tableEncounterGroupList_:0:encGroupSectionId_:selectNonInvEncDestination__listbox}}" UrlEncode="True" />
+                  <FormPostParameter Name="viewSubjectSummaryForm:tableEncounterGroupList_:1:encGroupSectionId_:selectNonInvEncDestination__listbox" Value="NONE" RecordedValue="NONE" CorrelationBinding="{{FormPostParam20.viewSubjectSummaryForm:tableEncounterGroupList_:1:encGroupSectionId_:selectNonInvEncDestination__listbox}}" UrlEncode="True" />
+                  <FormPostParameter Name="viewSubjectSummaryForm:tableEncounterGroupList_:2:encGroupSectionId_:selectNonInvEncDestination__listbox" Value="NONE" RecordedValue="NONE" CorrelationBinding="{{FormPostParam21.viewSubjectSummaryForm:tableEncounterGroupList_:2:encGroupSectionId_:selectNonInvEncDestination__listbox}}" UrlEncode="True" />
+                  <FormPostParameter Name="viewSubjectSummaryForm:tableEncounterGroupList_:3:encGroupSectionId_:selectNonInvEncDestination__listbox" Value="NONE" RecordedValue="NONE" CorrelationBinding="{{FormPostParam22.viewSubjectSummaryForm:tableEncounterGroupList_:3:encGroupSectionId_:selectNonInvEncDestination__listbox}}" UrlEncode="True" />
+                  <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="j_id10:j_id11" CorrelationBinding="" UrlEncode="True" />
+                  <FormPostParameter Name="viewSubjectSummaryForm:tableEncounterGroupList_:3:encGroupSectionId_:tableNonInvNonEpEncounters:0:nonInvNonEpisodeEncounterLink" Value="viewSubjectSummaryForm:tableEncounterGroupList_:3:encGroupSectionId_:tableNonInvNonEpEncounters:0:nonInvNonEpisodeEncounterLink" RecordedValue="viewSubjectSummaryForm:tableEncounterGroupList_:3:encGroupSectionId_:tableNonInvNonEpEncounters:0:nonInvNonEpisodeEncounterLink" CorrelationBinding="{{FormPostParam23.viewSubjectSummaryForm:tableEncounterGroupList_:3:encGroupSectionId_:tableNonInvNonEpEncounters:0:nonInvNonEpisodeEncounterLink}}" UrlEncode="True" />
+                  <FormPostParameter Name="selectedEncounterId" Value="{{EncounterId}}" RecordedValue="541470" CorrelationBinding="{{FormPostParam24.selectedEncounterId}}" UrlEncode="True" />
+                  <FormPostParameter Name="subjectSummaryEncounter" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                </FormPostHttpBody>
+              </Request>
+              <Request Method="GET" Guid="fa19516c-05cd-4dce-8375-c60d7c5b89eb" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/CaseMgmtWeb/UIContextHeaderServlet" ThinkTime="3" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="iso-8859-1" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+                <Headers>
+                  <Header Name="referer" Value="{{ENV.ENV#csv.HOST}}/CaseMgmtWeb/subjectSummary/ViewSubjectSummary.xhtml" />
+                </Headers>
+                <QueryStringParameters>
+                  <QueryStringParameter Name="type" Value="tnCount" RecordedValue="tnCount" CorrelationBinding="{{QueryStringParam21.type}}" UrlEncode="False" UseToGroupResults="False" />
+                </QueryStringParameters>
+              </Request>
+              <Request Method="GET" Guid="2ea45b9f-6044-448f-b96d-dd6369de7868" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/DocumentManagement/BinaryOutputServlet" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+                <Headers>
+                  <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/CaseMgmtWeb/subjectSummary/ViewSubjectSummary.xhtml" />
+                </Headers>
+                <RequestPlugins>
+                  <RequestPlugin Classname="PanoramaPlagins.RQ.ValidatePDFResponce, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="ValidatePDFResponce" Description="">
+                    <RuleParameters>
+                      <RuleParameter Name="REGEX" Value="" />
+                      <RuleParameter Name="CONTEXT_PARAM" Value="" />
+                    </RuleParameters>
+                  </RequestPlugin>
+                </RequestPlugins>
+                <QueryStringParameters>
+                  <QueryStringParameter Name="DocUID" Value="{{DocUID}}" RecordedValue="20548_2" CorrelationBinding="{{QueryStringParam22.DocUID}}" UrlEncode="False" UseToGroupResults="False" />
+                </QueryStringParameters>
+              </Request>
+            </Items>
+          </Then>
+          <Else />
+        </Condition>
+      </Items>
+    </Loop>
+  </Items>
+  <DataSources>
+    <DataSource Name="RR_Clients" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\Data\RR_Clients.csv">
+      <Tables>
+        <DataSourceTable Name="RR_Clients#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+    <DataSource Name="ENV" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\Data\ENV.csv">
+      <Tables>
+        <DataSourceTable Name="ENV#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+  </DataSources>
+  <ContextParameters>
+    <ContextParameter Name="Play" Value="aaa" />
+    <ContextParameter Name="DocUID" Value="NA" />
+    <ContextParameter Name="EncounterId" Value="NA" />
+    <ContextParameter Name="TestLogin" Value="true" />
+    <ContextParameter Name="Module" Value="IMM" />
+    <ContextParameter Name="EncounterDTT" Value="NA" />
+  </ContextParameters>
+</WebTest>
