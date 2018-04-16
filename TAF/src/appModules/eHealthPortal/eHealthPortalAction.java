@@ -10,11 +10,65 @@ import com.aventstack.extentreports.ExtentTest;
 
 import appModules.BaseAction;
 import pageObjects.BasePage;
+import pageObjects.BasePage.IdentifierType;
 import utility.Properties;
 
 //import utility.ExcelUtils;
 
 public class eHealthPortalAction extends BaseAction{
+	public static void LoginPROD(WebDriver driver,ExtentTest test, String user, String psw) throws Exception{
+		String action = "";
+		
+		try{
+			pageObjects.eHealthPortal.eHealthPortalPage eHealthPortalPage = (pageObjects.eHealthPortal.eHealthPortalPage)BasePage.getWebPage(pageObjects.eHealthPortal.eHealthPortalPage.PAGE, driver);
+			
+//			action = "LoginPage_PPE [eHealth Portal]";
+//			eHealthPortalPage.validatePageLoaded(driver);
+//			test.pass(action + " - loaded");
+			
+			action = "LoginPage_PPE [eHealth Portal - Login Button]";
+			eHealthPortalPage.click_LoginButton();  
+			test.pass(action + " - selected");
+			  
+			action = "LoginPage_PPE [eHealth Portal - Login Credentials]";
+			EnterCredentialsAndLogin(eHealthPortalPage,new String[]{ user, psw});
+			test.pass(action + " - submitted");
+			
+			
+//			action = "LoginPage_PPE [eHealth Portal - Application Menu]";
+//			eHealthPortalPage.hoverover_ApplicationMenuLink(driver);
+//			test.pass(action + " - hovered over");
+//		  
+//			action = "LoginPage_PPE [eHealth Portal - Panorama Menu]";
+//			eHealthPortalPage.click_PanoramaMenuLink();
+//			test.pass(action + " - clicked");
+			
+			action = "LoginPage_PPE [eHealth Portal - Panorama 3.1 Link]";
+			//eHealthPortalPage.wait_PanoramaLink(driver);
+			eHealthPortalPage.click_PanoramaLink(); // AK
+			//eHealthPortalPage.hoverover_ApplicationMenuLink(driver);
+			//eHealthPortalPage.click_PanoramaMenu31Link();
+			eHealthPortalPage.findObj(driver, IdentifierType.xpath, ".//*[@id='pt-portlet-content-19869']/a", false,Properties.waitShort/1000).click();
+			test.pass(action + " - clicked");
+			
+			//change tab
+			//BaseAction.switchToWindow(driver, "gateway");
+			
+		    //action = "LoginPage_PPE [eHealth Portal - I Agree to the above terms]";
+		    //eHealthPortalPage.findObj(driver, IdentifierType.xpath, "html/body/div[2]/form/input[1]", false,Properties.waitShort/1000).click();
+			//test.pass(action + " - selected");
+			
+			//action = "LoginPage_PPE [eHealth Portal - Launch Panorama Immunization 3.1 Application]";
+		    //eHealthPortalPage.findObj(driver, IdentifierType.xpath, "html/body/div[2]/form/input[2]", false,Properties.waitShort/1000).click();
+			//test.pass(action + " - clicked");
+
+		    
+			test.pass(action + " - clicked");
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
 	
 	public static void LoginPPE(WebDriver driver,ExtentTest test, String user, String psw) throws Exception{
 		String action = "";
