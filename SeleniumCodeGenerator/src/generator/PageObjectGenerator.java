@@ -146,6 +146,9 @@ public class PageObjectGenerator {
 
 		outPageCode.write("package pageObjects" + ((pageSubpackage.length() > 0) ? "." + pageSubpackage : "") + ";");
 		outPageCode.newLine();
+		
+		outPageCode.write("import java.util.List;");
+		outPageCode.newLine();
 		outPageCode.write("import org.junit.Assert;");
 		outPageCode.newLine();
 		outPageCode.write("import org.openqa.selenium.WebDriver;");
@@ -155,6 +158,9 @@ public class PageObjectGenerator {
 		outPageCode.write("import org.openqa.selenium.interactions.Actions;");
 		outPageCode.newLine();
 		outPageCode.write("import org.openqa.selenium.JavascriptExecutor;");
+		outPageCode.newLine();
+		//import org.openqa.selenium.By;
+		outPageCode.write("import org.openqa.selenium.By;");		
 		outPageCode.newLine();
 		outPageCode.write("import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;");
 		outPageCode.newLine();
@@ -356,6 +362,8 @@ public class PageObjectGenerator {
 		if (methodType.contains("select")) {
 			if (field.objectType.equalsIgnoreCase("DropDown")) {
 				this.selectFromDropDownMethod(field);
+			}else if (field.objectType.equalsIgnoreCase("List")) {
+					this.selectFromListMethod(field);
 			} else {
 				this.selectMethod(field);
 			}
@@ -669,6 +677,29 @@ public class PageObjectGenerator {
 		outPageCode.write("public String getText_" + field.objectLabel + "(){");
 		outPageCode.newLine();
 		outPageCode.write("return " + field.objectLabel + ".getAttribute(" + "\"value\"" + ");");
+		outPageCode.newLine();
+		outPageCode.write("}");
+		outPageCode.newLine();
+	}
+	
+	private void selectFromListMethod(Field field) throws IOException {
+		outPageCode.newLine();
+		outPageCode.write("public void select_" + field.objectLabel + "(String inputdata){");
+		outPageCode.newLine();
+		outPageCode.write("if(inputdata.trim().length()==0)return;");
+		outPageCode.newLine(); //List<WebElement> options = RO6016BabyBirthEventDropDown.findElements(By.tagName("li"));
+		outPageCode.write("List<WebElement> options = " + field.objectLabel + ".findElements(By.tagName(\"li\"));");
+		outPageCode.newLine();
+		outPageCode.write("for (WebElement option : options) {");
+		outPageCode.newLine();
+		outPageCode.write("if (option.getText().equalsIgnoreCase(inputdata)) {");
+		outPageCode.newLine();
+		outPageCode.write("option.click();");
+		outPageCode.newLine();
+		outPageCode.write("break;}}");
+		outPageCode.newLine();
+		outPageCode.write("try{Thread.sleep(Properties.waitShort);}catch(Exception e){}");
+
 		outPageCode.newLine();
 		outPageCode.write("}");
 		outPageCode.newLine();
