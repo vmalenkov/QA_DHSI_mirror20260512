@@ -47,52 +47,52 @@ public class BasePage {
 
 	}
 	
-//	public WebElement findObj(WebDriver driver, IdentifierType identifierType, String identifier, boolean doHighlight,long MaxWaitSec) throws Exception {
-//		//System.out.println("HERE");
-//		if (element!=null) element = null; 
-//		Util.printLog(null,"IDENTIFIER TYPE "+ identifierType + " "+ "IDENTIFIER "+identifier,6);
-//		WebDriverWait wait = new WebDriverWait(driver, MaxWaitSec);	
-//		//System.out.println("HERE3");
-//		try{
-//			//waitForPageLoaded(wait);
-//			
-//			if (identifier.length() > 0) {
-//				if (identifierType == IdentifierType.id) {					
-//					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.id(identifier)));
-//				} else if (identifierType == IdentifierType.name) {
-//					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.name(identifier)));
-//				} else if (identifierType == IdentifierType.xpath) {
-//					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(identifier)));
-//				} else if (identifierType == IdentifierType.link) {
-//					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.linkText(identifier)));
-//				} else if (identifierType == IdentifierType.css) {
-//					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector(identifier)));
-//				} else if (identifierType == IdentifierType.frameindex) {
-//					int frameIndex = Integer.parseInt(identifier);
-//					driver.switchTo().defaultContent();
-//					List<WebElement> frameset=driver.findElements(By.tagName("frame"));
-//					if(Properties.reportingLevel>1){
-//						Util.printLog(null,"Current FrameSet:",6);
-//						for (WebElement framename :frameset)
-//						{
-//							Util.printLog(null,"frame id:" + framename.getAttribute("name"),6);
-//				        }
-//					}
-//					if(frameset.size()>=frameIndex){
-//						element = frameset.get(frameIndex);
-//					}
-//				} 
-//			}
-//		} catch(NoSuchElementException ex){
-//			return null;
-//		}catch (TimeoutException ex){
-//			return null;
-//		}
-//		
-//		if (doHighlight) highlightElement(driver,element);
-//		
-//		return element;
-//	}
+	public WebElement findObj(WebDriver driver, IdentifierType identifierType, String identifier, boolean doHighlight,long MaxWaitSec) throws Exception {
+		//System.out.println("HERE");
+		if (element!=null) element = null; 
+		Util.printLog(null,"IDENTIFIER TYPE "+ identifierType + " "+ "IDENTIFIER "+identifier,6);
+		WebDriverWait wait = new WebDriverWait(driver, MaxWaitSec);	
+		//System.out.println("HERE3");
+		try{
+			//waitForPageLoaded(wait);
+			
+			if (identifier.length() > 0) {
+				if (identifierType == IdentifierType.id) {					
+					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.id(identifier)));
+				} else if (identifierType == IdentifierType.name) {
+					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.name(identifier)));
+				} else if (identifierType == IdentifierType.xpath) {
+					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.xpath(identifier)));
+				} else if (identifierType == IdentifierType.link) {
+					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.linkText(identifier)));
+				} else if (identifierType == IdentifierType.css) {
+					element = wait.until(ExpectedConditions.presenceOfElementLocated(By.cssSelector(identifier)));
+				} else if (identifierType == IdentifierType.frameindex) {
+					int frameIndex = Integer.parseInt(identifier);
+					driver.switchTo().defaultContent();
+					List<WebElement> frameset=driver.findElements(By.tagName("frame"));
+					if(Properties.reportingLevel>1){
+						Util.printLog(null,"Current FrameSet:",6);
+						for (WebElement framename :frameset)
+						{
+							Util.printLog(null,"frame id:" + framename.getAttribute("name"),6);
+				        }
+					}
+					if(frameset.size()>=frameIndex){
+						element = frameset.get(frameIndex);
+					}
+				} 
+			}
+		} catch(NoSuchElementException ex){
+			return null;
+		}catch (TimeoutException ex){
+			return null;
+		}
+		
+		if (doHighlight) highlightElement(driver,element);
+		
+		return element;
+	}
 	
 	
     
