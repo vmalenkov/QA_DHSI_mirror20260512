@@ -206,4 +206,7 @@
   <ContextParameters>
     <ContextParameter Name="Module" Value="IMM" />
   </ContextParameters>
+  <WebTestPlugins>
+    <WebTestPlugin Classname="Plugins.DisableParseDependentRequests, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="DisableParseDependentRequests" Description="" />
+  </WebTestPlugins>
 </WebTest>
