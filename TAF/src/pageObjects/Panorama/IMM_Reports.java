@@ -1,9 +1,11 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
@@ -92,8 +94,8 @@ private WebElement RO10229selectedBussTextBox;
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO10229GroupbyLabel")
 private WebElement RO10229GroupbyLabel;
 
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO10229GroupbyDropDown")
-private WebElement RO10229GroupbyDropDown;
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO10229GroupbyList")
+private WebElement RO10229GroupbyList;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016Link")
 private WebElement RO6016Link;
@@ -106,32 +108,32 @@ return defaultvalue_RO6016Link;
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BabyBirthEventLabel")
 private WebElement RO6016BabyBirthEventLabel;
 
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BabyBirthEventDropDown")
-private WebElement RO6016BabyBirthEventDropDown;
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BabyBirthEventList")
+private WebElement RO6016BabyBirthEventList;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016SDLLabel")
 private WebElement RO6016SDLLabel;
 
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016SDLDropDown")
-private WebElement RO6016SDLDropDown;
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016SDLList")
+private WebElement RO6016SDLList;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016SchoolLabel")
 private WebElement RO6016SchoolLabel;
 
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016SchoolDropDown")
-private WebElement RO6016SchoolDropDown;
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016SchoolList")
+private WebElement RO6016SchoolList;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016SchoolYearLabel")
 private WebElement RO6016SchoolYearLabel;
 
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016SchoolYearDropDown")
-private WebElement RO6016SchoolYearDropDown;
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016SchoolYearList")
+private WebElement RO6016SchoolYearList;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016GradeLabel")
 private WebElement RO6016GradeLabel;
 
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016GradeDropDown")
-private WebElement RO6016GradeDropDown;
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016GradeList")
+private WebElement RO6016GradeList;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016AvailableGenderTextBox")
 private WebElement RO6016AvailableGenderTextBox;
@@ -151,14 +153,64 @@ private WebElement RO6016DOBToTextBox;
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016HCNLabel")
 private WebElement RO6016HCNLabel;
 
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016HCNDropDown")
-private WebElement RO6016HCNDropDown;
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016HCNList")
+private WebElement RO6016HCNList;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016StudentIDLabel")
 private WebElement RO6016StudentIDLabel;
 
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016StudentIDDropDown")
-private WebElement RO6016StudentIDDropDown;
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016StudentIDList")
+private WebElement RO6016StudentIDList;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BLink")
+private WebElement RO6016BLink;
+private String defaultvalue_RO6016BLink = "RO6016B-Alpha Client ID List by School";
+public String defaultvalue_RO6016BLink (){
+return defaultvalue_RO6016BLink;
+}
+
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BExcelRadioButton")
+private WebElement RO6016BExcelRadioButton;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BExcelDataRadioButton")
+private WebElement RO6016BExcelDataRadioButton;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BWordRadioButton")
+private WebElement RO6016BWordRadioButton;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BSchoolLabel")
+private WebElement RO6016BSchoolLabel;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BSchoolList")
+private WebElement RO6016BSchoolList;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BSchoolYearLabel")
+private WebElement RO6016BSchoolYearLabel;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BSchoolYearList")
+private WebElement RO6016BSchoolYearList;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BGradeLabel")
+private WebElement RO6016BGradeLabel;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BGradeList")
+private WebElement RO6016BGradeList;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BAvailableGenderTextBox")
+private WebElement RO6016BAvailableGenderTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BSelectedGenderTextBox")
+private WebElement RO6016BSelectedGenderTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BSelectAllGenderButton")
+private WebElement RO6016BSelectAllGenderButton;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BDOBFromTextBox")
+private WebElement RO6016BDOBFromTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BDOBToTextBox")
+private WebElement RO6016BDOBToTextBox;
 
 public void click_StandardReportsLabel(){
 StandardReportsLabel.click();
@@ -1566,63 +1618,54 @@ RO10229GroupbyLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_RO10229GroupbyDropDown(String attributeName, String expectedValue){
-if(RO10229GroupbyDropDown.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_RO10229GroupbyList(String attributeName, String expectedValue){
+if(RO10229GroupbyList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_RO10229GroupbyDropDown(){
-if (getElement_RO10229GroupbyDropDown() == null) {
+public WebElement verifyPresent_RO10229GroupbyList(){
+if (getElement_RO10229GroupbyList() == null) {
 if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO10229GroupbyDropDown");
+ObjectRepository.updateRepository(this.PAGE, "RO10229GroupbyList");
 PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO10229GroupbyDropDown()==null) return null;
+if (getElement_RO10229GroupbyList()==null) return null;
 }
-RO10229GroupbyDropDown.isDisplayed();
-return RO10229GroupbyDropDown;
+RO10229GroupbyList.isDisplayed();
+return RO10229GroupbyList;
 }
 
-public WebElement verifyEnabled_RO10229GroupbyDropDown() throws Exception {
+public WebElement verifyEnabled_RO10229GroupbyList() throws Exception {
 try{
-RO10229GroupbyDropDown.isDisplayed();
+RO10229GroupbyList.isDisplayed();
 Thread.sleep(Properties.waitLong);
-if(!RO10229GroupbyDropDown.isEnabled()) {
-throw new Exception("RO10229GroupbyDropDown is not Enabled");
+if(!RO10229GroupbyList.isEnabled()) {
+throw new Exception("RO10229GroupbyList is not Enabled");
 }
-return RO10229GroupbyDropDown;
+return RO10229GroupbyList;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_RO10229GroupbyDropDown(){
+public WebElement getElement_RO10229GroupbyList(){
 try{
-return waitForObject(this.PAGE, "RO10229GroupbyDropDown");
+return waitForObject(this.PAGE, "RO10229GroupbyList");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_RO10229GroupbyDropDown(String inputdata){
+public void select_RO10229GroupbyList(String inputdata){
 if(inputdata.trim().length()==0)return;
-new Select (RO10229GroupbyDropDown).selectByVisibleText(inputdata);
+List<WebElement> options = RO10229GroupbyList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void deSelect_RO10229GroupbyDropDown(String inputdata){
-new Select (RO10229GroupbyDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getSelectedText_RO10229GroupbyDropDown(){
-return new Select (RO10229GroupbyDropDown).getFirstSelectedOption().getText();
-}
-
-public String getSelectedID_RO10229GroupbyDropDown(){
-return new Select (RO10229GroupbyDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
 public void click_RO6016Link(){
@@ -1785,63 +1828,54 @@ RO6016BabyBirthEventLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_RO6016BabyBirthEventDropDown(String attributeName, String expectedValue){
-if(RO6016BabyBirthEventDropDown.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_RO6016BabyBirthEventList(String attributeName, String expectedValue){
+if(RO6016BabyBirthEventList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_RO6016BabyBirthEventDropDown(){
-if (getElement_RO6016BabyBirthEventDropDown() == null) {
+public WebElement verifyPresent_RO6016BabyBirthEventList(){
+if (getElement_RO6016BabyBirthEventList() == null) {
 if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO6016BabyBirthEventDropDown");
+ObjectRepository.updateRepository(this.PAGE, "RO6016BabyBirthEventList");
 PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO6016BabyBirthEventDropDown()==null) return null;
+if (getElement_RO6016BabyBirthEventList()==null) return null;
 }
-RO6016BabyBirthEventDropDown.isDisplayed();
-return RO6016BabyBirthEventDropDown;
+RO6016BabyBirthEventList.isDisplayed();
+return RO6016BabyBirthEventList;
 }
 
-public WebElement verifyEnabled_RO6016BabyBirthEventDropDown() throws Exception {
+public WebElement verifyEnabled_RO6016BabyBirthEventList() throws Exception {
 try{
-RO6016BabyBirthEventDropDown.isDisplayed();
+RO6016BabyBirthEventList.isDisplayed();
 Thread.sleep(Properties.waitLong);
-if(!RO6016BabyBirthEventDropDown.isEnabled()) {
-throw new Exception("RO6016BabyBirthEventDropDown is not Enabled");
+if(!RO6016BabyBirthEventList.isEnabled()) {
+throw new Exception("RO6016BabyBirthEventList is not Enabled");
 }
-return RO6016BabyBirthEventDropDown;
+return RO6016BabyBirthEventList;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_RO6016BabyBirthEventDropDown(){
+public WebElement getElement_RO6016BabyBirthEventList(){
 try{
-return waitForObject(this.PAGE, "RO6016BabyBirthEventDropDown");
+return waitForObject(this.PAGE, "RO6016BabyBirthEventList");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_RO6016BabyBirthEventDropDown(String inputdata){
+public void select_RO6016BabyBirthEventList(String inputdata){
 if(inputdata.trim().length()==0)return;
-new Select (RO6016BabyBirthEventDropDown).selectByVisibleText(inputdata);
+List<WebElement> options = RO6016BabyBirthEventList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void deSelect_RO6016BabyBirthEventDropDown(String inputdata){
-new Select (RO6016BabyBirthEventDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getSelectedText_RO6016BabyBirthEventDropDown(){
-return new Select (RO6016BabyBirthEventDropDown).getFirstSelectedOption().getText();
-}
-
-public String getSelectedID_RO6016BabyBirthEventDropDown(){
-return new Select (RO6016BabyBirthEventDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
 public void click_RO6016SDLLabel(){
@@ -1924,63 +1958,54 @@ RO6016SDLLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_RO6016SDLDropDown(String attributeName, String expectedValue){
-if(RO6016SDLDropDown.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_RO6016SDLList(String attributeName, String expectedValue){
+if(RO6016SDLList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_RO6016SDLDropDown(){
-if (getElement_RO6016SDLDropDown() == null) {
+public WebElement verifyPresent_RO6016SDLList(){
+if (getElement_RO6016SDLList() == null) {
 if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO6016SDLDropDown");
+ObjectRepository.updateRepository(this.PAGE, "RO6016SDLList");
 PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO6016SDLDropDown()==null) return null;
+if (getElement_RO6016SDLList()==null) return null;
 }
-RO6016SDLDropDown.isDisplayed();
-return RO6016SDLDropDown;
+RO6016SDLList.isDisplayed();
+return RO6016SDLList;
 }
 
-public WebElement verifyEnabled_RO6016SDLDropDown() throws Exception {
+public WebElement verifyEnabled_RO6016SDLList() throws Exception {
 try{
-RO6016SDLDropDown.isDisplayed();
+RO6016SDLList.isDisplayed();
 Thread.sleep(Properties.waitLong);
-if(!RO6016SDLDropDown.isEnabled()) {
-throw new Exception("RO6016SDLDropDown is not Enabled");
+if(!RO6016SDLList.isEnabled()) {
+throw new Exception("RO6016SDLList is not Enabled");
 }
-return RO6016SDLDropDown;
+return RO6016SDLList;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_RO6016SDLDropDown(){
+public WebElement getElement_RO6016SDLList(){
 try{
-return waitForObject(this.PAGE, "RO6016SDLDropDown");
+return waitForObject(this.PAGE, "RO6016SDLList");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_RO6016SDLDropDown(String inputdata){
+public void select_RO6016SDLList(String inputdata){
 if(inputdata.trim().length()==0)return;
-new Select (RO6016SDLDropDown).selectByVisibleText(inputdata);
+List<WebElement> options = RO6016SDLList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void deSelect_RO6016SDLDropDown(String inputdata){
-new Select (RO6016SDLDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getSelectedText_RO6016SDLDropDown(){
-return new Select (RO6016SDLDropDown).getFirstSelectedOption().getText();
-}
-
-public String getSelectedID_RO6016SDLDropDown(){
-return new Select (RO6016SDLDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
 public void click_RO6016SchoolLabel(){
@@ -2063,63 +2088,54 @@ RO6016SchoolLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_RO6016SchoolDropDown(String attributeName, String expectedValue){
-if(RO6016SchoolDropDown.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_RO6016SchoolList(String attributeName, String expectedValue){
+if(RO6016SchoolList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_RO6016SchoolDropDown(){
-if (getElement_RO6016SchoolDropDown() == null) {
+public WebElement verifyPresent_RO6016SchoolList(){
+if (getElement_RO6016SchoolList() == null) {
 if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO6016SchoolDropDown");
+ObjectRepository.updateRepository(this.PAGE, "RO6016SchoolList");
 PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO6016SchoolDropDown()==null) return null;
+if (getElement_RO6016SchoolList()==null) return null;
 }
-RO6016SchoolDropDown.isDisplayed();
-return RO6016SchoolDropDown;
+RO6016SchoolList.isDisplayed();
+return RO6016SchoolList;
 }
 
-public WebElement verifyEnabled_RO6016SchoolDropDown() throws Exception {
+public WebElement verifyEnabled_RO6016SchoolList() throws Exception {
 try{
-RO6016SchoolDropDown.isDisplayed();
+RO6016SchoolList.isDisplayed();
 Thread.sleep(Properties.waitLong);
-if(!RO6016SchoolDropDown.isEnabled()) {
-throw new Exception("RO6016SchoolDropDown is not Enabled");
+if(!RO6016SchoolList.isEnabled()) {
+throw new Exception("RO6016SchoolList is not Enabled");
 }
-return RO6016SchoolDropDown;
+return RO6016SchoolList;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_RO6016SchoolDropDown(){
+public WebElement getElement_RO6016SchoolList(){
 try{
-return waitForObject(this.PAGE, "RO6016SchoolDropDown");
+return waitForObject(this.PAGE, "RO6016SchoolList");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_RO6016SchoolDropDown(String inputdata){
+public void select_RO6016SchoolList(String inputdata){
 if(inputdata.trim().length()==0)return;
-new Select (RO6016SchoolDropDown).selectByVisibleText(inputdata);
+List<WebElement> options = RO6016SchoolList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void deSelect_RO6016SchoolDropDown(String inputdata){
-new Select (RO6016SchoolDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getSelectedText_RO6016SchoolDropDown(){
-return new Select (RO6016SchoolDropDown).getFirstSelectedOption().getText();
-}
-
-public String getSelectedID_RO6016SchoolDropDown(){
-return new Select (RO6016SchoolDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
 public void click_RO6016SchoolYearLabel(){
@@ -2202,63 +2218,54 @@ RO6016SchoolYearLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_RO6016SchoolYearDropDown(String attributeName, String expectedValue){
-if(RO6016SchoolYearDropDown.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_RO6016SchoolYearList(String attributeName, String expectedValue){
+if(RO6016SchoolYearList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_RO6016SchoolYearDropDown(){
-if (getElement_RO6016SchoolYearDropDown() == null) {
+public WebElement verifyPresent_RO6016SchoolYearList(){
+if (getElement_RO6016SchoolYearList() == null) {
 if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO6016SchoolYearDropDown");
+ObjectRepository.updateRepository(this.PAGE, "RO6016SchoolYearList");
 PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO6016SchoolYearDropDown()==null) return null;
+if (getElement_RO6016SchoolYearList()==null) return null;
 }
-RO6016SchoolYearDropDown.isDisplayed();
-return RO6016SchoolYearDropDown;
+RO6016SchoolYearList.isDisplayed();
+return RO6016SchoolYearList;
 }
 
-public WebElement verifyEnabled_RO6016SchoolYearDropDown() throws Exception {
+public WebElement verifyEnabled_RO6016SchoolYearList() throws Exception {
 try{
-RO6016SchoolYearDropDown.isDisplayed();
+RO6016SchoolYearList.isDisplayed();
 Thread.sleep(Properties.waitLong);
-if(!RO6016SchoolYearDropDown.isEnabled()) {
-throw new Exception("RO6016SchoolYearDropDown is not Enabled");
+if(!RO6016SchoolYearList.isEnabled()) {
+throw new Exception("RO6016SchoolYearList is not Enabled");
 }
-return RO6016SchoolYearDropDown;
+return RO6016SchoolYearList;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_RO6016SchoolYearDropDown(){
+public WebElement getElement_RO6016SchoolYearList(){
 try{
-return waitForObject(this.PAGE, "RO6016SchoolYearDropDown");
+return waitForObject(this.PAGE, "RO6016SchoolYearList");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_RO6016SchoolYearDropDown(String inputdata){
+public void select_RO6016SchoolYearList(String inputdata){
 if(inputdata.trim().length()==0)return;
-new Select (RO6016SchoolYearDropDown).selectByVisibleText(inputdata);
+List<WebElement> options = RO6016SchoolYearList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void deSelect_RO6016SchoolYearDropDown(String inputdata){
-new Select (RO6016SchoolYearDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getSelectedText_RO6016SchoolYearDropDown(){
-return new Select (RO6016SchoolYearDropDown).getFirstSelectedOption().getText();
-}
-
-public String getSelectedID_RO6016SchoolYearDropDown(){
-return new Select (RO6016SchoolYearDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
 public void click_RO6016GradeLabel(){
@@ -2341,63 +2348,54 @@ RO6016GradeLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_RO6016GradeDropDown(String attributeName, String expectedValue){
-if(RO6016GradeDropDown.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_RO6016GradeList(String attributeName, String expectedValue){
+if(RO6016GradeList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_RO6016GradeDropDown(){
-if (getElement_RO6016GradeDropDown() == null) {
+public WebElement verifyPresent_RO6016GradeList(){
+if (getElement_RO6016GradeList() == null) {
 if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO6016GradeDropDown");
+ObjectRepository.updateRepository(this.PAGE, "RO6016GradeList");
 PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO6016GradeDropDown()==null) return null;
+if (getElement_RO6016GradeList()==null) return null;
 }
-RO6016GradeDropDown.isDisplayed();
-return RO6016GradeDropDown;
+RO6016GradeList.isDisplayed();
+return RO6016GradeList;
 }
 
-public WebElement verifyEnabled_RO6016GradeDropDown() throws Exception {
+public WebElement verifyEnabled_RO6016GradeList() throws Exception {
 try{
-RO6016GradeDropDown.isDisplayed();
+RO6016GradeList.isDisplayed();
 Thread.sleep(Properties.waitLong);
-if(!RO6016GradeDropDown.isEnabled()) {
-throw new Exception("RO6016GradeDropDown is not Enabled");
+if(!RO6016GradeList.isEnabled()) {
+throw new Exception("RO6016GradeList is not Enabled");
 }
-return RO6016GradeDropDown;
+return RO6016GradeList;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_RO6016GradeDropDown(){
+public WebElement getElement_RO6016GradeList(){
 try{
-return waitForObject(this.PAGE, "RO6016GradeDropDown");
+return waitForObject(this.PAGE, "RO6016GradeList");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_RO6016GradeDropDown(String inputdata){
+public void select_RO6016GradeList(String inputdata){
 if(inputdata.trim().length()==0)return;
-new Select (RO6016GradeDropDown).selectByVisibleText(inputdata);
+List<WebElement> options = RO6016GradeList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void deSelect_RO6016GradeDropDown(String inputdata){
-new Select (RO6016GradeDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getSelectedText_RO6016GradeDropDown(){
-return new Select (RO6016GradeDropDown).getFirstSelectedOption().getText();
-}
-
-public String getSelectedID_RO6016GradeDropDown(){
-return new Select (RO6016GradeDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
 public void fill_RO6016AvailableGenderTextBox(String expectedValue, long millis) throws Exception {
@@ -2861,63 +2859,54 @@ RO6016HCNLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_RO6016HCNDropDown(String attributeName, String expectedValue){
-if(RO6016HCNDropDown.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_RO6016HCNList(String attributeName, String expectedValue){
+if(RO6016HCNList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_RO6016HCNDropDown(){
-if (getElement_RO6016HCNDropDown() == null) {
+public WebElement verifyPresent_RO6016HCNList(){
+if (getElement_RO6016HCNList() == null) {
 if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO6016HCNDropDown");
+ObjectRepository.updateRepository(this.PAGE, "RO6016HCNList");
 PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO6016HCNDropDown()==null) return null;
+if (getElement_RO6016HCNList()==null) return null;
 }
-RO6016HCNDropDown.isDisplayed();
-return RO6016HCNDropDown;
+RO6016HCNList.isDisplayed();
+return RO6016HCNList;
 }
 
-public WebElement verifyEnabled_RO6016HCNDropDown() throws Exception {
+public WebElement verifyEnabled_RO6016HCNList() throws Exception {
 try{
-RO6016HCNDropDown.isDisplayed();
+RO6016HCNList.isDisplayed();
 Thread.sleep(Properties.waitLong);
-if(!RO6016HCNDropDown.isEnabled()) {
-throw new Exception("RO6016HCNDropDown is not Enabled");
+if(!RO6016HCNList.isEnabled()) {
+throw new Exception("RO6016HCNList is not Enabled");
 }
-return RO6016HCNDropDown;
+return RO6016HCNList;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_RO6016HCNDropDown(){
+public WebElement getElement_RO6016HCNList(){
 try{
-return waitForObject(this.PAGE, "RO6016HCNDropDown");
+return waitForObject(this.PAGE, "RO6016HCNList");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_RO6016HCNDropDown(String inputdata){
+public void select_RO6016HCNList(String inputdata){
 if(inputdata.trim().length()==0)return;
-new Select (RO6016HCNDropDown).selectByVisibleText(inputdata);
+List<WebElement> options = RO6016HCNList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void deSelect_RO6016HCNDropDown(String inputdata){
-new Select (RO6016HCNDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getSelectedText_RO6016HCNDropDown(){
-return new Select (RO6016HCNDropDown).getFirstSelectedOption().getText();
-}
-
-public String getSelectedID_RO6016HCNDropDown(){
-return new Select (RO6016HCNDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
 public void click_RO6016StudentIDLabel(){
@@ -3000,63 +2989,1058 @@ RO6016StudentIDLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_RO6016StudentIDDropDown(String attributeName, String expectedValue){
-if(RO6016StudentIDDropDown.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_RO6016StudentIDList(String attributeName, String expectedValue){
+if(RO6016StudentIDList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_RO6016StudentIDDropDown(){
-if (getElement_RO6016StudentIDDropDown() == null) {
+public WebElement verifyPresent_RO6016StudentIDList(){
+if (getElement_RO6016StudentIDList() == null) {
 if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO6016StudentIDDropDown");
+ObjectRepository.updateRepository(this.PAGE, "RO6016StudentIDList");
 PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO6016StudentIDDropDown()==null) return null;
+if (getElement_RO6016StudentIDList()==null) return null;
 }
-RO6016StudentIDDropDown.isDisplayed();
-return RO6016StudentIDDropDown;
+RO6016StudentIDList.isDisplayed();
+return RO6016StudentIDList;
 }
 
-public WebElement verifyEnabled_RO6016StudentIDDropDown() throws Exception {
+public WebElement verifyEnabled_RO6016StudentIDList() throws Exception {
 try{
-RO6016StudentIDDropDown.isDisplayed();
+RO6016StudentIDList.isDisplayed();
 Thread.sleep(Properties.waitLong);
-if(!RO6016StudentIDDropDown.isEnabled()) {
-throw new Exception("RO6016StudentIDDropDown is not Enabled");
+if(!RO6016StudentIDList.isEnabled()) {
+throw new Exception("RO6016StudentIDList is not Enabled");
 }
-return RO6016StudentIDDropDown;
+return RO6016StudentIDList;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_RO6016StudentIDDropDown(){
+public WebElement getElement_RO6016StudentIDList(){
 try{
-return waitForObject(this.PAGE, "RO6016StudentIDDropDown");
+return waitForObject(this.PAGE, "RO6016StudentIDList");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_RO6016StudentIDDropDown(String inputdata){
+public void select_RO6016StudentIDList(String inputdata){
 if(inputdata.trim().length()==0)return;
-new Select (RO6016StudentIDDropDown).selectByVisibleText(inputdata);
+List<WebElement> options = RO6016StudentIDList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public void deSelect_RO6016StudentIDDropDown(String inputdata){
-new Select (RO6016StudentIDDropDown).deselectByVisibleText(inputdata);
+public void click_RO6016BLink(){
+RO6016BLink.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public String getSelectedText_RO6016StudentIDDropDown(){
-return new Select (RO6016StudentIDDropDown).getFirstSelectedOption().getText();
+public void click_RO6016BLink_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6016BLink).click(RO6016BLink).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public String getSelectedID_RO6016StudentIDDropDown(){
-return new Select (RO6016StudentIDDropDown).getFirstSelectedOption().getAttribute("value");
+public void click_RO6016BLink_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO6016BLink);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO6016BLink(){
+return RO6016BLink.getText();
+}
+
+public void assertText_RO6016BLink(String expectedValue){
+Assert.assertEquals(expectedValue, RO6016BLink.getText());
+}
+
+public boolean verifyText_RO6016BLink(String expectedValue){
+if(RO6016BLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO6016BLink(String attributeName, String expectedValue){
+if(RO6016BLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BLink(){
+if (getElement_RO6016BLink() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BLink()==null) return null;
+}
+RO6016BLink.isDisplayed();
+return RO6016BLink;
+}
+
+public WebElement verifyEnabled_RO6016BLink() throws Exception {
+try{
+RO6016BLink.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BLink.isEnabled()) {
+throw new Exception("RO6016BLink is not Enabled");
+}
+return RO6016BLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BLink(){
+try{
+return waitForObject(this.PAGE, "RO6016BLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO6016BLink(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6016BLink).perform();
+RO6016BLink.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO6016BExcelRadioButton(String attributeName, String expectedValue){
+if(RO6016BExcelRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BExcelRadioButton(){
+if (getElement_RO6016BExcelRadioButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BExcelRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BExcelRadioButton()==null) return null;
+}
+RO6016BExcelRadioButton.isDisplayed();
+return RO6016BExcelRadioButton;
+}
+
+public WebElement verifyEnabled_RO6016BExcelRadioButton() throws Exception {
+try{
+RO6016BExcelRadioButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BExcelRadioButton.isEnabled()) {
+throw new Exception("RO6016BExcelRadioButton is not Enabled");
+}
+return RO6016BExcelRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BExcelRadioButton(){
+try{
+return waitForObject(this.PAGE, "RO6016BExcelRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO6016BExcelRadioButton(){
+if(!RO6016BExcelRadioButton.isSelected()){
+RO6016BExcelRadioButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_RO6016BExcelRadioButton(){
+return RO6016BExcelRadioButton.isSelected();
+}
+
+public boolean verifyAttribute_RO6016BExcelDataRadioButton(String attributeName, String expectedValue){
+if(RO6016BExcelDataRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BExcelDataRadioButton(){
+if (getElement_RO6016BExcelDataRadioButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BExcelDataRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BExcelDataRadioButton()==null) return null;
+}
+RO6016BExcelDataRadioButton.isDisplayed();
+return RO6016BExcelDataRadioButton;
+}
+
+public WebElement verifyEnabled_RO6016BExcelDataRadioButton() throws Exception {
+try{
+RO6016BExcelDataRadioButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BExcelDataRadioButton.isEnabled()) {
+throw new Exception("RO6016BExcelDataRadioButton is not Enabled");
+}
+return RO6016BExcelDataRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BExcelDataRadioButton(){
+try{
+return waitForObject(this.PAGE, "RO6016BExcelDataRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO6016BExcelDataRadioButton(){
+if(!RO6016BExcelDataRadioButton.isSelected()){
+RO6016BExcelDataRadioButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_RO6016BExcelDataRadioButton(){
+return RO6016BExcelDataRadioButton.isSelected();
+}
+
+public boolean verifyAttribute_RO6016BWordRadioButton(String attributeName, String expectedValue){
+if(RO6016BWordRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BWordRadioButton(){
+if (getElement_RO6016BWordRadioButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BWordRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BWordRadioButton()==null) return null;
+}
+RO6016BWordRadioButton.isDisplayed();
+return RO6016BWordRadioButton;
+}
+
+public WebElement verifyEnabled_RO6016BWordRadioButton() throws Exception {
+try{
+RO6016BWordRadioButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BWordRadioButton.isEnabled()) {
+throw new Exception("RO6016BWordRadioButton is not Enabled");
+}
+return RO6016BWordRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BWordRadioButton(){
+try{
+return waitForObject(this.PAGE, "RO6016BWordRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO6016BWordRadioButton(){
+if(!RO6016BWordRadioButton.isSelected()){
+RO6016BWordRadioButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_RO6016BWordRadioButton(){
+return RO6016BWordRadioButton.isSelected();
+}
+
+public void click_RO6016BSchoolLabel(){
+RO6016BSchoolLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BSchoolLabel_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6016BSchoolLabel).click(RO6016BSchoolLabel).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BSchoolLabel_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO6016BSchoolLabel);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO6016BSchoolLabel(){
+return RO6016BSchoolLabel.getText();
+}
+
+public void assertText_RO6016BSchoolLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO6016BSchoolLabel.getText());
+}
+
+public boolean verifyText_RO6016BSchoolLabel(String expectedValue){
+if(RO6016BSchoolLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO6016BSchoolLabel(String attributeName, String expectedValue){
+if(RO6016BSchoolLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BSchoolLabel(){
+if (getElement_RO6016BSchoolLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BSchoolLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BSchoolLabel()==null) return null;
+}
+RO6016BSchoolLabel.isDisplayed();
+return RO6016BSchoolLabel;
+}
+
+public WebElement verifyEnabled_RO6016BSchoolLabel() throws Exception {
+try{
+RO6016BSchoolLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BSchoolLabel.isEnabled()) {
+throw new Exception("RO6016BSchoolLabel is not Enabled");
+}
+return RO6016BSchoolLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BSchoolLabel(){
+try{
+return waitForObject(this.PAGE, "RO6016BSchoolLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO6016BSchoolLabel(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6016BSchoolLabel).perform();
+RO6016BSchoolLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO6016BSchoolList(String attributeName, String expectedValue){
+if(RO6016BSchoolList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BSchoolList(){
+if (getElement_RO6016BSchoolList() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BSchoolList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BSchoolList()==null) return null;
+}
+RO6016BSchoolList.isDisplayed();
+return RO6016BSchoolList;
+}
+
+public WebElement verifyEnabled_RO6016BSchoolList() throws Exception {
+try{
+RO6016BSchoolList.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BSchoolList.isEnabled()) {
+throw new Exception("RO6016BSchoolList is not Enabled");
+}
+return RO6016BSchoolList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BSchoolList(){
+try{
+return waitForObject(this.PAGE, "RO6016BSchoolList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO6016BSchoolList(String inputdata){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO6016BSchoolList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BSchoolYearLabel(){
+RO6016BSchoolYearLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BSchoolYearLabel_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6016BSchoolYearLabel).click(RO6016BSchoolYearLabel).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BSchoolYearLabel_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO6016BSchoolYearLabel);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO6016BSchoolYearLabel(){
+return RO6016BSchoolYearLabel.getText();
+}
+
+public void assertText_RO6016BSchoolYearLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO6016BSchoolYearLabel.getText());
+}
+
+public boolean verifyText_RO6016BSchoolYearLabel(String expectedValue){
+if(RO6016BSchoolYearLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO6016BSchoolYearLabel(String attributeName, String expectedValue){
+if(RO6016BSchoolYearLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BSchoolYearLabel(){
+if (getElement_RO6016BSchoolYearLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BSchoolYearLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BSchoolYearLabel()==null) return null;
+}
+RO6016BSchoolYearLabel.isDisplayed();
+return RO6016BSchoolYearLabel;
+}
+
+public WebElement verifyEnabled_RO6016BSchoolYearLabel() throws Exception {
+try{
+RO6016BSchoolYearLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BSchoolYearLabel.isEnabled()) {
+throw new Exception("RO6016BSchoolYearLabel is not Enabled");
+}
+return RO6016BSchoolYearLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BSchoolYearLabel(){
+try{
+return waitForObject(this.PAGE, "RO6016BSchoolYearLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO6016BSchoolYearLabel(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6016BSchoolYearLabel).perform();
+RO6016BSchoolYearLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO6016BSchoolYearList(String attributeName, String expectedValue){
+if(RO6016BSchoolYearList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BSchoolYearList(){
+if (getElement_RO6016BSchoolYearList() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BSchoolYearList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BSchoolYearList()==null) return null;
+}
+RO6016BSchoolYearList.isDisplayed();
+return RO6016BSchoolYearList;
+}
+
+public WebElement verifyEnabled_RO6016BSchoolYearList() throws Exception {
+try{
+RO6016BSchoolYearList.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BSchoolYearList.isEnabled()) {
+throw new Exception("RO6016BSchoolYearList is not Enabled");
+}
+return RO6016BSchoolYearList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BSchoolYearList(){
+try{
+return waitForObject(this.PAGE, "RO6016BSchoolYearList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO6016BSchoolYearList(String inputdata){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO6016BSchoolYearList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BGradeLabel(){
+RO6016BGradeLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BGradeLabel_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6016BGradeLabel).click(RO6016BGradeLabel).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BGradeLabel_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO6016BGradeLabel);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO6016BGradeLabel(){
+return RO6016BGradeLabel.getText();
+}
+
+public void assertText_RO6016BGradeLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO6016BGradeLabel.getText());
+}
+
+public boolean verifyText_RO6016BGradeLabel(String expectedValue){
+if(RO6016BGradeLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO6016BGradeLabel(String attributeName, String expectedValue){
+if(RO6016BGradeLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BGradeLabel(){
+if (getElement_RO6016BGradeLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BGradeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BGradeLabel()==null) return null;
+}
+RO6016BGradeLabel.isDisplayed();
+return RO6016BGradeLabel;
+}
+
+public WebElement verifyEnabled_RO6016BGradeLabel() throws Exception {
+try{
+RO6016BGradeLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BGradeLabel.isEnabled()) {
+throw new Exception("RO6016BGradeLabel is not Enabled");
+}
+return RO6016BGradeLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BGradeLabel(){
+try{
+return waitForObject(this.PAGE, "RO6016BGradeLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO6016BGradeLabel(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6016BGradeLabel).perform();
+RO6016BGradeLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO6016BGradeList(String attributeName, String expectedValue){
+if(RO6016BGradeList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BGradeList(){
+if (getElement_RO6016BGradeList() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BGradeList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BGradeList()==null) return null;
+}
+RO6016BGradeList.isDisplayed();
+return RO6016BGradeList;
+}
+
+public WebElement verifyEnabled_RO6016BGradeList() throws Exception {
+try{
+RO6016BGradeList.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BGradeList.isEnabled()) {
+throw new Exception("RO6016BGradeList is not Enabled");
+}
+return RO6016BGradeList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BGradeList(){
+try{
+return waitForObject(this.PAGE, "RO6016BGradeList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO6016BGradeList(String inputdata){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO6016BGradeList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_RO6016BAvailableGenderTextBox(String expectedValue, long millis) throws Exception {
+RO6016BAvailableGenderTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO6016BAvailableGenderTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO6016BAvailableGenderTextBox(){
+RO6016BAvailableGenderTextBox.clear();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BAvailableGenderTextBox(){
+RO6016BAvailableGenderTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO6016BAvailableGenderTextBox(){
+return RO6016BAvailableGenderTextBox.getAttribute("value");
+}
+
+public void assertText_RO6016BAvailableGenderTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO6016BAvailableGenderTextBox.getText());
+}
+
+public boolean verifyText_RO6016BAvailableGenderTextBox(String expectedValue){
+if(RO6016BAvailableGenderTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO6016BAvailableGenderTextBox(String attributeName, String expectedValue){
+if(RO6016BAvailableGenderTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BAvailableGenderTextBox(){
+if (getElement_RO6016BAvailableGenderTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BAvailableGenderTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BAvailableGenderTextBox()==null) return null;
+}
+RO6016BAvailableGenderTextBox.isDisplayed();
+return RO6016BAvailableGenderTextBox;
+}
+
+public WebElement verifyEnabled_RO6016BAvailableGenderTextBox() throws Exception {
+try{
+RO6016BAvailableGenderTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BAvailableGenderTextBox.isEnabled()) {
+throw new Exception("RO6016BAvailableGenderTextBox is not Enabled");
+}
+return RO6016BAvailableGenderTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BAvailableGenderTextBox(){
+try{
+return waitForObject(this.PAGE, "RO6016BAvailableGenderTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO6016BAvailableGenderTextBox(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6016BAvailableGenderTextBox).perform();
+RO6016BAvailableGenderTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_RO6016BSelectedGenderTextBox(String expectedValue, long millis) throws Exception {
+RO6016BSelectedGenderTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO6016BSelectedGenderTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO6016BSelectedGenderTextBox(){
+RO6016BSelectedGenderTextBox.clear();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BSelectedGenderTextBox(){
+RO6016BSelectedGenderTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO6016BSelectedGenderTextBox(){
+return RO6016BSelectedGenderTextBox.getAttribute("value");
+}
+
+public void assertText_RO6016BSelectedGenderTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO6016BSelectedGenderTextBox.getText());
+}
+
+public boolean verifyText_RO6016BSelectedGenderTextBox(String expectedValue){
+if(RO6016BSelectedGenderTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO6016BSelectedGenderTextBox(String attributeName, String expectedValue){
+if(RO6016BSelectedGenderTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BSelectedGenderTextBox(){
+if (getElement_RO6016BSelectedGenderTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BSelectedGenderTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BSelectedGenderTextBox()==null) return null;
+}
+RO6016BSelectedGenderTextBox.isDisplayed();
+return RO6016BSelectedGenderTextBox;
+}
+
+public WebElement verifyEnabled_RO6016BSelectedGenderTextBox() throws Exception {
+try{
+RO6016BSelectedGenderTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BSelectedGenderTextBox.isEnabled()) {
+throw new Exception("RO6016BSelectedGenderTextBox is not Enabled");
+}
+return RO6016BSelectedGenderTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BSelectedGenderTextBox(){
+try{
+return waitForObject(this.PAGE, "RO6016BSelectedGenderTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO6016BSelectedGenderTextBox(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6016BSelectedGenderTextBox).perform();
+RO6016BSelectedGenderTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BSelectAllGenderButton(){
+RO6016BSelectAllGenderButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BSelectAllGenderButton_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6016BSelectAllGenderButton).click(RO6016BSelectAllGenderButton).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BSelectAllGenderButton_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO6016BSelectAllGenderButton);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO6016BSelectAllGenderButton(String attributeName, String expectedValue){
+if(RO6016BSelectAllGenderButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BSelectAllGenderButton(){
+if (getElement_RO6016BSelectAllGenderButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BSelectAllGenderButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BSelectAllGenderButton()==null) return null;
+}
+RO6016BSelectAllGenderButton.isDisplayed();
+return RO6016BSelectAllGenderButton;
+}
+
+public WebElement verifyEnabled_RO6016BSelectAllGenderButton() throws Exception {
+try{
+RO6016BSelectAllGenderButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BSelectAllGenderButton.isEnabled()) {
+throw new Exception("RO6016BSelectAllGenderButton is not Enabled");
+}
+return RO6016BSelectAllGenderButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BSelectAllGenderButton(){
+try{
+return waitForObject(this.PAGE, "RO6016BSelectAllGenderButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void fill_RO6016BDOBFromTextBox(String expectedValue, long millis) throws Exception {
+RO6016BDOBFromTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO6016BDOBFromTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO6016BDOBFromTextBox(){
+RO6016BDOBFromTextBox.clear();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BDOBFromTextBox(){
+RO6016BDOBFromTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO6016BDOBFromTextBox(){
+return RO6016BDOBFromTextBox.getAttribute("value");
+}
+
+public void assertText_RO6016BDOBFromTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO6016BDOBFromTextBox.getText());
+}
+
+public boolean verifyText_RO6016BDOBFromTextBox(String expectedValue){
+if(RO6016BDOBFromTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO6016BDOBFromTextBox(String attributeName, String expectedValue){
+if(RO6016BDOBFromTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BDOBFromTextBox(){
+if (getElement_RO6016BDOBFromTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BDOBFromTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BDOBFromTextBox()==null) return null;
+}
+RO6016BDOBFromTextBox.isDisplayed();
+return RO6016BDOBFromTextBox;
+}
+
+public WebElement verifyEnabled_RO6016BDOBFromTextBox() throws Exception {
+try{
+RO6016BDOBFromTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BDOBFromTextBox.isEnabled()) {
+throw new Exception("RO6016BDOBFromTextBox is not Enabled");
+}
+return RO6016BDOBFromTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BDOBFromTextBox(){
+try{
+return waitForObject(this.PAGE, "RO6016BDOBFromTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO6016BDOBFromTextBox(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6016BDOBFromTextBox).perform();
+RO6016BDOBFromTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_RO6016BDOBToTextBox(String expectedValue, long millis) throws Exception {
+RO6016BDOBToTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO6016BDOBToTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO6016BDOBToTextBox(){
+RO6016BDOBToTextBox.clear();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6016BDOBToTextBox(){
+RO6016BDOBToTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO6016BDOBToTextBox(){
+return RO6016BDOBToTextBox.getAttribute("value");
+}
+
+public void assertText_RO6016BDOBToTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO6016BDOBToTextBox.getText());
+}
+
+public boolean verifyText_RO6016BDOBToTextBox(String expectedValue){
+if(RO6016BDOBToTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO6016BDOBToTextBox(String attributeName, String expectedValue){
+if(RO6016BDOBToTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6016BDOBToTextBox(){
+if (getElement_RO6016BDOBToTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO6016BDOBToTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO6016BDOBToTextBox()==null) return null;
+}
+RO6016BDOBToTextBox.isDisplayed();
+return RO6016BDOBToTextBox;
+}
+
+public WebElement verifyEnabled_RO6016BDOBToTextBox() throws Exception {
+try{
+RO6016BDOBToTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO6016BDOBToTextBox.isEnabled()) {
+throw new Exception("RO6016BDOBToTextBox is not Enabled");
+}
+return RO6016BDOBToTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6016BDOBToTextBox(){
+try{
+return waitForObject(this.PAGE, "RO6016BDOBToTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO6016BDOBToTextBox(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6016BDOBToTextBox).perform();
+RO6016BDOBToTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
 String action = "";
@@ -3181,8 +4165,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_Reports [RO10229GroupbyDropDown]";
-if (verifyPresent_RO10229GroupbyDropDown() == null) {
+action = "IMM_Reports [RO10229GroupbyList]";
+if (verifyPresent_RO10229GroupbyList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -3199,8 +4183,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_Reports [RO6016BabyBirthEventDropDown]";
-if (verifyPresent_RO6016BabyBirthEventDropDown() == null) {
+action = "IMM_Reports [RO6016BabyBirthEventList]";
+if (verifyPresent_RO6016BabyBirthEventList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -3211,8 +4195,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_Reports [RO6016SDLDropDown]";
-if (verifyPresent_RO6016SDLDropDown() == null) {
+action = "IMM_Reports [RO6016SDLList]";
+if (verifyPresent_RO6016SDLList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -3223,8 +4207,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_Reports [RO6016SchoolDropDown]";
-if (verifyPresent_RO6016SchoolDropDown() == null) {
+action = "IMM_Reports [RO6016SchoolList]";
+if (verifyPresent_RO6016SchoolList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -3235,8 +4219,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_Reports [RO6016SchoolYearDropDown]";
-if (verifyPresent_RO6016SchoolYearDropDown() == null) {
+action = "IMM_Reports [RO6016SchoolYearList]";
+if (verifyPresent_RO6016SchoolYearList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -3247,8 +4231,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_Reports [RO6016GradeDropDown]";
-if (verifyPresent_RO6016GradeDropDown() == null) {
+action = "IMM_Reports [RO6016GradeList]";
+if (verifyPresent_RO6016GradeList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -3289,8 +4273,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_Reports [RO6016HCNDropDown]";
-if (verifyPresent_RO6016HCNDropDown() == null) {
+action = "IMM_Reports [RO6016HCNList]";
+if (verifyPresent_RO6016HCNList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -3301,8 +4285,98 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_Reports [RO6016StudentIDDropDown]";
-if (verifyPresent_RO6016StudentIDDropDown() == null) {
+action = "IMM_Reports [RO6016StudentIDList]";
+if (verifyPresent_RO6016StudentIDList() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BLink]";
+if (verifyPresent_RO6016BLink() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BExcelRadioButton]";
+if (verifyPresent_RO6016BExcelRadioButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BExcelDataRadioButton]";
+if (verifyPresent_RO6016BExcelDataRadioButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BWordRadioButton]";
+if (verifyPresent_RO6016BWordRadioButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BSchoolLabel]";
+if (verifyPresent_RO6016BSchoolLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BSchoolList]";
+if (verifyPresent_RO6016BSchoolList() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BSchoolYearLabel]";
+if (verifyPresent_RO6016BSchoolYearLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BSchoolYearList]";
+if (verifyPresent_RO6016BSchoolYearList() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BGradeLabel]";
+if (verifyPresent_RO6016BGradeLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BGradeList]";
+if (verifyPresent_RO6016BGradeList() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BAvailableGenderTextBox]";
+if (verifyPresent_RO6016BAvailableGenderTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BSelectedGenderTextBox]";
+if (verifyPresent_RO6016BSelectedGenderTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BSelectAllGenderButton]";
+if (verifyPresent_RO6016BSelectAllGenderButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BDOBFromTextBox]";
+if (verifyPresent_RO6016BDOBFromTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6016BDOBToTextBox]";
+if (verifyPresent_RO6016BDOBToTextBox() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
