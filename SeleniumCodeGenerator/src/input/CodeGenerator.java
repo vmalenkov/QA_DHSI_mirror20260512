@@ -9,11 +9,11 @@ public class CodeGenerator {
 	
 	//change name of the page for which you want to generate code	
 	//public static String pageName = "Panorama.IMM_QuickEntryPage";
-	private static String targetPageName = "Panorama.SecurityWebPortalPage";
+	private static String targetPageName = "Panorama.IMM_Reports";
 	
 	//Framework parameters
 	private static boolean doSourceFileUpdate = true;
-	private static String sourcePath = "C:\\eclipse\\eclipse-workspace\\TAF\\src\\pageObjects";
+	private static String sourcePath = "../TAF/src/pageObjects";
 	
 	//public static String module = "INV"; //"IMM"
 	public static String testDataFilePathINV = "./generatedCode/testData.xlsx";
