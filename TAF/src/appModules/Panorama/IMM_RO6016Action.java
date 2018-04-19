@@ -211,7 +211,7 @@ public class IMM_RO6016Action extends BaseAction{
 				    if(ro6016.verifyPresent_RO6016SchoolYearList()!= null) {
 				    	ro6016.click_RO6016SchoolYearLabel();
 				    	Thread.sleep(Properties.waitShort);
-				       	ro6016.select_RO6016BSchoolYearList(schoolYear);
+				       	ro6016.select_RO6016SchoolYearList(schoolYear);
 				        test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
@@ -232,7 +232,7 @@ public class IMM_RO6016Action extends BaseAction{
 				    if(ro6016.verifyPresent_RO6016GradeList()!= null) {
 				    	ro6016.click_RO6016GradeLabel();
 				    	Thread.sleep(Properties.waitShort);
-				       	ro6016.select_RO6016BGradeList(grade);
+				       	ro6016.select_RO6016GradeList(grade);
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
