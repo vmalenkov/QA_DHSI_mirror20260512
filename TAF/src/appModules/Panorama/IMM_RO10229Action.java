@@ -243,7 +243,7 @@ public class IMM_RO10229Action extends BaseAction{
 			    
 			    Thread.sleep(Properties.waitShort);
 			    action = "Verify Group by drop down";
-			    if(ro10229.verifyPresent_RO10229GroupbyDropDown()!= null) {
+			    if(ro10229.verifyPresent_RO10229GroupbyList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -252,18 +252,10 @@ public class IMM_RO10229Action extends BaseAction{
 			    if(!groupBy.equals(""))
 				  {
 				    action = "Select Group by value";
-				    if(ro10229.verifyPresent_RO10229GroupbyDropDown()!= null) {
+				    if(ro10229.verifyPresent_RO10229GroupbyList()!= null) {
 				    	ro10229.click_RO10229GroupbyLabel();
 				    	Thread.sleep(Properties.waitShort);
-				    	List<WebElement> options = ro10229.getElement_RO10229GroupbyDropDown().findElements(By.tagName("li"));
-				    	for (WebElement option : options)
-				    	{
-				    	    if (option.getText().equals(groupBy))
-				    	    {
-				    	        option.click(); 
-				    	        break;
-				    	    }
-				    	}
+				      	ro10229.select_RO10229GroupbyList(groupBy);
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");

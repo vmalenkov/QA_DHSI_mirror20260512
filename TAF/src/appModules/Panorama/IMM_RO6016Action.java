@@ -136,7 +136,7 @@ public class IMM_RO6016Action extends BaseAction{
 			  
 			  Thread.sleep(Properties.waitShort);
 			    action = "Verify Include Baby Birth Event Details drop down";
-			    if(ro6016.verifyPresent_RO6016BabyBirthEventDropDown()!= null) {
+			    if(ro6016.verifyPresent_RO6016BabyBirthEventList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -145,18 +145,10 @@ public class IMM_RO6016Action extends BaseAction{
 			    if(!babbyBirthDetails.equals(""))
 				  {
 				    action = "Select include baby birth event details value";
-				    if(ro6016.verifyPresent_RO6016BabyBirthEventDropDown()!= null) {
+				    if(ro6016.verifyPresent_RO6016BabyBirthEventList()!= null) {
 				    	ro6016.click_RO6016BabyBirthEventLabel();
 				    	Thread.sleep(Properties.waitShort);
-				    	List<WebElement> options = ro6016.getElement_RO6016BabyBirthEventDropDown().findElements(By.tagName("li"));
-				    	for (WebElement option : options)
-				    	{
-				    	    if (option.getText().equals(babbyBirthDetails))
-				    	    {
-				    	        option.click(); 
-				    	        break;
-				    	    }
-				    	}
+				       	ro6016.select_RO6016BabyBirthEventList(babbyBirthDetails);
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
@@ -165,7 +157,7 @@ public class IMM_RO6016Action extends BaseAction{
 			    
 			    Thread.sleep(Properties.waitLong);
 			    action = "Verify SDL drop down";
-			    if(ro6016.verifyPresent_RO6016SDLDropDown()!= null) {
+			    if(ro6016.verifyPresent_RO6016SDLList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -174,18 +166,10 @@ public class IMM_RO6016Action extends BaseAction{
 			    if(!SDL.equals(""))
 				  {
 				    action = "Select SDL value";
-				    if(ro6016.verifyPresent_RO6016SDLDropDown()!= null) {
+				    if(ro6016.verifyPresent_RO6016SDLList()!= null) {
 				    	ro6016.click_RO6016SDLLabel();
 				    	Thread.sleep(Properties.waitShort);
-				    	List<WebElement> options = ro6016.getElement_RO6016SDLDropDown().findElements(By.tagName("li"));
-				    	for (WebElement option : options)
-				    	{
-				    	    if (option.getText().equals(SDL))
-				    	    {
-				    	        option.click(); 
-				    	        break;
-				    	    }
-				    	}
+				       	ro6016.select_RO6016SDLList(SDL);
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
@@ -194,7 +178,7 @@ public class IMM_RO6016Action extends BaseAction{
 			    
 			    Thread.sleep(Properties.waitLong);
 			    action = "Verify school drop down";
-			    if(ro6016.verifyPresent_RO6016SchoolDropDown()!= null) {
+			    if(ro6016.verifyPresent_RO6016SchoolList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -203,18 +187,10 @@ public class IMM_RO6016Action extends BaseAction{
 			    if(!school.equals(""))
 				  {
 				    action = "Select school value";
-				    if(ro6016.verifyPresent_RO6016SchoolDropDown()!= null) {
+				    if(ro6016.verifyPresent_RO6016SchoolList()!= null) {
 				    	ro6016.click_RO6016SchoolLabel();
 				    	Thread.sleep(Properties.waitShort);
-				    	List<WebElement> options = ro6016.getElement_RO6016SchoolDropDown().findElements(By.tagName("li"));
-				    	for (WebElement option : options)
-				    	{
-				    	    if (option.getText().equals(school))
-				    	    {
-				    	        option.click(); 
-				    	        break;
-				    	    }
-				    	}
+				      	ro6016.select_RO6016SchoolList(school);
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
@@ -223,7 +199,7 @@ public class IMM_RO6016Action extends BaseAction{
 			    
 			    Thread.sleep(Properties.waitLong);
 			    action = "Verify school year drop down";
-			    if(ro6016.verifyPresent_RO6016SchoolYearDropDown()!= null) {
+			    if(ro6016.verifyPresent_RO6016SchoolYearList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -232,19 +208,11 @@ public class IMM_RO6016Action extends BaseAction{
 			    if(!schoolYear.equals(""))
 				  {
 				    action = "Select school year value";
-				    if(ro6016.verifyPresent_RO6016SchoolYearDropDown()!= null) {
+				    if(ro6016.verifyPresent_RO6016SchoolYearList()!= null) {
 				    	ro6016.click_RO6016SchoolYearLabel();
 				    	Thread.sleep(Properties.waitShort);
-				    	List<WebElement> options = ro6016.getElement_RO6016SchoolYearDropDown().findElements(By.tagName("li"));
-				    	for (WebElement option : options)
-				    	{
-				    	    if (option.getText().equals(schoolYear))
-				    	    {
-				    	        option.click(); 
-				    	        break;
-				    	    }
-				    	}
-					    test.pass(action + " - selected");
+				       	ro6016.select_RO6016BSchoolYearList(schoolYear);
+				        test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
 			        } 
@@ -252,7 +220,7 @@ public class IMM_RO6016Action extends BaseAction{
 			    
 			    Thread.sleep(Properties.waitLong);
 			    action = "Verify grade drop down";
-			    if(ro6016.verifyPresent_RO6016GradeDropDown()!= null) {
+			    if(ro6016.verifyPresent_RO6016GradeList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -261,18 +229,10 @@ public class IMM_RO6016Action extends BaseAction{
 			    if(!grade.equals(""))
 				  {
 				    action = "Select grade value";
-				    if(ro6016.verifyPresent_RO6016GradeDropDown()!= null) {
+				    if(ro6016.verifyPresent_RO6016GradeList()!= null) {
 				    	ro6016.click_RO6016GradeLabel();
 				    	Thread.sleep(Properties.waitShort);
-				    	List<WebElement> options = ro6016.getElement_RO6016GradeDropDown().findElements(By.tagName("li"));
-				    	for (WebElement option : options)
-				    	{
-				    	    if (option.getText().equals(grade))
-				    	    {
-				    	        option.click(); 
-				    	        break;
-				    	    }
-				    	}
+				       	ro6016.select_RO6016BGradeList(grade);
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
@@ -351,7 +311,7 @@ public class IMM_RO6016Action extends BaseAction{
 			    
 			    Thread.sleep(Properties.waitShort);
 			    action = "Verify HCN drop down";
-			    if(ro6016.verifyPresent_RO6016HCNDropDown()!= null) {
+			    if(ro6016.verifyPresent_RO6016HCNList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -360,18 +320,10 @@ public class IMM_RO6016Action extends BaseAction{
 			    if(!HCN.equals(""))
 				  {
 				    action = "Select HCN value";
-				    if(ro6016.verifyPresent_RO6016HCNDropDown()!= null) {
+				    if(ro6016.verifyPresent_RO6016HCNList()!= null) {
 				    	ro6016.click_RO6016HCNLabel();
 				    	Thread.sleep(Properties.waitShort);
-				    	List<WebElement> options = ro6016.getElement_RO6016HCNDropDown().findElements(By.tagName("li"));
-				    	for (WebElement option : options)
-				    	{
-				    	    if (option.getText().equals(HCN))
-				    	    {
-				    	        option.click(); 
-				    	        break;
-				    	    }
-				    	}
+				       	ro6016.select_RO6016HCNList(HCN);
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
@@ -380,7 +332,7 @@ public class IMM_RO6016Action extends BaseAction{
 			    
 			    Thread.sleep(Properties.waitLong);
 			    action = "Verify Student ID drop down";
-			    if(ro6016.verifyPresent_RO6016StudentIDDropDown()!= null) {
+			    if(ro6016.verifyPresent_RO6016StudentIDList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -389,18 +341,10 @@ public class IMM_RO6016Action extends BaseAction{
 			    if(!studentID.equals(""))
 				  {
 				    action = "Select Student ID value";
-				    if(ro6016.verifyPresent_RO6016StudentIDDropDown()!= null) {
+				    if(ro6016.verifyPresent_RO6016StudentIDList()!= null) {
 				    	ro6016.click_RO6016StudentIDLabel();
 				    	Thread.sleep(Properties.waitShort);
-				    	List<WebElement> options = ro6016.getElement_RO6016StudentIDDropDown().findElements(By.tagName("li"));
-				    	for (WebElement option : options)
-				    	{
-				    	    if (option.getText().equals(studentID))
-				    	    {
-				    	        option.click(); 
-				    	        break;
-				    	    }
-				    	}
+				       	ro6016.select_RO6016StudentIDList(studentID);
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
