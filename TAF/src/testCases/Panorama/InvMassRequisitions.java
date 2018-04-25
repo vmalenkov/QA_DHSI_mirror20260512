@@ -34,11 +34,11 @@ public class InvMassRequisitions extends BaseTestCase {
 			result = "Pass";
 
 			action = "Inventory Mass Requisitions Search [Navigate]";
-			appModules.Panorama.INVAction.NavigateMassReqSearch(driver, test);
+			appModules.Panorama.INVMassReqAction.NavigateMassReqSearch(driver, test);
 
 			// Click Search
 			action = "Inventory Mass Requisitions Search [Search]";
-			appModules.Panorama.INVAction.SearchMassReq(driver, test, "");
+			appModules.Panorama.INVMassReqAction.SearchMassReq(driver, test, "");
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
@@ -59,11 +59,11 @@ public class InvMassRequisitions extends BaseTestCase {
 			result = "Pass";
 
 			action = "Inventory Mass Requisitions Create [Navigate]";
-			appModules.Panorama.INVAction.NavigateMassReqMaintain(driver, test);
+			appModules.Panorama.INVMassReqAction.NavigateMassReqMaintain(driver, test);
 
 			// Verify Page
 			action = "Inventory Mass Requisitions Maintain [Verify Page]";
-			appModules.Panorama.INVAction.ValidateMaintainMassRequisitionPage(driver, test);
+			appModules.Panorama.INVMassReqAction.ValidateMaintainMassRequisitionPage(driver, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
