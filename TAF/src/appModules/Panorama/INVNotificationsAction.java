@@ -10,6 +10,7 @@ import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
 import appModules.BaseAction;
+import pageObjects.BasePage;
 import utility.Properties;
 import utility.Util;
 
@@ -61,7 +62,8 @@ public class INVNotificationsAction extends BaseAction{
 		try {
 			NavigateJurisdictionJNs(driver, test);
 
-			pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
 
 			action = "Inventory [SearchJNs Navigate]";
 			INVPage.click_SearchJNsButton();
@@ -80,8 +82,9 @@ public class INVNotificationsAction extends BaseAction{
 		try {
 			NavigateJurisdictionJNs(driver, test);
 
-			pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
-
+			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
+			  
 			action = "Inventory [View Draft JNs Navigate]";
 			INVPage.click_ViewDraftJNsButton();
 			// Thread.sleep(Properties.waitShort);
@@ -140,7 +143,8 @@ public class INVNotificationsAction extends BaseAction{
 		try {
 			NavigateJurisdictionJNs(driver, test);
 
-			pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
 
 			action = "Inventory [View Posted JNs Navigate]";
 			INVPage.click_ViewPostedJNButton();
@@ -200,7 +204,8 @@ public class INVNotificationsAction extends BaseAction{
 		try {
 			NavigateJurisdictionJNs(driver, test);
 
-			pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
 
 			action = "Inventory [Create New JNs Navigate]";
 			INVPage.click_CreateNewJNButton();
@@ -307,7 +312,8 @@ public class INVNotificationsAction extends BaseAction{
 	private static void NavigateJurisdictionJNs(WebDriver driver,ExtentTest test) throws Exception{
 		String action = "";
 		try{
-			  pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
 			  
 			  driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			  

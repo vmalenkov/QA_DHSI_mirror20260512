@@ -193,7 +193,7 @@ public class Login extends BaseTestCase{
 			driver.get(URL);
 			
 			action = "Security Web Portal [Verify Page]";
-			//appModules.Panorama.SecurityWebPortalAction.ValidateSecurityWebPortalPage(driver, test);
+			appModules.Panorama.SecurityWebPortalAction.ValidateSecurityWebPortalPage(driver, test);
 			
 			// TODO: SecurityWeb/Portal
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,

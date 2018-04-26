@@ -16,6 +16,7 @@ import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
 import appModules.BaseAction;
+import pageObjects.BasePage;
 import utility.Properties;
 import utility.Util;
 
@@ -29,9 +30,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 			INVPickPackShipRequisitionsAction.NavigateProductRequisitions(driver, test);
 
 			if (test.getStatus() == Status.PASS) {
-				pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver,
-						pageObjects.Panorama.INVPage.class);
-
+				//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+				  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
+				
 				action = "Inventory [PickPackShipProduct]";
 				INVPage.click_PickPackShipProductButton();
 				test.pass(action + " - clicked");

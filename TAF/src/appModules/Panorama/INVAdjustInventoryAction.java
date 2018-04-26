@@ -10,6 +10,7 @@ import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
 import appModules.BaseAction;
+import pageObjects.BasePage;
 import utility.Properties;
 import utility.Util;
 
@@ -21,7 +22,8 @@ public class INVAdjustInventoryAction extends BaseAction {
 
 			NavigateInventory(driver, test);
 
-			pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
 
 			action = "Inventory [Search/Add Physical Inventory Count Navigate]";
 			INVPage.click_AdjustInventoryButton();
@@ -551,7 +553,8 @@ public class INVAdjustInventoryAction extends BaseAction {
 	private static void NavigateInventory(WebDriver driver, ExtentTest test) throws Exception {
 		String action = "";
 		try {
-			pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
 
 			driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 

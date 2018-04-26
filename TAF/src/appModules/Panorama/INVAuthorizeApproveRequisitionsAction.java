@@ -13,6 +13,7 @@ import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
 import appModules.BaseAction;
+import pageObjects.BasePage;
 import utility.Properties;
 import utility.Util;
 
@@ -26,8 +27,8 @@ public class INVAuthorizeApproveRequisitionsAction extends INVProductRequisition
 			INVAuthorizeApproveRequisitionsAction.NavigateProductRequisitions(driver, test);
 
 			if (test.getStatus() == Status.PASS) {
-				pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver,
-						pageObjects.Panorama.INVPage.class);
+				//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+				  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
 
 				action = "Inventory [Authorize/Approve]";
 				INVPage.click_AuthorizeApproveButton();

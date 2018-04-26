@@ -13,6 +13,7 @@ import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
 import appModules.BaseAction;
+import pageObjects.BasePage;
 import utility.Properties;
 import utility.Util;
 
@@ -918,8 +919,9 @@ public class INVProductReturnsToHPAction extends BaseAction {
 
 		String action = "";
 		try {
-			pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
-
+			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
+			
 			driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 
 			if (INVPage.verifyPresent_InventoryReplenishmentButton() != null) {
@@ -950,9 +952,9 @@ public class INVProductReturnsToHPAction extends BaseAction {
 			INVProductReturnsToHPAction.NavigateProductReturnsToHP(driver, test);
 
 			if (test.getStatus() == Status.PASS) {
-				pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver,
-						pageObjects.Panorama.INVPage.class);
-
+				//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+				  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
+						
 				action = "Inventory [Manage Returns]";
 				INVPage.click_ReturnsToHPManageReturnButton();
 			}
@@ -971,9 +973,9 @@ public class INVProductReturnsToHPAction extends BaseAction {
 			INVProductReturnsToHPAction.NavigateProductReturnsToHP(driver, test);
 
 			if (test.getStatus() == Status.PASS) {
-				pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver,
-						pageObjects.Panorama.INVPage.class);
-
+				//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+				  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
+				
 				action = "Inventory [Approve Returns]";
 				INVPage.click_ReturnsToHPApproveButton();
 			}
@@ -992,9 +994,9 @@ public class INVProductReturnsToHPAction extends BaseAction {
 			INVProductReturnsToHPAction.NavigateProductReturnsToHP(driver, test);
 
 			if (test.getStatus() == Status.PASS) {
-				pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver,
-						pageObjects.Panorama.INVPage.class);
-
+				//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+				  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
+				
 				action = "Inventory [Pick/Pack/Ship]";
 				INVPage.click_ReturnsToHPPickPackShipButton();
 			}
@@ -1013,9 +1015,9 @@ public class INVProductReturnsToHPAction extends BaseAction {
 			INVProductReturnsToHPAction.NavigateProductReturnsToHP(driver, test);
 
 			if (test.getStatus() == Status.PASS) {
-				pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver,
-						pageObjects.Panorama.INVPage.class);
-
+				//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+				  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
+				
 				action = "Inventory [Receive Product]";
 				INVPage.click_ReturnsToHPReceiveProductButton();
 			}

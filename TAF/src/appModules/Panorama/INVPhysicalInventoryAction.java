@@ -10,6 +10,7 @@ import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
 import appModules.BaseAction;
+import pageObjects.BasePage;
 import utility.Properties;
 import utility.Util;
 
@@ -21,8 +22,9 @@ public class INVPhysicalInventoryAction extends BaseAction {
 
 			NavigatePhysicalInventory(driver, test);
 
-			pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
-
+			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
+			
 			action = "Inventory [Search/Add Physical Inventory Count Navigate]";
 			INVPage.click_ManageCountButton();
 			// Thread.sleep(Properties.waitShort);
@@ -166,8 +168,9 @@ public class INVPhysicalInventoryAction extends BaseAction {
 
 			NavigatePhysicalInventory(driver, test);
 
-			pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
-
+			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
+			  
 			action = "Inventory [Physical Inventory / Recount Data Navigate]";
 			INVPage.click_EnterRecountDataButton();
 			// Thread.sleep(Properties.waitShort);
@@ -248,8 +251,9 @@ public class INVPhysicalInventoryAction extends BaseAction {
 
 			NavigatePhysicalInventory(driver, test);
 
-			pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
-
+			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
+			
 			action = "Inventory [Process Variance Report Navigate]";
 			INVPage.click_ProcessVarianceReportButton();
 			// Thread.sleep(Properties.waitShort);
@@ -320,8 +324,9 @@ public class INVPhysicalInventoryAction extends BaseAction {
 	private static void NavigatePhysicalInventory(WebDriver driver, ExtentTest test) throws Exception {
 		String action = "";
 		try {
-			pageObjects.Panorama.INVPage INVPage = PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
-
+			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
+			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
+			
 			driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 
 			if (INVPage.verifyPresent_InventoryMaintenanceButton() != null) {
