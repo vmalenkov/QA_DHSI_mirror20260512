@@ -9,7 +9,7 @@ public class CodeGenerator {
 	
 	//change name of the page for which you want to generate code	
 	//public static String pageName = "Panorama.IMM_QuickEntryPage";
-	private static String targetPageName = "Panorama.IMM_Reports";
+	private static String targetPageName = "Panorama.INVPage";
 	
 	//Framework parameters
 	private static boolean doSourceFileUpdate = true;
