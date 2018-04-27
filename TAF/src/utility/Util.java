@@ -497,6 +497,7 @@ public class Util {
 			wd = new FirefoxDriver(binary, profile, capabilities);
 
 			//wd.get("https://google.com");
+			wd.manage().window().maximize();
 			break;
 		case CH:
 			// case 2:
