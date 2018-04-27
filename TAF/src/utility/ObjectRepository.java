@@ -1,12 +1,18 @@
 package utility;
 
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.GridLayout;
 import java.io.File;
 import java.io.FileReader;
 import java.util.HashMap;
 import java.util.Iterator;
 
 import javax.swing.JFrame;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
 
 import com.google.common.base.Preconditions;
 import com.google.gson.JsonArray;
@@ -47,21 +53,65 @@ public class ObjectRepository {
 	}
 	
 	public static String askForNewLocator(String page, String element, String locator) {
-		
+		String val = null;
 		JFrame frame = new JFrame();
 		frame.setVisible(true);
 		frame.toFront();
 		frame.setAlwaysOnTop(true);
 		
-		String val = JOptionPane.showInputDialog(frame, "Page [" + page + "]; Element [" + element +"]; Locator ["+ locator +"]"
-												, "Cannot Find Element", javax.swing.JOptionPane.QUESTION_MESSAGE);
-		frame.setVisible(false);
-		frame.dispose();	
+		//String val = JOptionPane.showInputDialog(frame, "Page [" + page + "]; Element [" + element +"]; Locator ["+ locator +"]"
+		//										, "Cannot Find Element", javax.swing.JOptionPane.QUESTION_MESSAGE);
 		
+		
+		String[] options = {"OK"};
+		JPanel panel = new JPanel(new GridBagLayout()); //new JPanel();
+		GridBagConstraints c = new GridBagConstraints();
+		
+		//GridLayout experimentLayout = new GridLayout(2,2);
+		//panel.setLayout(experimentLayout);
+		
+		//panel.add(new JLabel("Old Locator: "));
+		JLabel lblOld = new JLabel("Old Locator: ");
+		c.fill = GridBagConstraints.HORIZONTAL;
+		c.gridx = 0;
+		c.gridy = 0;
+		panel.add(lblOld, c);
+		
+		//panel.add(new JTextField(locator));
+		JTextField txtOld = new JTextField(locator);
+		c.fill = GridBagConstraints.HORIZONTAL;
+		c.gridx = 1;
+		c.gridy = 0;
+		panel.add(txtOld, c);
+		
+		
+		//panel.add(new JLabel("New Locator: "));
+		JLabel lblNew = new JLabel("New Locator: ");
+		c.fill = GridBagConstraints.HORIZONTAL;
+		c.gridx = 0;
+		c.gridy = 1;
+		panel.add(lblNew, c);
+		
+		JTextField newLocator = new JTextField(locator.length());
+		//panel.add(newLocator);
+		c.fill = GridBagConstraints.HORIZONTAL;
+		c.gridx = 1;
+		c.gridy = 1;
+		panel.add(newLocator, c);
+		
+		int selectedOption = JOptionPane.showOptionDialog(frame, panel, "Page [" + page + "]; Element [" + element +"]", JOptionPane.NO_OPTION, JOptionPane.QUESTION_MESSAGE, null, options , options[0]);
+
+		if(selectedOption == 0)
+		{
+			val = newLocator.getText();
+		    
+		}
+		frame.setVisible(false);
+		frame.dispose();
 		return val;
 	}
 	
-	public static void updateRepository(String pageName, String elementName) {
+	public static boolean updateRepository(String pageName, String elementName) {
 		
 		//get locators array
 		//JsonArray locatorsArray = objectRep.get(CurrentlocatorsFile);
@@ -70,13 +120,17 @@ public class ObjectRepository {
 		String locator = foundObject.get("locator").getAsString();
         Preconditions.checkArgument(isNotNullAndEmpty(locator), "Locator cannot be null (or) empty.");
 		
-		String newLocator = askForNewLocator(pageName,elementName,locator);
-		System.out.println("Page ["+pageName+"] element [" + elementName + "] locator updated to " + newLocator);
+		String newLocator = askForNewLocator(pageName,elementName,locator);		
 		
 		//update locators array
 		if(isNotNullAndEmpty(newLocator)) {
 			foundObject.addProperty("locator", newLocator);
+			System.out.println("Page ["+pageName+"] element [" + elementName + "] locator updated to " + newLocator);
+			return true;
 		}
+		
+		System.out.println("Page ["+pageName+"] element [" + elementName + "] locator not updated");
+		return false;
 	}
 	
 	public static JsonObject findObject(String pageName, String elementName) {
