@@ -16,7 +16,7 @@ import csvReader.ExcelUtils;
 
 public class ObjectRepositoryUpdater {
 
-	public boolean doExcelToJason = true;
+	public boolean doExcelToJason = false;
 	public boolean isIMM = false;
 
 	private String objectRepositoryExcelPath = "./generatedCode/testData.xlsx"; //testDataIMM
@@ -132,7 +132,11 @@ public class ObjectRepositoryUpdater {
 			//pageCompleteName = jPage.getAsJsonPrimitive("pageName").getAsString();
 			JsonArray pageElements = jPage.getAsJsonArray("pageElements");
 			
-			// int rowCount = ExcelUtils.setSheet(pageCompleteName);				
+			// int rowCount = ExcelUtils.setSheet(pageCompleteName);
+			if(!ExcelUtils.isSheetExists(jPage.getAsJsonPrimitive("pageName").getAsString())) {
+				continue;
+			}
+			
 			int rowCount = ExcelUtils.setSheet(jPage.getAsJsonPrimitive("pageName").getAsString());
 			
 			for(int iObjExcel=0;iObjExcel<rowCount;iObjExcel++) {

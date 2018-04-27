@@ -127,6 +127,10 @@ public class ExcelUtils {
 		return getRowCount(sheetName);
 	}
 	
+	public static boolean isSheetExists(String sheetName) throws Exception {
+		return sheets.containsKey(sheetName);
+	}
+	
 	public static String getCellData(int RowNum, String ColName) throws Exception {
 		if (!columnsMap.containsKey(ColName)) {
 			throw new Exception("Test Data Column doesn't exists [" + ColName + "]");
