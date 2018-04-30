@@ -37,8 +37,17 @@ public class InvReports extends BaseTestCase {
 			appModules.Panorama.INV_ReportAction.NavigateReports(driver, test);
 
 			// Verify Page
-//			action = "Notifications SearchJNs [Verify Page]";
-//			appModules.Panorama.INVNotificationsAction.ValidateSearchJNsPage(driver, test);
+			action = "Reports [Verify Page]";
+			appModules.Panorama.INV_ReportAction.ValidateINV_ReportsPg(driver, test);
+			
+			action = "Inventory Reports [Navigate]";
+			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
+			
+			action = "RO0010 [Navigate]";
+			appModules.Panorama.INV_RO0010Action.NavigateFilterPage(driver, test);
+			
+			action = "RO0010 [Validate Filter Page]";
+			appModules.Panorama.INV_RO0010Action.ValidateINV_ReportFilterPg(driver, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
