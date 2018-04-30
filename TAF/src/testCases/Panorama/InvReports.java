@@ -48,6 +48,15 @@ public class InvReports extends BaseTestCase {
 			
 			action = "RO0010 [Validate Filter Page]";
 			appModules.Panorama.INV_RO0010Action.ValidateINV_ReportFilterPg(driver, test);
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0010 [Select HPC By Ind]";
+				appModules.Panorama.INV_RO0010Action.Select_HPCByInd(driver, test, 1);
+				
+				action = "RO0010 [Generate Report Now]";
+				appModules.Panorama.INV_RO0010Action.GenerateReportNow(driver, test);
+							
+			}
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";

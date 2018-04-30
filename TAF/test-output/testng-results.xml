@@ -2,20 +2,20 @@
 <testng-results skipped="0" failed="0" ignored="0" total="1" passed="1">
   <reporter-output>
   </reporter-output>
-  <suite name="Default suite" duration-ms="85855" started-at="2018-04-26T19:04:00Z" finished-at="2018-04-26T19:05:26Z">
+  <suite name="Default suite" duration-ms="152745" started-at="2018-04-30T18:03:53Z" finished-at="2018-04-30T18:06:26Z">
     <groups>
     </groups>
-    <test name="Default test" duration-ms="85855" started-at="2018-04-26T19:04:00Z" finished-at="2018-04-26T19:05:26Z">
+    <test name="Default test" duration-ms="152745" started-at="2018-04-30T18:03:53Z" finished-at="2018-04-30T18:06:26Z">
       <class name="TestEngine.TestEngine">
-        <test-method status="PASS" signature="setUp()[pri:0, instance:TestEngine.TestEngine@d8355a8]" name="setUp" is-config="true" duration-ms="12581" started-at="2018-04-26T15:04:00Z" finished-at="2018-04-26T15:04:13Z">
+        <test-method status="PASS" signature="setUp()[pri:0, instance:TestEngine.TestEngine@d8355a8]" name="setUp" is-config="true" duration-ms="11849" started-at="2018-04-30T14:03:53Z" finished-at="2018-04-30T14:04:05Z">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method status="PASS" signature="executeTestCases()[pri:0, instance:TestEngine.TestEngine@d8355a8]" name="executeTestCases" duration-ms="65580" started-at="2018-04-26T15:04:13Z" finished-at="2018-04-26T15:05:18Z">
+        <test-method status="PASS" signature="executeTestCases()[pri:0, instance:TestEngine.TestEngine@d8355a8]" name="executeTestCases" duration-ms="133213" started-at="2018-04-30T14:04:05Z" finished-at="2018-04-30T14:06:18Z">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- executeTestCases -->
-        <test-method status="PASS" signature="tearDown()[pri:0, instance:TestEngine.TestEngine@d8355a8]" name="tearDown" is-config="true" duration-ms="7679" started-at="2018-04-26T15:05:18Z" finished-at="2018-04-26T15:05:26Z">
+        <test-method status="PASS" signature="tearDown()[pri:0, instance:TestEngine.TestEngine@d8355a8]" name="tearDown" is-config="true" duration-ms="7667" started-at="2018-04-30T14:06:18Z" finished-at="2018-04-30T14:06:26Z">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
