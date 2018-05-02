@@ -53,8 +53,11 @@ public class InvReports extends BaseTestCase {
 				action = "RO0010 [Select HPC By Ind]";
 				appModules.Panorama.INV_RO0010Action.Select_HPCByInd(driver, test, 1);
 				
-				action = "RO0010 [Generate Report Now]";
-				appModules.Panorama.INV_RO0010Action.GenerateReportNow(driver, test);
+				action = "RO0010 [Generate Report Now and Verify]";
+				String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
+				String formId = "binary"; // , pdf
+				appModules.Panorama.INV_RO0010Action.GenerateReportNowAndVerify(driver, test, request, formId, "expectedValue");
+				
 							
 			}
 
