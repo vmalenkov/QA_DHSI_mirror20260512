@@ -1,0 +1,108 @@
+package appModules.Panorama;
+
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.PageFactory;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
+
+import appModules.BaseAction;
+import pageObjects.BasePage;
+import utility.Properties;
+import utility.Util;
+
+public class INV_ROBaseAction extends BaseAction {
+
+	public static void ValidateINV_ReportFilterPg(WebDriver driver, ExtentTest test) throws Exception {
+		String action = "";
+		//boolean isPass = true;
+		try {
+			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
+			
+			action = "INV_ReportFilterPg [GenerateReportNowButton]";
+			if (INV_ReportFilterPg.verifyPresent_GenerateReportNowButton() == null) {
+				test.fail(action + " - not present");
+			} else {
+				test.pass(action + " - verified");
+			}
+			action = "INV_ReportFilterPg [ScheduleReportButton]";
+			if (INV_ReportFilterPg.verifyPresent_ScheduleReportButton() == null) {
+				test.fail(action + " - not present");
+			} else {
+				test.pass(action + " - verified");
+			}
+			action = "INV_ReportFilterPg [ResetButton]";
+			if (INV_ReportFilterPg.verifyPresent_ResetButton() == null) {
+				test.fail(action + " - not present");
+			} else {
+				test.pass(action + " - verified");
+			}
+			action = "INV_ReportFilterPg [ReturnButton]";
+			if (INV_ReportFilterPg.verifyPresent_ReturnButton() == null) {
+				test.fail(action + " - not present");
+			} else {
+				test.pass(action + " - verified");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void GenerateReportNow(WebDriver driver, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
+
+			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
+			action = "RO0010 [Select HPC By Ind]";
+			INV_ReportFilterPg.click_GenerateReportNowButton();
+			test.pass(action + " - clicked");
+						
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		}
+	}
+	
+	// res = BaseAction.postFormData(driver, Properties.host, request, "POST", Properties.user, Properties.psw, BaseAction.buildRequest(driver, "displayreport"), "pdf").replaceAll("[^A-Za-z0-9]+", "");
+	 // System.out.println(res);
+	
+	public static void GenerateReportNowAndVerify(WebDriver driver, ExtentTest test, String request,String formId, String expectedValue) throws Exception {
+		String action = "";
+		try {
+			
+			//String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
+			//String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
+			//String formId = excel , pdf
+			action = "RO0010 [Generate Report Now]";
+			String report = BaseAction.postFormData(driver, Properties.host, request, "POST", Properties.user, Properties.psw, BaseAction.buildRequest(driver, "displayreport"), formId).replaceAll("[^A-Za-z0-9]+", "");
+			if (report.isEmpty()) {
+				test.fail(action + " - not generated");
+				return;
+			}
+			test.pass(action + " - generated");
+			
+			action = "RO0010 [Verify Report]";
+			if(report.toLowerCase().contains(expectedValue.toLowerCase())) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - expected value [" + expectedValue + "] not found in the report txt [" + report +"]");
+			}
+			
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		}
+	}
+	
+}
