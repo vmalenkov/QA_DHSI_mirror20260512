@@ -39,26 +39,26 @@ public class InvReports extends BaseTestCase {
 			// Verify Page
 			action = "Reports [Verify Page]";
 			appModules.Panorama.INV_ReportAction.ValidateINV_ReportsPg(driver, test);
-			
+
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			
+
 			action = "RO0010 [Navigate]";
 			appModules.Panorama.INV_RO0010Action.NavigateFilterPage(driver, test);
-			
+
 			action = "RO0010 [Validate Filter Page]";
 			appModules.Panorama.INV_RO0010Action.ValidateINV_ReportFilterPg(driver, test);
-			
+
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0010 [Select HPC By Ind]";
 				appModules.Panorama.INV_RO0010Action.Select_HPCByInd(driver, test, 1);
-				
+
 				action = "RO0010 [Generate Report Now and Verify]";
 				String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 				String formId = "binary"; // , pdf
-				appModules.Panorama.INV_RO0010Action.GenerateReportNowAndVerify(driver, test, request, formId, "expectedValue");
-				
-							
+				appModules.Panorama.INV_RO0010Action.GenerateReportNowAndVerify(driver, test, request, formId,
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0010");
+
 			}
 
 			if (test.getStatus() != Status.PASS) {
@@ -70,5 +70,5 @@ public class InvReports extends BaseTestCase {
 		Util.printLog(test, action + " - " + result, 5);
 		return result;
 
-	}	
+	}
 }
