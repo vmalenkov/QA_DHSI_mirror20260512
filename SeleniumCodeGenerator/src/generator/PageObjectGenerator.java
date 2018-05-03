@@ -363,11 +363,17 @@ public class PageObjectGenerator {
 			if (field.objectType.equalsIgnoreCase("DropDown")) {
 				this.selectFromDropDownMethod(field);
 			}else if (field.objectType.equalsIgnoreCase("List")) {
-					this.selectFromListMethod(field);
+				this.selectFromListMethod(field);
 			} else {
 				this.selectMethod(field);
 			}
 
+		}
+		if (methodType.contains("selectbyind")) {
+			if (field.objectType.equalsIgnoreCase("List")) {
+				this.selectByIndFromListMethod(field);
+			}
+			
 		}
 		if (methodType.contains("deselect")) {
 			if (field.objectType.equalsIgnoreCase("DropDown")) {
@@ -697,6 +703,25 @@ public class PageObjectGenerator {
 		outPageCode.write("option.click();");
 		outPageCode.newLine();
 		outPageCode.write("break;}}");
+		outPageCode.newLine();
+		outPageCode.write("try{Thread.sleep(Properties.waitShort);}catch(Exception e){}");
+
+		outPageCode.newLine();
+		outPageCode.write("}");
+		outPageCode.newLine();
+	}
+	
+	private void selectByIndFromListMethod(Field field) throws IOException {
+		outPageCode.newLine();
+		outPageCode.write("public void selectbyind_" + field.objectLabel + "(int inputdata) throws Exception {");
+		outPageCode.newLine();
+		outPageCode.write("if(inputdata < 0)return;");
+		outPageCode.newLine(); //List<WebElement> options = RO6016BabyBirthEventDropDown.findElements(By.tagName("li"));
+		outPageCode.write("List<WebElement> options = " + field.objectLabel + ".findElements(By.tagName(\"li\"));");
+		outPageCode.newLine();
+		outPageCode.write("if (inputdata > options.size()-1) throw new Exception (\"Inputdata [\" + inputdata + \"] is out of range [\" + options.size() + \"]\");");
+		outPageCode.newLine();
+		outPageCode.write("options.get(inputdata).click();");
 		outPageCode.newLine();
 		outPageCode.write("try{Thread.sleep(Properties.waitShort);}catch(Exception e){}");
 
