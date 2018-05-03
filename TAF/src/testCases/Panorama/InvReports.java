@@ -51,13 +51,27 @@ public class InvReports extends BaseTestCase {
 
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0010 [Select HPC By Ind]";
-				appModules.Panorama.INV_RO0010Action.Select_HPCByInd(driver, test, 1);
+				appModules.Panorama.INV_RO0010Action.Select_HPC(driver, test,
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 
-				action = "RO0010 [Generate Report Now and Verify]";
-				String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
-				String formId = "binary"; // , pdf
-				appModules.Panorama.INV_RO0010Action.GenerateReportNowAndVerify(driver, test, request, formId,
-						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0010");
+				action = "RO0010 [Select HPLType]";
+				appModules.Panorama.INV_RO0010Action.Select_HPLType(driver, test,
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+
+				action = "RO0010 [Select All AvailableLotStatuses]";
+				appModules.Panorama.INV_RO0010Action.SelectAll_AvailableLotStatus(driver, test);
+
+				action = "RO0010 [Select HPLType]";
+				appModules.Panorama.INV_RO0010Action.Select_MonthstoExpiry(driver, test,
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
+
+				if (test.getStatus() == Status.PASS) {
+					action = "RO0010 [Generate Report Now and Verify]";
+					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
+					String formId = "binary"; // , pdf
+					appModules.Panorama.INV_RO0010Action.GenerateReportNowAndVerify(driver, test, request, formId,
+							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0010");
+				}
 
 			}
 
