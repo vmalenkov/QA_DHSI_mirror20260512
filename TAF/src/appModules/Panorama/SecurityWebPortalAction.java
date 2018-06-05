@@ -42,7 +42,7 @@ public class SecurityWebPortalAction extends BaseAction{
 		try {
 			pageObjects.Panorama.SecurityWebPortalPage SecurityWebPortalPage = (SecurityWebPortalPage)BasePage.getWebPage(pageObjects.Panorama.SecurityWebPortalPage.PAGE,driver );
 			
-			SecurityWebPortalPage.ValidatePage(driver, test);
+			//SecurityWebPortalPage.ValidatePage(driver, test);
 			action = "SecurityWebPortalPage [orgSelectDropDown]";			
 
 			if (test.getStatus() != Status.PASS) {
