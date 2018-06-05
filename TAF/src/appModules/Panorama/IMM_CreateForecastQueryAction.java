@@ -108,6 +108,7 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
+			 ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 			 action = "Select By Disease radio button";
 			 if(createForecastQuery.verifyPresent_ByDiseaseRadioButton()!= null) {
 				  createForecastQuery.select_ByDiseaseRadioButton();
