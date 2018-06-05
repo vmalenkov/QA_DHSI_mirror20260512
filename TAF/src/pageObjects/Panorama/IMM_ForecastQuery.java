@@ -1,9 +1,11 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
@@ -117,6 +119,15 @@ private WebElement ExpandButton;
 @SearchWith (inPage = IMM_ForecastQuery.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SelectListRadioButton")
 private WebElement SelectListRadioButton;
 
+@SearchWith (inPage = IMM_ForecastQuery.PAGE, locatorsFile = ObjectRepositoryJSON, name = "UpdateClientListButton")
+private WebElement UpdateClientListButton;
+
+@SearchWith (inPage = IMM_ForecastQuery.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientListIDLink")
+private WebElement ClientListIDLink;
+
+@SearchWith (inPage = IMM_ForecastQuery.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReturnFromClientListButton")
+private WebElement ReturnFromClientListButton;
+
 @SearchWith (inPage = IMM_ForecastQuery.PAGE, locatorsFile = ObjectRepositoryJSON, name = "GenerateDocumentButton")
 private WebElement GenerateDocumentButton;
 
@@ -145,6 +156,9 @@ private WebElement TemplatesButton;
 
 @SearchWith (inPage = IMM_ForecastQuery.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TemplatesLabel")
 private WebElement TemplatesLabel;
+
+@SearchWith (inPage = IMM_ForecastQuery.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientListIDTextBox")
+private WebElement ClientListIDTextBox;
 
 @SearchWith (inPage = IMM_ForecastQuery.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HeaderFooterTextBox")
 private WebElement HeaderFooterTextBox;
@@ -1964,6 +1978,200 @@ public boolean isChecked_SelectListRadioButton(){
 return SelectListRadioButton.isSelected();
 }
 
+public void click_UpdateClientListButton(){
+UpdateClientListButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_UpdateClientListButton_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(UpdateClientListButton).click(UpdateClientListButton).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_UpdateClientListButton_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", UpdateClientListButton);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_UpdateClientListButton(String attributeName, String expectedValue){
+if(UpdateClientListButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_UpdateClientListButton(){
+if (getElement_UpdateClientListButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "UpdateClientListButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_UpdateClientListButton()==null) return null;
+}
+UpdateClientListButton.isDisplayed();
+return UpdateClientListButton;
+}
+
+public WebElement verifyEnabled_UpdateClientListButton() throws Exception {
+try{
+UpdateClientListButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!UpdateClientListButton.isEnabled()) {
+throw new Exception("UpdateClientListButton is not Enabled");
+}
+return UpdateClientListButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_UpdateClientListButton(){
+try{
+return waitForObject(this.PAGE, "UpdateClientListButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_ClientListIDLink(){
+ClientListIDLink.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientListIDLink_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientListIDLink).click(ClientListIDLink).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientListIDLink_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ClientListIDLink);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ClientListIDLink(){
+return ClientListIDLink.getText();
+}
+
+public void assertText_ClientListIDLink(String expectedValue){
+Assert.assertEquals(expectedValue, ClientListIDLink.getText());
+}
+
+public boolean verifyText_ClientListIDLink(String expectedValue){
+if(ClientListIDLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ClientListIDLink(String attributeName, String expectedValue){
+if(ClientListIDLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ClientListIDLink(){
+if (getElement_ClientListIDLink() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ClientListIDLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ClientListIDLink()==null) return null;
+}
+ClientListIDLink.isDisplayed();
+return ClientListIDLink;
+}
+
+public WebElement verifyEnabled_ClientListIDLink() throws Exception {
+try{
+ClientListIDLink.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ClientListIDLink.isEnabled()) {
+throw new Exception("ClientListIDLink is not Enabled");
+}
+return ClientListIDLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientListIDLink(){
+try{
+return waitForObject(this.PAGE, "ClientListIDLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ClientListIDLink(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientListIDLink).perform();
+ClientListIDLink.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReturnFromClientListButton(){
+ReturnFromClientListButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReturnFromClientListButton_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(ReturnFromClientListButton).click(ReturnFromClientListButton).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReturnFromClientListButton_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ReturnFromClientListButton);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ReturnFromClientListButton(String attributeName, String expectedValue){
+if(ReturnFromClientListButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ReturnFromClientListButton(){
+if (getElement_ReturnFromClientListButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ReturnFromClientListButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ReturnFromClientListButton()==null) return null;
+}
+ReturnFromClientListButton.isDisplayed();
+return ReturnFromClientListButton;
+}
+
+public WebElement verifyEnabled_ReturnFromClientListButton() throws Exception {
+try{
+ReturnFromClientListButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ReturnFromClientListButton.isEnabled()) {
+throw new Exception("ReturnFromClientListButton is not Enabled");
+}
+return ReturnFromClientListButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ReturnFromClientListButton(){
+try{
+return waitForObject(this.PAGE, "ReturnFromClientListButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
 public void click_GenerateDocumentButton(){
 GenerateDocumentButton.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -2509,6 +2717,87 @@ public void hoverover_TemplatesLabel(WebDriver driver){
 Actions builder = new Actions(driver);
 builder.moveToElement(TemplatesLabel).perform();
 TemplatesLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_ClientListIDTextBox(String expectedValue, long millis) throws Exception {
+ClientListIDTextBox.clear();
+if(expectedValue.trim().length()>0){
+ClientListIDTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ClientListIDTextBox(){
+ClientListIDTextBox.clear();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientListIDTextBox(){
+ClientListIDTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ClientListIDTextBox(){
+return ClientListIDTextBox.getAttribute("value");
+}
+
+public void assertText_ClientListIDTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ClientListIDTextBox.getText());
+}
+
+public boolean verifyText_ClientListIDTextBox(String expectedValue){
+if(ClientListIDTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ClientListIDTextBox(String attributeName, String expectedValue){
+if(ClientListIDTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ClientListIDTextBox(){
+if (getElement_ClientListIDTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ClientListIDTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ClientListIDTextBox()==null) return null;
+}
+ClientListIDTextBox.isDisplayed();
+return ClientListIDTextBox;
+}
+
+public WebElement verifyEnabled_ClientListIDTextBox() throws Exception {
+try{
+ClientListIDTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ClientListIDTextBox.isEnabled()) {
+throw new Exception("ClientListIDTextBox is not Enabled");
+}
+return ClientListIDTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientListIDTextBox(){
+try{
+return waitForObject(this.PAGE, "ClientListIDTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ClientListIDTextBox(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientListIDTextBox).perform();
+ClientListIDTextBox.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -3402,6 +3691,24 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
+action = "IMM_ForecastQuery [UpdateClientListButton]";
+if (verifyPresent_UpdateClientListButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_ForecastQuery [ClientListIDLink]";
+if (verifyPresent_ClientListIDLink() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_ForecastQuery [ReturnFromClientListButton]";
+if (verifyPresent_ReturnFromClientListButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
 action = "IMM_ForecastQuery [GenerateDocumentButton]";
 if (verifyPresent_GenerateDocumentButton() == null) {
 test.fail(action + " - not present");
@@ -3446,6 +3753,12 @@ test.pass(action + " - verified");
 }
 action = "IMM_ForecastQuery [TemplatesLabel]";
 if (verifyPresent_TemplatesLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_ForecastQuery [ClientListIDTextBox]";
+if (verifyPresent_ClientListIDTextBox() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

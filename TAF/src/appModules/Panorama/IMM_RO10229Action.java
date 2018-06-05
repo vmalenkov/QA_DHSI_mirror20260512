@@ -86,7 +86,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  action = "Click ro10229";
 			 // ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
 			  if(ro10229.verifyPresent_RO10229Link()!= null) {
-				  ro10229.click_RO10229Link();
+				  ro10229.click_RO10229Link_JavascriptExecutor(driver);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -186,7 +186,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  }
 			  
 			  action = "Verify Start Date text box";
-			    if(ro10229.verifyPresent_RO10229StartDateTextBox()!= null) {
+			    if(ro10229.verifyPresent_DateFromTextBox()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -195,8 +195,8 @@ public class IMM_RO10229Action extends BaseAction{
 			  if(!startDate.equals(""))
 			  {
 			    action = "Enter Start Date";
-			    if(ro10229.verifyPresent_RO10229StartDateTextBox()!= null) {
-				  ro10229.fill_RO10229StartDateTextBox(startDate, 1000);
+			    if(ro10229.verifyPresent_DateFromTextBox()!= null) {
+				  ro10229.fill_DateFromTextBox(startDate, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
@@ -205,7 +205,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  
 			  Thread.sleep(Properties.waitShort);
 			  action = "Verify End Date text box";
-			    if(ro10229.verifyPresent_RO10229EndDateTextBox()!= null) {
+			    if(ro10229.verifyPresent_DateToTextBox()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -214,8 +214,8 @@ public class IMM_RO10229Action extends BaseAction{
 			  if(!endDate.equals(""))
 			  {
 			    action = "Enter End date";
-			    if(ro10229.verifyPresent_RO10229EndDateTextBox()!= null) {
-				  ro10229.fill_RO10229EndDateTextBox(endDate, 1000);
+			    if(ro10229.verifyPresent_DateToTextBox()!= null) {
+				  ro10229.fill_DateToTextBox(endDate, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
@@ -243,7 +243,7 @@ public class IMM_RO10229Action extends BaseAction{
 			    
 			    Thread.sleep(Properties.waitShort);
 			    action = "Verify Group by drop down";
-			    if(ro10229.verifyPresent_RO10229GroupbyList()!= null) {
+			    if(ro10229.verifyPresent_GroupbyList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -252,10 +252,10 @@ public class IMM_RO10229Action extends BaseAction{
 			    if(!groupBy.equals(""))
 				  {
 				    action = "Select Group by value";
-				    if(ro10229.verifyPresent_RO10229GroupbyList()!= null) {
-				    	ro10229.click_RO10229GroupbyLabel();
+				    if(ro10229.verifyPresent_GroupbyList()!= null) {
+				    	ro10229.click_GroupbyLabel();
 				    	Thread.sleep(Properties.waitShort);
-				      	ro10229.select_RO10229GroupbyList(groupBy);
+				      	ro10229.select_GroupbyList(groupBy);
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
