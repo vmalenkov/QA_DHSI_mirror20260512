@@ -2061,6 +2061,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_GroupbyList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = GroupbyList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO10229Link(){
 RO10229Link.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -2837,6 +2845,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO6016BabyBirthEventList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6016BabyBirthEventList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO6016SDLLabel(){
 RO6016SDLLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -2964,6 +2980,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO6016SDLList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6016SDLList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -3097,6 +3121,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO6016SchoolList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6016SchoolList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO6016SchoolYearLabel(){
 RO6016SchoolYearLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -3224,6 +3256,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO6016SchoolYearList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6016SchoolYearList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -3357,6 +3397,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO6016GradeList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6016GradeList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO6016HCNLabel(){
 RO6016HCNLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -3487,6 +3535,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO6016HCNList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6016HCNList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO6016StudentIDLabel(){
 RO6016StudentIDLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -3614,6 +3670,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO6016StudentIDList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6016StudentIDList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -3878,6 +3942,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO6016BSchoolList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6016BSchoolList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO6016BSchoolYearLabel(){
 RO6016BSchoolYearLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -4008,6 +4080,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO6016BSchoolYearList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6016BSchoolYearList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO6016BGradeLabel(){
 RO6016BGradeLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -4135,6 +4215,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO6016BGradeList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6016BGradeList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -4914,6 +5002,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7002ActionList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7002ActionList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void fill_RO7002AvailableBussTextBox(String expectedValue, long millis) throws Exception {
 RO7002AvailableBussTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -5286,6 +5382,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7010BabyBirthEventList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7010BabyBirthEventList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7010SDLLabel(){
 RO7010SDLLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -5413,6 +5517,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7010SDLList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7010SDLList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -5785,6 +5897,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7012SchoolList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7012SchoolList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -6240,6 +6360,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7015BSchoolList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7015BSchoolList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7020BLink(){
 RO7020BLink.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -6531,6 +6659,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7020BSchoolList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7020BSchoolList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7020BGradeLabel(){
 RO7020BGradeLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -6658,6 +6794,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7020BGradeList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7020BGradeList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -6791,6 +6935,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7020BDiseaseList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7020BDiseaseList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7020BAntigenLabel(){
 RO7020BAntigenLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -6921,6 +7073,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7020BAntigenList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7020BAntigenList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7020BUptodateLabel(){
 RO7020BUptodateLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -7048,6 +7208,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7020BUptodateList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7020BUptodateList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -7261,6 +7429,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7030SchoolList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7030SchoolList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7030GradeLabel(){
 RO7030GradeLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -7388,6 +7564,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7030GradeList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7030GradeList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -7740,6 +7924,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7030NotCompliantList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7030NotCompliantList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7030BLink(){
 RO7030BLink.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -8089,6 +8281,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7030BSelectSchoolList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7030BSelectSchoolList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7030BSelectSchoolButton(){
 RO7030BSelectSchoolButton.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -8273,6 +8473,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7030BGradeList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7030BGradeList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -8625,6 +8833,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7030BNotCompliantList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7030BNotCompliantList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7030BShowClientListLabel(){
 RO7030BShowClientListLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -8752,6 +8968,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7030BShowClientListList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7030BShowClientListList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -8965,6 +9189,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7040SchoolList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7040SchoolList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7040SchoolYearLabel(){
 RO7040SchoolYearLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -9092,6 +9324,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7040SchoolYearList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7040SchoolYearList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -9225,6 +9465,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7040GradeList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7040GradeList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7040DiseaseLabel(){
 RO7040DiseaseLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -9352,6 +9600,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7040DiseaseList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7040DiseaseList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -9701,6 +9957,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7040IncludeInvalidList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7040IncludeInvalidList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -10134,6 +10398,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7040BSelectSchoolList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7040BSelectSchoolList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7040BSelectSchoolButton(){
 RO7040BSelectSchoolButton.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -10321,6 +10593,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7040BSchoolYearList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7040BSchoolYearList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7040BGradeLabel(){
 RO7040BGradeLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -10451,6 +10731,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7040BGradeList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7040BGradeList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7040BDiseaseLabel(){
 RO7040BDiseaseLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -10578,6 +10866,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7040BDiseaseList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7040BDiseaseList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -10930,6 +11226,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7040BIncludeInvalidList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7040BIncludeInvalidList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void fill_RO7040BExcludeDoseAfterTextBox(String expectedValue, long millis) throws Exception {
 RO7040BExcludeDoseAfterTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -11138,6 +11442,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7040BShowClientListList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7040BShowClientListList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -11594,6 +11906,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7070HCNOrOIIDList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7070HCNOrOIIDList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7070IncludeContraLabel(){
 RO7070IncludeContraLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -11721,6 +12041,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7070IncludeContraList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7070IncludeContraList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -12312,6 +12640,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7090LocationTypeList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7090LocationTypeList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -12986,6 +13322,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7110LocationList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7110LocationList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7110StatusLabel(){
 RO7110StatusLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -13113,6 +13457,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7110StatusList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7110StatusList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -13487,6 +13839,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7130SchoolList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7130SchoolList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7130GradeLabel(){
 RO7130GradeLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -13617,6 +13977,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7130GradeList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7130GradeList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7130HCNLabel(){
 RO7130HCNLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -13744,6 +14112,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7130HCNList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7130HCNList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -14199,6 +14575,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7300BResultSetList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7300BResultSetList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7300BHCNLabel(){
 RO7300BHCNLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -14326,6 +14710,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7300BHCNList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7300BHCNList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -14459,6 +14851,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7300BClientIDOIIDList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7300BClientIDOIIDList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7300BGradeClassLabel(){
 RO7300BGradeClassLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -14586,6 +14986,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7300BGradeClassList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7300BGradeClassList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -14719,6 +15127,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7300BPhoneList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7300BPhoneList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7300BAddressLabel(){
 RO7300BAddressLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -14846,6 +15262,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7300BAddressList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7300BAddressList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -14979,6 +15403,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7300BParentInfoList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7300BParentInfoList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7300BDiseaseLabel(){
 RO7300BDiseaseLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -15109,6 +15541,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7300BDiseaseList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7300BDiseaseList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7300BHistoryLabel(){
 RO7300BHistoryLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -15236,6 +15676,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7300BHistoryList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7300BHistoryList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -15530,6 +15978,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7301ResultSetList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7301ResultSetList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7301DiseaseLabel(){
 RO7301DiseaseLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -15657,6 +16113,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7301DiseaseList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7301DiseaseList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -16009,6 +16473,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7400SelectSchoolList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7400SelectSchoolList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7400SelectSchoolButton(){
 RO7400SelectSchoolButton.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -16196,6 +16668,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7400SortOrderList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7400SortOrderList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7400ClientIDLabel(){
 RO7400ClientIDLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -16323,6 +16803,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7400ClientIDList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7400ClientIDList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -16456,6 +16944,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7400AgeList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7400AgeList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7400DiseaseLabel(){
 RO7400DiseaseLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -16583,6 +17079,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7400DiseaseList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7400DiseaseList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -16716,6 +17220,14 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void selectbyind_RO7400PhoneList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7400PhoneList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7400GuardianInfoLabel(){
 RO7400GuardianInfoLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -16843,6 +17355,14 @@ for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
 break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7400GuardianInfoList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7400GuardianInfoList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
