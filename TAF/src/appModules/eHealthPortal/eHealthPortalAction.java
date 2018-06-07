@@ -30,7 +30,7 @@ public class eHealthPortalAction extends BaseAction{
 //			eHealthPortalPage.click_LoginButton();  
 //			test.pass(action + " - selected");
 			  
-			action = "LoginPage_PPE [eHealth Portal - Login Credentials]";
+			action = "LoginPage_PROD [eHealth Portal - Login Credentials]";
 			EnterCredentialsAndLogin(eHealthPortalPage,new String[]{ user, psw});
 			test.pass(action + " - submitted");
 			
@@ -43,7 +43,7 @@ public class eHealthPortalAction extends BaseAction{
 //			eHealthPortalPage.click_PanoramaMenuLink();
 //			test.pass(action + " - clicked");
 			
-			action = "LoginPage_PPE [eHealth Portal - Panorama 3.1 Link]";
+			action = "LoginPage_PROD [eHealth Portal - Panorama 3.1 Link]";
 			//eHealthPortalPage.wait_PanoramaLink(driver);
 			//eHealthPortalPage.click_PanoramaLink(); // AK
 			//eHealthPortalPage.hoverover_ApplicationMenuLink(driver);
