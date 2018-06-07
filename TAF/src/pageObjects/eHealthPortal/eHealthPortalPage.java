@@ -1,9 +1,11 @@
 package pageObjects.eHealthPortal;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
@@ -15,7 +17,7 @@ import utility.ObjectRepository;
 public class eHealthPortalPage extends  pageObjects.BasePage {
 
 public static final String PAGE = "eHealthPortal.eHealthPortalPage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_imm.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
 
 @SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TitleLink")
 private WebElement TitleLink;
@@ -37,26 +39,17 @@ private WebElement PasswordTextBox;
 @SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PanoramaLoginButton")
 private WebElement PanoramaLoginButton;
 
-@SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PanoramaImmunizationLink")
-private WebElement PanoramaImmunizationLink;
-
-@SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PanoramaLink")
-private WebElement PanoramaLink;
-
-@SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PanoramaMenuLink")
-private WebElement PanoramaMenuLink;
-
 @SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ApplicationMenuLink")
 private WebElement ApplicationMenuLink;
-
-@SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PanoramaMenu31Link")
-private WebElement PanoramaMenu31Link;
 
 @SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PanoramaImmunization31Link")
 private WebElement PanoramaImmunization31Link;
 
 @SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PanoramaInventory31Link")
 private WebElement PanoramaInventory31Link;
+
+@SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgreeButton")
+private WebElement AgreeButton;
 
 public void click_TitleLink(){
 TitleLink.click();
@@ -414,246 +407,6 @@ return null;
 }
 }
 
-public void click_PanoramaImmunizationLink(){
-PanoramaImmunizationLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_PanoramaImmunizationLink_Actions(WebDriver driver){
-Actions builder = new Actions(driver);
-builder.moveToElement(PanoramaImmunizationLink).click(PanoramaImmunizationLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_PanoramaImmunizationLink_JavascriptExecutor(WebDriver driver){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", PanoramaImmunizationLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_PanoramaImmunizationLink(){
-return PanoramaImmunizationLink.getText();
-}
-
-public void assertText_PanoramaImmunizationLink(String expectedValue){
-Assert.assertEquals(expectedValue, PanoramaImmunizationLink.getText());
-}
-
-public boolean verifyText_PanoramaImmunizationLink(String expectedValue){
-if(PanoramaImmunizationLink.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_PanoramaImmunizationLink(String attributeName, String expectedValue){
-if(PanoramaImmunizationLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_PanoramaImmunizationLink(){
-if (getElement_PanoramaImmunizationLink() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PanoramaImmunizationLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PanoramaImmunizationLink()==null) return null;
-}
-PanoramaImmunizationLink.isDisplayed();
-return PanoramaImmunizationLink;
-}
-
-public WebElement verifyEnabled_PanoramaImmunizationLink() throws Exception {
-try{
-PanoramaImmunizationLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!PanoramaImmunizationLink.isEnabled()) {
-throw new Exception("PanoramaImmunizationLink is not Enabled");
-}
-return PanoramaImmunizationLink;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_PanoramaImmunizationLink(){
-try{
-return waitForObject(this.PAGE, "PanoramaImmunizationLink");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_PanoramaImmunizationLink(WebDriver driver){
-Actions builder = new Actions(driver);
-builder.moveToElement(PanoramaImmunizationLink).perform();
-PanoramaImmunizationLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_PanoramaLink(){
-PanoramaLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_PanoramaLink_Actions(WebDriver driver){
-Actions builder = new Actions(driver);
-builder.moveToElement(PanoramaLink).click(PanoramaLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_PanoramaLink_JavascriptExecutor(WebDriver driver){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", PanoramaLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_PanoramaLink(){
-return PanoramaLink.getText();
-}
-
-public void assertText_PanoramaLink(String expectedValue){
-Assert.assertEquals(expectedValue, PanoramaLink.getText());
-}
-
-public boolean verifyText_PanoramaLink(String expectedValue){
-if(PanoramaLink.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_PanoramaLink(String attributeName, String expectedValue){
-if(PanoramaLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_PanoramaLink(){
-if (getElement_PanoramaLink() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PanoramaLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PanoramaLink()==null) return null;
-}
-PanoramaLink.isDisplayed();
-return PanoramaLink;
-}
-
-public WebElement verifyEnabled_PanoramaLink() throws Exception {
-try{
-PanoramaLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!PanoramaLink.isEnabled()) {
-throw new Exception("PanoramaLink is not Enabled");
-}
-return PanoramaLink;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_PanoramaLink(){
-try{
-return waitForObject(this.PAGE, "PanoramaLink");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_PanoramaLink(WebDriver driver){
-Actions builder = new Actions(driver);
-builder.moveToElement(PanoramaLink).perform();
-PanoramaLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_PanoramaMenuLink(){
-PanoramaMenuLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_PanoramaMenuLink_Actions(WebDriver driver){
-Actions builder = new Actions(driver);
-builder.moveToElement(PanoramaMenuLink).click(PanoramaMenuLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_PanoramaMenuLink_JavascriptExecutor(WebDriver driver){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", PanoramaMenuLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_PanoramaMenuLink(){
-return PanoramaMenuLink.getText();
-}
-
-public void assertText_PanoramaMenuLink(String expectedValue){
-Assert.assertEquals(expectedValue, PanoramaMenuLink.getText());
-}
-
-public boolean verifyText_PanoramaMenuLink(String expectedValue){
-if(PanoramaMenuLink.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_PanoramaMenuLink(String attributeName, String expectedValue){
-if(PanoramaMenuLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_PanoramaMenuLink(){
-if (getElement_PanoramaMenuLink() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PanoramaMenuLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PanoramaMenuLink()==null) return null;
-}
-PanoramaMenuLink.isDisplayed();
-return PanoramaMenuLink;
-}
-
-public WebElement verifyEnabled_PanoramaMenuLink() throws Exception {
-try{
-PanoramaMenuLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!PanoramaMenuLink.isEnabled()) {
-throw new Exception("PanoramaMenuLink is not Enabled");
-}
-return PanoramaMenuLink;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_PanoramaMenuLink(){
-try{
-return waitForObject(this.PAGE, "PanoramaMenuLink");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_PanoramaMenuLink(WebDriver driver){
-Actions builder = new Actions(driver);
-builder.moveToElement(PanoramaMenuLink).perform();
-PanoramaMenuLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
 public void click_ApplicationMenuLink(){
 ApplicationMenuLink.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -731,86 +484,6 @@ public void hoverover_ApplicationMenuLink(WebDriver driver){
 Actions builder = new Actions(driver);
 builder.moveToElement(ApplicationMenuLink).perform();
 ApplicationMenuLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_PanoramaMenu31Link(){
-PanoramaMenu31Link.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_PanoramaMenu31Link_Actions(WebDriver driver){
-Actions builder = new Actions(driver);
-builder.moveToElement(PanoramaMenu31Link).click(PanoramaMenu31Link).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_PanoramaMenu31Link_JavascriptExecutor(WebDriver driver){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", PanoramaMenu31Link);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_PanoramaMenu31Link(){
-return PanoramaMenu31Link.getText();
-}
-
-public void assertText_PanoramaMenu31Link(String expectedValue){
-Assert.assertEquals(expectedValue, PanoramaMenu31Link.getText());
-}
-
-public boolean verifyText_PanoramaMenu31Link(String expectedValue){
-if(PanoramaMenu31Link.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_PanoramaMenu31Link(String attributeName, String expectedValue){
-if(PanoramaMenu31Link.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_PanoramaMenu31Link(){
-if (getElement_PanoramaMenu31Link() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PanoramaMenu31Link");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PanoramaMenu31Link()==null) return null;
-}
-PanoramaMenu31Link.isDisplayed();
-return PanoramaMenu31Link;
-}
-
-public WebElement verifyEnabled_PanoramaMenu31Link() throws Exception {
-try{
-PanoramaMenu31Link.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!PanoramaMenu31Link.isEnabled()) {
-throw new Exception("PanoramaMenu31Link is not Enabled");
-}
-return PanoramaMenu31Link;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_PanoramaMenu31Link(){
-try{
-return waitForObject(this.PAGE, "PanoramaMenu31Link");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_PanoramaMenu31Link(WebDriver driver){
-Actions builder = new Actions(driver);
-builder.moveToElement(PanoramaMenu31Link).perform();
-PanoramaMenu31Link.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -973,6 +646,63 @@ builder.moveToElement(PanoramaInventory31Link).perform();
 PanoramaInventory31Link.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
+
+public void click_AgreeButton(){
+AgreeButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgreeButton_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(AgreeButton).click(AgreeButton).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgreeButton_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AgreeButton);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_AgreeButton(String attributeName, String expectedValue){
+if(AgreeButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AgreeButton(){
+if (getElement_AgreeButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "AgreeButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_AgreeButton()==null) return null;
+}
+AgreeButton.isDisplayed();
+return AgreeButton;
+}
+
+public WebElement verifyEnabled_AgreeButton() throws Exception {
+try{
+AgreeButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!AgreeButton.isEnabled()) {
+throw new Exception("AgreeButton is not Enabled");
+}
+return AgreeButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AgreeButton(){
+try{
+return waitForObject(this.PAGE, "AgreeButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
 String action = "";
 try {
@@ -1006,32 +736,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "eHealthPortalPage [PanoramaImmunizationLink]";
-if (verifyPresent_PanoramaImmunizationLink() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "eHealthPortalPage [PanoramaLink]";
-if (verifyPresent_PanoramaLink() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "eHealthPortalPage [PanoramaMenuLink]";
-if (verifyPresent_PanoramaMenuLink() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "eHealthPortalPage [ApplicationMenuLink]";
 if (verifyPresent_ApplicationMenuLink() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "eHealthPortalPage [PanoramaMenu31Link]";
-if (verifyPresent_PanoramaMenu31Link() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -1044,6 +750,12 @@ test.pass(action + " - verified");
 }
 action = "eHealthPortalPage [PanoramaInventory31Link]";
 if (verifyPresent_PanoramaInventory31Link() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "eHealthPortalPage [AgreeButton]";
+if (verifyPresent_AgreeButton() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

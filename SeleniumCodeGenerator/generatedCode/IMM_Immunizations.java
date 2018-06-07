@@ -1,16 +1,25 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
+import utility.ObjectRepository;
+
 public class IMM_Immunizations extends  pageObjects.BasePage {
 
-@FindBy(how=How.XPATH, using=".//*[@id='layout-toolbar-title']")
+public static final String PAGE = "Panorama.IMM_Immunizations";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_imm.json";
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunizationsLabel")
 private WebElement ImmunizationsLabel;
 private String defaultvalue_ImmunizationsLabel = "Immunizations";
 public String defaultvalue_ImmunizationsLabel (){
@@ -18,19 +27,19 @@ return defaultvalue_ImmunizationsLabel;
 }
 
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:forecastByAgent_Panel_toggler']/span")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ForecastByAgentButton")
 private WebElement ForecastByAgentButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:j_id_3_904:forecastByAgent_RefreshButton:commandButtonId']")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RefreshForecastButton")
 private WebElement RefreshForecastButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:menuButtonSingle:commandMenuButtonId']")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOneImmunizationButton")
 private WebElement AddOneImmunizationButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:menuButtonSingle:immsDetailsFactoryAddButton2:btnAdd']")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddNonProviderButton")
 private WebElement AddNonProviderButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:factoryToolbarTop']/div[1]/span/div")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddImmunizationsLabel")
 private WebElement AddImmunizationsLabel;
 private String defaultvalue_AddImmunizationsLabel = "Add Immunization";
 public String defaultvalue_AddImmunizationsLabel (){
@@ -38,58 +47,58 @@ return defaultvalue_AddImmunizationsLabel;
 }
 
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:immsDetailssection_recordImms_agentiterm:selectOneMenu']/div[3]/span")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgentButton")
 private WebElement AgentButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:immsDetailssection_recordImms_agentiterm:selectOneMenu_10']")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgentLabel")
 private WebElement AgentLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:immsDetailssection_dateAdministedDate:dateInput_input']")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DateAdministeredTextBox")
 private WebElement DateAdministeredTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:immsDetailssection_dateAdministedDate:timeInput:timeInput']")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TimeAdministeredTextBox")
 private WebElement TimeAdministeredTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:immsDetailssection_consentReadinessReasonSelect:iTermSelectOneMenu']/div[3]/span")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConsentButton")
 private WebElement ConsentButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:immsDetailssection_consentReadinessReasonSelect:iTermSelectOneMenu_1']")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConsentObtainedLabel")
 private WebElement ConsentObtainedLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:immsDetailssection_providerFinder:providerAutoComplete:autoComplete_input']")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProviderTextBox")
 private WebElement ProviderTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:immsDetailssection_providerFinder:providerAutoComplete:autoComplete_panel']/ul/li/span[2]")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProviderLabel")
 private WebElement ProviderLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:addimmsdetails_vaccDetailssection1_LotInfo:lotNumberSelect:selectOneMenu']/div[3]/span")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LotNumberButton")
 private WebElement LotNumberButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:addimmsdetails_vaccDetailssection1_LotInfo:lotNumberSelect:selectOneMenu_2']")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LotNumberLabel")
 private WebElement LotNumberLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:addimmsdetails_vaccDetailssection1createImms_siteSelOne:iTermSelectOneMenu']/div[3]/span")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SiteButton")
 private WebElement SiteButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:addimmsdetails_vaccDetailssection1createImms_siteSelOne:iTermSelectOneMenu_3']")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SiteLabel")
 private WebElement SiteLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:addimmsdetails_vaccDetailssection1createImms_routeSelOne:iTermSelectOneMenu']/div[3]/span")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RouteButton")
 private WebElement RouteButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:addimmsdetails_vaccDetailssection1createImms_routeSelOne:iTermSelectOneMenu_2']")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RouteLabel")
 private WebElement RouteLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:immsDetails_Factory:Bottom_btnApplyAdd']")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ApplyButton")
 private WebElement ApplyButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='recordImmsForm:immsDetails_dataTable:dataTable_data']/tr[1]/td[1]/div/div[2]/span")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SelectRadioButton")
 private WebElement SelectRadioButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='actionMenuSave:commandButtonId']")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SaveButton")
 private WebElement SaveButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='infoMessage_container']/div/div/div[2]/span")
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunizationsSavedLabel")
 private WebElement ImmunizationsSavedLabel;
 private String defaultvalue_ImmunizationsSavedLabel = "The Client Immunization Profile was successfully updated.";
 public String defaultvalue_ImmunizationsSavedLabel (){
@@ -139,10 +148,33 @@ return false;
 }
 
 public WebElement verifyPresent_ImmunizationsLabel(){
-try{
+if (getElement_ImmunizationsLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ImmunizationsLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ImmunizationsLabel()==null) return null;
+}
 ImmunizationsLabel.isDisplayed();
 return ImmunizationsLabel;
+}
+
+public WebElement verifyEnabled_ImmunizationsLabel() throws Exception {
+try{
+ImmunizationsLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ImmunizationsLabel.isEnabled()) {
+throw new Exception("ImmunizationsLabel is not Enabled");
+}
+return ImmunizationsLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ImmunizationsLabel(){
+try{
+return waitForObject(this.PAGE, "ImmunizationsLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -180,10 +212,33 @@ return false;
 }
 
 public WebElement verifyPresent_ForecastByAgentButton(){
-try{
+if (getElement_ForecastByAgentButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ForecastByAgentButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ForecastByAgentButton()==null) return null;
+}
 ForecastByAgentButton.isDisplayed();
 return ForecastByAgentButton;
+}
+
+public WebElement verifyEnabled_ForecastByAgentButton() throws Exception {
+try{
+ForecastByAgentButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ForecastByAgentButton.isEnabled()) {
+throw new Exception("ForecastByAgentButton is not Enabled");
+}
+return ForecastByAgentButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ForecastByAgentButton(){
+try{
+return waitForObject(this.PAGE, "ForecastByAgentButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -214,10 +269,33 @@ return false;
 }
 
 public WebElement verifyPresent_RefreshForecastButton(){
-try{
+if (getElement_RefreshForecastButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RefreshForecastButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RefreshForecastButton()==null) return null;
+}
 RefreshForecastButton.isDisplayed();
 return RefreshForecastButton;
+}
+
+public WebElement verifyEnabled_RefreshForecastButton() throws Exception {
+try{
+RefreshForecastButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RefreshForecastButton.isEnabled()) {
+throw new Exception("RefreshForecastButton is not Enabled");
+}
+return RefreshForecastButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RefreshForecastButton(){
+try{
+return waitForObject(this.PAGE, "RefreshForecastButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -248,10 +326,33 @@ return false;
 }
 
 public WebElement verifyPresent_AddOneImmunizationButton(){
-try{
+if (getElement_AddOneImmunizationButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "AddOneImmunizationButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_AddOneImmunizationButton()==null) return null;
+}
 AddOneImmunizationButton.isDisplayed();
 return AddOneImmunizationButton;
+}
+
+public WebElement verifyEnabled_AddOneImmunizationButton() throws Exception {
+try{
+AddOneImmunizationButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!AddOneImmunizationButton.isEnabled()) {
+throw new Exception("AddOneImmunizationButton is not Enabled");
+}
+return AddOneImmunizationButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOneImmunizationButton(){
+try{
+return waitForObject(this.PAGE, "AddOneImmunizationButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -282,10 +383,33 @@ return false;
 }
 
 public WebElement verifyPresent_AddNonProviderButton(){
-try{
+if (getElement_AddNonProviderButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "AddNonProviderButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_AddNonProviderButton()==null) return null;
+}
 AddNonProviderButton.isDisplayed();
 return AddNonProviderButton;
+}
+
+public WebElement verifyEnabled_AddNonProviderButton() throws Exception {
+try{
+AddNonProviderButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!AddNonProviderButton.isEnabled()) {
+throw new Exception("AddNonProviderButton is not Enabled");
+}
+return AddNonProviderButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddNonProviderButton(){
+try{
+return waitForObject(this.PAGE, "AddNonProviderButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -332,10 +456,33 @@ return false;
 }
 
 public WebElement verifyPresent_AddImmunizationsLabel(){
-try{
+if (getElement_AddImmunizationsLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "AddImmunizationsLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_AddImmunizationsLabel()==null) return null;
+}
 AddImmunizationsLabel.isDisplayed();
 return AddImmunizationsLabel;
+}
+
+public WebElement verifyEnabled_AddImmunizationsLabel() throws Exception {
+try{
+AddImmunizationsLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!AddImmunizationsLabel.isEnabled()) {
+throw new Exception("AddImmunizationsLabel is not Enabled");
+}
+return AddImmunizationsLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddImmunizationsLabel(){
+try{
+return waitForObject(this.PAGE, "AddImmunizationsLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -373,10 +520,33 @@ return false;
 }
 
 public WebElement verifyPresent_AgentButton(){
-try{
+if (getElement_AgentButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "AgentButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_AgentButton()==null) return null;
+}
 AgentButton.isDisplayed();
 return AgentButton;
+}
+
+public WebElement verifyEnabled_AgentButton() throws Exception {
+try{
+AgentButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!AgentButton.isEnabled()) {
+throw new Exception("AgentButton is not Enabled");
+}
+return AgentButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AgentButton(){
+try{
+return waitForObject(this.PAGE, "AgentButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -423,10 +593,33 @@ return false;
 }
 
 public WebElement verifyPresent_AgentLabel(){
-try{
+if (getElement_AgentLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "AgentLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_AgentLabel()==null) return null;
+}
 AgentLabel.isDisplayed();
 return AgentLabel;
+}
+
+public WebElement verifyEnabled_AgentLabel() throws Exception {
+try{
+AgentLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!AgentLabel.isEnabled()) {
+throw new Exception("AgentLabel is not Enabled");
+}
+return AgentLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AgentLabel(){
+try{
+return waitForObject(this.PAGE, "AgentLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -481,10 +674,33 @@ return false;
 }
 
 public WebElement verifyPresent_DateAdministeredTextBox(){
-try{
+if (getElement_DateAdministeredTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "DateAdministeredTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_DateAdministeredTextBox()==null) return null;
+}
 DateAdministeredTextBox.isDisplayed();
 return DateAdministeredTextBox;
+}
+
+public WebElement verifyEnabled_DateAdministeredTextBox() throws Exception {
+try{
+DateAdministeredTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!DateAdministeredTextBox.isEnabled()) {
+throw new Exception("DateAdministeredTextBox is not Enabled");
+}
+return DateAdministeredTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_DateAdministeredTextBox(){
+try{
+return waitForObject(this.PAGE, "DateAdministeredTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -539,10 +755,33 @@ return false;
 }
 
 public WebElement verifyPresent_TimeAdministeredTextBox(){
-try{
+if (getElement_TimeAdministeredTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "TimeAdministeredTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_TimeAdministeredTextBox()==null) return null;
+}
 TimeAdministeredTextBox.isDisplayed();
 return TimeAdministeredTextBox;
+}
+
+public WebElement verifyEnabled_TimeAdministeredTextBox() throws Exception {
+try{
+TimeAdministeredTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!TimeAdministeredTextBox.isEnabled()) {
+throw new Exception("TimeAdministeredTextBox is not Enabled");
+}
+return TimeAdministeredTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_TimeAdministeredTextBox(){
+try{
+return waitForObject(this.PAGE, "TimeAdministeredTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -580,10 +819,33 @@ return false;
 }
 
 public WebElement verifyPresent_ConsentButton(){
-try{
+if (getElement_ConsentButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ConsentButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ConsentButton()==null) return null;
+}
 ConsentButton.isDisplayed();
 return ConsentButton;
+}
+
+public WebElement verifyEnabled_ConsentButton() throws Exception {
+try{
+ConsentButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ConsentButton.isEnabled()) {
+throw new Exception("ConsentButton is not Enabled");
+}
+return ConsentButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ConsentButton(){
+try{
+return waitForObject(this.PAGE, "ConsentButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -630,10 +892,33 @@ return false;
 }
 
 public WebElement verifyPresent_ConsentObtainedLabel(){
-try{
+if (getElement_ConsentObtainedLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ConsentObtainedLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ConsentObtainedLabel()==null) return null;
+}
 ConsentObtainedLabel.isDisplayed();
 return ConsentObtainedLabel;
+}
+
+public WebElement verifyEnabled_ConsentObtainedLabel() throws Exception {
+try{
+ConsentObtainedLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ConsentObtainedLabel.isEnabled()) {
+throw new Exception("ConsentObtainedLabel is not Enabled");
+}
+return ConsentObtainedLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ConsentObtainedLabel(){
+try{
+return waitForObject(this.PAGE, "ConsentObtainedLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -688,10 +973,33 @@ return false;
 }
 
 public WebElement verifyPresent_ProviderTextBox(){
-try{
+if (getElement_ProviderTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ProviderTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ProviderTextBox()==null) return null;
+}
 ProviderTextBox.isDisplayed();
 return ProviderTextBox;
+}
+
+public WebElement verifyEnabled_ProviderTextBox() throws Exception {
+try{
+ProviderTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ProviderTextBox.isEnabled()) {
+throw new Exception("ProviderTextBox is not Enabled");
+}
+return ProviderTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ProviderTextBox(){
+try{
+return waitForObject(this.PAGE, "ProviderTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -745,10 +1053,33 @@ return false;
 }
 
 public WebElement verifyPresent_ProviderLabel(){
-try{
+if (getElement_ProviderLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ProviderLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ProviderLabel()==null) return null;
+}
 ProviderLabel.isDisplayed();
 return ProviderLabel;
+}
+
+public WebElement verifyEnabled_ProviderLabel() throws Exception {
+try{
+ProviderLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ProviderLabel.isEnabled()) {
+throw new Exception("ProviderLabel is not Enabled");
+}
+return ProviderLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ProviderLabel(){
+try{
+return waitForObject(this.PAGE, "ProviderLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -786,10 +1117,33 @@ return false;
 }
 
 public WebElement verifyPresent_LotNumberButton(){
-try{
+if (getElement_LotNumberButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "LotNumberButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_LotNumberButton()==null) return null;
+}
 LotNumberButton.isDisplayed();
 return LotNumberButton;
+}
+
+public WebElement verifyEnabled_LotNumberButton() throws Exception {
+try{
+LotNumberButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!LotNumberButton.isEnabled()) {
+throw new Exception("LotNumberButton is not Enabled");
+}
+return LotNumberButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_LotNumberButton(){
+try{
+return waitForObject(this.PAGE, "LotNumberButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -836,10 +1190,33 @@ return false;
 }
 
 public WebElement verifyPresent_LotNumberLabel(){
-try{
+if (getElement_LotNumberLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "LotNumberLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_LotNumberLabel()==null) return null;
+}
 LotNumberLabel.isDisplayed();
 return LotNumberLabel;
+}
+
+public WebElement verifyEnabled_LotNumberLabel() throws Exception {
+try{
+LotNumberLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!LotNumberLabel.isEnabled()) {
+throw new Exception("LotNumberLabel is not Enabled");
+}
+return LotNumberLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_LotNumberLabel(){
+try{
+return waitForObject(this.PAGE, "LotNumberLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -877,10 +1254,33 @@ return false;
 }
 
 public WebElement verifyPresent_SiteButton(){
-try{
+if (getElement_SiteButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "SiteButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_SiteButton()==null) return null;
+}
 SiteButton.isDisplayed();
 return SiteButton;
+}
+
+public WebElement verifyEnabled_SiteButton() throws Exception {
+try{
+SiteButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!SiteButton.isEnabled()) {
+throw new Exception("SiteButton is not Enabled");
+}
+return SiteButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SiteButton(){
+try{
+return waitForObject(this.PAGE, "SiteButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -927,10 +1327,33 @@ return false;
 }
 
 public WebElement verifyPresent_SiteLabel(){
-try{
+if (getElement_SiteLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "SiteLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_SiteLabel()==null) return null;
+}
 SiteLabel.isDisplayed();
 return SiteLabel;
+}
+
+public WebElement verifyEnabled_SiteLabel() throws Exception {
+try{
+SiteLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!SiteLabel.isEnabled()) {
+throw new Exception("SiteLabel is not Enabled");
+}
+return SiteLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SiteLabel(){
+try{
+return waitForObject(this.PAGE, "SiteLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -968,10 +1391,33 @@ return false;
 }
 
 public WebElement verifyPresent_RouteButton(){
-try{
+if (getElement_RouteButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RouteButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RouteButton()==null) return null;
+}
 RouteButton.isDisplayed();
 return RouteButton;
+}
+
+public WebElement verifyEnabled_RouteButton() throws Exception {
+try{
+RouteButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RouteButton.isEnabled()) {
+throw new Exception("RouteButton is not Enabled");
+}
+return RouteButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RouteButton(){
+try{
+return waitForObject(this.PAGE, "RouteButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1018,10 +1464,33 @@ return false;
 }
 
 public WebElement verifyPresent_RouteLabel(){
-try{
+if (getElement_RouteLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RouteLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RouteLabel()==null) return null;
+}
 RouteLabel.isDisplayed();
 return RouteLabel;
+}
+
+public WebElement verifyEnabled_RouteLabel() throws Exception {
+try{
+RouteLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RouteLabel.isEnabled()) {
+throw new Exception("RouteLabel is not Enabled");
+}
+return RouteLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RouteLabel(){
+try{
+return waitForObject(this.PAGE, "RouteLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1059,10 +1528,33 @@ return false;
 }
 
 public WebElement verifyPresent_ApplyButton(){
-try{
+if (getElement_ApplyButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ApplyButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ApplyButton()==null) return null;
+}
 ApplyButton.isDisplayed();
 return ApplyButton;
+}
+
+public WebElement verifyEnabled_ApplyButton() throws Exception {
+try{
+ApplyButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ApplyButton.isEnabled()) {
+throw new Exception("ApplyButton is not Enabled");
+}
+return ApplyButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ApplyButton(){
+try{
+return waitForObject(this.PAGE, "ApplyButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1076,10 +1568,33 @@ return false;
 }
 
 public WebElement verifyPresent_SelectRadioButton(){
-try{
+if (getElement_SelectRadioButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "SelectRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_SelectRadioButton()==null) return null;
+}
 SelectRadioButton.isDisplayed();
 return SelectRadioButton;
+}
+
+public WebElement verifyEnabled_SelectRadioButton() throws Exception {
+try{
+SelectRadioButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!SelectRadioButton.isEnabled()) {
+throw new Exception("SelectRadioButton is not Enabled");
+}
+return SelectRadioButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SelectRadioButton(){
+try{
+return waitForObject(this.PAGE, "SelectRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1121,10 +1636,33 @@ return false;
 }
 
 public WebElement verifyPresent_SaveButton(){
-try{
+if (getElement_SaveButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "SaveButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_SaveButton()==null) return null;
+}
 SaveButton.isDisplayed();
 return SaveButton;
+}
+
+public WebElement verifyEnabled_SaveButton() throws Exception {
+try{
+SaveButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!SaveButton.isEnabled()) {
+throw new Exception("SaveButton is not Enabled");
+}
+return SaveButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SaveButton(){
+try{
+return waitForObject(this.PAGE, "SaveButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1171,10 +1709,33 @@ return false;
 }
 
 public WebElement verifyPresent_ImmunizationsSavedLabel(){
-try{
+if (getElement_ImmunizationsSavedLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ImmunizationsSavedLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ImmunizationsSavedLabel()==null) return null;
+}
 ImmunizationsSavedLabel.isDisplayed();
 return ImmunizationsSavedLabel;
+}
+
+public WebElement verifyEnabled_ImmunizationsSavedLabel() throws Exception {
+try{
+ImmunizationsSavedLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ImmunizationsSavedLabel.isEnabled()) {
+throw new Exception("ImmunizationsSavedLabel is not Enabled");
+}
+return ImmunizationsSavedLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ImmunizationsSavedLabel(){
+try{
+return waitForObject(this.PAGE, "ImmunizationsSavedLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1185,5 +1746,156 @@ builder.moveToElement(ImmunizationsSavedLabel).perform();
 ImmunizationsSavedLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
+public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+String action = "";
+try {
+action = "IMM_Immunizations [ImmunizationsLabel]";
+if (verifyPresent_ImmunizationsLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ForecastByAgentButton]";
+if (verifyPresent_ForecastByAgentButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [RefreshForecastButton]";
+if (verifyPresent_RefreshForecastButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [AddOneImmunizationButton]";
+if (verifyPresent_AddOneImmunizationButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [AddNonProviderButton]";
+if (verifyPresent_AddNonProviderButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [AddImmunizationsLabel]";
+if (verifyPresent_AddImmunizationsLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [AgentButton]";
+if (verifyPresent_AgentButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [AgentLabel]";
+if (verifyPresent_AgentLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [DateAdministeredTextBox]";
+if (verifyPresent_DateAdministeredTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [TimeAdministeredTextBox]";
+if (verifyPresent_TimeAdministeredTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ConsentButton]";
+if (verifyPresent_ConsentButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ConsentObtainedLabel]";
+if (verifyPresent_ConsentObtainedLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ProviderTextBox]";
+if (verifyPresent_ProviderTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ProviderLabel]";
+if (verifyPresent_ProviderLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [LotNumberButton]";
+if (verifyPresent_LotNumberButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [LotNumberLabel]";
+if (verifyPresent_LotNumberLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [SiteButton]";
+if (verifyPresent_SiteButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [SiteLabel]";
+if (verifyPresent_SiteLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [RouteButton]";
+if (verifyPresent_RouteButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [RouteLabel]";
+if (verifyPresent_RouteLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ApplyButton]";
+if (verifyPresent_ApplyButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [SelectRadioButton]";
+if (verifyPresent_SelectRadioButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [SaveButton]";
+if (verifyPresent_SaveButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ImmunizationsSavedLabel]";
+if (verifyPresent_ImmunizationsSavedLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
 
 }

@@ -26,9 +26,9 @@ public class eHealthPortalAction extends BaseAction{
 //			eHealthPortalPage.validatePageLoaded(driver);
 //			test.pass(action + " - loaded");
 			
-			action = "LoginPage_PPE [eHealth Portal - Login Button]";
-			eHealthPortalPage.click_LoginButton();  
-			test.pass(action + " - selected");
+//			action = "LoginPage_PPE [eHealth Portal - Login Button]";
+//			eHealthPortalPage.click_LoginButton();  
+//			test.pass(action + " - selected");
 			  
 			action = "LoginPage_PPE [eHealth Portal - Login Credentials]";
 			EnterCredentialsAndLogin(eHealthPortalPage,new String[]{ user, psw});
@@ -45,12 +45,15 @@ public class eHealthPortalAction extends BaseAction{
 			
 			action = "LoginPage_PPE [eHealth Portal - Panorama 3.1 Link]";
 			//eHealthPortalPage.wait_PanoramaLink(driver);
-			eHealthPortalPage.click_PanoramaLink(); // AK
+			//eHealthPortalPage.click_PanoramaLink(); // AK
 			//eHealthPortalPage.hoverover_ApplicationMenuLink(driver);
 			//eHealthPortalPage.click_PanoramaMenu31Link();
-			eHealthPortalPage.findObj(driver, IdentifierType.xpath, ".//*[@id='pt-portlet-content-19869']/a", false,Properties.waitShort/1000).click();
+			//eHealthPortalPage.findObj(driver, IdentifierType.xpath, ".//*[@id='pt-portlet-content-19869']/a", false,Properties.waitShort/1000).click();
+			//test.pass(action + " - clicked");
+			eHealthPortalPage.hoverover_ApplicationMenuLink(driver);
+			eHealthPortalPage.click_PanoramaImmunization31Link();
 			test.pass(action + " - clicked");
-			
+			eHealthPortalPage.click_AgreeButton();
 			//change tab
 			//BaseAction.switchToWindow(driver, "gateway");
 			
@@ -79,10 +82,10 @@ public class eHealthPortalAction extends BaseAction{
 //			action = "LoginPage_PPE [eHealth Portal]";
 //			eHealthPortalPage.validatePageLoaded(driver);
 //			test.pass(action + " - loaded");
-			
-			action = "LoginPage_PPE [eHealth Portal - Login Button]";
-			eHealthPortalPage.click_LoginButton();  
-			test.pass(action + " - selected");
+			//AK: update with new portal page 06 June 2018
+//			action = "LoginPage_PPE [eHealth Portal - Login Button]";
+//			eHealthPortalPage.click_LoginButton();  
+//			test.pass(action + " - selected");
 			  
 			action = "LoginPage_PPE [eHealth Portal - Login Credentials]";
 			EnterCredentialsAndLogin(eHealthPortalPage,new String[]{ user, psw});
@@ -101,14 +104,14 @@ public class eHealthPortalAction extends BaseAction{
 			//eHealthPortalPage.wait_PanoramaLink(driver);
 			//eHealthPortalPage.click_PanoramaLink();  AK
 			eHealthPortalPage.hoverover_ApplicationMenuLink(driver);
-			eHealthPortalPage.click_PanoramaMenu31Link();
+			eHealthPortalPage.click_PanoramaImmunization31Link();
 			test.pass(action + " - clicked");
 		  
 		    action = "LoginPage_PPE [eHealth Portal - Panorama Immunization 3.1 Link]";
 		    //for(int i = 0; i < Properties.numberOfRetries;i++){
 		    	
 		    	//eHealthPortalPage.click_PanoramaImmunizationLink(); AK
-		    eHealthPortalPage.click_PanoramaImmunization31Link();
+		    eHealthPortalPage.click_AgreeButton();
 		    //	if(eHealthPortalPage.verifyPresent_PanoramaImmunizationLink()== null){
 		    //		break;
 		    //	}else{

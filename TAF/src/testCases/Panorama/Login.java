@@ -72,18 +72,21 @@ public class Login extends BaseTestCase{
 
 			// Switch window: Panorama-IMMU-AUP
 			action = "LoginPage_PPE [eHealth Portal - Panorama Window]";
-			if (appModules.BaseAction.waitForWindow(driver, "PanoramaIMMU-3.1-AUP")) {
+		/*	if (appModules.BaseAction.waitForWindow(driver, "PanoramaIMMU-3.1-AUP")) {
 				test.pass(action + " - switch");
 			} else {
 				throw new Exception(action);
+			};  */
+			//AK 07 June 2018 for new eHO portal
+			for(String winHandle : driver.getWindowHandles()){
+			    driver.switchTo().window(winHandle);
 			}
-			;
 
 			appModules.BaseAction.clickOverridelink(driver);
 
 			// TODO: TERMS OF ACCESS AND USE
-			appModules.Panorama.TermsOfAccessAction.agreeToTermsOfAccess(driver, test);
-			Thread.sleep(Properties.waitShort);
+		//	appModules.Panorama.TermsOfAccessAction.agreeToTermsOfAccess(driver, test);
+		//	Thread.sleep(Properties.waitShort);
 			
 			//TODO: manually enter token and confirm
 			JFrame frame = new JFrame();
@@ -144,18 +147,21 @@ public class Login extends BaseTestCase{
 
 			// Switch window: Panorama-IMMU-AUP
 			action = "LoginPage_PPE [eHealth Portal - Panorama Window]";
-			if (appModules.BaseAction.waitForWindow(driver, "PanoramaIMMU-3.1-AUP")) {
+		/*	if (appModules.BaseAction.switchToWindow(driver, "Panorama")) {
 				test.pass(action + " - switch");
 			} else {
 				throw new Exception(action);
+			}; */
+			//AK 07 June 2018 for new eHO portal
+			for(String winHandle : driver.getWindowHandles()){
+			    driver.switchTo().window(winHandle);
 			}
-			;
 
 			appModules.BaseAction.clickOverridelink(driver);
 
 			// TODO: TERMS OF ACCESS AND USE
-			appModules.Panorama.TermsOfAccessAction.agreeToTermsOfAccess(driver, test);
-			Thread.sleep(Properties.waitShort);
+			//appModules.Panorama.TermsOfAccessAction.agreeToTermsOfAccess(driver, test);
+			//Thread.sleep(Properties.waitLong*2);
 			// TODO: SecurityWeb/Portal
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),

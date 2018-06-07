@@ -216,7 +216,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  if(massImms.verifyPresent_CalendarButton()!= null) {
 				  massImms.click_CalendarButton();
 				  //QA5
-				  WebElement dateWidget = driver.findElement(By.xpath("html/body/div[14]/div/div[2]/div")); 
+				  WebElement dateWidget = driver.findElement(By.xpath(".//div[@class='calendars-month-header']/following::tbody")); 
 				  //QA6
 				  //WebElement dateWidget = massImms.getElement_DateWidgetWebElement();
 		          List<WebElement> columns=dateWidget.findElements(By.tagName("td"));  
