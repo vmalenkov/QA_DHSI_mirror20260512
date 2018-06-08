@@ -71,16 +71,16 @@ public class Login extends BaseTestCase{
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 
 			// Switch window: Panorama-IMMU-AUP
-			action = "LoginPage_PPE [eHealth Portal - Panorama Window]";
-		/*	if (appModules.BaseAction.waitForWindow(driver, "PanoramaIMMU-3.1-AUP")) {
-				test.pass(action + " - switch");
-			} else {
-				throw new Exception(action);
-			};  */
+		//	action = "LoginPage_PPE [eHealth Portal - Panorama Window]";
+		//	if (appModules.BaseAction.waitForWindow(driver, "Panorama")) {
+		//		test.pass(action + " - switch");
+		//	} else {
+		//		throw new Exception(action);
+		//	};
 			//AK 07 June 2018 for new eHO portal
-			for(String winHandle : driver.getWindowHandles()){
-			    driver.switchTo().window(winHandle);
-			}
+			//for(String winHandle : driver.getWindowHandles()){
+			//    driver.switchTo().window(winHandle);
+			//}
 
 			appModules.BaseAction.clickOverridelink(driver);
 
@@ -96,6 +96,11 @@ public class Login extends BaseTestCase{
 			JOptionPane.showMessageDialog(frame, "Enter PIN/Token and confirm", "Authentication", JOptionPane.INFORMATION_MESSAGE);
 			frame.setVisible(false);
             frame.dispose();
+            
+          //AK 07 June 2018 for new eHO portal
+			for(String winHandle : driver.getWindowHandles()){
+			    driver.switchTo().window(winHandle);
+			}
             
 			// TODO: SecurityWeb/Portal
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
