@@ -71,10 +71,6 @@ public class Login extends BaseTestCase{
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 
 			// Switch window: Panorama-IMMU-AUP
-<<<<<<< HEAD
-			action = "LoginPage_PPE [eHealth Portal - Panorama Window]";
-		
-=======
 		//	action = "LoginPage_PPE [eHealth Portal - Panorama Window]";
 		//	if (appModules.BaseAction.waitForWindow(driver, "Panorama")) {
 		//		test.pass(action + " - switch");
@@ -87,7 +83,6 @@ public class Login extends BaseTestCase{
 			//}
 
 			appModules.BaseAction.clickOverridelink(driver);
->>>>>>> branch 'master' of https://github.com/MOHLTC11/QA_DHSI
 
 			// TODO: TERMS OF ACCESS AND USE
 		//	appModules.Panorama.TermsOfAccessAction.agreeToTermsOfAccess(driver, test);
@@ -102,24 +97,10 @@ public class Login extends BaseTestCase{
 			frame.setVisible(false);
             frame.dispose();
             
-<<<<<<< HEAD
-            	if (appModules.BaseAction.waitForWindow(driver, "panoramadhir.prod.ehealthontario.ca")) { //eas.ehealthontario.ca PanoramaIMMU-3.1-AUP
-			test.pass(action + " - switch");
-			} else {
-				throw new Exception(action);
-			};  
-			//AK 07 June 2018 for new eHO portal
-			//for(String winHandle : driver.getWindowHandles()){
-			//    driver.switchTo().window(winHandle);
-			//}
-	
-			appModules.BaseAction.clickOverridelink(driver);
-=======
           //AK 07 June 2018 for new eHO portal
 			for(String winHandle : driver.getWindowHandles()){
 			    driver.switchTo().window(winHandle);
 			}
->>>>>>> branch 'master' of https://github.com/MOHLTC11/QA_DHSI
             
 			// TODO: SecurityWeb/Portal
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
@@ -136,6 +117,7 @@ public class Login extends BaseTestCase{
 		return result;
 
 	}
+	
 	public String Login_PPE(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
