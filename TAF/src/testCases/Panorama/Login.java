@@ -72,17 +72,7 @@ public class Login extends BaseTestCase{
 
 			// Switch window: Panorama-IMMU-AUP
 			action = "LoginPage_PPE [eHealth Portal - Panorama Window]";
-		/*	if (appModules.BaseAction.waitForWindow(driver, "PanoramaIMMU-3.1-AUP")) {
-				test.pass(action + " - switch");
-			} else {
-				throw new Exception(action);
-			};  */
-			//AK 07 June 2018 for new eHO portal
-			for(String winHandle : driver.getWindowHandles()){
-			    driver.switchTo().window(winHandle);
-			}
-
-			appModules.BaseAction.clickOverridelink(driver);
+		
 
 			// TODO: TERMS OF ACCESS AND USE
 		//	appModules.Panorama.TermsOfAccessAction.agreeToTermsOfAccess(driver, test);
@@ -96,6 +86,18 @@ public class Login extends BaseTestCase{
 			JOptionPane.showMessageDialog(frame, "Enter PIN/Token and confirm", "Authentication", JOptionPane.INFORMATION_MESSAGE);
 			frame.setVisible(false);
             frame.dispose();
+            
+            	if (appModules.BaseAction.waitForWindow(driver, "panoramadhir.prod.ehealthontario.ca")) { //eas.ehealthontario.ca PanoramaIMMU-3.1-AUP
+			test.pass(action + " - switch");
+			} else {
+				throw new Exception(action);
+			};  
+			//AK 07 June 2018 for new eHO portal
+			//for(String winHandle : driver.getWindowHandles()){
+			//    driver.switchTo().window(winHandle);
+			//}
+	
+			appModules.BaseAction.clickOverridelink(driver);
             
 			// TODO: SecurityWeb/Portal
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
