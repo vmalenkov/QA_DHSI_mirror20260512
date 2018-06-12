@@ -32,8 +32,8 @@ public class IMM_RO6016BAction extends BaseAction{
 		String action = "";
 		boolean isPass = true;
 		
-		
-			  pageObjects.Panorama.IMM_Reports ro6016B=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+		      pageObjects.Panorama.IMM_Reports reports=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+			  //pageObjects.Panorama.IMM_Reports reports=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
 			  pageObjects.Panorama.IMMPage iMMPage=(pageObjects.Panorama.IMMPage)BasePage.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
 			  pageObjects.Panorama.IMMPage258 iMMPage258=(pageObjects.Panorama.IMMPage258)BasePage.getWebPage(pageObjects.Panorama.IMMPage258.PAGE, driver);
 			  Util.initResultSwitch(true);
@@ -41,7 +41,7 @@ public class IMM_RO6016BAction extends BaseAction{
 			 try
 			  {
 			    action = "Click Immunization Standard reports folder";
-			    ro6016B.click_ShowImmReportButton();
+			    reports.click_ShowImmReportButton();
 				test.pass(action + " - clicked");
 			  } catch(NoSuchElementException ne1)
 			  {
@@ -72,30 +72,30 @@ public class IMM_RO6016BAction extends BaseAction{
 		            Thread.sleep(Properties.waitLong * 2);
 		            }
 			  
-			      if(ro6016B.verifyPresent_StandardReportsLabel()!= null) {
-				  if(ro6016B.verifyText_StandardReportsLabel(ro6016B.defaultvalue_StandardReportsLabel())) {
+			      if(reports.verifyPresent_StandardReportsLabel()!= null) {
+				  if(reports.verifyText_StandardReportsLabel(reports.defaultvalue_StandardReportsLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
-					  test.fail(action + " - Title [" + ro6016B.getText_StandardReportsLabel() 
-					  				+ "] doesn't match expected [" + ro6016B.defaultvalue_StandardReportsLabel() + "]");
+					  test.fail(action + " - Title [" + reports.getText_StandardReportsLabel() 
+					  				+ "] doesn't match expected [" + reports.defaultvalue_StandardReportsLabel() + "]");
 				  }
 			      }else {
 				  test.fail(action + " - not present");
 			      }
 			  
 			     action = "Click Immunization Standard reports folder";
-			     if(ro6016B.verifyPresent_ShowImmReportButton()!= null) {
-				    ro6016B.click_ShowImmReportButton();
+			     if(reports.verifyPresent_ShowImmReportButton()!= null) {
+				    reports.click_ShowImmReportButton();
 				    test.pass(action + " - clicked");
 			       }else {
 			              test.fail(action + " - not present");
 		           }
 			  } 
-			  
-			  action = "Click ro6016B";
+			 Thread.sleep(Properties.waitShort);
+			  action = "Click reports";
 			 // ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
-			  if(ro6016B.verifyPresent_RO6016BLink()!= null) {
-				  ro6016B.click_RO6016BLink_JavascriptExecutor(driver);
+			  if(reports.verifyPresent_RO6016BLink()!= null) {
+				  reports.click_RO6016BLink_JavascriptExecutor(driver);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -103,7 +103,7 @@ public class IMM_RO6016BAction extends BaseAction{
 			  
 			  Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
-			  if(ro6016B.verifyPresent_ReportFiltersLabel()!= null) {
+			  if(reports.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
 			 }else {
 			     test.fail(action + " - not present");
@@ -111,22 +111,22 @@ public class IMM_RO6016BAction extends BaseAction{
 			  
 			  Thread.sleep(Properties.waitShort);
 			  action = "Select Excel report output radio button";
-			  if(ro6016B.verifyPresent_BExcelRadioButton()!= null) {
-				  ro6016B.select_BExcelRadioButton();
+			  if(reports.verifyPresent_BExcelRadioButton()!= null) {
+				  reports.select_BExcelRadioButton();
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Verify Excel Data report output radio button";
-			  if(ro6016B.verifyPresent_BExcelDataRadioButton()!= null) {
+			  if(reports.verifyPresent_BExcelDataRadioButton()!= null) {
 				 test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  /*
 			  action = "Verify Word report output radio button";
-			  if(ro6016B.verifyPresent_RO6016BWordRadioButton()!= null) {
+			  if(reports.verifyPresent_RO6016BWordRadioButton()!= null) {
 				 test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
@@ -135,7 +135,7 @@ public class IMM_RO6016BAction extends BaseAction{
 			  Thread.sleep(Properties.waitShort);
 			   
 			    action = "Verify school drop down";
-			    if(ro6016B.verifyPresent_RO6016BSchoolList()!= null) {
+			    if(reports.verifyPresent_RO6016BSchoolList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -144,11 +144,11 @@ public class IMM_RO6016BAction extends BaseAction{
 			    if(!school.equals(""))
 				  {
 				    action = "Select school value";
-				    if(ro6016B.verifyPresent_RO6016BSchoolList()!= null) {
-				    	ro6016B.click_RO6016BSchoolLabel();
+				    if(reports.verifyPresent_RO6016BSchoolList()!= null) {
+				    	reports.click_RO6016BSchoolLabel();
 				    	Thread.sleep(Properties.waitShort);
-				    	//ro6016B.select_RO6016BSchoolList(school);
-				    	WebElement schoolList = ro6016B.getElement_RO6016BSchoolList();
+				    	//reports.select_RO6016BSchoolList(school);
+				    	WebElement schoolList = reports.getElement_RO6016BSchoolList();
 				    	List<WebElement> options = schoolList.findElements(By.tagName("li"));
 				    	for (WebElement option : options) 
 				    	{
@@ -165,7 +165,7 @@ public class IMM_RO6016BAction extends BaseAction{
 			    ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 			    Thread.sleep(Properties.waitLong);
 			    action = "Verify school year drop down";
-			    if(ro6016B.verifyPresent_RO6016BSchoolYearList()!= null) {
+			    if(reports.verifyPresent_RO6016BSchoolYearList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -174,11 +174,11 @@ public class IMM_RO6016BAction extends BaseAction{
 			    if(!schoolYear.equals(""))
 				  {
 				    action = "Select school year value";
-				    if(ro6016B.verifyPresent_RO6016BSchoolYearList()!= null) {
+				    if(reports.verifyPresent_RO6016BSchoolYearList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	ro6016B.click_RO6016BSchoolYearLabel();
+				    	reports.click_RO6016BSchoolYearLabel();
 				    	Thread.sleep(Properties.waitShort);
-				       	ro6016B.select_RO6016BSchoolYearList(schoolYear);
+				       	reports.select_RO6016BSchoolYearList(schoolYear);
 				        test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
@@ -187,7 +187,7 @@ public class IMM_RO6016BAction extends BaseAction{
 			    
 			    Thread.sleep(Properties.waitLong);
 			    action = "Verify grade drop down";
-			    if(ro6016B.verifyPresent_RO6016BGradeList()!= null) {
+			    if(reports.verifyPresent_RO6016BGradeList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -196,11 +196,11 @@ public class IMM_RO6016BAction extends BaseAction{
 			    if(!grade.equals(""))
 				  {
 				    action = "Select grade value";
-				    if(ro6016B.verifyPresent_RO6016BGradeList()!= null) {
+				    if(reports.verifyPresent_RO6016BGradeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	ro6016B.click_RO6016BGradeLabel();
+				    	reports.click_RO6016BGradeLabel();
 				    	Thread.sleep(Properties.waitShort);
-				       	ro6016B.select_RO6016BGradeList(grade);
+				       	reports.select_RO6016BGradeList(grade);
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
@@ -209,7 +209,7 @@ public class IMM_RO6016BAction extends BaseAction{
 			  
 			    Thread.sleep(Properties.waitLong);
 			    action = "Verify Available Gender text box";
-			    if(ro6016B.verifyPresent_AvailableGenderTextBox()!= null) {
+			    if(reports.verifyPresent_AvailableGenderTextBox()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -217,7 +217,7 @@ public class IMM_RO6016BAction extends BaseAction{
 			    
 			    Thread.sleep(Properties.waitShort);
 			    action = "Verify Selected Gender text box";
-			    if(ro6016B.verifyPresent_SelectedGenderTextBox()!= null) {
+			    if(reports.verifyPresent_SelectedGenderTextBox()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -225,8 +225,8 @@ public class IMM_RO6016BAction extends BaseAction{
 			    
 			    Thread.sleep(Properties.waitLong);
 			    action = "Verify Select All Gender";
-			    if(ro6016B.verifyPresent_SelectAllGenderButton()!= null) {
-			       ro6016B.click_SelectAllGenderButton();	
+			    if(reports.verifyPresent_SelectAllGenderButton()!= null) {
+			       reports.click_SelectAllGenderButton();	
 				   test.pass(action + " - selected");
 			    }else {
 			     test.fail(action + " - not present");
@@ -234,7 +234,7 @@ public class IMM_RO6016BAction extends BaseAction{
 			    
 			    Thread.sleep(Properties.waitLong);
 			  action = "Verify Date of birth from text box";
-			    if(ro6016B.verifyPresent_DateFromTextBox()!= null) {
+			    if(reports.verifyPresent_DateFromTextBox()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -244,8 +244,8 @@ public class IMM_RO6016BAction extends BaseAction{
 			  if(!dobFrom.equals(""))
 			  {
 			    action = "Enter DOB from Date";
-			    if(ro6016B.verifyPresent_DateFromTextBox()!= null) {
-				  ro6016B.fill_DateFromTextBox(dobFrom, 1000);
+			    if(reports.verifyPresent_DateFromTextBox()!= null) {
+				  reports.fill_DateFromTextBox(dobFrom, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
@@ -254,7 +254,7 @@ public class IMM_RO6016BAction extends BaseAction{
 			  
 			  Thread.sleep(Properties.waitLong);
 			  action = "Verify Date of birth To text box";
-			    if(ro6016B.verifyPresent_DateToTextBox()!= null) {
+			    if(reports.verifyPresent_DateToTextBox()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -264,8 +264,8 @@ public class IMM_RO6016BAction extends BaseAction{
 			  if(!dobTo.equals(""))
 			  {
 			    action = "Enter End date";
-			    if(ro6016B.verifyPresent_DateToTextBox()!= null) {
-				  ro6016B.fill_DateToTextBox(dobTo, 1000);
+			    if(reports.verifyPresent_DateToTextBox()!= null) {
+				  reports.fill_DateToTextBox(dobTo, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
@@ -273,14 +273,14 @@ public class IMM_RO6016BAction extends BaseAction{
 			  }
 			  //Thread.sleep(Properties.waitShort);
 			  
-			  //ro6016B.click_ReportFiltersLabel();
+			  //reports.click_ReportFiltersLabel();
 			  Thread.sleep(Properties.waitShort);  
 			  
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 			  String res = "";
 			  action = "Verify Generate button";
-			  if(ro6016B.verifyPresent_GenerateReportButton()!= null) {
-				  WebElement generateButton = ro6016B.getElement_GenerateReportButton();
+			  if(reports.verifyPresent_GenerateReportButton()!= null) {
+				  WebElement generateButton = reports.getElement_GenerateReportButton();
 				  if(generateButton.isEnabled())
 				  {
 					  //Provide form id in BaseAction.buildRequest method for which encoded key value paired request build is required to generate report
@@ -308,8 +308,8 @@ public class IMM_RO6016BAction extends BaseAction{
 		      }
 			  
 			  action = "Click Return to go back to reports folder";
-			    if(ro6016B.verifyPresent_ReturnButton()!= null) {
-			       ro6016B.click_ReturnButton();
+			    if(reports.verifyPresent_ReturnButton()!= null) {
+			       reports.click_ReturnButton();
 				   test.pass(action + " - clicked");
 			    }else {
 			     test.fail(action + " - not present");
@@ -317,7 +317,7 @@ public class IMM_RO6016BAction extends BaseAction{
 			  
 		}catch (Exception e){
 			test.fail(action + " - failed");
-			ro6016B.click_ReturnButton();
+			reports.click_ReturnButton();
 			throw e;
 		}
 	}
