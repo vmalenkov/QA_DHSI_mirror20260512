@@ -129,7 +129,7 @@ public class INV_RO0030Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void Enter_StartDate(WebDriver driver, ExtentTest test, String inputData) throws Exception {
+	public static void Enter_StartDate(WebDriver driver, ExtentTest test, String inputData, String ExpectedInputData) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
@@ -138,7 +138,7 @@ public class INV_RO0030Action extends INV_ROBaseAction {
 			action = "RO0030 Filters [Enter StartDate]";
 			INV_ReportFilterPg.fill_RO0030StartDateTextBox(inputData, Properties.waitShort);
 			
-			if(INV_ReportFilterPg.verifyText_RO0030StartDateTextBox(inputData)) {
+			if(INV_ReportFilterPg.verifyText_RO0030StartDateTextBox(ExpectedInputData)) {
 				test.pass(action + " - filled with [" + inputData + "]");
 			}else {
 				test.fail(action + " - not filled with [" + inputData + "]");
@@ -154,7 +154,7 @@ public class INV_RO0030Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void Enter_EndDate(WebDriver driver, ExtentTest test, String inputData) throws Exception {
+	public static void Enter_EndDate(WebDriver driver, ExtentTest test, String inputData, String ExpectedInputData) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
@@ -163,7 +163,7 @@ public class INV_RO0030Action extends INV_ROBaseAction {
 			action = "RO0030 Filters [Enter EndDate]";
 			INV_ReportFilterPg.fill_RO0030EndDateTextBox(inputData, Properties.waitShort);
 			
-			if(INV_ReportFilterPg.verifyText_RO0030EndDateTextBox(inputData)) {
+			if(INV_ReportFilterPg.verifyText_RO0030EndDateTextBox(ExpectedInputData)) {
 				test.pass(action + " - filled with [" + inputData + "]");
 			}else {
 				test.fail(action + " - not filled with [" + inputData + "]");
