@@ -39,6 +39,8 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
+			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, test);
+			
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 
@@ -49,74 +51,72 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 				test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [ReportOutputRO0010RadioButton]";
-			if (INV_ReportFilterPg.verifyPresent_ReportOutputRO0010RadioButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0010ReportOutputRadioButton() == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [HPCRO0010Label]";
-			if (INV_ReportFilterPg.verifyPresent_HPCRO0010Label() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0010HPCLabel() == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [HPCRO0010List]";
-			if (INV_ReportFilterPg.verifyPresent_HPCRO0010List() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0010HPCList() == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [HPLTypeRO0010Label]";
-			if (INV_ReportFilterPg.verifyPresent_HPLTypeRO0010Label() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0010HPLTypeLabel() == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [HPLTypeRO0010List]";
-			if (INV_ReportFilterPg.verifyPresent_HPLTypeRO0010List() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0010HPLTypeList() == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [AvailableLotStatusRO0010List]";
-			if (INV_ReportFilterPg.verifyPresent_AvailableLotStatusRO0010List() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0010AvailableLotStatusList() == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [SelectedLotStatusRO0010List]";
-			if (INV_ReportFilterPg.verifyPresent_SelectedLotStatusRO0010List() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0010SelectedLotStatusList() == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [ProductAltIDRO0010Label]";
-			if (INV_ReportFilterPg.verifyPresent_ProductAltIDRO0010Label() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0010ProductAltIDLabel() == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [ProductAltIDRO0010List]";
-			if (INV_ReportFilterPg.verifyPresent_ProductAltIDRO0010List() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0010ProductAltIDList() == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [MonthsToExpiryRO0010Label]";
-			if (INV_ReportFilterPg.verifyPresent_MonthsToExpiryRO0010Label() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0010MonthsToExpiryLabel() == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [MonthsToExpiryRO0010List]";
-			if (INV_ReportFilterPg.verifyPresent_MonthsToExpiryRO0010List() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0010MonthsToExpiryList() == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			
-			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, test);
-
 		} catch (Exception e) {
 			test.fail(action + " - failed");
 			throw e;
@@ -130,18 +130,18 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0010 Filters [HPC Label]";
-			INV_ReportFilterPg.click_HPCRO0010Label();
+			INV_ReportFilterPg.click_RO0010HPCLabel();
 			test.pass(action + " - clicked");
 			Thread.sleep(Properties.waitLong);
 			
 			action = "RO0010 Filters [HPC List]";
-			if (INV_ReportFilterPg.verifyPresent_HPCRO0010List() != null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0010HPCList() != null) {
 				if(HPC.equalsIgnoreCase("NA")) {
-					INV_ReportFilterPg.selectbyind_HPCRO0010List(1);
+					INV_ReportFilterPg.selectbyind_RO0010HPCList(1);
 					test.pass(action + " - selected [1]");
 				}else {
-					INV_ReportFilterPg.select_HPCRO0010List(HPC);
-					if (INV_ReportFilterPg.verifyText_HPCRO0010Label(HPC)) {
+					INV_ReportFilterPg.select_RO0010HPCList(HPC);
+					if (INV_ReportFilterPg.verifyText_RO0010HPCLabel(HPC)) {
 						test.pass(action + " - selected [" + HPC + "]");
 					}else {
 						test.fail(action + " - not selected [" + HPC + "]");
@@ -171,18 +171,18 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0010 Filters [HPL Type Label]";
-			INV_ReportFilterPg.click_HPLTypeRO0010Label();
+			INV_ReportFilterPg.click_RO0010HPLTypeLabel();
 			test.pass(action + " - clicked");
 			Thread.sleep(Properties.waitLong);
 			
 			action = "RO0010 Filters [HPL Type List]";
-			if (INV_ReportFilterPg.verifyPresent_HPLTypeRO0010List() != null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0010HPLTypeList() != null) {
 				if(HPLType.equalsIgnoreCase("NA")) {
-					INV_ReportFilterPg.selectbyind_HPLTypeRO0010List(1);
+					INV_ReportFilterPg.selectbyind_RO0010HPLTypeList(1);
 					test.pass(action + " - selected [1]");
 				}else {
-					INV_ReportFilterPg.select_HPLTypeRO0010List(HPLType);
-					if (INV_ReportFilterPg.verifyText_HPLTypeRO0010Label(HPLType)) {
+					INV_ReportFilterPg.select_RO0010HPLTypeList(HPLType);
+					if (INV_ReportFilterPg.verifyText_RO0010HPLTypeLabel(HPLType)) {
 						test.pass(action + " - selected [" + HPLType + "]");
 					}else {
 						test.fail(action + " - not selected [" + HPLType + "]");
@@ -211,18 +211,18 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0010 Filters [Months to Expiry Label]";
-			INV_ReportFilterPg.click_MonthsToExpiryRO0010Label();
+			INV_ReportFilterPg.click_RO0010MonthsToExpiryLabel();
 			test.pass(action + " - clicked");
 			Thread.sleep(Properties.waitLong);
 			
 			action = "RO0010 Filters [Months to Expiry List]";
-			if (INV_ReportFilterPg.verifyPresent_HPLTypeRO0010List() != null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0010HPLTypeList() != null) {
 				if(MonthstoExpiry.equalsIgnoreCase("NA")) {
-					INV_ReportFilterPg.selectbyind_ProductAltIDRO0010List(1);
+					INV_ReportFilterPg.selectbyind_RO0010ProductAltIDList(1);
 					test.pass(action + " - selected [1]");
 				}else {
-					INV_ReportFilterPg.select_MonthsToExpiryRO0010List(MonthstoExpiry);
-					if (INV_ReportFilterPg.verifyText_MonthsToExpiryRO0010Label(MonthstoExpiry)) {
+					INV_ReportFilterPg.select_RO0010MonthsToExpiryList(MonthstoExpiry);
+					if (INV_ReportFilterPg.verifyText_RO0010MonthsToExpiryLabel(MonthstoExpiry)) {
 						test.pass(action + " - selected [" + MonthstoExpiry + "]");
 					}else {
 						test.fail(action + " - not selected [" + MonthstoExpiry + "]");
@@ -248,7 +248,7 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0010 Filters [Available Lot Status All]";
-			INV_ReportFilterPg.click_SlectAllLotStatusRO0010Button();
+			INV_ReportFilterPg.click_RO0010SlectAllLotStatusButton();
 			test.pass(action + " - clicked");
 									
 		} catch (Exception e) {
