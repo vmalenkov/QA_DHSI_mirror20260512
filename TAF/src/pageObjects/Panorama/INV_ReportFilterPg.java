@@ -82,6 +82,45 @@ private WebElement RO0020DrillDownOrderDetailsLabel;
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0020DrillDownOrderDetailsList")
 private WebElement RO0020DrillDownOrderDetailsList;
 
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030ReportLabel")
+private WebElement RO0030ReportLabel;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030ReportOutputExcelRadioButton")
+private WebElement RO0030ReportOutputExcelRadioButton;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030ReportOutputExcelDataOnlyRadioButton")
+private WebElement RO0030ReportOutputExcelDataOnlyRadioButton;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030StartDateTextBox")
+private WebElement RO0030StartDateTextBox;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030EndDateTextBox")
+private WebElement RO0030EndDateTextBox;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030HPLabel")
+private WebElement RO0030HPLabel;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030HPList")
+private WebElement RO0030HPList;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030AvailableCICategoryList")
+private WebElement RO0030AvailableCICategoryList;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030SelectedCICategoryList")
+private WebElement RO0030SelectedCICategoryList;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030SelecteAllCICategoryButton")
+private WebElement RO0030SelecteAllCICategoryButton;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030AvailableProductAlternateIDList")
+private WebElement RO0030AvailableProductAlternateIDList;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030SelectedProductAlternateIDList")
+private WebElement RO0030SelectedProductAlternateIDList;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030SelecteAllProductAlternateIDButton")
+private WebElement RO0030SelecteAllProductAlternateIDButton;
+
 public void click_ReportRO0010Label(){
 ReportRO0010Label.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -1434,6 +1473,834 @@ if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata
 options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
+
+public void click_RO0030ReportLabel(){
+RO0030ReportLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0030ReportLabel_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0030ReportLabel).click(RO0030ReportLabel).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0030ReportLabel_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO0030ReportLabel);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO0030ReportLabel(){
+return RO0030ReportLabel.getText();
+}
+
+public void assertText_RO0030ReportLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO0030ReportLabel.getText());
+}
+
+public boolean verifyText_RO0030ReportLabel(String expectedValue){
+if(RO0030ReportLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO0030ReportLabel(String attributeName, String expectedValue){
+if(RO0030ReportLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0030ReportLabel(){
+if (getElement_RO0030ReportLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0030ReportLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0030ReportLabel()==null) return null;
+}
+RO0030ReportLabel.isDisplayed();
+return RO0030ReportLabel;
+}
+
+public WebElement verifyEnabled_RO0030ReportLabel() throws Exception {
+try{
+RO0030ReportLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0030ReportLabel.isEnabled()) {
+throw new Exception("RO0030ReportLabel is not Enabled");
+}
+return RO0030ReportLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0030ReportLabel(){
+try{
+return waitForObject(this.PAGE, "RO0030ReportLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO0030ReportLabel(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0030ReportLabel).perform();
+RO0030ReportLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0030ReportOutputExcelRadioButton(String attributeName, String expectedValue){
+if(RO0030ReportOutputExcelRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0030ReportOutputExcelRadioButton(){
+if (getElement_RO0030ReportOutputExcelRadioButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0030ReportOutputExcelRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0030ReportOutputExcelRadioButton()==null) return null;
+}
+RO0030ReportOutputExcelRadioButton.isDisplayed();
+return RO0030ReportOutputExcelRadioButton;
+}
+
+public WebElement verifyEnabled_RO0030ReportOutputExcelRadioButton() throws Exception {
+try{
+RO0030ReportOutputExcelRadioButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0030ReportOutputExcelRadioButton.isEnabled()) {
+throw new Exception("RO0030ReportOutputExcelRadioButton is not Enabled");
+}
+return RO0030ReportOutputExcelRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0030ReportOutputExcelRadioButton(){
+try{
+return waitForObject(this.PAGE, "RO0030ReportOutputExcelRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO0030ReportOutputExcelRadioButton(){
+if(!RO0030ReportOutputExcelRadioButton.isSelected()){
+RO0030ReportOutputExcelRadioButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_RO0030ReportOutputExcelRadioButton(){
+return RO0030ReportOutputExcelRadioButton.isSelected();
+}
+
+public boolean verifyAttribute_RO0030ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
+if(RO0030ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0030ReportOutputExcelDataOnlyRadioButton(){
+if (getElement_RO0030ReportOutputExcelDataOnlyRadioButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0030ReportOutputExcelDataOnlyRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0030ReportOutputExcelDataOnlyRadioButton()==null) return null;
+}
+RO0030ReportOutputExcelDataOnlyRadioButton.isDisplayed();
+return RO0030ReportOutputExcelDataOnlyRadioButton;
+}
+
+public WebElement verifyEnabled_RO0030ReportOutputExcelDataOnlyRadioButton() throws Exception {
+try{
+RO0030ReportOutputExcelDataOnlyRadioButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0030ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
+throw new Exception("RO0030ReportOutputExcelDataOnlyRadioButton is not Enabled");
+}
+return RO0030ReportOutputExcelDataOnlyRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0030ReportOutputExcelDataOnlyRadioButton(){
+try{
+return waitForObject(this.PAGE, "RO0030ReportOutputExcelDataOnlyRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO0030ReportOutputExcelDataOnlyRadioButton(){
+if(!RO0030ReportOutputExcelDataOnlyRadioButton.isSelected()){
+RO0030ReportOutputExcelDataOnlyRadioButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_RO0030ReportOutputExcelDataOnlyRadioButton(){
+return RO0030ReportOutputExcelDataOnlyRadioButton.isSelected();
+}
+
+public void fill_RO0030StartDateTextBox(String expectedValue, long millis) throws Exception {
+RO0030StartDateTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO0030StartDateTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO0030StartDateTextBox(){
+RO0030StartDateTextBox.clear();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0030StartDateTextBox(){
+RO0030StartDateTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO0030StartDateTextBox(){
+return RO0030StartDateTextBox.getAttribute("value");
+}
+
+public void assertText_RO0030StartDateTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO0030StartDateTextBox.getText());
+}
+
+public boolean verifyText_RO0030StartDateTextBox(String expectedValue){
+if(RO0030StartDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO0030StartDateTextBox(String attributeName, String expectedValue){
+if(RO0030StartDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0030StartDateTextBox(){
+if (getElement_RO0030StartDateTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0030StartDateTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0030StartDateTextBox()==null) return null;
+}
+RO0030StartDateTextBox.isDisplayed();
+return RO0030StartDateTextBox;
+}
+
+public WebElement verifyEnabled_RO0030StartDateTextBox() throws Exception {
+try{
+RO0030StartDateTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0030StartDateTextBox.isEnabled()) {
+throw new Exception("RO0030StartDateTextBox is not Enabled");
+}
+return RO0030StartDateTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0030StartDateTextBox(){
+try{
+return waitForObject(this.PAGE, "RO0030StartDateTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO0030StartDateTextBox(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0030StartDateTextBox).perform();
+RO0030StartDateTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_RO0030EndDateTextBox(String expectedValue, long millis) throws Exception {
+RO0030EndDateTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO0030EndDateTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO0030EndDateTextBox(){
+RO0030EndDateTextBox.clear();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0030EndDateTextBox(){
+RO0030EndDateTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO0030EndDateTextBox(){
+return RO0030EndDateTextBox.getAttribute("value");
+}
+
+public void assertText_RO0030EndDateTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO0030EndDateTextBox.getText());
+}
+
+public boolean verifyText_RO0030EndDateTextBox(String expectedValue){
+if(RO0030EndDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO0030EndDateTextBox(String attributeName, String expectedValue){
+if(RO0030EndDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0030EndDateTextBox(){
+if (getElement_RO0030EndDateTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0030EndDateTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0030EndDateTextBox()==null) return null;
+}
+RO0030EndDateTextBox.isDisplayed();
+return RO0030EndDateTextBox;
+}
+
+public WebElement verifyEnabled_RO0030EndDateTextBox() throws Exception {
+try{
+RO0030EndDateTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0030EndDateTextBox.isEnabled()) {
+throw new Exception("RO0030EndDateTextBox is not Enabled");
+}
+return RO0030EndDateTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0030EndDateTextBox(){
+try{
+return waitForObject(this.PAGE, "RO0030EndDateTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO0030EndDateTextBox(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0030EndDateTextBox).perform();
+RO0030EndDateTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0030HPLabel(){
+RO0030HPLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0030HPLabel_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0030HPLabel).click(RO0030HPLabel).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0030HPLabel_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO0030HPLabel);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO0030HPLabel(){
+return RO0030HPLabel.getText();
+}
+
+public void assertText_RO0030HPLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO0030HPLabel.getText());
+}
+
+public boolean verifyText_RO0030HPLabel(String expectedValue){
+if(RO0030HPLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO0030HPLabel(String attributeName, String expectedValue){
+if(RO0030HPLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0030HPLabel(){
+if (getElement_RO0030HPLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0030HPLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0030HPLabel()==null) return null;
+}
+RO0030HPLabel.isDisplayed();
+return RO0030HPLabel;
+}
+
+public WebElement verifyEnabled_RO0030HPLabel() throws Exception {
+try{
+RO0030HPLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0030HPLabel.isEnabled()) {
+throw new Exception("RO0030HPLabel is not Enabled");
+}
+return RO0030HPLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0030HPLabel(){
+try{
+return waitForObject(this.PAGE, "RO0030HPLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO0030HPLabel(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0030HPLabel).perform();
+RO0030HPLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0030HPList(String attributeName, String expectedValue){
+if(RO0030HPList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0030HPList(){
+if (getElement_RO0030HPList() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0030HPList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0030HPList()==null) return null;
+}
+RO0030HPList.isDisplayed();
+return RO0030HPList;
+}
+
+public WebElement verifyEnabled_RO0030HPList() throws Exception {
+try{
+RO0030HPList.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0030HPList.isEnabled()) {
+throw new Exception("RO0030HPList is not Enabled");
+}
+return RO0030HPList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0030HPList(){
+try{
+return waitForObject(this.PAGE, "RO0030HPList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO0030HPList(String inputdata){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO0030HPList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO0030HPList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO0030HPList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0030AvailableCICategoryList(String attributeName, String expectedValue){
+if(RO0030AvailableCICategoryList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0030AvailableCICategoryList(){
+if (getElement_RO0030AvailableCICategoryList() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0030AvailableCICategoryList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0030AvailableCICategoryList()==null) return null;
+}
+RO0030AvailableCICategoryList.isDisplayed();
+return RO0030AvailableCICategoryList;
+}
+
+public WebElement verifyEnabled_RO0030AvailableCICategoryList() throws Exception {
+try{
+RO0030AvailableCICategoryList.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0030AvailableCICategoryList.isEnabled()) {
+throw new Exception("RO0030AvailableCICategoryList is not Enabled");
+}
+return RO0030AvailableCICategoryList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0030AvailableCICategoryList(){
+try{
+return waitForObject(this.PAGE, "RO0030AvailableCICategoryList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO0030AvailableCICategoryList(String inputdata){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO0030AvailableCICategoryList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO0030AvailableCICategoryList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO0030AvailableCICategoryList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0030SelectedCICategoryList(String attributeName, String expectedValue){
+if(RO0030SelectedCICategoryList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0030SelectedCICategoryList(){
+if (getElement_RO0030SelectedCICategoryList() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0030SelectedCICategoryList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0030SelectedCICategoryList()==null) return null;
+}
+RO0030SelectedCICategoryList.isDisplayed();
+return RO0030SelectedCICategoryList;
+}
+
+public WebElement verifyEnabled_RO0030SelectedCICategoryList() throws Exception {
+try{
+RO0030SelectedCICategoryList.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0030SelectedCICategoryList.isEnabled()) {
+throw new Exception("RO0030SelectedCICategoryList is not Enabled");
+}
+return RO0030SelectedCICategoryList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0030SelectedCICategoryList(){
+try{
+return waitForObject(this.PAGE, "RO0030SelectedCICategoryList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO0030SelectedCICategoryList(String inputdata){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO0030SelectedCICategoryList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO0030SelectedCICategoryList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO0030SelectedCICategoryList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0030SelecteAllCICategoryButton(){
+RO0030SelecteAllCICategoryButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0030SelecteAllCICategoryButton_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0030SelecteAllCICategoryButton).click(RO0030SelecteAllCICategoryButton).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0030SelecteAllCICategoryButton_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO0030SelecteAllCICategoryButton);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0030SelecteAllCICategoryButton(String attributeName, String expectedValue){
+if(RO0030SelecteAllCICategoryButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0030SelecteAllCICategoryButton(){
+if (getElement_RO0030SelecteAllCICategoryButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0030SelecteAllCICategoryButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0030SelecteAllCICategoryButton()==null) return null;
+}
+RO0030SelecteAllCICategoryButton.isDisplayed();
+return RO0030SelecteAllCICategoryButton;
+}
+
+public WebElement verifyEnabled_RO0030SelecteAllCICategoryButton() throws Exception {
+try{
+RO0030SelecteAllCICategoryButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0030SelecteAllCICategoryButton.isEnabled()) {
+throw new Exception("RO0030SelecteAllCICategoryButton is not Enabled");
+}
+return RO0030SelecteAllCICategoryButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0030SelecteAllCICategoryButton(){
+try{
+return waitForObject(this.PAGE, "RO0030SelecteAllCICategoryButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public boolean verifyAttribute_RO0030AvailableProductAlternateIDList(String attributeName, String expectedValue){
+if(RO0030AvailableProductAlternateIDList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0030AvailableProductAlternateIDList(){
+if (getElement_RO0030AvailableProductAlternateIDList() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0030AvailableProductAlternateIDList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0030AvailableProductAlternateIDList()==null) return null;
+}
+RO0030AvailableProductAlternateIDList.isDisplayed();
+return RO0030AvailableProductAlternateIDList;
+}
+
+public WebElement verifyEnabled_RO0030AvailableProductAlternateIDList() throws Exception {
+try{
+RO0030AvailableProductAlternateIDList.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0030AvailableProductAlternateIDList.isEnabled()) {
+throw new Exception("RO0030AvailableProductAlternateIDList is not Enabled");
+}
+return RO0030AvailableProductAlternateIDList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0030AvailableProductAlternateIDList(){
+try{
+return waitForObject(this.PAGE, "RO0030AvailableProductAlternateIDList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO0030AvailableProductAlternateIDList(String inputdata){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO0030AvailableProductAlternateIDList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO0030AvailableProductAlternateIDList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO0030AvailableProductAlternateIDList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0030SelectedProductAlternateIDList(String attributeName, String expectedValue){
+if(RO0030SelectedProductAlternateIDList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0030SelectedProductAlternateIDList(){
+if (getElement_RO0030SelectedProductAlternateIDList() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0030SelectedProductAlternateIDList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0030SelectedProductAlternateIDList()==null) return null;
+}
+RO0030SelectedProductAlternateIDList.isDisplayed();
+return RO0030SelectedProductAlternateIDList;
+}
+
+public WebElement verifyEnabled_RO0030SelectedProductAlternateIDList() throws Exception {
+try{
+RO0030SelectedProductAlternateIDList.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0030SelectedProductAlternateIDList.isEnabled()) {
+throw new Exception("RO0030SelectedProductAlternateIDList is not Enabled");
+}
+return RO0030SelectedProductAlternateIDList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0030SelectedProductAlternateIDList(){
+try{
+return waitForObject(this.PAGE, "RO0030SelectedProductAlternateIDList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO0030SelectedProductAlternateIDList(String inputdata){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO0030SelectedProductAlternateIDList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO0030SelectedProductAlternateIDList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO0030SelectedProductAlternateIDList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0030SelecteAllProductAlternateIDButton(){
+RO0030SelecteAllProductAlternateIDButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0030SelecteAllProductAlternateIDButton_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0030SelecteAllProductAlternateIDButton).click(RO0030SelecteAllProductAlternateIDButton).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0030SelecteAllProductAlternateIDButton_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO0030SelecteAllProductAlternateIDButton);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0030SelecteAllProductAlternateIDButton(String attributeName, String expectedValue){
+if(RO0030SelecteAllProductAlternateIDButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0030SelecteAllProductAlternateIDButton(){
+if (getElement_RO0030SelecteAllProductAlternateIDButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0030SelecteAllProductAlternateIDButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0030SelecteAllProductAlternateIDButton()==null) return null;
+}
+RO0030SelecteAllProductAlternateIDButton.isDisplayed();
+return RO0030SelecteAllProductAlternateIDButton;
+}
+
+public WebElement verifyEnabled_RO0030SelecteAllProductAlternateIDButton() throws Exception {
+try{
+RO0030SelecteAllProductAlternateIDButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0030SelecteAllProductAlternateIDButton.isEnabled()) {
+throw new Exception("RO0030SelecteAllProductAlternateIDButton is not Enabled");
+}
+return RO0030SelecteAllProductAlternateIDButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0030SelecteAllProductAlternateIDButton(){
+try{
+return waitForObject(this.PAGE, "RO0030SelecteAllProductAlternateIDButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
 String action = "";
 try {
@@ -1559,6 +2426,84 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0020DrillDownOrderDetailsList]";
 if (verifyPresent_RO0020DrillDownOrderDetailsList() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0030ReportLabel]";
+if (verifyPresent_RO0030ReportLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0030ReportOutputExcelRadioButton]";
+if (verifyPresent_RO0030ReportOutputExcelRadioButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0030ReportOutputExcelDataOnlyRadioButton]";
+if (verifyPresent_RO0030ReportOutputExcelDataOnlyRadioButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0030StartDateTextBox]";
+if (verifyPresent_RO0030StartDateTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0030EndDateTextBox]";
+if (verifyPresent_RO0030EndDateTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0030HPLabel]";
+if (verifyPresent_RO0030HPLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0030HPList]";
+if (verifyPresent_RO0030HPList() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0030AvailableCICategoryList]";
+if (verifyPresent_RO0030AvailableCICategoryList() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0030SelectedCICategoryList]";
+if (verifyPresent_RO0030SelectedCICategoryList() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0030SelecteAllCICategoryButton]";
+if (verifyPresent_RO0030SelecteAllCICategoryButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0030AvailableProductAlternateIDList]";
+if (verifyPresent_RO0030AvailableProductAlternateIDList() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0030SelectedProductAlternateIDList]";
+if (verifyPresent_RO0030SelectedProductAlternateIDList() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0030SelecteAllProductAlternateIDButton]";
+if (verifyPresent_RO0030SelecteAllProductAlternateIDButton() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
