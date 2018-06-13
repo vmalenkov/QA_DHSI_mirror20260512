@@ -197,4 +197,67 @@ public class InvReports extends BaseTestCase {
 		return result;
 
 	}
+	
+	public String RO0040_BackorderedReportTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+			ExtentTest test, String result, String reportFolder) throws IOException {
+		String action = "";
+		try {
+			// Thread.sleep(60000);
+			result = "Pass";
+
+			action = "Reports [Navigate]";
+			appModules.Panorama.INV_ReportAction.NavigateReports(driver, test);
+
+			// Verify Page
+			action = "Reports [Verify Page]";
+			appModules.Panorama.INV_ReportAction.ValidateINV_ReportsPg(driver, test);
+
+			action = "Inventory Reports [Navigate]";
+			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
+
+			action = "RO0040 [Navigate]";
+			appModules.Panorama.INV_RO0040Action.NavigateFilterPage(driver, test);
+
+			action = "RO0040 [Validate Filter Page]";
+			appModules.Panorama.INV_RO0040Action.ValidateINV_ReportFilterPg(driver, test);
+
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0040 [Select All Available CI]";
+				appModules.Panorama.INV_RO0040Action.SelectAll_AvailableCI(driver, test);			
+				
+				action = "RO0040 [Select DrillDownOrderDetails]";
+				appModules.Panorama.INV_RO0040Action.Select_DrillDownOrderDetails(driver, test,
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
+				//Thread.sleep(Properties.waitLong);
+				
+				action = "RO0040 [Select HP Type]";
+				appModules.Panorama.INV_RO0040Action.Select_HPType(driver, test,
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+				
+				Thread.sleep(Properties.waitLong);
+				
+				action = "RO0040 [Select ReplenishmentSource]";
+				appModules.Panorama.INV_RO0040Action.Select_ReplenishmentSource(driver, test,
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
+
+				if (test.getStatus() == Status.PASS) {
+					action = "RO0040 [Generate Report Now and Verify]";
+					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
+					String formId = "pdf"; // , pdf, binary
+					appModules.Panorama.INV_RO0020Action.GenerateReportNowAndVerify(driver, test, request, formId,
+							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0040");
+				}
+
+			}
+
+			if (test.getStatus() != Status.PASS) {
+				result = "Fail";
+			}
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, reportFolder);
+		}
+		Util.printLog(test, action + " - " + result, 5);
+		return result;
+
+	}
 }

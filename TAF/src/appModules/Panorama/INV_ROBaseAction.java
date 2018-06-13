@@ -16,7 +16,7 @@ import utility.Properties;
 import utility.Util;
 
 public class INV_ROBaseAction extends BaseAction {
-
+	protected static int DefaultListElementIndex = 1;
 	public static void ValidateINV_ReportFilterPg(WebDriver driver, ExtentTest test) throws Exception {
 		String action = "";
 		// boolean isPass = true;
