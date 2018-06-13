@@ -69,7 +69,7 @@ public class InvReports extends BaseTestCase {
 					action = "RO0010 [Generate Report Now and Verify]";
 					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "binary"; // , pdf
-					appModules.Panorama.INV_RO0010Action.GenerateReportNowAndVerify(driver, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, test, request, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0010");
 				}
 
@@ -118,7 +118,7 @@ public class InvReports extends BaseTestCase {
 					action = "RO0020 [Generate Report Now and Verify]";
 					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary
-					appModules.Panorama.INV_RO0020Action.GenerateReportNowAndVerify(driver, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, test, request, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0020");
 				}
 
@@ -181,7 +181,7 @@ public class InvReports extends BaseTestCase {
 					action = "RO0030 [Generate Report Now and Verify]";
 					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "binary"; // , pdf, binary
-					appModules.Panorama.INV_RO0020Action.GenerateReportNowAndVerify(driver, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, test, request, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0030");
 				}
 
@@ -244,7 +244,7 @@ public class InvReports extends BaseTestCase {
 					action = "RO0040 [Generate Report Now and Verify]";
 					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary
-					appModules.Panorama.INV_RO0020Action.GenerateReportNowAndVerify(driver, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, test, request, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0040");
 				}
 

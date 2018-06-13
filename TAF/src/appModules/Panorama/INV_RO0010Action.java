@@ -148,7 +148,7 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 					}
 				}	
 				
-				test.pass(action + " - selected [" + (HPC.equalsIgnoreCase("NA")?"1":HPC) + "]");
+				//test.pass(action + " - selected [" + (HPC.equalsIgnoreCase("NA")?"1":HPC) + "]");
 			}
 						
 		} catch (Exception e) {

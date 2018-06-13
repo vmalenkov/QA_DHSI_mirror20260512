@@ -89,8 +89,8 @@ public class INV_RO0020Action extends INV_ROBaseAction {
 			action = "RO0020 Filters [Drill Down Order Details List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0020DrillDownOrderDetailsList() != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
-					INV_ReportFilterPg.selectbyind_RO0020DrillDownOrderDetailsList(1);
-					test.pass(action + " - selected [1]");
+					INV_ReportFilterPg.selectbyind_RO0020DrillDownOrderDetailsList(DefaultListElementIndex);
+					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
 				}else {
 					INV_ReportFilterPg.select_RO0020DrillDownOrderDetailsList(inputdata);
 					if (INV_ReportFilterPg.verifyText_RO0020DrillDownOrderDetailsLabel(inputdata)) {
@@ -100,7 +100,7 @@ public class INV_RO0020Action extends INV_ROBaseAction {
 					}
 				}	
 				
-				test.pass(action + " - selected [" + (inputdata.equalsIgnoreCase("NA")?"1":inputdata) + "]");
+				//test.pass(action + " - selected [" + (inputdata.equalsIgnoreCase("NA")?"1":inputdata) + "]");
 			}
 						
 		} catch (Exception e) {

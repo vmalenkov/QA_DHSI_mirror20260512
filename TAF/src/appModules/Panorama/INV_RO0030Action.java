@@ -193,8 +193,8 @@ public class INV_RO0030Action extends INV_ROBaseAction {
 			action = "RO0030 Filters [HP List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0030HPList() != null) {
 				if(HP.equalsIgnoreCase("NA")) {
-					INV_ReportFilterPg.selectbyind_RO0030HPList(1);
-					test.pass(action + " - selected [1]");
+					INV_ReportFilterPg.selectbyind_RO0030HPList(DefaultListElementIndex);
+					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
 				}else {
 					INV_ReportFilterPg.select_RO0030HPList(HP);
 					if (INV_ReportFilterPg.verifyText_RO0030HPLabel(HP)) {
@@ -204,7 +204,7 @@ public class INV_RO0030Action extends INV_ROBaseAction {
 					}
 				}	
 				
-				test.pass(action + " - selected [" + (HP.equalsIgnoreCase("NA")?"1":HP) + "]");
+				//test.pass(action + " - selected [" + (HP.equalsIgnoreCase("NA")?"1":HP) + "]");
 			}
 						
 		} catch (Exception e) {
