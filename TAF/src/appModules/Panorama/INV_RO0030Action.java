@@ -138,7 +138,7 @@ public class INV_RO0030Action extends INV_ROBaseAction {
 			action = "RO0030 Filters [Enter StartDate]";
 			INV_ReportFilterPg.fill_RO0030StartDateTextBox(inputData, Properties.waitShort);
 			
-			if(INV_ReportFilterPg.verifyText_RO0030StartDateTextBox(ExpectedInputData)) {
+			if(INV_ReportFilterPg.verifyAttribute_RO0030StartDateTextBox("value", ExpectedInputData)) {
 				test.pass(action + " - filled with [" + inputData + "]");
 			}else {
 				test.fail(action + " - not filled with [" + inputData + "]");
@@ -163,7 +163,7 @@ public class INV_RO0030Action extends INV_ROBaseAction {
 			action = "RO0030 Filters [Enter EndDate]";
 			INV_ReportFilterPg.fill_RO0030EndDateTextBox(inputData, Properties.waitShort);
 			
-			if(INV_ReportFilterPg.verifyText_RO0030EndDateTextBox(ExpectedInputData)) {
+			if(INV_ReportFilterPg.verifyAttribute_RO0030EndDateTextBox("value",ExpectedInputData)) {
 				test.pass(action + " - filled with [" + inputData + "]");
 			}else {
 				test.fail(action + " - not filled with [" + inputData + "]");

@@ -152,10 +152,10 @@ public class InvReports extends BaseTestCase {
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
 
-			action = "RO0020 [Navigate]";
+			action = "RO0030 [Navigate]";
 			appModules.Panorama.INV_RO0030Action.NavigateFilterPage(driver, test);
 
-			action = "RO0020 [Validate Filter Page]";
+			action = "RO0030 [Validate Filter Page]";
 			appModules.Panorama.INV_RO0030Action.ValidateINV_ReportFilterPg(driver, test);
 
 			if (test.getStatus() == Status.PASS) {
@@ -169,7 +169,7 @@ public class InvReports extends BaseTestCase {
 				
 				action = "RO0030 [Select HP]";
 				appModules.Panorama.INV_RO0030Action.Select_HP(driver, test,
-						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
 				
 				action = "RO0030 [Select All Available CI Category]";
 				appModules.Panorama.INV_RO0030Action.SelectAll_AvailableCICategory(driver, test);

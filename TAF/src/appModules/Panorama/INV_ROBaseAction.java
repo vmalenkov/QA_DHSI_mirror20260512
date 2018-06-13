@@ -103,7 +103,7 @@ public class INV_ROBaseAction extends BaseAction {
 
 			if (!expectedValue.isEmpty()) {
 				action = "Verify Report [" + reportName + "]";
-				if (report.toLowerCase().contains(expectedValue.toLowerCase())) {
+				if (report.toLowerCase().contains(expectedValue.toLowerCase().replaceAll("[^a-z0-9]",""))) {
 					test.pass(action + " - verified");
 				} else {
 					test.fail(action + " - expected value [" + expectedValue + "] not found in the report txt ["
