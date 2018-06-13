@@ -375,6 +375,9 @@ private WebElement RO7030SelectedDiseaseTextBox;
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7030SelectAllDiseaseButton")
 private WebElement RO7030SelectAllDiseaseButton;
 
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7030GroupbyList")
+private WebElement RO7030GroupbyList;
+
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7030NotCompliantLabel")
 private WebElement RO7030NotCompliantLabel;
 
@@ -7792,6 +7795,64 @@ return waitForObject(this.PAGE, "RO7030SelectAllDiseaseButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
+}
+
+public boolean verifyAttribute_RO7030GroupbyList(String attributeName, String expectedValue){
+if(RO7030GroupbyList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO7030GroupbyList(){
+if (getElement_RO7030GroupbyList() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO7030GroupbyList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO7030GroupbyList()==null) return null;
+}
+RO7030GroupbyList.isDisplayed();
+return RO7030GroupbyList;
+}
+
+public WebElement verifyEnabled_RO7030GroupbyList() throws Exception {
+try{
+RO7030GroupbyList.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO7030GroupbyList.isEnabled()) {
+throw new Exception("RO7030GroupbyList is not Enabled");
+}
+return RO7030GroupbyList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO7030GroupbyList(){
+try{
+return waitForObject(this.PAGE, "RO7030GroupbyList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO7030GroupbyList(String inputdata){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO7030GroupbyList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7030GroupbyList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7030GroupbyList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
 public void click_RO7030NotCompliantLabel(){
@@ -18026,6 +18087,12 @@ test.pass(action + " - verified");
 }
 action = "IMM_Reports [RO7030SelectAllDiseaseButton]";
 if (verifyPresent_RO7030SelectAllDiseaseButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO7030GroupbyList]";
+if (verifyPresent_RO7030GroupbyList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
