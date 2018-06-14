@@ -52,7 +52,7 @@ public class InvAdjustInventory extends BaseTestCase {
 	}
 
 	public String AdjustInventorySubTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
-			String result, String reportFolder, String ReconciliationType) throws IOException {
+			String result, String reportFolder, String ReconciliationType, String CICode) throws IOException {
 		String action = "";
 		try {
 			// Thread.sleep(60000);
@@ -83,7 +83,7 @@ public class InvAdjustInventory extends BaseTestCase {
 				action = "Inventory Adjustments and Reconciliation [CISearch - Navigate]";
 				appModules.Panorama.INVAdjustInventoryAction.NavigateCISearch(driver, test);
 				action = "HP Search [Add CI]";
-				appModules.Panorama.INV_CatalogueItemAction.AddCI(driver, test, "", "");
+				appModules.Panorama.INV_CatalogueItemAction.AddCI(driver, test, CICode, "");
 				action = "Inventory Adjustments and Reconciliation [ CI Code - Verify]";
 				appModules.Panorama.INVAdjustInventoryAction.VerifyCICodeTextBox(driver, test, "");
 
@@ -113,7 +113,7 @@ public class InvAdjustInventory extends BaseTestCase {
 			// Thread.sleep(60000);
 
 			result = AdjustInventorySubTest(driver, dataRowNumber, report, test, result, reportFolder,
-					"Cold Chain Adjustment");
+					"Cold Chain Adjustment", ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Inventory Adjustments and Reconciliation [Adjust Cold-Chain Quantity - Verify Page]";
@@ -138,7 +138,7 @@ public class InvAdjustInventory extends BaseTestCase {
 			result = "Pass";
 			// Thread.sleep(60000);
 			result = AdjustInventorySubTest(driver, dataRowNumber, report, test, result, reportFolder,
-					"Value Adjustment");
+					"Value Adjustment", "");
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Inventory Adjustments and Reconciliation [Value Adjustment Details - Verify Page]";
@@ -174,7 +174,7 @@ public class InvAdjustInventory extends BaseTestCase {
 			result = "Pass";
 			// Thread.sleep(60000);
 			result = AdjustInventorySubTest(driver, dataRowNumber, report, test, result, reportFolder,
-					"Quantity On Hand Adjustment");
+					"Quantity On Hand Adjustment","");
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Inventory Adjustments and Reconciliation [QOH Adjustment Details - Verify Page]";

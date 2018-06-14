@@ -145,7 +145,9 @@ public class Inventory extends BaseTestCase {
 
 				action = "Holding Point Profile Search [Select All HPs]";
 				appModules.Panorama.INVHPPAction.SelectResultsAll(driver, test);
-				Thread.sleep(Properties.waitLong);
+				
+				Thread.sleep(Properties.waitImplicit);
+				
 				action = "Holding Point Profile Search [Navigate ChangeParametersForMultipleHoldingPoints]";
 				appModules.Panorama.INVHPPAction.NavigateChangeParamForMultHPs(driver, test);
 
