@@ -510,10 +510,14 @@ public class Inventory extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				action = "Order Set Search [Search]";
 				appModules.Panorama.INVOrderSetAction.NavigateSearch(driver, test);
-
+				
+				Thread.sleep(Properties.waitLong);
+				
 				action = "Order Set Search [Select Order Set]";
 				appModules.Panorama.INVOrderSetAction.SelectResultsFistRow(driver, test);
-
+				
+				Thread.sleep(Properties.waitLong);
+				
 				if (test.getStatus() == Status.PASS) {
 					action = "Order Set Search [Update Order Set]";
 					appModules.Panorama.INVOrderSetAction.NavigateUpdateOrderSet(driver, test);
