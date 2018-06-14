@@ -122,7 +122,7 @@ public class INVHPPAction extends BaseAction {
 		boolean isPass = true;
 		try {
 
-			SearchHoldingPoint(driver, test, HPType, HPDesc);
+			SearchHoldingPoint(driver, test, HPType, HPDesc, false);
 
 			if (test.getStatus() == Status.PASS) {
 				pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
@@ -131,7 +131,12 @@ public class INVHPPAction extends BaseAction {
 				action = "HPP Search [AddHP Button]";
 				List<WebElement> rows = INV_HPPSearchPg.verifyPresent_SearchResultsTableBodyWebElement()
 						.findElements(By.xpath(".//tr"));
-
+				if (rows.size() < 1) {
+					SearchHoldingPoint(driver, test, HPType, HPDesc, true);
+					rows = INV_HPPSearchPg.verifyPresent_SearchResultsTableBodyWebElement()
+							.findElements(By.xpath(".//tr"));
+				}
+				
 				if (rows.size() == 1) {
 					INV_HPPSearchPg.click_SelectAllButton();
 				} else if (rows.size() > 1) {
@@ -150,8 +155,15 @@ public class INVHPPAction extends BaseAction {
 		}
 
 	}
-
+	
 	public static void SearchHoldingPoint(WebDriver driver, ExtentTest test, String HPType, String HPDesc)
+			throws Exception {
+		
+		SearchHoldingPoint(driver, test, HPType, HPDesc, true);
+	
+	}
+
+	public static void SearchHoldingPoint(WebDriver driver, ExtentTest test, String HPType, String HPDesc, boolean OverrideHPSecurity)
 			throws Exception {
 
 		String action = "";
@@ -159,10 +171,16 @@ public class INVHPPAction extends BaseAction {
 		try {
 			pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
 					pageObjects.Panorama.INV_HPPSearchPg.class);
-
-			action = "HPP Search [OverrideHPSecurity CheckBox]";
-			INV_HPPSearchPg.select_OverrideHPSecurityCheckBox();
-			test.pass(action + " - selected");
+			
+			if (OverrideHPSecurity) {
+				action = "HPP Search [OverrideHPSecurity CheckBox]";
+				INV_HPPSearchPg.select_OverrideHPSecurityCheckBox();
+				test.pass(action + " - selected");
+			}else {
+				action = "HPP Search [OverrideHPSecurity CheckBox]";
+				INV_HPPSearchPg.deSelect_OverrideHPSecurityCheckBox();
+				test.pass(action + " - deselected");
+			}
 
 			Thread.sleep(Properties.waitShort);
 			

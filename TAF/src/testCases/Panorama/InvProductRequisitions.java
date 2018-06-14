@@ -184,7 +184,9 @@ public class InvProductRequisitions extends BaseTestCase {
 				if (!appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, test)) {
 					action = "Search Pick / Ship Requisitions [Add Ship To HP]";
 					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateShipToHPSearch(driver, test);
-					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test, "", "");
+					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test,
+								ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1),
+								ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 
 					action = "Search Pick / Ship Requisitions [Search Requisitions]";
 					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, test);
