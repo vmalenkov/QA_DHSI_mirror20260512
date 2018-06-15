@@ -150,7 +150,7 @@ public class IMM_RO7015BAction extends BaseAction{
 				  if(generateButton.isEnabled())
 				  {
 					  //Provide form id in BaseAction.buildRequest method for which encoded key value paired request build is required to generate report
-					  res = BaseAction.postFormData(driver, Properties.host, request, "POST", Properties.user, Properties.psw, BaseAction.buildRequest(driver, "displayreport"), "binary").replaceAll("[^A-Za-z0-9]+", "");
+					  res = BaseAction.postFormData(driver, Properties.host, request, "POST", Properties.user, Properties.psw, BaseAction.buildRequest(driver, "displayreport"), "excel").replaceAll("[^A-Za-z0-9]+", "");
 					 // System.out.println(res);
 				  test.pass(action + " - verified");
 				  } else {

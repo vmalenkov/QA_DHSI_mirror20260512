@@ -44,7 +44,7 @@ public class Login extends BaseTestCase{
 			// Thread.sleep(60000);
 			result = "Pass";
 
-			action = "LoginPage_PPE [eHealth Portal URL]";
+			action = "LoginPage_PROD [eHealth Portal URL]";
 			// driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber)-1,
 			// 3));
 			driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));//.navigate().to
@@ -106,7 +106,7 @@ public class Login extends BaseTestCase{
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
-
+			Properties.host = "panoramadhir.prod.ehealthontario.ca:8005";
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
@@ -172,7 +172,7 @@ public class Login extends BaseTestCase{
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
-
+            Properties.host = "panoramadhir.ppe.ehealthontario.ca:8005";
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
