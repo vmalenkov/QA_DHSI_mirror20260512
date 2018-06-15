@@ -368,7 +368,7 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Create Forecast Query";
- 		   appModules.Panorama.IMM_CreateForecastQueryAction.CreateForecastQuery(driver, test);
+ 		   appModules.Panorama.IMM_CreateForecastQueryAction.CreateForecastQuery(driver, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)));
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";

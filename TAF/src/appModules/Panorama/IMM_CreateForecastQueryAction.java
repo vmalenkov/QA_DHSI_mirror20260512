@@ -32,7 +32,7 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 	
 	public static String forecastQueryId = "";
 
-	public static void CreateForecastQuery(WebDriver driver,ExtentTest test) throws Exception{
+	public static void CreateForecastQuery(WebDriver driver,ExtentTest test,String healthRegion) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		
@@ -91,6 +91,23 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     } 
+			  
+			  action = "Enter Health Region";
+			  if(createForecastQuery.verifyPresent_HealthRegionTextBox()!= null) {
+				  createForecastQuery.fill_HealthRegionTextBox(healthRegion, 1000);
+				  test.pass(action + " - entered");
+			 }else {
+			  test.fail(action + " - not present");
+		     } 
+			  
+			  Thread.sleep(Properties.waitLong);
+			  action = "Select Health Region";
+			  if(createForecastQuery.verifyPresent_HealthRegionLabel()!= null) {
+				  createForecastQuery.click_HealthRegionLabel();
+				  test.pass(action + " - entered");
+			 }else {
+			  test.fail(action + " - not present");
+		     }
 			  
 			 action = "Enter DOB From";
 			 if(createForecastQuery.verifyPresent_DOBFromTextBox()!= null) {

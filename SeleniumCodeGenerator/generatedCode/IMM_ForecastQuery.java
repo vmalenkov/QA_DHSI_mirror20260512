@@ -30,6 +30,12 @@ return defaultvalue_ForecastQueryLabel;
 @SearchWith (inPage = IMM_ForecastQuery.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DateTextBox")
 private WebElement DateTextBox;
 
+@SearchWith (inPage = IMM_ForecastQuery.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HealthRegionTextBox")
+private WebElement HealthRegionTextBox;
+
+@SearchWith (inPage = IMM_ForecastQuery.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HealthRegionLabel")
+private WebElement HealthRegionLabel;
+
 @SearchWith (inPage = IMM_ForecastQuery.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DOBFromTextBox")
 private WebElement DOBFromTextBox;
 
@@ -348,6 +354,167 @@ public void hoverover_DateTextBox(WebDriver driver){
 Actions builder = new Actions(driver);
 builder.moveToElement(DateTextBox).perform();
 DateTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_HealthRegionTextBox(String expectedValue, long millis) throws Exception {
+HealthRegionTextBox.clear();
+if(expectedValue.trim().length()>0){
+HealthRegionTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_HealthRegionTextBox(){
+HealthRegionTextBox.clear();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HealthRegionTextBox(){
+HealthRegionTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_HealthRegionTextBox(){
+return HealthRegionTextBox.getAttribute("value");
+}
+
+public void assertText_HealthRegionTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, HealthRegionTextBox.getText());
+}
+
+public boolean verifyText_HealthRegionTextBox(String expectedValue){
+if(HealthRegionTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_HealthRegionTextBox(String attributeName, String expectedValue){
+if(HealthRegionTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_HealthRegionTextBox(){
+if (getElement_HealthRegionTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "HealthRegionTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_HealthRegionTextBox()==null) return null;
+}
+HealthRegionTextBox.isDisplayed();
+return HealthRegionTextBox;
+}
+
+public WebElement verifyEnabled_HealthRegionTextBox() throws Exception {
+try{
+HealthRegionTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!HealthRegionTextBox.isEnabled()) {
+throw new Exception("HealthRegionTextBox is not Enabled");
+}
+return HealthRegionTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HealthRegionTextBox(){
+try{
+return waitForObject(this.PAGE, "HealthRegionTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_HealthRegionTextBox(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(HealthRegionTextBox).perform();
+HealthRegionTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HealthRegionLabel(){
+HealthRegionLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HealthRegionLabel_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(HealthRegionLabel).click(HealthRegionLabel).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HealthRegionLabel_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", HealthRegionLabel);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_HealthRegionLabel(){
+return HealthRegionLabel.getText();
+}
+
+public void assertText_HealthRegionLabel(String expectedValue){
+Assert.assertEquals(expectedValue, HealthRegionLabel.getText());
+}
+
+public boolean verifyText_HealthRegionLabel(String expectedValue){
+if(HealthRegionLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_HealthRegionLabel(String attributeName, String expectedValue){
+if(HealthRegionLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_HealthRegionLabel(){
+if (getElement_HealthRegionLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "HealthRegionLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_HealthRegionLabel()==null) return null;
+}
+HealthRegionLabel.isDisplayed();
+return HealthRegionLabel;
+}
+
+public WebElement verifyEnabled_HealthRegionLabel() throws Exception {
+try{
+HealthRegionLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!HealthRegionLabel.isEnabled()) {
+throw new Exception("HealthRegionLabel is not Enabled");
+}
+return HealthRegionLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HealthRegionLabel(){
+try{
+return waitForObject(this.PAGE, "HealthRegionLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_HealthRegionLabel(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(HealthRegionLabel).perform();
+HealthRegionLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -3549,6 +3716,18 @@ test.pass(action + " - verified");
 }
 action = "IMM_ForecastQuery [DateTextBox]";
 if (verifyPresent_DateTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_ForecastQuery [HealthRegionTextBox]";
+if (verifyPresent_HealthRegionTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_ForecastQuery [HealthRegionLabel]";
+if (verifyPresent_HealthRegionLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
