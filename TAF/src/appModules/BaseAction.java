@@ -801,14 +801,14 @@ public class BaseAction {
 		                    
 		                    if (currentCell.getCellTypeEnum() == CellType.STRING) {
 		                        //System.out.print(currentCell.getStringCellValue() + "--");
-		                    	report = report.concat(currentCell.getStringCellValue());
+		                    	report = report.concat(currentCell.getStringCellValue() + " | ");
 		                    } else if (currentCell.getCellTypeEnum() == CellType.NUMERIC) {
 		                        //System.out.print(currentCell.getNumericCellValue() + "--");
-		                    	report = report.concat(String.valueOf(currentCell.getNumericCellValue()));
+		                    	report = report.concat(String.valueOf(currentCell.getNumericCellValue()) + " | ");
 		                    }
 
 		                }
-
+		                report = report.concat("\n");
 		                //System.out.println();
 
 		            }
