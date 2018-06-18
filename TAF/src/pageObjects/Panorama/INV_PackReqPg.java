@@ -1,91 +1,100 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
+import utility.ObjectRepository;
+
 public class INV_PackReqPg extends  pageObjects.BasePage {
 
-@FindBy(how=How.XPATH, using=".//*[@id='form']/table[1]/tbody/tr/th[contains(.,'Pack Requisition')]")
+public static final String PAGE = "Panorama.INV_PackReqPg";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PageTitleLabel")
 private WebElement PageTitleLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids5108']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ShipToHPLabel")
 private WebElement ShipToHPLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids5096']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RequisitionTypeLabel")
 private WebElement RequisitionTypeLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids5121']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PickupDateDropDown")
 private WebElement PickupDateDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids5143']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReqStatusLabel")
 private WebElement ReqStatusLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids5095']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReqIDLabel")
 private WebElement ReqIDLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:deliveryMethodRequisition']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DeliveryMethodDropDown")
 private WebElement DeliveryMethodDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:containerItemTable:0:packedQty']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PickedQTYTextBox")
 private WebElement PickedQTYTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:containerItemTable:0:remainingQuantityToPackOutput']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RemainingQTYToPackTextBox")
 private WebElement RemainingQTYToPackTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:addButton']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddContainerButton")
 private WebElement AddContainerButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:ContainerTable:0:selection']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "Container1CheckBox")
 private WebElement Container1CheckBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:shippingContainerLabelLabelMenuId']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PrintShippingLabelDropDown")
 private WebElement PrintShippingLabelDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:shippingContainerLabelPrintLabelIdAjax']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PrintLabelsButton")
 private WebElement PrintLabelsButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:packingReportLabelMenuId']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PackingReportDropDown")
 private WebElement PackingReportDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:packingReportPrintLabelIdAjax']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PrintReportButton")
 private WebElement PrintReportButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:cancelReqBtnId']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CancelRequisitionButton")
 private WebElement CancelRequisitionButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids6797']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NotDeliveredButton")
 private WebElement NotDeliveredButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids6798']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ResetToPackedButton")
 private WebElement ResetToPackedButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids6799']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DeliveredButton")
 private WebElement DeliveredButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids6802']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AttachDocumentButton")
 private WebElement AttachDocumentButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids5561']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CompletePackingButton")
 private WebElement CompletePackingButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids6796_b']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CompleteShippingButton")
 private WebElement CompleteShippingButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids5559']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SaveAsDraftButton")
 private WebElement SaveAsDraftButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids5562_b']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CompletePackingToTransitShippingButton")
 private WebElement CompletePackingToTransitShippingButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids6803']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "GenerateShippingManifestButton")
 private WebElement GenerateShippingManifestButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids5563']")
+@SearchWith (inPage = INV_PackReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CancelButton")
 private WebElement CancelButton;
 
 public void click_PageTitleLabel(){
@@ -129,18 +138,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PageTitleLabel() throws Exception {
-try{
+public WebElement verifyPresent_PageTitleLabel(){
+if (getElement_PageTitleLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "PageTitleLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_PageTitleLabel()==null) return null;
+}
 PageTitleLabel.isDisplayed();
 return PageTitleLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_PageTitleLabel() throws Exception {
 try{
 PageTitleLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!PageTitleLabel.isEnabled()) {
 throw new Exception("PageTitleLabel is not Enabled");
 }
@@ -152,8 +164,8 @@ return null;
 
 public WebElement getElement_PageTitleLabel(){
 try{
-return PageTitleLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "PageTitleLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -206,18 +218,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ShipToHPLabel() throws Exception {
-try{
+public WebElement verifyPresent_ShipToHPLabel(){
+if (getElement_ShipToHPLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ShipToHPLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ShipToHPLabel()==null) return null;
+}
 ShipToHPLabel.isDisplayed();
 return ShipToHPLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_ShipToHPLabel() throws Exception {
 try{
 ShipToHPLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!ShipToHPLabel.isEnabled()) {
 throw new Exception("ShipToHPLabel is not Enabled");
 }
@@ -229,8 +244,8 @@ return null;
 
 public WebElement getElement_ShipToHPLabel(){
 try{
-return ShipToHPLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "ShipToHPLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -283,18 +298,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_RequisitionTypeLabel() throws Exception {
-try{
+public WebElement verifyPresent_RequisitionTypeLabel(){
+if (getElement_RequisitionTypeLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RequisitionTypeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RequisitionTypeLabel()==null) return null;
+}
 RequisitionTypeLabel.isDisplayed();
 return RequisitionTypeLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_RequisitionTypeLabel() throws Exception {
 try{
 RequisitionTypeLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!RequisitionTypeLabel.isEnabled()) {
 throw new Exception("RequisitionTypeLabel is not Enabled");
 }
@@ -306,8 +324,8 @@ return null;
 
 public WebElement getElement_RequisitionTypeLabel(){
 try{
-return RequisitionTypeLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "RequisitionTypeLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -327,18 +345,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PickupDateDropDown() throws Exception {
-try{
+public WebElement verifyPresent_PickupDateDropDown(){
+if (getElement_PickupDateDropDown() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "PickupDateDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_PickupDateDropDown()==null) return null;
+}
 PickupDateDropDown.isDisplayed();
 return PickupDateDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_PickupDateDropDown() throws Exception {
 try{
 PickupDateDropDown.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!PickupDateDropDown.isEnabled()) {
 throw new Exception("PickupDateDropDown is not Enabled");
 }
@@ -350,8 +371,8 @@ return null;
 
 public WebElement getElement_PickupDateDropDown(){
 try{
-return PickupDateDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "PickupDateDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -416,18 +437,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReqStatusLabel() throws Exception {
-try{
+public WebElement verifyPresent_ReqStatusLabel(){
+if (getElement_ReqStatusLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ReqStatusLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ReqStatusLabel()==null) return null;
+}
 ReqStatusLabel.isDisplayed();
 return ReqStatusLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_ReqStatusLabel() throws Exception {
 try{
 ReqStatusLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!ReqStatusLabel.isEnabled()) {
 throw new Exception("ReqStatusLabel is not Enabled");
 }
@@ -439,8 +463,8 @@ return null;
 
 public WebElement getElement_ReqStatusLabel(){
 try{
-return ReqStatusLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "ReqStatusLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -493,18 +517,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReqIDLabel() throws Exception {
-try{
+public WebElement verifyPresent_ReqIDLabel(){
+if (getElement_ReqIDLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ReqIDLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ReqIDLabel()==null) return null;
+}
 ReqIDLabel.isDisplayed();
 return ReqIDLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_ReqIDLabel() throws Exception {
 try{
 ReqIDLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!ReqIDLabel.isEnabled()) {
 throw new Exception("ReqIDLabel is not Enabled");
 }
@@ -516,8 +543,8 @@ return null;
 
 public WebElement getElement_ReqIDLabel(){
 try{
-return ReqIDLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "ReqIDLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -537,18 +564,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DeliveryMethodDropDown() throws Exception {
-try{
+public WebElement verifyPresent_DeliveryMethodDropDown(){
+if (getElement_DeliveryMethodDropDown() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "DeliveryMethodDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_DeliveryMethodDropDown()==null) return null;
+}
 DeliveryMethodDropDown.isDisplayed();
 return DeliveryMethodDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_DeliveryMethodDropDown() throws Exception {
 try{
 DeliveryMethodDropDown.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!DeliveryMethodDropDown.isEnabled()) {
 throw new Exception("DeliveryMethodDropDown is not Enabled");
 }
@@ -560,8 +590,8 @@ return null;
 
 public WebElement getElement_DeliveryMethodDropDown(){
 try{
-return DeliveryMethodDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "DeliveryMethodDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -627,18 +657,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PickedQTYTextBox() throws Exception {
-try{
+public WebElement verifyPresent_PickedQTYTextBox(){
+if (getElement_PickedQTYTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "PickedQTYTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_PickedQTYTextBox()==null) return null;
+}
 PickedQTYTextBox.isDisplayed();
 return PickedQTYTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_PickedQTYTextBox() throws Exception {
 try{
 PickedQTYTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!PickedQTYTextBox.isEnabled()) {
 throw new Exception("PickedQTYTextBox is not Enabled");
 }
@@ -650,8 +683,8 @@ return null;
 
 public WebElement getElement_PickedQTYTextBox(){
 try{
-return PickedQTYTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "PickedQTYTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -705,18 +738,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_RemainingQTYToPackTextBox() throws Exception {
-try{
+public WebElement verifyPresent_RemainingQTYToPackTextBox(){
+if (getElement_RemainingQTYToPackTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RemainingQTYToPackTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RemainingQTYToPackTextBox()==null) return null;
+}
 RemainingQTYToPackTextBox.isDisplayed();
 return RemainingQTYToPackTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_RemainingQTYToPackTextBox() throws Exception {
 try{
 RemainingQTYToPackTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!RemainingQTYToPackTextBox.isEnabled()) {
 throw new Exception("RemainingQTYToPackTextBox is not Enabled");
 }
@@ -728,8 +764,8 @@ return null;
 
 public WebElement getElement_RemainingQTYToPackTextBox(){
 try{
-return RemainingQTYToPackTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "RemainingQTYToPackTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -766,18 +802,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AddContainerButton() throws Exception {
-try{
+public WebElement verifyPresent_AddContainerButton(){
+if (getElement_AddContainerButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "AddContainerButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_AddContainerButton()==null) return null;
+}
 AddContainerButton.isDisplayed();
 return AddContainerButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_AddContainerButton() throws Exception {
 try{
 AddContainerButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!AddContainerButton.isEnabled()) {
 throw new Exception("AddContainerButton is not Enabled");
 }
@@ -789,8 +828,8 @@ return null;
 
 public WebElement getElement_AddContainerButton(){
 try{
-return AddContainerButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "AddContainerButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -803,18 +842,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_Container1CheckBox() throws Exception {
-try{
+public WebElement verifyPresent_Container1CheckBox(){
+if (getElement_Container1CheckBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "Container1CheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_Container1CheckBox()==null) return null;
+}
 Container1CheckBox.isDisplayed();
 return Container1CheckBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_Container1CheckBox() throws Exception {
 try{
 Container1CheckBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!Container1CheckBox.isEnabled()) {
 throw new Exception("Container1CheckBox is not Enabled");
 }
@@ -826,8 +868,8 @@ return null;
 
 public WebElement getElement_Container1CheckBox(){
 try{
-return Container1CheckBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "Container1CheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -858,18 +900,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PrintShippingLabelDropDown() throws Exception {
-try{
+public WebElement verifyPresent_PrintShippingLabelDropDown(){
+if (getElement_PrintShippingLabelDropDown() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "PrintShippingLabelDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_PrintShippingLabelDropDown()==null) return null;
+}
 PrintShippingLabelDropDown.isDisplayed();
 return PrintShippingLabelDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_PrintShippingLabelDropDown() throws Exception {
 try{
 PrintShippingLabelDropDown.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!PrintShippingLabelDropDown.isEnabled()) {
 throw new Exception("PrintShippingLabelDropDown is not Enabled");
 }
@@ -881,8 +926,8 @@ return null;
 
 public WebElement getElement_PrintShippingLabelDropDown(){
 try{
-return PrintShippingLabelDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "PrintShippingLabelDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -931,18 +976,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PrintLabelsButton() throws Exception {
-try{
+public WebElement verifyPresent_PrintLabelsButton(){
+if (getElement_PrintLabelsButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "PrintLabelsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_PrintLabelsButton()==null) return null;
+}
 PrintLabelsButton.isDisplayed();
 return PrintLabelsButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_PrintLabelsButton() throws Exception {
 try{
 PrintLabelsButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!PrintLabelsButton.isEnabled()) {
 throw new Exception("PrintLabelsButton is not Enabled");
 }
@@ -954,8 +1002,8 @@ return null;
 
 public WebElement getElement_PrintLabelsButton(){
 try{
-return PrintLabelsButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "PrintLabelsButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -968,18 +1016,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PackingReportDropDown() throws Exception {
-try{
+public WebElement verifyPresent_PackingReportDropDown(){
+if (getElement_PackingReportDropDown() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "PackingReportDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_PackingReportDropDown()==null) return null;
+}
 PackingReportDropDown.isDisplayed();
 return PackingReportDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_PackingReportDropDown() throws Exception {
 try{
 PackingReportDropDown.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!PackingReportDropDown.isEnabled()) {
 throw new Exception("PackingReportDropDown is not Enabled");
 }
@@ -991,8 +1042,8 @@ return null;
 
 public WebElement getElement_PackingReportDropDown(){
 try{
-return PackingReportDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "PackingReportDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1041,18 +1092,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PrintReportButton() throws Exception {
-try{
+public WebElement verifyPresent_PrintReportButton(){
+if (getElement_PrintReportButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "PrintReportButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_PrintReportButton()==null) return null;
+}
 PrintReportButton.isDisplayed();
 return PrintReportButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_PrintReportButton() throws Exception {
 try{
 PrintReportButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!PrintReportButton.isEnabled()) {
 throw new Exception("PrintReportButton is not Enabled");
 }
@@ -1064,8 +1118,8 @@ return null;
 
 public WebElement getElement_PrintReportButton(){
 try{
-return PrintReportButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "PrintReportButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1095,18 +1149,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CancelRequisitionButton() throws Exception {
-try{
+public WebElement verifyPresent_CancelRequisitionButton(){
+if (getElement_CancelRequisitionButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "CancelRequisitionButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_CancelRequisitionButton()==null) return null;
+}
 CancelRequisitionButton.isDisplayed();
 return CancelRequisitionButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_CancelRequisitionButton() throws Exception {
 try{
 CancelRequisitionButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!CancelRequisitionButton.isEnabled()) {
 throw new Exception("CancelRequisitionButton is not Enabled");
 }
@@ -1118,8 +1175,8 @@ return null;
 
 public WebElement getElement_CancelRequisitionButton(){
 try{
-return CancelRequisitionButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "CancelRequisitionButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1149,18 +1206,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_NotDeliveredButton() throws Exception {
-try{
+public WebElement verifyPresent_NotDeliveredButton(){
+if (getElement_NotDeliveredButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "NotDeliveredButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_NotDeliveredButton()==null) return null;
+}
 NotDeliveredButton.isDisplayed();
 return NotDeliveredButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_NotDeliveredButton() throws Exception {
 try{
 NotDeliveredButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!NotDeliveredButton.isEnabled()) {
 throw new Exception("NotDeliveredButton is not Enabled");
 }
@@ -1172,8 +1232,8 @@ return null;
 
 public WebElement getElement_NotDeliveredButton(){
 try{
-return NotDeliveredButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "NotDeliveredButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1203,18 +1263,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ResetToPackedButton() throws Exception {
-try{
+public WebElement verifyPresent_ResetToPackedButton(){
+if (getElement_ResetToPackedButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ResetToPackedButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ResetToPackedButton()==null) return null;
+}
 ResetToPackedButton.isDisplayed();
 return ResetToPackedButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_ResetToPackedButton() throws Exception {
 try{
 ResetToPackedButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!ResetToPackedButton.isEnabled()) {
 throw new Exception("ResetToPackedButton is not Enabled");
 }
@@ -1226,8 +1289,8 @@ return null;
 
 public WebElement getElement_ResetToPackedButton(){
 try{
-return ResetToPackedButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "ResetToPackedButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1257,18 +1320,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DeliveredButton() throws Exception {
-try{
+public WebElement verifyPresent_DeliveredButton(){
+if (getElement_DeliveredButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "DeliveredButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_DeliveredButton()==null) return null;
+}
 DeliveredButton.isDisplayed();
 return DeliveredButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_DeliveredButton() throws Exception {
 try{
 DeliveredButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!DeliveredButton.isEnabled()) {
 throw new Exception("DeliveredButton is not Enabled");
 }
@@ -1280,8 +1346,8 @@ return null;
 
 public WebElement getElement_DeliveredButton(){
 try{
-return DeliveredButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "DeliveredButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1311,18 +1377,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AttachDocumentButton() throws Exception {
-try{
+public WebElement verifyPresent_AttachDocumentButton(){
+if (getElement_AttachDocumentButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "AttachDocumentButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_AttachDocumentButton()==null) return null;
+}
 AttachDocumentButton.isDisplayed();
 return AttachDocumentButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_AttachDocumentButton() throws Exception {
 try{
 AttachDocumentButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!AttachDocumentButton.isEnabled()) {
 throw new Exception("AttachDocumentButton is not Enabled");
 }
@@ -1334,8 +1403,8 @@ return null;
 
 public WebElement getElement_AttachDocumentButton(){
 try{
-return AttachDocumentButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "AttachDocumentButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1365,18 +1434,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CompletePackingButton() throws Exception {
-try{
+public WebElement verifyPresent_CompletePackingButton(){
+if (getElement_CompletePackingButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "CompletePackingButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_CompletePackingButton()==null) return null;
+}
 CompletePackingButton.isDisplayed();
 return CompletePackingButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_CompletePackingButton() throws Exception {
 try{
 CompletePackingButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!CompletePackingButton.isEnabled()) {
 throw new Exception("CompletePackingButton is not Enabled");
 }
@@ -1388,8 +1460,8 @@ return null;
 
 public WebElement getElement_CompletePackingButton(){
 try{
-return CompletePackingButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "CompletePackingButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1419,18 +1491,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CompleteShippingButton() throws Exception {
-try{
+public WebElement verifyPresent_CompleteShippingButton(){
+if (getElement_CompleteShippingButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "CompleteShippingButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_CompleteShippingButton()==null) return null;
+}
 CompleteShippingButton.isDisplayed();
 return CompleteShippingButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_CompleteShippingButton() throws Exception {
 try{
 CompleteShippingButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!CompleteShippingButton.isEnabled()) {
 throw new Exception("CompleteShippingButton is not Enabled");
 }
@@ -1442,8 +1517,8 @@ return null;
 
 public WebElement getElement_CompleteShippingButton(){
 try{
-return CompleteShippingButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "CompleteShippingButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1473,18 +1548,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SaveAsDraftButton() throws Exception {
-try{
+public WebElement verifyPresent_SaveAsDraftButton(){
+if (getElement_SaveAsDraftButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "SaveAsDraftButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_SaveAsDraftButton()==null) return null;
+}
 SaveAsDraftButton.isDisplayed();
 return SaveAsDraftButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_SaveAsDraftButton() throws Exception {
 try{
 SaveAsDraftButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!SaveAsDraftButton.isEnabled()) {
 throw new Exception("SaveAsDraftButton is not Enabled");
 }
@@ -1496,8 +1574,8 @@ return null;
 
 public WebElement getElement_SaveAsDraftButton(){
 try{
-return SaveAsDraftButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "SaveAsDraftButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1527,18 +1605,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CompletePackingToTransitShippingButton() throws Exception {
-try{
+public WebElement verifyPresent_CompletePackingToTransitShippingButton(){
+if (getElement_CompletePackingToTransitShippingButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "CompletePackingToTransitShippingButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_CompletePackingToTransitShippingButton()==null) return null;
+}
 CompletePackingToTransitShippingButton.isDisplayed();
 return CompletePackingToTransitShippingButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_CompletePackingToTransitShippingButton() throws Exception {
 try{
 CompletePackingToTransitShippingButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!CompletePackingToTransitShippingButton.isEnabled()) {
 throw new Exception("CompletePackingToTransitShippingButton is not Enabled");
 }
@@ -1550,8 +1631,8 @@ return null;
 
 public WebElement getElement_CompletePackingToTransitShippingButton(){
 try{
-return CompletePackingToTransitShippingButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "CompletePackingToTransitShippingButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1581,18 +1662,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_GenerateShippingManifestButton() throws Exception {
-try{
+public WebElement verifyPresent_GenerateShippingManifestButton(){
+if (getElement_GenerateShippingManifestButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "GenerateShippingManifestButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_GenerateShippingManifestButton()==null) return null;
+}
 GenerateShippingManifestButton.isDisplayed();
 return GenerateShippingManifestButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_GenerateShippingManifestButton() throws Exception {
 try{
 GenerateShippingManifestButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!GenerateShippingManifestButton.isEnabled()) {
 throw new Exception("GenerateShippingManifestButton is not Enabled");
 }
@@ -1604,8 +1688,8 @@ return null;
 
 public WebElement getElement_GenerateShippingManifestButton(){
 try{
-return GenerateShippingManifestButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "GenerateShippingManifestButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1635,18 +1719,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CancelButton() throws Exception {
-try{
+public WebElement verifyPresent_CancelButton(){
+if (getElement_CancelButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "CancelButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_CancelButton()==null) return null;
+}
 CancelButton.isDisplayed();
 return CancelButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_CancelButton() throws Exception {
 try{
 CancelButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!CancelButton.isEnabled()) {
 throw new Exception("CancelButton is not Enabled");
 }
@@ -1658,10 +1745,149 @@ return null;
 
 public WebElement getElement_CancelButton(){
 try{
-return CancelButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "CancelButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
+public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+String action = "";
+try {
+action = "INV_PackReqPg [PageTitleLabel]";
+if (verifyPresent_PageTitleLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [ShipToHPLabel]";
+if (verifyPresent_ShipToHPLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [RequisitionTypeLabel]";
+if (verifyPresent_RequisitionTypeLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [PickupDateDropDown]";
+if (verifyPresent_PickupDateDropDown() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [ReqStatusLabel]";
+if (verifyPresent_ReqStatusLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [ReqIDLabel]";
+if (verifyPresent_ReqIDLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [DeliveryMethodDropDown]";
+if (verifyPresent_DeliveryMethodDropDown() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [PrintShippingLabelDropDown]";
+if (verifyPresent_PrintShippingLabelDropDown() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [PrintLabelsButton]";
+if (verifyPresent_PrintLabelsButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [PackingReportDropDown]";
+if (verifyPresent_PackingReportDropDown() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [PrintReportButton]";
+if (verifyPresent_PrintReportButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [CancelRequisitionButton]";
+if (verifyPresent_CancelRequisitionButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [NotDeliveredButton]";
+if (verifyPresent_NotDeliveredButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [ResetToPackedButton]";
+if (verifyPresent_ResetToPackedButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [DeliveredButton]";
+if (verifyPresent_DeliveredButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [AttachDocumentButton]";
+if (verifyPresent_AttachDocumentButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [CompletePackingButton]";
+if (verifyPresent_CompletePackingButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [CompleteShippingButton]";
+if (verifyPresent_CompleteShippingButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [SaveAsDraftButton]";
+if (verifyPresent_SaveAsDraftButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [CompletePackingToTransitShippingButton]";
+if (verifyPresent_CompletePackingToTransitShippingButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [GenerateShippingManifestButton]";
+if (verifyPresent_GenerateShippingManifestButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_PackReqPg [CancelButton]";
+if (verifyPresent_CancelButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
 
 }

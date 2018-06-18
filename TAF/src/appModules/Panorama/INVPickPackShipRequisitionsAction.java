@@ -48,8 +48,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			//pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_SrchPickShipReqPg.class);			
+			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg=(pageObjects.Panorama.INV_SrchPickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_SrchPickShipReqPg.PAGE, driver);
 
 			action = "Search Pick / Ship Requisitions [Status List]";
 			INV_SrchPickShipReqPg.select_ReqStatusDropDown(status);
@@ -62,13 +63,38 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		}
 	}
 
+	public static void SelectShipFrom(WebDriver driver, ExtentTest test, String inputdata) throws Exception {
+		String action = "";
+		try {
+
+			//pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_SrchPickShipReqPg.class);			
+			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg=(pageObjects.Panorama.INV_SrchPickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_SrchPickShipReqPg.PAGE, driver);
+			
+			if(inputdata.equalsIgnoreCase("NA")) {
+				test.pass(action + " - ignored");
+				return;
+			}
+			action = "Search Pick / Ship Requisitions [Status List]";
+			INV_SrchPickShipReqPg.select_ShipFromHPDropDown(inputdata);
+			// Thread.sleep(Properties.waitShort);
+			test.pass(action + " - selected");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
 	public static void SelectOverrideHPSecurity(WebDriver driver, ExtentTest test, boolean doCheck) throws Exception {
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			//pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg=(pageObjects.Panorama.INV_SrchPickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_SrchPickShipReqPg.PAGE, driver);
 
+			
 			action = "Search Pick / Ship Requisitions [OverrideHPSecurity CheckBox]";
 			if (doCheck) {
 				INV_SrchPickShipReqPg.select_OverrideHPSecurityCheckBox();
@@ -88,8 +114,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			//pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg=(pageObjects.Panorama.INV_SrchPickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_SrchPickShipReqPg.PAGE, driver);
 
 			action = "Search Pick / Ship Requisitions [ShipToHPSearch List]";
 			INV_SrchPickShipReqPg.click_ShipToHPSearchLink();
@@ -106,9 +133,11 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			//pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg=(pageObjects.Panorama.INV_SrchPickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_SrchPickShipReqPg.PAGE, driver);
 
+			
 			action = "Search Pick / Ship Requisitions [Search Button]";
 			INV_SrchPickShipReqPg.click_SearchButton();
 			// Thread.sleep(Properties.waitShort);
@@ -125,8 +154,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			//pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg=(pageObjects.Panorama.INV_SrchPickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_SrchPickShipReqPg.PAGE, driver);
 
 			action = "Search Pick / Ship Requisitions [SearchResultRow1 CheckBox]";
 			if (INV_SrchPickShipReqPg.verifyPresent_SearchResultRow1CheckBox() != null) {
@@ -148,8 +178,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			//pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg=(pageObjects.Panorama.INV_SrchPickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_SrchPickShipReqPg.PAGE, driver);
 
 			action = "Search Pick / Ship Requisitions [SearchResultRow1 CheckBox]";
 			INV_SrchPickShipReqPg.select_SearchResultRow1CheckBox();
@@ -166,8 +197,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			//pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg=(pageObjects.Panorama.INV_SrchPickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_SrchPickShipReqPg.PAGE, driver);
 
 			action = "Search Pick / Ship Requisitions [PickList Button]";
 			INV_SrchPickShipReqPg.click_PickListButton();
@@ -184,8 +216,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			//pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg=(pageObjects.Panorama.INV_SrchPickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_SrchPickShipReqPg.PAGE, driver);
 
 			action = "Search Pick / Ship Requisitions [PackShip Button]";
 			INV_SrchPickShipReqPg.click_PackShipButton();
@@ -203,8 +236,10 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_PickShipReqPg INV_PickShipReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_PickShipReqPg.class);
+			//pageObjects.Panorama.INV_PickShipReqPg INV_PickShipReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_PickShipReqPg.class);
+
+			pageObjects.Panorama.INV_PickShipReqPg INV_PickShipReqPg=(pageObjects.Panorama.INV_PickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PickShipReqPg.PAGE, driver);
 
 			action = "Pick / Ship Requisition [Cancel Button]";
 			INV_PickShipReqPg.click_CancelButton();
@@ -220,9 +255,11 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			//pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg=(pageObjects.Panorama.INV_SrchPickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_SrchPickShipReqPg.PAGE, driver);
 
+			
 			action = "Search Pick / Ship Requisitions [FastTrackPack Button]";
 			INV_SrchPickShipReqPg.click_FastTrackPackButton();
 			// Thread.sleep(Properties.waitShort);
@@ -239,8 +276,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			//pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg=(pageObjects.Panorama.INV_SrchPickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_SrchPickShipReqPg.PAGE, driver);
 
 			action = "Search Pick / Ship Requisitions [infoMessage_ClickAgain Label]";
 			if (INV_SrchPickShipReqPg.verifyPresent_infoMessageLabel() != null) {
@@ -271,8 +309,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_PackReqPg.class);
+			//pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_PackReqPg.class);
+			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg=(pageObjects.Panorama.INV_PackReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PackReqPg.PAGE, driver);
 
 			action = "Pick / Ship Requisition [PackingReport DropDown - " + reportName + "]";
 			INV_PackReqPg.select_PackingReportDropDown(reportName);
@@ -289,8 +328,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_PackReqPg.class);
+			//pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_PackReqPg.class);
+			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg=(pageObjects.Panorama.INV_PackReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PackReqPg.PAGE, driver);
 
 			action = "Pick / Ship Requisition [PrintShippingLabel DropDown]";
 			INV_PackReqPg.select_PrintShippingLabelDropDown(reportName);
@@ -307,8 +347,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_PackReqPg.class);
+			//pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_PackReqPg.class);
+			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg=(pageObjects.Panorama.INV_PackReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PackReqPg.PAGE, driver);
 
 			action = "Pick / Ship Requisition [PrintReport Button]";
 			INV_PackReqPg.click_PrintReportButton();
@@ -325,8 +366,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_PackReqPg.class);
+			//pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_PackReqPg.class);
+			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg=(pageObjects.Panorama.INV_PackReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PackReqPg.PAGE, driver);
 
 			action = "Pick / Ship Requisition [PrintLabels Button]";
 			INV_PackReqPg.click_PrintLabelsButton();
@@ -342,8 +384,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_PackReqPg.class);
+			//pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_PackReqPg.class);
+			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg=(pageObjects.Panorama.INV_PackReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PackReqPg.PAGE, driver);
 
 			action = "Pick / Ship Requisition [Requisition ID]";
 			action = INV_PackReqPg.getText_ReqIDLabel();
@@ -363,8 +406,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_PackReqPg.class);
+			//pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_PackReqPg.class);
+			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg=(pageObjects.Panorama.INV_PackReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PackReqPg.PAGE, driver);
 
 			action = "Pack Requisition [Cancel Button]";
 			INV_PackReqPg.click_CancelButton();
@@ -382,12 +426,13 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		boolean isPass = true;
 		try {
 			
-			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
-																						pageObjects.Panorama.INV_PackReqPg.class);
+			//pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
+			//																			pageObjects.Panorama.INV_PackReqPg.class);
+			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg=(pageObjects.Panorama.INV_PackReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PackReqPg.PAGE, driver);
 
 			action = "Pack Requisition [PrintLabelsButton]";
 			if(INV_PackReqPg.verifyPresent_PrintLabelsButton()==null) {
-				test.pass(action + " - not present");
+				test.fail(action + " - not present");
 			}else {		
 				LinkedHashMap<String, String> urlparammap = parsemapURLParams(urlparamsString);
 				mapURLParams(urlparammap,urlparamsvalues);
@@ -406,12 +451,13 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		boolean isPass = true;
 		try {
 			
-			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
-																						pageObjects.Panorama.INV_PackReqPg.class);
+			//pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
+			//																			pageObjects.Panorama.INV_PackReqPg.class);
+			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg=(pageObjects.Panorama.INV_PackReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PackReqPg.PAGE, driver);
 
 			action = "Pack Requisition [PrintReportButton]";
 			if(INV_PackReqPg.verifyEnabled_PrintReportButton()==null) {
-				test.pass(action + " - not present");
+				test.fail(action + " - not present");
 			}else {		
 				LinkedHashMap<String, String> urlparammap = parsemapURLParams(urlparamsString);
 				mapURLParams(urlparammap,urlparamsvalues);
@@ -442,8 +488,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			//pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_SrchPickShipReqPg.class);
+			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg=(pageObjects.Panorama.INV_SrchPickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_SrchPickShipReqPg.PAGE, driver);
 
 			action = "INV_SrchPickShipReqPg [PageTitleLabel]";
 			if (INV_SrchPickShipReqPg.verifyPresent_PageTitleLabel() != null) {
@@ -647,8 +694,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_PickShipReqPg INV_PickShipReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_PickShipReqPg.class);
+			//pageObjects.Panorama.INV_PickShipReqPg INV_PickShipReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_PickShipReqPg.class);
+			pageObjects.Panorama.INV_PickShipReqPg INV_PickShipReqPg=(pageObjects.Panorama.INV_PickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PickShipReqPg.PAGE, driver);
 
 			action = "INV_PickShipReqPg [PageTitleLabel]";
 			if (INV_PickShipReqPg.verifyPresent_PageTitleLabel() != null) {
@@ -762,8 +810,9 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		boolean isPass = true;
 		try {
 
-			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_PackReqPg.class);
+			//pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_PackReqPg.class);
+			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg=(pageObjects.Panorama.INV_PackReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PackReqPg.PAGE, driver);
 
 			action = "INV_PackReqPg [PageTitleLabel]";
 			if (INV_PackReqPg.verifyPresent_PageTitleLabel() != null) {

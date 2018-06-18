@@ -9,6 +9,7 @@ import java.awt.event.KeyEvent;
 import java.io.BufferedInputStream;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileFilter;
 import java.io.FileInputStream;
@@ -36,6 +37,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.apache.commons.io.FileUtils;
+
 import org.apache.commons.io.filefilter.AgeFileFilter;
 import org.apache.commons.io.filefilter.FileFilterUtils;
 import org.apache.http.HttpResponse;
@@ -64,6 +66,12 @@ import org.apache.pdfbox.pdfparser.PDFParser;
 import org.apache.pdfbox.pdmodel.PDDocument;
 import org.apache.pdfbox.pdmodel.encryption.InvalidPasswordException;
 import org.apache.pdfbox.text.PDFTextStripper;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellType;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.util.IOUtils;
 //import org.apache.pdfbox.text.PDFTextStripper;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.JavascriptExecutor;
@@ -78,6 +86,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
+import utility.ExcelUtils;
 import utility.Properties;
 import utility.ScreenShot;
 import utility.Util;
@@ -121,7 +130,7 @@ public class BaseAction {
 		}
 	}
 
-	public static boolean waitForWindow(WebDriver driver, String regex) {
+	public static boolean waitForWindow(WebDriver driver, String regex) throws Exception {
 		baseWindowHandle = driver.getWindowHandle();
 
 		Set<String> windows = driver.getWindowHandles();
@@ -191,8 +200,9 @@ public class BaseAction {
 	 * @param regex
 	 *            Regex enabled. Url of the window, or title.
 	 * @return
+	 * @throws Exception 
 	 */
-	public static boolean switchToWindow(WebDriver driver, String regex) {
+	public static boolean switchToWindow(WebDriver driver, String regex) throws Exception {
 		Set<String> windows = driver.getWindowHandles();
 
 		for (String window : windows) {
@@ -206,13 +216,19 @@ public class BaseAction {
 
 			if (m.find()) {
 				switchedToWindowHandle = window;
+				Thread.sleep(Properties.waitLong);
+				String currentUrl = driver.getCurrentUrl();				
+				Properties.host = currentUrl.split("/")[2];
 				return true;
 			}
 
 			else {
 				m = p.matcher(driver.getCurrentUrl());
 				if (m.find()) {
-					switchedToWindowHandle = window;
+					switchedToWindowHandle = window;					
+					Thread.sleep(Properties.waitLong);
+					String currentUrl = driver.getCurrentUrl();				
+					Properties.host = currentUrl.split("/")[2];
 					return true;
 				}
 			}
@@ -561,6 +577,7 @@ public class BaseAction {
 				return false;
 			}
 		});
+		
 		// https://10.69.18.20/Inventory/servlets/LabelsServlet
 		String request = "https://" + host + requesturl;
 
@@ -578,7 +595,8 @@ public class BaseAction {
 					paramsString += "&";
 			}
 		}
-
+		
+		System.out.println("request: " + request);
 		System.out.println("paramnames: " + paramsString);
 		
 		try {
@@ -688,7 +706,7 @@ public class BaseAction {
 	
 	public static String postFormData(WebDriver driver, String host, String requesturl, String requestMethod, String user,
 			String psw, String postParam, String reportFormat) throws Exception {
-		String report = null;
+		String report = "";
 
 		// setup the request
 		Set<org.openqa.selenium.Cookie> cookies = driver.manage().getCookies();
@@ -709,7 +727,7 @@ public class BaseAction {
 		});
 		// https://10.69.18.20/Inventory/servlets/LabelsServlet
 		String request = "https://" + host + requesturl;
-
+		//String request = "https://" + "panoramadhir.ppe.ehealthontario.ca:8005" + requesturl;
 		HttpURLConnection connection = null;
 		OutputStreamWriter writer = null;
 		InputStream inputStream = null;
@@ -757,6 +775,7 @@ public class BaseAction {
 			case "binary":
 				BufferedReader bufferedReader = null;
 				try {
+					
 					bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
 
 					String line;
@@ -764,14 +783,51 @@ public class BaseAction {
 					while ((line = bufferedReader.readLine()) != null) {
 						response.append(line);
 						response.append('\r');
-					}
+					} 
 					report = response.toString();
 					System.out.println("parse binary:" + report);
+					
 				} catch (Exception ex) {
 					throw ex;
 				} finally {
 					bufferedReader.close();
 				}
+				break;
+			case "excel":
+				try {
+					byte[] buffer =  IOUtils.toByteArray(inputStream);
+					ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(buffer);
+					Workbook workbook = org.apache.poi.ss.usermodel.WorkbookFactory.create(byteArrayInputStream);
+				    Sheet datatypeSheet = workbook.getSheetAt(0);
+					Iterator<Row> iterator = datatypeSheet.iterator();
+					while (iterator.hasNext()) {
+
+		                Row currentRow = iterator.next();
+		                Iterator<Cell> cellIterator = currentRow.iterator();
+
+		                while (cellIterator.hasNext()) {
+
+		                    Cell currentCell = cellIterator.next();
+		                    
+		                    if (currentCell.getCellTypeEnum() == CellType.STRING) {
+		                        //System.out.print(currentCell.getStringCellValue() + "--");
+		                    	report = report.concat(currentCell.getStringCellValue() + " | ");
+		                    } else if (currentCell.getCellTypeEnum() == CellType.NUMERIC) {
+		                        //System.out.print(currentCell.getNumericCellValue() + "--");
+		                    	report = report.concat(String.valueOf(currentCell.getNumericCellValue()) + " | ");
+		                    }
+
+		                }
+		                report = report.concat("\n");
+		                //System.out.println();
+
+		            }
+					//report = workbook.;
+					System.out.println("parse excel:" + report);
+					
+				} catch (Exception ex) {
+					throw ex;
+				} 
 				break;
 			case "file":
 				OutputStream out = null;

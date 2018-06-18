@@ -50,13 +50,13 @@ public class InvForecastProductDemand extends BaseTestCase {
 			
 			if (test.getStatus() == Status.PASS) {
 				action = "Demand Forecasting Search  [Select Start Year]";
-				appModules.Panorama.INVForecastProductDemandAction.SelectStartYear(driver, test, Integer.toString(year-1));
+				appModules.Panorama.INVForecastProductDemandAction.SelectStartYear(driver, test, Integer.toString(year-2));
 				
 				action = "Demand Forecasting Search  [Select Start Period]";
 				appModules.Panorama.INVForecastProductDemandAction.SelectStartPeriod(driver, test, Integer.toString(month));
 				
 				action = "Demand Forecasting Search  [Select End Year]";
-				appModules.Panorama.INVForecastProductDemandAction.SelectEndYear(driver, test, Integer.toString(year));
+				appModules.Panorama.INVForecastProductDemandAction.SelectEndYear(driver, test, Integer.toString(year-1));
 				
 				action = "Demand Forecasting Search  [Select End Period]";
 				appModules.Panorama.INVForecastProductDemandAction.SelectEndPeriod(driver, test, Integer.toString(month));

@@ -296,9 +296,13 @@ public class InvProductRequisitions extends BaseTestCase {
 			appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_SrchPickShipReqPg(driver, test);
 
 			if (test.getStatus() == Status.PASS) {
+				action = "Search Pick / Ship Requisitions [Select Ship from HP]";
+				appModules.Panorama.INVPickPackShipRequisitionsAction.SelectShipFrom(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6));
+
 				action = "Search Pick / Ship Requisitions [Select Requisition Status]";
 				appModules.Panorama.INVPickPackShipRequisitionsAction.SelectStatus(driver, test, "Shipped");
-
+				
+				
 				action = "Search Pick / Ship Requisitions [Search Requisitions]";
 				appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, test);
 
@@ -315,6 +319,8 @@ public class InvProductRequisitions extends BaseTestCase {
 					action = "Search Pick / Ship Requisitions [Select Requisition]";
 					appModules.Panorama.INVPickPackShipRequisitionsAction.SelectRequisition(driver, test);
 
+					Thread.sleep(Properties.waitLong);
+					
 					if (test.getStatus() == Status.PASS) {
 						action = "Search Pick / Ship Requisitions [Pack / Ship]";
 						appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePackShip(driver, test);

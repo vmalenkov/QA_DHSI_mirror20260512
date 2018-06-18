@@ -44,7 +44,7 @@ public class Login extends BaseTestCase{
 			// Thread.sleep(60000);
 			result = "Pass";
 
-			action = "LoginPage_PPE [eHealth Portal URL]";
+			action = "LoginPage_PROD [eHealth Portal URL]";
 			// driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber)-1,
 			// 3));
 			driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));//.navigate().to
@@ -106,7 +106,7 @@ public class Login extends BaseTestCase{
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
-
+			Properties.host = "panoramadhir.prod.ehealthontario.ca:8005";
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
@@ -153,17 +153,20 @@ public class Login extends BaseTestCase{
 
 			// Switch window: Panorama-IMMU-AUP
 			action = "LoginPage_PPE [eHealth Portal - Panorama Window]";
-		/*	if (appModules.BaseAction.switchToWindow(driver, "Panorama")) {
+			if (appModules.BaseAction.switchToWindow(driver, "panorama.*ppe")) {
 				test.pass(action + " - switch");
 			} else {
 				throw new Exception(action);
-			}; */
+			}; 
 			//AK 07 June 2018 for new eHO portal
-			for(String winHandle : driver.getWindowHandles()){
-			    driver.switchTo().window(winHandle);
-			}
+			//for(String winHandle : driver.getWindowHandles()){
+			//    driver.switchTo().window(winHandle);
+			//}
 
 			appModules.BaseAction.clickOverridelink(driver);
+			
+			Properties.user = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2);
+			Properties.psw = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3);
 
 			// TODO: TERMS OF ACCESS AND USE
 			//appModules.Panorama.TermsOfAccessAction.agreeToTermsOfAccess(driver, test);
@@ -172,7 +175,7 @@ public class Login extends BaseTestCase{
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
-
+            Properties.host = "panoramadhir.ppe.ehealthontario.ca:8005";
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
