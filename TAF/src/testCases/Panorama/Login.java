@@ -153,20 +153,17 @@ public class Login extends BaseTestCase{
 
 			// Switch window: Panorama-IMMU-AUP
 			action = "LoginPage_PPE [eHealth Portal - Panorama Window]";
-			if (appModules.BaseAction.switchToWindow(driver, "panorama.*ppe")) {
+		/*	if (appModules.BaseAction.switchToWindow(driver, "Panorama")) {
 				test.pass(action + " - switch");
 			} else {
 				throw new Exception(action);
-			}; 
+			}; */
 			//AK 07 June 2018 for new eHO portal
-			//for(String winHandle : driver.getWindowHandles()){
-			//    driver.switchTo().window(winHandle);
-			//}
+			for(String winHandle : driver.getWindowHandles()){
+			    driver.switchTo().window(winHandle);
+			}
 
 			appModules.BaseAction.clickOverridelink(driver);
-			
-			Properties.user = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2);
-			Properties.psw = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3);
 
 			// TODO: TERMS OF ACCESS AND USE
 			//appModules.Panorama.TermsOfAccessAction.agreeToTermsOfAccess(driver, test);

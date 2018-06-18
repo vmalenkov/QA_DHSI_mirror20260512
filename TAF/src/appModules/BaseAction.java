@@ -86,7 +86,6 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
-import utility.ExcelUtils;
 import utility.Properties;
 import utility.ScreenShot;
 import utility.Util;
@@ -130,7 +129,7 @@ public class BaseAction {
 		}
 	}
 
-	public static boolean waitForWindow(WebDriver driver, String regex) throws Exception {
+	public static boolean waitForWindow(WebDriver driver, String regex) {
 		baseWindowHandle = driver.getWindowHandle();
 
 		Set<String> windows = driver.getWindowHandles();
@@ -200,9 +199,8 @@ public class BaseAction {
 	 * @param regex
 	 *            Regex enabled. Url of the window, or title.
 	 * @return
-	 * @throws Exception 
 	 */
-	public static boolean switchToWindow(WebDriver driver, String regex) throws Exception {
+	public static boolean switchToWindow(WebDriver driver, String regex) {
 		Set<String> windows = driver.getWindowHandles();
 
 		for (String window : windows) {
@@ -216,19 +214,13 @@ public class BaseAction {
 
 			if (m.find()) {
 				switchedToWindowHandle = window;
-				Thread.sleep(Properties.waitLong);
-				String currentUrl = driver.getCurrentUrl();				
-				Properties.host = currentUrl.split("/")[2];
 				return true;
 			}
 
 			else {
 				m = p.matcher(driver.getCurrentUrl());
 				if (m.find()) {
-					switchedToWindowHandle = window;					
-					Thread.sleep(Properties.waitLong);
-					String currentUrl = driver.getCurrentUrl();				
-					Properties.host = currentUrl.split("/")[2];
+					switchedToWindowHandle = window;
 					return true;
 				}
 			}
@@ -577,7 +569,6 @@ public class BaseAction {
 				return false;
 			}
 		});
-		
 		// https://10.69.18.20/Inventory/servlets/LabelsServlet
 		String request = "https://" + host + requesturl;
 
@@ -595,8 +586,7 @@ public class BaseAction {
 					paramsString += "&";
 			}
 		}
-		
-		System.out.println("request: " + request);
+
 		System.out.println("paramnames: " + paramsString);
 		
 		try {
