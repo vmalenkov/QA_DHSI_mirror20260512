@@ -113,11 +113,15 @@ public class TestEngine {
 		String dependOn = null;
 		String sessionNM = null;
 		int i = 1;
+		int currentTC = 0;
 
 		report.attachReporter(htmlReporter);
 
 		while (i < ExcelUtils.setExcelFile(Properties.testSuite, "TestCases")) {
 			Boolean dependOnFail = false;
+			int totalTCCount = ExcelUtils.getRowCount("TestCases");
+			currentTC++;
+			
 			try {
 				isExecute = ExcelUtils.getCellData(i, 0);
 				testCase = ExcelUtils.getCellData(i, 1);
@@ -182,7 +186,7 @@ public class TestEngine {
 					this.lastTC = testCase;
 					report.flush();
 					
-					Util.printLog(null,testCase + " - COMPLETED",5);
+					Util.printLog(null,testCase + " ("+ currentTC + " off " + totalTCCount + ") - COMPLETED" ,5);
 					
 					if(Util.isAlertPresent()){
 			            System.out.println(Util.isAlertPresent());
