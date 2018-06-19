@@ -187,6 +187,76 @@ public class INVMoveInventoryAction extends BaseAction {
 			throw e;
 		}
 	}
+	
+	public static void NavigateHPSearch(WebDriver driver, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = PageFactory.initElements(driver,
+					pageObjects.Panorama.INV_MoveInventoryPg.class);
+
+			action = "Move Inventory Items within a Holding Point [HPSearch Link]";
+			INV_MoveInventoryPg.click_HPSearchLink();
+			// Thread.sleep(Properties.waitShort);
+			test.pass(action + " - clicked");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void VerifyHPTextBox(WebDriver driver, ExtentTest test, String expectedValue) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = PageFactory.initElements(driver,
+					pageObjects.Panorama.INV_MoveInventoryPg.class);
+
+			action = "Inventory Adjustments and Reconciliation [HPTextBox]";
+			String actualValue = INV_MoveInventoryPg.getText_HPCodeTextBox();
+
+			if (actualValue.length() == 0) {
+				test.fail(action + " - HPTextBox is not filled]");
+			} else {
+				if (expectedValue.length() > 0) {
+					if (INV_MoveInventoryPg.verifyText_HPCodeTextBox(expectedValue)) {
+						// Thread.sleep(Properties.waitShort);
+						test.pass(action + " - verified");
+					} else {
+						test.fail(action + " - HPTextBox expected [" + expectedValue + "] doesn't match actual ["
+								+ INV_MoveInventoryPg.getText_HPCodeTextBox() + "]");
+					}
+				}
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void FillHPLTextBox(WebDriver driver, ExtentTest test, String expectedValue) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = PageFactory.initElements(driver,
+					pageObjects.Panorama.INV_MoveInventoryPg.class);
+
+			action = "Move Inventory Items within a Holding Point [HPL TextBox]";
+			if (expectedValue.equalsIgnoreCase("NA")) {
+				test.pass(action + " - fill skipped");
+			}
+			INV_MoveInventoryPg.fill_HPLTextBox(expectedValue, Properties.waitShort);
+			
+			// Thread.sleep(Properties.waitShort);
+			test.pass(action + " - filled");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
 
 	public static boolean ValidatePresentResultsFistRow(WebDriver driver, ExtentTest test) throws Exception {
 		boolean isResultsFirstRowPresent = false;

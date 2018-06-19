@@ -153,15 +153,15 @@ public class Login extends BaseTestCase{
 
 			// Switch window: Panorama-IMMU-AUP
 			action = "LoginPage_PPE [eHealth Portal - Panorama Window]";
-		/*	if (appModules.BaseAction.switchToWindow(driver, "Panorama")) {
+			if (appModules.BaseAction.switchToWindow(driver, "panorama.*\\.ppe\\.ehealthontario\\.ca")) {
 				test.pass(action + " - switch");
 			} else {
 				throw new Exception(action);
-			}; */
+			}; 
 			//AK 07 June 2018 for new eHO portal
-			for(String winHandle : driver.getWindowHandles()){
-			    driver.switchTo().window(winHandle);
-			}
+			//for(String winHandle : driver.getWindowHandles()){
+			//    driver.switchTo().window(winHandle);
+			//}
 
 			appModules.BaseAction.clickOverridelink(driver);
 
@@ -172,7 +172,10 @@ public class Login extends BaseTestCase{
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
-            Properties.host = "panoramadhir.ppe.ehealthontario.ca:8005";
+            //Properties.host = "panoramadhir.ppe.ehealthontario.ca:8005";
+            Properties.user = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4);
+            Properties.psw = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5);
+            
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}

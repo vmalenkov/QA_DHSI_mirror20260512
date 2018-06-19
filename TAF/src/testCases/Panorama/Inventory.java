@@ -740,6 +740,25 @@ public class Inventory extends BaseTestCase {
 				action = "Move Inventory Items within a Holding Point [Search]";
 				appModules.Panorama.INVMoveInventoryAction.NavigateSearch(driver, test);
 				
+				if (!appModules.Panorama.INVMoveInventoryAction.ValidatePresentResultsFistRow(driver, test)) {
+					action = "Move Inventory Items within a Holding Point [HPSearch - Navigate]";
+					appModules.Panorama.INVMoveInventoryAction.NavigateHPSearch(driver, test);
+					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "");
+					//action = "Inventory Adjustments and Reconciliation [ HP - Verify]";
+					//appModules.Panorama.INVMoveInventoryAction.VerifyHPTextBox(driver, test, "");
+					
+					action = "Move Inventory Items within a Holding Point [Search]";
+					appModules.Panorama.INVMoveInventoryAction.NavigateSearch(driver, test);
+				}
+				
+				if (!appModules.Panorama.INVMoveInventoryAction.ValidatePresentResultsFistRow(driver, test)) {
+					action = "Move Inventory Items within a Holding Point [HPSearch - Navigate]";
+					appModules.Panorama.INVMoveInventoryAction.FillHPLTextBox(driver, test,  ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
+										
+					action = "Move Inventory Items within a Holding Point [Search]";
+					appModules.Panorama.INVMoveInventoryAction.NavigateSearch(driver, test);
+				}
+				
 
 				if (appModules.Panorama.INVMoveInventoryAction.ValidatePresentResultsFistRow(driver, test)) {
 

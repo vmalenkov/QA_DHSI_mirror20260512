@@ -129,7 +129,7 @@ public class BaseAction {
 		}
 	}
 
-	public static boolean waitForWindow(WebDriver driver, String regex) {
+	public static boolean waitForWindow(WebDriver driver, String regex) throws Exception {
 		baseWindowHandle = driver.getWindowHandle();
 
 		Set<String> windows = driver.getWindowHandles();
@@ -199,8 +199,9 @@ public class BaseAction {
 	 * @param regex
 	 *            Regex enabled. Url of the window, or title.
 	 * @return
+	 * @throws Exception 
 	 */
-	public static boolean switchToWindow(WebDriver driver, String regex) {
+	public static boolean switchToWindow(WebDriver driver, String regex) throws Exception {
 		Set<String> windows = driver.getWindowHandles();
 
 		for (String window : windows) {
@@ -214,6 +215,8 @@ public class BaseAction {
 
 			if (m.find()) {
 				switchedToWindowHandle = window;
+				Thread.sleep(Properties.waitLong);
+				Properties.host = driver.getCurrentUrl().split("/")[2];
 				return true;
 			}
 
@@ -221,6 +224,8 @@ public class BaseAction {
 				m = p.matcher(driver.getCurrentUrl());
 				if (m.find()) {
 					switchedToWindowHandle = window;
+					Thread.sleep(Properties.waitLong);
+					Properties.host = driver.getCurrentUrl().split("/")[2];
 					return true;
 				}
 			}
