@@ -549,6 +549,9 @@ private WebElement RO7040BIncludeInvalidList;
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7040BExcludeDoseAfterTextBox")
 private WebElement RO7040BExcludeDoseAfterTextBox;
 
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7040BGroupbyList")
+private WebElement RO7040BGroupbyList;
+
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7040BShowClientListLabel")
 private WebElement RO7040BShowClientListLabel;
 
@@ -11498,6 +11501,64 @@ RO7040BExcludeDoseAfterTextBox.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public boolean verifyAttribute_RO7040BGroupbyList(String attributeName, String expectedValue){
+if(RO7040BGroupbyList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO7040BGroupbyList(){
+if (getElement_RO7040BGroupbyList() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO7040BGroupbyList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO7040BGroupbyList()==null) return null;
+}
+RO7040BGroupbyList.isDisplayed();
+return RO7040BGroupbyList;
+}
+
+public WebElement verifyEnabled_RO7040BGroupbyList() throws Exception {
+try{
+RO7040BGroupbyList.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO7040BGroupbyList.isEnabled()) {
+throw new Exception("RO7040BGroupbyList is not Enabled");
+}
+return RO7040BGroupbyList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO7040BGroupbyList(){
+try{
+return waitForObject(this.PAGE, "RO7040BGroupbyList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO7040BGroupbyList(String inputdata){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO7040BGroupbyList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7040BGroupbyList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7040BGroupbyList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7040BShowClientListLabel(){
 RO7040BShowClientListLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -18527,6 +18588,12 @@ test.pass(action + " - verified");
 }
 action = "IMM_Reports [RO7040BExcludeDoseAfterTextBox]";
 if (verifyPresent_RO7040BExcludeDoseAfterTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO7040BGroupbyList]";
+if (verifyPresent_RO7040BGroupbyList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

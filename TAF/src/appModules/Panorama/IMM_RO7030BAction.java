@@ -120,14 +120,14 @@ public class IMM_RO7030BAction extends BaseAction{
 		     }
 			  
 			  Thread.sleep(Properties.waitShort);
-			  action = "Verify School drop down";
+			  action = "Verify Available School text box";
 			    if(reports.verifyPresent_RO7030BAvailableSchoolTextBox()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
 			    
-			    action = "Verify School drop down";
+			    action = "Verify Selected School text box";
 			    if(reports.verifyPresent_RO7030BSelectedSchoolTextBox()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
