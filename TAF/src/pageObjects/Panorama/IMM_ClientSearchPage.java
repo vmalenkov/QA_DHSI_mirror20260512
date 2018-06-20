@@ -1,9 +1,11 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
@@ -81,6 +83,12 @@ private WebElement DOBRangeFromTextBox;
 
 @SearchWith (inPage = IMM_ClientSearchPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DOBRangeToTextBox")
 private WebElement DOBRangeToTextBox;
+
+@SearchWith (inPage = IMM_ClientSearchPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OrgTextBox")
+private WebElement OrgTextBox;
+
+@SearchWith (inPage = IMM_ClientSearchPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OrgLabel")
+private WebElement OrgLabel;
 
 @SearchWith (inPage = IMM_ClientSearchPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgeRadioButton")
 private WebElement AgeRadioButton;
@@ -1524,6 +1532,167 @@ DOBRangeToTextBox.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void fill_OrgTextBox(String expectedValue, long millis) throws Exception {
+OrgTextBox.clear();
+if(expectedValue.trim().length()>0){
+OrgTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_OrgTextBox(){
+OrgTextBox.clear();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_OrgTextBox(){
+OrgTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_OrgTextBox(){
+return OrgTextBox.getAttribute("value");
+}
+
+public void assertText_OrgTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, OrgTextBox.getText());
+}
+
+public boolean verifyText_OrgTextBox(String expectedValue){
+if(OrgTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_OrgTextBox(String attributeName, String expectedValue){
+if(OrgTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_OrgTextBox(){
+if (getElement_OrgTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "OrgTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_OrgTextBox()==null) return null;
+}
+OrgTextBox.isDisplayed();
+return OrgTextBox;
+}
+
+public WebElement verifyEnabled_OrgTextBox() throws Exception {
+try{
+OrgTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!OrgTextBox.isEnabled()) {
+throw new Exception("OrgTextBox is not Enabled");
+}
+return OrgTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_OrgTextBox(){
+try{
+return waitForObject(this.PAGE, "OrgTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_OrgTextBox(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(OrgTextBox).perform();
+OrgTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_OrgLabel(){
+OrgLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_OrgLabel_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(OrgLabel).click(OrgLabel).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_OrgLabel_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", OrgLabel);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_OrgLabel(){
+return OrgLabel.getText();
+}
+
+public void assertText_OrgLabel(String expectedValue){
+Assert.assertEquals(expectedValue, OrgLabel.getText());
+}
+
+public boolean verifyText_OrgLabel(String expectedValue){
+if(OrgLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_OrgLabel(String attributeName, String expectedValue){
+if(OrgLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_OrgLabel(){
+if (getElement_OrgLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "OrgLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_OrgLabel()==null) return null;
+}
+OrgLabel.isDisplayed();
+return OrgLabel;
+}
+
+public WebElement verifyEnabled_OrgLabel() throws Exception {
+try{
+OrgLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!OrgLabel.isEnabled()) {
+throw new Exception("OrgLabel is not Enabled");
+}
+return OrgLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_OrgLabel(){
+try{
+return waitForObject(this.PAGE, "OrgLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_OrgLabel(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(OrgLabel).perform();
+OrgLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public boolean verifyAttribute_AgeRadioButton(String attributeName, String expectedValue){
 if(AgeRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
@@ -2147,6 +2316,18 @@ test.pass(action + " - verified");
 }
 action = "IMM_ClientSearchPage [DOBRangeToTextBox]";
 if (verifyPresent_DOBRangeToTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_ClientSearchPage [OrgTextBox]";
+if (verifyPresent_OrgTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_ClientSearchPage [OrgLabel]";
+if (verifyPresent_OrgLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

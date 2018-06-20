@@ -46,7 +46,8 @@ public class Immunization extends BaseTestCase{
  		   appModules.Panorama.IMM_SearchClientAction.SearchSetInContext(driver, test,(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
  				                                                                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
  				                                                                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)),
- 				                                                                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)));
+ 				                                                                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)),
+ 				                                                                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5)));
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";

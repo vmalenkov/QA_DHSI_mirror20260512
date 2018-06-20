@@ -105,7 +105,7 @@ public class IMM_SearchClientAction extends BaseAction{
 		}
 	}
 	
-	public static void SearchSetInContext(WebDriver driver,ExtentTest test,String gender,String lastName,String DOBFrom,String DOBTo) throws Exception{
+	public static void SearchSetInContext(WebDriver driver,ExtentTest test,String gender,String lastName,String DOBFrom,String DOBTo,String org) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		WebDriverWait wait = new WebDriverWait(driver, 60);
@@ -147,7 +147,7 @@ public class IMM_SearchClientAction extends BaseAction{
 			  action = "Search Client Page [Select Date of Birth range radio button]";
 			  if(clientSearchPage1.verifyPresent_DateofBirthRangeRadioButton()!=null) {
 				  //
-				  clientSearchPage1.select_DateofBirthRangeRadioButton();
+				  clientSearchPage1.getElement_DateofBirthRangeRadioButton().click();
 				  test.pass(action + " - Date of Birth range radio button selected");
 			  }else {
 				  test.fail(action + " - not present");
@@ -173,6 +173,24 @@ public class IMM_SearchClientAction extends BaseAction{
 			  }
 			  
 			  Thread.sleep(Properties.waitShort);
+			  action = "Search Client Page [Enter Health Region organization]";
+			  if(clientSearchPage1.verifyPresent_OrgTextBox()!=null) {
+				  clientSearchPage1.fill_OrgTextBox(org,1000);
+				  test.pass(action + " - Health Region organization entered");
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			  
+			  Thread.sleep(Properties.waitLong);
+			  action = "Search Client Page [Select Health Region organization]";
+			  if(clientSearchPage1.verifyPresent_OrgLabel()!=null) {
+				  clientSearchPage1.click_OrgLabel();
+				  test.pass(action + " - Health Region organization selected");
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			  
+			  Thread.sleep(Properties.waitLong);
 			  action = "Search Client Page [Click Seach button]";
 			  if(clientSearchPage1.verifyPresent_SearchButton()!=null) {
 				  clientSearchPage1.click_SearchButton();
