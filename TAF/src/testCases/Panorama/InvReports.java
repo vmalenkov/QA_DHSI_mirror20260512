@@ -642,7 +642,7 @@ public class InvReports extends BaseTestCase {
 			appModules.Panorama.INV_RO0155Action.NavigateFilterPage(driver, test);
 						
 			action = "RO0155 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0150Action.ValidateINV_ReportFilterPg(driver, test);
+			appModules.Panorama.INV_RO0155Action.ValidateINV_ReportFilterPg(driver, test);
 			
 			if (test.getStatus() == Status.PASS) {
 				if (test.getStatus() == Status.PASS) {
@@ -697,9 +697,9 @@ public class InvReports extends BaseTestCase {
 			
 			action = "RO0158 [Enter Start Date]";
 			appModules.Panorama.INV_RO0158Action.Enter_StartDateTextBox(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
-			
+			Thread.sleep(Properties.waitImplicit);
 			action = "RO0158 [Enter End Date]";
-			appModules.Panorama.INV_RO0158Action.Enter_StartDateTextBox(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
+			appModules.Panorama.INV_RO0158Action.Enter_EndDateTextBox(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
 			
 			if (test.getStatus() == Status.PASS) {
 				if (test.getStatus() == Status.PASS) {

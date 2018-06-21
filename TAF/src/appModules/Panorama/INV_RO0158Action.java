@@ -188,7 +188,7 @@ public class INV_RO0158Action extends INV_ROBaseAction {
 					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
 				}else {
 					INV_ReportFilterPg.select_RO0158DrilldownLevelList(inputdata);
-					if (INV_ReportFilterPg.verifyText_RO0150ReqTypeLabel(inputdata)) {
+					if (INV_ReportFilterPg.verifyText_RO0158DrilldownLevelLabel(inputdata)) {
 						test.pass(action + " - selected [" + inputdata + "]");
 					}else {
 						test.fail(action + " - not selected [" + inputdata + "]");
@@ -224,7 +224,7 @@ public class INV_RO0158Action extends INV_ROBaseAction {
 					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
 				}else {
 					INV_ReportFilterPg.select_RO0158ReturnToHPList(inputdata);
-					if (INV_ReportFilterPg.verifyText_RO0150ReqTypeLabel(inputdata)) {
+					if (INV_ReportFilterPg.verifyText_RO0158ReturnToHPLabel(inputdata)) {
 						test.pass(action + " - selected [" + inputdata + "]");
 					}else {
 						test.fail(action + " - not selected [" + inputdata + "]");
@@ -248,9 +248,10 @@ public class INV_RO0158Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0158 Filters [StartDate Box]";
-			if (INV_ReportFilterPg.verifyPresent_RO0158StartDateTextBox() != null) {
-				INV_ReportFilterPg.fill_RO0158StartDateTextBox(inputdata, Properties.waitLong);
-				if (INV_ReportFilterPg.verifyText_RO0158StartDateTextBox(inputdata)) {
+						
+			if (INV_ReportFilterPg.verifyEnabled_RO0158StartDateTextBox() != null) {
+				INV_ReportFilterPg.fill_RO0158StartDateTextBox(inputdata, Properties.waitShort);
+				if (INV_ReportFilterPg.verifyAttribute_RO0158StartDateTextBox("value", inputdata)) {
 					test.pass(action + " - filled [" + inputdata + "]");
 				}else {
 					test.fail(action + " - not filled [" + inputdata + "]");
@@ -272,9 +273,13 @@ public class INV_RO0158Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0158 Filters [EndDate Box]";
-			if (INV_ReportFilterPg.verifyPresent_RO0158EndDateTextBox() != null) {
-				INV_ReportFilterPg.fill_RO0158EndDateTextBox(inputdata, Properties.waitLong);
-				if (INV_ReportFilterPg.verifyText_RO0158EndDateTextBox(inputdata)) {
+			if (INV_ReportFilterPg.verifyEnabled_RO0158EndDateTextBox() == null) {
+				Thread.sleep(Properties.waitImplicit);
+			}
+			
+			if (INV_ReportFilterPg.verifyEnabled_RO0158EndDateTextBox() != null) {
+				INV_ReportFilterPg.fill_RO0158EndDateTextBox(inputdata, Properties.waitShort);
+				if (INV_ReportFilterPg.verifyAttribute_RO0158EndDateTextBox("value", inputdata)) {
 					test.pass(action + " - filled [" + inputdata + "]");
 				}else {
 					test.fail(action + " - not filled [" + inputdata + "]");
