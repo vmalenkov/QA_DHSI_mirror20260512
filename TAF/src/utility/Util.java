@@ -20,9 +20,11 @@ import org.openqa.selenium.NoAlertPresentException;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxBinary;
 import org.openqa.selenium.firefox.FirefoxDriver;
+//import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.firefox.FirefoxProfile;
 import org.openqa.selenium.ie.InternetExplorerDriver;
 import org.openqa.selenium.remote.CapabilityType;
@@ -448,17 +450,17 @@ public class Util {
 			break;
 		case FF:
 			// VM - Selenium 3 code
-			// System.setProperty("webdriver.gecko.driver", brBinaryPath);
-			// capabilities = DesiredCapabilities.firefox();
-			// capabilities.setCapability("marionette", true);
-			// capabilities.setCapability("acceptInsecureCerts", true);
-			//
-			// FirefoxOptions options = new FirefoxOptions();
-			// options.setBinary("C:/01.MOH/03.Tools/Mozila/32bit/firefox.exe");
-			// capabilities.setCapability("moz:firefoxOptions", options);
-			//
-			// wd = new FirefoxDriver(capabilities);
-			// wd.get("https://google.com");
+/*			 System.setProperty("webdriver.gecko.driver", brBinaryPath);
+			 capabilities = DesiredCapabilities.firefox();
+			 capabilities.setCapability("marionette", true);
+			 capabilities.setCapability("acceptInsecureCerts", true);
+			
+			 FirefoxOptions options = new FirefoxOptions();
+			 options.setBinary("./Common/SeleniumResources/firefox-46.0.win32.sdk/firefox-sdk/bin/firefox - Copy.exe"); //("C:/01.MOH/03.Tools/Mozila/32bit/firefox.exe");
+			 capabilities.setCapability("moz:firefoxOptions", options);
+			
+			 wd = new FirefoxDriver(capabilities);
+			 wd.get("https://google.com");*/
 			// VM - Selenium 2
 			File binaryFile = new File(brBinaryPath);// ("C:\\01.MOH\\02.Func\\02.Automation\\PHIX\\framework\\TAF\\common\\SeleniumResources\\firefox-46.0.1.win32.sdk\\firefox-sdk\\bin\\firefox.exe");
 			FirefoxBinary binary = new FirefoxBinary(binaryFile);
@@ -466,8 +468,6 @@ public class Util {
 			
 			//TODO: load firebug
 			if(Properties.reportingLevel==4) {
-				//./common/SeleniumResources
-				//File firebug = new File("C:\\Users\\malenkovva\\AppData\\Local\\Temp\\anonymous8177352975825373804webdriver-profile\\extensions\\firebug@software.joehewitt.com.xpi");
 				File firebug = new File(Properties.fireBugPath);//"./common/SeleniumResources/firebug@software.joehewitt.com.xpi");
 				profile.addExtension(firebug);				
 				profile.setPreference("extensions.firebug.currentVersion",Properties.fireBugVersion);// "2.0.19");
@@ -478,12 +478,8 @@ public class Util {
 			
 			profile.setEnableNativeEvents(true);
 			profile.setAcceptUntrustedCertificates(true);
-			// //File downloadDir = new File(DOWNLOAD_PATH);
-			// fProfile.setPreference("browser.download.dir",
-			// downloadDir.getAbsolutePath());
 			profile.setPreference("browser.download.folderList", 2);
 			profile.setPreference("browser.download.manager.showWhenStarting", false);
-			// profile.setPreference("browser.helperApps.alwaysAsk.force", false);
 			profile.setPreference("browser.helperApps.neverAsk.saveToDisk",
 					"application/pdf,application/x-pdf,application/octet-stream");
 
@@ -492,20 +488,33 @@ public class Util {
 					org.openqa.selenium.UnexpectedAlertBehaviour.IGNORE);
 
 			capabilities.setJavascriptEnabled(true);
-			// capabilities.setCapability(FirefoxDriver.PROFILE, profile);
-
+			
 			wd = new FirefoxDriver(binary, profile, capabilities);
 
 			//wd.get("https://google.com");
-			wd.manage().window().maximize();
+			
 			break;
 		case CH:
 			// case 2:
 			// System.setProperty("webdriver.chrome.driver",
 			// "../Common/lib/chromedriver.exe");
 			System.setProperty("webdriver.chrome.driver", brBinaryPath);
-			wd = new ChromeDriver();
-			wd.get("http://www.google.com/xhtml");
+			
+			ChromeOptions options = new ChromeOptions();
+		    options.addArguments("test-type");
+		    options.addArguments("start-maximized");
+		    options.addArguments("--js-flags=--expose-gc");
+		    options.addArguments("--enable-precise-memory-info");
+		    options.addArguments("--disable-popup-blocking");
+		    options.addArguments("--disable-default-apps");
+		    options.addArguments("--enable-automation");
+		    options.addArguments("test-type=browser");
+		    options.addArguments("disable-infobars");
+		    options.addArguments("disable-extensions");
+		    options.setExperimentalOption("useAutomationExtension", false);
+
+		    wd = new ChromeDriver(options);
+			//wd.get("http://www.google.com/xhtml");
 			break;
 		case HTMLUNIT:
 			// VM - Selenium 3 code
@@ -540,6 +549,8 @@ public class Util {
 		default:
 			throw new Exception("Error : Invalid browser type");
 		}
+		
+		wd.manage().window().maximize();
 		wd.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
 		return wd;
 	}

@@ -14,13 +14,9 @@ import javax.swing.JOptionPane;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.NoAlertPresentException;
 import org.openqa.selenium.UnhandledAlertException;
-//import org.openqa.selenium.By;
-//import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
-//import org.openqa.selenium.WebElement;
-//import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.security.Credentials;
-import org.openqa.selenium.security.UserAndPassword;
+//import org.openqa.selenium.security.Credentials;
+//import org.openqa.selenium.security.UserAndPassword;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
@@ -28,9 +24,6 @@ import com.aventstack.extentreports.Status;
 
 import appModules.BaseAction;
 import testCases.BaseTestCase;
-//import appModules.EnterPINAction;
-//import pageObjects.EnterPINPage;
-//import pageObjects.UserPolicyPage;
 import utility.ExcelUtils;
 import utility.Properties;
 import utility.ScreenShot;
@@ -204,8 +197,14 @@ public class Login extends BaseTestCase{
 									+ Properties.psw
 									+ "@" 
 									+ ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1);
-					
+			
+			try {
 			driver.get(URL);
+			}catch(Exception ex) {
+				if( JOptionPane.showConfirmDialog(null, "Something wrong with login. Try manually!", "InfoBox: ", JOptionPane.YES_OPTION) != 0) {
+					throw ex;
+				}
+			}
 			
 			action = "Security Web Portal [Verify Page]";
 			appModules.Panorama.SecurityWebPortalAction.ValidateSecurityWebPortalPage(driver, test);
@@ -221,6 +220,7 @@ public class Login extends BaseTestCase{
 			}
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, reportFolder);
+			
 		}
 		Util.printLog(test,action + " - " + result,5);
 		return result;
