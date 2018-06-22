@@ -65,7 +65,7 @@ public class InvForecastProductDemand extends BaseTestCase {
 				appModules.Panorama.INVForecastProductDemandAction.NavigateSearchHoldingPoint(driver, test);
 				appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test,
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1),
-						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
+						"");
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "Demand Forecasting Search [Search Catalogue]";

@@ -741,6 +741,7 @@ public class Inventory extends BaseTestCase {
 				appModules.Panorama.INVMoveInventoryAction.NavigateSearch(driver, test);
 				
 				if (!appModules.Panorama.INVMoveInventoryAction.ValidatePresentResultsFistRow(driver, test)) {
+					Thread.sleep(Properties.waitLong);
 					action = "Move Inventory Items within a Holding Point [HPSearch - Navigate]";
 					appModules.Panorama.INVMoveInventoryAction.NavigateHPSearch(driver, test);
 					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "");

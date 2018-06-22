@@ -42,17 +42,24 @@ public class eHealthPortalAction extends BaseAction{
 //			action = "LoginPage_PPE [eHealth Portal - Panorama Menu]";
 //			eHealthPortalPage.click_PanoramaMenuLink();
 //			test.pass(action + " - clicked");
-			
+			Thread.sleep(Properties.waitShort);
 			action = "LoginPage_PROD [eHealth Portal - Panorama 3.1 Link]";
-			//eHealthPortalPage.wait_PanoramaLink(driver);
-			//eHealthPortalPage.click_PanoramaLink(); // AK
-			//eHealthPortalPage.hoverover_ApplicationMenuLink(driver);
-			//eHealthPortalPage.click_PanoramaMenu31Link();
-			//eHealthPortalPage.findObj(driver, IdentifierType.xpath, ".//*[@id='pt-portlet-content-19869']/a", false,Properties.waitShort/1000).click();
-			//test.pass(action + " - clicked");
-			eHealthPortalPage.hoverover_ApplicationMenuLink(driver);
-			eHealthPortalPage.click_PanoramaImmunization31Link();
-			test.pass(action + " - clicked");
+			try {
+				eHealthPortalPage.findObj(driver, IdentifierType.xpath, ".//a[@alt='Panorama Immunization 3.1']", false,Properties.waitShort/1000).click();
+				test.pass(action + " - clicked");
+			}catch(Exception e) {
+				test.info(action + " - Panorama Immunization 3.1 is not accessible");
+				//eHealthPortalPage.wait_PanoramaLink(driver);
+				//eHealthPortalPage.click_PanoramaLink(); // AK
+				//eHealthPortalPage.hoverover_ApplicationMenuLink(driver);
+				//eHealthPortalPage.click_PanoramaMenu31Link();
+				//eHealthPortalPage.findObj(driver, IdentifierType.xpath, ".//*[@id='pt-portlet-content-19869']/a", false,Properties.waitShort/1000).click();
+				//test.pass(action + " - clicked");
+				eHealthPortalPage.hoverover_ApplicationMenuLink(driver);
+				eHealthPortalPage.click_PanoramaImmunization31Link();
+				test.pass(action + " - clicked");
+				
+			}
 			eHealthPortalPage.click_AgreeButton();
 			//change tab
 			//BaseAction.switchToWindow(driver, "gateway");

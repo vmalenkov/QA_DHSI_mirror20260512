@@ -60,7 +60,7 @@ public class InvReports extends BaseTestCase {
 
 				action = "RO0010 [Select All AvailableLotStatuses]";
 				appModules.Panorama.INV_RO0010Action.SelectAll_AvailableLotStatus(driver, test);
-
+				Thread.sleep(Properties.waitLong);
 				action = "RO0010 [Select HPLType]";
 				appModules.Panorama.INV_RO0010Action.Select_MonthstoExpiry(driver, test,
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
@@ -338,7 +338,7 @@ public class InvReports extends BaseTestCase {
 				Thread.sleep(Properties.waitLong);
 				action = "RO0060 [Select All Available HP]";
 				appModules.Panorama.INV_RO0060Action.SelectAll_AvailableHP(driver, test);
-				
+				Thread.sleep(Properties.waitLong);
 				action = "RO0060 [Select Run By]";
 				appModules.Panorama.INV_RO0060Action.Select_RunBy(driver, test,
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));

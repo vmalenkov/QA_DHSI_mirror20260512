@@ -19,6 +19,8 @@ import utility.Util;
 
 public class INVViewInventoryAction extends BaseAction {
 
+	
+	
 	public static void NavigateViewInventory(WebDriver driver, ExtentTest test) throws Exception {
 
 		String action = "";
@@ -340,6 +342,23 @@ public class INVViewInventoryAction extends BaseAction {
 		}
 	}
 	
+	public static void NavigateHPSearch(WebDriver driver, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.Panorama.INV_HPInventorySrchPg INV_HPInventorySrchPg = PageFactory.initElements(driver,
+					pageObjects.Panorama.INV_HPInventorySrchPg.class);
+
+			action = "Search Holding Point Inventory [HPSearch Button]";
+			INV_HPInventorySrchPg.click_HPSearchLink();
+			// Thread.sleep(Properties.waitShort);
+			test.pass(action + " - clicked");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
 	public static boolean VerifyFistRowFound(WebDriver driver, ExtentTest test) throws Exception {
 		boolean isFound = false;
 		String action = "";
