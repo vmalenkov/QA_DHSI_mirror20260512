@@ -240,6 +240,7 @@ public class IMM_RO7020BAction extends BaseAction{
 				    action = "Select Disease value";
 				    if(reports.verifyPresent_RO7020BDiseaseList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7020BDiseaseLabel();
 				    	Thread.sleep(Properties.waitShort);
 				    	WebElement diseaseList = reports.getElement_RO7020BDiseaseList();
