@@ -595,12 +595,6 @@ return defaultvalue_RO7090Link;
 }
 
 
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090FromDateTextBox")
-private WebElement RO7090FromDateTextBox;
-
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090ToDateTextBox")
-private WebElement RO7090ToDateTextBox;
-
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090AvailableAgentTextBox")
 private WebElement RO7090AvailableAgentTextBox;
 
@@ -616,6 +610,12 @@ private WebElement RO7090LocationTypeLabel;
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090LocationTypeList")
 private WebElement RO7090LocationTypeList;
 
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090DOBFromTextBox")
+private WebElement RO7090DOBFromTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090DOBToTextBox")
+private WebElement RO7090DOBToTextBox;
+
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090BLink")
 private WebElement RO7090BLink;
 private String defaultvalue_RO7090BLink = "RO7090B-Immunizations Administered By Health Unit In Detail";
@@ -623,12 +623,6 @@ public String defaultvalue_RO7090BLink (){
 return defaultvalue_RO7090BLink;
 }
 
-
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090BFromDateTextBox")
-private WebElement RO7090BFromDateTextBox;
-
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090BToDateTextBox")
-private WebElement RO7090BToDateTextBox;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090BAvailableAgentTextBox")
 private WebElement RO7090BAvailableAgentTextBox;
@@ -12376,168 +12370,6 @@ RO7090Link.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public void fill_RO7090FromDateTextBox(String expectedValue, long millis) throws Exception {
-RO7090FromDateTextBox.clear();
-if(expectedValue.trim().length()>0){
-RO7090FromDateTextBox.sendKeys(expectedValue);
-if(millis >0) {Thread.sleep(millis);}
-}
-}
-
-public  void clear_RO7090FromDateTextBox(){
-RO7090FromDateTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_RO7090FromDateTextBox(){
-RO7090FromDateTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_RO7090FromDateTextBox(){
-return RO7090FromDateTextBox.getAttribute("value");
-}
-
-public void assertText_RO7090FromDateTextBox(String expectedValue){
-Assert.assertEquals(expectedValue, RO7090FromDateTextBox.getText());
-}
-
-public boolean verifyText_RO7090FromDateTextBox(String expectedValue){
-if(RO7090FromDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_RO7090FromDateTextBox(String attributeName, String expectedValue){
-if(RO7090FromDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO7090FromDateTextBox(){
-if (getElement_RO7090FromDateTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO7090FromDateTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO7090FromDateTextBox()==null) return null;
-}
-RO7090FromDateTextBox.isDisplayed();
-return RO7090FromDateTextBox;
-}
-
-public WebElement verifyEnabled_RO7090FromDateTextBox() throws Exception {
-try{
-RO7090FromDateTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO7090FromDateTextBox.isEnabled()) {
-throw new Exception("RO7090FromDateTextBox is not Enabled");
-}
-return RO7090FromDateTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO7090FromDateTextBox(){
-try{
-return waitForObject(this.PAGE, "RO7090FromDateTextBox");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_RO7090FromDateTextBox(WebDriver driver){
-Actions builder = new Actions(driver);
-builder.moveToElement(RO7090FromDateTextBox).perform();
-RO7090FromDateTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void fill_RO7090ToDateTextBox(String expectedValue, long millis) throws Exception {
-RO7090ToDateTextBox.clear();
-if(expectedValue.trim().length()>0){
-RO7090ToDateTextBox.sendKeys(expectedValue);
-if(millis >0) {Thread.sleep(millis);}
-}
-}
-
-public  void clear_RO7090ToDateTextBox(){
-RO7090ToDateTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_RO7090ToDateTextBox(){
-RO7090ToDateTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_RO7090ToDateTextBox(){
-return RO7090ToDateTextBox.getAttribute("value");
-}
-
-public void assertText_RO7090ToDateTextBox(String expectedValue){
-Assert.assertEquals(expectedValue, RO7090ToDateTextBox.getText());
-}
-
-public boolean verifyText_RO7090ToDateTextBox(String expectedValue){
-if(RO7090ToDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_RO7090ToDateTextBox(String attributeName, String expectedValue){
-if(RO7090ToDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO7090ToDateTextBox(){
-if (getElement_RO7090ToDateTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO7090ToDateTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO7090ToDateTextBox()==null) return null;
-}
-RO7090ToDateTextBox.isDisplayed();
-return RO7090ToDateTextBox;
-}
-
-public WebElement verifyEnabled_RO7090ToDateTextBox() throws Exception {
-try{
-RO7090ToDateTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO7090ToDateTextBox.isEnabled()) {
-throw new Exception("RO7090ToDateTextBox is not Enabled");
-}
-return RO7090ToDateTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO7090ToDateTextBox(){
-try{
-return waitForObject(this.PAGE, "RO7090ToDateTextBox");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_RO7090ToDateTextBox(WebDriver driver){
-Actions builder = new Actions(driver);
-builder.moveToElement(RO7090ToDateTextBox).perform();
-RO7090ToDateTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
 public void fill_RO7090AvailableAgentTextBox(String expectedValue, long millis) throws Exception {
 RO7090AvailableAgentTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -12895,6 +12727,168 @@ options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void fill_RO7090DOBFromTextBox(String expectedValue, long millis) throws Exception {
+RO7090DOBFromTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO7090DOBFromTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO7090DOBFromTextBox(){
+RO7090DOBFromTextBox.clear();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO7090DOBFromTextBox(){
+RO7090DOBFromTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO7090DOBFromTextBox(){
+return RO7090DOBFromTextBox.getAttribute("value");
+}
+
+public void assertText_RO7090DOBFromTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO7090DOBFromTextBox.getText());
+}
+
+public boolean verifyText_RO7090DOBFromTextBox(String expectedValue){
+if(RO7090DOBFromTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO7090DOBFromTextBox(String attributeName, String expectedValue){
+if(RO7090DOBFromTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO7090DOBFromTextBox(){
+if (getElement_RO7090DOBFromTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO7090DOBFromTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO7090DOBFromTextBox()==null) return null;
+}
+RO7090DOBFromTextBox.isDisplayed();
+return RO7090DOBFromTextBox;
+}
+
+public WebElement verifyEnabled_RO7090DOBFromTextBox() throws Exception {
+try{
+RO7090DOBFromTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO7090DOBFromTextBox.isEnabled()) {
+throw new Exception("RO7090DOBFromTextBox is not Enabled");
+}
+return RO7090DOBFromTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO7090DOBFromTextBox(){
+try{
+return waitForObject(this.PAGE, "RO7090DOBFromTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO7090DOBFromTextBox(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO7090DOBFromTextBox).perform();
+RO7090DOBFromTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_RO7090DOBToTextBox(String expectedValue, long millis) throws Exception {
+RO7090DOBToTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO7090DOBToTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO7090DOBToTextBox(){
+RO7090DOBToTextBox.clear();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO7090DOBToTextBox(){
+RO7090DOBToTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO7090DOBToTextBox(){
+return RO7090DOBToTextBox.getAttribute("value");
+}
+
+public void assertText_RO7090DOBToTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO7090DOBToTextBox.getText());
+}
+
+public boolean verifyText_RO7090DOBToTextBox(String expectedValue){
+if(RO7090DOBToTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO7090DOBToTextBox(String attributeName, String expectedValue){
+if(RO7090DOBToTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO7090DOBToTextBox(){
+if (getElement_RO7090DOBToTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO7090DOBToTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO7090DOBToTextBox()==null) return null;
+}
+RO7090DOBToTextBox.isDisplayed();
+return RO7090DOBToTextBox;
+}
+
+public WebElement verifyEnabled_RO7090DOBToTextBox() throws Exception {
+try{
+RO7090DOBToTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO7090DOBToTextBox.isEnabled()) {
+throw new Exception("RO7090DOBToTextBox is not Enabled");
+}
+return RO7090DOBToTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO7090DOBToTextBox(){
+try{
+return waitForObject(this.PAGE, "RO7090DOBToTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO7090DOBToTextBox(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO7090DOBToTextBox).perform();
+RO7090DOBToTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7090BLink(){
 RO7090BLink.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -12972,168 +12966,6 @@ public void hoverover_RO7090BLink(WebDriver driver){
 Actions builder = new Actions(driver);
 builder.moveToElement(RO7090BLink).perform();
 RO7090BLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void fill_RO7090BFromDateTextBox(String expectedValue, long millis) throws Exception {
-RO7090BFromDateTextBox.clear();
-if(expectedValue.trim().length()>0){
-RO7090BFromDateTextBox.sendKeys(expectedValue);
-if(millis >0) {Thread.sleep(millis);}
-}
-}
-
-public  void clear_RO7090BFromDateTextBox(){
-RO7090BFromDateTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_RO7090BFromDateTextBox(){
-RO7090BFromDateTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_RO7090BFromDateTextBox(){
-return RO7090BFromDateTextBox.getAttribute("value");
-}
-
-public void assertText_RO7090BFromDateTextBox(String expectedValue){
-Assert.assertEquals(expectedValue, RO7090BFromDateTextBox.getText());
-}
-
-public boolean verifyText_RO7090BFromDateTextBox(String expectedValue){
-if(RO7090BFromDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_RO7090BFromDateTextBox(String attributeName, String expectedValue){
-if(RO7090BFromDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO7090BFromDateTextBox(){
-if (getElement_RO7090BFromDateTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO7090BFromDateTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO7090BFromDateTextBox()==null) return null;
-}
-RO7090BFromDateTextBox.isDisplayed();
-return RO7090BFromDateTextBox;
-}
-
-public WebElement verifyEnabled_RO7090BFromDateTextBox() throws Exception {
-try{
-RO7090BFromDateTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO7090BFromDateTextBox.isEnabled()) {
-throw new Exception("RO7090BFromDateTextBox is not Enabled");
-}
-return RO7090BFromDateTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO7090BFromDateTextBox(){
-try{
-return waitForObject(this.PAGE, "RO7090BFromDateTextBox");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_RO7090BFromDateTextBox(WebDriver driver){
-Actions builder = new Actions(driver);
-builder.moveToElement(RO7090BFromDateTextBox).perform();
-RO7090BFromDateTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void fill_RO7090BToDateTextBox(String expectedValue, long millis) throws Exception {
-RO7090BToDateTextBox.clear();
-if(expectedValue.trim().length()>0){
-RO7090BToDateTextBox.sendKeys(expectedValue);
-if(millis >0) {Thread.sleep(millis);}
-}
-}
-
-public  void clear_RO7090BToDateTextBox(){
-RO7090BToDateTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public void click_RO7090BToDateTextBox(){
-RO7090BToDateTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_RO7090BToDateTextBox(){
-return RO7090BToDateTextBox.getAttribute("value");
-}
-
-public void assertText_RO7090BToDateTextBox(String expectedValue){
-Assert.assertEquals(expectedValue, RO7090BToDateTextBox.getText());
-}
-
-public boolean verifyText_RO7090BToDateTextBox(String expectedValue){
-if(RO7090BToDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_RO7090BToDateTextBox(String attributeName, String expectedValue){
-if(RO7090BToDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO7090BToDateTextBox(){
-if (getElement_RO7090BToDateTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO7090BToDateTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO7090BToDateTextBox()==null) return null;
-}
-RO7090BToDateTextBox.isDisplayed();
-return RO7090BToDateTextBox;
-}
-
-public WebElement verifyEnabled_RO7090BToDateTextBox() throws Exception {
-try{
-RO7090BToDateTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO7090BToDateTextBox.isEnabled()) {
-throw new Exception("RO7090BToDateTextBox is not Enabled");
-}
-return RO7090BToDateTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO7090BToDateTextBox(){
-try{
-return waitForObject(this.PAGE, "RO7090BToDateTextBox");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_RO7090BToDateTextBox(WebDriver driver){
-Actions builder = new Actions(driver);
-builder.moveToElement(RO7090BToDateTextBox).perform();
-RO7090BToDateTextBox.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
@@ -18664,18 +18496,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_Reports [RO7090FromDateTextBox]";
-if (verifyPresent_RO7090FromDateTextBox() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "IMM_Reports [RO7090ToDateTextBox]";
-if (verifyPresent_RO7090ToDateTextBox() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "IMM_Reports [RO7090AvailableAgentTextBox]";
 if (verifyPresent_RO7090AvailableAgentTextBox() == null) {
 test.fail(action + " - not present");
@@ -18706,20 +18526,20 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
+action = "IMM_Reports [RO7090DOBFromTextBox]";
+if (verifyPresent_RO7090DOBFromTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO7090DOBToTextBox]";
+if (verifyPresent_RO7090DOBToTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
 action = "IMM_Reports [RO7090BLink]";
 if (verifyPresent_RO7090BLink() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "IMM_Reports [RO7090BFromDateTextBox]";
-if (verifyPresent_RO7090BFromDateTextBox() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "IMM_Reports [RO7090BToDateTextBox]";
-if (verifyPresent_RO7090BToDateTextBox() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
