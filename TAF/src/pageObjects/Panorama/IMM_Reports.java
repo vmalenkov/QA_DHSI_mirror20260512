@@ -624,6 +624,12 @@ return defaultvalue_RO7090BLink;
 }
 
 
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090BSDLTextBox")
+private WebElement RO7090BSDLTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090BSDLLabel")
+private WebElement RO7090BSDLLabel;
+
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090BAvailableAgentTextBox")
 private WebElement RO7090BAvailableAgentTextBox;
 
@@ -12969,6 +12975,167 @@ RO7090BLink.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void fill_RO7090BSDLTextBox(String expectedValue, long millis) throws Exception {
+RO7090BSDLTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO7090BSDLTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO7090BSDLTextBox(){
+RO7090BSDLTextBox.clear();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO7090BSDLTextBox(){
+RO7090BSDLTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO7090BSDLTextBox(){
+return RO7090BSDLTextBox.getAttribute("value");
+}
+
+public void assertText_RO7090BSDLTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO7090BSDLTextBox.getText());
+}
+
+public boolean verifyText_RO7090BSDLTextBox(String expectedValue){
+if(RO7090BSDLTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO7090BSDLTextBox(String attributeName, String expectedValue){
+if(RO7090BSDLTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO7090BSDLTextBox(){
+if (getElement_RO7090BSDLTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO7090BSDLTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO7090BSDLTextBox()==null) return null;
+}
+RO7090BSDLTextBox.isDisplayed();
+return RO7090BSDLTextBox;
+}
+
+public WebElement verifyEnabled_RO7090BSDLTextBox() throws Exception {
+try{
+RO7090BSDLTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO7090BSDLTextBox.isEnabled()) {
+throw new Exception("RO7090BSDLTextBox is not Enabled");
+}
+return RO7090BSDLTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO7090BSDLTextBox(){
+try{
+return waitForObject(this.PAGE, "RO7090BSDLTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO7090BSDLTextBox(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO7090BSDLTextBox).perform();
+RO7090BSDLTextBox.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO7090BSDLLabel(){
+RO7090BSDLLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO7090BSDLLabel_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO7090BSDLLabel).click(RO7090BSDLLabel).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO7090BSDLLabel_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO7090BSDLLabel);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO7090BSDLLabel(){
+return RO7090BSDLLabel.getText();
+}
+
+public void assertText_RO7090BSDLLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO7090BSDLLabel.getText());
+}
+
+public boolean verifyText_RO7090BSDLLabel(String expectedValue){
+if(RO7090BSDLLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO7090BSDLLabel(String attributeName, String expectedValue){
+if(RO7090BSDLLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO7090BSDLLabel(){
+if (getElement_RO7090BSDLLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO7090BSDLLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO7090BSDLLabel()==null) return null;
+}
+RO7090BSDLLabel.isDisplayed();
+return RO7090BSDLLabel;
+}
+
+public WebElement verifyEnabled_RO7090BSDLLabel() throws Exception {
+try{
+RO7090BSDLLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO7090BSDLLabel.isEnabled()) {
+throw new Exception("RO7090BSDLLabel is not Enabled");
+}
+return RO7090BSDLLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO7090BSDLLabel(){
+try{
+return waitForObject(this.PAGE, "RO7090BSDLLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO7090BSDLLabel(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO7090BSDLLabel).perform();
+RO7090BSDLLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void fill_RO7090BAvailableAgentTextBox(String expectedValue, long millis) throws Exception {
 RO7090BAvailableAgentTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -18540,6 +18707,18 @@ test.pass(action + " - verified");
 }
 action = "IMM_Reports [RO7090BLink]";
 if (verifyPresent_RO7090BLink() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO7090BSDLTextBox]";
+if (verifyPresent_RO7090BSDLTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO7090BSDLLabel]";
+if (verifyPresent_RO7090BSDLLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
