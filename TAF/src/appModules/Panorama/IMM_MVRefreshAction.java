@@ -75,6 +75,7 @@ public class IMM_MVRefreshAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
+			  Thread.sleep(Properties.waitLong);
 			  action = "Click Immunization Standard reports folder";
 			  if(ro7090b.verifyPresent_ShowImmReportButton()!= null) {
 				  ro7090b.click_ShowImmReportButton();
@@ -97,17 +98,6 @@ public class IMM_MVRefreshAction extends BaseAction{
 			  String sDate = format.format(date).toString();
 			  String[] temp = sDate.split("/");
 			 
-		/*	  action = "Enter date from";
-			  if(ro7090b.verifyPresent_DateFromYearTextBox()!= null) {
-				  ro7090b.fill_DateFromYearTextBox(temp[0], 100);
-				  ro7090b.fill_DateFromMonthTextBox(temp[1], 100);
-				  ro7090b.fill_DateFromDateTextBox(temp[2], 100);
-				  ro7090b.click_DateFromYearTextBox();
-				  test.pass(action + " - entered");
-			 }else {
-			  test.fail(action + " - not present");
-		     }  */
-			  
 			  action = "Select report output radio button";
 			  if(ro7090b.verifyPresent_ReportOutputRadioButton()!= null) {
 				  ro7090b.select_ReportOutputRadioButton();
@@ -118,7 +108,7 @@ public class IMM_MVRefreshAction extends BaseAction{
 			  
 			  action = "Enter date from";
 			  if(ro7090b.verifyPresent_DateFromTextBox()!= null) {
-				  ro7090b.fill_DateFromTextBox(sDate, 100);
+				  ro7090b.fill_DateFromTextBox(sDate, 1000);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
@@ -127,79 +117,24 @@ public class IMM_MVRefreshAction extends BaseAction{
 			  Thread.sleep(Properties.waitShort);
 			  action = "Enter date to";
 			  if(ro7090b.verifyPresent_DateToTextBox()!= null) {
-				  ro7090b.fill_DateToTextBox(sDate, 100);
+				  ro7090b.fill_DateToTextBox(sDate, 1000);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
-			  String buildReuest = ((JavascriptExecutor)driver).executeScript("var kvpairs = [];" + 
-			  		                                     "var form = document.getElementById('displayreport');" + 
-			  		                                     "for ( var i = 0; i < form.elements.length; i++ ) {" + 
-			  		                                     "var e = form.elements[i];" + 
-			  		                                     "kvpairs.push(encodeURIComponent(e.name) + \"=\" + encodeURIComponent(e.value));" + 
-			  		                                     "}" + 
-			  		                                     "var queryString = kvpairs.join(\"&\");" +
-			  		                                     "return queryString;").toString();
-			  buildReuest = buildReuest.substring(0,buildReuest.indexOf("Generate%20Report"));
-			  System.out.println("buildReuest:" + buildReuest);
-			  String request = "/ReportingLaunch/prepareReportAction.do?" + buildReuest + "Generate%20Report";
-			  // setup the request
-		/*	  Set<org.openqa.selenium.Cookie> cookies = driver.manage().getCookies();
-			  String cookieString = "";
-
-			  for (org.openqa.selenium.Cookie cookie : cookies) {
-			      cookieString += cookie.getName() + "=" + cookie.getValue() + ";";
-			  }
-			  javax.net.ssl.HttpsURLConnection.setDefaultHostnameVerifier(
-					    new javax.net.ssl.HostnameVerifier(){
-					 
-					        public boolean verify(String hostname,
-					                javax.net.ssl.SSLSession sslSession) {
-					            //if (hostname.equals("10.69.18.20")) {
-					            	 if (hostname.equals("10.69.10.58")) {
-					                return true;
-					            }
-					            return false;
-					        }
-					    });
+			  Thread.sleep(Properties.waitShort);
+			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 			  
-			  //String request = "https://10.69.18.20/ReportingLaunch/prepareReportAction.do?popup=false&reportType=Excel&g1_from_Date+Administered+-+FromYear=2017&g1_from_Date+Administered+-+FromMonth=11&g1_from_Date+Administered+-+FromDay=7&g1_from_Date+Administered+-+From=" + temp[0] + "%2F" + temp[1] + "%2F" + temp[2] + "&End+Date+Administered+Year=2017&End+Date+Administered+Month=11&End+Date+Administered+Day=09&End+Date+Administered+="+ temp[0] + "%2F" + temp[1] + "%2F" + temp[2] + "&opt_efc_sdl=XXSupportSDL1&opt_efc_sdl_id=8600&reportID=85480&actionType=submit&cacheId=85480-cacheReport-1510238980615&actionButton=Generate+Report";
-			  //String request = "https://10.69.10.58/ReportingLaunch/prepareReportAction.do?" + buildReuest + "Generate%20Report";
-			  //System.out.println(request);
-			  URL url = new URL(request);
-			  HttpURLConnection connection = (HttpURLConnection) url.openConnection();
-			  String userPassword= "Amol.Kapadia@oneid.on.ca:training";
-			  String encoding = new String(org.apache.commons.codec.binary.Base64.encodeBase64(org.apache.commons.codec.binary.StringUtils.getBytesUtf8(userPassword)));
-			  //HttpURLConnection connection = (HttpURLConnection) driver.;
-			  connection.addRequestProperty("Authorization","Basic "+encoding);
-			  connection.addRequestProperty("Cookie", cookieString);
-			  connection.setRequestMethod("POST");
-			  
-			  // get a response - maybe "success" or "true", XML or JSON etc.
-			  InputStream inputStream = connection.getInputStream();
-			  BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream));
-			  String line;
-			  StringBuffer response = new StringBuffer();
-			  while ((line = bufferedReader.readLine()) != null) {
-			      response.append(line);
-			      response.append('\r');
-			  }
-			  bufferedReader.close();
-			  String res = String.valueOf(response).replaceAll("[^A-Za-z0-9]+", "");
-			  //System.out.println(response);
-			  System.out.println(res);
-			  */
 			  String res = "";
 			  action = "Verify Generate button";
 			  if(ro7090b.verifyPresent_GenerateReportButton()!= null) {
-				  //WebElement generateButton= driver.findElement(By.xpath(".//*[@id='prepareReportAction']/table[2]/tbody/tr[2]/td/table/tbody/tr/td[1]/input"));
 				  WebElement generateButton = ro7090b.getElement_GenerateReportButton();
 				  if(generateButton.isEnabled())
 				  {
-				  res = BaseAction.readReport(driver, Properties.host, request, "POST", Properties.user, Properties.psw, null, "binary").replaceAll("[^A-Za-z0-9]+", "");
-				  System.out.println(res);
-				  test.pass(action + " - verified");
+					  res = BaseAction.postFormData(driver, Properties.host, request, "POST", Properties.user, Properties.psw, BaseAction.buildRequest(driver, "displayreport"), "excel").replaceAll("[^A-Za-z0-9]+", "");
+				      //System.out.println(res);
+				      test.pass(action + " - verified");
 				  } else {
 					  test.fail(action + " - not clickable");  
 				  }

@@ -197,7 +197,7 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			 
 			 action = "Enter query name";
 			 if(createForecastQuery.verifyPresent_QueryNameTextBox()!= null) {
-				  createForecastQuery.fill_QueryNameTextBox("Test" + value, 100);
+				  createForecastQuery.fill_QueryNameTextBox("XXSupport" + value, 100);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
