@@ -474,4 +474,24 @@ public class ImmReports extends BaseTestCase{
 		Util.printLog(test,action + " - " + result,5);
 		return result; 
 	}
+	
+	public String RO7120(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+		String action = ""; 
+		try {
+ 		   //Thread.sleep(10000);
+ 		   Boolean testPass = true;
+ 		   result = "Pass";
+ 		    		   
+ 		   action = "RO7120";
+ 		   appModules.Panorama.IMM_RO7120Action.RO7120(driver, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)));
+		  
+		  if(test.getStatus() != Status.PASS){
+			  result = "Fail";
+		  }
+		}catch (Exception e) {
+			result = this.reportException(action, test, e, driver, reportFolder);
+   		}
+		Util.printLog(test,action + " - " + result,5);
+		return result; 
+	}
 }
