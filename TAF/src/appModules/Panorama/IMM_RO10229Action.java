@@ -253,6 +253,8 @@ public class IMM_RO10229Action extends BaseAction{
 				  {
 				    action = "Select Group by value";
 				    if(ro10229.verifyPresent_GroupbyList()!= null) {
+				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,500)");
+				    	Thread.sleep(Properties.waitShort);
 				    	ro10229.click_GroupbyLabel();
 				    	Thread.sleep(Properties.waitShort);
 				      	ro10229.select_GroupbyList(groupBy);

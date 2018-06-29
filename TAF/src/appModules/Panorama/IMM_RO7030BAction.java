@@ -272,6 +272,8 @@ public class IMM_RO7030BAction extends BaseAction{
 			    Thread.sleep(Properties.waitShort);
 			    action = "Verify Select All Disease";
 			    if(reports.verifyPresent_RO7030BSelectAllDiseaseButton()!= null) {
+			    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
+			    	Thread.sleep(Properties.waitShort);
 			    	reports.click_RO7030BSelectAllDiseaseButton();	
 				   test.pass(action + " - selected");
 			    }else {

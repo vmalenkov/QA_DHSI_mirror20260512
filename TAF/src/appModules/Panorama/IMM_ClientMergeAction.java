@@ -270,7 +270,8 @@ public class IMM_ClientMergeAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			 
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(Properties.waitLong);
+			  
 		  	  action = "Click Preview Merge button";
 			  if(clientMerge.verifyPresent_PreviewMergeButton()!= null) {
 				  clientMerge.click_PreviewMergeButton();

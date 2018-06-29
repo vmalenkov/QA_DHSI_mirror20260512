@@ -444,4 +444,25 @@ public class Immunization extends BaseTestCase{
 		return result; 
 	
 	}
+	
+	public String ResolvedClientMatchesTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+		String action = ""; 
+		try {
+ 		   //Thread.sleep(10000);
+ 		   Boolean testPass = true;
+ 		   result = "Pass";
+ 		    		   
+ 		   action = "Resolved Client Matches Test";
+ 		   appModules.Panorama.IMM_ResolvedClientMatchesAction.ResolvedClientMatches(driver, test);
+		  
+		  if(test.getStatus() != Status.PASS){
+			  result = "Fail";
+		  }
+		}catch (Exception e) {
+			result = this.reportException(action, test, e, driver, reportFolder);
+   		}
+		Util.printLog(test,action + " - " + result,5);
+		return result; 
+	
+	}
 }

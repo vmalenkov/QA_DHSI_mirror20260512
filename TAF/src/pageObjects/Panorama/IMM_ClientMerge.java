@@ -1,9 +1,11 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
@@ -136,6 +138,17 @@ public String defaultvalue_MergeCompletedLabel (){
 return defaultvalue_MergeCompletedLabel;
 }
 
+
+@SearchWith (inPage = IMM_ClientMerge.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ResolvedClientLabel")
+private WebElement ResolvedClientLabel;
+private String defaultvalue_ResolvedClientLabel = "Resolved Client Matches";
+public String defaultvalue_ResolvedClientLabel (){
+return defaultvalue_ResolvedClientLabel;
+}
+
+
+@SearchWith (inPage = IMM_ClientMerge.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ResolvedClientNameLabel")
+private WebElement ResolvedClientNameLabel;
 
 public void click_ClientMergeLabel(){
 ClientMergeLabel.click();
@@ -2217,6 +2230,166 @@ builder.moveToElement(MergeCompletedLabel).perform();
 MergeCompletedLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
+
+public void click_ResolvedClientLabel(){
+ResolvedClientLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ResolvedClientLabel_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(ResolvedClientLabel).click(ResolvedClientLabel).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ResolvedClientLabel_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ResolvedClientLabel);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ResolvedClientLabel(){
+return ResolvedClientLabel.getText();
+}
+
+public void assertText_ResolvedClientLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ResolvedClientLabel.getText());
+}
+
+public boolean verifyText_ResolvedClientLabel(String expectedValue){
+if(ResolvedClientLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ResolvedClientLabel(String attributeName, String expectedValue){
+if(ResolvedClientLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ResolvedClientLabel(){
+if (getElement_ResolvedClientLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ResolvedClientLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ResolvedClientLabel()==null) return null;
+}
+ResolvedClientLabel.isDisplayed();
+return ResolvedClientLabel;
+}
+
+public WebElement verifyEnabled_ResolvedClientLabel() throws Exception {
+try{
+ResolvedClientLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ResolvedClientLabel.isEnabled()) {
+throw new Exception("ResolvedClientLabel is not Enabled");
+}
+return ResolvedClientLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ResolvedClientLabel(){
+try{
+return waitForObject(this.PAGE, "ResolvedClientLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ResolvedClientLabel(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(ResolvedClientLabel).perform();
+ResolvedClientLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ResolvedClientNameLabel(){
+ResolvedClientNameLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ResolvedClientNameLabel_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(ResolvedClientNameLabel).click(ResolvedClientNameLabel).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ResolvedClientNameLabel_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ResolvedClientNameLabel);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ResolvedClientNameLabel(){
+return ResolvedClientNameLabel.getText();
+}
+
+public void assertText_ResolvedClientNameLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ResolvedClientNameLabel.getText());
+}
+
+public boolean verifyText_ResolvedClientNameLabel(String expectedValue){
+if(ResolvedClientNameLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ResolvedClientNameLabel(String attributeName, String expectedValue){
+if(ResolvedClientNameLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ResolvedClientNameLabel(){
+if (getElement_ResolvedClientNameLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ResolvedClientNameLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ResolvedClientNameLabel()==null) return null;
+}
+ResolvedClientNameLabel.isDisplayed();
+return ResolvedClientNameLabel;
+}
+
+public WebElement verifyEnabled_ResolvedClientNameLabel() throws Exception {
+try{
+ResolvedClientNameLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ResolvedClientNameLabel.isEnabled()) {
+throw new Exception("ResolvedClientNameLabel is not Enabled");
+}
+return ResolvedClientNameLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ResolvedClientNameLabel(){
+try{
+return waitForObject(this.PAGE, "ResolvedClientNameLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ResolvedClientNameLabel(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(ResolvedClientNameLabel).perform();
+ResolvedClientNameLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
 String action = "";
 try {
@@ -2396,6 +2569,18 @@ test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [MergeCompletedLabel]";
 if (verifyPresent_MergeCompletedLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_ClientMerge [ResolvedClientLabel]";
+if (verifyPresent_ResolvedClientLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_ClientMerge [ResolvedClientNameLabel]";
+if (verifyPresent_ResolvedClientNameLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

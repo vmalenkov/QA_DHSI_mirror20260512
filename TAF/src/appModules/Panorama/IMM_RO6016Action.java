@@ -324,6 +324,8 @@ public class IMM_RO6016Action extends BaseAction{
 				  {
 				    action = "Select HCN value";
 				    if(ro6016.verifyPresent_RO6016HCNList()!= null) {
+				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,500)");
+				    	Thread.sleep(Properties.waitShort);
 				    	ro6016.click_RO6016HCNLabel();
 				    	Thread.sleep(Properties.waitShort);
 				       	ro6016.select_RO6016HCNList(HCN);

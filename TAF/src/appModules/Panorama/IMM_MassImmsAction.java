@@ -161,7 +161,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			 
 			  action = "Enter Event Title";
 			  if(massImms.verifyPresent_EventTitleTextBox()!= null) {
-				  massImms.fill_EventTitleTextBox("Test" + value, 100);
+				  massImms.fill_EventTitleTextBox("XXSupport" + value, 100);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
