@@ -99,7 +99,7 @@ public class Login extends BaseTestCase{
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
-			Properties.host = "panoramadhir.prod.ehealthontario.ca:8005";
+			Properties.host = "panorama.prod.ehealthontario.ca:8005";
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
