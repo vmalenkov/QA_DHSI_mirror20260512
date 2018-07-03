@@ -134,7 +134,7 @@ public class IMM_RO6016Action extends BaseAction{
 		     }
 			  
 			  Thread.sleep(Properties.waitShort);
-			    action = "Verify Include Baby Birth Event Details drop down";
+			    action = "Verify Jurisdictional Organization drop down";
 			    if(ro6016.verifyPresent_RO6016BabyBirthEventList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
@@ -143,7 +143,7 @@ public class IMM_RO6016Action extends BaseAction{
 			    
 			    if(!babbyBirthDetails.equals(""))
 				  {
-				    action = "Select include baby birth event details value";
+				    action = "Select Jurisdictional Organization value";
 				    if(ro6016.verifyPresent_RO6016BabyBirthEventList()!= null) {
 				    	ro6016.click_RO6016BabyBirthEventLabel();
 				    	Thread.sleep(Properties.waitShort);
