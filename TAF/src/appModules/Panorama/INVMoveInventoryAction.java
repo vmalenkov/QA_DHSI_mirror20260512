@@ -256,7 +256,7 @@ public class INVMoveInventoryAction extends BaseAction {
 			test.fail(action + " - failed");
 			throw e;
 		}
-	}
+	}	
 
 	public static boolean ValidatePresentResultsFistRow(WebDriver driver, ExtentTest test) throws Exception {
 		boolean isResultsFirstRowPresent = false;
@@ -273,7 +273,7 @@ public class INVMoveInventoryAction extends BaseAction {
 			} else {
 				test.info(action + " - not present");
 			}
-			test.pass(action + " - selected");
+			
 			return isResultsFirstRowPresent;
 		} catch (Exception e) {
 			test.fail(action + " - failed");

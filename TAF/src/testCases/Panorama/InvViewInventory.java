@@ -85,6 +85,14 @@ public class InvViewInventory extends BaseTestCase {
 			}
 			
 			if (!appModules.Panorama.INVViewInventoryAction.VerifyFistRowFound(driver, test)){
+				action = "Product Inventory - Search Holding Point Inventory [Set ProdAltID]";
+				appModules.Panorama.INVViewInventoryAction.SetProdAltID(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+								
+				action = "Product Inventory - Search Holding Point Inventory [Search]";
+				appModules.Panorama.INVViewInventoryAction.NavigateSearch(driver, test);
+			}
+			
+			if (!appModules.Panorama.INVViewInventoryAction.VerifyFistRowFound(driver, test)){
 				throw new Exception(action + " - cannot find record or search returns too many records");
 			}
 

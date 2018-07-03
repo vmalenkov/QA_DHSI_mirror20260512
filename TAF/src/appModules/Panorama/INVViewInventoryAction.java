@@ -323,6 +323,24 @@ public class INVViewInventoryAction extends BaseAction {
 			throw e;
 		}
 	}
+	
+	public static void SetProdAltID(WebDriver driver, ExtentTest test, String expectedValue) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.Panorama.INV_HPInventorySrchPg INV_HPInventorySrchPg = PageFactory.initElements(driver,
+					pageObjects.Panorama.INV_HPInventorySrchPg.class);
+
+			action = "Search Holding Point Inventory [ProdAltID]";
+			INV_HPInventorySrchPg.fill_ProdAltIDTextBox(expectedValue, 0);
+			test.pass(action + " - filled");
+			
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
 
 	public static void NavigateSearch(WebDriver driver, ExtentTest test) throws Exception {
 		String action = "";

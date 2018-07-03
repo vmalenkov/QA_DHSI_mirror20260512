@@ -145,9 +145,9 @@ public class Inventory extends BaseTestCase {
 
 				action = "Holding Point Profile Search [Select All HPs]";
 				appModules.Panorama.INVHPPAction.SelectResultsAll(driver, test);
-				
+
 				Thread.sleep(Properties.waitImplicit);
-				
+
 				action = "Holding Point Profile Search [Navigate ChangeParametersForMultipleHoldingPoints]";
 				appModules.Panorama.INVHPPAction.NavigateChangeParamForMultHPs(driver, test);
 
@@ -194,9 +194,10 @@ public class Inventory extends BaseTestCase {
 				appModules.Panorama.INVHPLAction.NavigateHPSearch(driver, test);
 
 				action = "Holding Point Search [Add HP]";
-				appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1),
+				appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test,
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1),
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
-				
+
 				action = "Holding Point Loacation Search [Navigate Search HPL]";
 				appModules.Panorama.INVHPLAction.NavigateHPLSearch(driver, test);
 
@@ -205,7 +206,7 @@ public class Inventory extends BaseTestCase {
 
 				if (test.getStatus() == Status.PASS) {
 					action = "Holding Point Loacion Search [Navigate Update HPL]";
-					
+
 					appModules.Panorama.INVHPLAction.NavigateUpdateHPL(driver, test);
 
 					if (test.getStatus() == Status.PASS) {
@@ -510,14 +511,14 @@ public class Inventory extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				action = "Order Set Search [Search]";
 				appModules.Panorama.INVOrderSetAction.NavigateSearch(driver, test);
-				
+
 				Thread.sleep(Properties.waitLong);
-				
+
 				action = "Order Set Search [Select Order Set]";
 				appModules.Panorama.INVOrderSetAction.SelectResultsFistRow(driver, test);
-				
+
 				Thread.sleep(Properties.waitLong);
-				
+
 				if (test.getStatus() == Status.PASS) {
 					action = "Order Set Search [Update Order Set]";
 					appModules.Panorama.INVOrderSetAction.NavigateUpdateOrderSet(driver, test);
@@ -629,34 +630,38 @@ public class Inventory extends BaseTestCase {
 				appModules.Panorama.INVPDRAction.NavigateSearch(driver, test);
 
 				action = "Product Delivery Request (PDR) Search [Select PDR]";
-				appModules.Panorama.INVPDRAction.SelectResultsFistRow(driver, test);
-
-				if (test.getStatus() == Status.PASS) {
-					action = "Edit PDR [Verify Page]";
-					appModules.Panorama.INVPDRAction.ValidateINV_PDRCreateNewPg(driver, test);
+				if (appModules.Panorama.INVPDRAction.VerifyPDRFound(driver, test)) {
+					appModules.Panorama.INVPDRAction.SelectResultsFistRow(driver, test);
 
 					if (test.getStatus() == Status.PASS) {
+						action = "Edit PDR [Verify Page]";
+						appModules.Panorama.INVPDRAction.ValidateINV_PDRCreateNewPg(driver, test);
+
 						action = "Edit PDR [Cancell]";
 						appModules.Panorama.INVPDRAction.NavigateNewEditPDRCancell(driver, test);
 
 						appModules.Panorama.INVPDRAction.acceptAlert(driver);
-
-						action = "Product Delivery Request (PDR) Search [Create New PDR]";
-						appModules.Panorama.INVPDRAction.NavigateCreateNewPDR(driver, test);
-
-						action = "Create New PDR [Verify Page]";
-						appModules.Panorama.INVPDRAction.ValidateINV_PDRCreateNewPg(driver, test);
-
-						action = "Create New PDR [Cancell]";
-						appModules.Panorama.INVPDRAction.NavigateNewEditPDRCancell(driver, test);
 					}
+				} else {
+					test.warning(action + " - No Results or too many results");
 				}
 
+				action = "Product Delivery Request (PDR) Search [Create New PDR]";
+				appModules.Panorama.INVPDRAction.NavigateCreateNewPDR(driver, test);
+
+				action = "Create New PDR [Verify Page]";
+				appModules.Panorama.INVPDRAction.ValidateINV_PDRCreateNewPg(driver, test);
+
+				action = "Create New PDR [Cancell]";
+				appModules.Panorama.INVPDRAction.NavigateNewEditPDRCancell(driver, test);
+
 			}
 
-			if (test.getStatus() != Status.PASS) {
-				result = "Fail";
-			}
+//			if (test.getStatus() != Status.PASS) {
+//				result = "Fail";
+//			}
+			result = test.getStatus().toString();
+			
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, reportFolder);
 		} finally {
@@ -723,7 +728,7 @@ public class Inventory extends BaseTestCase {
 		return result;
 
 	}
-	
+
 	public String MoveInvTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
@@ -739,28 +744,29 @@ public class Inventory extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				action = "Move Inventory Items within a Holding Point [Search]";
 				appModules.Panorama.INVMoveInventoryAction.NavigateSearch(driver, test);
-				
+
 				if (!appModules.Panorama.INVMoveInventoryAction.ValidatePresentResultsFistRow(driver, test)) {
 					Thread.sleep(Properties.waitLong);
 					action = "Move Inventory Items within a Holding Point [HPSearch - Navigate]";
 					appModules.Panorama.INVMoveInventoryAction.NavigateHPSearch(driver, test);
-					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "");
-					//action = "Inventory Adjustments and Reconciliation [ HP - Verify]";
-					//appModules.Panorama.INVMoveInventoryAction.VerifyHPTextBox(driver, test, "");
-					
+					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test,
+							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "");
+					// action = "Inventory Adjustments and Reconciliation [ HP - Verify]";
+					// appModules.Panorama.INVMoveInventoryAction.VerifyHPTextBox(driver, test, "");
+
 					action = "Move Inventory Items within a Holding Point [Search]";
 					appModules.Panorama.INVMoveInventoryAction.NavigateSearch(driver, test);
 				}
-				
+
 				if (!appModules.Panorama.INVMoveInventoryAction.ValidatePresentResultsFistRow(driver, test)) {
 					action = "Move Inventory Items within a Holding Point [HPSearch - Navigate]";
-					appModules.Panorama.INVMoveInventoryAction.FillHPLTextBox(driver, test,  ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
-										
+					appModules.Panorama.INVMoveInventoryAction.FillHPLTextBox(driver, test,
+							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
+
 					action = "Move Inventory Items within a Holding Point [Search]";
 					appModules.Panorama.INVMoveInventoryAction.NavigateSearch(driver, test);
 				}
 				
-
 				if (appModules.Panorama.INVMoveInventoryAction.ValidatePresentResultsFistRow(driver, test)) {
 
 					action = "Move Inventory Items within a Holding Point [Navigate Transaction ID]";
@@ -770,12 +776,15 @@ public class Inventory extends BaseTestCase {
 						action = "Product Inventory and Original Location [Verify Page]";
 						appModules.Panorama.INVMoveInventoryAction.ValidateINV_MoveInvExistMovePg(driver, test);
 					}
+				}else {
+					test.warning(action + " - No results or too many results");
 				}
 			}
 
-			if (test.getStatus() != Status.PASS) {
-				result = "Fail";
-			}
+			//if (test.getStatus() != Status.PASS) {
+			//	result = "Fail";
+			//}
+			result = test.getStatus().toString();
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, reportFolder);
 		} finally {

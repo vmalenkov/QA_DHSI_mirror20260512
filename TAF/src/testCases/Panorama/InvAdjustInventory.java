@@ -52,7 +52,7 @@ public class InvAdjustInventory extends BaseTestCase {
 	}
 
 	public String AdjustInventorySubTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
-			String result, String reportFolder, String HPType, String ReconciliationType, String CICode) throws IOException {
+			String result, String reportFolder, String ReconciliationType, String HPType, String CICode) throws IOException {
 		String action = "";
 		try {
 			// Thread.sleep(60000);
