@@ -118,7 +118,7 @@ public class IMM_RO7450Action extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  
+			  Thread.sleep(Properties.waitShort);
 			    action = "Verify Date from text box";
 			    if(reports.verifyPresent_DateFromTextBox()!= null) {
 				   test.pass(action + " - verified");

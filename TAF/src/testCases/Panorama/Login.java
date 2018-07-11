@@ -99,7 +99,7 @@ public class Login extends BaseTestCase{
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
-			Properties.host = "panorama.prod.ehealthontario.ca:8005";
+			Properties.host = "www.panorama.prod.ehealthontario.ca:8005";
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
@@ -165,7 +165,7 @@ public class Login extends BaseTestCase{
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
-            //Properties.host = "panoramadhir.ppe.ehealthontario.ca:8005";
+            Properties.host = "www.panoramadhir.ppe.ehealthontario.ca:8005";
             Properties.user = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4);
             Properties.psw = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5);
             

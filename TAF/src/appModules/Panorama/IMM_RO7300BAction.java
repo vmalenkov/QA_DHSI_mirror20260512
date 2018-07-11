@@ -417,13 +417,12 @@ public class IMM_RO7300BAction extends BaseAction{
 			  action = "Verify RO7300B generated successfully";
 			  if(res != null)
 			  {
-				   boolean result = Pattern.compile("\\d{10}").matcher(res).find();
-				   if(result)
-				      {
-					    test.pass(action + " - verified");
-				      } else {
-					          test.fail(action + "10 digit client id - is not in report text");  
-				             }
+				  if(res.contains("Diphtheria"))
+			      {
+			       test.pass(action + " - verified");
+			      } else {
+				          test.fail(action + " Diphtheria - is not in report text");  
+			             }
 			  }
 			  else {
 			         test.fail(action + " - report not generated");

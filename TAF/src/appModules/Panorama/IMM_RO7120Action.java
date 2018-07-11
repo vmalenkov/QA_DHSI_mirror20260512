@@ -129,15 +129,16 @@ public class IMM_RO7120Action extends BaseAction{
 			  
 			  if(!massImmsEventID.equals(""))
 			  {
-			    action = "Enter User ID";
+			    action = "Enter Mass imms event ID";
 			    if(reports.verifyPresent_RO7120EventIDTextBox()!= null) {
-				  reports.fill_RO7120EventIDTextBox(massImmsEventID, 100);
+				  reports.fill_RO7120EventIDTextBox(massImmsEventID, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
 			  }
 			  
+			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 			  Thread.sleep(Properties.waitShort);
 			  reports.click_ReportFiltersLabel();
 			  Thread.sleep(Properties.waitShort);

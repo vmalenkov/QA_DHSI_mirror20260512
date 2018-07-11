@@ -236,7 +236,7 @@ public class ImmReports extends BaseTestCase{
  		   Boolean testPass = true;
  		   result = "Pass";
  		    		   
- 		   action = "RO7015";
+ 		   action = "RO7015B";
  		   appModules.Panorama.IMM_RO7015BAction.RO7015B(driver, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)));
 		  
 		  if(test.getStatus() != Status.PASS){

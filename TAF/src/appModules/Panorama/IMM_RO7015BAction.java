@@ -12,6 +12,8 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Pattern;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementNotVisibleException;
 import org.openqa.selenium.JavascriptExecutor;
@@ -163,11 +165,12 @@ public class IMM_RO7015BAction extends BaseAction{
 			  action = "Verify RO7015B generated successfully";
 			  if(res != null)
 			  {
-				   if(res.contains("Note"))
+				  boolean result = Pattern.compile("\\d{10}").matcher(res).find();
+				   if(result)
 				      {
-				       test.pass(action + " - verified");
+					    test.pass(action + " - verified");
 				      } else {
-					          test.fail(action + "Note - is not in report text");  
+					          test.fail(action + "10 digit client id - is not in report text");  
 				             }
 			  }
 			  else {
