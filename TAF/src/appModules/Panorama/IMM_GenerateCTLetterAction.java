@@ -215,14 +215,14 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  //For Client List ID
-			  action = "Enter Client List ID";
+			  //For Client List ID //For PROD uncomment below
+		/*	  action = "Enter Client List ID";
 			  if(createForecastQuery.verifyPresent_ClientListIDTextBox()!= null) {
 				  createForecastQuery.fill_ClientListIDTextBox(clientListID, 100);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
-		     }
+		     }  */
 			  
 			  action = "Enter Header Footer Y/N";
 			  if(createForecastQuery.verifyPresent_HeaderFooterTextBox()!= null) {

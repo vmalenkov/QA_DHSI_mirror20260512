@@ -203,13 +203,14 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  
 			  action = "Client Quick Entry Page [Enter DOB]";
 			  if(quickEntryPage.verifyPresent_DOBTextBox()!= null) {
-				  quickEntryPage.fill_DOBTextBox(DOB,100);
+				  quickEntryPage.fill_DOBTextBox(DOB,1000);
 				  test.pass(action + " "+ DOB +" - entered");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			  
+			  Thread.sleep(Properties.waitShort);
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
+			  Thread.sleep(Properties.waitShort);
 			  
 			  action = "Client Quick Entry Page [Select Address Type]";
 			  if(quickEntryPage.verifyPresent_AddressTypeDropDown()!= null) {
@@ -607,18 +608,19 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 
                      action = "Client Quick Entry Page [Enter DOB]";
                      if(quickEntryPage.verifyPresent_DOBTextBox()!= null) {
-                        quickEntryPage.fill_DOBTextBox(Client.DOB_YYYYMMDD,100);
+                        quickEntryPage.fill_DOBTextBox(Client.DOB_YYYYMMDD,1000);
                         test.pass(action + " "+ Client.DOB_YYYYMMDD +" - entered");
                      }else {
                             test.fail(action + " - not present");
                            }
-
-                    // ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
-
+       			    Thread.sleep(Properties.waitShort);
+                    ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
+                    Thread.sleep(Properties.waitShort);
+                    
                      action = "Client Quick Entry Page [Click Save]";
                      if(quickEntryPage.verifyPresent_SaveButton()!= null) {
                     	wait.until(ExpectedConditions.elementToBeClickable(quickEntryPage.getElement_SaveButton()));
-                        quickEntryPage.click_SaveButton();
+                        quickEntryPage.click_SaveButton_JavascriptExecutor(driver);
                         test.pass(action + " - Clicked");
                         //Thread.sleep(Properties.waitLong * 3);
                      }else {

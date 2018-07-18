@@ -42,6 +42,12 @@ private WebElement PanoramaLoginButton;
 @SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ApplicationMenuLink")
 private WebElement ApplicationMenuLink;
 
+@SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunizationsLink")
+private WebElement ImmunizationsLink;
+
+@SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventoryLink")
+private WebElement InventoryLink;
+
 @SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PanoramaImmunization31Link")
 private WebElement PanoramaImmunization31Link;
 
@@ -487,6 +493,166 @@ ApplicationMenuLink.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void click_ImmunizationsLink(){
+ImmunizationsLink.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmunizationsLink_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImmunizationsLink).click(ImmunizationsLink).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmunizationsLink_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ImmunizationsLink);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ImmunizationsLink(){
+return ImmunizationsLink.getText();
+}
+
+public void assertText_ImmunizationsLink(String expectedValue){
+Assert.assertEquals(expectedValue, ImmunizationsLink.getText());
+}
+
+public boolean verifyText_ImmunizationsLink(String expectedValue){
+if(ImmunizationsLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ImmunizationsLink(String attributeName, String expectedValue){
+if(ImmunizationsLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ImmunizationsLink(){
+if (getElement_ImmunizationsLink() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ImmunizationsLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ImmunizationsLink()==null) return null;
+}
+ImmunizationsLink.isDisplayed();
+return ImmunizationsLink;
+}
+
+public WebElement verifyEnabled_ImmunizationsLink() throws Exception {
+try{
+ImmunizationsLink.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ImmunizationsLink.isEnabled()) {
+throw new Exception("ImmunizationsLink is not Enabled");
+}
+return ImmunizationsLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ImmunizationsLink(){
+try{
+return waitForObject(this.PAGE, "ImmunizationsLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ImmunizationsLink(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImmunizationsLink).perform();
+ImmunizationsLink.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventoryLink(){
+InventoryLink.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventoryLink_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(InventoryLink).click(InventoryLink).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventoryLink_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", InventoryLink);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_InventoryLink(){
+return InventoryLink.getText();
+}
+
+public void assertText_InventoryLink(String expectedValue){
+Assert.assertEquals(expectedValue, InventoryLink.getText());
+}
+
+public boolean verifyText_InventoryLink(String expectedValue){
+if(InventoryLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_InventoryLink(String attributeName, String expectedValue){
+if(InventoryLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_InventoryLink(){
+if (getElement_InventoryLink() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "InventoryLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_InventoryLink()==null) return null;
+}
+InventoryLink.isDisplayed();
+return InventoryLink;
+}
+
+public WebElement verifyEnabled_InventoryLink() throws Exception {
+try{
+InventoryLink.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!InventoryLink.isEnabled()) {
+throw new Exception("InventoryLink is not Enabled");
+}
+return InventoryLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_InventoryLink(){
+try{
+return waitForObject(this.PAGE, "InventoryLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_InventoryLink(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(InventoryLink).perform();
+InventoryLink.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_PanoramaImmunization31Link(){
 PanoramaImmunization31Link.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -738,6 +904,18 @@ test.pass(action + " - verified");
 }
 action = "eHealthPortalPage [ApplicationMenuLink]";
 if (verifyPresent_ApplicationMenuLink() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "eHealthPortalPage [ImmunizationsLink]";
+if (verifyPresent_ImmunizationsLink() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "eHealthPortalPage [InventoryLink]";
+if (verifyPresent_InventoryLink() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

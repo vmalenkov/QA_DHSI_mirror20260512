@@ -95,7 +95,7 @@ public class IMM_OccupationEducationAction extends BaseAction{
 			  
 			  action = "Select school";
 			  if(occupationEducation.verifyPresent_SchoolTextBox()!= null) {
-				  occupationEducation.fill_SchoolTextBox("BAYVIEW SECONDARY SCHOOL", 100);
+				  occupationEducation.fill_SchoolTextBox("XXSupportSecondary2 UPD - XX123456", 100);
 				  Thread.sleep(Properties.waitShort);
 				  occupationEducation.click_SchoolLabel();
 				  test.pass(action + " - selected");

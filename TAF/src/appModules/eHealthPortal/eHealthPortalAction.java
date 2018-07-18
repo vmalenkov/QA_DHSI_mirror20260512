@@ -56,7 +56,7 @@ public class eHealthPortalAction extends BaseAction{
 				//eHealthPortalPage.findObj(driver, IdentifierType.xpath, ".//*[@id='pt-portlet-content-19869']/a", false,Properties.waitShort/1000).click();
 				//test.pass(action + " - clicked");
 				eHealthPortalPage.hoverover_ApplicationMenuLink(driver);
-				eHealthPortalPage.click_PanoramaImmunization31Link();
+				eHealthPortalPage.click_ImmunizationsLink();
 				test.pass(action + " - clicked");
 				
 			}
