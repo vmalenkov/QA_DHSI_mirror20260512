@@ -217,6 +217,7 @@ public class BaseAction {
 				switchedToWindowHandle = window;
 				Thread.sleep(Properties.waitLong);
 				Properties.host = driver.getCurrentUrl().split("/")[2];
+				driver.manage().window().maximize();
 				return true;
 			}
 
@@ -226,6 +227,7 @@ public class BaseAction {
 					switchedToWindowHandle = window;
 					Thread.sleep(Properties.waitLong);
 					Properties.host = driver.getCurrentUrl().split("/")[2];
+					driver.manage().window().maximize();
 					return true;
 				}
 			}
