@@ -226,11 +226,11 @@ public class INV_RO0160Action extends INV_ROBaseAction{
 				//Thread.sleep(Properties.waitImplicit);
 				INV_ReportFilterPg.click_RO0160ReportLabel();
 				
-				/*if (INV_ReportFilterPg.verifyText_RO0160NumberOfLabelsTextBox(inputdata)) {
+				if (INV_ReportFilterPg.verifyAttribute_RO0160NumberOfLabelsTextBox("value", inputdata)) {
 					test.pass(action + " - filled [" + inputdata + "]");
 				}else {
 					test.fail(action + " - not filled [" + inputdata + "]");
-				}*/
+				}
 				//test.pass(action + " - selected [" + (inputdata.equalsIgnoreCase("NA")?"" + DefaultListElementIndex + "":inputdata) + "]");
 			}
 						

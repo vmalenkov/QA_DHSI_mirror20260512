@@ -84,11 +84,11 @@ public class INV_RO0400Action extends INV_ROBaseAction {
 				//Thread.sleep(Properties.waitImplicit);
 				INV_ReportFilterPg.click_RO0400ReportLabel();
 				
-				/*if (INV_ReportFilterPg.verifyText_RO0400SPRNumberTextBox(inputdata)) {
+				if (INV_ReportFilterPg.verifyAttribute_RO0400SPRNumberTextBox("value", inputdata)) {
 					test.pass(action + " - filled [" + inputdata + "]");
 				}else {
 					test.fail(action + " - not filled [" + inputdata + "]");
-				}*/
+				}
 				//test.pass(action + " - selected [" + (inputdata.equalsIgnoreCase("NA")?"" + DefaultListElementIndex + "":inputdata) + "]");
 			}
 						
