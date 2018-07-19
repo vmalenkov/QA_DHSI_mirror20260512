@@ -68,7 +68,7 @@ public class InvReports extends BaseTestCase {
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0010 [Generate Report Now and Verify]";
 					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
-					String formId = "binary"; // , pdf
+					String formId = "excel"; // , pdf
 					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, test, request, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0010");
 				}
@@ -180,7 +180,7 @@ public class InvReports extends BaseTestCase {
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0030 [Generate Report Now and Verify]";
 					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
-					String formId = "binary"; // , pdf, binary
+					String formId = "excel"; // , pdf, binary
 					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, test, request, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0030");
 				}
@@ -697,7 +697,7 @@ public class InvReports extends BaseTestCase {
 			
 			action = "RO0158 [Enter Start Date]";
 			appModules.Panorama.INV_RO0158Action.Enter_StartDateTextBox(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
-			Thread.sleep(Properties.waitImplicit);
+			Thread.sleep(Properties.waitLong);
 			action = "RO0158 [Enter End Date]";
 			appModules.Panorama.INV_RO0158Action.Enter_EndDateTextBox(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
 			
@@ -755,7 +755,7 @@ public class InvReports extends BaseTestCase {
 				action = "RO0160 [Select ReqStatus]";
 				appModules.Panorama.INV_RO0160Action.Select_ReqStatus(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 				
-				Thread.sleep(Properties.waitLong);
+				Thread.sleep(Properties.waitImplicit);
 				
 				action = "RO0160 [Select All Requisition IDs]";
 				appModules.Panorama.INV_RO0160Action.SelectAll_AvailableReqID(driver, test);
@@ -820,6 +820,8 @@ public class InvReports extends BaseTestCase {
 				action = "RO0180 [Select End]";
 				appModules.Panorama.INV_RO0180Action.Select_End(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 				
+				Thread.sleep(Properties.waitShort);
+				
 				action = "RO0180 [Select Report UOM]";
 				appModules.Panorama.INV_RO0180Action.Select_ReportUOM(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
 
@@ -831,12 +833,12 @@ public class InvReports extends BaseTestCase {
 				action = "RO0180 [Select Agent]";
 				appModules.Panorama.INV_RO0180Action.Select_Agent(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6));
 				
-				Thread.sleep(Properties.waitLong);
+				Thread.sleep(Properties.waitImplicit);
 				
 				action = "RO0180 [Select All Available Prod Alt ID]";
 				appModules.Panorama.INV_RO0180Action.SelectAll_AvailableProdAltID(driver, test);
 				
-				Thread.sleep(Properties.waitLong);
+				Thread.sleep(Properties.waitShort);
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0180 [Generate Report Now and Verify]";
@@ -887,7 +889,7 @@ public class InvReports extends BaseTestCase {
 				action = "RO0190 [Select Holding Point Type]";
 				appModules.Panorama.INV_RO0190Action.Select_HPType(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 				
-				Thread.sleep(Properties.waitLong);
+				Thread.sleep(Properties.waitImplicit);
 				
 				action = "RO0190 [Select Holding Point Code & Name]";
 				appModules.Panorama.INV_RO0190Action.Select_HPCodeName(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
@@ -942,12 +944,12 @@ public class InvReports extends BaseTestCase {
 				action = "RO0200 [Select Replenishment Source]";
 				appModules.Panorama.INV_RO0200Action.Select_ReplenishmentSource(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 				
-				Thread.sleep(Properties.waitLong);
+				Thread.sleep(Properties.waitImplicit);
 				
 				action = "RO0200 [Select OSStatus]";
 				appModules.Panorama.INV_RO0200Action.Select_OSStatus(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 				
-				Thread.sleep(Properties.waitLong);
+				Thread.sleep(Properties.waitImplicit);
 				
 				action = "RO0200 [Select All Available OS]";
 				appModules.Panorama.INV_RO0200Action.SelectAll_AvailableOS(driver, test);
@@ -1006,7 +1008,7 @@ public class InvReports extends BaseTestCase {
 				action = "RO0210 [Select Prod Alt ID]";
 				appModules.Panorama.INV_RO0210Action.Select_ProdAltID(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 				
-				Thread.sleep(Properties.waitLong);
+				Thread.sleep(Properties.waitImplicit);
 				
 				action = "RO0210 [Select Recall Lot Number]";
 				appModules.Panorama.INV_RO0210Action.Select_RecallLotNum(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
@@ -1065,6 +1067,8 @@ public class InvReports extends BaseTestCase {
 				
 				action = "RO0219 [Enter End Date]";
 				appModules.Panorama.INV_RO0219Action.Enter_EndDate(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+				
+				Thread.sleep(Properties.waitShort);
 				
 				action = "RO0219 [Select HP CodeName]";
 				appModules.Panorama.INV_RO0219Action.Select_HPCodeName(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
@@ -1127,12 +1131,12 @@ public class InvReports extends BaseTestCase {
 				action = "RO0230 [Select All Available Catalogue Category]";
 				appModules.Panorama.INV_RO0230Action.SelectAll_AvailableCatalogueCategory(driver, test);
 				
-				Thread.sleep(Properties.waitLong);
+				Thread.sleep(Properties.waitImplicit);
 				
 				action = "RO0230 [Select All Available Alt Prod ID]";
 				appModules.Panorama.INV_RO0230Action.SelectAll_AvailableProdAltID(driver, test);
 				
-				Thread.sleep(Properties.waitLong);
+				Thread.sleep(Properties.waitImplicit);
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0230 [Generate Report Now and Verify]";
@@ -1384,7 +1388,7 @@ public class InvReports extends BaseTestCase {
 				action = "RO0315 [Select HP Type]";
 				appModules.Panorama.INV_RO0315Action.Select_HPType(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 				
-				Thread.sleep(Properties.waitLong);
+				Thread.sleep(Properties.waitImplicit);
 				
 				appModules.Panorama.INV_RO0315Action.Select_ReplenishmentSource(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
 
@@ -1491,6 +1495,8 @@ public class InvReports extends BaseTestCase {
 				
 				action = "RO0365 [Enter End Date]";
 				appModules.Panorama.INV_RO0365Action.Enter_EndDate(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+				
+				Thread.sleep(Properties.waitLong);
 				
 				action = "RO0365 [Select Panorama User]";
 				appModules.Panorama.INV_RO0365Action.Select_PanoramaUser(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
@@ -1696,12 +1702,12 @@ public class InvReports extends BaseTestCase {
 				action = "RO0385 [Select Manufacturer]";
 				appModules.Panorama.INV_RO0385Action.Select_Manufacturer(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 				
-				Thread.sleep(Properties.waitLong);
+				Thread.sleep(Properties.waitImplicit);
 				
 				action = "RO0385 [Select HPL Type]";
 				appModules.Panorama.INV_RO0385Action.Select_HPLType(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 				
-				Thread.sleep(Properties.waitLong);
+				Thread.sleep(Properties.waitImplicit);
 				
 				action = "RO0385 [Select All Trade Names]";
 				appModules.Panorama.INV_RO0385Action.SelectAll_AvailableTradeName(driver, test);
@@ -1810,6 +1816,8 @@ public class InvReports extends BaseTestCase {
 				
 				action = "RO0390 [Enter End Date]";
 				appModules.Panorama.INV_RO0390Action.Enter_EndDate(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+				
+				Thread.sleep(Properties.waitShort);
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0390 [Generate Report Now and Verify]";
