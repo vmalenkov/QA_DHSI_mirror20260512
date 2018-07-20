@@ -28,24 +28,24 @@ public class INV_ReportAction extends BaseAction {
 			if (Reports31Button != null) {				
 				if (!Reports31Button.isDisplayed() ||!Reports31Button.isEnabled()) {
 					action = "Inventory [Reports 3.1 Button]";
-					INVPage.click_ReportingAndAnalysis31Button();
+					INVPage.click_ReportingAndAnalysis31Button_JavascriptExecutor(driver);//.click_ReportingAndAnalysis31Button();
 					test.pass(action + " - clicked");
 				}
 				action = "Inventory [Reports 3.1 Button]";
-				INVPage.click_Reports31Button();
+				INVPage.click_Reports31Button_JavascriptExecutor(driver);//.click_Reports31Button();
 				test.pass(action + " - clicked");
 				return;
 			}
 			
 			if (INVPage.verifyPresent_ReportingAndAnalysisButton() != null) {		
 				action = "Inventory [Reporting & Analysis]";
-				INVPage.click_ReportingAndAnalysisButton();
+				INVPage.click_ReportingAndAnalysisButton_JavascriptExecutor(driver);//.click_ReportingAndAnalysisButton();
 				test.pass(action + " - clicked");
 			}		
 			
 			if (INVPage.verifyPresent_ReportsButton() != null) {
 				action = "Inventory [Reports Button]";
-				INVPage.click_ReportsButton();
+				INVPage.click_ReportsButton_JavascriptExecutor(driver);//.click_ReportsButton();
 				test.pass(action + " - clicked");
 			}
 			
