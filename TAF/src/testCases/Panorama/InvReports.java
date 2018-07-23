@@ -1890,4 +1890,148 @@ public class InvReports extends BaseTestCase {
 		Util.printLog(test, action + " - " + result, 5);
 		return result;
 	}
+
+	public String RO0410_PurchaseOrderReportTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+			ExtentTest test, String result, String reportFolder) throws IOException {
+		String action = "";
+		try {
+			// Thread.sleep(60000);
+			result = "Pass";
+
+			action = "Reports [Navigate]";
+			appModules.Panorama.INV_ReportAction.NavigateReports(driver, test);
+
+			// Verify Page
+			action = "Reports [Verify Page]";
+			appModules.Panorama.INV_ReportAction.ValidateINV_ReportsPg(driver, test);
+
+			action = "Inventory Reports [Navigate]";
+			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
+			Thread.sleep(Properties.waitLong);
+			
+			action = "RO0410 [Navigate]";
+			appModules.Panorama.INV_RO0410Action.NavigateFilterPage(driver, test);
+						
+			action = "RO0410 [Validate Filter Page]";
+			appModules.Panorama.INV_RO0410Action.ValidateINV_ReportFilterPg(driver, test);
+			
+			if (test.getStatus() == Status.PASS) {
+				
+				action = "RO0410 [Enter PO Number]";
+				appModules.Panorama.INV_RO0410Action.Enter_PONumber(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
+				
+				//Thread.sleep(Properties.waitShort);
+				
+				if (test.getStatus() == Status.PASS) {
+					action = "RO0410 [Generate Report Now and Verify]";
+					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
+					String formId = "pdf"; // , pdf, binary, excel
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, test, request, formId,
+							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0410");
+				}
+			}
+			
+			if (test.getStatus() != Status.PASS) {
+				result = "Fail";
+			}
+			
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, reportFolder);
+		}
+		Util.printLog(test, action + " - " + result, 5);
+		return result;
+	}
+	
+	public String RO0420_ReceivingSummaryReportTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+			ExtentTest test, String result, String reportFolder) throws IOException {
+		String action = "";
+		try {
+			// Thread.sleep(60000);
+			result = "Pass";
+
+			action = "Reports [Navigate]";
+			appModules.Panorama.INV_ReportAction.NavigateReports(driver, test);
+
+			// Verify Page
+			action = "Reports [Verify Page]";
+			appModules.Panorama.INV_ReportAction.ValidateINV_ReportsPg(driver, test);
+
+			action = "Inventory Reports [Navigate]";
+			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
+			Thread.sleep(Properties.waitLong);
+			
+			action = "RO0420 [Navigate]";
+			appModules.Panorama.INV_RO0420Action.NavigateFilterPage(driver, test);
+						
+			action = "RO0420 [Validate Filter Page]";
+			appModules.Panorama.INV_RO0420Action.ValidateINV_ReportFilterPg(driver, test);
+			
+			if (test.getStatus() == Status.PASS) {
+				
+				action = "RO0420 [Enter Prod Delivery Request Number]";
+				appModules.Panorama.INV_RO0420Action.Enter_ProdDeliveryRequestNumber(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
+				
+				//Thread.sleep(Properties.waitShort);
+				
+				if (test.getStatus() == Status.PASS) {
+					action = "RO0420 [Generate Report Now and Verify]";
+					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
+					String formId = "pdf"; // , pdf, binary, excel
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, test, request, formId,
+							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0420");
+				}
+			}
+			
+			if (test.getStatus() != Status.PASS) {
+				result = "Fail";
+			}
+			
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, reportFolder);
+		}
+		Util.printLog(test, action + " - " + result, 5);
+		return result;
+	}
+	
+	public String RO0430_ReceivingRegisterReportTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+			ExtentTest test, String result, String reportFolder) throws IOException {
+		String action = "";
+		try {
+			// Thread.sleep(60000);
+			result = "Pass";
+
+			action = "Reports [Navigate]";
+			appModules.Panorama.INV_ReportAction.NavigateReports(driver, test);
+
+			// Verify Page
+			action = "Reports [Verify Page]";
+			appModules.Panorama.INV_ReportAction.ValidateINV_ReportsPg(driver, test);
+
+			action = "Inventory Reports [Navigate]";
+			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
+
+			action = "RO0430 [Navigate]";
+			appModules.Panorama.INV_RO0430Action.NavigateFilterPage(driver, test);
+
+			action = "RO0430 [Validate Filter Page]";
+			appModules.Panorama.INV_RO0430Action.ValidateINV_ReportFilterPg(driver, test);
+
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0430 [Enter Start Date]";
+				appModules.Panorama.INV_RO0430Action.Enter_StartDate(driver, test,
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
+				
+				action = "RO0430 [Enter End Date]";
+				appModules.Panorama.INV_RO0430Action.Enter_EndDate(driver, test,
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3),ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6));
+			} else {
+				result = "Fail";
+			}
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, reportFolder);
+		}
+		Util.printLog(test, action + " - " + result, 5);
+		return result;
+
+	}
 }
