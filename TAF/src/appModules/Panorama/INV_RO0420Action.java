@@ -24,7 +24,7 @@ public class INV_RO0420Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "Reports [RO0420 Navigate]";
-			INV_ReportsPg.click_RO0158Link_JavascriptExecutor(driver);
+			INV_ReportsPg.click_RO0420Link_JavascriptExecutor(driver);
 			test.pass(action + " - clicked");
 						
 		} catch (Exception e) {
@@ -81,7 +81,7 @@ public class INV_RO0420Action extends INV_ROBaseAction {
 				//Thread.sleep(Properties.waitImplicit);
 				INV_ReportFilterPg.click_RO0420ReportLabel();
 				
-				if (INV_ReportFilterPg.verifyText_RO0420ProdDeliveryRequestNumberTextBox(inputdata)) {
+				if (INV_ReportFilterPg.verifyAttribute_RO0420ProdDeliveryRequestNumberTextBox("value", inputdata)) {
 					test.pass(action + " - filled [" + inputdata + "]");
 				}else {
 					test.fail(action + " - not filled [" + inputdata + "]");

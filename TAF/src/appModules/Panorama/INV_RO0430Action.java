@@ -23,8 +23,8 @@ public class INV_RO0430Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportsPg INV_ReportsPg=(pageObjects.Panorama.INV_ReportsPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportsPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
-			action = "Reports [RO0030 Navigate]";
-			INV_ReportsPg.click_RO0030Link();
+			action = "Reports [RO0430 Navigate]";
+			INV_ReportsPg.click_RO0430Link_JavascriptExecutor(driver);
 			test.pass(action + " - clicked");
 						
 		} catch (Exception e) {
@@ -42,7 +42,6 @@ public class INV_RO0430Action extends INV_ROBaseAction {
 			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, test);
 			
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
-
 
 			action = "INV_ReportFilterPg [RO0430ReportLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0430ReportLabel() == null) {
@@ -87,19 +86,23 @@ public class INV_RO0430Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void Enter_StartDate(WebDriver driver, ExtentTest test, String inputData, String ExpectedInputData) throws Exception {
+	public static void Enter_StartDate(WebDriver driver, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0430 Filters [Enter StartDate]";
-			INV_ReportFilterPg.fill_RO0430StartDateTextBox(inputData, Properties.waitShort);
+			INV_ReportFilterPg.fill_RO0430StartDateTextBox(inputdata, Properties.waitShort);
 			
-			if(INV_ReportFilterPg.verifyAttribute_RO0430StartDateTextBox("value", ExpectedInputData)) {
-				test.pass(action + " - filled with [" + inputData + "]");
-			}else {
-				test.fail(action + " - not filled with [" + inputData + "]");
+			if (INV_ReportFilterPg.verifyEnabled_RO0430StartDateTextBox() != null) {
+				INV_ReportFilterPg.fill_RO0430StartDateTextBox(inputdata, Properties.waitShort);
+				if (INV_ReportFilterPg.verifyAttribute_RO0430StartDateTextBox("value", inputdata)) {
+					test.pass(action + " - filled [" + inputdata + "]");
+				}else {
+					test.fail(action + " - not filled [" + inputdata + "]");
+				}					
+				//test.pass(action + " - selected [" + (inputdata.equalsIgnoreCase("NA")?"" + DefaultListElementIndex + "":inputdata) + "]");
 			}
 			
 			//Thread.sleep(Properties.waitLong);
@@ -112,19 +115,28 @@ public class INV_RO0430Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void Enter_EndDate(WebDriver driver, ExtentTest test, String inputData, String ExpectedInputData) throws Exception {
+	public static void Enter_EndDate(WebDriver driver, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0430 Filters [Enter EndDate]";
-			INV_ReportFilterPg.fill_RO0030EndDateTextBox(inputData, Properties.waitShort);
+			INV_ReportFilterPg.fill_RO0430EndDateTextBox(inputdata, Properties.waitShort);
 			
-			if(INV_ReportFilterPg.verifyAttribute_RO0030EndDateTextBox("value",ExpectedInputData)) {
-				test.pass(action + " - filled with [" + inputData + "]");
-			}else {
-				test.fail(action + " - not filled with [" + inputData + "]");
+			action = "RO0430 Filters [EndDate Box]";
+			if (INV_ReportFilterPg.verifyEnabled_RO0430EndDateTextBox() == null) {
+				Thread.sleep(Properties.waitImplicit);
+			}
+			
+			if (INV_ReportFilterPg.verifyEnabled_RO0430EndDateTextBox() != null) {
+				INV_ReportFilterPg.fill_RO0430EndDateTextBox(inputdata, Properties.waitShort);
+				if (INV_ReportFilterPg.verifyAttribute_RO0430EndDateTextBox("value", inputdata)) {
+					test.pass(action + " - filled [" + inputdata + "]");
+				}else {
+					test.fail(action + " - not filled [" + inputdata + "]");
+				}					
+				//test.pass(action + " - selected [" + (inputdata.equalsIgnoreCase("NA")?"" + DefaultListElementIndex + "":inputdata) + "]");
 			}
 			
 			//Thread.sleep(Properties.waitLong);

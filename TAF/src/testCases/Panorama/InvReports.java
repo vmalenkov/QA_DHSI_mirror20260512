@@ -2018,12 +2018,19 @@ public class InvReports extends BaseTestCase {
 
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0430 [Enter Start Date]";
-				appModules.Panorama.INV_RO0430Action.Enter_StartDate(driver, test,
-						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
+				appModules.Panorama.INV_RO0430Action.Enter_StartDate(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 				
 				action = "RO0430 [Enter End Date]";
-				appModules.Panorama.INV_RO0430Action.Enter_EndDate(driver, test,
-						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3),ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6));
+				appModules.Panorama.INV_RO0430Action.Enter_EndDate(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+			
+				if (test.getStatus() == Status.PASS) {
+					action = "RO0430 [Generate Report Now and Verify]";
+					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
+					String formId = "pdf"; // , pdf, binary, excel
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, test, request, formId,
+							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0430");
+				}
+				
 			} else {
 				result = "Fail";
 			}
@@ -2032,6 +2039,5 @@ public class InvReports extends BaseTestCase {
 		}
 		Util.printLog(test, action + " - " + result, 5);
 		return result;
-
 	}
 }
