@@ -767,7 +767,7 @@ public class BaseAction {
 				PDFParser TestPDF = new PDFParser(new RandomAccessBuffer(inputStream));
 				TestPDF.parse();
 				report = new PDFTextStripper().getText(TestPDF.getPDDocument());
-				System.out.println("parse pdf:" + report);
+				System.out.println("parse pdf:" + (Properties.reportingLevel>2 ? report : report.substring(0,100)));
 				break;
 			case "binary":
 				BufferedReader bufferedReader = null;
@@ -782,7 +782,7 @@ public class BaseAction {
 						response.append('\r');
 					} 
 					report = response.toString();
-					System.out.println("parse binary:" + report);
+					System.out.println("parse binary:" + (Properties.reportingLevel>2 ? report : report.substring(0,100)));
 					
 				} catch (Exception ex) {
 					throw ex;
@@ -820,7 +820,7 @@ public class BaseAction {
 
 		            }
 					//report = workbook.;
-					System.out.println("parse excel:" + report);
+					System.out.println("parse excel:" + (Properties.reportingLevel>2 ? report : report.substring(0,100)));
 					
 				} catch (Exception ex) {
 					throw ex;

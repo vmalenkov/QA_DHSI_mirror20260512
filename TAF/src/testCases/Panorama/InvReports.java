@@ -449,7 +449,7 @@ public class InvReports extends BaseTestCase {
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0090 [Generate Report Now and Verify]";
 					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
-					String formId = "binary"; // , pdf, binary
+					String formId = "excel"; // , pdf, binary, 
 					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, test, request, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0090");
 				}
