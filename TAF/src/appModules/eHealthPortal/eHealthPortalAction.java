@@ -45,7 +45,7 @@ public class eHealthPortalAction extends BaseAction{
 			Thread.sleep(Properties.waitShort);
 			action = "LoginPage_PROD [eHealth Portal - Panorama 3.1 Link]";
 			try {
-				eHealthPortalPage.findObj(driver, IdentifierType.xpath, ".//a[@alt='Panorama Immunization 3.1']", false,Properties.waitShort/1000).click();
+				eHealthPortalPage.findObj(driver, IdentifierType.xpath, ".//a[@alt='Panorama Immunization']", false,Properties.waitShort/1000).click();
 				test.pass(action + " - clicked");
 			}catch(Exception e) {
 				test.info(action + " - Panorama Immunization 3.1 is not accessible");
