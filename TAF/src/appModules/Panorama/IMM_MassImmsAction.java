@@ -583,7 +583,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			  
+			  Thread.sleep(Properties.waitLong);
 			  action = "Select client on worksheet";
 			  if(massImms.verifyPresent_SelectClientWorksheetCheckBox()!= null) {
 				 massImms.select_SelectClientWorksheetCheckBox(); 
