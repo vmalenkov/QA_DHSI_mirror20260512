@@ -1,9 +1,11 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
@@ -87,6 +89,14 @@ private WebElement DashBoardVersionLabel;
 
 @SearchWith (inPage = PanoramaDashboardPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CalendarWebElement")
 private WebElement CalendarWebElement;
+
+@SearchWith (inPage = PanoramaDashboardPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OIAAdminLink")
+private WebElement OIAAdminLink;
+private String defaultvalue_OIAAdminLink = "";
+public String defaultvalue_OIAAdminLink (){
+return defaultvalue_OIAAdminLink;
+}
+
 
 public void click_PHIXLink(){
 PHIXLink.click();
@@ -1271,6 +1281,86 @@ return waitForObject(this.PAGE, "CalendarWebElement");
 return null;
 }
 }
+
+public void click_OIAAdminLink(){
+OIAAdminLink.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_OIAAdminLink_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(OIAAdminLink).click(OIAAdminLink).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_OIAAdminLink_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", OIAAdminLink);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_OIAAdminLink(){
+return OIAAdminLink.getText();
+}
+
+public void assertText_OIAAdminLink(String expectedValue){
+Assert.assertEquals(expectedValue, OIAAdminLink.getText());
+}
+
+public boolean verifyText_OIAAdminLink(String expectedValue){
+if(OIAAdminLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_OIAAdminLink(String attributeName, String expectedValue){
+if(OIAAdminLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_OIAAdminLink(){
+if (getElement_OIAAdminLink() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "OIAAdminLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_OIAAdminLink()==null) return null;
+}
+OIAAdminLink.isDisplayed();
+return OIAAdminLink;
+}
+
+public WebElement verifyEnabled_OIAAdminLink() throws Exception {
+try{
+OIAAdminLink.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!OIAAdminLink.isEnabled()) {
+throw new Exception("OIAAdminLink is not Enabled");
+}
+return OIAAdminLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_OIAAdminLink(){
+try{
+return waitForObject(this.PAGE, "OIAAdminLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_OIAAdminLink(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(OIAAdminLink).perform();
+OIAAdminLink.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
 String action = "";
 try {
@@ -1372,6 +1462,12 @@ test.pass(action + " - verified");
 }
 action = "PanoramaDashboardPage [CalendarWebElement]";
 if (verifyPresent_CalendarWebElement() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "PanoramaDashboardPage [OIAAdminLink]";
+if (verifyPresent_OIAAdminLink() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
