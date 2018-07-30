@@ -100,7 +100,7 @@ public class PanoramaDashboardAction extends BaseAction{
 			  
 			  action = "DashboardPage [PageTitle]" + " " + title;
 			  if(panoramaDashboardPage.verifyPresent_PageTitleLabel()!= null) {
-				  if(panoramaDashboardPage.verifyText_PageTitleLabel(title)) {
+				  if(panoramaDashboardPage.getElement_PageTitleLabel().getText().contains(title)) {
 					  test.pass(action + " - verified");
 				  }else {
 					  test.fail(action + " - Title [" + panoramaDashboardPage.getText_PageTitleLabel() 
