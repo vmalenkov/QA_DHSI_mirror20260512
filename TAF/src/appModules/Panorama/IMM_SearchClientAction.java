@@ -146,7 +146,7 @@ public class IMM_SearchClientAction extends BaseAction{
 			  Thread.sleep(Properties.waitShort);
 			  action = "Search Client Page [Select Date of Birth range radio button]";
 			  if(clientSearchPage1.verifyPresent_DateofBirthRangeRadioButton()!=null) {
-				  Thread.sleep(Properties.waitShort);
+				  Thread.sleep(Properties.waitLong);
 				  clientSearchPage1.getElement_DateofBirthRangeRadioButton().click();
 				  Thread.sleep(Properties.waitShort);
 				  test.pass(action + " - Date of Birth range radio button selected");
