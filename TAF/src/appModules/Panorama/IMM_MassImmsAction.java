@@ -473,10 +473,10 @@ public class IMM_MassImmsAction extends BaseAction{
 			  
 			  action = "Select DOB radio button";
 			  if(massImms.verifyPresent_DOBRadioButton()!= null) {
-				 massImms.select_DOBRadioButton(); 
+				/* massImms.select_DOBRadioButton(); 
 				 if(!massImms.isChecked_DOBRadioButton())
 				     massImms.getElement_DOBRadioButton().click();
-				 if(!massImms.isChecked_DOBRadioButton())
+				 if(!massImms.isChecked_DOBRadioButton()) */
 				   ((JavascriptExecutor) driver).executeScript("arguments[0].click();", massImms.getElement_DOBRadioButton());
 				// if(!massImms.isChecked_DOBRadioButton())
 				//	 massImms.getElement_DOBRadioButton().sendKeys(Keys.ENTER);
