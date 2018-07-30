@@ -133,6 +133,7 @@ public class IMM_RO7015BAction extends BaseAction{
 				    action = "Select School value";
 				    if(reports.verifyPresent_RO7015BSchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7015BSchoolLabel();
 				    	Thread.sleep(Properties.waitShort);
 				       	reports.select_RO7015BSchoolList(school);
