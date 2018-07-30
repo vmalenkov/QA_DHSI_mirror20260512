@@ -119,7 +119,7 @@ public class IMM_RO7010Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			    action = "Verify Baby Birth Event drop down";
+			    action = "Verify Jurisdictional Organization drop down";
 			    if(reports.verifyPresent_RO7010BabyBirthEventList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
@@ -128,9 +128,10 @@ public class IMM_RO7010Action extends BaseAction{
 			    
 			    if(!babyBirthEvent.equals(""))
 				  {
-				    action = "Select action value";
+				    action = "Select Jurisdictional Organization value";
 				    if(reports.verifyPresent_RO7010BabyBirthEventList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7010BabyBirthEventLabel();
 				    	Thread.sleep(Properties.waitShort);
 				       	reports.select_RO7010BabyBirthEventList(babyBirthEvent);
@@ -141,6 +142,7 @@ public class IMM_RO7010Action extends BaseAction{
 				  }
 			    
 			    ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+			    Thread.sleep(Properties.waitShort);
 			    action = "Verify SDL drop down";
 			    if(reports.verifyPresent_RO7010SDLList()!= null) {
 				   test.pass(action + " - verified");
@@ -153,6 +155,7 @@ public class IMM_RO7010Action extends BaseAction{
 				    action = "Select action value";
 				    if(reports.verifyPresent_RO7010SDLList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7010SDLLabel();
 				    	Thread.sleep(Properties.waitShort);
 				       	reports.select_RO7010SDLList(SDL);
@@ -163,7 +166,7 @@ public class IMM_RO7010Action extends BaseAction{
 				  }
 			    
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-			  
+			  Thread.sleep(Properties.waitShort);
 			  action = "Verify Date from text box";
 			    if(reports.verifyPresent_DateFromTextBox()!= null) {
 				   test.pass(action + " - verified");
