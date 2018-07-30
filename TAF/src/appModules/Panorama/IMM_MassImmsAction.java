@@ -641,6 +641,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  test.fail(action + " - not selected");
 		     } 
 			  
+			  Thread.sleep(Properties.waitShort);
 			  action = "Click save consent button";
 			  if(massImms.verifyPresent_SaveConsentButton()!= null) {
 				  massImms.click_SaveConsentButton();
@@ -738,7 +739,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			  
+			  Thread.sleep(Properties.waitShort);
 			  action = "Click return button";
 			  if(massImms.verifyPresent_ReturnButton()!= null) {
 				  massImms.click_ReturnButton();
