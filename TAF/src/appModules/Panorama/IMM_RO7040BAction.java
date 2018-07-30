@@ -180,6 +180,7 @@ public class IMM_RO7040BAction extends BaseAction{
 					    action = "Select School Year value";
 					    if(reports.verifyPresent_RO7040BSchoolYearList()!= null) {
 					    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+					    	Thread.sleep(Properties.waitShort);
 					    	reports.click_RO7040BSchoolYearLabel();
 					    	Thread.sleep(Properties.waitShort);
 					    	//reports.fill_RO7040BAvailableSchoolTextBox(school, 1000);
@@ -213,6 +214,7 @@ public class IMM_RO7040BAction extends BaseAction{
 				    action = "Select Grade value";
 				    if(reports.verifyPresent_RO7040BGradeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7040BGradeLabel();
 				    	Thread.sleep(Properties.waitShort);
 				       	//reports.select_RO7040BGradeList(grade);
@@ -409,6 +411,7 @@ public class IMM_RO7040BAction extends BaseAction{
 						    action = "Select Show Client List value";
 						    if(reports.verifyPresent_RO7040BShowClientListList()!= null) {
 						    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
+						    	Thread.sleep(Properties.waitShort);
 						    	reports.click_RO7040BShowClientListLabel();
 						    	Thread.sleep(Properties.waitShort);
 						       	reports.select_RO7040BShowClientListList(showClientList);
