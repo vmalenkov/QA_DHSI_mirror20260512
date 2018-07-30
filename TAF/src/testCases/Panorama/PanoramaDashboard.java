@@ -182,9 +182,21 @@ public class PanoramaDashboard extends BaseTestCase{
  		   //Thread.sleep(60000);
  		   Boolean testPass = true;
  		   result = "Pass";
- 		    
+ 		   
  		   action = "Panorama Dashboard [Extension Links]";
- 		   appModules.Panorama.PanoramaDashboardAction.VarifyDashboardLinks(driver, test);	 
+ 		   appModules.Panorama.PanoramaDashboardAction.VerifyExtensionLinks(driver, test);
+ 		   
+ 		   action = "Panorama Dashboard [Extension Links: PHIX]";
+		   appModules.Panorama.PanoramaDashboardAction.VerifyPHIXWindow(driver, test);
+ 		   
+ 		   action = "Panorama Dashboard [Extension Links: STIX]";
+		   appModules.Panorama.PanoramaDashboardAction.VerifySTIXWindow(driver, test);	
+		  
+ 		   action = "Panorama Dashboard [Extension Links: OIA]";
+		   appModules.Panorama.PanoramaDashboardAction.VerifyOIAWindow(driver, test);
+ 		   
+ 		   //action = "Panorama Dashboard [Extension Links: OIIDTool]";
+		   //appModules.Panorama.PanoramaDashboardAction.VerifyOIIDToolWindow(driver, test);	
  		   
  		 if(test.getStatus() != Status.PASS){
 			  result = "Fail";

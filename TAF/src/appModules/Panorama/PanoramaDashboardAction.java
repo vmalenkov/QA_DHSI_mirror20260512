@@ -451,21 +451,13 @@ public class PanoramaDashboardAction extends BaseAction{
 		}
 	}
 	
-	public static void VarifyDashboardLinks(WebDriver driver,ExtentTest test) throws Exception{
+	public static void VerifyPHIXWindow(WebDriver driver,ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		try{
 			
 			pageObjects.Panorama.PanoramaDashboardPage panoramaDashboardPage=(pageObjects.Panorama.PanoramaDashboardPage)BasePage.getWebPage(pageObjects.Panorama.PanoramaDashboardPage.PAGE, driver);
 			pageObjects.PHIX.PHIXDashboardPage PHIXDashboardPage=PageFactory.initElements(driver, pageObjects.PHIX.PHIXDashboardPage.class);
-			
-			//PHIX
-			action = "DashboardPage [Extension Links: PHIX] PHIX Link Available";
-			if(panoramaDashboardPage.verifyPresent_PHIXLink() == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + "- verified");
-			}
 			  
 			action = "DashboardPage [Extension Links: PHIX] Click on Link";
 			try{
@@ -482,7 +474,7 @@ public class PanoramaDashboardAction extends BaseAction{
 			for(String winHandle : driver.getWindowHandles()){
 			    driver.switchTo().window(winHandle);
 			}
-		  
+			
 			if(PHIXDashboardPage.verifyPresent_HeaderTitleLabel()!=null) {
 				test.pass(action + " - verified");
 			}else {
@@ -519,15 +511,20 @@ public class PanoramaDashboardAction extends BaseAction{
 			
 			driver.close();
 			driver.switchTo().window(winHandleBefore);  
-		
-			//STIX
 			
-			action = "DashboardPage [Extension Links: STIX] STIX Link Available";
-			if(panoramaDashboardPage.verifyPresent_STIXLink() == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + "- verified");
-			}
+	 	}catch (Exception e){
+	 		test.fail(action + " - failed");
+	 		throw e;
+	 	}
+	}
+	
+	public static void VerifySTIXWindow(WebDriver driver,ExtentTest test) throws Exception{
+		String action = "";
+		boolean isPass = true;
+		try{
+			
+			pageObjects.Panorama.PanoramaDashboardPage panoramaDashboardPage=(pageObjects.Panorama.PanoramaDashboardPage)BasePage.getWebPage(pageObjects.Panorama.PanoramaDashboardPage.PAGE, driver);
+			//pageObjects.STIX.FilesPage STIXFilesPage=PageFactory.initElements(driver, pageObjects.STIX.FilesPage.class);
 			
 			action = "DashboardPage [Extension Links: STIX] Click on Link";
 			try{
@@ -538,14 +535,14 @@ public class PanoramaDashboardAction extends BaseAction{
 				throw e;
 			}
 			
-			winHandleBefore = driver.getWindowHandle();
+			String winHandleBefore = driver.getWindowHandle();
 		  
 			for(String winHandle : driver.getWindowHandles()){
 			    driver.switchTo().window(winHandle);
 			}
 		  
 			pageObjects.STIX.FilesPage STIXFilesPage=(pageObjects.STIX.FilesPage)BasePage.getWebPage(pageObjects.STIX.FilesPage.PAGE, driver);
-			
+
 			action = "STIX Window [Files Button]";
 			if(STIXFilesPage.verifyPresent_FilesButton()!=null) {
 				test.pass(action + " - verified");
@@ -584,7 +581,131 @@ public class PanoramaDashboardAction extends BaseAction{
 			driver.close();
 			driver.switchTo().window(winHandleBefore);
 			
-	 	}catch (Exception e){
+		}catch (Exception e){
+	 		test.fail(action + " - failed");
+	 		throw e;
+	 	}
+	}
+	
+	public static void VerifyOIAWindow(WebDriver driver,ExtentTest test) throws Exception{
+		String action = "";
+		boolean isPass = true;
+		try{
+			
+			pageObjects.Panorama.PanoramaDashboardPage panoramaDashboardPage=(pageObjects.Panorama.PanoramaDashboardPage)BasePage.getWebPage(pageObjects.Panorama.PanoramaDashboardPage.PAGE, driver);
+			//pageObjects.OIA.WelcomePage OIAWelcomePage=(pageObjects.OIA.WelcomePage)BasePage.getWebPage(pageObjects.OIA.WelcomePage.PAGE, driver);
+			
+			action = "DashboardPage [Extension Links: OIA] Click on Link";
+			try{
+				panoramaDashboardPage.click_OIAAdminLink();
+				test.pass(action + " - clicked");
+			}catch (Exception e){
+				test.fail(action + " - failed");
+				throw e;
+			}
+			
+			String winHandleBefore = driver.getWindowHandle();
+			  
+			for(String winHandle : driver.getWindowHandles()){
+			    driver.switchTo().window(winHandle);
+			}
+			
+			pageObjects.OIA.WelcomePage OIAWelcomePage=(pageObjects.OIA.WelcomePage)BasePage.getWebPage(pageObjects.OIA.WelcomePage.PAGE, driver);
+
+			action = "OIA Window [Header Title Label]";
+			if(OIAWelcomePage.verifyPresent_HeaderTitleLabel()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIA Window [NOVA Button]";
+			if(OIAWelcomePage.verifyPresent_NOVAButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIA Window [IFIS Button]";
+			if(OIAWelcomePage.verifyPresent_IFISButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIA Window [Support Button]";
+			if(OIAWelcomePage.verifyPresent_SupportButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIA Window [Requisition Button]";
+			if(OIAWelcomePage.verifyPresent_RequisitionButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIA Window [Product Button]";
+			if(OIAWelcomePage.verifyPresent_ProductButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIA Window [BackToPanorama Button]";
+			if(OIAWelcomePage.verifyPresent_BackToPanoramaButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			driver.close();
+			driver.switchTo().window(winHandleBefore);
+			
+		}catch (Exception e){
+	 		test.fail(action + " - failed");
+	 		throw e;
+	 	}
+	}
+
+	public static void VerifyExtensionLinks(WebDriver driver,ExtentTest test) throws Exception{
+		String action = "";
+		boolean isPass = true;
+		try{
+			
+			pageObjects.Panorama.PanoramaDashboardPage panoramaDashboardPage=(pageObjects.Panorama.PanoramaDashboardPage)BasePage.getWebPage(pageObjects.Panorama.PanoramaDashboardPage.PAGE, driver);
+			
+			action = "DashboardPage [Extension Links: STIX] STIX Link Available";
+			if(panoramaDashboardPage.verifyPresent_STIXLink() == null) {
+				test.fail(action + " - not present");
+			} else {
+				test.pass(action + "- verified");
+			}
+			
+			action = "DashboardPage [Extension Links: PHIX] PHIX Link Available";
+			if(panoramaDashboardPage.verifyPresent_PHIXLink() == null) {
+				test.fail(action + " - not present");
+			} else {
+				test.pass(action + "- verified");
+			}
+			
+			action = "DashboardPage [Extension Links: OIA] OIA Link Available";
+			if(panoramaDashboardPage.verifyPresent_OIAAdminLink() == null) {
+				test.fail(action + " - not present");
+			} else {
+				test.pass(action + "- verified");
+			}
+			
+			action = "DashboardPage [Extension Links: OIIDPINTool] OIIDPINTool Link Available";
+			if(panoramaDashboardPage.verifyPresent_OIIDPINToolLink() == null) {
+				test.fail(action + " - not present");
+			} else {
+				test.pass(action + "- verified");
+			}
+			
+		} catch (Exception e){
 	 		test.fail(action + " - failed");
 	 		throw e;
 	 	}
