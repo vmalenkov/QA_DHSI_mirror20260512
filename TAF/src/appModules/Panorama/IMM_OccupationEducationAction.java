@@ -98,6 +98,7 @@ public class IMM_OccupationEducationAction extends BaseAction{
 				  occupationEducation.fill_SchoolTextBox("XXSupportSecondary2 UPD - XX123456", 100);
 				  Thread.sleep(Properties.waitShort);
 				  occupationEducation.click_SchoolLabel();
+				  Thread.sleep(Properties.waitShort);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -108,6 +109,7 @@ public class IMM_OccupationEducationAction extends BaseAction{
 				  occupationEducation.click_SchoolYearButton();
 				  Thread.sleep(Properties.waitShort);
 				  occupationEducation.click_SchoolYearLabel();
+				  Thread.sleep(Properties.waitShort);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -118,6 +120,7 @@ public class IMM_OccupationEducationAction extends BaseAction{
 				  occupationEducation.click_GradeButton();
 				  Thread.sleep(Properties.waitShort);
 				  occupationEducation.click_GradeLabel();
+				  Thread.sleep(Properties.waitShort);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
