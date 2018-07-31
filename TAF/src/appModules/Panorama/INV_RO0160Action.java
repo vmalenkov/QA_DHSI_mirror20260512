@@ -1,5 +1,7 @@
 package appModules.Panorama;
 
+import org.openqa.selenium.Keys;
+
 //import java.util.List;
 //import java.util.concurrent.TimeUnit;
 
@@ -221,10 +223,12 @@ public class INV_RO0160Action extends INV_ROBaseAction{
 			action = "RO0160 Filters [NumberOfLabels TextBox]";
 			if (INV_ReportFilterPg.verifyPresent_RO0160NumberOfLabelsTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0160NumberOfLabelsTextBox(inputdata, 0);
-
+				
+				INV_ReportFilterPg.getElement_RO0160NumberOfLabelsTextBox().sendKeys(Keys.TAB);
 				//Remove focus from the text box to update 
 				//Thread.sleep(Properties.waitImplicit);
-				INV_ReportFilterPg.click_RO0160ReportLabel();
+				//INV_ReportFilterPg.click_RO0160ReqTypeLabel();//.click_RO0160ReportLabel();
+				//Thread.sleep(Properties.waitShort);
 				
 				if (INV_ReportFilterPg.verifyAttribute_RO0160NumberOfLabelsTextBox("value", inputdata)) {
 					test.pass(action + " - filled [" + inputdata + "]");
