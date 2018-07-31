@@ -684,6 +684,8 @@ public class PanoramaDashboardAction extends BaseAction{
 				test.pass(action + "- verified");
 			}
 			
+			//PHIX Link locator contains a preceding whitespace in PPE 
+			//versus no preceding whitespace in DTE
 			action = "DashboardPage [Extension Links: PHIX] PHIX Link Available";
 			if(panoramaDashboardPage.verifyPresent_PHIXLink() == null) {
 				test.fail(action + " - not present");
@@ -703,6 +705,107 @@ public class PanoramaDashboardAction extends BaseAction{
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + "- verified");
+			}
+			
+		} catch (Exception e){
+	 		test.fail(action + " - failed");
+	 		throw e;
+	 	}
+	}
+	
+	public static void VerifyOIIDPINToolWindow(WebDriver driver,ExtentTest test) throws Exception{
+		String action = "";
+		boolean isPass = true;
+		try{
+			
+			pageObjects.Panorama.PanoramaDashboardPage panoramaDashboardPage=(pageObjects.Panorama.PanoramaDashboardPage)BasePage.getWebPage(pageObjects.Panorama.PanoramaDashboardPage.PAGE, driver);
+			//pageObjects.OIIDPINTool.SearchPage OIIDPINToolSearchPage=(pageObjects.OIIDPINTool.SearchPage)BasePage.getWebPage(pageObjects.OIIDPINTool.SearchPage.PAGE, driver);
+			
+			action = "DashboardPage [Extension Links: OIIDPINTool] Click on Link";
+			try{
+				panoramaDashboardPage.click_OIIDPINToolLink();
+				test.pass(action + " - clicked");
+			}catch (Exception e){
+				test.fail(action + " - failed");
+				throw e;
+			}
+			
+			String winHandleBefore = driver.getWindowHandle();
+			  
+			for(String winHandle : driver.getWindowHandles()){
+			    driver.switchTo().window(winHandle);
+			}
+			
+			pageObjects.OIIDPINTool.SearchPage OIIDPINToolSearchPage=(pageObjects.OIIDPINTool.SearchPage)BasePage.getWebPage(pageObjects.OIIDPINTool.SearchPage.PAGE, driver);
+
+			action = "OIIDPINTool Window [Header Title Label]";
+			if(OIIDPINToolSearchPage.verifyPresent_HeaderTitleLabel()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [OIIDSearch TextBox]";
+			if(OIIDPINToolSearchPage.verifyPresent_OIIDSearchTextBox()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [OIIDSearch Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_OIIDSearchButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [OIIDClear Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_OIIDClearButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [ResetPIN Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_ResetPINButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [UpdateEmail Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_UpdateEmailButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [DisablePIN Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_DisablePINButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [ClientTab Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_ClientTabButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [LoginAttempts Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_LoginAttemptsButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [LastRequestHistory Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_LastRequestHistoryButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
 			}
 			
 		} catch (Exception e){

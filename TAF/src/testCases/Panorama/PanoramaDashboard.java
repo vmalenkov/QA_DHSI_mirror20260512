@@ -195,8 +195,9 @@ public class PanoramaDashboard extends BaseTestCase{
  		   action = "Panorama Dashboard [Extension Links: OIA]";
 		   appModules.Panorama.PanoramaDashboardAction.VerifyOIAWindow(driver, test);
  		   
+ 		   //Currently only usable in DTE
  		   //action = "Panorama Dashboard [Extension Links: OIIDTool]";
-		   //appModules.Panorama.PanoramaDashboardAction.VerifyOIIDToolWindow(driver, test);	
+		   //appModules.Panorama.PanoramaDashboardAction.VerifyOIIDPINToolWindow(driver, test);	
  		   
  		 if(test.getStatus() != Status.PASS){
 			  result = "Fail";
