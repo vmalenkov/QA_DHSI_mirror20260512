@@ -471,6 +471,7 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 	}
 	
 	public static String RequisitionID = "requisitionid";
+	public static String ReportId = "reportId";
 	private static void mapURLParams(HashMap<String, String> urlparam, HashMap<String, String> urlparamvalues) {
 		Set<String> valuesKeys = urlparamvalues.keySet();
 		for(String valueKey : valuesKeys) {
@@ -480,6 +481,11 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 					urlparam.put("objectId", urlparamvalues.get(valueKey));
 				}
 				break;
+			case "reportid":
+				if(urlparam.containsKey("reportId")) {
+					urlparam.put("reportId", urlparamvalues.get(valueKey));
+				}
+				break;	
 			}
 		}
 	}

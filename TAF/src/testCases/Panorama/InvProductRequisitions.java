@@ -333,6 +333,25 @@ public class InvProductRequisitions extends BaseTestCase {
 							String reqID = appModules.Panorama.INVPickPackShipRequisitionsAction
 									.ExtractPackRequisitionRequisitionID(driver, test);
 							System.out.println("reqID: " + reqID);
+							
+							// TODO extract report id							
+							//System.out.println("getPageSource: " + driver.getPageSource());							
+							Pattern MY_PATTERN = Pattern.compile("(?<=option selected=\"selected\" value=\")\\d+(?=\" title=\"RO0160)");
+							Matcher m = MY_PATTERN.matcher(driver.getPageSource());
+							String labelRepID = null;
+							if (m.find()) {
+								labelRepID = m.group();
+							}
+							System.out.println("labelRepID: " + labelRepID);
+							
+							MY_PATTERN = Pattern.compile("(?<=option selected=\"selected\" value=\")\\d+(?=\" title=\"RO0150)");
+							m = MY_PATTERN.matcher(driver.getPageSource());
+							String reportRepID = null;
+							if (m.find()) {
+								reportRepID = m.group();
+							}
+							System.out.println("reportRepID: " + reportRepID);
+							
 							if (test.getStatus() == Status.PASS) {
 								// Shipping Label
 								action = "Pack Requisition [Select ShippingLabel]";
@@ -345,44 +364,20 @@ public class InvProductRequisitions extends BaseTestCase {
 									LinkedHashMap<String, String> urlparamsvalues = new LinkedHashMap<String, String>();
 									urlparamsvalues.put(
 											appModules.Panorama.INVPickPackShipRequisitionsAction.RequisitionID, reqID);
+									
+									urlparamsvalues.put(appModules.Panorama.INVPickPackShipRequisitionsAction.ReportId, labelRepID);
+									
 									appModules.Panorama.INVPickPackShipRequisitionsAction
 											.ValidatePackRequisitionPrintLabels(driver, test,
 													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3),
-													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5),
+													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5).replace("%20", " "),
 													urlparamsvalues, new String[] { reqID });
 								} catch (Exception e) {
 									result = this.reportException(action, test, e, driver, reportFolder);
 								} finally {
 									appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver);
-								}
-								
-//								test.warning(action + " - reports and labels are not tested");
-								//Util.printLog(test, action + " - " + result, 5);
-								// action = "Pack Requisition [Select ShippingLabel]";
-								// appModules.Panorama.INVPickPackShipRequisitionsAction.SelectPackRequisitionPrintShippingLabel(driver,
-								// test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
-								//
-								// thresholdDate = new Date(System.currentTimeMillis() - 50 * 1000);
-								// // thresholdDate.setTime(thresholdDate.getTime() - 60000);
-								//
-								// action = "Pack Requisition [Print ShippingLabel]";
-								// Thread.sleep(Properties.waitLong);
-								// appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePackRequisitionPrintLabels(driver,
-								// test);
-								//
-								// // Click OK on popup
-								// action = "Pack Requisition [Save ShippingLabel]";
-								// Thread.sleep(Properties.waitImplicit*2);
-								// appModules.Panorama.INVPickPackShipRequisitionsAction
-								// .robotKeyPress(new int[] { KeyEvent.VK_ENTER });
-								// Thread.sleep(Properties.waitImplicit*2);
-								//
-								// if (test.getStatus() == Status.PASS) {
-								// // Verify the file
-								// appModules.BaseAction.verifyPDFReport(test,
-								// ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1),
-								// thresholdDate, reqID);
-								// }
+								}								
+
 								Thread.sleep(Properties.waitLong);
 								// // PackingReport
 								action = "Pack Requisition [Select PackingReport]";
@@ -393,37 +388,18 @@ public class InvProductRequisitions extends BaseTestCase {
 									action = "Pack Requisition [Validate PackingReport]";
 									LinkedHashMap<String, String> urlparamsvalues = new LinkedHashMap<String, String>();
 									urlparamsvalues.put(appModules.Panorama.INVPickPackShipRequisitionsAction.RequisitionID, reqID);
+									urlparamsvalues.put(appModules.Panorama.INVPickPackShipRequisitionsAction.ReportId, reportRepID);
+									
 									appModules.Panorama.INVPickPackShipRequisitionsAction.ValidatePackRequisitionPrintReport(driver, test,
 													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2),
-													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
+													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4).replace("%20", " "),
 													urlparamsvalues, new String[] { reqID });
 								} catch (Exception e) {
 									result = this.reportException(action, test, e, driver, reportFolder);
 								} finally {
 									appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver);
 								}
-								// Date thresholdDate = new Date(System.currentTimeMillis() - 50 * 1000);
-								// // thresholdDate.setTime(thresholdDate.getTime() - 60000);
-								//
-								// action = "Pack Requisition [Print PackingReport]";
-								// Thread.sleep(Properties.waitLong);
-								// appModules.Panorama.INVPickPackShipRequisitionsAction
-								// .NavigatePackRequisitionPrintReport(driver, test);
-								//
-								// // Click OK on popup
-								// action = "Pack Requisition [Save PackingReport]";
-								// Thread.sleep(Properties.waitImplicit*2);
-								// appModules.Panorama.INVPickPackShipRequisitionsAction
-								// .robotKeyPress(new int[] { KeyEvent.VK_ENTER });
-								// Thread.sleep(Properties.waitImplicit*2);
-								//
-								// if (test.getStatus() == Status.PASS) {
-								// // Verify the file
-								// appModules.BaseAction.verifyPDFReport(test,
-								// ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1),
-								// thresholdDate, reqID);
-								// }
-								//
+
 								
 								Thread.sleep(Properties.waitLong);
 								action = "Pick / Ship Requisition  [Cancel Pick Requisition]";
