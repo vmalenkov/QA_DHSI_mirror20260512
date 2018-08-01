@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DiscoveryClientResultsFile xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Results>
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/WebServices/Framework/Common.wsdl" filename="Common.wsdl" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/Standards/WS-I18N/ws-i18n.xsd" filename="ws-i18n.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/DomainModels/Communication.xsd" filename="Communication.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/DomainModels/AlternateIdentifier.xsd" filename="AlternateIdentifier.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/DomainModels/TerminologyServices.xsd" filename="TerminologyServices.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/DomainModels/Inventory.xsd" filename="Inventory.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/Standards/WS-I18N/ws-i18np.xsd" filename="ws-i18np.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/WebServices/Inventory/InventoryProviderImport.xsd" filename="InventoryProviderImport.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/WebServices/Framework/Framework.xsd" filename="Framework.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/Standards/WS-Addressing/ws-addr.xsd" filename="ws-addr.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/DomainModels/Common.xsd" filename="Common.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.ContractReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/WebServices/Inventory/InventoryProvider.wsdl" filename="InventoryProvider.wsdl" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/DomainModels/Security.xsd" filename="Security.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/DomainModels/EmergencyContact.xsd" filename="EmergencyContact.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/DomainModels/Location.xsd" filename="Location.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/DomainModels/Address.xsd" filename="Address.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/DomainModels/Organization.xsd" filename="Organization.xsd" />
+    <DiscoveryClientResult referenceType="System.Web.Services.Discovery.SchemaReference" url="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/DomainModels/Comment.xsd" filename="Comment.xsd" />
+  </Results>
+</DiscoveryClientResultsFile>

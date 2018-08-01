@@ -1,0 +1,203 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebTest Name="PPE4 Login MultiVU 1" Id="66825248-2237-4c63-920c-bfb8ac5606cf" Owner="" Priority="2147483647" Enabled="True" CssProjectStructure="" CssIteration="" Timeout="0" WorkItemIds="" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" Description="" CredentialUserName="AMOL.KAPADIAFNSAP@ONEID.ON.CA" CredentialPassword="3iTu6UrKc3w/1wS5hBmsFw==" PreAuthenticate="True" Proxy="default" StopOnError="False" RecordedResultFile="PPE4 Login.bdfd65b9-2ca8-4d87-9b76-02f39381cc62.rec.webtestresult" ResultsLocale="">
+  <Items>
+    <Request Method="GET" Guid="dd498005-0795-44e1-be27-39d64a3170b9" Version="1.1" Url="https://www.ehealthontario.ca/portal/server.pt/community/home/204" ThinkTime="3" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="eHealth Portal" IgnoreHttpStatusCode="False" />
+    <Request Method="GET" Guid="c2cfe820-a834-4cba-b092-5dca3d83fab8" Version="1.1" Url="https://www.ehealthontario.ca/portal/server.pt" ThinkTime="0" Timeout="300" ParseDependentRequests="False" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://www.ehealthontario.ca/portal/server.pt/community/home/1120" ReportingName="Log in to eHealth Portal" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://www.ehealthontario.ca/portal/server.pt/community/home/204" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam7.cached" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="&amp;cached=" />
+            <RuleParameter Name="EndsWith" Value="&amp;" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+    </Request>
+    <Request Method="POST" Guid="b3db93e1-ff4b-4226-935a-a275c73d5be8" Version="1.1" Url="https://www.ehealthontario.ca/access/oblix/apps/webgate/bin/webgate.dll" ThinkTime="0" Timeout="300" ParseDependentRequests="False" FollowRedirects="True" RecordResult="True" Cache="True" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://eas.ehealthontario.ca/(S(dznkh1553cwjkdjdvvlz5w55))/Default.aspx?AG_APP=EHO&amp;AG_DURL=https://www.ehealthontario.ca/portal/sso/SSOLogin.aspx" ReportingName="Webgate" IgnoreHttpStatusCode="True">
+      <Headers>
+        <Header Name="Referer" Value="https://www.ehealthontario.ca/portal/server.pt/community/home/1120" />
+      </Headers>
+      <RequestPlugins>
+        <RequestPlugin Classname="GetSessionID.ReadResponce, GetSessionID, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="ReadResponce" Description="">
+          <RuleParameters>
+            <RuleParameter Name="REGEX" Value="(?&lt;=%2f\(S\().*?(?=\))" />
+            <RuleParameter Name="CONTEXT_PARAM" Value="sessionID" />
+          </RuleParameters>
+        </RequestPlugin>
+      </RequestPlugins>
+      <FormPostHttpBody>
+        <FormPostParameter Name="__VIEWSTATE" Value="{{$HIDDEN1.__VIEWSTATE}}" RecordedValue="/wEPDwUKMTY2NjIyOTg1OWRkBaC1mYQwM6vwEbOk3Syb2+QHsNo=" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="login" Value="{{Login.PPE2 Login 1#csv.Name}}" RecordedValue="VALERIE.MALENKOVFNSAP@ONEID.ON.CA" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="password" Value="{{Login.PPE2 Login 1#csv.Password}}" RecordedValue="2Petrovka37" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="3391226e-76f3-444a-bf86-ac448b5bee80" Version="1.1" Url="https://eas.ehealthontario.ca/(S({{sessionID}}))/BharosaWeb/Flash/bharosa.swf" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://eas.ehealthontario.ca/(S({{sessionID}}))/Default.aspx?AG_APP=EHO&amp;AG_DURL=https://www.ehealthontario.ca/portal/sso/SSOLogi" />
+      </Headers>
+    </Request>
+    <Request Method="POST" Guid="a977dac9-1086-4bd0-be3d-48124ba7d71d" Version="1.1" Url="https://eas.ehealthontario.ca/(S({{sessionID}}))/CookieManager.aspx" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://eas.ehealthontario.ca/(S({{sessionID}}))/BharosaWeb/Flash/bharosa.swf" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="id" Value="1417030837528" RecordedValue="1417030837528" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="fp" Value="A=t&amp;SA=t&amp;SV=t&amp;EV=t&amp;MP3=t&amp;AE=t&amp;VE=t&amp;ACC=t&amp;PR=t&amp;SP=f&amp;SB=f&amp;DEB=f&amp;V=WIN%2015%2C0%2C0%2C152&amp;M=Adobe%20Windows&amp;R=1366x768&amp;COL=color&amp;AR=1.0&amp;OS=Windows%207&amp;ARCH=x86&amp;L=en&amp;IME=t&amp;PR32=t&amp;PR64=t&amp;PT=ActiveX&amp;AVD=f&amp;LFD=f&amp;WD=f&amp;TLS=t&amp;ML=5.1&amp;DP=72" RecordedValue="A=t&amp;SA=t&amp;SV=t&amp;EV=t&amp;MP3=t&amp;AE=t&amp;VE=t&amp;ACC=t&amp;PR=t&amp;SP=f&amp;SB=f&amp;DEB=f&amp;V=WIN%2015%2C0%2C0%2C152&amp;M=Adobe%20Windows&amp;R=1366x768&amp;COL=color&amp;AR=1.0&amp;OS=Windows%207&amp;ARCH=x86&amp;L=en&amp;IME=t&amp;PR32=t&amp;PR64=t&amp;PT=ActiveX&amp;AVD=f&amp;LFD=f&amp;WD=f&amp;TLS=t&amp;ML=5.1&amp;DP=72" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="v" Value="255_b59bd429373a51753cbc45442bc697fed3a150f5b1c4b7cfbaa1d26b94337aaf&#xD;&#xA;" RecordedValue="255_b59bd429373a51753cbc45442bc697fed3a150f5b1c4b7cfbaa1d26b94337aaf&#xD;&#xA;" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="client" Value="vfc" RecordedValue="vfc" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="action" Value="fp" RecordedValue="fp" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="74672666-33bc-453a-ae6b-6a31048e36a7" Version="1.1" Url="https://eas.ehealthontario.ca/(S({{sessionID}}))/OaamAuthzHandler.aspx" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://www.ehealthontario.ca/portal/server.pt?open=space&amp;name=Login&amp;dljr=" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://eas.ehealthontario.ca/(S({{sessionID}}))/Default.aspx?AG_APP=EHO&amp;AG_DURL=https://www.ehealthontario.ca/portal/sso/SSOLogin.aspx" />
+      </Headers>
+    </Request>
+    <Request Method="GET" Guid="c8d9cfd2-121b-4618-b218-1142db01445d" Version="1.1" Url="https://www.ehealthontario.ca/portal/server.pt" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Link To Panorama" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://www.ehealthontario.ca/portal/server.pt/community/home/1120" />
+      </Headers>
+      <QueryStringParameters>
+        <QueryStringParameter Name="open" Value="512" RecordedValue="512" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+        <QueryStringParameter Name="objID" Value="1135" RecordedValue="1136" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+        <QueryStringParameter Name="PageID" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+        <QueryStringParameter Name="parentname" Value="Opener" RecordedValue="Opener" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+        <QueryStringParameter Name="parentid" Value="4" RecordedValue="4" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+        <QueryStringParameter Name="cached" Value="true" RecordedValue="true" CorrelationBinding="{{QueryStringParam7.cached}}" UrlEncode="False" UseToGroupResults="False" />
+        <QueryStringParameter Name="mode" Value="2" RecordedValue="2" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+        <QueryStringParameter Name="userID" Value="50556" RecordedValue="50555" CorrelationBinding="" UrlEncode="False" UseToGroupResults="False" />
+      </QueryStringParameters>
+    </Request>
+    <Request Method="GET" Guid="b41ab280-492f-4e41-808f-ebf85b5929ba" Version="1.1" Url="https://www.ehealthontario.ca/portal/server.pt/gateway/PTARGS_0_50556_5723_1135_0_43/Eho.Application.Portlet.Panorama.IMMU/Panorama-IMMU-AUP.html" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="TERMS OF ACCESS AND USE" IgnoreHttpStatusCode="False" />
+    <Request Method="POST" Guid="3f491750-e37f-4752-b638-d97435e0a7f5" Version="1.1" Url="https://panorama.ppe.ehealthontario.ca:8005/SecurityWeb/Portal" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Login Role Select" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://www.ehealthontario.ca/portal/server.pt/gateway/PTARGS_0_50556_5723_1135_0_43/Eho.Application.Portlet.Panorama.IMMU/Panorama-IMMU-AUP.html" />
+      </Headers>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam1.loginForm:submitButton" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="loginForm:submitButton" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam3.loginForm" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; nam" />
+            <RuleParameter Name="Index" Value="3" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam4.loginForm:languageSelect" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; sel" />
+            <RuleParameter Name="Index" Value="1" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam5.loginForm:submitButton" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; id=" />
+            <RuleParameter Name="Index" Value="3" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam6.javax.faces.ViewState" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; /&gt;&#xA;" />
+            <RuleParameter Name="Index" Value="4" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+      <FormPostHttpBody>
+        <FormPostParameter Name="agreecheck1" Value="on" RecordedValue="on" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="POST" Guid="1d5af46b-9bb7-4d84-a5fb-103a320834c3" Version="1.1" Url="https://panorama.ppe.ehealthontario.ca:8005/SecurityWeb/roleSelect/loginRoleSelect.xhtml" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://paninv.ppe.ehealthontario.ca:8005/DashBoard/pages/dashBoard.xhtml.xwar" ReportingName="Dashboard" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="https://paninv.ppe.ehealthontario.ca:8005/SecurityWeb/Portal" />
+      </Headers>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam1.ctx" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="?ctx=" />
+            <RuleParameter Name="EndsWith" Value="&quot;" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="QueryStringParam73.type" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="?type=" />
+            <RuleParameter Name="EndsWith" Value="'" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+      <FormPostHttpBody>
+        <FormPostParameter Name="loginForm" Value="loginForm" RecordedValue="loginForm" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="loginForm:languageSelect" Value="en_CA" RecordedValue="en_CA" CorrelationBinding="{{FormPostParam2.loginForm:languageSelect}}" UrlEncode="True" />
+        <FormPostParameter Name="loginForm:submitButton" Value="Continue/Continuer" RecordedValue="Continue/Continuer" CorrelationBinding="{{FormPostParam1.loginForm:submitButton}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="j_id1:j_id2" RecordedValue="j_id1:j_id2" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="loginForm:orgSelect" Value="{{Login.PPE2 Login 1#csv.Role}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+  </Items>
+  <DataSources>
+    <DataSource Name="Login" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\Data\PPE2 Login 1.csv">
+      <Tables>
+        <DataSourceTable Name="PPE2 Login 1#csv" SelectColumns="SelectOnlyBoundColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+  </DataSources>
+  <ContextParameters>
+    <ContextParameter Name="sessionID" Value="" />
+  </ContextParameters>
+  <ValidationRules>
+    <ValidationRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ValidationRuleResponseTimeGoal, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Response Time Goal" Description="Validates that the response time for the request is less than or equal to the response time goal as specified on the request.  Response time goals of zero will be ignored." Level="Low" ExectuionOrder="AfterDependents">
+      <RuleParameters>
+        <RuleParameter Name="Tolerance" Value="0" />
+      </RuleParameters>
+    </ValidationRule>
+  </ValidationRules>
+</WebTest>

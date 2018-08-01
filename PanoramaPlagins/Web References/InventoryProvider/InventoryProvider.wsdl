@@ -1,0 +1,448 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy/" xmlns:wsa="http://www.w3.org/2005/08/addressing" xmlns:tns="http://wsbo.webservice.ephs.pdc.ibm.com/Inventory/" xmlns:fns="http://wsbo.webservice.ephs.pdc.ibm.com/Framework/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns="http://wsbo.webservice.ephs.pdc.ibm.com/Inventory/" name="InventoryProvider" targetNamespace="http://wsbo.webservice.ephs.pdc.ibm.com/Inventory/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:UsingPolicy wsdl:Required="true" />
+  <wsdl:import namespace="http://wsbo.webservice.ephs.pdc.ibm.com/Framework/" location="../Framework/Common.wsdl" />
+  <wsdl:types>
+    <xsd:schema>
+      <xsd:import schemaLocation="InventoryProviderImport.xsd" namespace="http://wsbo.webservice.ephs.pdc.ibm.com/Inventory/" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="UpdateSupplierPurchaseRequisitionsStatusResponse">
+    <wsdl:part name="parameters" element="tns:updateSupplierPurchaseRequisitionsStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRequisitionItemProductsPickQuantityRequest">
+    <wsdl:part name="parameters" element="tns:updateRequisitionItemProductsPickQuantityRequest" />
+  </wsdl:message>
+  <wsdl:message name="GetProgramsResponse">
+    <wsdl:part name="parameters" element="tns:getProgramsResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryProgramsResponse">
+    <wsdl:part name="parameters" element="tns:queryProgramsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCatalogueL6ItemsRequest">
+    <wsdl:part name="parameters" element="tns:getCatalogueL6ItemsRequest" />
+  </wsdl:message>
+  <wsdl:message name="UpdateReturnItemsInvoiceStatusResponse">
+    <wsdl:part name="parameters" element="tns:updateReturnItemsInvoiceStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="QuerySupplierPurchaseRequisitionsResponse">
+    <wsdl:part name="parameters" element="tns:querySupplierPurchaseRequisitionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryCatalogueL6ItemsRequest">
+    <wsdl:part name="parameters" element="tns:queryCatalogueL6ItemsRequest" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRequisitionItemProductsPickQuantityResponse">
+    <wsdl:part name="parameters" element="tns:updateRequisitionItemProductsPickQuantityResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHoldingPointsRequest">
+    <wsdl:part name="parameters" element="tns:getHoldingPointsRequest" />
+  </wsdl:message>
+  <wsdl:message name="GetCatalogueL6ItemsResponse">
+    <wsdl:part name="parameters" element="tns:getCatalogueL6ItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryCatalogueL6ItemsResponse">
+    <wsdl:part name="parameters" element="tns:queryCatalogueL6ItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryReturnsRequest">
+    <wsdl:part name="parameters" element="tns:queryReturnsRequest" />
+  </wsdl:message>
+  <wsdl:message name="QueryRequisitionsResponse">
+    <wsdl:part name="parameters" element="tns:queryRequisitionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryHoldingPointsRequest">
+    <wsdl:part name="parameters" element="tns:queryHoldingPointsRequest" />
+  </wsdl:message>
+  <wsdl:message name="UpdateReturnItemsInvoiceStatusRequest">
+    <wsdl:part name="parameters" element="tns:updateReturnItemsInvoiceStatusRequest" />
+  </wsdl:message>
+  <wsdl:message name="GetReturnsRequest">
+    <wsdl:part name="parameters" element="tns:getReturnsRequest" />
+  </wsdl:message>
+  <wsdl:message name="QueryProgramsRequest">
+    <wsdl:part name="parameters" element="tns:queryProgramsRequest" />
+  </wsdl:message>
+  <wsdl:message name="UploadContractsRequest">
+    <wsdl:part name="parameters" element="tns:uploadContractsRequest" />
+  </wsdl:message>
+  <wsdl:message name="GetSupplierPurchaseRequisitionsResponse">
+    <wsdl:part name="parameters" element="tns:getSupplierPurchaseRequisitionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRequisitionsRequest">
+    <wsdl:part name="parameters" element="tns:getRequisitionsRequest" />
+  </wsdl:message>
+  <wsdl:message name="UpdateSupplierPurchaseRequisitionsStatusRequest">
+    <wsdl:part name="parameters" element="tns:updateSupplierPurchaseRequisitionsStatusRequest" />
+  </wsdl:message>
+  <wsdl:message name="GetReturnsResponse">
+    <wsdl:part name="parameters" element="tns:getReturnsResponse" />
+  </wsdl:message>
+  <wsdl:message name="UploadContractsResponse">
+    <wsdl:part name="parameters" element="tns:uploadContractsResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryRequisitionsRequest">
+    <wsdl:part name="parameters" element="tns:queryRequisitionsRequest" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRequisitionItemsInvoiceStatusResponse">
+    <wsdl:part name="parameters" element="tns:updateRequisitionItemsInvoiceStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRequisitionsStatusResponse">
+    <wsdl:part name="parameters" element="tns:updateRequisitionsStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRequisitionItemsInvoiceStatusRequest">
+    <wsdl:part name="parameters" element="tns:updateRequisitionItemsInvoiceStatusRequest" />
+  </wsdl:message>
+  <wsdl:message name="QuerySupplierPurchaseRequisitionsRequest">
+    <wsdl:part name="parameters" element="tns:querySupplierPurchaseRequisitionsRequest" />
+  </wsdl:message>
+  <wsdl:message name="GetSupplierPurchaseRequisitionsRequest">
+    <wsdl:part name="parameters" element="tns:getSupplierPurchaseRequisitionsRequest" />
+  </wsdl:message>
+  <wsdl:message name="QueryReturnsResponse">
+    <wsdl:part name="parameters" element="tns:queryReturnsResponse" />
+  </wsdl:message>
+  <wsdl:message name="QueryHoldingPointsResponse">
+    <wsdl:part name="parameters" element="tns:queryHoldingPointsResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateRequisitionsStatusRequest">
+    <wsdl:part name="parameters" element="tns:updateRequisitionsStatusRequest" />
+  </wsdl:message>
+  <wsdl:message name="GetHoldingPointsResponse">
+    <wsdl:part name="parameters" element="tns:getHoldingPointsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRequisitionsResponse">
+    <wsdl:part name="parameters" element="tns:getRequisitionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetProgramsRequest">
+    <wsdl:part name="parameters" element="tns:getProgramsRequest" />
+  </wsdl:message>
+  <wsdl:portType name="InventoryProvider">
+    <wsdl:documentation>Inventory operations that
+			are provided by the system.</wsdl:documentation>
+    <wsdl:operation name="GetRequisitions">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/GetRequisitionsRequest" name="GetRequisitionsRequest" message="tns:GetRequisitionsRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/GetRequisitionsResponse" name="GetRequisitionsResponse" message="tns:GetRequisitionsResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryRequisitions">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/QueryRequisitionsRequest" name="QueryRequisitionsRequest" message="tns:QueryRequisitionsRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/QueryRequisitionsResponse" name="QueryRequisitionsResponse" message="tns:QueryRequisitionsResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="GetReturns">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/GetReturnsRequest" name="GetReturnsRequest" message="tns:GetReturnsRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/GetReturnsResponse" name="GetReturnsResponse" message="tns:GetReturnsResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryReturns">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/QueryReturnsRequest" name="QueryReturnsRequest" message="tns:QueryReturnsRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/QueryReturnsResponse" name="QueryReturnsResponse" message="tns:QueryReturnsResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRequisitionsStatus">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateRequisitionsStatusRequest" name="UpdateRequisitionsStatusRequest" message="tns:UpdateRequisitionsStatusRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateRequisitionsStatusResponse" name="UpdateRequisitionsStatusResponse" message="tns:UpdateRequisitionsStatusResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="UploadContract">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/UploadContractsRequest" name="UploadContractsRequest" message="tns:UploadContractsRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/UploadContractsResponse" name="UploadContractsResponse" message="tns:UploadContractsResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRequisitionItemsInvoiceStatus">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateRequisitionItemsInvoiceStatusRequest" name="UpdateRequisitionItemsInvoiceStatusRequest" message="tns:UpdateRequisitionItemsInvoiceStatusRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateRequisitionItemsInvoiceStatusResponse" name="UpdateRequisitionItemsInvoiceStatusResponse" message="tns:UpdateRequisitionItemsInvoiceStatusResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRequisitionItemProductsPickQuantity">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateRequisitionItemProductsPickQuantityRequest" name="UpdateRequisitionItemProductsPickQuantityRequest" message="tns:UpdateRequisitionItemProductsPickQuantityRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateRequisitionItemProductsPickQuantityResponse" name="UpdateRequisitionItemProductsPickQuantityResponse" message="tns:UpdateRequisitionItemProductsPickQuantityResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReturnItemsInvoiceStatus">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateReturnItemsInvoiceStatusRequest" name="UpdateReturnItemsInvoiceStatusRequest" message="tns:UpdateReturnItemsInvoiceStatusRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateReturnItemsInvoiceStatusResponse" name="UpdateReturnItemsInvoiceStatusResponse" message="tns:UpdateReturnItemsInvoiceStatusResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCatalogueL6Items">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/GetCatalogueL6ItemsRequest" name="GetCatalogueL6ItemsRequest" message="tns:GetCatalogueL6ItemsRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/GetCatalogueL6ItemsResponse" name="GetCatalogueL6ItemsResponse" message="tns:GetCatalogueL6ItemsResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryCatalogueL6Items">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/QueryCatalogueL6ItemsRequest" name="QueryCatalogueL6ItemsRequest" message="tns:QueryCatalogueL6ItemsRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/QueryCatalogueL6ItemsResponse" name="QueryCatalogueL6ItemsResponse" message="tns:QueryCatalogueL6ItemsResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHoldingPoints">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/GetHoldingPointsRequest" name="GetHoldingPointsRequest" message="tns:GetHoldingPointsRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/GetHoldingPointsResponse" name="GetHoldingPointsResponse" message="tns:GetHoldingPointsResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryHoldingPoints">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/QueryHoldingPointsRequest" name="QueryHoldingPointsRequest" message="tns:QueryHoldingPointsRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/QueryHoldingPointsResponse" name="QueryHoldingPointsResponse" message="tns:QueryHoldingPointsResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrograms">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/GetProgramsRequest" name="GetProgramsRequest" message="tns:GetProgramsRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/GetProgramsResponse" name="GetProgramsResponse" message="tns:GetProgramsResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="QueryPrograms">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/QueryProgramsRequest" name="QueryProgramsRequest" message="tns:QueryProgramsRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/QueryProgramsResponse" name="QueryProgramsResponse" message="tns:QueryProgramsResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSupplierPurchaseRequisitions">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/GetSupplierPurchaseRequisitionsRequest" name="GetSupplierPurchaseRequisitionsRequest" message="tns:GetSupplierPurchaseRequisitionsRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/GetSupplierPurchaseRequisitionsResponse" name="GetSupplierPurchaseRequisitionsResponse" message="tns:GetSupplierPurchaseRequisitionsResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="QuerySupplierPurchaseRequisitions">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/QuerySupplierPurchaseRequisitionsRequest" name="QuerySupplierPurchaseRequisitionsRequest" message="tns:QuerySupplierPurchaseRequisitionsRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/QuerySupplierPurchaseRequisitionsResponse" name="QuerySupplierPurchaseRequisitionsResponse" message="tns:QuerySupplierPurchaseRequisitionsResponse" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSupplierPurchaseRequisitionsStatus">
+      <wsdl:documentation>TODO.</wsdl:documentation>
+      <wsdl:input wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateSupplierPurchaseRequisitionsStatusRequest" name="UpdateSupplierPurchaseRequisitionsStatusRequest" message="tns:UpdateSupplierPurchaseRequisitionsStatusRequest" />
+      <wsdl:output wsaw:Action="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateSupplierPurchaseRequisitionsStatusResponse" name="UpdateSupplierPurchaseRequisitionsStatusResponse" message="tns:UpdateSupplierPurchaseRequisitionsStatusResponse" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="InventoryProviderSOAP12" type="tns:InventoryProvider">
+    <wsaw:UsingAddressing wsdl:required="true" />
+    <wsaw:Anonymous>required</wsaw:Anonymous>
+    <wsp:Policy>
+      <wsp:PolicyReference URI="policy:../Framework/Policies/Internationalization-Policy.xml" />
+    </wsp:Policy>
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetRequisitions">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/GetRequisitions" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryRequisitions">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/QueryRequisitions" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetReturns">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/GetReturns" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryReturns">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/QueryReturns" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRequisitionsStatus">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateRequisitionsStatus" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UploadContract">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/UploadContract" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRequisitionItemsInvoiceStatus">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateRequisitionItemsInvoiceStatus" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateRequisitionItemProductsPickQuantity">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateRequisitionItemProductsPickQuantity" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateReturnItemsInvoiceStatus">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateReturnItemsInvoiceStatus" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCatalogueL6Items">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/GetCatalogueL6Items" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryCatalogueL6Items">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/QueryCatalogueL6Items" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHoldingPoints">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/GetHoldingPoints" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryHoldingPoints">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/QueryHoldingPoints" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPrograms">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/GetPrograms" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QueryPrograms">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/QueryPrograms" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSupplierPurchaseRequisitions">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/GetSupplierPurchaseRequisitions" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="QuerySupplierPurchaseRequisitions">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/QuerySupplierPurchaseRequisitions" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateSupplierPurchaseRequisitionsStatus">
+      <soap12:operation soapAction="http://webservice.ephs.pdc.ibm.com/Inventory/UpdateSupplierPurchaseRequisitionsStatus" />
+      <wsdl:input>
+        <soap12:header message="fns:RequestHeaders" part="International" use="literal" />
+        <soap12:header wsdl:required="true" message="fns:RequestHeaders" part="User" use="literal" />
+        <soap12:header message="fns:RequestHeaders" part="Role" use="literal" />
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="InventoryProvider">
+    <wsdl:port name="InventoryProviderSOAP12" binding="tns:InventoryProviderSOAP12">
+      <soap12:address location="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider" />
+      <wsa:EndpointReference>
+        <wsa:Address>http://webservice.ephs.pdc.ibm.com/InventoryWebServicesWeb/InventoryProvider
+				</wsa:Address>
+        <wsp:Policy>
+          <wsp:PolicyReference URI="policy:../Framework/Policies/ReferenceParameters-policy.xml" />
+        </wsp:Policy>
+      </wsa:EndpointReference>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

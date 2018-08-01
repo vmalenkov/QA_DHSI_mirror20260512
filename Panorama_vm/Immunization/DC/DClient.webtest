@@ -1,0 +1,111 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebTest Name="DClient" Id="50219866-f1a5-412f-af3c-eb5ccd0d3f5d" Owner="" Priority="2147483647" Enabled="True" CssProjectStructure="" CssIteration="" Timeout="0" WorkItemIds="" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" Description="" CredentialUserName="{{ENV.ENV#csv.USERID}}" CredentialPassword="0HKn+Lh2rFjzm9X54RUIwx6XQKn99XCK" PreAuthenticate="True" Proxy="default" StopOnError="False" RecordedResultFile="" ResultsLocale="">
+  <Items>
+    <Condition UniqueStringId="c4e122ec-bfaa-49ee-82ff-9b9accbeee80">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="Login_DClient" />
+          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+          <RuleParameter Name="Value" Value="true" />
+          <RuleParameter Name="IgnoreCase" Value="True" />
+          <RuleParameter Name="UseRegularExpression" Value="False" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <Condition UniqueStringId="98f25f05-d79b-48a6-b7a2-2cac009e3bbb">
+            <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+              <RuleParameters>
+                <RuleParameter Name="ContextParameterName" Value="ENV.ENV#csv.ENV" />
+                <RuleParameter Name="ComparisonOperator" Value="Equals" />
+                <RuleParameter Name="Value" Value="PPE4" />
+                <RuleParameter Name="IgnoreCase" Value="True" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+              </RuleParameters>
+            </ConditionalRule>
+            <Then>
+              <Items>
+                <IncludedWebTest Name="PPE4 Login" Path="..\..\login\ppe4 login.webtest" Id="3211a99a-f0ea-4833-bbd3-be57b2b0d6b2" IsCodedWebTest="False" InheritWebTestSettings="False" />
+              </Items>
+            </Then>
+            <Else />
+          </Condition>
+          <Condition UniqueStringId="15edb6e4-eb6e-48d5-81f8-3bc70cdeae2e">
+            <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+              <RuleParameters>
+                <RuleParameter Name="ContextParameterName" Value="ENV.ENV#csv.ENV" />
+                <RuleParameter Name="ComparisonOperator" Value="Equals" />
+                <RuleParameter Name="Value" Value="PPE2" />
+                <RuleParameter Name="IgnoreCase" Value="True" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+              </RuleParameters>
+            </ConditionalRule>
+            <Then>
+              <Items>
+                <IncludedWebTest Name="PPE2 Login_Imm" Path="..\..\login\ppe2 login_imm.webtest" Id="c7b47550-3414-43a9-a74f-d6fb8e9c58ad" IsCodedWebTest="False" InheritWebTestSettings="False" />
+              </Items>
+            </Then>
+            <Else />
+          </Condition>
+          <Condition UniqueStringId="3650898d-0dad-4e18-997e-0056d7ab3cce">
+            <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+              <RuleParameters>
+                <RuleParameter Name="ContextParameterName" Value="ENV.ENV#csv.ENV" />
+                <RuleParameter Name="ComparisonOperator" Value="Equals" />
+                <RuleParameter Name="Value" Value="QA.*?" />
+                <RuleParameter Name="IgnoreCase" Value="True" />
+                <RuleParameter Name="UseRegularExpression" Value="True" />
+              </RuleParameters>
+            </ConditionalRule>
+            <Then>
+              <Items>
+                <IncludedWebTest Name="LoginImm_QA_Generic" Path="..\..\login\loginimm_qa_generic.webtest" Id="21b81d2a-366e-4f91-ab36-8f87bf1e9892" IsCodedWebTest="False" InheritWebTestSettings="False" />
+              </Items>
+            </Then>
+            <Else />
+          </Condition>
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+    <Condition UniqueStringId="627b7ca7-c56a-428f-92f9-4dafa58886ce">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="DCConfig.DCConfig#csv.generateEvent" />
+          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+          <RuleParameter Name="Value" Value="1" />
+          <RuleParameter Name="IgnoreCase" Value="True" />
+          <RuleParameter Name="UseRegularExpression" Value="False" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <IncludedWebTest Name="MassImmsEvenCreate_256" Path="..\massimms\massimmsevencreate_256.webtest" Id="58fab571-3cf6-4bde-807c-42faabbd546d" IsCodedWebTest="False" InheritWebTestSettings="False" />
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+    <IncludedWebTest Name="Panorama_vm.MassImmsEventVerifyCoded" Path="..\..\bin\release\panorama_vm.dll" Id="40245776-7b31-4de1-e52d-a8cfba44df03" IsCodedWebTest="True" InheritWebTestSettings="False" />
+  </Items>
+  <DataSources>
+    <DataSource Name="ENV" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\..\Data\ENV.csv">
+      <Tables>
+        <DataSourceTable Name="ENV#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+    <DataSource Name="DCConfig" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\..\Data\DCConfig.csv">
+      <Tables>
+        <DataSourceTable Name="DCConfig#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+    <DataSource Name="MassImmEvent" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\..\Data\MassImmsEvent.csv">
+      <Tables>
+        <DataSourceTable Name="MassImmsEvent#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+  </DataSources>
+  <ContextParameters>
+    <ContextParameter Name="Login_DClient" Value="true" />
+    <ContextParameter Name="Login_Test" Value="false" />
+  </ContextParameters>
+</WebTest>

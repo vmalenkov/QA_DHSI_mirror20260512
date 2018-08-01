@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebTest Name="ReminderRecall_Generic" Id="f9fdcb4a-3947-4690-aa4c-99756090b9bf" Owner="" Priority="2147483647" Enabled="True" CssProjectStructure="" CssIteration="" Timeout="0" WorkItemIds="" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" Description="" CredentialUserName="{{ENV.ENV#csv.USERID}}" CredentialPassword="0HKn+Lh2rFjzm9X54RUIwx6XQKn99XCK" PreAuthenticate="True" Proxy="default" StopOnError="False" RecordedResultFile="WebTest2.b964d6de-eff1-4437-939d-2b4b75fc4602.rec.webtestresult" ResultsLocale="">
+  <Items>
+    <Condition UniqueStringId="e70971f0-7c6d-4968-838e-7799d5bc7ea5">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="Login_RR_Generic" />
+          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+          <RuleParameter Name="Value" Value="true" />
+          <RuleParameter Name="IgnoreCase" Value="True" />
+          <RuleParameter Name="UseRegularExpression" Value="False" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <IncludedWebTest Name="LoginImm_QANF" Path="..\..\panorama_vm\login\loginimm_qanf.webtest" Id="9f640592-5ccd-400a-a8d9-896918834b02" IsCodedWebTest="False" InheritWebTestSettings="False" />
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+    <Loop UniqueStringId="ff3d201d-b9f1-4e3f-ac3d-d129a05e445b">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.CountingLoopRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Counting Loop" Description="Executes the requests contained in the loop a specified number of times." MaxIterations="-1" AdvanceDataCursors="False">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="Loop Counter" />
+          <RuleParameter Name="IterationsCount" Value="1" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Items>
+        <IncludedWebTest Name="ReminderRecall_Query_Generic" Path="..\..\panorama_vm\immunization\reminderrecall_query_generic.webtest" Id="228da3cb-3d6b-4139-ab6e-a9b5fc1fbd46" IsCodedWebTest="False" InheritWebTestSettings="False" />
+        <IncludedWebTest Name="ReminderRecall_Suspention_QAINT" Path="..\..\panorama_vm\immunization\reminderrecall_suspention_qaint.webtest" Id="275cfc93-b34a-4c40-b8e3-eefc282e38e6" IsCodedWebTest="False" InheritWebTestSettings="False" />
+      </Items>
+    </Loop>
+  </Items>
+  <DataSources>
+    <DataSource Name="RRQuery" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\Data\RemainderRecall.csv">
+      <Tables>
+        <DataSourceTable Name="RemainderRecall#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+    <DataSource Name="ENV" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\Data\ENV.csv">
+      <Tables>
+        <DataSourceTable Name="ENV#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+  </DataSources>
+  <ContextParameters>
+    <ContextParameter Name="QueryId" Value="" />
+    <ContextParameter Name="CohortId" Value="" />
+    <ContextParameter Name="CohortResultSetId" Value="" />
+    <ContextParameter Name="ReminderRecallId" Value="" />
+    <ContextParameter Name="WebServer1" Value="https://10.69.10.78" />
+    <ContextParameter Name="IterationCount" Value="0" />
+    <ContextParameter Name="TIMESTAMP" Value="" />
+    <ContextParameter Name="queryName" Value="" />
+    <ContextParameter Name="Login_RR_Generic" Value="true" />
+    <ContextParameter Name="Login_RR_Query" Value="false" />
+    <ContextParameter Name="Login_RR_Suspention" Value="false" />
+  </ContextParameters>
+  <ValidationRules>
+    <ValidationRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ValidationRuleResponseTimeGoal, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Response Time Goal" Description="Validates that the response time for the request is less than or equal to the response time goal as specified on the request.  Response time goals of zero will be ignored." Level="Low" ExectuionOrder="AfterDependents">
+      <RuleParameters>
+        <RuleParameter Name="Tolerance" Value="0" />
+      </RuleParameters>
+    </ValidationRule>
+  </ValidationRules>
+  <WebTestPlugins>
+    <WebTestPlugin Classname="PanoramaPlagins.WT.WTLogContext, ClassLibrary1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="WTLogContext" Description="">
+      <RuleParameters>
+        <RuleParameter Name="PATH" Value="ENV.ENV#csv.LOGPATH" />
+        <RuleParameter Name="ContextParamNm" Value="RRQuery.RemainderRecall#csv.RowNum" />
+      </RuleParameters>
+    </WebTestPlugin>
+    <WebTestPlugin Classname="PanoramaPlagins.WT.WTLogContext, ClassLibrary1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="WTLogContext" Description="">
+      <RuleParameters>
+        <RuleParameter Name="PATH" Value="ENV.ENV#csv.LOGPATH" />
+        <RuleParameter Name="ContextParamNm" Value="IterationCount" />
+      </RuleParameters>
+    </WebTestPlugin>
+    <WebTestPlugin Classname="PanoramaPlagins.WT.WTLogInfo, ClassLibrary1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="WTLogInfo" Description="">
+      <RuleParameters>
+        <RuleParameter Name="PATH" Value="ENV.ENV#csv.LOGPATH" />
+        <RuleParameter Name="LogLevel" Value="0" />
+      </RuleParameters>
+    </WebTestPlugin>
+  </WebTestPlugins>
+</WebTest>

@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebTest Name="PPE4 PEAR INV Adhoc Login" Id="496e0a6e-04a4-4865-8965-f98feff50718" Owner="" Priority="2147483647" Enabled="True" CssProjectStructure="" CssIteration="" Timeout="0" WorkItemIds="" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" Description="" CredentialUserName="" CredentialPassword="" PreAuthenticate="True" Proxy="default" StopOnError="False" RecordedResultFile="WebTest1.6969d614-9dda-4fb7-8f64-1cf500749f87.rec.webtestresult" ResultsLocale="">
+  <Items>
+    <IncludedWebTest Name="PPE4 Login MultiVU 1" Path="..\ppe4 login multivu 1.webtest" Id="66825248-2237-4c63-920c-bfb8ac5606cf" IsCodedWebTest="False" InheritWebTestSettings="False" />
+    <IncludedWebTest Name="PEARLogin_INV Adhoc" Path="..\pearlogin_inv adhoc.webtest" Id="5a60f0a7-6dee-4d95-8376-8ed553cacc2e" IsCodedWebTest="False" InheritWebTestSettings="False" />
+  </Items>
+  <ValidationRules>
+    <ValidationRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ValidationRuleResponseTimeGoal, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Response Time Goal" Description="Validates that the response time for the request is less than or equal to the response time goal as specified on the request.  Response time goals of zero will be ignored." Level="Low" ExectuionOrder="AfterDependents">
+      <RuleParameters>
+        <RuleParameter Name="Tolerance" Value="0" />
+      </RuleParameters>
+    </ValidationRule>
+  </ValidationRules>
+</WebTest>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns="http://wsbo.webservice.ephs.pdc.ibm.com/Framework/" xmlns:sns="http://ibo.integration.ephs.pdc.ibm.com/Security/" xmlns:cns="http://ibo.integration.ephs.pdc.ibm.com/Common/" elementFormDefault="unqualified" targetNamespace="http://wsbo.webservice.ephs.pdc.ibm.com/Framework/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:import schemaLocation="../../DomainModels/Common.xsd" namespace="http://ibo.integration.ephs.pdc.ibm.com/Common/" />
+  <xsd:import schemaLocation="../../DomainModels/Security.xsd" namespace="http://ibo.integration.ephs.pdc.ibm.com/Security/" />
+  <xsd:annotation>
+    <xsd:documentation>Integration framework data model.
+		</xsd:documentation>
+  </xsd:annotation>
+  <xsd:element name="user" type="sns:UserIDName">
+    <xsd:annotation>
+      <xsd:documentation>The user identifier name of the integration message.
+			</xsd:documentation>
+    </xsd:annotation>
+  </xsd:element>
+  <xsd:element name="role" type="sns:OrganizationUserRoleID">
+    <xsd:annotation>
+      <xsd:documentation>The organization user role system unique identifier.</xsd:documentation>
+    </xsd:annotation>
+  </xsd:element>
+  <xsd:element name="SystemFault" type="xsd:string" />
+  <xsd:complexType name="QueryRequest">
+    <xsd:annotation>
+      <xsd:documentation>
+				Request data that is common to all web service query requests.
+			</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="maximumResponses" type="xsd:long">
+        <xsd:annotation>
+          <xsd:documentation>
+						The maximum number of results of the query to be returned in the response.
+					</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="QueryResponse">
+    <xsd:annotation>
+      <xsd:documentation>
+				Response data that is common to all query response web service messages.
+			</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="CommonWebServiceResponse">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="numberOfResultsNotReturned" type="xsd:long">
+            <xsd:annotation>
+              <xsd:documentation>The number of results not returned because the request maximum responses was specified.</xsd:documentation>
+            </xsd:annotation>
+          </xsd:element>
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="CommonWebServiceResponse">
+    <xsd:annotation>
+      <xsd:documentation>
+				Response data that is common to all response web service messages.
+			</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="success" type="xsd:boolean">
+        <xsd:annotation>
+          <xsd:documentation>
+						Returns true if all processing was successful, returns false if at least 1 error message was encountered while processing the request.
+					</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" maxOccurs="1" name="messages" type="cns:Messages">
+        <xsd:annotation>
+          <xsd:documentation>The messages if any found during processing. Will not be returned if no messages to be returned.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="CommonEntityWebServiceResponse">
+    <xsd:annotation>
+      <xsd:documentation>
+				Response data that is common to all response web service messages.
+			</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="status" type="cns:ProcessingStatus">
+        <xsd:annotation>
+          <xsd:documentation>
+						Was the processing of the entity successful, failed or not performed.
+					</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+      <xsd:element minOccurs="0" maxOccurs="1" name="messages" type="cns:Messages">
+        <xsd:annotation>
+          <xsd:documentation>The messages if any found during processing. Will not be returned if no messages to be returned.</xsd:documentation>
+        </xsd:annotation>
+      </xsd:element>
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>

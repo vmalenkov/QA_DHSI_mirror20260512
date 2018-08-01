@@ -1,0 +1,227 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{4DDCA76C-0287-462B-B019-43A52BC9D1A7}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>PanoramaPlagins</RootNamespace>
+    <AssemblyName>PanoramaPlagins</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="HtmlAgilityPack">
+      <HintPath>lib\HtmlAgilityPack.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.SharpZipLib, Version=0.86.0.518, Culture=neutral, PublicKeyToken=1b03e6acf1164f73, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>lib\ICSharpCode.SharpZipLib.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.2.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\lib\itextsharp.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp.pdfa, Version=5.5.2.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\lib\itextsharp.pdfa.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp.xtra, Version=5.5.2.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\lib\itextsharp.xtra.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </Reference>
+    <Reference Include="Microsoft.VisualStudio.QualityTools.LoadTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL" />
+    <Reference Include="Newtonsoft.Json, Version=4.5.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>lib\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Common\JsonUtil.cs" />
+    <Compile Include="Common\PerfUtil.cs" />
+    <Compile Include="Common\SendWaitRequest.cs" />
+    <Compile Include="Common\TockenDialog.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Common\TockenDialog.Designer.cs">
+      <DependentUpon>TockenDialog.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Common\DataProcessor.cs" />
+    <Compile Include="LT\ContextParametersLoadTestPlugin.cs" />
+    <Compile Include="LT\LTLogInfo.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+    <Compile Include="RQ\ClientSchoolsCount.cs" />
+    <Compile Include="RQ\ClientSchoolsExtract.cs" />
+    <Compile Include="RQ\CustomPropertyExtract.cs" />
+    <Compile Include="RQ\CopyContextParameter.cs" />
+    <Compile Include="RQ\ExtractHeader.cs" />
+    <Compile Include="RQ\FormatContextParameter.cs" />
+    <Compile Include="RQ\AddDynamicFormPostParam.cs" />
+    <Compile Include="RQ\FormatRequest.cs" />
+    <Compile Include="RQ\GenerateClientUploadFile.cs" />
+    <Compile Include="RQ\ClearContextParameters.cs" />
+    <Compile Include="RQ\GetLoopCount.cs" />
+    <Compile Include="RQ\GetOrgValue.cs" />
+    <Compile Include="RQ\GetRoleValue.cs" />
+    <Compile Include="RQ\ReadResponceJSON.cs" />
+    <Compile Include="RQ\ReadResponceByXPathMap.cs" />
+    <Compile Include="RQ\ResolveSecurityQuestion.cs" />
+    <Compile Include="RQ\RqInventoryProvider.cs" />
+    <Compile Include="RQ\RQWriteLog_EventID.cs" />
+    <Compile Include="RQ\RQWriteLog.cs" />
+    <Compile Include="RQ\RRComTemplateBasePlugin.cs" />
+    <Compile Include="RQ\ValidateEncounterID.cs" />
+    <Compile Include="RQ\ValidateResponce.cs" />
+    <Compile Include="RQ\ReadResponce.cs" />
+    <Compile Include="RQ\RqGetTimeStamp.cs" />
+    <Compile Include="RQ\GetTockenUI.cs" />
+    <Compile Include="WT\DisableParseDependentRequests.cs" />
+    <Compile Include="WT\AddCookie.cs" />
+    <Compile Include="WT\WTFormatContextParameter.cs" />
+    <Compile Include="WT\WTLogInfo.cs" />
+    <Compile Include="WT\WTUpdateCSV.cs" />
+    <Compile Include="WT\WTLogContext.cs" />
+    <Compile Include="WT\WTGetTimeStamp.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="lib\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Common\TockenDialog.resx">
+      <DependentUpon>TockenDialog.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <None Include="Web References\InventoryProvider\Address.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\AlternateIdentifier.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\Comment.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\Common.wsdl" />
+    <None Include="Web References\InventoryProvider\Common.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\Communication.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\EmergencyContact.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\Framework.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\Inventory.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\InventoryProvider.wsdl" />
+    <None Include="Web References\InventoryProvider\InventoryProviderImport.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\Location.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\Organization.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\Reference.map">
+      <Generator>MSDiscoCodeGenerator</Generator>
+    </None>
+    <None Include="Web References\InventoryProvider\Security.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\TerminologyServices.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\ws-addr.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\ws-i18n.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Web References\InventoryProvider\ws-i18np.xsd">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferences Include="Web References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/WebServices/Inventory/InventoryProvider.wsdl">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\InventoryProvider\</RelPath>
+      <UpdateFromURL>http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider/WEB-INF/wsdl/WebServices/Inventory/InventoryProvider.wsdl</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>PanoramaPlagins_InventoryProvider_InventoryProvider</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="itextsharp.dll" />
+    <Content Include="itextsharp.pdfa.dll" />
+    <Content Include="itextsharp.xtra.dll" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

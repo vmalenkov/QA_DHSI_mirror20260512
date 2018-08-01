@@ -1,0 +1,257 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebTest Name="LoadClinicMC" Id="4956c00e-b22f-4c3c-b67a-39240984038a" Owner="" Priority="2147483647" Enabled="True" CssProjectStructure="" CssIteration="" Timeout="0" WorkItemIds="" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" Description="" CredentialUserName="" CredentialPassword="" PreAuthenticate="True" Proxy="default" StopOnError="True" RecordedResultFile="" ResultsLocale="">
+  <Items>
+    <Request Method="GET" Guid="6bf972d0-1e9e-499e-8f35-147e9551d2d1" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/dc-mfp/adapters/HealthCheck/healthCheck/getStatus" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Host" Value="panmfp.panorama.dev.ehealthontario.ca:19044" />
+        <Header Name="Accept-Language" Value="en-US;q=1" />
+        <Header Name="User-Agent" Value="DC/1 (iPad; iOS 9.2; Scale/1.00)" />
+        <Header Name="Accept" Value="*/*" />
+        <Header Name="JWT" Value="Bearer eyJhbGciOiJIUzUxMiIsInZlciI6IjEuMC4wIiwidHlwIjoiSldUIn0.eyJleHAiOjE0ODcxOTUxMjMwNjUsInN1YiI6Ikplbm55LldhbmdAb25laWQub24uY2EiLCJpc3MiOiJQSERQOlRva2VuIiwiYXVkIjoiUEhEUDptSU1NUyIsImp0aSI6ImVkZjdlYjU2LTM3NTEtNDI4ZC1iOWQ4LTNkZjYxOGM2NWFlNSIsImlhdCI6MTQ1NTY1OTEyMzA2NX0.vu0HnCEciMRKKDvAp29nhPpPMdj7BDpwace9WkpkLS6ugdtjx3GbGZbsGrWDtZ9jMEnVmTl85F092ZolVPvwMQ" />
+        <Header Name="Connection" Value="keep-alive" />
+        <Header Name="x-wl-analytics-tracking-id" Value="276B4096-9E5F-4AEC-913F-D5E4C0D5B08D" />
+        <Header Name="Authorization" Value="{{AuthorizationToken}}" />
+        <Header Name="Accept-Encoding" Value="gzip, deflate" />
+        <Header Name="Cookie" Value="WL_PERSISTENT_COOKIE=44a48e4b-e71d-47e0-9efc-b4136a54093e; JSESSIONID=0000bfXfQExVzBfl0hg_zFJjxl-:19qp6f70h" />
+      </Headers>
+    </Request>
+    <Condition UniqueStringId="80a88091-af30-4af1-b3d4-0de7469035b6">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.LastResponseCodeRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Last Response Code" Description="Check the HTTP status code of the previous response.">
+        <RuleParameters>
+          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+          <RuleParameter Name="ResponseCode" Value="200 - Ok" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <Request Method="POST" Guid="6bf972d0-1e9e-499e-8f35-147e9551d2d1" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/dc-mfp/adapters/Clinic/clinics/getClinics?period=14d" ThinkTime="3" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="GetClinicsList" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Host" Value="panmfp.panorama.dev.ehealthontario.ca:19044" />
+              <Header Name="Accept-Language" Value="en-US;q=1" />
+              <Header Name="User-Agent" Value="DC/1 (iPad; iOS 9.2; Scale/1.00)" />
+              <Header Name="Accept" Value="*/*" />
+              <Header Name="Content-Type" Value="application/x-www-form-urlencoded" />
+              <Header Name="JWT" Value="Bearer eyJhbGciOiJIUzUxMiIsInZlciI6IjEuMC4wIiwidHlwIjoiSldUIn0.eyJleHAiOjE0ODcxOTUxMjMwNjUsInN1YiI6Ikplbm55LldhbmdAb25laWQub24uY2EiLCJpc3MiOiJQSERQOlRva2VuIiwiYXVkIjoiUEhEUDptSU1NUyIsImp0aSI6ImVkZjdlYjU2LTM3NTEtNDI4ZC1iOWQ4LTNkZjYxOGM2NWFlNSIsImlhdCI6MTQ1NTY1OTEyMzA2NX0.vu0HnCEciMRKKDvAp29nhPpPMdj7BDpwace9WkpkLS6ugdtjx3GbGZbsGrWDtZ9jMEnVmTl85F092ZolVPvwMQ" />
+              <Header Name="Connection" Value="keep-alive" />
+              <Header Name="x-wl-analytics-tracking-id" Value="ADCA05A9-BD42-427D-876D-D5DF35691E79" />
+              <Header Name="Authorization" Value="{{AuthorizationToken}}" />
+              <Header Name="Accept-Encoding" Value="gzip, deflate" />
+              <Header Name="Cookie" Value="WL_PERSISTENT_COOKIE=44a48e4b-e71d-47e0-9efc-b4136a54093e; JSESSIONID=0000bfXfQExVzBfl0hg_zFJjxl-:19qp6f70h" />
+            </Headers>
+            <RequestPlugins>
+              <RequestPlugin Classname="PanoramaPlagins.RQ.ReadResponceJSON, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="ReadResponceJSON" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="REGEX" Value="" />
+                  <RuleParameter Name="CONTEXT_PARAM" Value="PHDP_LoadClinic.PHDP#csv.ClinicID" />
+                  <RuleParameter Name="JPath" Value="Clinic/identifier|Identifier/value" />
+                  <RuleParameter Name="ValueIndex" Value="!RANDOM!" />
+                  <RuleParameter Name="CONTEXT_PARAM_TOKENCOUNT" Value="TokenCount" />
+                </RuleParameters>
+              </RequestPlugin>
+            </RequestPlugins>
+            <StringHttpBody ContentType="application/json" InsertByteOrderMark="False">WwANAAoAWwAiADEAMAAwACIALAAgACIATwByAGcAYQBuAGkAegBhAHQAaQBvAG4ALwBpAGQAZQBuAHQAaQBmAGkAZQByACIALAAgAFsAIgAxADAAMQAiAF0AXQAsAA0ACgBbACIAMQAwADEAIgAsACAAIgBJAGQAZQBuAHQAaQBmAGkAZQByACIALAAgAHsAIgB2AGEAbAB1AGUAIgA6ACIAewB7AFAASABEAFAAXwBMAG8AYQBkAEMAbABpAG4AaQBjAC4AUABIAEQAUAAjAGMAcwB2AC4ATwBSAEcASQBEAH0AfQAiACwAIgBzAHkAcwB0AGUAbQAiADoAIgBQAGEAbgBvAHIAYQBtAGEAIgB9ACwAIAB7ACIAdABpAG0AZQBzAHQAYQBtAHAAIgA6ACAAIgAyADAAMQA0AC0AMAA3AC0AMwAxACAAMQAwADoAMgAxACIAfQAgAF0ADQAKAF0A</StringHttpBody>
+          </Request>
+          <Request Method="GET" Guid="6bf972d0-1e9e-499e-8f35-147e9551d2d1" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/dc-mfp/adapters/HealthCheck/healthCheck/getStatus" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Host" Value="panmfp.panorama.dev.ehealthontario.ca:19044" />
+              <Header Name="Accept-Language" Value="en-US;q=1" />
+              <Header Name="User-Agent" Value="DC/1 (iPad; iOS 9.2; Scale/1.00)" />
+              <Header Name="Accept" Value="*/*" />
+              <Header Name="JWT" Value="Bearer eyJhbGciOiJIUzUxMiIsInZlciI6IjEuMC4wIiwidHlwIjoiSldUIn0.eyJleHAiOjE0ODcxOTUxMjMwNjUsInN1YiI6Ikplbm55LldhbmdAb25laWQub24uY2EiLCJpc3MiOiJQSERQOlRva2VuIiwiYXVkIjoiUEhEUDptSU1NUyIsImp0aSI6ImVkZjdlYjU2LTM3NTEtNDI4ZC1iOWQ4LTNkZjYxOGM2NWFlNSIsImlhdCI6MTQ1NTY1OTEyMzA2NX0.vu0HnCEciMRKKDvAp29nhPpPMdj7BDpwace9WkpkLS6ugdtjx3GbGZbsGrWDtZ9jMEnVmTl85F092ZolVPvwMQ" />
+              <Header Name="Connection" Value="keep-alive" />
+              <Header Name="x-wl-analytics-tracking-id" Value="08FAEA5C-32EE-4CD1-A67E-001B242CF366" />
+              <Header Name="Authorization" Value="{{AuthorizationToken}}" />
+              <Header Name="Accept-Encoding" Value="gzip, deflate" />
+              <Header Name="Cookie" Value="WL_PERSISTENT_COOKIE=44a48e4b-e71d-47e0-9efc-b4136a54093e; JSESSIONID=0000bfXfQExVzBfl0hg_zFJjxl-:19qp6f70h" />
+            </Headers>
+          </Request>
+          <Condition UniqueStringId="3fae7a4c-77d3-4f76-805a-d0402f729f33">
+            <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.LastResponseCodeRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Last Response Code" Description="Check the HTTP status code of the previous response.">
+              <RuleParameters>
+                <RuleParameter Name="ComparisonOperator" Value="Equals" />
+                <RuleParameter Name="ResponseCode" Value="200 - Ok" />
+              </RuleParameters>
+            </ConditionalRule>
+            <Then>
+              <Items>
+                <TransactionTimer Name="trLoadClinicDetails">
+                  <Items>
+                    <Request Method="POST" Guid="6bf972d0-1e9e-499e-8f35-147e9551d2d1" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/dc-mfp/adapters/Clinic/clinics/getClinicDetails" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="GetClinicDetails" IgnoreHttpStatusCode="False">
+                      <Headers>
+                        <Header Name="Host" Value="panmfp.panorama.dev.ehealthontario.ca:19044" />
+                        <Header Name="Accept-Language" Value="en-US;q=1" />
+                        <Header Name="User-Agent" Value="DC/1 (iPad; iOS 9.2; Scale/1.00)" />
+                        <Header Name="Accept" Value="*/*" />
+                        <Header Name="Content-Type" Value="application/x-www-form-urlencoded" />
+                        <Header Name="JWT" Value="Bearer eyJhbGciOiJIUzUxMiIsInZlciI6IjEuMC4wIiwidHlwIjoiSldUIn0.eyJleHAiOjE0ODcxOTUxMjMwNjUsInN1YiI6Ikplbm55LldhbmdAb25laWQub24uY2EiLCJpc3MiOiJQSERQOlRva2VuIiwiYXVkIjoiUEhEUDptSU1NUyIsImp0aSI6ImVkZjdlYjU2LTM3NTEtNDI4ZC1iOWQ4LTNkZjYxOGM2NWFlNSIsImlhdCI6MTQ1NTY1OTEyMzA2NX0.vu0HnCEciMRKKDvAp29nhPpPMdj7BDpwace9WkpkLS6ugdtjx3GbGZbsGrWDtZ9jMEnVmTl85F092ZolVPvwMQ" />
+                        <Header Name="Connection" Value="keep-alive" />
+                        <Header Name="x-wl-analytics-tracking-id" Value="ADCA05A9-BD42-427D-876D-D5DF35691E79" />
+                        <Header Name="Authorization" Value="{{AuthorizationToken}}" />
+                        <Header Name="Accept-Encoding" Value="gzip, deflate" />
+                        <Header Name="Cookie" Value="WL_PERSISTENT_COOKIE=44a48e4b-e71d-47e0-9efc-b4136a54093e; JSESSIONID=0000bfXfQExVzBfl0hg_zFJjxl-:19qp6f70h" />
+                      </Headers>
+                      <RequestPlugins>
+                        <RequestPlugin Classname="PanoramaPlagins.RQ.ReadResponceJSON, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="ReadResponceJSON" Description="">
+                          <RuleParameters>
+                            <RuleParameter Name="REGEX" Value="" />
+                            <RuleParameter Name="CONTEXT_PARAM" Value="PatientID" />
+                            <RuleParameter Name="JPath" Value="Patient/identifier|Identifier/value" />
+                            <RuleParameter Name="ValueIndex" Value="!ALL!" />
+                            <RuleParameter Name="CONTEXT_PARAM_TOKENCOUNT" Value="TokenCount" />
+                          </RuleParameters>
+                        </RequestPlugin>
+                      </RequestPlugins>
+                      <StringHttpBody ContentType="application/json" InsertByteOrderMark="False">WwANAAoAWwAiADEAMAAwACIALAAgACIAQwBsAGkAbgBpAGMALwBpAGQAZQBuAHQAaQBmAGkAZQByACIALAAgAFsAIgAxADAAMQAiAF0AXQAsAA0ACgBbACIAMQAwADEAIgAsACAAIgBJAGQAZQBuAHQAaQBmAGkAZQByACIALAAgAHsAIgB2AGEAbAB1AGUAIgA6ACIAewB7AFAASABEAFAAXwBMAG8AYQBkAEMAbABpAG4AaQBjAC4AUABIAEQAUAAjAGMAcwB2AC4AQwBsAGkAbgBpAGMASQBEAH0AfQAiACwAIgBzAHkAcwB0AGUAbQAiADoAIgBQAGEAbgBvAHIAYQBtAGEAIgB9AF0ADQAKAF0A</StringHttpBody>
+                    </Request>
+                    <Condition UniqueStringId="255f12b2-27e3-4f49-8ccb-1cba072386c4">
+                      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+                        <RuleParameters>
+                          <RuleParameter Name="ContextParameterName" Value="GetPatientProfile" />
+                          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+                          <RuleParameter Name="Value" Value="yes" />
+                          <RuleParameter Name="IgnoreCase" Value="True" />
+                          <RuleParameter Name="UseRegularExpression" Value="False" />
+                        </RuleParameters>
+                      </ConditionalRule>
+                      <Then>
+                        <Items>
+                          <Condition UniqueStringId="b77f6118-bab0-4d0a-9052-2e1bb009326d">
+                            <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.NumericalComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Number Comparison" Description="The condition is met when the value of the context parameter satisfies the comparison with the provided value.">
+                              <RuleParameters>
+                                <RuleParameter Name="ContextParameterName" Value="TokenCount" />
+                                <RuleParameter Name="ComparisonOperator" Value="&gt;" />
+                                <RuleParameter Name="Value" Value="0" />
+                              </RuleParameters>
+                            </ConditionalRule>
+                            <Then>
+                              <Items>
+                                <Loop UniqueStringId="5be7613c-eb36-4f8b-a67b-961cb74f50ca">
+                                  <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter." MaxIterations="-1" AdvanceDataCursors="False">
+                                    <RuleParameters>
+                                      <RuleParameter Name="ContextParameterName" Value="TokenCount" />
+                                      <RuleParameter Name="ComparisonOperator" Value="Not Equals" />
+                                      <RuleParameter Name="Value" Value="0" />
+                                      <RuleParameter Name="IgnoreCase" Value="True" />
+                                      <RuleParameter Name="UseRegularExpression" Value="False" />
+                                    </RuleParameters>
+                                  </ConditionalRule>
+                                  <Items>
+                                    <Condition UniqueStringId="9bafaa6a-6276-4003-9b2c-ded5b080a290">
+                                      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.LastResponseCodeRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Last Response Code" Description="Check the HTTP status code of the previous response.">
+                                        <RuleParameters>
+                                          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+                                          <RuleParameter Name="ResponseCode" Value="200 - Ok" />
+                                        </RuleParameters>
+                                      </ConditionalRule>
+                                      <Then>
+                                        <Items>
+                                          <Request Method="GET" Guid="defd7fbe-ccab-41f1-99a3-8a73bc9069e5" Version="1.1" Url="http://localhost/" ThinkTime="0" Timeout="300" ParseDependentRequests="False" FollowRedirects="False" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="404" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+                                            <RequestPlugins>
+                                              <RequestPlugin Classname="Microsoft.VisualStudio.WebTesting.PowerTools.SharePoint.MTSL.General.SPLTPT_MTSL_SetContextParameterValue, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Set Context Parameter Value" Description="Allows you to set a context parameter value for this request.">
+                                                <RuleParameters>
+                                                  <RuleParameter Name="Enabled" Value="True" />
+                                                  <RuleParameter Name="sContextParameterName" Value="PatientParam" />
+                                                  <RuleParameter Name="sContextParameterValue" Value="PatientID{{TokenCount}}" />
+                                                  <RuleParameter Name="bDoReplace" Value="False" />
+                                                  <RuleParameter Name="sReplaceFindPattern" Value="" />
+                                                  <RuleParameter Name="sReplaceWith" Value="" />
+                                                  <RuleParameter Name="bUseRegEx" Value="False" />
+                                                  <RuleParameter Name="bApplyBeforeRequest" Value="True" />
+                                                  <RuleParameter Name="bHTMLEncode" Value="False" />
+                                                  <RuleParameter Name="bHTMLDecode" Value="False" />
+                                                  <RuleParameter Name="bURLEncode" Value="False" />
+                                                  <RuleParameter Name="bURLDecode" Value="False" />
+                                                  <RuleParameter Name="bBase64Encode" Value="False" />
+                                                  <RuleParameter Name="bBase64Decode" Value="False" />
+                                                  <RuleParameter Name="bRemoveUnicodeEscapeSequences" Value="False" />
+                                                </RuleParameters>
+                                              </RequestPlugin>
+                                              <RequestPlugin Classname="PanoramaPlagins.RQ.CopyContextParameter, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="CopyContextParameter" Description="">
+                                                <RuleParameters>
+                                                  <RuleParameter Name="BEFORE" Value="False" />
+                                                  <RuleParameter Name="AFTER" Value="True" />
+                                                  <RuleParameter Name="ContextParamFrom" Value="PatientParam" />
+                                                  <RuleParameter Name="ContextParamTo" Value="PHDP_LoadClinic.PHDP#csv.PatientID" />
+                                                </RuleParameters>
+                                              </RequestPlugin>
+                                            </RequestPlugins>
+                                          </Request>
+                                          <Request Method="POST" Guid="6bf972d0-1e9e-499e-8f35-147e9551d2d1" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/dc-mfp/adapters/Patient/patients/getPatient" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="GetPatientProfile" IgnoreHttpStatusCode="False">
+                                            <Headers>
+                                              <Header Name="Host" Value="panmfp.panorama.dev.ehealthontario.ca:19044" />
+                                              <Header Name="Accept-Language" Value="en-US;q=1" />
+                                              <Header Name="User-Agent" Value="DC/1 (iPad; iOS 9.2; Scale/1.00)" />
+                                              <Header Name="Accept" Value="*/*" />
+                                              <Header Name="Content-Type" Value="application/x-www-form-urlencoded" />
+                                              <Header Name="JWT" Value="Bearer eyJhbGciOiJIUzUxMiIsInZlciI6IjEuMC4wIiwidHlwIjoiSldUIn0.eyJleHAiOjE0ODcxOTUxMjMwNjUsInN1YiI6Ikplbm55LldhbmdAb25laWQub24uY2EiLCJpc3MiOiJQSERQOlRva2VuIiwiYXVkIjoiUEhEUDptSU1NUyIsImp0aSI6ImVkZjdlYjU2LTM3NTEtNDI4ZC1iOWQ4LTNkZjYxOGM2NWFlNSIsImlhdCI6MTQ1NTY1OTEyMzA2NX0.vu0HnCEciMRKKDvAp29nhPpPMdj7BDpwace9WkpkLS6ugdtjx3GbGZbsGrWDtZ9jMEnVmTl85F092ZolVPvwMQ" />
+                                              <Header Name="Connection" Value="keep-alive" />
+                                              <Header Name="x-wl-analytics-tracking-id" Value="ADCA05A9-BD42-427D-876D-D5DF35691E79" />
+                                              <Header Name="Authorization" Value="{{AuthorizationToken}}" />
+                                              <Header Name="Accept-Encoding" Value="gzip, deflate" />
+                                              <Header Name="Cookie" Value="WL_PERSISTENT_COOKIE=44a48e4b-e71d-47e0-9efc-b4136a54093e; JSESSIONID=0000bfXfQExVzBfl0hg_zFJjxl-:19qp6f70h" />
+                                            </Headers>
+                                            <RequestPlugins>
+                                              <RequestPlugin Classname="PanoramaPlagins.RQ.CopyContextParameter, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="CopyContextParameter" Description="">
+                                                <RuleParameters>
+                                                  <RuleParameter Name="BEFORE" Value="True" />
+                                                  <RuleParameter Name="AFTER" Value="False" />
+                                                  <RuleParameter Name="ContextParamFrom" Value="PatientParam" />
+                                                  <RuleParameter Name="ContextParamTo" Value="PHDP_LoadClinic.PHDP#csv.PatientID" />
+                                                </RuleParameters>
+                                              </RequestPlugin>
+                                              <RequestPlugin Classname="PanoramaPlagins.RQ.FormatContextParameter, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatContextParameter" Description="">
+                                                <RuleParameters>
+                                                  <RuleParameter Name="BEFORE" Value="False" />
+                                                  <RuleParameter Name="AFTER" Value="True" />
+                                                  <RuleParameter Name="Name" Value="TokenCount" />
+                                                  <RuleParameter Name="Type" Value="NUMBER" />
+                                                  <RuleParameter Name="Format" Value="-1" />
+                                                </RuleParameters>
+                                              </RequestPlugin>
+                                            </RequestPlugins>
+                                            <StringHttpBody ContentType="application/json" InsertByteOrderMark="False">WwANAAoAWwAiADEAMAAwACIALAAiAEMAbABpAG4AaQBjAC8AaQBkAGUAbgB0AGkAZgBpAGUAcgAiACwAWwAiACMAMQAxADAAIgBdAF0ALAANAAoAWwAiADEAMQAwACIALAAiAEkAZABlAG4AdABpAGYAaQBlAHIALwBzAHkAcwB0AGUAbQAiACwAIgB1AHIAbgA6AG8AaQBkADoAMgAuADEANgAuADgANAAwAC4AMQAuADEAMQAzADgAOAAzAC4AMwAuADEAMgAyAC4AMQAuADEALgA1ACIAXQAsAA0ACgBbACIAMQAxADAAIgAsACIASQBkAGUAbgB0AGkAZgBpAGUAcgAvAHUAcwBlACIALAAiAE8AZgBmAGkAYwBpAGEAbAAiAF0ALAANAAoAWwAiADEAMQAwACIALAAiAEkAZABlAG4AdABpAGYAaQBlAHIALwB2AGEAbAB1AGUAIgAsACIAewB7AFAASABEAFAAXwBMAG8AYQBkAEMAbABpAG4AaQBjAC4AUABIAEQAUAAjAGMAcwB2AC4AQwBsAGkAbgBpAGMASQBEAH0AfQAiAF0ALAANAAoAWwAiADMAMgAwACIALAAiAFAAYQB0AGkAZQBuAHQALwBpAGQAZQBuAHQAaQBmAGkAZQByACIALABbACIAIwAzADMAMAAiAF0AXQAsAA0ACgBbACIAMwAzADAAIgAsACIASQBkAGUAbgB0AGkAZgBpAGUAcgAvAHMAeQBzAHQAZQBtACIALAAiAHUAcgBuADoAbwBpAGQAOgAyAC4AMQA2AC4AOAA0ADAALgAxAC4AMQAxADMAOAA4ADMALgAzAC4AMQAyADIALgAxAC4AMQAuADUAIgBdACwADQAKAFsAIgAzADMAMAAiACwAIgBJAGQAZQBuAHQAaQBmAGkAZQByAC8AdQBzAGUAIgAsACIATwBmAGYAaQBjAGkAYQBsACIAXQAsAA0ACgBbACIAMwAzADAAIgAsACIASQBkAGUAbgB0AGkAZgBpAGUAcgAvAHYAYQBsAHUAZQAiACwAIgB7AHsAUABIAEQAUABfAEwAbwBhAGQAQwBsAGkAbgBpAGMALgBQAEgARABQACMAYwBzAHYALgBQAGEAdABpAGUAbgB0AEkARAB9AH0AIgBdAA0ACgBdAA==</StringHttpBody>
+                                          </Request>
+                                        </Items>
+                                      </Then>
+                                      <Else />
+                                    </Condition>
+                                  </Items>
+                                </Loop>
+                              </Items>
+                            </Then>
+                            <Else />
+                          </Condition>
+                        </Items>
+                      </Then>
+                      <Else />
+                    </Condition>
+                  </Items>
+                </TransactionTimer>
+              </Items>
+            </Then>
+            <Else />
+          </Condition>
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+  </Items>
+  <DataSources>
+    <DataSource Name="PHDP_LoadClinic" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\Data\PHDP.csv">
+      <Tables>
+        <DataSourceTable Name="PHDP#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+    <DataSource Name="ENV" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\Data\ENV.csv">
+      <Tables>
+        <DataSourceTable Name="ENV#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+  </DataSources>
+  <ContextParameters>
+    <ContextParameter Name="TokenCount" Value="" />
+    <ContextParameter Name="PatientParam" Value="PatientID" />
+    <ContextParameter Name="AuthorizationToken" Value="Bearer eyJhbGciOiJSUzI1NiIsImpwayI6eyJhbGciOiJSU0EiLCJleHAiOiJBUUFCIiwibW9kIjoiQU1GTHJpWFltLWJhQ3FmalY2MjlvNVV1bGdSdi1rVTV1YWtPeVZBVW9URjhWbWxUR2Y3Wm52VWFFLW5Oam9NUHdyOFoxZWRMcnR5VFBSRzFiNGpRVnozeTF4R0RsYzlDUDBmTWoxd1pkWkFHYlpJUHZJVll6WjJ4dHMydEpYRDZJbmx2ZFNseDJlSlc3Q2V6OUpiU3ZpZG1wU1VROU12OW5aVTZXd211aXd6aFJvaTcwYjYySUgyclQ3dGRDTW9rMHhzNllNT0w4SmJITEVvRTRURzUzNTdHNUJiVVhYQ0NVUWVxMjV1UDRBeWFtSGE0Y29Vc1dpRG9wSmVVTFM5YUxOdmgxR2lYc1VGY1gteVdwT3o5a0V4V1hyb1dVb3dfMW1IOVFsZl9Wbk93bFVXM0dPWXFjY1JyMm5GVC10Qlh0VHJWSXIwUWcxN002ME1BeFVlNS12RSJ9fQ.eyJleHAiOjE0NTY0MzUyOTIsImltZi5zY29wZSI6eyJ3bF9kaXJlY3RVcGRhdGVSZWFsbSI6eyJtYW5kYXRvcnkiOnRydWV9LCJ3bF9yZW1vdGVEaXNhYmxlUmVhbG0iOnsibWFuZGF0b3J5Ijp0cnVlfSwid2xfYW50aVhTUkZSZWFsbSI6eyJtYW5kYXRvcnkiOnRydWV9LCJ3bF9kZXZpY2VOb1Byb3Zpc2lvbmluZ1JlYWxtIjp7Im1hbmRhdG9yeSI6dHJ1ZX0sIndsX2Fub255bW91c1VzZXJSZWFsbSI6eyJtYW5kYXRvcnkiOnRydWV9fSwiaXNzIjoiaHR0cDpcL1wvMTAuNjkuMTEuMjIzOjkwODBcL2RjLW1mcFwvYXV0aG9yaXphdGlvblwvIiwicHJuIjoiMTMwMzRkNzM3Y2RkOTQwZWM1M2U4NmZiMGRiNmJlNDkyNTU2MDEwYyJ9.Rfo2Jnhh3U8WIoW5cKZfSAYe31xVj6mbBLiEjoh3q7ZFlDWD28Bj8hUvZY5UvfIc79zFwHgMABpd0FAGy9knXgTXHseUo2c4OnvO3aBo9umqoLfLQgDJ8EHK5K4XdnHIdORPlrE5ki5aNlN9Z8uCgs7KF7O7XnwrI4FrUI4IoUQSdl0HutL6yGXCfY9tvUi9T84iM992oCuaQjvFv1Mt_i7h9e0pGQyIOgZz7tv6gthzVP6htRcFTs7vawhTB2_34TA5pKJAyC8vG0NmOqiwmi0HYKSz7s4boJpmGJXnpIFG2ZpOOGz4GvEV-_CYrbtcyzvSEVU0oz8foAOGY6HMcw eyJhbGciOiJSUzI1NiIsImpwayI6eyJhbGciOiJSU0EiLCJleHAiOiJBUUFCIiwibW9kIjoiQU1GTHJpWFltLWJhQ3FmalY2MjlvNVV1bGdSdi1rVTV1YWtPeVZBVW9URjhWbWxUR2Y3Wm52VWFFLW5Oam9NUHdyOFoxZWRMcnR5VFBSRzFiNGpRVnozeTF4R0RsYzlDUDBmTWoxd1pkWkFHYlpJUHZJVll6WjJ4dHMydEpYRDZJbmx2ZFNseDJlSlc3Q2V6OUpiU3ZpZG1wU1VROU12OW5aVTZXd211aXd6aFJvaTcwYjYySUgyclQ3dGRDTW9rMHhzNllNT0w4SmJITEVvRTRURzUzNTdHNUJiVVhYQ0NVUWVxMjV1UDRBeWFtSGE0Y29Vc1dpRG9wSmVVTFM5YUxOdmgxR2lYc1VGY1gteVdwT3o5a0V4V1hyb1dVb3dfMW1IOVFsZl9Wbk93bFVXM0dPWXFjY1JyMm5GVC10Qlh0VHJWSXIwUWcxN002ME1BeFVlNS12RSJ9fQ.eyJleHAiOjE0NTY0MzUyOTIsInN1YiI6Ijo6MTMwMzRkNzM3Y2RkOTQwZWM1M2U4NmZiMGRiNmJlNDkyNTU2MDEwYyIsImltZi5hcHBsaWNhdGlvbiI6eyJpZCI6ImNvbS5kYyIsImVudmlyb25tZW50IjoiaU9TbmF0aXZlIiwidmVyc2lvbiI6IjEuMCJ9LCJpc3MiOiJodHRwOlwvXC8xMC42OS4xMS4yMjM6OTA4MFwvZGMtbWZwXC9hdXRob3JpemF0aW9uXC8iLCJpYXQiOjE0NTY0MzE2OTIsImltZi5kZXZpY2UiOnsiaWQiOiIwREY2OUQ4Ni1CRTIzLTQ0RjktOTQ3MS02MjcxRDcwRDAzOUYiLCJwbGF0Zm9ybSI6ImlPUyIsIm1vZGVsIjoiaVBhZCIsIm9zVmVyc2lvbiI6IjkuMiJ9fQ.uMD8CqIkjbKJkdYbA7hxeNbNHXayMX3uJ-Z8Bw90JPo0njmpMjGL8X4nfdopfxx0YPV958IG8VWhWnhHJ1TmJYOtc3Zzq89FsB__BV7kJFxOgtarw05VUh6XS9YQZizevxdfAeKpYHRam8w75vfg_qp3Jh5ix2ZAPEG03DI-3SunNKINXCLbZnTld1JUfrcSPA8ooQt8girKZY3kDG3MRwn50zwnH0s_sD4DUkkfTlWxPGlsFu6GB9xDkc6tm_YEtjpSxENDZvjDe1QzkhLKU0Ta7QcemR-tRsd_LKjr7fgsj0MmPGo22Rx1HRLHe-tqCeGM55i2YrOHxw0gH6Ke2w" />
+    <ContextParameter Name="GetPatientProfile" Value="yes" />
+  </ContextParameters>
+</WebTest>

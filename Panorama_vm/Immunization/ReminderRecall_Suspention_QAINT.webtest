@@ -1,0 +1,1934 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebTest Name="ReminderRecall_Suspention_QAINT" Id="197ad334-c879-48e7-9218-92edd0d1a7c9" Owner="" Priority="2147483647" Enabled="True" CssProjectStructure="" CssIteration="" Timeout="0" WorkItemIds="" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" Description="" CredentialUserName="{{ENV.ENV#csv.USERID}}" CredentialPassword="0HKn+Lh2rFjzm9X54RUIwx6XQKn99XCK" PreAuthenticate="True" Proxy="default" StopOnError="False" RecordedResultFile="ReminderRecall_Suspention_QAINT.0e1ce83c-eff1-42d1-b82a-fdc7eaa7a065.rec.webtestresult" ResultsLocale="">
+  <Items>
+    <Condition UniqueStringId="45e0da2a-9a3d-49d2-a349-283b2257cd3d">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="Login_RR_Suspention" />
+          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+          <RuleParameter Name="Value" Value="true" />
+          <RuleParameter Name="IgnoreCase" Value="True" />
+          <RuleParameter Name="UseRegularExpression" Value="False" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <IncludedWebTest Name="LoginImm_QA_Generic" Path="..\login\loginimm_qa_generic.webtest" Id="21b81d2a-366e-4f91-ab36-8f87bf1e9892" IsCodedWebTest="False" InheritWebTestSettings="False" />
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+    <IncludedWebTest Name="ReminderRecall_Query_Search" Path="reminderrecall_query_search.webtest" Id="46e0de2f-ef57-49bc-acd8-cde28c6262ac" IsCodedWebTest="False" InheritWebTestSettings="True" />
+    <Comment CommentText="Reminder/Recall Details" />
+    <Request Method="POST" Guid="e801724d-e1e2-45dc-a85b-9e241f28556e" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/Immunization/reminderRecallSearch.do" ThinkTime="0" Timeout="300" ParseDependentRequests="False" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Reminder/Recall Details" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/Immunization/reminderRecallSearch.do" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractRegularExpression, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="CochortNm" DisplayName="Extract Regular Expression" Description="Extract text from the response matching a regular expression and place it into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="RegularExpression" Value="(?&lt;=name=\&quot;cohortName\&quot; value=\&quot;).*(?=\&quot;)" />
+            <RuleParameter Name="IgnoreCase" Value="True" />
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="UseGroups" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam70.allClientsSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="allClientsSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam71.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam72.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="1" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam73.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="2" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam74.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="3" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam75.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="4" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam76.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="5" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam77.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="6" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam78.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="7" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam79.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="8" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam80.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="9" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam81.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="10" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam82.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="11" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam83.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="12" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam84.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="13" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam85.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="14" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam86.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="15" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam87.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="16" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam88.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="17" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam89.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="18" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam90.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="19" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam91.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="20" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam92.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="21" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam93.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="22" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam94.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="23" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam95.clientSelected" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="clientSelected" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="24" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam96.formDirty" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="dth=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; scr" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+      <RequestPlugins>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.FormatRequest, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatRequest" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.ReportingNm" />
+            <RuleParameter Name="Action" Value="append" />
+            <RuleParameter Name="Format" Value="" />
+          </RuleParameters>
+        </RequestPlugin>
+      </RequestPlugins>
+      <FormPostHttpBody>
+        <FormPostParameter Name="ptsFormDirty" Value="null" RecordedValue="null" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="action" Value="RRGenerateClientList" RecordedValue="RRGenerateClientList" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="orgId" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="schoolId" Value="{{$HIDDEN1.schoolId}}" RecordedValue="705" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="anchor" Value="anchorSearchResults" RecordedValue="anchorSearchResults" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="sortAction" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="paginationNavigation" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="expandedQueryId" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="expandedCohortId" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="selectReturnParam" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="savedQuery" Value="0" RecordedValue="0" CorrelationBinding="{{FormPostParam63.savedQuery}}" UrlEncode="True" />
+        <FormPostParameter Name="queryId" Value="{{RRQuery.RemainderRecall#csv.QueryID}}" RecordedValue="107022" CorrelationBinding="{{FormPostParam64.queryId}}" UrlEncode="True" />
+        <FormPostParameter Name="queryName" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="queryTypeFilter" Value="-1" RecordedValue="-1" CorrelationBinding="{{FormPostParam66.queryTypeFilter}}" UrlEncode="True" />
+        <FormPostParameter Name="statusFilter" Value="Y" RecordedValue="Y" CorrelationBinding="{{FormPostParam67.statusFilter}}" UrlEncode="True" />
+        <FormPostParameter Name="agentFilter" Value="-1" RecordedValue="-1" CorrelationBinding="{{FormPostParam68.agentFilter}}" UrlEncode="True" />
+        <FormPostParameter Name="diseaseFilter" Value="-1" RecordedValue="-1" CorrelationBinding="{{FormPostParam69.diseaseFilter}}" UrlEncode="True" />
+        <FormPostParameter Name="dateFromYear" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="dateFromMonth" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="dateFromDay" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="dateFrom" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="dateFromHidden" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="dateToYear" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="dateToMonth" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="dateToDay" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="dateTo" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="dateToHidden" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="ids" Value="{{ids}}" RecordedValue="108502;107022" CorrelationBinding="{{FormPostParam65.ids}}" UrlEncode="True" />
+        <FormPostParameter Name="inactivationDate108502Year" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="inactivationDate108502Month" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="inactivationDate108502Day" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="inactivationDate108502" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="e9631572-5f21-41fb-a433-b3492203a005" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/Immunization/reminderRecallSearch.do" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="{{ENV.ENV#csv.HOST}}/Immunization/reminderRecallSearch.do#client" ReportingName="" IgnoreHttpStatusCode="False">
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <RequestPlugins>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.RqGetTimeStamp, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="RqGetTimeStamp" Description="" />
+        <RequestPlugin Classname="PanoramaPlagins.RQ.FormatContextParameter, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatContextParameter" Description="">
+          <RuleParameters>
+            <RuleParameter Name="BEFORE" Value="False" />
+            <RuleParameter Name="AFTER" Value="True" />
+            <RuleParameter Name="Name" Value="IterationCount" />
+            <RuleParameter Name="Type" Value="number" />
+            <RuleParameter Name="Format" Value="+1" />
+          </RuleParameters>
+        </RequestPlugin>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.FormatContextParameter, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatContextParameter" Description="">
+          <RuleParameters>
+            <RuleParameter Name="BEFORE" Value="False" />
+            <RuleParameter Name="AFTER" Value="True" />
+            <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.SuspensionDate" />
+            <RuleParameter Name="Type" Value="date" />
+            <RuleParameter Name="Format" Value="+CONTEXT=IterationCount" />
+          </RuleParameters>
+        </RequestPlugin>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.FormatContextParameter, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatContextParameter" Description="">
+          <RuleParameters>
+            <RuleParameter Name="BEFORE" Value="False" />
+            <RuleParameter Name="AFTER" Value="True" />
+            <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.SuspensionDate" />
+            <RuleParameter Name="Type" Value="date" />
+            <RuleParameter Name="Format" Value="yyyy/MM/dd" />
+          </RuleParameters>
+        </RequestPlugin>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.AddDynamicFormPostParam, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="AddDynamicFormPostParam" Description="">
+          <RuleParameters>
+            <RuleParameter Name="ParamNM" Value="clientSelected" />
+            <RuleParameter Name="XPATH" Value=".//*[@id='clientListing']/table/tr[3]/td/table/tbody/tr/td/input" />
+            <RuleParameter Name="BEFORE" Value="True" />
+            <RuleParameter Name="AFTER" Value="False" />
+          </RuleParameters>
+        </RequestPlugin>
+      </RequestPlugins>
+    </Request>
+    <Comment CommentText="Reminder/Recall Details - ResultSet Save" />
+    <Request Method="POST" Guid="26837d8b-61ff-4e8e-b79e-47a06b6b04f8" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/Immunization/reminderRecallHandler.do" ThinkTime="1" Timeout="300" ParseDependentRequests="False" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Reminder/Recall Details - ResultSet Save" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/Immunization/reminderRecallSearch.do" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractRegularExpression, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="CohortResultSetId" DisplayName="Extract Regular Expression" Description="Extract text from the response matching a regular expression and place it into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="RegularExpression" Value="(?&lt;=name=&quot;cohortResultSetId&quot; value=&quot;)\d*(?=&quot;)" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="UseGroups" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <RequestPlugins>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.FormatRequest, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatRequest" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.ReportingNm" />
+            <RuleParameter Name="Action" Value="append" />
+            <RuleParameter Name="Format" Value="" />
+          </RuleParameters>
+        </RequestPlugin>
+      </RequestPlugins>
+      <FormPostHttpBody>
+        <FormPostParameter Name="action" Value="ReminderRecallSaveCohortAction" RecordedValue="ReminderRecallSaveCohortAction" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="previewClient" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="output" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="rerun" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="suspended" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="listSize" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="anchor" Value="client" RecordedValue="client" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="cohortId" Value="{{CohortId}}" RecordedValue="112022" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="cohortResultSetId" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="reminderRecallId" Value="{{ReminderRecallId}}" RecordedValue="108502" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="queryId" Value="{{RRQuery.RemainderRecall#csv.QueryID}}" RecordedValue="107022" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="hasConsent" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="showOverride" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="consentMsg" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="allowSuspend" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="totalSelected" Value="75" RecordedValue="75" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="diseaseInd" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="hasRun" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="expandSuspensionHistory" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="allowGenerateLetter" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="formDirty" Value="0" RecordedValue="0" CorrelationBinding="{{FormPostParam96.formDirty}}" UrlEncode="True" />
+        <FormPostParameter Name="fromMassImmsViaRRSearch" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="massImmsEventTitle" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="queryNameUpdated" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="allClientsSelected" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam70.allClientsSelected}}" UrlEncode="True" />
+        <FormPostParameter Name="cohortName" Value="{{CochortNm}}" RecordedValue="20140323130746870" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="resultSetName" Value="{{TIMESTAMP}}" RecordedValue="20140323130746870_rs1" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="clientSelected" Value="{{clientSelected}}" RecordedValue="" CorrelationBinding="" UrlEncode="False" />
+        <FormPostParameter Name="gotoPageText" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="0187be2e-4262-4735-bfeb-c292f3c709d9" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/Immunization/reminderRecallHandler.do" ThinkTime="61" Timeout="300" ParseDependentRequests="False" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="{{ENV.ENV#csv.HOST}}/Immunization/reminderRecallHandler.do#client" ReportingName="" IgnoreHttpStatusCode="False">
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+    </Request>
+    <Request Method="POST" Guid="43edf53e-f179-4ca4-8235-a0ff88dcb300" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/Immunization/reminderRecallHandler.do" ThinkTime="12" Timeout="300" ParseDependentRequests="False" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="SuspensionApplied " IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/Immunization/reminderRecallHandler.do" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam13.suspensionStartDateYear" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="suspensionStartDateYear" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam14.suspensionStartDateMonth" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="suspensionStartDateMonth" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam15.suspensionStartDateDay" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="suspensionStartDateDay" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam16.suspensionEndDateYear" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="suspensionEndDateYear" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam17.suspensionEndDateMonth" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="suspensionEndDateMonth" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam18.suspensionEndDateDay" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="suspensionEndDateDay" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam19.formDirty" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="ing=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cel" />
+            <RuleParameter Name="Index" Value="23" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+      <RequestPlugins>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.FormatContextParameter, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatContextParameter" Description="">
+          <RuleParameters>
+            <RuleParameter Name="BEFORE" Value="False" />
+            <RuleParameter Name="AFTER" Value="True" />
+            <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.SuspensionDate" />
+            <RuleParameter Name="Type" Value="date" />
+            <RuleParameter Name="Format" Value="-CONTEXT=IterationCount" />
+          </RuleParameters>
+        </RequestPlugin>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.FormatContextParameter, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatContextParameter" Description="">
+          <RuleParameters>
+            <RuleParameter Name="BEFORE" Value="False" />
+            <RuleParameter Name="AFTER" Value="True" />
+            <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.SuspensionDate" />
+            <RuleParameter Name="Type" Value="date" />
+            <RuleParameter Name="Format" Value="yyyy/MM/dd" />
+          </RuleParameters>
+        </RequestPlugin>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.FormatRequest, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatRequest" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.ReportingNm" />
+            <RuleParameter Name="Action" Value="append" />
+            <RuleParameter Name="Format" Value="" />
+          </RuleParameters>
+        </RequestPlugin>
+      </RequestPlugins>
+      <FormPostHttpBody>
+        <FormPostParameter Name="action" Value="ReminderRecallApplySuspensionAction" RecordedValue="ReminderRecallApplySuspensionAction" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="previewClient" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="output" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="rerun" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="suspended" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="listSize" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="anchor" Value="client" RecordedValue="client" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="cohortId" Value="{{CohortId}}" RecordedValue="112022" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="cohortResultSetId" Value="{{CohortResultSetId}}" RecordedValue="111032" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="reminderRecallId" Value="{{ReminderRecallId}}" RecordedValue="108502" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="queryId" Value="{{RRQuery.RemainderRecall#csv.QueryID}}" RecordedValue="107022" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="hasConsent" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="showOverride" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="consentMsg" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="allowSuspend" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="totalSelected" Value="{{$HIDDEN1.totalSelected}}" RecordedValue="75" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="diseaseInd" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="hasRun" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="expandSuspensionHistory" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="allowGenerateLetter" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="formDirty" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="fromMassImmsViaRRSearch" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="massImmsEventTitle" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="queryNameUpdated" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="cohortName" Value="{{CochortNm}}" RecordedValue="20140323130746870" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="gotoPageText" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="suspensionStartDateYear" Value="2014" RecordedValue="2014" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="suspensionStartDateMonth" Value="03" RecordedValue="03" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="suspensionStartDateDay" Value="23" RecordedValue="23" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="suspensionStartDate" Value="{{RRQuery.RemainderRecall#csv.SuspensionDate}}" RecordedValue="2014/03/23" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="suspensionEndDateYear" Value="2014" RecordedValue="2014" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="suspensionEndDateMonth" Value="03" RecordedValue="03" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="suspensionEndDateDay" Value="23" RecordedValue="23" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="suspensionEndDate" Value="{{RRQuery.RemainderRecall#csv.SuspensionDate}}" RecordedValue="2014/03/23" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Comment CommentText="GenerateLetter" />
+    <Condition UniqueStringId="88243f62-7d76-4f20-bc50-46ff97e3723b">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="RRQuery.RemainderRecall#csv.GenerateSuspentionNotice" />
+          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+          <RuleParameter Name="Value" Value="true" />
+          <RuleParameter Name="IgnoreCase" Value="True" />
+          <RuleParameter Name="UseRegularExpression" Value="False" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <Request Method="POST" Guid="4110c5c5-af99-4e3d-805b-f229d62c7751" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/Immunization/reminderRecallHandler.do" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="GenerateLetter" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/Immunization/reminderRecallHandler.do" />
+            </Headers>
+            <ExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                <RuleParameters>
+                  <RuleParameter Name="Required" Value="True" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                </RuleParameters>
+              </ExtractionRule>
+            </ExtractionRules>
+            <CorrelationExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam10.action" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="Name" Value="changeEncounterButton" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                  <RuleParameter Name="Index" Value="0" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam11.functionalArea" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot;&gt;Imm" />
+                  <RuleParameter Name="Index" Value="22" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam12.communicationMethod" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                  <RuleParameter Name="Index" Value="29" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+            </CorrelationExtractionRules>
+            <RequestPlugins>
+              <RequestPlugin Classname="PanoramaPlagins.RQ.FormatRequest, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatRequest" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.ReportingNm" />
+                  <RuleParameter Name="Action" Value="append" />
+                  <RuleParameter Name="Format" Value="" />
+                </RuleParameters>
+              </RequestPlugin>
+            </RequestPlugins>
+            <FormPostHttpBody>
+              <FormPostParameter Name="action" Value="ReminderRecallGenerateRecallAction" RecordedValue="ReminderRecallGenerateRecallAction" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="previewClient" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="output" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="rerun" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="suspended" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="listSize" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="anchor" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="cohortId" Value="{{CohortId}}" RecordedValue="112022" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="cohortResultSetId" Value="{{CohortResultSetId}}" RecordedValue="111032" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="reminderRecallId" Value="{{ReminderRecallId}}" RecordedValue="108502" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="queryId" Value="{{RRQuery.RemainderRecall#csv.QueryID}}" RecordedValue="107022" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="hasConsent" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="showOverride" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="consentMsg" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="allowSuspend" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="totalSelected" Value="75" RecordedValue="75" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="diseaseInd" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="hasRun" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="expandSuspensionHistory" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="allowGenerateLetter" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="formDirty" Value="1" RecordedValue="1" CorrelationBinding="{{FormPostParam19.formDirty}}" UrlEncode="True" />
+              <FormPostParameter Name="fromMassImmsViaRRSearch" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="massImmsEventTitle" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="queryNameUpdated" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="cohortName" Value="{{CochortNm}}" RecordedValue="20140323130746870" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="gotoPageText" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="suspensionStartDateYear" Value="2014" RecordedValue="2014" CorrelationBinding="{{FormPostParam13.suspensionStartDateYear}}" UrlEncode="True" />
+              <FormPostParameter Name="suspensionStartDateMonth" Value="03" RecordedValue="03" CorrelationBinding="{{FormPostParam14.suspensionStartDateMonth}}" UrlEncode="True" />
+              <FormPostParameter Name="suspensionStartDateDay" Value="23" RecordedValue="23" CorrelationBinding="{{FormPostParam15.suspensionStartDateDay}}" UrlEncode="True" />
+              <FormPostParameter Name="suspensionStartDate" Value="{{RRQuery.RemainderRecall#csv.SuspensionDate}}" RecordedValue="2014/03/23" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="suspensionEndDateYear" Value="2014" RecordedValue="2014" CorrelationBinding="{{FormPostParam16.suspensionEndDateYear}}" UrlEncode="True" />
+              <FormPostParameter Name="suspensionEndDateMonth" Value="03" RecordedValue="03" CorrelationBinding="{{FormPostParam17.suspensionEndDateMonth}}" UrlEncode="True" />
+              <FormPostParameter Name="suspensionEndDateDay" Value="23" RecordedValue="23" CorrelationBinding="{{FormPostParam18.suspensionEndDateDay}}" UrlEncode="True" />
+              <FormPostParameter Name="suspensionEndDate" Value="{{RRQuery.RemainderRecall#csv.SuspensionDate}}" RecordedValue="2014/03/23" CorrelationBinding="" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+          <Request Method="POST" Guid="86a4d7b8-1bcd-4f61-8c26-75caffe6036b" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/Immunization/communicationTemplates.do" ThinkTime="6" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="CommunicationTemplate_EncounterGroup" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/Immunization/reminderRecallHandler.do" />
+            </Headers>
+            <ExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                <RuleParameters>
+                  <RuleParameter Name="Required" Value="True" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                </RuleParameters>
+              </ExtractionRule>
+            </ExtractionRules>
+            <CorrelationExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam7.functionalArea" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                  <RuleParameter Name="Index" Value="22" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam8.category" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot;&gt;Cli" />
+                  <RuleParameter Name="Index" Value="31" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam9.communicationMethod" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                  <RuleParameter Name="Index" Value="32" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+            </CorrelationExtractionRules>
+            <RequestPlugins>
+              <RequestPlugin Classname="PanoramaPlagins.RQ.FormatRequest, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatRequest" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.ReportingNm" />
+                  <RuleParameter Name="Action" Value="append" />
+                  <RuleParameter Name="Format" Value="" />
+                </RuleParameters>
+              </RequestPlugin>
+            </RequestPlugins>
+            <FormPostHttpBody>
+              <FormPostParameter Name="actionOverride" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="anchor" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="docManagementfolderName" Value="DM_IMMS_REMINDER" RecordedValue="DM_IMMS_REMINDER" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="callerPage" Value="ReminderRecall" RecordedValue="ReminderRecall" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="eventId" Value="{{$HIDDEN1.eventId}}" RecordedValue="108502" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="clientIdStr" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="agentIdList" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="runId" Value="{{$HIDDEN1.runId}}" RecordedValue="107552" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="resultSetId" Value="{{$HIDDEN1.resultSetId}}" RecordedValue="111032" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="hasConsent" Value="{{$HIDDEN1.hasConsent}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="showOverride" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="consentMsg" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="incrementReminderRecallCount" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="clientAddressCondition" Value="{{$HIDDEN1.clientAddressCondition}}" RecordedValue="1323166" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="cancelButtonVisible" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="Client ID" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="language" Value="en" RecordedValue="en" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="functionalArea" Value="IMMS" RecordedValue="IMMS" CorrelationBinding="{{FormPostParam11.functionalArea}}" UrlEncode="True" />
+              <FormPostParameter Name="action" Value="encounterGroupChangeListener" RecordedValue="encounterGroupChangeListener" CorrelationBinding="{{FormPostParam10.action}}" UrlEncode="True" />
+              <FormPostParameter Name="category" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="communicationMethod" Value="MAIL" RecordedValue="MAIL" CorrelationBinding="{{FormPostParam12.communicationMethod}}" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+          <Request Method="POST" Guid="7d1752ac-d8df-4694-a6b6-22670b5045e6" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/Immunization/communicationTemplates.do" ThinkTime="11" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="CommunicationTemplate_Category" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/Immunization/communicationTemplates.do" />
+            </Headers>
+            <ExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="0" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                <RuleParameters>
+                  <RuleParameter Name="Required" Value="True" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractRegularExpression, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="commTemplateReportID" DisplayName="Extract Regular Expression" Description="Extract text from the response matching a regular expression and place it into the test context.">
+                <RuleParameters>
+                  <RuleParameter Name="RegularExpression" Value="(?&lt;=value=\&quot;)\d*(?=\&quot;&gt;CO0030)" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="Required" Value="True" />
+                  <RuleParameter Name="Index" Value="0" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="UseGroups" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+            </ExtractionRules>
+            <CorrelationExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam1.filterOutClientsWithoutPrevLetter" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="Name" Value="filterOutClientsWithoutPrevLetter" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                  <RuleParameter Name="Index" Value="1" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam2.functionalArea" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                  <RuleParameter Name="Index" Value="20" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam3.category" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                  <RuleParameter Name="Index" Value="29" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam4.communicationMethod" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                  <RuleParameter Name="Index" Value="30" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam5.commTemplate.type" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot;&gt;PDF" />
+                  <RuleParameter Name="Index" Value="34" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam6.commTemplate.reportID" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot;&gt;CO0" />
+                  <RuleParameter Name="Index" Value="40" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+            </CorrelationExtractionRules>
+            <RequestPlugins>
+              <RequestPlugin Classname="PanoramaPlagins.RQ.FormatRequest, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatRequest" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.ReportingNm" />
+                  <RuleParameter Name="Action" Value="append" />
+                  <RuleParameter Name="Format" Value="" />
+                </RuleParameters>
+              </RequestPlugin>
+            </RequestPlugins>
+            <FormPostHttpBody>
+              <FormPostParameter Name="actionOverride" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="anchor" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="docManagementfolderName" Value="DM_IMMS_REMINDER" RecordedValue="DM_IMMS_REMINDER" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="callerPage" Value="ReminderRecall" RecordedValue="ReminderRecall" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="eventId" Value="{{$HIDDEN1.eventId}}" RecordedValue="108502" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="clientIdStr" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="agentIdList" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="runId" Value="{{$HIDDEN1.runId}}" RecordedValue="107552" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="resultSetId" Value="{{$HIDDEN1.resultSetId}}" RecordedValue="111032" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="hasConsent" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="showOverride" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="consentMsg" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="incrementReminderRecallCount" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="clientAddressCondition" Value="{{$HIDDEN1.clientAddressCondition}}" RecordedValue="1323166" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="cancelButtonVisible" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="Client ID" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="language" Value="en" RecordedValue="en" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="functionalArea" Value="IMMS" RecordedValue="IMMS" CorrelationBinding="{{FormPostParam7.functionalArea}}" UrlEncode="True" />
+              <FormPostParameter Name="category" Value="CLISPA-ON" RecordedValue="CLISPA-ON" CorrelationBinding="{{FormPostParam8.category}}" UrlEncode="True" />
+              <FormPostParameter Name="communicationMethod" Value="MAIL" RecordedValue="MAIL" CorrelationBinding="{{FormPostParam9.communicationMethod}}" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+          <Request Method="POST" Guid="d1ff197c-ba31-45bd-8e0c-e273daa881ca" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/Immunization/communicationTemplates.do" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="CommunicationTemplate_TempalteSelect" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/Immunization/communicationTemplates.do" />
+            </Headers>
+            <CorrelationExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam97.filterOutClientsWithoutPrevLetter" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="Name" Value="filterOutClientsWithoutPrevLetter" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                  <RuleParameter Name="Index" Value="1" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam98.action" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="Name" Value="action" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                  <RuleParameter Name="Index" Value="4" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam99.functionalArea" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                  <RuleParameter Name="Index" Value="20" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam100.category" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                  <RuleParameter Name="Index" Value="29" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam101.communicationMethod" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                  <RuleParameter Name="Index" Value="30" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam102.commTemplate.type" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                  <RuleParameter Name="Index" Value="34" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam103.commTemplate.reportID" DisplayName="" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                  <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                  <RuleParameter Name="Index" Value="40" />
+                  <RuleParameter Name="IgnoreCase" Value="False" />
+                  <RuleParameter Name="UseRegularExpression" Value="False" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                  <RuleParameter Name="Required" Value="False" />
+                </RuleParameters>
+              </ExtractionRule>
+            </CorrelationExtractionRules>
+            <RequestPlugins>
+              <RequestPlugin Classname="PanoramaPlagins.RQ.FormatRequest, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatRequest" Description="">
+                <RuleParameters>
+                  <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.ReportingNm" />
+                  <RuleParameter Name="Action" Value="append" />
+                  <RuleParameter Name="Format" Value="" />
+                </RuleParameters>
+              </RequestPlugin>
+            </RequestPlugins>
+            <FormPostHttpBody>
+              <FormPostParameter Name="actionOverride" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="anchor" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="docManagementfolderName" Value="DM_IMMS_REMINDER" RecordedValue="DM_IMMS_REMINDER" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="callerPage" Value="ReminderRecall" RecordedValue="ReminderRecall" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="eventId" Value="{{$HIDDEN0.eventId}}" RecordedValue="108502" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="clientIdStr" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="agentIdList" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="runId" Value="{{$HIDDEN0.runId}}" RecordedValue="107552" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="resultSetId" Value="{{$HIDDEN0.resultSetId}}" RecordedValue="111032" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="hasConsent" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="showOverride" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="consentMsg" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="cancelButtonVisible" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="Client ID" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="language" Value="en" RecordedValue="en" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="functionalArea" Value="IMMS" RecordedValue="IMMS" CorrelationBinding="{{FormPostParam2.functionalArea}}" UrlEncode="True" />
+              <FormPostParameter Name="category" Value="CLISPA-ON" RecordedValue="CLISPA-ON" CorrelationBinding="{{FormPostParam3.category}}" UrlEncode="True" />
+              <FormPostParameter Name="communicationMethod" Value="MAIL" RecordedValue="MAIL" CorrelationBinding="{{FormPostParam4.communicationMethod}}" UrlEncode="True" />
+              <FormPostParameter Name="commTemplate.type" Value="PDF" RecordedValue="PDF" CorrelationBinding="{{FormPostParam5.commTemplate.type}}" UrlEncode="True" />
+              <FormPostParameter Name="commTemplate.reportID" Value="{{commTemplateReportID}}" RecordedValue="164866" CorrelationBinding="{{FormPostParam6.commTemplate.reportID}}" UrlEncode="True" />
+              <FormPostParameter Name="filterOutClientsWithoutPrevLetter" Value="0" RecordedValue="0" CorrelationBinding="{{FormPostParam1.filterOutClientsWithoutPrevLetter}}" UrlEncode="True" />
+              <FormPostParameter Name="clientAddressCondition" Value="{{$HIDDEN1.clientAddressCondition}}" RecordedValue="1323166" CorrelationBinding="" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+          <Request Method="GET" Guid="e8021c0d-41cd-4880-a80a-1d88421866b9" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/Immunization/communicationTemplates.do" ThinkTime="7" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="{{ENV.ENV#csv.HOST}}/Immunization/communicationTemplates.do#templateList" ReportingName="" IgnoreHttpStatusCode="False">
+            <ExtractionRules>
+              <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="0" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                <RuleParameters>
+                  <RuleParameter Name="Required" Value="True" />
+                  <RuleParameter Name="HtmlDecode" Value="True" />
+                </RuleParameters>
+              </ExtractionRule>
+            </ExtractionRules>
+          </Request>
+          <Comment CommentText="PreviewReport" />
+          <Condition UniqueStringId="5bd1d7ff-4b12-453a-8d53-21d626b4af5e">
+            <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+              <RuleParameters>
+                <RuleParameter Name="ContextParameterName" Value="RRQuery.RemainderRecall#csv.SaveAndSendReport" />
+                <RuleParameter Name="ComparisonOperator" Value="Equals" />
+                <RuleParameter Name="Value" Value="false" />
+                <RuleParameter Name="IgnoreCase" Value="True" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+              </RuleParameters>
+            </ConditionalRule>
+            <Then>
+              <Items>
+                <Request Method="POST" Guid="7d772c8e-566f-401d-92b6-88e29d6270d0" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/Immunization/reminderRecallSearch.do" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+                  <Headers>
+                    <Header Name="Referer" Value="https://paninv.ppe.ehealthontario.ca:8005/Immunization/reminderRecallSearch.do" />
+                  </Headers>
+                  <ExtractionRules>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                      <RuleParameters>
+                        <RuleParameter Name="Required" Value="True" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                  </ExtractionRules>
+                  <CorrelationExtractionRules>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam20.allClientsSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="allClientsSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="0" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam21.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="0" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam22.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="1" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam23.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="2" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam24.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="3" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam25.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="4" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam26.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="5" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam27.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="6" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam28.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="7" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam29.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="8" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam30.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="9" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam31.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="10" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam32.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="11" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam33.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="12" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam34.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="13" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam35.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="14" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam36.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="15" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam37.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="16" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam38.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="17" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam39.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="18" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam40.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="19" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam41.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="20" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam42.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="21" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam43.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="22" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam44.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="23" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam45.clientSelected" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="clientSelected" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="24" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam46.formDirty" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="dth=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot; scr" />
+                        <RuleParameter Name="Index" Value="0" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                  </CorrelationExtractionRules>
+                  <FormPostHttpBody>
+                    <FormPostParameter Name="ptsFormDirty" Value="null" RecordedValue="null" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="action" Value="RRGenerateClientList" RecordedValue="RRGenerateClientList" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="orgId" Value="6" RecordedValue="6" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="schoolId" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="anchor" Value="anchorSearchResults" RecordedValue="anchorSearchResults" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="sortAction" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="paginationNavigation" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="expandedQueryId" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="expandedCohortId" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="selectReturnParam" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="savedQuery" Value="0" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="queryId" Value="118990" RecordedValue="118990" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="queryName" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="queryTypeFilter" Value="-1" RecordedValue="-1" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="statusFilter" Value="Y" RecordedValue="Y" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="agentFilter" Value="-1" RecordedValue="-1" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="diseaseFilter" Value="-1" RecordedValue="-1" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="dateFromYear" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="dateFromMonth" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="dateFromDay" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="dateFrom" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="dateFromHidden" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="dateToYear" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="dateToMonth" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="dateToDay" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="dateTo" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="dateToHidden" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="ids" Value="127030;118990" RecordedValue="127030;118990" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="inactivationDate127030Year" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="inactivationDate127030Month" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="inactivationDate127030Day" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="inactivationDate127030" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                  </FormPostHttpBody>
+                </Request>
+                <Request Method="GET" Guid="fea514eb-ac96-4b06-85f5-43e1bcafbb0d" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/Immunization/reminderRecallSearch.do" ThinkTime="13" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://paninv.ppe.ehealthontario.ca:8005/Immunization/reminderRecallSearch.do#client" ReportingName="" IgnoreHttpStatusCode="False" />
+                <Request Method="POST" Guid="e519778f-2220-445b-bc45-e7920d966290" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/Immunization/reminderRecallHandler.do" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+                  <Headers>
+                    <Header Name="Referer" Value="https://paninv.ppe.ehealthontario.ca:8005/Immunization/reminderRecallSearch.do" />
+                  </Headers>
+                  <ExtractionRules>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                      <RuleParameters>
+                        <RuleParameter Name="Required" Value="True" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                  </ExtractionRules>
+                  <FormPostHttpBody>
+                    <FormPostParameter Name="action" Value="ReminderRecallSaveCohortAction" RecordedValue="ReminderRecallSaveCohortAction" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="previewClient" Value="{{$HIDDEN1.previewClient}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="output" Value="{{$HIDDEN1.output}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="rerun" Value="{{$HIDDEN1.rerun}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="suspended" Value="{{$HIDDEN1.suspended}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="listSize" Value="{{$HIDDEN1.listSize}}" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="anchor" Value="{{$HIDDEN1.anchor}}" RecordedValue="client" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="cohortId" Value="{{$HIDDEN1.cohortId}}" RecordedValue="145580" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="cohortResultSetId" Value="{{$HIDDEN1.cohortResultSetId}}" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="reminderRecallId" Value="{{$HIDDEN1.reminderRecallId}}" RecordedValue="127030" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="queryId" Value="{{$HIDDEN1.queryId}}" RecordedValue="118990" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="hasConsent" Value="{{$HIDDEN1.hasConsent}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="showOverride" Value="{{$HIDDEN1.showOverride}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="consentMsg" Value="{{$HIDDEN1.consentMsg}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="allowSuspend" Value="{{$HIDDEN1.allowSuspend}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="totalSelected" Value="{{$HIDDEN1.totalSelected}}" RecordedValue="67" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="diseaseInd" Value="{{$HIDDEN1.diseaseInd}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="hasRun" Value="{{$HIDDEN1.hasRun}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="expandSuspensionHistory" Value="{{$HIDDEN1.expandSuspensionHistory}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="allowGenerateLetter" Value="{{$HIDDEN1.allowGenerateLetter}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="formDirty" Value="0" RecordedValue="0" CorrelationBinding="{{FormPostParam46.formDirty}}" UrlEncode="True" />
+                    <FormPostParameter Name="fromMassImmsViaRRSearch" Value="{{$HIDDEN1.fromMassImmsViaRRSearch}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="massImmsEventTitle" Value="{{$HIDDEN1.massImmsEventTitle}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="queryNameUpdated" Value="{{$HIDDEN1.queryNameUpdated}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="allClientsSelected" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam20.allClientsSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="cohortName" Value="{{$HIDDEN1.cohortName}}" RecordedValue="20140616120236878" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="resultSetName" Value="20140616120236878rs" RecordedValue="20140616120236878rs" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1007319370" RecordedValue="1007319370" CorrelationBinding="{{FormPostParam21.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1007239400" RecordedValue="1007239400" CorrelationBinding="{{FormPostParam22.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1005174990" RecordedValue="1005174990" CorrelationBinding="{{FormPostParam23.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1005293860" RecordedValue="1005293860" CorrelationBinding="{{FormPostParam24.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1002595930" RecordedValue="1002595930" CorrelationBinding="{{FormPostParam25.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1005099480" RecordedValue="1005099480" CorrelationBinding="{{FormPostParam26.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1007233840" RecordedValue="1007233840" CorrelationBinding="{{FormPostParam27.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1002577000" RecordedValue="1002577000" CorrelationBinding="{{FormPostParam28.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1005138670" RecordedValue="1005138670" CorrelationBinding="{{FormPostParam29.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1007277940" RecordedValue="1007277940" CorrelationBinding="{{FormPostParam30.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1002613530" RecordedValue="1002613530" CorrelationBinding="{{FormPostParam31.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1000843880" RecordedValue="1000843880" CorrelationBinding="{{FormPostParam32.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1002704760" RecordedValue="1002704760" CorrelationBinding="{{FormPostParam33.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1002428360" RecordedValue="1002428360" CorrelationBinding="{{FormPostParam34.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1000151580" RecordedValue="1000151580" CorrelationBinding="{{FormPostParam35.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1005113190" RecordedValue="1005113190" CorrelationBinding="{{FormPostParam36.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1007236600" RecordedValue="1007236600" CorrelationBinding="{{FormPostParam37.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1005149610" RecordedValue="1005149610" CorrelationBinding="{{FormPostParam38.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1005487900" RecordedValue="1005487900" CorrelationBinding="{{FormPostParam39.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1005091680" RecordedValue="1005091680" CorrelationBinding="{{FormPostParam40.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1002447550" RecordedValue="1002447550" CorrelationBinding="{{FormPostParam41.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1003282820" RecordedValue="1003282820" CorrelationBinding="{{FormPostParam42.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1002888270" RecordedValue="1002888270" CorrelationBinding="{{FormPostParam43.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1002901950" RecordedValue="1002901950" CorrelationBinding="{{FormPostParam44.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientSelected" Value="1007252910" RecordedValue="1007252910" CorrelationBinding="{{FormPostParam45.clientSelected}}" UrlEncode="True" />
+                    <FormPostParameter Name="gotoPageText" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                  </FormPostHttpBody>
+                </Request>
+                <Request Method="GET" Guid="e2e4b34d-6340-4c19-b8d2-1c7a73849224" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/Immunization/reminderRecallHandler.do" ThinkTime="20" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://paninv.ppe.ehealthontario.ca:8005/Immunization/reminderRecallHandler.do#client" ReportingName="" IgnoreHttpStatusCode="False" />
+                <Request Method="POST" Guid="980a668f-7440-469a-b8af-9133e8f6d1e8" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/Immunization/reminderRecallHandler.do" ThinkTime="5" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+                  <Headers>
+                    <Header Name="Referer" Value="https://paninv.ppe.ehealthontario.ca:8005/Immunization/reminderRecallHandler.do" />
+                  </Headers>
+                  <ExtractionRules>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                      <RuleParameters>
+                        <RuleParameter Name="Required" Value="True" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                  </ExtractionRules>
+                  <CorrelationExtractionRules>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam13.suspensionStartDateYear" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="suspensionStartDateYear" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="0" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam14.suspensionStartDateMonth" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="suspensionStartDateMonth" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="0" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam15.suspensionStartDateDay" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="suspensionStartDateDay" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="0" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam16.suspensionEndDateYear" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="suspensionEndDateYear" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="0" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam17.suspensionEndDateMonth" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="suspensionEndDateMonth" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="0" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam18.suspensionEndDateDay" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="suspensionEndDateDay" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="0" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam19.formDirty" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="ing=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot; cel" />
+                        <RuleParameter Name="Index" Value="23" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                  </CorrelationExtractionRules>
+                  <FormPostHttpBody>
+                    <FormPostParameter Name="action" Value="ReminderRecallApplySuspensionAction" RecordedValue="ReminderRecallApplySuspensionAction" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="previewClient" Value="{{$HIDDEN1.previewClient}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="output" Value="{{$HIDDEN1.output}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="rerun" Value="{{$HIDDEN1.rerun}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="suspended" Value="{{$HIDDEN1.suspended}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="listSize" Value="{{$HIDDEN1.listSize}}" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="anchor" Value="{{$HIDDEN1.anchor}}" RecordedValue="client" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="cohortId" Value="{{$HIDDEN1.cohortId}}" RecordedValue="145580" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="cohortResultSetId" Value="{{$HIDDEN1.cohortResultSetId}}" RecordedValue="150680" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="reminderRecallId" Value="{{$HIDDEN1.reminderRecallId}}" RecordedValue="127030" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="queryId" Value="{{$HIDDEN1.queryId}}" RecordedValue="118990" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="hasConsent" Value="{{$HIDDEN1.hasConsent}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="showOverride" Value="{{$HIDDEN1.showOverride}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="consentMsg" Value="{{$HIDDEN1.consentMsg}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="allowSuspend" Value="{{$HIDDEN1.allowSuspend}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="totalSelected" Value="{{$HIDDEN1.totalSelected}}" RecordedValue="67" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="diseaseInd" Value="{{$HIDDEN1.diseaseInd}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="hasRun" Value="{{$HIDDEN1.hasRun}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="expandSuspensionHistory" Value="{{$HIDDEN1.expandSuspensionHistory}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="allowGenerateLetter" Value="{{$HIDDEN1.allowGenerateLetter}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="formDirty" Value="{{$HIDDEN1.formDirty}}" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="fromMassImmsViaRRSearch" Value="{{$HIDDEN1.fromMassImmsViaRRSearch}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="massImmsEventTitle" Value="{{$HIDDEN1.massImmsEventTitle}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="queryNameUpdated" Value="{{$HIDDEN1.queryNameUpdated}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="cohortName" Value="{{$HIDDEN1.cohortName}}" RecordedValue="20140616120236878" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="gotoPageText" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionStartDateYear" Value="2014" RecordedValue="2014" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionStartDateMonth" Value="06" RecordedValue="06" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionStartDateDay" Value="19" RecordedValue="19" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionStartDate" Value="2014/06/19" RecordedValue="2014/06/19" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionEndDateYear" Value="2014" RecordedValue="2014" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionEndDateMonth" Value="06" RecordedValue="06" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionEndDateDay" Value="19" RecordedValue="19" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionEndDate" Value="2014/06/19" RecordedValue="2014/06/19" CorrelationBinding="" UrlEncode="True" />
+                  </FormPostHttpBody>
+                </Request>
+                <Request Method="POST" Guid="e3555539-fc1e-4410-a87e-2241be0d1874" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/Immunization/reminderRecallHandler.do" ThinkTime="6" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+                  <Headers>
+                    <Header Name="Referer" Value="https://paninv.ppe.ehealthontario.ca:8005/Immunization/reminderRecallHandler.do" />
+                  </Headers>
+                  <ExtractionRules>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                      <RuleParameters>
+                        <RuleParameter Name="Required" Value="True" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                  </ExtractionRules>
+                  <CorrelationExtractionRules>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam10.action" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="changeEncounterButton" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="0" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam11.functionalArea" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot;&gt;Imm" />
+                        <RuleParameter Name="Index" Value="22" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam12.communicationMethod" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                        <RuleParameter Name="Index" Value="29" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                  </CorrelationExtractionRules>
+                  <FormPostHttpBody>
+                    <FormPostParameter Name="action" Value="ReminderRecallGenerateRecallAction" RecordedValue="ReminderRecallGenerateRecallAction" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="previewClient" Value="{{$HIDDEN1.previewClient}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="output" Value="{{$HIDDEN1.output}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="rerun" Value="{{$HIDDEN1.rerun}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="suspended" Value="{{$HIDDEN1.suspended}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="listSize" Value="{{$HIDDEN1.listSize}}" RecordedValue="0" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="anchor" Value="{{$HIDDEN1.anchor}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="cohortId" Value="{{$HIDDEN1.cohortId}}" RecordedValue="145580" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="cohortResultSetId" Value="{{$HIDDEN1.cohortResultSetId}}" RecordedValue="150680" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="reminderRecallId" Value="{{$HIDDEN1.reminderRecallId}}" RecordedValue="127030" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="queryId" Value="{{$HIDDEN1.queryId}}" RecordedValue="118990" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="hasConsent" Value="{{$HIDDEN1.hasConsent}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="showOverride" Value="{{$HIDDEN1.showOverride}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="consentMsg" Value="{{$HIDDEN1.consentMsg}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="allowSuspend" Value="{{$HIDDEN1.allowSuspend}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="totalSelected" Value="{{$HIDDEN1.totalSelected}}" RecordedValue="67" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="diseaseInd" Value="{{$HIDDEN1.diseaseInd}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="hasRun" Value="{{$HIDDEN1.hasRun}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="expandSuspensionHistory" Value="{{$HIDDEN1.expandSuspensionHistory}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="allowGenerateLetter" Value="{{$HIDDEN1.allowGenerateLetter}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="formDirty" Value="1" RecordedValue="1" CorrelationBinding="{{FormPostParam19.formDirty}}" UrlEncode="True" />
+                    <FormPostParameter Name="fromMassImmsViaRRSearch" Value="{{$HIDDEN1.fromMassImmsViaRRSearch}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="massImmsEventTitle" Value="{{$HIDDEN1.massImmsEventTitle}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="queryNameUpdated" Value="{{$HIDDEN1.queryNameUpdated}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="cohortName" Value="{{$HIDDEN1.cohortName}}" RecordedValue="20140616120236878" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="gotoPageText" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionStartDateYear" Value="2014" RecordedValue="2014" CorrelationBinding="{{FormPostParam13.suspensionStartDateYear}}" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionStartDateMonth" Value="06" RecordedValue="06" CorrelationBinding="{{FormPostParam14.suspensionStartDateMonth}}" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionStartDateDay" Value="19" RecordedValue="19" CorrelationBinding="{{FormPostParam15.suspensionStartDateDay}}" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionStartDate" Value="{{$HIDDEN1.suspensionStartDate}}" RecordedValue="2014/06/19" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionEndDateYear" Value="2014" RecordedValue="2014" CorrelationBinding="{{FormPostParam16.suspensionEndDateYear}}" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionEndDateMonth" Value="06" RecordedValue="06" CorrelationBinding="{{FormPostParam17.suspensionEndDateMonth}}" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionEndDateDay" Value="19" RecordedValue="19" CorrelationBinding="{{FormPostParam18.suspensionEndDateDay}}" UrlEncode="True" />
+                    <FormPostParameter Name="suspensionEndDate" Value="{{$HIDDEN1.suspensionEndDate}}" RecordedValue="2014/06/19" CorrelationBinding="" UrlEncode="True" />
+                  </FormPostHttpBody>
+                </Request>
+                <Request Method="POST" Guid="9a7f453b-1680-4cee-b927-6ec85eebe2ba" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/Immunization/communicationTemplates.do" ThinkTime="3" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+                  <Headers>
+                    <Header Name="Referer" Value="https://paninv.ppe.ehealthontario.ca:8005/Immunization/reminderRecallHandler.do" />
+                  </Headers>
+                  <ExtractionRules>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                      <RuleParameters>
+                        <RuleParameter Name="Required" Value="True" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                  </ExtractionRules>
+                  <CorrelationExtractionRules>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam7.functionalArea" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                        <RuleParameter Name="Index" Value="22" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam8.category" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot;&gt;Cli" />
+                        <RuleParameter Name="Index" Value="31" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam9.communicationMethod" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                        <RuleParameter Name="Index" Value="32" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                  </CorrelationExtractionRules>
+                  <FormPostHttpBody>
+                    <FormPostParameter Name="actionOverride" Value="{{$HIDDEN1.actionOverride}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="anchor" Value="{{$HIDDEN1.anchor}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="docManagementfolderName" Value="{{$HIDDEN1.docManagementfolderName}}" RecordedValue="DM_IMMS_REMINDER" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="callerPage" Value="{{$HIDDEN1.callerPage}}" RecordedValue="ReminderRecall" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="eventId" Value="{{$HIDDEN1.eventId}}" RecordedValue="127030" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="clientIdStr" Value="{{$HIDDEN1.clientIdStr}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="agentIdList" Value="{{$HIDDEN1.agentIdList}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="runId" Value="{{$HIDDEN1.runId}}" RecordedValue="129190" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="resultSetId" Value="{{$HIDDEN1.resultSetId}}" RecordedValue="150680" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="hasConsent" Value="{{$HIDDEN1.hasConsent}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="showOverride" Value="{{$HIDDEN1.showOverride}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="consentMsg" Value="{{$HIDDEN1.consentMsg}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="incrementReminderRecallCount" Value="{{$HIDDEN1.incrementReminderRecallCount}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="clientAddressCondition" Value="{{$HIDDEN1.clientAddressCondition}}" RecordedValue="1323166" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="cancelButtonVisible" Value="{{$HIDDEN1.cancelButtonVisible}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="Client ID" Value="{{$HIDDEN1.Client ID}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="language" Value="{{$HIDDEN1.language}}" RecordedValue="en" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="functionalArea" Value="IMMS" RecordedValue="IMMS" CorrelationBinding="{{FormPostParam11.functionalArea}}" UrlEncode="True" />
+                    <FormPostParameter Name="action" Value="encounterGroupChangeListener" RecordedValue="encounterGroupChangeListener" CorrelationBinding="{{FormPostParam10.action}}" UrlEncode="True" />
+                    <FormPostParameter Name="category" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="communicationMethod" Value="MAIL" RecordedValue="MAIL" CorrelationBinding="{{FormPostParam12.communicationMethod}}" UrlEncode="True" />
+                  </FormPostHttpBody>
+                </Request>
+                <Request Method="POST" Guid="faec540d-2382-4f8a-9bb9-d99142a95fac" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/Immunization/communicationTemplates.do" ThinkTime="6" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+                  <Headers>
+                    <Header Name="Referer" Value="https://paninv.ppe.ehealthontario.ca:8005/Immunization/communicationTemplates.do" />
+                  </Headers>
+                  <ExtractionRules>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="0" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                      <RuleParameters>
+                        <RuleParameter Name="Required" Value="True" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                  </ExtractionRules>
+                  <CorrelationExtractionRules>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam1.filterOutClientsWithoutPrevLetter" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="filterOutClientsWithoutPrevLetter" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="1" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam2.functionalArea" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                        <RuleParameter Name="Index" Value="20" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam3.category" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                        <RuleParameter Name="Index" Value="29" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam4.communicationMethod" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                        <RuleParameter Name="Index" Value="30" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam5.commTemplate.type" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot;&gt;PDF" />
+                        <RuleParameter Name="Index" Value="34" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam6.commTemplate.reportID" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot;&gt;CO0" />
+                        <RuleParameter Name="Index" Value="40" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                  </CorrelationExtractionRules>
+                  <FormPostHttpBody>
+                    <FormPostParameter Name="actionOverride" Value="{{$HIDDEN1.actionOverride}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="anchor" Value="{{$HIDDEN1.anchor}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="docManagementfolderName" Value="{{$HIDDEN1.docManagementfolderName}}" RecordedValue="DM_IMMS_REMINDER" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="callerPage" Value="{{$HIDDEN1.callerPage}}" RecordedValue="ReminderRecall" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="eventId" Value="{{$HIDDEN1.eventId}}" RecordedValue="127030" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="clientIdStr" Value="{{$HIDDEN1.clientIdStr}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="agentIdList" Value="{{$HIDDEN1.agentIdList}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="runId" Value="{{$HIDDEN1.runId}}" RecordedValue="129190" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="resultSetId" Value="{{$HIDDEN1.resultSetId}}" RecordedValue="150680" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="hasConsent" Value="{{$HIDDEN1.hasConsent}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="showOverride" Value="{{$HIDDEN1.showOverride}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="consentMsg" Value="{{$HIDDEN1.consentMsg}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="incrementReminderRecallCount" Value="{{$HIDDEN1.incrementReminderRecallCount}}" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="clientAddressCondition" Value="{{$HIDDEN1.clientAddressCondition}}" RecordedValue="1323166" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="cancelButtonVisible" Value="{{$HIDDEN1.cancelButtonVisible}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="Client ID" Value="{{$HIDDEN1.Client ID}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="language" Value="{{$HIDDEN1.language}}" RecordedValue="en" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="functionalArea" Value="IMMS" RecordedValue="IMMS" CorrelationBinding="{{FormPostParam7.functionalArea}}" UrlEncode="True" />
+                    <FormPostParameter Name="category" Value="CLISPA-ON" RecordedValue="CLISPA-ON" CorrelationBinding="{{FormPostParam8.category}}" UrlEncode="True" />
+                    <FormPostParameter Name="communicationMethod" Value="MAIL" RecordedValue="MAIL" CorrelationBinding="{{FormPostParam9.communicationMethod}}" UrlEncode="True" />
+                  </FormPostHttpBody>
+                </Request>
+                <Request Method="POST" Guid="fba528ac-1d75-457c-a398-d77ed1802cd4" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/Immunization/communicationTemplates.do" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+                  <Headers>
+                    <Header Name="Referer" Value="https://paninv.ppe.ehealthontario.ca:8005/Immunization/communicationTemplates.do" />
+                  </Headers>
+                  <ExtractionRules>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="0" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+                      <RuleParameters>
+                        <RuleParameter Name="Required" Value="True" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                  </ExtractionRules>
+                  <CorrelationExtractionRules>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam47.filterOutClientsWithoutPrevLetter" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="filterOutClientsWithoutPrevLetter" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="1" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam48.action" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="action" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                        <RuleParameter Name="Index" Value="3" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam49.functionalArea" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                        <RuleParameter Name="Index" Value="20" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam50.category" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                        <RuleParameter Name="Index" Value="29" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam51.communicationMethod" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                        <RuleParameter Name="Index" Value="30" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam52.commTemplate.type" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                        <RuleParameter Name="Index" Value="34" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                    <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam53.commTemplate.reportID" DisplayName="" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="StartsWith" Value="lue=&quot;" />
+                        <RuleParameter Name="EndsWith" Value="&quot; sel" />
+                        <RuleParameter Name="Index" Value="40" />
+                        <RuleParameter Name="IgnoreCase" Value="False" />
+                        <RuleParameter Name="UseRegularExpression" Value="False" />
+                        <RuleParameter Name="HtmlDecode" Value="True" />
+                        <RuleParameter Name="Required" Value="False" />
+                      </RuleParameters>
+                    </ExtractionRule>
+                  </CorrelationExtractionRules>
+                  <FormPostHttpBody>
+                    <FormPostParameter Name="actionOverride" Value="{{$HIDDEN0.actionOverride}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="anchor" Value="{{$HIDDEN0.anchor}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="docManagementfolderName" Value="{{$HIDDEN0.docManagementfolderName}}" RecordedValue="DM_IMMS_REMINDER" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="callerPage" Value="{{$HIDDEN0.callerPage}}" RecordedValue="ReminderRecall" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="eventId" Value="{{$HIDDEN0.eventId}}" RecordedValue="127030" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="clientIdStr" Value="{{$HIDDEN0.clientIdStr}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="agentIdList" Value="{{$HIDDEN0.agentIdList}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="runId" Value="{{$HIDDEN0.runId}}" RecordedValue="129190" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="resultSetId" Value="{{$HIDDEN0.resultSetId}}" RecordedValue="150680" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="hasConsent" Value="{{$HIDDEN0.hasConsent}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="showOverride" Value="{{$HIDDEN0.showOverride}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="consentMsg" Value="{{$HIDDEN0.consentMsg}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="cancelButtonVisible" Value="{{$HIDDEN0.cancelButtonVisible}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="Client ID" Value="{{$HIDDEN0.Client ID}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="language" Value="{{$HIDDEN0.language}}" RecordedValue="en" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="functionalArea" Value="IMMS" RecordedValue="IMMS" CorrelationBinding="{{FormPostParam2.functionalArea}}" UrlEncode="True" />
+                    <FormPostParameter Name="category" Value="CLISPA-ON" RecordedValue="CLISPA-ON" CorrelationBinding="{{FormPostParam3.category}}" UrlEncode="True" />
+                    <FormPostParameter Name="communicationMethod" Value="MAIL" RecordedValue="MAIL" CorrelationBinding="{{FormPostParam4.communicationMethod}}" UrlEncode="True" />
+                    <FormPostParameter Name="commTemplate.type" Value="PDF" RecordedValue="PDF" CorrelationBinding="{{FormPostParam5.commTemplate.type}}" UrlEncode="True" />
+                    <FormPostParameter Name="commTemplate.reportID" Value="334379" RecordedValue="334379" CorrelationBinding="{{FormPostParam6.commTemplate.reportID}}" UrlEncode="True" />
+                    <FormPostParameter Name="filterOutClientsWithoutPrevLetter" Value="0" RecordedValue="0" CorrelationBinding="{{FormPostParam1.filterOutClientsWithoutPrevLetter}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientAddressCondition" Value="{{$HIDDEN1.clientAddressCondition}}" RecordedValue="1323166" CorrelationBinding="" UrlEncode="True" />
+                  </FormPostHttpBody>
+                </Request>
+                <Request Method="GET" Guid="fb4399ff-6d9c-4074-9e99-073a8f86950a" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/Immunization/communicationTemplates.do" ThinkTime="9" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="https://paninv.ppe.ehealthontario.ca:8005/Immunization/communicationTemplates.do#templateList" ReportingName="" IgnoreHttpStatusCode="False" />
+                <Request Method="POST" Guid="21d04810-77d7-44f6-97d2-0825c71e9bf3" Version="1.1" Url="https://paninv.ppe.ehealthontario.ca:8005/Immunization/communicationTemplates.do" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+                  <Headers>
+                    <Header Name="Referer" Value="https://paninv.ppe.ehealthontario.ca:8005/Immunization/communicationTemplates.do" />
+                  </Headers>
+                  <FormPostHttpBody>
+                    <FormPostParameter Name="actionOverride" Value="{{$HIDDEN0.actionOverride}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="anchor" Value="{{$HIDDEN0.anchor}}" RecordedValue="templateList" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="docManagementfolderName" Value="{{$HIDDEN0.docManagementfolderName}}" RecordedValue="DM_IMMS_REMINDER" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="callerPage" Value="{{$HIDDEN0.callerPage}}" RecordedValue="ReminderRecall" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="eventId" Value="{{$HIDDEN0.eventId}}" RecordedValue="127030" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="clientIdStr" Value="{{$HIDDEN0.clientIdStr}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="agentIdList" Value="{{$HIDDEN0.agentIdList}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="runId" Value="{{$HIDDEN0.runId}}" RecordedValue="129190" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="resultSetId" Value="{{$HIDDEN0.resultSetId}}" RecordedValue="150680" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="hasConsent" Value="{{$HIDDEN0.hasConsent}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="showOverride" Value="{{$HIDDEN0.showOverride}}" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="consentMsg" Value="{{$HIDDEN0.consentMsg}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="cancelButtonVisible" Value="{{$HIDDEN0.cancelButtonVisible}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="Client ID" Value="{{$HIDDEN0.Client ID}}" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="language" Value="{{$HIDDEN0.language}}" RecordedValue="en" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="functionalArea" Value="IMMS" RecordedValue="IMMS" CorrelationBinding="{{FormPostParam49.functionalArea}}" UrlEncode="True" />
+                    <FormPostParameter Name="category" Value="CLISPA-ON" RecordedValue="CLISPA-ON" CorrelationBinding="{{FormPostParam50.category}}" UrlEncode="True" />
+                    <FormPostParameter Name="communicationMethod" Value="MAIL" RecordedValue="MAIL" CorrelationBinding="{{FormPostParam51.communicationMethod}}" UrlEncode="True" />
+                    <FormPostParameter Name="commTemplate.type" Value="PDF" RecordedValue="PDF" CorrelationBinding="{{FormPostParam52.commTemplate.type}}" UrlEncode="True" />
+                    <FormPostParameter Name="commTemplate.reportID" Value="334379" RecordedValue="334379" CorrelationBinding="{{FormPostParam53.commTemplate.reportID}}" UrlEncode="True" />
+                    <FormPostParameter Name="filterOutClientsWithoutPrevLetter" Value="0" RecordedValue="0" CorrelationBinding="{{FormPostParam47.filterOutClientsWithoutPrevLetter}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientAddressCondition" Value="{{$HIDDEN1.clientAddressCondition}}" RecordedValue="1323166" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="action" Value="Preview Report" RecordedValue="Preview Report" CorrelationBinding="{{FormPostParam48.action}}" UrlEncode="True" />
+                  </FormPostHttpBody>
+                </Request>
+              </Items>
+            </Then>
+            <Else />
+          </Condition>
+          <Comment CommentText="SaveSend Report" />
+          <Condition UniqueStringId="be58b26c-c8e2-40a2-b720-4c64cdd13e31">
+            <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+              <RuleParameters>
+                <RuleParameter Name="ContextParameterName" Value="RRQuery.RemainderRecall#csv.SaveAndSendReport" />
+                <RuleParameter Name="ComparisonOperator" Value="Equals" />
+                <RuleParameter Name="Value" Value="true" />
+                <RuleParameter Name="IgnoreCase" Value="True" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+              </RuleParameters>
+            </ConditionalRule>
+            <Then>
+              <Items>
+                <Request Method="POST" Guid="46dece25-c0ed-4eb2-b6c2-a42c5763b88a" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/Immunization/communicationTemplates.do" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="ComTemplate_SaveSendReport_SuspensionNotice" IgnoreHttpStatusCode="False">
+                  <Headers>
+                    <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/Immunization/communicationTemplates.do" />
+                  </Headers>
+                  <RequestPlugins>
+                    <RequestPlugin Classname="PanoramaPlagins.RQ.FormatRequest, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatRequest" Description="">
+                      <RuleParameters>
+                        <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.ReportingNm" />
+                        <RuleParameter Name="Action" Value="append" />
+                        <RuleParameter Name="Format" Value="" />
+                      </RuleParameters>
+                    </RequestPlugin>
+                  </RequestPlugins>
+                  <FormPostHttpBody>
+                    <FormPostParameter Name="actionOverride" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="anchor" Value="templateList" RecordedValue="templateList" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="docManagementfolderName" Value="DM_IMMS_REMINDER" RecordedValue="DM_IMMS_REMINDER" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="callerPage" Value="ReminderRecall" RecordedValue="ReminderRecall" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="eventId" Value="{{$HIDDEN1.eventId}}" RecordedValue="108502" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="clientIdStr" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="agentIdList" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="runId" Value="{{$HIDDEN0.runId}}" RecordedValue="107552" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="resultSetId" Value="{{$HIDDEN1.resultSetId}}" RecordedValue="111032" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="hasConsent" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="showOverride" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="consentMsg" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="cancelButtonVisible" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="Client ID" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="language" Value="en" RecordedValue="en" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="functionalArea" Value="IMMS" RecordedValue="IMMS" CorrelationBinding="{{FormPostParam99.functionalArea}}" UrlEncode="True" />
+                    <FormPostParameter Name="category" Value="CLISPA-ON" RecordedValue="CLISPA-ON" CorrelationBinding="{{FormPostParam100.category}}" UrlEncode="True" />
+                    <FormPostParameter Name="communicationMethod" Value="MAIL" RecordedValue="MAIL" CorrelationBinding="{{FormPostParam101.communicationMethod}}" UrlEncode="True" />
+                    <FormPostParameter Name="commTemplate.type" Value="PDF" RecordedValue="PDF" CorrelationBinding="{{FormPostParam102.commTemplate.type}}" UrlEncode="True" />
+                    <FormPostParameter Name="commTemplate.reportID" Value="{{commTemplateReportID}}" RecordedValue="164866" CorrelationBinding="{{FormPostParam103.commTemplate.reportID}}" UrlEncode="True" />
+                    <FormPostParameter Name="filterOutClientsWithoutPrevLetter" Value="0" RecordedValue="0" CorrelationBinding="{{FormPostParam97.filterOutClientsWithoutPrevLetter}}" UrlEncode="True" />
+                    <FormPostParameter Name="clientAddressCondition" Value="{{$HIDDEN1.clientAddressCondition}}" RecordedValue="1323166" CorrelationBinding="" UrlEncode="True" />
+                    <FormPostParameter Name="action" Value="Save/Send Report" RecordedValue="Save/Send Report" CorrelationBinding="{{FormPostParam98.action}}" UrlEncode="True" />
+                  </FormPostHttpBody>
+                </Request>
+                <Request Method="GET" Guid="5f135fc0-201d-40a9-ae51-eb75bf2521f4" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/Immunization/communicationTemplates.do" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="{{ENV.ENV#csv.HOST}}/Immunization/communicationTemplates.do#templateList" ReportingName="" IgnoreHttpStatusCode="False" />
+              </Items>
+            </Then>
+            <Else />
+          </Condition>
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+  </Items>
+  <DataSources>
+    <DataSource Name="RRQuery" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\Data\RemainderRecall.csv">
+      <Tables>
+        <DataSourceTable Name="RemainderRecall#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+    <DataSource Name="ENV" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\Data\ENV.csv">
+      <Tables>
+        <DataSourceTable Name="ENV#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+  </DataSources>
+  <ContextParameters>
+    <ContextParameter Name="CohortId" Value="117520" />
+    <ContextParameter Name="CohortResultSetId" Value="117540" />
+    <ContextParameter Name="ReminderRecallId" Value="108020" />
+    <ContextParameter Name="queryName" Value="20140403124243238" />
+    <ContextParameter Name="IterationCount" Value="-1" />
+    <ContextParameter Name="TIMESTAMP" Value="" />
+    <ContextParameter Name="Login_RR_Suspention" Value="true" />
+    <ContextParameter Name="clientSelected" Value="" />
+    <ContextParameter Name="ids" Value="" />
+    <ContextParameter Name="CochortNm" Value="" />
+    <ContextParameter Name="WebServer1" Value="https://10.69.10.78" />
+    <ContextParameter Name="commTemplateReportID" Value="" />
+  </ContextParameters>
+  <ValidationRules>
+    <ValidationRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ValidationRuleResponseTimeGoal, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Response Time Goal" Description="Validates that the response time for the request is less than or equal to the response time goal as specified on the request.  Response time goals of zero will be ignored." Level="Low" ExectuionOrder="AfterDependents">
+      <RuleParameters>
+        <RuleParameter Name="Tolerance" Value="0" />
+      </RuleParameters>
+    </ValidationRule>
+    <ValidationRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ValidateResponseUrl, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="Response URL" Description="Validates that the response URL after redirects are followed is the same as the recorded response URL.  QueryString parameters are ignored." Level="Low" ExectuionOrder="BeforeDependents" />
+  </ValidationRules>
+</WebTest>

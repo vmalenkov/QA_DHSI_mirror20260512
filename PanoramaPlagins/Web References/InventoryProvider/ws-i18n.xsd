@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://www.w3.org/2005/09/ws-i18n" attributeFormDefault="unqualified" blockDefault="#all" finalDefault="" elementFormDefault="qualified" targetNamespace="http://www.w3.org/2005/09/ws-i18n" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="preferences">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:any minOccurs="1" maxOccurs="1" namespace="##other" processContents="lax" />
+      </xs:choice>
+      <xs:anyAttribute namespace="##any" processContents="lax" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="locale" type="xs:NMTOKEN" />
+  <xs:element name="tz" type="xs:NMTOKEN" />
+  <xs:element name="international">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="1" maxOccurs="1" ref="tns:locale" />
+        <xs:element minOccurs="0" maxOccurs="1" ref="tns:tz" />
+        <xs:element minOccurs="0" maxOccurs="1" ref="tns:preferences" />
+      </xs:sequence>
+      <xs:anyAttribute namespace="##other" processContents="lax" />
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

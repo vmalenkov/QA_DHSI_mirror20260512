@@ -1,0 +1,48 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.26430.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{B2ACAAE1-AE5E-49D9-994A-75C7479FB13E}"
+	ProjectSection(SolutionItems) = preProject
+		lib\HtmlAgilityPack.dll = lib\HtmlAgilityPack.dll
+		lib\itextsharp.dll = lib\itextsharp.dll
+		lib\itextsharp.pdfa.dll = lib\itextsharp.pdfa.dll
+		lib\itextsharp.xtra.dll = lib\itextsharp.xtra.dll
+		Local.testsettings = Local.testsettings
+		TS_Com.testsettings = TS_Com.testsettings
+	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Panorama_vm", "Panorama_vm\Panorama_vm.csproj", "{F47438C2-A701-41CD-BF35-5254C4DA6D6F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PanoramaPlagins", "PanoramaPlagins\PanoramaPlagins.csproj", "{4DDCA76C-0287-462B-B019-43A52BC9D1A7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CodedUITestPanorama", "CodedUITestPanorama\CodedUITestPanorama.csproj", "{A8C37EE0-874A-4543-9070-A9D5A50422E5}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GetSessionID", "GetSessionID\GetSessionID.csproj", "{659BD442-8942-49E4-8761-434047D72E84}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{F47438C2-A701-41CD-BF35-5254C4DA6D6F}.Debug|Any CPU.ActiveCfg = Release|Any CPU
+		{F47438C2-A701-41CD-BF35-5254C4DA6D6F}.Debug|Any CPU.Build.0 = Release|Any CPU
+		{F47438C2-A701-41CD-BF35-5254C4DA6D6F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F47438C2-A701-41CD-BF35-5254C4DA6D6F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4DDCA76C-0287-462B-B019-43A52BC9D1A7}.Debug|Any CPU.ActiveCfg = Release|Any CPU
+		{4DDCA76C-0287-462B-B019-43A52BC9D1A7}.Debug|Any CPU.Build.0 = Release|Any CPU
+		{4DDCA76C-0287-462B-B019-43A52BC9D1A7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4DDCA76C-0287-462B-B019-43A52BC9D1A7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A8C37EE0-874A-4543-9070-A9D5A50422E5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A8C37EE0-874A-4543-9070-A9D5A50422E5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{659BD442-8942-49E4-8761-434047D72E84}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{659BD442-8942-49E4-8761-434047D72E84}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{659BD442-8942-49E4-8761-434047D72E84}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{659BD442-8942-49E4-8761-434047D72E84}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

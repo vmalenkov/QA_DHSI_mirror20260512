@@ -1,0 +1,1515 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<WebTest Name="ReminderRecall_Query_Generic_31" Id="4a62243c-b31f-4eb0-9855-e97f4fd5bcc6" Owner="" Priority="2147483647" Enabled="True" CssProjectStructure="" CssIteration="" Timeout="0" WorkItemIds="" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010" Description="" CredentialUserName="{{ENV.ENV#csv.USERID}}" CredentialPassword="0HKn+Lh2rFjzm9X54RUIwx6XQKn99XCK" PreAuthenticate="True" Proxy="default" StopOnError="False" RecordedResultFile="WebTest1.88222fdf-d205-45d0-a0e2-91156087f9b3.rec.webtestresult" ResultsLocale="">
+  <Items>
+    <Condition UniqueStringId="1ad727ca-26c9-4b91-8ed0-021c781d5695">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="Login_RR_Query" />
+          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+          <RuleParameter Name="Value" Value="true" />
+          <RuleParameter Name="IgnoreCase" Value="True" />
+          <RuleParameter Name="UseRegularExpression" Value="False" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <Condition UniqueStringId="4fdc4d1c-4300-4078-a487-9a53b73c8dd5">
+            <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+              <RuleParameters>
+                <RuleParameter Name="ContextParameterName" Value="ENV.ENV#csv.ENV" />
+                <RuleParameter Name="ComparisonOperator" Value="Equals" />
+                <RuleParameter Name="Value" Value="PPE4" />
+                <RuleParameter Name="IgnoreCase" Value="True" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+              </RuleParameters>
+            </ConditionalRule>
+            <Then>
+              <Items>
+                <IncludedWebTest Name="PPE4 Login" Path="..\login\ppe4 login.webtest" Id="3211a99a-f0ea-4833-bbd3-be57b2b0d6b2" IsCodedWebTest="False" InheritWebTestSettings="False" />
+              </Items>
+            </Then>
+            <Else />
+          </Condition>
+          <Condition UniqueStringId="caa0121a-a732-4bd8-914f-d29d157999c2">
+            <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+              <RuleParameters>
+                <RuleParameter Name="ContextParameterName" Value="ENV.ENV#csv.ENV" />
+                <RuleParameter Name="ComparisonOperator" Value="Equals" />
+                <RuleParameter Name="Value" Value="PPE2" />
+                <RuleParameter Name="IgnoreCase" Value="True" />
+                <RuleParameter Name="UseRegularExpression" Value="False" />
+              </RuleParameters>
+            </ConditionalRule>
+            <Then>
+              <Items>
+                <IncludedWebTest Name="PPE4 Login" Path="..\login\ppe4 login.webtest" Id="3211a99a-f0ea-4833-bbd3-be57b2b0d6b2" IsCodedWebTest="False" InheritWebTestSettings="False" />
+              </Items>
+            </Then>
+            <Else />
+          </Condition>
+          <Condition UniqueStringId="df8f6169-0261-4de8-9094-093aa4eb5bde">
+            <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+              <RuleParameters>
+                <RuleParameter Name="ContextParameterName" Value="ENV.ENV#csv.ENV" />
+                <RuleParameter Name="ComparisonOperator" Value="Equals" />
+                <RuleParameter Name="Value" Value="QA.*?" />
+                <RuleParameter Name="IgnoreCase" Value="True" />
+                <RuleParameter Name="UseRegularExpression" Value="True" />
+              </RuleParameters>
+            </ConditionalRule>
+            <Then>
+              <Items>
+                <IncludedWebTest Name="Login_QA_Generic_31" Path="..\login\login_qa_generic_31.webtest" Id="bbdf5a55-3b37-4769-ad6d-7e6c8cdbd7a9" IsCodedWebTest="False" InheritWebTestSettings="False" />
+              </Items>
+            </Then>
+            <Else />
+          </Condition>
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+    <Comment CommentText="Create RR" />
+    <Request Method="GET" Guid="fc4ff5cc-f8eb-4bb4-b179-556cf16695f8" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="24" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName=" Create Forecast Query" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ClientWeb/pages/search/clientSearch.xhtml?tab=com.ibm.pdc.ephs.immunization" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractHiddenFields, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="1" DisplayName="Extract Hidden Fields" Description="Extract all hidden fields from the response and place them into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <CorrelationExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam1.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam2.javax.faces.source" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="241" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam3.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam4.javax.faces.partial.execute" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="241" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam5.javax.faces.partial.render" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot;&gt;&lt;di" />
+            <RuleParameter Name="Index" Value="25" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam6.javax.faces.behavior.event" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="&quot;,e:&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot;,p:&quot;" />
+            <RuleParameter Name="Index" Value="2" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam7.javax.faces.partial.event" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="&quot;,e:&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot;,p:&quot;" />
+            <RuleParameter Name="Index" Value="2" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam8.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox:0" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam9.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox:2" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="2" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam10.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam11.javax.faces.source" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="248" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam12.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam13.javax.faces.partial.execute" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="248" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam14.javax.faces.partial.render" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot;&gt;&lt;di" />
+            <RuleParameter Name="Index" Value="25" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam15.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox:0" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam16.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox:1" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="1" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam17.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox:2" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="2" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam18.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam19.javax.faces.source" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="248" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam20.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam21.javax.faces.partial.execute" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="248" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam22.javax.faces.partial.render" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot;&gt;&lt;di" />
+            <RuleParameter Name="Index" Value="25" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam23.form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio:1" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="1" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam24.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam25.javax.faces.source" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="335" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam26.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam27.javax.faces.partial.execute" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="334" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam28.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam29.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam30.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam31.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam32.javax.faces.partial.render" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot;&gt;&lt;di" />
+            <RuleParameter Name="Index" Value="25" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam33.javax.faces.behavior.event" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="&quot;,e:&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot;,p:&quot;" />
+            <RuleParameter Name="Index" Value="8" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam34.javax.faces.partial.event" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="&quot;,e:&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot;,p:&quot;" />
+            <RuleParameter Name="Index" Value="8" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam35.form:ForecastStatusSearchCriteria_diseasePickList:pickList_add" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam36.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox:0" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam37.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox:1" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="1" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam38.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox:2" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="2" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam39.form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio:1" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="1" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam40.form:ForecastStatusSearchAdvancedCriteria_ClientAddress:selectOneRadio" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchAdvancedCriteria_ClientAddress:selectOneRadio:0" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam41.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam42.javax.faces.source" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; nam" />
+            <RuleParameter Name="Index" Value="27" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam43.javax.faces.partial.execute" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="231" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam44.actionMenuSearch:commandButtonId" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; nam" />
+            <RuleParameter Name="Index" Value="27" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam45.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox:0" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam46.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox:1" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="1" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam47.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox:2" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="2" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam48.form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio:1" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="1" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam49.form:ForecastStatusSearchAdvancedCriteria_ClientAddress:selectOneRadio" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchAdvancedCriteria_ClientAddress:selectOneRadio:0" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam50.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam51.javax.faces.source" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; nam" />
+            <RuleParameter Name="Index" Value="55" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam52.javax.faces.partial.execute" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="231" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam53.actionMenuSaveQueryAndList:commandButtonId" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; nam" />
+            <RuleParameter Name="Index" Value="55" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam54.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox:0" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam55.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox:1" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="1" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam56.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox:2" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="2" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam57.form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio:1" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="1" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractFormField, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam58.form:ForecastStatusSearchAdvancedCriteria_ClientAddress:selectOneRadio" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="form:ForecastStatusSearchAdvancedCriteria_ClientAddress:selectOneRadio:0" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+            <RuleParameter Name="Index" Value="0" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam59.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam60.javax.faces.source" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="423" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam61.javax.faces.partial.execute" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="423" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam62.javax.faces.partial.render" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="423" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam63.form:ForecastStatusSearchResults_SaveQueryAndListPanel_saveQueryAndListDialogId" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value=" id=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="423" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam64.form:ForecastStatusSearchResults_SaveQueryAndListPanel_saveQueryAndListDialogId_contentLoad" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam65.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam66.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam67.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam68.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam69.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam70.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam71.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam72.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam73.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam74.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam75.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam76.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam77.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam78.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam79.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam80.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam81.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam82.primefaces.ignoreautoupdate" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractText, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="FormPostParam83.javax.faces.partial.ajax" DisplayName="" Description="">
+          <RuleParameters>
+            <RuleParameter Name="StartsWith" Value="red=&quot;" />
+            <RuleParameter Name="EndsWith" Value="&quot; cla" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="UseRegularExpression" Value="False" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="Required" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </CorrelationExtractionRules>
+      <RequestPlugins>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.RqGetTimeStamp, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="RqGetTimeStamp" Description="" />
+        <RequestPlugin Classname="PanoramaPlagins.RQ.FormatContextParameter, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatContextParameter" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Source" Value="" />
+            <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.DOBDateFrom" />
+            <RuleParameter Name="Type" Value="date" />
+            <RuleParameter Name="Format" Value="yyyy/MM/dd" />
+            <RuleParameter Name="AFTER" Value="True" />
+            <RuleParameter Name="BEFORE" Value="False" />
+          </RuleParameters>
+        </RequestPlugin>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.FormatContextParameter, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatContextParameter" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.DOBDateTo" />
+            <RuleParameter Name="Type" Value="date" />
+            <RuleParameter Name="Format" Value="yyyy/MM/dd" />
+            <RuleParameter Name="AFTER" Value="True" />
+            <RuleParameter Name="BEFORE" Value="False" />
+          </RuleParameters>
+        </RequestPlugin>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.FormatContextParameter, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="FormatContextParameter" Description="">
+          <RuleParameters>
+            <RuleParameter Name="Name" Value="RRQuery.RemainderRecall#csv.RecallDate" />
+            <RuleParameter Name="Type" Value="date" />
+            <RuleParameter Name="Format" Value="yyyy/MM/dd" />
+            <RuleParameter Name="AFTER" Value="True" />
+            <RuleParameter Name="BEFORE" Value="False" />
+          </RuleParameters>
+        </RequestPlugin>
+      </RequestPlugins>
+    </Request>
+    <Comment CommentText="Enter Query Parameters" />
+    <Request Method="POST" Guid="50b5b4b0-0452-4549-bc3a-1d6119a69c59" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="11" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName=" Create Forecast Query-Forecast Status as of Date" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam1.javax.faces.partial.ajax}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchCriteria_ForecastStatusAsOfDate:dateInput" RecordedValue="form:ForecastStatusSearchCriteria_ForecastStatusAsOfDate:dateInput" CorrelationBinding="{{FormPostParam2.javax.faces.source}}" UrlEncode="True" />
+        <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam3.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchCriteria_ForecastStatusAsOfDate:dateInput" RecordedValue="form:ForecastStatusSearchCriteria_ForecastStatusAsOfDate:dateInput" CorrelationBinding="{{FormPostParam4.javax.faces.partial.execute}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.render" Value="actionMenuPanel" RecordedValue="actionMenuPanel" CorrelationBinding="{{FormPostParam5.javax.faces.partial.render}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.behavior.event" Value="dateSelect" RecordedValue="dateSelect" CorrelationBinding="{{FormPostParam6.javax.faces.behavior.event}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.event" Value="dateSelect" RecordedValue="dateSelect" CorrelationBinding="{{FormPostParam7.javax.faces.partial.event}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatusAsOfDate:dateInput_input" Value="{{RRQuery.RemainderRecall#csv.RecallDate}}" RecordedValue="2018/01/16" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="POST" Guid="a58f1237-5754-4d6d-b390-c5100e7157f7" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName=" Create Forecast Query- Forecast Status Due" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam10.javax.faces.partial.ajax}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" RecordedValue="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" CorrelationBinding="{{FormPostParam11.javax.faces.source}}" UrlEncode="True" />
+        <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam12.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" RecordedValue="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" CorrelationBinding="{{FormPostParam13.javax.faces.partial.execute}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.render" Value="actionMenuPanel" RecordedValue="actionMenuPanel" CorrelationBinding="{{FormPostParam14.javax.faces.partial.render}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.behavior.event" Value="change" RecordedValue="change" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.event" Value="change" RecordedValue="change" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" Value="1323187" RecordedValue="1323187" CorrelationBinding="{{FormPostParam8.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" Value="1323189" RecordedValue="1323189" CorrelationBinding="{{FormPostParam9.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="POST" Guid="95b19c02-dacb-4347-afb1-1d15e635319d" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="23" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Create Forecast Query- Forecast Status Eligible" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam18.javax.faces.partial.ajax}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" RecordedValue="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" CorrelationBinding="{{FormPostParam19.javax.faces.source}}" UrlEncode="True" />
+        <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam20.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" RecordedValue="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" CorrelationBinding="{{FormPostParam21.javax.faces.partial.execute}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.render" Value="actionMenuPanel" RecordedValue="actionMenuPanel" CorrelationBinding="{{FormPostParam22.javax.faces.partial.render}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.behavior.event" Value="change" RecordedValue="change" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.event" Value="change" RecordedValue="change" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" Value="1323187" RecordedValue="1323187" CorrelationBinding="{{FormPostParam15.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" Value="1323188" RecordedValue="1323188" CorrelationBinding="{{FormPostParam16.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" Value="1323189" RecordedValue="1323189" CorrelationBinding="{{FormPostParam17.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Comment CommentText="Forecast By" />
+    <Request Method="POST" Guid="e1e5fdb1-420a-4200-b6ff-3aa44e2c65ff" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Create Forecast Query-By Disease" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam24.javax.faces.partial.ajax}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio" RecordedValue="form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio" CorrelationBinding="{{FormPostParam25.javax.faces.source}}" UrlEncode="True" />
+        <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam26.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchCriteria_ForecastByRadio:radioButtonPanel" RecordedValue="form:ForecastStatusSearchCriteria_ForecastByRadio:radioButtonPanel" CorrelationBinding="{{FormPostParam27.javax.faces.partial.execute}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.render" Value="form:ForecastStatusSearchCriteria_ForecastByRadio:radioButtonPanel form:ForecastStatusSearchCriteria_AgentOrDiseaseDisplayGroup form:ForecastStatusSearchCriteria_DeferImmzPanel actionMenuPanel form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadioPrintable" RecordedValue="form:ForecastStatusSearchCriteria_ForecastByRadio:radioButtonPanel form:ForecastStatusSearchCriteria_AgentOrDiseaseDisplayGroup form:ForecastStatusSearchCriteria_DeferImmzPanel actionMenuPanel form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadioPrintable" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.behavior.event" Value="valueChange" RecordedValue="valueChange" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.event" Value="change" RecordedValue="change" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio" Value="2" RecordedValue="2" CorrelationBinding="{{FormPostParam23.form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="POST" Guid="1ffd2ac0-7f07-4d50-a124-ec65d8aaea54" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="2" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Create Forecast Query-ISPA" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+      </Headers>
+      <RequestPlugins>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.AddDynamicFormPostParam, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="AddDynamicFormPostParam" Description="">
+          <RuleParameters>
+            <RuleParameter Name="ParamNM" Value="form:ForecastStatusSearchCriteria_diseasePickList:pickList_transferred" />
+            <RuleParameter Name="XPATH" Value="" />
+            <RuleParameter Name="BEFORE" Value="False" />
+            <RuleParameter Name="AFTER" Value="True" />
+            <RuleParameter Name="REGEX" Value="[a-zA-Z0-9]{8}-[a-zA-Z0-9]{4}-[a-zA-Z0-9]{4}-[a-zA-Z0-9]{4}-[a-zA-Z0-9]{12}" />
+          </RuleParameters>
+        </RequestPlugin>
+        <RequestPlugin Classname="PanoramaPlagins.RQ.AddDynamicFormPostParam, PanoramaPlagins, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" DisplayName="AddDynamicFormPostParam" Description="">
+          <RuleParameters>
+            <RuleParameter Name="ParamNM" Value="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" />
+            <RuleParameter Name="XPATH" Value="" />
+            <RuleParameter Name="BEFORE" Value="False" />
+            <RuleParameter Name="AFTER" Value="True" />
+            <RuleParameter Name="REGEX" Value="[a-zA-Z0-9]{8}-[a-zA-Z0-9]{4}-[a-zA-Z0-9]{4}-[a-zA-Z0-9]{4}-[a-zA-Z0-9]{12}" />
+          </RuleParameters>
+        </RequestPlugin>
+      </RequestPlugins>
+      <FormPostHttpBody>
+        <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam28.javax.faces.partial.ajax}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchCriteria_DiseaseGroup:iTermSelectManyMenu" RecordedValue="form:ForecastStatusSearchCriteria_DiseaseGroup:iTermSelectManyMenu" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam29.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchCriteria_DiseaseGroup:iTermSelectManyMenu" RecordedValue="form:ForecastStatusSearchCriteria_DiseaseGroup:iTermSelectManyMenu" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.render" Value="form:ForecastStatusSearchCriteria_diseasePickList" RecordedValue="form:ForecastStatusSearchCriteria_diseasePickList" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.behavior.event" Value="valueChange" RecordedValue="valueChange" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.event" Value="change" RecordedValue="change" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_DiseaseGroup:iTermSelectManyMenu_input" Value="{{DiseaseGroupID}}" RecordedValue="1323148" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Condition UniqueStringId="434f5415-4918-4987-b814-d37c928be104">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="Login_RR_Query" />
+          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+          <RuleParameter Name="Value" Value="aaaaaaaaaaa" />
+          <RuleParameter Name="IgnoreCase" Value="True" />
+          <RuleParameter Name="UseRegularExpression" Value="False" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <Request Method="POST" Guid="1552f7a6-c6ab-45a0-96db-4d7d8bdc76ba" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="6" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+              <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+              <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+            </Headers>
+            <FormPostHttpBody>
+              <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam30.javax.faces.partial.ajax}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchCriteria_diseasePickList:pickList" RecordedValue="form:ForecastStatusSearchCriteria_diseasePickList:pickList" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam31.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchCriteria_diseasePickList:pickList" RecordedValue="form:ForecastStatusSearchCriteria_diseasePickList:pickList" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.render" Value="actionMenuPanel" RecordedValue="actionMenuPanel" CorrelationBinding="{{FormPostParam32.javax.faces.partial.render}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.behavior.event" Value="transfer" RecordedValue="transfer" CorrelationBinding="{{FormPostParam33.javax.faces.behavior.event}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.event" Value="transfer" RecordedValue="transfer" CorrelationBinding="{{FormPostParam34.javax.faces.partial.event}}" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_transferred" Value="e83fd549-4e83-4d11-9686-3b2dd2914862" RecordedValue="e83fd549-4e83-4d11-9686-3b2dd2914862" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_transferred" Value="7f146f8c-12d3-43e0-9c7b-621d1879ce52" RecordedValue="7f146f8c-12d3-43e0-9c7b-621d1879ce52" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_transferred" Value="e1046a6e-22fe-49d5-ab01-90576a25285a" RecordedValue="e1046a6e-22fe-49d5-ab01-90576a25285a" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_transferred" Value="db9c5698-0725-4978-9d17-1b4edfe9afb2" RecordedValue="db9c5698-0725-4978-9d17-1b4edfe9afb2" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_transferred" Value="57c57fab-db30-463a-b1bc-bb14a1913876" RecordedValue="57c57fab-db30-463a-b1bc-bb14a1913876" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_transferred" Value="1bf65714-5fd8-40e0-a6df-48b03f7e9742" RecordedValue="1bf65714-5fd8-40e0-a6df-48b03f7e9742" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_transferred" Value="e951f544-40eb-4f1a-92c1-7e0d9f44c828" RecordedValue="e951f544-40eb-4f1a-92c1-7e0d9f44c828" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_transferred" Value="ebc3a941-5217-4e92-aebc-45840d2c2c40" RecordedValue="ebc3a941-5217-4e92-aebc-45840d2c2c40" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_transferred" Value="a262227e-d60b-43f3-9ca9-ad23f32af757" RecordedValue="a262227e-d60b-43f3-9ca9-ad23f32af757" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_add" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam35.form:ForecastStatusSearchCriteria_diseasePickList:pickList_add}}" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_source_filter" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target_filter" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" Value="e83fd549-4e83-4d11-9686-3b2dd2914862" RecordedValue="e83fd549-4e83-4d11-9686-3b2dd2914862" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" Value="7f146f8c-12d3-43e0-9c7b-621d1879ce52" RecordedValue="7f146f8c-12d3-43e0-9c7b-621d1879ce52" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" Value="e1046a6e-22fe-49d5-ab01-90576a25285a" RecordedValue="e1046a6e-22fe-49d5-ab01-90576a25285a" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" Value="db9c5698-0725-4978-9d17-1b4edfe9afb2" RecordedValue="db9c5698-0725-4978-9d17-1b4edfe9afb2" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" Value="57c57fab-db30-463a-b1bc-bb14a1913876" RecordedValue="57c57fab-db30-463a-b1bc-bb14a1913876" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" Value="1bf65714-5fd8-40e0-a6df-48b03f7e9742" RecordedValue="1bf65714-5fd8-40e0-a6df-48b03f7e9742" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" Value="e951f544-40eb-4f1a-92c1-7e0d9f44c828" RecordedValue="e951f544-40eb-4f1a-92c1-7e0d9f44c828" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" Value="ebc3a941-5217-4e92-aebc-45840d2c2c40" RecordedValue="ebc3a941-5217-4e92-aebc-45840d2c2c40" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" Value="a262227e-d60b-43f3-9ca9-ad23f32af757" RecordedValue="a262227e-d60b-43f3-9ca9-ad23f32af757" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+    <Request Method="POST" Guid="1552f7a6-c6ab-45a0-96db-4d7d8bdc76ba" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="6" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Create Forecast Query-ISPA-elected Diseases" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam30.javax.faces.partial.ajax}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchCriteria_diseasePickList:pickList" RecordedValue="form:ForecastStatusSearchCriteria_diseasePickList:pickList" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam31.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchCriteria_diseasePickList:pickList" RecordedValue="form:ForecastStatusSearchCriteria_diseasePickList:pickList" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.render" Value="actionMenuPanel" RecordedValue="actionMenuPanel" CorrelationBinding="{{FormPostParam32.javax.faces.partial.render}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.behavior.event" Value="transfer" RecordedValue="transfer" CorrelationBinding="{{FormPostParam33.javax.faces.behavior.event}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.event" Value="transfer" RecordedValue="transfer" CorrelationBinding="{{FormPostParam34.javax.faces.partial.event}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_transferred" Value="{{form:ForecastStatusSearchCriteria_diseasePickList:pickList_transferred}}" RecordedValue="ebc3a941-5217-4e92-aebc-45840d2c2c40" CorrelationBinding="" UrlEncode="False" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_add" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam35.form:ForecastStatusSearchCriteria_diseasePickList:pickList_add}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_source_filter" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target_filter" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" Value="{{form:ForecastStatusSearchCriteria_diseasePickList:pickList_target}}" RecordedValue="a262227e-d60b-43f3-9ca9-ad23f32af757" CorrelationBinding="" UrlEncode="False" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Comment CommentText="Generate Client List" />
+    <Request Method="POST" Guid="502b3073-9ca3-46aa-85a0-1420d82adaf5" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Generate Client List" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam41.javax.faces.partial.ajax}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.source" Value="actionMenuSearch:commandButtonId" RecordedValue="actionMenuSearch:commandButtonId" CorrelationBinding="{{FormPostParam42.javax.faces.source}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.execute" Value="form:querySearchCriteriaPanel" RecordedValue="form:querySearchCriteriaPanel" CorrelationBinding="{{FormPostParam43.javax.faces.partial.execute}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.render" Value="actionMenuSearch actionMenuPanel extendedActionMenuPanel consentDialogId form" RecordedValue="actionMenuSearch actionMenuPanel extendedActionMenuPanel consentDialogId form" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="actionMenuSearch:commandButtonId" Value="actionMenuSearch:commandButtonId" RecordedValue="actionMenuSearch:commandButtonId" CorrelationBinding="{{FormPostParam44.actionMenuSearch:commandButtonId}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatusAsOfDate:dateInput_input" Value="{{RRQuery.RemainderRecall#csv.RecallDate}}" RecordedValue="2018/01/16" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" Value="1323187" RecordedValue="1323187" CorrelationBinding="{{FormPostParam36.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" Value="1323188" RecordedValue="1323188" CorrelationBinding="{{FormPostParam37.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" Value="1323189" RecordedValue="1323189" CorrelationBinding="{{FormPostParam38.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_HealthRegion:orgNameAutoComplete:autoComplete_input" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_HealthRegion:orgNameAutoComplete:autoComplete_hinput" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ClientDOBRange:frompicker:dateInput_input" Value="{{RRQuery.RemainderRecall#csv.DOBDateFrom}}" RecordedValue="1998/01/01" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ClientDOBRange:topicker:dateInput_input" Value="{{RRQuery.RemainderRecall#csv.DOBDateTo}}" RecordedValue="1998/01/01" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio" Value="2" RecordedValue="2" CorrelationBinding="{{FormPostParam39.form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_DiseaseGroup:iTermSelectManyMenu_input" Value="1323148" RecordedValue="1323148" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_source_filter" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target_filter" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" Value="{{form:ForecastStatusSearchCriteria_diseasePickList:pickList_target}}" RecordedValue="a262227e-d60b-43f3-9ca9-ad23f32af757" CorrelationBinding="" UrlEncode="False" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_Panel_collapsed" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_ClientAddress:selectOneRadio" Value="1323166" RecordedValue="1323166" CorrelationBinding="{{FormPostParam40.form:ForecastStatusSearchAdvancedCriteria_ClientAddress:selectOneRadio}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PreferLangGrade:iTermSelectOneMenu_focus" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PreferLangGrade:iTermSelectOneMenu_input" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PostalCode1:inputMask" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PostalCode2:inputMask" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PostalCode3:inputMask" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PostalCode4:inputMask" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_AdvancedSearchPanel_collapsed" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="dc88eb29-4b27-452c-a335-140c4cd1cdc9" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="10" Timeout="300" ParseDependentRequests="False" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml#searchResultsAnchor" ReportingName="" IgnoreHttpStatusCode="False" />
+    <Comment CommentText="Save Query and Client List" />
+    <Request Method="POST" Guid="a61074ab-c4a0-455b-8dce-ec120e811079" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Save Query and Client List" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam50.javax.faces.partial.ajax}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.source" Value="actionMenuSaveQueryAndList:commandButtonId" RecordedValue="actionMenuSaveQueryAndList:commandButtonId" CorrelationBinding="{{FormPostParam51.javax.faces.source}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.execute" Value="form:querySearchCriteriaPanel" RecordedValue="form:querySearchCriteriaPanel" CorrelationBinding="{{FormPostParam52.javax.faces.partial.execute}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.render" Value="actionMenuSaveQueryAndList actionMenuPanel form" RecordedValue="actionMenuSaveQueryAndList actionMenuPanel form" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="actionMenuSaveQueryAndList:commandButtonId" Value="actionMenuSaveQueryAndList:commandButtonId" RecordedValue="actionMenuSaveQueryAndList:commandButtonId" CorrelationBinding="{{FormPostParam53.actionMenuSaveQueryAndList:commandButtonId}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatusAsOfDate:dateInput_input" Value="{{RRQuery.RemainderRecall#csv.RecallDate}}" RecordedValue="2018/01/16" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" Value="1323187" RecordedValue="1323187" CorrelationBinding="{{FormPostParam45.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" Value="1323188" RecordedValue="1323188" CorrelationBinding="{{FormPostParam46.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" Value="1323189" RecordedValue="1323189" CorrelationBinding="{{FormPostParam47.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_HealthRegion:orgNameAutoComplete:autoComplete_input" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_HealthRegion:orgNameAutoComplete:autoComplete_hinput" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ClientDOBRange:frompicker:dateInput_input" Value="{{RRQuery.RemainderRecall#csv.DOBDateFrom}}" RecordedValue="1998/01/01" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ClientDOBRange:topicker:dateInput_input" Value="{{RRQuery.RemainderRecall#csv.DOBDateTo}}" RecordedValue="1998/01/01" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio" Value="2" RecordedValue="2" CorrelationBinding="{{FormPostParam48.form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_DiseaseGroup:iTermSelectManyMenu_input" Value="1323148" RecordedValue="1323148" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_source_filter" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target_filter" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" Value="{{form:ForecastStatusSearchCriteria_diseasePickList:pickList_target}}" RecordedValue="a262227e-d60b-43f3-9ca9-ad23f32af757" CorrelationBinding="" UrlEncode="False" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_Panel_collapsed" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_ClientAddress:selectOneRadio" Value="1323166" RecordedValue="1323166" CorrelationBinding="{{FormPostParam49.form:ForecastStatusSearchAdvancedCriteria_ClientAddress:selectOneRadio}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PreferLangGrade:iTermSelectOneMenu_focus" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PreferLangGrade:iTermSelectOneMenu_input" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PostalCode1:inputMask" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PostalCode2:inputMask" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PostalCode3:inputMask" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PostalCode4:inputMask" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_AdvancedSearchPanel_collapsed" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="POST" Guid="9b888131-dcc6-41b4-9a6f-cbf11482c966" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="4" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam59.javax.faces.partial.ajax}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_saveQueryAndListDialogId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_saveQueryAndListDialogId" CorrelationBinding="{{FormPostParam60.javax.faces.source}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_saveQueryAndListDialogId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_saveQueryAndListDialogId" CorrelationBinding="{{FormPostParam61.javax.faces.partial.execute}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.render" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_saveQueryAndListDialogId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_saveQueryAndListDialogId" CorrelationBinding="{{FormPostParam62.javax.faces.partial.render}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchResults_SaveQueryAndListPanel_saveQueryAndListDialogId" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_saveQueryAndListDialogId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_saveQueryAndListDialogId" CorrelationBinding="{{FormPostParam63.form:ForecastStatusSearchResults_SaveQueryAndListPanel_saveQueryAndListDialogId}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchResults_SaveQueryAndListPanel_saveQueryAndListDialogId_contentLoad" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam64.form:ForecastStatusSearchResults_SaveQueryAndListPanel_saveQueryAndListDialogId_contentLoad}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatusAsOfDate:dateInput_input" Value="{{RRQuery.RemainderRecall#csv.RecallDate}}" RecordedValue="2018/01/16" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" Value="1323187" RecordedValue="1323187" CorrelationBinding="{{FormPostParam54.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" Value="1323188" RecordedValue="1323188" CorrelationBinding="{{FormPostParam55.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox" Value="1323189" RecordedValue="1323189" CorrelationBinding="{{FormPostParam56.form:ForecastStatusSearchCriteria_ForecastStatus:selectManyCheckbox}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_HealthRegion:orgNameAutoComplete:autoComplete_input" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_HealthRegion:orgNameAutoComplete:autoComplete_hinput" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ClientDOBRange:frompicker:dateInput_input" Value="{{RRQuery.RemainderRecall#csv.DOBDateFrom}}" RecordedValue="1998/01/01" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ClientDOBRange:topicker:dateInput_input" Value="{{RRQuery.RemainderRecall#csv.DOBDateTo}}" RecordedValue="1998/01/01" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio" Value="2" RecordedValue="2" CorrelationBinding="{{FormPostParam57.form:ForecastStatusSearchCriteria_ForecastByRadio:selectOneRadio}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_DiseaseGroup:iTermSelectManyMenu_input" Value="1323148" RecordedValue="1323148" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_source_filter" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target_filter" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" Value="{{form:ForecastStatusSearchCriteria_diseasePickList:pickList_target}}" RecordedValue="a262227e-d60b-43f3-9ca9-ad23f32af757" CorrelationBinding="" UrlEncode="False" />
+        <FormPostParameter Name="form:ForecastStatusSearchCriteria_Panel_collapsed" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_ClientAddress:selectOneRadio" Value="1323166" RecordedValue="1323166" CorrelationBinding="{{FormPostParam58.form:ForecastStatusSearchAdvancedCriteria_ClientAddress:selectOneRadio}}" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PreferLangGrade:iTermSelectOneMenu_focus" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PreferLangGrade:iTermSelectOneMenu_input" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PostalCode1:inputMask" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PostalCode2:inputMask" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PostalCode3:inputMask" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_PostalCode4:inputMask" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchAdvancedCriteria_AdvancedSearchPanel_collapsed" Value="true" RecordedValue="true" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchResults_DataTable:dataTable:ForecastStatusSearchResults_clientID:filter" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchResults_DataTable:dataTable:ForecastStatusSearchResults_clientName:filter" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchResults_DataTable:dataTable:ForecastStatusSearchResults_clientDOBFilter_input" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchResults_DataTable:dataTable_rppDD" Value="25" RecordedValue="25" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchResults_DataTable:dataTable_selection" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchResults_Panel_collapsed" Value="false" RecordedValue="false" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form_SUBMIT" Value="1" RecordedValue="1" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="POST" Guid="635284b9-35e1-4e19-8f2c-21bee57e79ca" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam65.javax.faces.partial.ajax}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryName:inputText" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam66.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryName:inputText" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.render" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.behavior.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryName:inputText" Value="rrtest" RecordedValue="rrtest" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="POST" Guid="f95dee43-bc7d-466e-8c47-a382ed7992f4" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="3" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Save Query and Client List-Query Name" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam67.javax.faces.partial.ajax}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryName:inputText" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam68.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryName:inputText" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.render" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.behavior.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryName:inputText" Value="{{TIMESTAMP}}" RecordedValue="rrtest2" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="POST" Guid="c2bc6da6-c4e6-4522-ab06-2ac15ecec872" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="4" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Save Query and Client List-Query Type" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam69.javax.faces.partial.ajax}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryType:iTermSelectOneMenu" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryType:iTermSelectOneMenu" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam70.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryType:iTermSelectOneMenu" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryType:iTermSelectOneMenu" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.render" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.behavior.event" Value="change" RecordedValue="change" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.event" Value="change" RecordedValue="change" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryType:iTermSelectOneMenu_focus" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchResults_SaveQueryAndListPanel_QueryType:iTermSelectOneMenu_input" Value="1323174" RecordedValue="1323174" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Condition UniqueStringId="7afb5964-742f-426d-9016-b3e2e710d0e3">
+      <ConditionalRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.StringComparisonRule, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" DisplayName="String Comparison" Description="The condition is met when the provided string matches the content of the provided context parameter.">
+        <RuleParameters>
+          <RuleParameter Name="ContextParameterName" Value="Login_RR_Query" />
+          <RuleParameter Name="ComparisonOperator" Value="Equals" />
+          <RuleParameter Name="Value" Value="aaaaaaaaaaaaaaaaaaaaaaa" />
+          <RuleParameter Name="IgnoreCase" Value="True" />
+          <RuleParameter Name="UseRegularExpression" Value="False" />
+        </RuleParameters>
+      </ConditionalRule>
+      <Then>
+        <Items>
+          <Request Method="POST" Guid="d66d55c0-9d06-4c52-afdf-252f3de12559" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+              <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+              <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+            </Headers>
+            <FormPostHttpBody>
+              <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam71.javax.faces.partial.ajax}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam72.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.render" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.behavior.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" Value="test" RecordedValue="test" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+          <Request Method="POST" Guid="948fa38d-c6db-41e0-9c72-54a776955579" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+              <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+              <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+            </Headers>
+            <FormPostHttpBody>
+              <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam73.javax.faces.partial.ajax}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam74.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.render" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.behavior.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" Value="" RecordedValue="" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+          <Request Method="POST" Guid="eaceda8b-b82f-4411-8fc7-8d0a10dbaf9c" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="2" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+              <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+              <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+            </Headers>
+            <FormPostHttpBody>
+              <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam75.javax.faces.partial.ajax}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam76.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.render" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.behavior.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" Value="rr" RecordedValue="rr" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+          <Request Method="POST" Guid="553fbe42-134a-4f41-a4f6-ace1caadaeb8" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+              <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+              <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+            </Headers>
+            <FormPostHttpBody>
+              <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam77.javax.faces.partial.ajax}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam78.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.render" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.behavior.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" Value="rrtestlist" RecordedValue="rrtestlist" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+          <Request Method="POST" Guid="c5092ee3-5568-45a8-9320-e842c3f24968" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="2" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="" IgnoreHttpStatusCode="False">
+            <Headers>
+              <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+              <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+              <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+            </Headers>
+            <FormPostHttpBody>
+              <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam79.javax.faces.partial.ajax}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam80.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.render" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.behavior.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.partial.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" Value="rrtestlist1" RecordedValue="rrtestlist1" CorrelationBinding="" UrlEncode="True" />
+              <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+            </FormPostHttpBody>
+          </Request>
+        </Items>
+      </Then>
+      <Else />
+    </Condition>
+    <Request Method="POST" Guid="448f8345-79a9-4b36-853f-adfe50a4af95" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="1" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Save Query and Client List-Client List Name" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+      </Headers>
+      <FormPostHttpBody>
+        <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam81.javax.faces.partial.ajax}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="primefaces.ignoreautoupdate" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam82.primefaces.ignoreautoupdate}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.render" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId form:ForecastStatusSearchResults_SaveQueryAndListPanel_queryResetButtonId" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.behavior.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.event" Value="keyup" RecordedValue="keyup" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchResults_SaveQueryAndListPanel_ClientListName:inputText" Value="{{TIMESTAMP}}" RecordedValue="rrtestlist2" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="POST" Guid="603dd3cb-de9b-4d9b-b3ba-d26e695ff1f7" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="" ReportingName="Save Query and Client List-Save" IgnoreHttpStatusCode="False">
+      <Headers>
+        <Header Name="Accept" Value="application/xml, text/xml, */*; q=0.01" />
+        <Header Name="X-Requested-With" Value="XMLHttpRequest" />
+        <Header Name="Referer" Value="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" />
+      </Headers>
+      <ExtractionRules>
+        <ExtractionRule Classname="Microsoft.VisualStudio.TestTools.WebTesting.Rules.ExtractRegularExpression, Microsoft.VisualStudio.QualityTools.WebTestFramework, Version=10.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" VariableName="RRQuery.RemainderRecall#csv.QueryID" DisplayName="Extract Regular Expression" Description="Extract text from the response matching a regular expression and place it into the test context.">
+          <RuleParameters>
+            <RuleParameter Name="RegularExpression" Value="(?&lt;=span class=\&quot;phsdsm-text\&quot;&gt;)\d*(?=&lt;/span&gt;&lt;img id=\&quot;form:j_id_3_ab)" />
+            <RuleParameter Name="IgnoreCase" Value="False" />
+            <RuleParameter Name="Required" Value="True" />
+            <RuleParameter Name="Index" Value="0" />
+            <RuleParameter Name="HtmlDecode" Value="True" />
+            <RuleParameter Name="UseGroups" Value="False" />
+          </RuleParameters>
+        </ExtractionRule>
+      </ExtractionRules>
+      <FormPostHttpBody>
+        <FormPostParameter Name="javax.faces.partial.ajax" Value="true" RecordedValue="true" CorrelationBinding="{{FormPostParam83.javax.faces.partial.ajax}}" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.source" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId:commandButtonId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId:commandButtonId" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.execute" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId:commandButtonId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId:commandButtonId" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.partial.render" Value="form actionMenuPanel" RecordedValue="form actionMenuPanel" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId:commandButtonId" Value="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId:commandButtonId" RecordedValue="form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId:commandButtonId" CorrelationBinding="" UrlEncode="True" />
+        <FormPostParameter Name="javax.faces.ViewState" Value="{{$HIDDEN1.javax.faces.ViewState}}" RecordedValue="auDm/x3otAI77bJ1K9ms5zCo7eDUhdRmzZC4DtF9KkTRktAL" CorrelationBinding="" UrlEncode="True" />
+      </FormPostHttpBody>
+    </Request>
+    <Request Method="GET" Guid="e28186f1-66f1-436a-a17c-c82daea0a784" Version="1.1" Url="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml" ThinkTime="0" Timeout="300" ParseDependentRequests="True" FollowRedirects="True" RecordResult="True" Cache="False" ResponseTimeGoal="0" Encoding="utf-8" ExpectedHttpStatusCode="0" ExpectedResponseUrl="{{ENV.ENV#csv.HOST}}/phsdsm/ImmsWeb/pages/reminderRecall/query/searchForecastStatus.xhtml#saveQueryAnchor" ReportingName="" IgnoreHttpStatusCode="False" />
+  </Items>
+  <DataSources>
+    <DataSource Name="ENV" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\..\Data\ENV.csv">
+      <Tables>
+        <DataSourceTable Name="ENV#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+    <DataSource Name="RRQuery" Provider="Microsoft.VisualStudio.TestTools.DataSource.CSV" Connection="|DataDirectory|\..\..\Data\RemainderRecall.csv">
+      <Tables>
+        <DataSourceTable Name="RemainderRecall#csv" SelectColumns="SelectAllColumns" AccessMethod="Sequential" />
+      </Tables>
+    </DataSource>
+  </DataSources>
+  <ContextParameters>
+    <ContextParameter Name="Login_RR_Query" Value="true" />
+    <ContextParameter Name="ClientListTxt" Value="1000145422" />
+    <ContextParameter Name="CohortId" Value="" />
+    <ContextParameter Name="CohortResultSetId" Value="" />
+    <ContextParameter Name="ReminderRecallId" Value="" />
+    <ContextParameter Name="TIMESTAMP" Value="" />
+    <ContextParameter Name="clientSelected" Value="" />
+    <ContextParameter Name="SchID" Value="" />
+    <ContextParameter Name="SchNM" Value="" />
+    <ContextParameter Name="DiseaseGroupID" Value="1323148" />
+    <ContextParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_transferred" Value="NA" />
+    <ContextParameter Name="form:ForecastStatusSearchCriteria_diseasePickList:pickList_target" Value="NA" />
+  </ContextParameters>
+</WebTest>

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xsd:schema xmlns:cns="http://ibo.integration.ephs.pdc.ibm.com/Common/" xmlns:sns="http://ibo.integration.ephs.pdc.ibm.com/Security/" xmlns:tns="http://ibo.integration.ephs.pdc.ibm.com/Address/" xmlns:ins="http://ibo.integration.ephs.pdc.ibm.com/ITerm/" xmlns="http://ibo.integration.ephs.pdc.ibm.com/Address/" elementFormDefault="unqualified" targetNamespace="http://ibo.integration.ephs.pdc.ibm.com/Address/" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <xsd:import schemaLocation="Common.xsd" namespace="http://ibo.integration.ephs.pdc.ibm.com/Common/" />
+  <xsd:import schemaLocation="TerminologyServices.xsd" namespace="http://ibo.integration.ephs.pdc.ibm.com/ITerm/" />
+  <xsd:annotation>
+    <xsd:documentation>Encapsulates the integration data model
+			for the
+			emergency contact.</xsd:documentation>
+  </xsd:annotation>
+  <xsd:simpleType name="AddressID">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="cns:InternalIdentifier" />
+  </xsd:simpleType>
+  <xsd:simpleType name="UnitNumber">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="StreetNumber">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="StreetName">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="POBox">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="Station">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="RPO">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="RuralRoute">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:simpleType name="PostalCode">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:restriction base="xsd:string">
+      <xsd:maxLength value="100" />
+    </xsd:restriction>
+  </xsd:simpleType>
+  <xsd:complexType name="AddressLookup">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:choice>
+      <xsd:element name="id" type="tns:AddressID" />
+    </xsd:choice>
+  </xsd:complexType>
+  <xsd:complexType name="AddressReference">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element name="id" type="tns:AddressID" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AddressReferences">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element maxOccurs="unbounded" name="address" type="tns:AddressReference" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AddressCommon">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="id" type="tns:AddressID" />
+      <xsd:element name="preferred" type="xsd:boolean" />
+      <xsd:element minOccurs="0" name="unitNumber" type="tns:UnitNumber" />
+      <xsd:element minOccurs="0" name="streetNumber" type="tns:StreetNumber" />
+      <xsd:element minOccurs="0" name="streetName" type="tns:StreetName" />
+      <xsd:element minOccurs="0" name="poBox" type="tns:POBox" />
+      <xsd:element minOccurs="0" name="station" type="tns:Station" />
+      <xsd:element minOccurs="0" name="rpo" type="tns:RPO" />
+      <xsd:element minOccurs="0" name="ruralRoute" type="tns:RuralRoute" />
+      <xsd:element minOccurs="0" name="postalCode" type="tns:PostalCode" />
+      <xsd:element name="effectiveFrom" type="cns:SystemDateTime" />
+      <xsd:element minOccurs="0" name="effectiveTo" type="cns:SystemDateTime" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AddressUpload">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:AddressCommon">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="streetType" type="ins:CodedConceptLookup" />
+          <xsd:element minOccurs="0" name="streetDirection" type="ins:CodedConceptLookup" />
+          <xsd:element minOccurs="0" name="city" type="ins:CodedConceptLookup" />
+          <xsd:element minOccurs="0" name="province" type="ins:CodedConceptLookup" />
+          <xsd:element minOccurs="0" name="country" type="ins:CodedConceptLookup" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="Address">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:complexContent mixed="false">
+      <xsd:extension base="tns:AddressCommon">
+        <xsd:sequence>
+          <xsd:element minOccurs="0" name="streetType" type="ins:CodedConceptReference" />
+          <xsd:element minOccurs="0" name="streetDirection" type="ins:CodedConceptReference" />
+          <xsd:element minOccurs="0" name="city" type="ins:CodedConceptReference" />
+          <xsd:element minOccurs="0" name="province" type="ins:CodedConceptReference" />
+          <xsd:element minOccurs="0" name="country" type="ins:CodedConceptReference" />
+          <xsd:element name="createdBy" type="cns:CreatedBy" />
+          <xsd:element name="createdOn" type="cns:CreatedOn" />
+          <xsd:element minOccurs="0" name="modifiedBy" type="cns:ModifiedBy" />
+          <xsd:element minOccurs="0" name="modifiedOn" type="cns:ModifiedOn" />
+          <xsd:element minOccurs="0" name="deleted" type="cns:Deleted" />
+        </xsd:sequence>
+      </xsd:extension>
+    </xsd:complexContent>
+  </xsd:complexType>
+  <xsd:complexType name="Addresses">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="address" type="tns:Address" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AddressUploads">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="address" type="tns:AddressUpload" />
+      <xsd:element minOccurs="0" maxOccurs="unbounded" name="delete" type="tns:AddressLookup" />
+    </xsd:sequence>
+  </xsd:complexType>
+  <xsd:complexType name="AddressQuery">
+    <xsd:annotation>
+      <xsd:documentation>TODO</xsd:documentation>
+    </xsd:annotation>
+    <xsd:sequence>
+      <xsd:element minOccurs="0" name="unitNumber" type="tns:UnitNumber" />
+      <xsd:element minOccurs="0" name="streetNumber" type="tns:StreetNumber" />
+      <xsd:element minOccurs="0" name="streetName" type="tns:StreetName" />
+      <xsd:element minOccurs="0" name="poBox" type="tns:POBox" />
+      <xsd:element minOccurs="0" name="station" type="tns:Station" />
+      <xsd:element minOccurs="0" name="rpo" type="tns:RPO" />
+      <xsd:element minOccurs="0" name="ruralRoute" type="tns:RuralRoute" />
+      <xsd:element minOccurs="0" name="streetType" type="ins:CodedConceptReference" />
+      <xsd:element minOccurs="0" name="streetDirection" type="ins:CodedConceptReference" />
+      <xsd:element minOccurs="0" name="city" type="ins:CodedConceptReference" />
+      <xsd:element minOccurs="0" name="province" type="ins:CodedConceptReference" />
+      <xsd:element minOccurs="0" name="country" type="ins:CodedConceptReference" />
+    </xsd:sequence>
+  </xsd:complexType>
+</xsd:schema>
