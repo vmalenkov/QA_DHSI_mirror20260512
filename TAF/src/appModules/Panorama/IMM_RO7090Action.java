@@ -224,7 +224,7 @@ public class IMM_RO7090Action extends BaseAction{
 			    Thread.sleep(Properties.waitShort);
 			    action = "Verify Select All Gender";
 			    if(reports.verifyPresent_SelectAllGenderButton()!= null) {
-			    	reports.click_SelectAllGenderButton();	
+			       reports.click_SelectAllGenderButton_JavascriptExecutor(driver);	
 				   test.pass(action + " - selected");
 			    }else {
 			     test.fail(action + " - not present");

@@ -450,11 +450,11 @@ public class IMM_CORO0001Action extends BaseAction{
 			  action = "Verify CORO0001 generated successfully";
 			  if(res != null)
 			  {
-				   if(res.contains("CORO0001"))
+				   if(res.contains("Mumps"))
 				      {
 				       test.pass(action + " - verified");
 				      } else {
-					          test.fail(action + " CORO0001 - is not in report text");  
+					          test.fail(action + " Mumps - is not in report text");  
 				             }
 			  }
 			  else {
