@@ -542,10 +542,10 @@ public class InvReports extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0120 [Select All Catalogue Category]";
 				appModules.Panorama.INV_RO0120Action.SelectAll_AvailableCatalogueCategory(driver, test);			
-				
+				Thread.sleep(Properties.waitLong);
 				action = "RO0120 [Select HPCode]";
 				appModules.Panorama.INV_RO0120Action.Select_HPCode(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
-				
+				Thread.sleep(Properties.waitLong);
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0120 [Generate Report Now and Verify]";
 					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
