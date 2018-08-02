@@ -300,6 +300,7 @@ public class IMM_RO7020BAction extends BaseAction{
 						    action = "Select Clients Up to Date or Eligible value";
 						    if(reports.verifyPresent_RO7020BUptodateList()!= null) {
 						    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+						    	Thread.sleep(Properties.waitShort);
 						    	reports.click_RO7020BUptodateLabel();
 						    	Thread.sleep(Properties.waitShort);
 						       	reports.select_RO7020BUptodateList(upToDate);

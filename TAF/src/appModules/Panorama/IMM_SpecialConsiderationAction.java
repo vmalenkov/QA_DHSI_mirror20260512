@@ -107,7 +107,7 @@ public class IMM_SpecialConsiderationAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  
+			  Thread.sleep(Properties.waitShort);
 			  action = "Click Antigen";
 			  if(spConsideration.verifyPresent_AntigenButton()!= null) {
 				  spConsideration.click_AntigenButton();

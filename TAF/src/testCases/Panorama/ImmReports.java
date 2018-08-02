@@ -634,4 +634,32 @@ public class ImmReports extends BaseTestCase{
 		Util.printLog(test,action + " - " + result,5);
 		return result; 
 	}
+	
+	public String CORO0001(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+		String action = ""; 
+		try {
+ 		   //Thread.sleep(10000);
+ 		   Boolean testPass = true;
+ 		   result = "Pass";
+ 		    		   
+ 		   action = "CORO0001";
+ 		   appModules.Panorama.IMM_CORO0001Action.CORO0001(driver, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 7)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 8)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 9)));
+		  
+		  if(test.getStatus() != Status.PASS){
+			  result = "Fail";
+		  }
+		}catch (Exception e) {
+			result = this.reportException(action, test, e, driver, reportFolder);
+   		}
+		Util.printLog(test,action + " - " + result,5);
+		return result; 
+	}
 }

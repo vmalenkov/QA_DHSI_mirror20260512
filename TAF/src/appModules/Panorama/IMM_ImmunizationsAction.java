@@ -171,6 +171,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
+			  Thread.sleep(Properties.waitShort);
 			  action = "Select LotNumber";
 			  if(immunizations.verifyPresent_LotNumberButton()!= null) {
 				  immunizations.click_LotNumberButton();
@@ -188,11 +189,11 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  Thread.sleep(Properties.waitShort);
 			  action = "Select Site";
 			  if(immunizations.verifyPresent_SiteButton()!= null) {
-				  immunizations.click_SiteButton();
+				  immunizations.click_SiteButton_JavascriptExecutor(driver);
 				  Thread.sleep(Properties.waitShort);
 				  if(immunizations.verifyPresent_SiteLabel()!= null)
 				  {
-				  immunizations.click_SiteLabel();
+				  immunizations.click_SiteLabel_JavascriptExecutor(driver);
 				  test.pass(action + " - selected");
 				  } else {
 					  test.fail(action + " - site not present");

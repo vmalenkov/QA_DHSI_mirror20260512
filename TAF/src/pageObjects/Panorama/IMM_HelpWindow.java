@@ -1,9 +1,11 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
@@ -49,6 +51,14 @@ private WebElement INVKnowledgeBaseLink;
 private String defaultvalue_INVKnowledgeBaseLink = "Inventory Knowledge Base";
 public String defaultvalue_INVKnowledgeBaseLink (){
 return defaultvalue_INVKnowledgeBaseLink;
+}
+
+
+@SearchWith (inPage = IMM_HelpWindow.PAGE, locatorsFile = ObjectRepositoryJSON, name = "INVOGPMSSOnlineHelpLink")
+private WebElement INVOGPMSSOnlineHelpLink;
+private String defaultvalue_INVOGPMSSOnlineHelpLink = "OGPMSS Online Help";
+public String defaultvalue_INVOGPMSSOnlineHelpLink (){
+return defaultvalue_INVOGPMSSOnlineHelpLink;
 }
 
 
@@ -441,6 +451,86 @@ INVKnowledgeBaseLink.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
+public void click_INVOGPMSSOnlineHelpLink(){
+INVOGPMSSOnlineHelpLink.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_INVOGPMSSOnlineHelpLink_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(INVOGPMSSOnlineHelpLink).click(INVOGPMSSOnlineHelpLink).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_INVOGPMSSOnlineHelpLink_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", INVOGPMSSOnlineHelpLink);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_INVOGPMSSOnlineHelpLink(){
+return INVOGPMSSOnlineHelpLink.getText();
+}
+
+public void assertText_INVOGPMSSOnlineHelpLink(String expectedValue){
+Assert.assertEquals(expectedValue, INVOGPMSSOnlineHelpLink.getText());
+}
+
+public boolean verifyText_INVOGPMSSOnlineHelpLink(String expectedValue){
+if(INVOGPMSSOnlineHelpLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_INVOGPMSSOnlineHelpLink(String attributeName, String expectedValue){
+if(INVOGPMSSOnlineHelpLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_INVOGPMSSOnlineHelpLink(){
+if (getElement_INVOGPMSSOnlineHelpLink() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "INVOGPMSSOnlineHelpLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_INVOGPMSSOnlineHelpLink()==null) return null;
+}
+INVOGPMSSOnlineHelpLink.isDisplayed();
+return INVOGPMSSOnlineHelpLink;
+}
+
+public WebElement verifyEnabled_INVOGPMSSOnlineHelpLink() throws Exception {
+try{
+INVOGPMSSOnlineHelpLink.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!INVOGPMSSOnlineHelpLink.isEnabled()) {
+throw new Exception("INVOGPMSSOnlineHelpLink is not Enabled");
+}
+return INVOGPMSSOnlineHelpLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_INVOGPMSSOnlineHelpLink(){
+try{
+return waitForObject(this.PAGE, "INVOGPMSSOnlineHelpLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_INVOGPMSSOnlineHelpLink(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(INVOGPMSSOnlineHelpLink).perform();
+INVOGPMSSOnlineHelpLink.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
 public void click_ContactUsLink(){
 ContactUsLink.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -549,6 +639,12 @@ test.pass(action + " - verified");
 }
 action = "IMM_HelpWindow [INVKnowledgeBaseLink]";
 if (verifyPresent_INVKnowledgeBaseLink() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_HelpWindow [INVOGPMSSOnlineHelpLink]";
+if (verifyPresent_INVOGPMSSOnlineHelpLink() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

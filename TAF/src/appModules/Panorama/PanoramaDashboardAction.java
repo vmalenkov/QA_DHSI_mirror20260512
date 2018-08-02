@@ -3,6 +3,7 @@ package appModules.Panorama;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
 
 import appModules.BaseAction;
 import pageObjects.BasePage;
@@ -99,7 +100,7 @@ public class PanoramaDashboardAction extends BaseAction{
 			  
 			  action = "DashboardPage [PageTitle]" + " " + title;
 			  if(panoramaDashboardPage.verifyPresent_PageTitleLabel()!= null) {
-				  if(panoramaDashboardPage.verifyText_PageTitleLabel(title)) {
+				  if(panoramaDashboardPage.getElement_PageTitleLabel().getText().contains(title)) {
 					  test.pass(action + " - verified");
 				  }else {
 					  test.fail(action + " - Title [" + panoramaDashboardPage.getText_PageTitleLabel() 
@@ -232,6 +233,13 @@ public class PanoramaDashboardAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
+			  action = "Help Window [INVOGPMSSOnlineHelpLink]";
+			  if(helpWindow.verifyPresent_INVOGPMSSOnlineHelpLink()!=null) {
+				  test.pass(action + " - verified");
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			
 			  action = "Help Window [Contact Us Link]";
 			  if(helpWindow.verifyPresent_ContactUsLink()!=null) {
 				  test.pass(action + " - verified");
@@ -313,6 +321,13 @@ public class PanoramaDashboardAction extends BaseAction{
 			  
 			  action = "Help Window [INVKnowledgeBaseLink]";
 			  if(helpWindow.verifyPresent_INVKnowledgeBaseLink()!=null) {
+				  test.pass(action + " - verified");
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			  
+			  action = "Help Window [INVOGPMSSOnlineHelpLink]";
+			  if(helpWindow.verifyPresent_INVOGPMSSOnlineHelpLink()!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
@@ -436,4 +451,366 @@ public class PanoramaDashboardAction extends BaseAction{
 		}
 	}
 	
+	public static void VerifyPHIXWindow(WebDriver driver,ExtentTest test) throws Exception{
+		String action = "";
+		boolean isPass = true;
+		try{
+			
+			pageObjects.Panorama.PanoramaDashboardPage panoramaDashboardPage=(pageObjects.Panorama.PanoramaDashboardPage)BasePage.getWebPage(pageObjects.Panorama.PanoramaDashboardPage.PAGE, driver);
+			pageObjects.PHIX.PHIXDashboardPage PHIXDashboardPage=PageFactory.initElements(driver, pageObjects.PHIX.PHIXDashboardPage.class);
+			  
+			action = "DashboardPage [Extension Links: PHIX] Click on Link";
+			try{
+				panoramaDashboardPage.click_PHIXLink();
+				test.pass(action + " - clicked");
+			}catch (Exception e){
+				test.fail(action + " - failed");
+				throw e;
+			}
+			
+			action = "PHIX Window [HeaderTitleLabel]";
+			String winHandleBefore = driver.getWindowHandle();
+		  
+			for(String winHandle : driver.getWindowHandles()){
+			    driver.switchTo().window(winHandle);
+			}
+			
+			if(PHIXDashboardPage.verifyPresent_HeaderTitleLabel()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "PHIX Window [FileUploadButton]";
+			if(PHIXDashboardPage.verifyPresent_FileUploadButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "PHIX Window [GridFilterSourceTextBox]";
+			if(PHIXDashboardPage.verifyPresent_GridFilterSourceTextBox()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "PHIX Window [ClientGridWebElement]";
+			if(PHIXDashboardPage.verifyPresent_ClientGridWebElement()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "PHIX Window [ClientGridHeaders]";
+			if(PHIXDashboardPage.verifyPresent_ClientGridHeadersWebElement()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			driver.close();
+			driver.switchTo().window(winHandleBefore);  
+			
+	 	}catch (Exception e){
+	 		test.fail(action + " - failed");
+	 		throw e;
+	 	}
+	}
+	
+	public static void VerifySTIXWindow(WebDriver driver,ExtentTest test) throws Exception{
+		String action = "";
+		boolean isPass = true;
+		try{
+			
+			pageObjects.Panorama.PanoramaDashboardPage panoramaDashboardPage=(pageObjects.Panorama.PanoramaDashboardPage)BasePage.getWebPage(pageObjects.Panorama.PanoramaDashboardPage.PAGE, driver);
+			//pageObjects.STIX.FilesPage STIXFilesPage=PageFactory.initElements(driver, pageObjects.STIX.FilesPage.class);
+			
+			action = "DashboardPage [Extension Links: STIX] Click on Link";
+			try{
+				panoramaDashboardPage.click_STIXLink();
+				test.pass(action + " - clicked");
+			}catch (Exception e){
+				test.fail(action + " - failed");
+				throw e;
+			}
+			
+			String winHandleBefore = driver.getWindowHandle();
+		  
+			for(String winHandle : driver.getWindowHandles()){
+			    driver.switchTo().window(winHandle);
+			}
+		  
+			pageObjects.STIX.FilesPage STIXFilesPage=(pageObjects.STIX.FilesPage)BasePage.getWebPage(pageObjects.STIX.FilesPage.PAGE, driver);
+
+			action = "STIX Window [Files Button]";
+			if(STIXFilesPage.verifyPresent_FilesButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "STIX Window [Schools Button]";
+			if(STIXFilesPage.verifyPresent_SchoolsButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "STIX Window [Students Button]";
+			if(STIXFilesPage.verifyPresent_StudentsButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "STIX Window [StudentDetails Button]";
+			if(STIXFilesPage.verifyPresent_StudentDetailsButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "STIX Window [Messages Button]";
+			if(STIXFilesPage.verifyPresent_SchoolsButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			driver.close();
+			driver.switchTo().window(winHandleBefore);
+			
+		}catch (Exception e){
+	 		test.fail(action + " - failed");
+	 		throw e;
+	 	}
+	}
+	
+	public static void VerifyOIAWindow(WebDriver driver,ExtentTest test) throws Exception{
+		String action = "";
+		boolean isPass = true;
+		try{
+			
+			pageObjects.Panorama.PanoramaDashboardPage panoramaDashboardPage=(pageObjects.Panorama.PanoramaDashboardPage)BasePage.getWebPage(pageObjects.Panorama.PanoramaDashboardPage.PAGE, driver);
+			//pageObjects.OIA.WelcomePage OIAWelcomePage=(pageObjects.OIA.WelcomePage)BasePage.getWebPage(pageObjects.OIA.WelcomePage.PAGE, driver);
+			
+			action = "DashboardPage [Extension Links: OIA] Click on Link";
+			try{
+				panoramaDashboardPage.click_OIAAdminLink();
+				test.pass(action + " - clicked");
+			}catch (Exception e){
+				test.fail(action + " - failed");
+				throw e;
+			}
+			
+			String winHandleBefore = driver.getWindowHandle();
+			  
+			for(String winHandle : driver.getWindowHandles()){
+			    driver.switchTo().window(winHandle);
+			}
+			
+			pageObjects.OIA.WelcomePage OIAWelcomePage=(pageObjects.OIA.WelcomePage)BasePage.getWebPage(pageObjects.OIA.WelcomePage.PAGE, driver);
+
+			action = "OIA Window [Header Title Label]";
+			if(OIAWelcomePage.verifyPresent_HeaderTitleLabel()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIA Window [NOVA Button]";
+			if(OIAWelcomePage.verifyPresent_NOVAButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIA Window [IFIS Button]";
+			if(OIAWelcomePage.verifyPresent_IFISButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIA Window [Support Button]";
+			if(OIAWelcomePage.verifyPresent_SupportButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIA Window [Requisition Button]";
+			if(OIAWelcomePage.verifyPresent_RequisitionButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIA Window [Product Button]";
+			if(OIAWelcomePage.verifyPresent_ProductButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIA Window [BackToPanorama Button]";
+			if(OIAWelcomePage.verifyPresent_BackToPanoramaButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			driver.close();
+			driver.switchTo().window(winHandleBefore);
+			
+		}catch (Exception e){
+	 		test.fail(action + " - failed");
+	 		throw e;
+	 	}
+	}
+
+	public static void VerifyExtensionLinks(WebDriver driver,ExtentTest test) throws Exception{
+		String action = "";
+		boolean isPass = true;
+		try{
+			
+			pageObjects.Panorama.PanoramaDashboardPage panoramaDashboardPage=(pageObjects.Panorama.PanoramaDashboardPage)BasePage.getWebPage(pageObjects.Panorama.PanoramaDashboardPage.PAGE, driver);
+			
+			action = "DashboardPage [Extension Links: STIX] STIX Link Available";
+			if(panoramaDashboardPage.verifyPresent_STIXLink() == null) {
+				test.fail(action + " - not present");
+			} else {
+				test.pass(action + "- verified");
+			}
+			
+			//PHIX Link locator contains a preceding whitespace in PPE 
+			//versus no preceding whitespace in DTE
+			action = "DashboardPage [Extension Links: PHIX] PHIX Link Available";
+			if(panoramaDashboardPage.verifyPresent_PHIXLink() == null) {
+				test.fail(action + " - not present");
+			} else {
+				test.pass(action + "- verified");
+			}
+			
+			action = "DashboardPage [Extension Links: OIA] OIA Link Available";
+			if(panoramaDashboardPage.verifyPresent_OIAAdminLink() == null) {
+				test.fail(action + " - not present");
+			} else {
+				test.pass(action + "- verified");
+			}
+			
+			action = "DashboardPage [Extension Links: OIIDPINTool] OIIDPINTool Link Available";
+			if(panoramaDashboardPage.verifyPresent_OIIDPINToolLink() == null) {
+				test.fail(action + " - not present");
+			} else {
+				test.pass(action + "- verified");
+			}
+			
+		} catch (Exception e){
+	 		test.fail(action + " - failed");
+	 		throw e;
+	 	}
+	}
+	
+	public static void VerifyOIIDPINToolWindow(WebDriver driver,ExtentTest test) throws Exception{
+		String action = "";
+		boolean isPass = true;
+		try{
+			
+			pageObjects.Panorama.PanoramaDashboardPage panoramaDashboardPage=(pageObjects.Panorama.PanoramaDashboardPage)BasePage.getWebPage(pageObjects.Panorama.PanoramaDashboardPage.PAGE, driver);
+			//pageObjects.OIIDPINTool.SearchPage OIIDPINToolSearchPage=(pageObjects.OIIDPINTool.SearchPage)BasePage.getWebPage(pageObjects.OIIDPINTool.SearchPage.PAGE, driver);
+			
+			action = "DashboardPage [Extension Links: OIIDPINTool] Click on Link";
+			try{
+				panoramaDashboardPage.click_OIIDPINToolLink();
+				test.pass(action + " - clicked");
+			}catch (Exception e){
+				test.fail(action + " - failed");
+				throw e;
+			}
+			
+			String winHandleBefore = driver.getWindowHandle();
+			  
+			for(String winHandle : driver.getWindowHandles()){
+			    driver.switchTo().window(winHandle);
+			}
+			
+			pageObjects.OIIDPINTool.SearchPage OIIDPINToolSearchPage=(pageObjects.OIIDPINTool.SearchPage)BasePage.getWebPage(pageObjects.OIIDPINTool.SearchPage.PAGE, driver);
+
+			action = "OIIDPINTool Window [Header Title Label]";
+			if(OIIDPINToolSearchPage.verifyPresent_HeaderTitleLabel()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [OIIDSearch TextBox]";
+			if(OIIDPINToolSearchPage.verifyPresent_OIIDSearchTextBox()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [OIIDSearch Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_OIIDSearchButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [OIIDClear Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_OIIDClearButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [ResetPIN Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_ResetPINButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [UpdateEmail Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_UpdateEmailButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [DisablePIN Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_DisablePINButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [ClientTab Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_ClientTabButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [LoginAttempts Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_LoginAttemptsButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+			action = "OIIDPINTool Window [LastRequestHistory Button]";
+			if(OIIDPINToolSearchPage.verifyPresent_LastRequestHistoryButton()!=null) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+			
+		} catch (Exception e){
+	 		test.fail(action + " - failed");
+	 		throw e;
+	 	}
+	}
 }

@@ -473,10 +473,10 @@ public class IMM_MassImmsAction extends BaseAction{
 			  
 			  action = "Select DOB radio button";
 			  if(massImms.verifyPresent_DOBRadioButton()!= null) {
-				 massImms.select_DOBRadioButton(); 
+				/* massImms.select_DOBRadioButton(); 
 				 if(!massImms.isChecked_DOBRadioButton())
 				     massImms.getElement_DOBRadioButton().click();
-				 if(!massImms.isChecked_DOBRadioButton())
+				 if(!massImms.isChecked_DOBRadioButton()) */
 				   ((JavascriptExecutor) driver).executeScript("arguments[0].click();", massImms.getElement_DOBRadioButton());
 				// if(!massImms.isChecked_DOBRadioButton())
 				//	 massImms.getElement_DOBRadioButton().sendKeys(Keys.ENTER);
@@ -583,7 +583,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			  
+			  Thread.sleep(Properties.waitLong);
 			  action = "Select client on worksheet";
 			  if(massImms.verifyPresent_SelectClientWorksheetCheckBox()!= null) {
 				 massImms.select_SelectClientWorksheetCheckBox(); 
@@ -641,6 +641,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  test.fail(action + " - not selected");
 		     } 
 			  
+			  Thread.sleep(Properties.waitShort);
 			  action = "Click save consent button";
 			  if(massImms.verifyPresent_SaveConsentButton()!= null) {
 				  massImms.click_SaveConsentButton();
@@ -738,7 +739,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			  
+			  Thread.sleep(Properties.waitShort);
 			  action = "Click return button";
 			  if(massImms.verifyPresent_ReturnButton()!= null) {
 				  massImms.click_ReturnButton();
