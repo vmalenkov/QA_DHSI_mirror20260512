@@ -1,3 +1,0 @@
-﻿2015_04Apr_22: QA1: DOB range - 1997/01/01:1997/01/01 - test load script
-2015_04Apr_22: QA1: DOB range - 1997/01/02:1997/01/02 - test load script
-2013_04Apr_23: QA1: DOB range - 1997/01/03:1997/01/12 - test load script

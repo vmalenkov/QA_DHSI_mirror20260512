@@ -1,9 +1,0 @@
-﻿<?xml version='1.0' encoding='utf-8'?>
-<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="PanoramaPlagins.Properties" GeneratedClassName="Settings">
-  <Profiles />
-  <Settings>
-    <Setting Name="PanoramaPlagins_InventoryProvider_InventoryProvider" Type="(Web Service URL)" Scope="Application">
-      <Value Profile="(Default)">http://10.69.10.70:8080/InventoryWebServicesWeb/InventoryProvider</Value>
-    </Setting>
-  </Settings>
-</SettingsFile>

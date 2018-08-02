@@ -1,2 +1,0 @@
-RowNum,generateEvent,invokeIHR,psw,resultDir,mapPath,decompressPath,extractPath
-1,1,1,pin,C:/01.MOH/05.DM/Test/Report,C:/01.MOH/05.DM/ExtractMap.xlsx,C:/01.MOH/05.DM/Test/Report_Clinic101510_M2D12_h14m59s47_ms162/decompress,

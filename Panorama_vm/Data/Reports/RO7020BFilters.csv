@@ -1,3 +1,0 @@
-Report,OutputFormat,ClientID,SchoolID,SchoolDesc,DateFrom,DateTo,EventID,ProviderNm,RRQueryID,AtRiskDate,Disease
-QAF-RO7020B,Excel,,,XXSupportSecondary1-123456,1999/01/01,1999/12/31,,,,!CURRENTDATE!,Type B viral hepatitis
-PPE2-RO7020B,Excel,,,BAYVIEW PUBLIC SCHOOL-036994,2006/02/02,2007/02/02,,,,!CURRENTDATE!,Type B viral hepatitis
