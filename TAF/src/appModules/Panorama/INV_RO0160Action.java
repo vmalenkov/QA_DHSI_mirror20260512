@@ -203,8 +203,12 @@ public class INV_RO0160Action extends INV_ROBaseAction{
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0160 Filters [Selecte All ReqID]";
-			
-			INV_ReportFilterPg.click_RO0160SelecteAllReqIDButton();
+			try {
+				INV_ReportFilterPg.click_RO0160SelecteAllReqIDButton();
+			}catch(org.openqa.selenium.WebDriverException e) {
+				Thread.sleep(Properties.waitShort);
+				INV_ReportFilterPg.click_RO0160SelecteAllReqIDButton_JavascriptExecutor(driver);
+			}
 			test.pass(action + " - clicked");
 									
 		} catch (Exception e) {

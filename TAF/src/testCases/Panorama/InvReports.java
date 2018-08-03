@@ -1336,8 +1336,13 @@ public class InvReports extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				
 				action = "RO0300 [Enter Mass Req ID]";
+				try {
 				appModules.Panorama.INV_RO0300Action.Enter_MassReqID(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
-				
+				}catch(org.openqa.selenium.WebDriverException e) {
+					Thread.sleep(Properties.waitLong);
+					appModules.Panorama.INV_RO0300Action.Enter_MassReqID(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
+				}
+					
 				//Thread.sleep(Properties.waitShort);
 				
 				if (test.getStatus() == Status.PASS) {

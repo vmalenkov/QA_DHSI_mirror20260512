@@ -214,8 +214,12 @@ public class INV_RO0385Action extends INV_ROBaseAction{
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0385 Filters [Selecte All Trade Name]";
-			
-			INV_ReportFilterPg.click_RO0385SelecteAllTradeNameButton();
+			try {	
+				INV_ReportFilterPg.click_RO0385SelecteAllTradeNameButton();
+			}catch(org.openqa.selenium.WebDriverException e) {
+				Thread.sleep(Properties.waitShort);
+				INV_ReportFilterPg.click_RO0385SelecteAllTradeNameButton_JavascriptExecutor(driver);
+			}
 			test.pass(action + " - clicked");
 									
 		} catch (Exception e) {
