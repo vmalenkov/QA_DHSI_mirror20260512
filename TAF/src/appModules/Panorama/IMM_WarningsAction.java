@@ -86,6 +86,7 @@ public class IMM_WarningsAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
+			  Thread.sleep(Properties.waitShort);
 			  action = "Verify Add warnings window title";
 			  if(warnings.verifyPresent_AddWarningWindowLabel()!= null) {
 				  if(warnings.verifyText_AddWarningWindowLabel(warnings.defaultvalue_AddWarningWindowLabel())) {
@@ -98,6 +99,7 @@ public class IMM_WarningsAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
+			  Thread.sleep(Properties.waitShort);
 			  action = "Enter Message";
 			  if(warnings.verifyPresent_MessageTextBox()!= null) {
 				  warnings.fill_MessageTextBox("Privacy Disclaimer: Access to the System is governed and restricted by organizational privacy and protection policies. Privacy Legislation applies to all use and/or disclosure of health information.", 100);
@@ -106,6 +108,7 @@ public class IMM_WarningsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
+			  Thread.sleep(Properties.waitShort);
 			  action = "Click Apply button";
 			  if(warnings.verifyPresent_ApplyButton()!= null) {
 				  warnings.click_ApplyButton();
@@ -114,6 +117,7 @@ public class IMM_WarningsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
+			  Thread.sleep(Properties.waitShort);
 			  action = "Verify Warning added";
 			  if(warnings.verifyPresent_SelectRadioButton()!= null) {
 				  test.pass(action + " - verified");
@@ -121,6 +125,7 @@ public class IMM_WarningsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			 
+			  Thread.sleep(Properties.waitShort);
 		  	  action = "Click Save button";
 			  if(warnings.verifyPresent_SaveButton()!= null) {
 				  warnings.click_SaveButton();
