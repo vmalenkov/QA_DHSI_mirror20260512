@@ -126,6 +126,7 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 		     }
 			  
 			 ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+			 Thread.sleep(Properties.waitShort);
 			 action = "Select By Disease radio button";
 			 if(createForecastQuery.verifyPresent_ByDiseaseRadioButton()!= null) {
 				  createForecastQuery.select_ByDiseaseRadioButton();
@@ -134,17 +135,19 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			 
+			 Thread.sleep(Properties.waitShort);
 			 action = "Select ISPA";
 			 if(createForecastQuery.verifyPresent_ISPALabel()!= null) {
-				  createForecastQuery.click_ISPALabel();
+				  createForecastQuery.click_ISPALabel_JavascriptExecutor(driver);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			 
+			 Thread.sleep(Properties.waitShort);
 			 action = "Click Add All button";
 			 if(createForecastQuery.verifyPresent_AddAllButton()!= null) {
-				  createForecastQuery.click_AddAllButton();
+				  createForecastQuery.click_AddAllButton_JavascriptExecutor(driver);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
