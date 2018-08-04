@@ -161,7 +161,7 @@ public class TestEngine {
 					testObjectPath += testObjects[j] + ".";
 				}				
 				
-				Util.printLog(null,testCase + " - STARTED",5);
+				Util.printLog(null,"STARTED - " + testCase + " - STARTED",5);
 				
 				try {
 					Class<?> testClass = Class
@@ -186,7 +186,7 @@ public class TestEngine {
 					this.lastTC = testCase;
 					report.flush();
 					
-					Util.printLog(null,testCase + " ("+ currentTC + " off " + totalTCCount + ") - COMPLETED" ,5);
+					Util.printLog(null,"COMPLETED - " + testCase + " ("+ currentTC + " off " + totalTCCount + ") - COMPLETED" ,5);
 					
 					if(Util.isAlertPresent()){
 			            System.out.println(Util.isAlertPresent());
