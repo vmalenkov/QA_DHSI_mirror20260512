@@ -582,7 +582,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0150 [Navigate]";
 			appModules.Panorama.INV_RO0150Action.NavigateFilterPage(driver, test);
@@ -640,7 +640,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0155 [Navigate]";
 			appModules.Panorama.INV_RO0155Action.NavigateFilterPage(driver, test);
@@ -685,7 +685,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0158 [Navigate]";
 			appModules.Panorama.INV_RO0158Action.NavigateFilterPage(driver, test);
@@ -741,7 +741,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0160 [Navigate]";
 			appModules.Panorama.INV_RO0160Action.NavigateFilterPage(driver, test);
@@ -807,7 +807,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0180 [Navigate]";
 			appModules.Panorama.INV_RO0180Action.NavigateFilterPage(driver, test);
@@ -880,7 +880,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0190 [Navigate]";
 			appModules.Panorama.INV_RO0190Action.NavigateFilterPage(driver, test);
@@ -935,7 +935,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0200 [Navigate]";
 			appModules.Panorama.INV_RO0200Action.NavigateFilterPage(driver, test);
@@ -994,7 +994,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0210 [Navigate]";
 			appModules.Panorama.INV_RO0210Action.NavigateFilterPage(driver, test);
@@ -1056,7 +1056,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0219 [Navigate]";
 			appModules.Panorama.INV_RO0219Action.NavigateFilterPage(driver, test);
@@ -1113,7 +1113,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0230 [Navigate]";
 			appModules.Panorama.INV_RO0230Action.NavigateFilterPage(driver, test);
@@ -1178,7 +1178,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0260 [Navigate]";
 			appModules.Panorama.INV_RO0260Action.NavigateFilterPage(driver, test);
@@ -1227,7 +1227,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0290 [Navigate]";
 			appModules.Panorama.INV_RO0290Action.NavigateFilterPage(driver, test);
@@ -1276,7 +1276,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0295 [Navigate]";
 			appModules.Panorama.INV_RO0295Action.NavigateFilterPage(driver, test);
@@ -1325,7 +1325,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0300 [Navigate]";
 			appModules.Panorama.INV_RO0300Action.NavigateFilterPage(driver, test);
@@ -1381,7 +1381,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0315 [Navigate]";
 			appModules.Panorama.INV_RO0315Action.NavigateFilterPage(driver, test);
@@ -1437,7 +1437,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0350 [Navigate]";
 			appModules.Panorama.INV_RO0350Action.NavigateFilterPage(driver, test);
@@ -1489,7 +1489,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0365 [Navigate]";
 			appModules.Panorama.INV_RO0365Action.NavigateFilterPage(driver, test);
@@ -1598,7 +1598,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0374 [Navigate]";
 			appModules.Panorama.INV_RO0374Action.NavigateFilterPage(driver, test);
@@ -1649,7 +1649,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0380 [Navigate]";
 			appModules.Panorama.INV_RO0380Action.NavigateFilterPage(driver, test);
@@ -1698,7 +1698,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0385 [Navigate]";
 			appModules.Panorama.INV_RO0385Action.NavigateFilterPage(driver, test);
@@ -1757,7 +1757,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0387 [Navigate]";
 			appModules.Panorama.INV_RO0387Action.NavigateFilterPage(driver, test);
@@ -1810,7 +1810,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0390 [Navigate]";
 			appModules.Panorama.INV_RO0390Action.NavigateFilterPage(driver, test);
@@ -1865,7 +1865,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0400 [Navigate]";
 			appModules.Panorama.INV_RO0400Action.NavigateFilterPage(driver, test);
@@ -1916,7 +1916,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0410 [Navigate]";
 			appModules.Panorama.INV_RO0410Action.NavigateFilterPage(driver, test);
@@ -1967,7 +1967,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0420 [Navigate]";
 			appModules.Panorama.INV_RO0420Action.NavigateFilterPage(driver, test);
@@ -2066,7 +2066,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0440 [Navigate]";
 			appModules.Panorama.INV_RO0440Action.NavigateFilterPage(driver, test);
@@ -2115,7 +2115,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO9200A [Navigate]";
 			appModules.Panorama.INV_RO9200AAction.NavigateFilterPage(driver, test);
@@ -2167,7 +2167,7 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			appModules.Panorama.INV_ReportAction.NavigateInventoryReports(driver, test);
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO9200B [Navigate]";
 			appModules.Panorama.INV_RO9200BAction.NavigateFilterPage(driver, test);
