@@ -93,7 +93,6 @@ public class INV_RO0430Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0430 Filters [Enter StartDate]";
-			INV_ReportFilterPg.fill_RO0430StartDateTextBox(inputdata, Properties.waitShort);
 			
 			if (INV_ReportFilterPg.verifyEnabled_RO0430StartDateTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0430StartDateTextBox(inputdata, Properties.waitShort);
@@ -122,9 +121,6 @@ public class INV_RO0430Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0430 Filters [Enter EndDate]";
-			INV_ReportFilterPg.fill_RO0430EndDateTextBox(inputdata, Properties.waitShort);
-			
-			action = "RO0430 Filters [EndDate Box]";
 			if (INV_ReportFilterPg.verifyEnabled_RO0430EndDateTextBox() == null) {
 				Thread.sleep(Properties.waitImplicit);
 			}
