@@ -226,18 +226,18 @@ public class INV_RO9200BAction extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO9200B Filters [Sort Sequence Label]";
-			INV_ReportFilterPg.click_RO9200BVarianceBasedOnLabel();
+			INV_ReportFilterPg.click_RO9200BSortSequenceLabel();
 			test.pass(action + " - clicked");
 			Thread.sleep(Properties.waitLong);
 			
 			action = "RO9200B Filters [Sort Sequence List]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200BVarianceBasedOnList() != null) {
+			if (INV_ReportFilterPg.verifyPresent_RO9200BSortSequenceList() != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
-					INV_ReportFilterPg.selectbyind_RO9200BVarianceBasedOnList(DefaultListElementIndex);
+					INV_ReportFilterPg.selectbyind_RO9200BSortSequenceList(DefaultListElementIndex);
 					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
 				}else {
-					INV_ReportFilterPg.select_RO9200BVarianceBasedOnList(inputdata);
-					if (INV_ReportFilterPg.verifyText_RO9200BVarianceBasedOnLabel(inputdata)) {
+					INV_ReportFilterPg.select_RO9200BSortSequenceList(inputdata);
+					if (INV_ReportFilterPg.verifyText_RO9200BSortSequenceLabel(inputdata)) {
 						test.pass(action + " - selected [" + inputdata + "]");
 					}else {
 						test.fail(action + " - not selected [" + inputdata + "]");
