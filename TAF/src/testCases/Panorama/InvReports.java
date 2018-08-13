@@ -754,12 +754,8 @@ public class InvReports extends BaseTestCase {
 				action = "RO0160 [Select ReqType]";
 				appModules.Panorama.INV_RO0160Action.Select_ReqType(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 				
-				Thread.sleep(Properties.waitImplicit);
-				
 				action = "RO0160 [Select ReqStatus]";
 				appModules.Panorama.INV_RO0160Action.Select_ReqStatus(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
-				
-				Thread.sleep(Properties.waitImplicit);
 				
 				action = "RO0160 [Select All Requisition IDs]";
 				appModules.Panorama.INV_RO0160Action.SelectAll_AvailableReqID(driver, test);

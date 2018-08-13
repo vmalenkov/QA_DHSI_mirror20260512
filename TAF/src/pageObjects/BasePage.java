@@ -12,6 +12,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.NoSuchWindowException;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -21,6 +22,8 @@ import org.openqa.selenium.support.pagefactory.ElementLocatorFactory;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.FluentWait;
+import org.openqa.selenium.support.ui.Wait;
 
 import com.aventstack.extentreports.ExtentTest;
 import com.google.gson.JsonObject;
@@ -176,8 +179,109 @@ public class BasePage {
 		} finally {
 			driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
 		}
+		
 	}
 
+	/*public Boolean getConditionResult(WebDriver driver, String elemXPATHLocator) {
+
+		Boolean result = false;
+						
+		WebElement elem = driver.findElement(By.xpath(disabledElementXPATHLocator));		
+		String tagName = elem.getTagName();
+
+		System.out.println(tagName);
+		switch (tagName) {
+		case "input":
+			result = (elem.getAttribute("aria-expanded").equals("true"));
+			break;
+		case "button":
+		case "div":
+			
+			System.out.println("2" + elem.getTagName());
+			String classString = elem.getAttribute("class");
+			System.out.println("after getClass");
+			result = (classString.contains("ui-state-disabled") == false);
+			break;
+		case "ul":
+			result = (elem.findElements(By.tagName("li")).size() > 0);
+			break;
+		default:
+			throw new RuntimeException("Condition for " + "[" + disabledElementXPATHLocator + "] is not implemented");
+		}
+		
+		return result;
+		
+		return result;
+	}*/
+	
+	public void waitForDisabledElement(WebDriver driver, WebElement elem) {
+
+		Wait<WebDriver> wait = new FluentWait<WebDriver>(driver)
+				.withTimeout(Properties.waitImplicit/1000, TimeUnit.SECONDS)
+				.pollingEvery(500, TimeUnit.MILLISECONDS)
+				.ignoring(StaleElementReferenceException.class)
+				.ignoring(org.openqa.selenium.StaleElementReferenceException.class);
+		
+		System.out.println("1:");
+		
+		//Get Element's XPATH Locator
+		String elemXPATHLocator = elem.toString().substring(elem.toString().indexOf("xpath: ") + 7, elem.toString().length() - 1);
+		
+		System.out.println("2:");
+		
+		//Given the element's tag name, execute the corresponding wait for the appropriate disabled element
+		switch(elem.getTagName()) {
+			
+			case "ul":
+				System.out.println("switch1");
+				//Find out if selected list or dropdown list
+				if (elem.getAttribute("class").contains("ui-selectonemenu-items")) {
+					//Drop down lists
+					System.out.println("dd list");
+					elemXPATHLocator = elemXPATHLocator.replace("items", "label") + "/../div[1]/input";
+					wait.until(ExpectedConditions.attributeToBe(By.xpath(elemXPATHLocator), "aria-expanded", "true"));
+					break;
+				} else {
+					elemXPATHLocator = elemXPATHLocator + "/li";
+					System.out.println("ul");
+					//Selected Lists
+					wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.xpath(elemXPATHLocator), 1));
+					break;
+				}
+				
+			case "input":
+				//do nothing since input elements is the disabled element
+				System.out.println("TEXTBOXES");
+				//Textboxes
+				ExpectedCondition<Boolean> textBoxCondition = new
+				        ExpectedCondition<Boolean>() {
+				            public Boolean apply(WebDriver driver) {
+				                return elem.isEnabled() && elem.isDisplayed();
+				            }
+				        };
+				wait.until(textBoxCondition);
+				break;
+				
+			case "label":
+				//wait for enabled drop down list
+				elemXPATHLocator = elemXPATHLocator + "/..";
+				
+			case "button":
+				//buttons & enabled drop down list
+				wait.until(
+						ExpectedConditions.and(
+								ExpectedConditions.not(ExpectedConditions.attributeContains(By.xpath(elemXPATHLocator), "class", "ui-state-disabled")),
+								ExpectedConditions.elementToBeClickable(By.xpath(elemXPATHLocator))
+						));
+						
+				break;
+				
+			default:
+				throw new RuntimeException("Waiting for disabled element type: " + "[" + elem.getTagName() + "] is not implemented");
+		}
+		
+	}
+	
 	public static WebElement waitForObject(String pageName, String objectName) {
 		WebDriverWait wait = new WebDriverWait(Properties.driver, Properties.waitImplicit/1000);	
 		By by = null;
