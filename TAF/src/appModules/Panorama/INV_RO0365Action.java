@@ -129,10 +129,12 @@ public class INV_RO0365Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0365 Filters [EndDate Box]";
-			if (INV_ReportFilterPg.verifyEnabled_RO0365EndDateTextBox() == null) {
-				Thread.sleep(Properties.waitImplicit);
-			}
+			/*if (INV_ReportFilterPg.verifyEnabled_RO0365EndDateTextBox() == null) {
+				//Thread.sleep(Properties.waitImplicit);
+				
+			}*/
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0365EndDateTextBox());
 			if (INV_ReportFilterPg.verifyEnabled_RO0365EndDateTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0365EndDateTextBox(inputdata, Properties.waitShort);
 				if (INV_ReportFilterPg.verifyAttribute_RO0365EndDateTextBox("value", inputdata)) {
@@ -155,13 +157,15 @@ public class INV_RO0365Action extends INV_ROBaseAction {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
-
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0365PanoramaUserLabel());
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0365 Filters [Panorama User Label]";
 			INV_ReportFilterPg.click_RO0365PanoramaUserLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0365PanoramaUserList());
+
 			action = "RO0365 Filters [Panorama User List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0365PanoramaUserList() != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {

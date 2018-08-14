@@ -1,4 +1,4 @@
-package appModules.Panorama;
+ package appModules.Panorama;
 
 //import java.util.List;
 //import java.util.concurrent.TimeUnit;
@@ -115,10 +115,11 @@ public class INV_RO0390Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0390 Filters [EndDate Box]";
-			if (INV_ReportFilterPg.verifyEnabled_RO0390EndDateTextBox() == null) {
-				Thread.sleep(Properties.waitImplicit);
-			}
-			
+			/*if (INV_ReportFilterPg.verifyEnabled_RO0390EndDateTextBox() == null) {
+				//Thread.sleep(Properties.waitImplicit);
+				
+			}*/
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0390EndDateTextBox());
 			if (INV_ReportFilterPg.verifyEnabled_RO0390EndDateTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0390EndDateTextBox(inputdata, Properties.waitShort);
 				if (INV_ReportFilterPg.verifyAttribute_RO0390EndDateTextBox("value", inputdata)) {

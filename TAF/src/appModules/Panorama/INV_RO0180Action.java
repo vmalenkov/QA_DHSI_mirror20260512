@@ -170,7 +170,9 @@ public class INV_RO0180Action extends INV_ROBaseAction{
 			action = "RO0180 Filters [Start Label]";
 			INV_ReportFilterPg.click_RO0180StartLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0180StartList());
 			
 			action = "RO0180 Filters [Start List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0180StartList() != null) {
@@ -202,11 +204,14 @@ public class INV_RO0180Action extends INV_ROBaseAction{
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0180EndLabel());
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0180 Filters [End Label]";
 			INV_ReportFilterPg.click_RO0180EndLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0180EndList());
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0180 Filters [End List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0180EndList() != null) {
@@ -242,7 +247,8 @@ public class INV_RO0180Action extends INV_ROBaseAction{
 			action = "RO0180 Filters [Report UOM Label]";
 			INV_ReportFilterPg.click_RO0180ReportUOMLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0180ReportUOMList());
 			
 			action = "RO0180 Filters [Report UOM List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0180ReportUOMList() != null) {
@@ -278,7 +284,9 @@ public class INV_RO0180Action extends INV_ROBaseAction{
 			action = "RO0180 Filters [Catalogue Category Label]";
 			INV_ReportFilterPg.click_RO0180CatalogueCategoryLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0180CatalogueCategoryList());
 			
 			action = "RO0180 Filters [Catalogue Category List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0180CatalogueCategoryList() != null) {
@@ -310,11 +318,15 @@ public class INV_RO0180Action extends INV_ROBaseAction{
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0180AgentLabel());
+			
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0180 Filters [Agent Label]";
 			INV_ReportFilterPg.click_RO0180AgentLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0180AgentList());
 			
 			action = "RO0180 Filters [Agent List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0180AgentList() != null) {
@@ -350,9 +362,11 @@ public class INV_RO0180Action extends INV_ROBaseAction{
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0180 Filters [Available Prod Alt ID All]";
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0180SelecteAllProductAlternateIDButton());
 			INV_ReportFilterPg.click_RO0180SelecteAllProductAlternateIDButton();
 			test.pass(action + " - clicked");
-									
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0180SelectedProductAlternateIDList());
 		} catch (Exception e) {
 			test.fail(action + " - not clicked");
 			throw e;

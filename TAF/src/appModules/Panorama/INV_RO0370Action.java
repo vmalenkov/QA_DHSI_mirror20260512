@@ -106,6 +106,7 @@ public class INV_RO0370Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0370 Filters [Available Catalogue Category All]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0370SelecteAllCatalogueCategoryButton());
 			INV_ReportFilterPg.click_RO0370SelecteAllCatalogueCategoryButton();
 			test.pass(action + " - clicked");
 									
@@ -125,6 +126,7 @@ public class INV_RO0370Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0370 Filters [Available Contract Status All]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0370SelecteAllContractStatusButton());
 			INV_ReportFilterPg.click_RO0370SelecteAllContractStatusButton();
 			test.pass(action + " - clicked");
 									

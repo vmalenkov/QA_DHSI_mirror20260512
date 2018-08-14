@@ -84,7 +84,6 @@ public class INV_RO0387Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0387 Filters [StartDate Box]";
-						
 			if (INV_ReportFilterPg.verifyEnabled_RO0387StartDateTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0387StartDateTextBox(inputdata, Properties.waitShort);
 				if (INV_ReportFilterPg.verifyAttribute_RO0387StartDateTextBox("value", inputdata)) {
@@ -109,10 +108,11 @@ public class INV_RO0387Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0387 Filters [EndDate Box]";
-			if (INV_ReportFilterPg.verifyEnabled_RO0387EndDateTextBox() == null) {
-				Thread.sleep(Properties.waitImplicit);
-			}
+			/*if (INV_ReportFilterPg.verifyEnabled_RO0387EndDateTextBox() == null) {
+				//Thread.sleep(Properties.waitImplicit);
+			}*/
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0387EndDateTextBox());
 			if (INV_ReportFilterPg.verifyEnabled_RO0387EndDateTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0387EndDateTextBox(inputdata, Properties.waitShort);
 				if (INV_ReportFilterPg.verifyAttribute_RO0387EndDateTextBox("value", inputdata)) {

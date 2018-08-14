@@ -44,6 +44,7 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "INV_ReportFilterPg [RO0120ReportLabel]";
+			
 			if (INV_ReportFilterPg.verifyPresent_RO0120ReportLabel() == null) {
 			test.fail(action + " - not present");
 			} else {
@@ -118,6 +119,9 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0120 Filters [Selecte All Catalogue Category]";
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120SelecteAllCIButton());
+			
 			INV_ReportFilterPg.click_RO0120SelecteAllCIButton();
 			test.pass(action + " - clicked");
 									
@@ -136,9 +140,12 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0120 Filters [HPCode Label]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120HPCodeLabel());
 			INV_ReportFilterPg.click_RO0120HPCodeLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120HPCodeList());
 			
 			action = "RO0120 Filters [HPCode List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0120HPCodeList() != null) {
@@ -174,7 +181,9 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 			action = "RO0120 Filters [NumberofMonths Label]";
 			INV_ReportFilterPg.click_RO0120NumberofMonthsLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120NumberofMonthsList());
 			
 			action = "RO0120 Filters [NumberofMonths List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0120NumberofMonthsList() != null) {

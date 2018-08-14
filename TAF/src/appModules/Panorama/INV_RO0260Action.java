@@ -114,7 +114,9 @@ public class INV_RO0260Action extends INV_ROBaseAction {
 			action = "RO0260 Filters [ReqType Label]";
 			INV_ReportFilterPg.click_RO0260ReqTypeLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0260ReqTypeList());
 			
 			action = "RO0260 Filters [ReqType List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0260ReqTypeList() != null) {

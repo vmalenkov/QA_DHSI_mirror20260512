@@ -77,6 +77,7 @@ public class INV_RO0400Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0400 Filters [SPRNumber TextBox]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0400SPRNumberTextBox());
 			if (INV_ReportFilterPg.verifyPresent_RO0400SPRNumberTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0400SPRNumberTextBox(inputdata, 0);
 

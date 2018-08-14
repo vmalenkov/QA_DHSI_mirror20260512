@@ -74,6 +74,7 @@ public class INV_RO0410Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0410 Filters [PONumber TextBox]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0410PONumberTextBox());
 			if (INV_ReportFilterPg.verifyPresent_RO0410PONumberTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0410PONumberTextBox(inputdata, 0);
 

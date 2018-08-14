@@ -106,7 +106,7 @@ public class INV_RO0295Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0295 Filters [Selecte All Req Status]";
-			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0295SelecteAllReqStatusButton());
 			INV_ReportFilterPg.click_RO0295SelecteAllReqStatusButton();
 			test.pass(action + " - clicked");
 									
