@@ -132,7 +132,9 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 			action = "RO0010 Filters [HPC Label]";
 			INV_ReportFilterPg.click_RO0010HPCLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0010HPCList());
 			
 			action = "RO0010 Filters [HPC List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0010HPCList() != null) {
@@ -173,7 +175,9 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 			action = "RO0010 Filters [HPL Type Label]";
 			INV_ReportFilterPg.click_RO0010HPLTypeLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0010HPLTypeList());
 			
 			action = "RO0010 Filters [HPL Type List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0010HPLTypeList() != null) {
@@ -211,9 +215,12 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0010 Filters [Months to Expiry Label]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0010MonthsToExpiryLabel());
 			INV_ReportFilterPg.click_RO0010MonthsToExpiryLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0010MonthsToExpiryList());
 			
 			action = "RO0010 Filters [Months to Expiry List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0010HPLTypeList() != null) {
@@ -248,6 +255,7 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0010 Filters [Available Lot Status All]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0010SlectAllLotStatusButton());
 			INV_ReportFilterPg.click_RO0010SlectAllLotStatusButton();
 			test.pass(action + " - clicked");
 									

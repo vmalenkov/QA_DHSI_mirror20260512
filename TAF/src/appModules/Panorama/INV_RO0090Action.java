@@ -108,7 +108,9 @@ public class INV_RO0090Action extends INV_ROBaseAction {
 			action = "RO0090 Filters [GroupBy Label]";
 			INV_ReportFilterPg.click_RO0090GroupByLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0090GroupByList());
 			
 			action = "RO0090 Filters [GroupBy List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0090GroupByList() != null) {
@@ -144,7 +146,9 @@ public class INV_RO0090Action extends INV_ROBaseAction {
 			action = "RO0090 Filters [ReplenishmentSource Label]";
 			INV_ReportFilterPg.click_RO0090ReplenishmentSourceLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0090ReplenishmentSourceList());
 			
 			action = "RO0090 Filters [GroupBy List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0090ReplenishmentSourceList() != null) {

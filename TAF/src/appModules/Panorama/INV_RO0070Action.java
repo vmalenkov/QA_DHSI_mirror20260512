@@ -101,6 +101,7 @@ public class INV_RO0070Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0070 Filters [Selecte All Delivery Zones Button]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0070SelecteAllDeliveryZonesButton());
 			INV_ReportFilterPg.click_RO0070SelecteAllDeliveryZonesButton();
 			test.pass(action + " - clicked");
 									
@@ -121,7 +122,9 @@ public class INV_RO0070Action extends INV_ROBaseAction {
 			action = "RO0070 Filters [ReturnToHP Label]";
 			INV_ReportFilterPg.click_RO0070ReturnToHPLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0070ReturnToHPList());
 			
 			action = "RO0070 Filters [ReturnToHP List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0070ReturnToHPList() != null) {

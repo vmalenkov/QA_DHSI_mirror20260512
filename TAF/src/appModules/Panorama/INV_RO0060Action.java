@@ -119,6 +119,7 @@ public class INV_RO0060Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0060 Filters [Selecte All SDL Button]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0060SelecteAllSDLButton());
 			INV_ReportFilterPg.click_RO0060SelecteAllSDLButton();
 			test.pass(action + " - clicked");
 									
@@ -138,6 +139,7 @@ public class INV_RO0060Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0060 Filters [Selecte All SDL Button]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0060SelecteAllHPButton());
 			INV_ReportFilterPg.click_RO0060SelecteAllHPButton();
 			test.pass(action + " - clicked");
 									
@@ -156,9 +158,13 @@ public class INV_RO0060Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0060 Filters [RunBy Label]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0060RunByLabel());
+
 			INV_ReportFilterPg.click_RO0060RunByLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0060RunByList());
 			
 			action = "RO0060 Filters [RunBy List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0060RunByList() != null) {

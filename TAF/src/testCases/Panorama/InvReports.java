@@ -62,8 +62,7 @@ public class InvReports extends BaseTestCase {
 				appModules.Panorama.INV_RO0010Action.SelectAll_AvailableLotStatus(driver, test);
 				//Thread.sleep(Properties.waitLong);
 				
-				
-				action = "RO0010 [Select HPLType]";
+				action = "RO0010 [Select Months To Expiry]";
 				appModules.Panorama.INV_RO0010Action.Select_MonthstoExpiry(driver, test,
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
 
@@ -548,7 +547,7 @@ public class InvReports extends BaseTestCase {
 				//Thread.sleep(Properties.waitLong);
 				action = "RO0120 [Select HPCode]";
 				appModules.Panorama.INV_RO0120Action.Select_HPCode(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
-				Thread.sleep(Properties.waitLong);
+				//Thread.sleep(Properties.waitLong);
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0120 [Generate Report Now and Verify]";
 					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";

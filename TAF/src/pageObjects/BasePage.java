@@ -197,7 +197,6 @@ public class BasePage {
 		switch(elem.getTagName()) {
 			
 			case "ul":
-				System.out.println("switch1");
 				//Find out if selected list or dropdown list
 				if (elem.getAttribute("class").contains("ui-selectonemenu-items")) {
 					//Drop down lists

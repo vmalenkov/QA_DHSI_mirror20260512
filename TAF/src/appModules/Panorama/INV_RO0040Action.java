@@ -126,8 +126,10 @@ public class INV_RO0040Action extends INV_ROBaseAction {
 			action = "RO0040 Filters [DrillDownOrderDetails Label]";
 			INV_ReportFilterPg.click_RO0040DrillDownOrderDetailsLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0040DrillDownOrderDetailsList());
+
 			action = "RO0040 Filters [DownOrderDetails List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0040DrillDownOrderDetailsList() != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
@@ -161,6 +163,7 @@ public class INV_RO0040Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0030 Filters [Selecte All CI Button]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0040SelecteAllCIButton());
 			INV_ReportFilterPg.click_RO0040SelecteAllCIButton();
 			test.pass(action + " - clicked");
 									
@@ -181,8 +184,10 @@ public class INV_RO0040Action extends INV_ROBaseAction {
 			action = "RO0040 Filters [HP Label]";
 			INV_ReportFilterPg.click_RO0040HPLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0040HPList());
+
 			action = "RO0040 Filters [HP List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0040HPList() != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
@@ -216,9 +221,13 @@ public class INV_RO0040Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0040 Filters [ReplenishmentSource Label]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0040ReplenishmentSourceLabel());
+
 			INV_ReportFilterPg.click_RO0040ReplenishmentSourceLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0040ReplenishmentSourceList());
 			
 			action = "RO0040 Filters [ReplenishmentSource List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0040ReplenishmentSourceList() != null) {
