@@ -181,38 +181,6 @@ public class BasePage {
 		}
 		
 	}
-
-	/*public Boolean getConditionResult(WebDriver driver, String elemXPATHLocator) {
-
-		Boolean result = false;
-						
-		WebElement elem = driver.findElement(By.xpath(disabledElementXPATHLocator));		
-		String tagName = elem.getTagName();
-
-		System.out.println(tagName);
-		switch (tagName) {
-		case "input":
-			result = (elem.getAttribute("aria-expanded").equals("true"));
-			break;
-		case "button":
-		case "div":
-			
-			System.out.println("2" + elem.getTagName());
-			String classString = elem.getAttribute("class");
-			System.out.println("after getClass");
-			result = (classString.contains("ui-state-disabled") == false);
-			break;
-		case "ul":
-			result = (elem.findElements(By.tagName("li")).size() > 0);
-			break;
-		default:
-			throw new RuntimeException("Condition for " + "[" + disabledElementXPATHLocator + "] is not implemented");
-		}
-		
-		return result;
-		
-		return result;
-	}*/
 	
 	public void waitForDisabledElement(WebDriver driver, WebElement elem) {
 
@@ -222,12 +190,8 @@ public class BasePage {
 				.ignoring(StaleElementReferenceException.class)
 				.ignoring(org.openqa.selenium.StaleElementReferenceException.class);
 		
-		System.out.println("1:");
-		
 		//Get Element's XPATH Locator
 		String elemXPATHLocator = elem.toString().substring(elem.toString().indexOf("xpath: ") + 7, elem.toString().length() - 1);
-		
-		System.out.println("2:");
 		
 		//Given the element's tag name, execute the corresponding wait for the appropriate disabled element
 		switch(elem.getTagName()) {
@@ -237,13 +201,11 @@ public class BasePage {
 				//Find out if selected list or dropdown list
 				if (elem.getAttribute("class").contains("ui-selectonemenu-items")) {
 					//Drop down lists
-					System.out.println("dd list");
 					elemXPATHLocator = elemXPATHLocator.replace("items", "label") + "/../div[1]/input";
 					wait.until(ExpectedConditions.attributeToBe(By.xpath(elemXPATHLocator), "aria-expanded", "true"));
 					break;
 				} else {
 					elemXPATHLocator = elemXPATHLocator + "/li";
-					System.out.println("ul");
 					//Selected Lists
 					wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.xpath(elemXPATHLocator), 1));
 					break;
@@ -251,7 +213,6 @@ public class BasePage {
 				
 			case "input":
 				//do nothing since input elements is the disabled element
-				System.out.println("TEXTBOXES");
 				//Textboxes
 				ExpectedCondition<Boolean> textBoxCondition = new
 				        ExpectedCondition<Boolean>() {
@@ -271,6 +232,7 @@ public class BasePage {
 				wait.until(
 						ExpectedConditions.and(
 								ExpectedConditions.not(ExpectedConditions.attributeContains(By.xpath(elemXPATHLocator), "class", "ui-state-disabled")),
+								ExpectedConditions.visibilityOfElementLocated(By.xpath(elemXPATHLocator)),
 								ExpectedConditions.elementToBeClickable(By.xpath(elemXPATHLocator))
 						));
 						
