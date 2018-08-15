@@ -241,6 +241,7 @@ public class InvReports extends BaseTestCase {
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
 
 				if (test.getStatus() == Status.PASS) {
+					Thread.sleep(Properties.waitLong);
 					action = "RO0040 [Generate Report Now and Verify]";
 					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary
@@ -763,14 +764,16 @@ public class InvReports extends BaseTestCase {
 				
 				action = "RO0160 [Select All Requisition IDs]";
 				appModules.Panorama.INV_RO0160Action.SelectAll_AvailableReqID(driver, test);
-
+				
+				Thread.sleep(Properties.waitLong);
 				action = "RO0160 [Enter Number of Labels]";
 				appModules.Panorama.INV_RO0160Action.Enter_NumberOfLabels(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
 				
 				//Troubleshooting NumberOfLabelsToPrint TextBox deleting the entered input
-				Thread.sleep(Properties.waitShort);
+				
 				
 				if (test.getStatus() == Status.PASS) {
+					Thread.sleep(Properties.waitShort);
 					action = "RO0160 [Generate Report Now and Verify]";
 					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
@@ -1390,10 +1393,10 @@ public class InvReports extends BaseTestCase {
 			appModules.Panorama.INV_RO0315Action.ValidateINV_ReportFilterPg(driver, test);
 			
 			if (test.getStatus() == Status.PASS) {
-				
+				Thread.sleep(Properties.waitLong);
 				action = "RO0315 [Select Drilldown Level]";
 				appModules.Panorama.INV_RO0315Action.Select_DrilldownLevel(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
-				
+				Thread.sleep(Properties.waitLong);
 				action = "RO0315 [Select HP Type]";
 				appModules.Panorama.INV_RO0315Action.Select_HPType(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 				
@@ -1402,6 +1405,7 @@ public class InvReports extends BaseTestCase {
 				appModules.Panorama.INV_RO0315Action.Select_ReplenishmentSource(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
 
 				if (test.getStatus() == Status.PASS) {
+					Thread.sleep(Properties.waitLong);
 					action = "RO0315 [Generate Report Now and Verify]";
 					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "excel"; // , pdf, binary, excel
