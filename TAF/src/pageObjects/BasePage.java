@@ -191,10 +191,19 @@ public class BasePage {
 				.ignoring(org.openqa.selenium.StaleElementReferenceException.class);
 		
 		//Get Element's XPATH Locator
+		
+		String elemTagName;
 		String elemXPATHLocator = elem.toString().substring(elem.toString().indexOf("xpath: ") + 7, elem.toString().length() - 1);
+
+		try {
+			elemTagName = elem.getTagName();
+		} catch (StaleElementReferenceException e) {
+			WebElement staleElem = driver.findElement(By.xpath(elemXPATHLocator));
+			elemTagName = staleElem.getTagName();
+		}
 		
 		//Given the element's tag name, execute the corresponding wait for the appropriate disabled element
-		switch(elem.getTagName()) {
+		switch(elemTagName) {
 			
 			case "ul":
 				//Find out if selected list or dropdown list
@@ -218,7 +227,7 @@ public class BasePage {
 				            public Boolean apply(WebDriver driver) {
 				                return elem.isEnabled() && elem.isDisplayed();
 				            }
-				        };
+				        };        
 				wait.until(textBoxCondition);
 				break;
 				
