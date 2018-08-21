@@ -193,11 +193,9 @@ public class BasePage {
 		String elemTagName;
 		String elemXPATHLocator = elem.toString().substring(elem.toString().indexOf("xpath: ") + 7, elem.toString().length() - 1);
 
-		System.out.println(elemXPATHLocator);
 		try {
 			elemTagName = elem.getTagName();
 		} catch (StaleElementReferenceException e) {
-			System.out.println("!!!!!!!!!!!!!!!!!!!!!!!CAUGHT!!!!!!!!!!!!!!!!!!!!");
 			WebElement staleElem = driver.findElement(By.xpath(elemXPATHLocator));
 			elemTagName = staleElem.getTagName();
 		}
@@ -207,8 +205,6 @@ public class BasePage {
 			
 				
 			case "li":
-				System.out.println("before wait0");
-				
 				if (elem.getAttribute("class").contains("ui-autocomplete-item")) {
 					elemXPATHLocator += "/..";
 					wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.xpath(elemXPATHLocator), 0));
@@ -233,12 +229,10 @@ public class BasePage {
 					//Drop down lists
 					elemXPATHLocator = elemXPATHLocator.replace("ul", "label");
 					elemXPATHLocator = (elemXPATHLocator.replace("items", "label") + "/../div[1]/input").replace("///", "/");
-					System.out.println("before wait1");
 					wait.until(ExpectedConditions.attributeToBe(By.xpath(elemXPATHLocator), "aria-expanded", "true"));
 				} else {
 					elemXPATHLocator = elemXPATHLocator + "/li";
 					//Selected Lists
-					System.out.println("before wait2");
 					wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.xpath(elemXPATHLocator), 1));
 				}
 				
@@ -251,8 +245,7 @@ public class BasePage {
 				            public Boolean apply(WebDriver driver) {
 				                return elem.isEnabled() && elem.isDisplayed();
 				            }
-				        };
-				System.out.println("before wait3");        
+				        };       
 				wait.until(textBoxCondition);
 				break;
 				
@@ -268,7 +261,6 @@ public class BasePage {
 				break;
 			case "span":
 				elemXPATHLocator = elemXPATHLocator + "/../..";
-
 				wait.until(
 						ExpectedConditions.and(
 							ExpectedConditions.not(ExpectedConditions.attributeContains(By.xpath(elemXPATHLocator), "class", "ui-state-disabled")),
@@ -279,7 +271,6 @@ public class BasePage {
 				
 			case "button":
 				//buttons & enabled drop down list
-				System.out.println("before wait4");
 				
 				wait.until(
 						ExpectedConditions.and(
