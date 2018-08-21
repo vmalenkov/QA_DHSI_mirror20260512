@@ -102,7 +102,7 @@ public class IMM_RO7014Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(reports.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
@@ -110,7 +110,7 @@ public class IMM_RO7014Action extends BaseAction{
 			     test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Select Excel report output radio button";
 			  if(reports.verifyPresent_BExcelRadioButton()!= null) {
 				  reports.select_BExcelRadioButton();

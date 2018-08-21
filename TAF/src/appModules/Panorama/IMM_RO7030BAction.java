@@ -90,7 +90,7 @@ public class IMM_RO7030BAction extends BaseAction{
 					       }else {
 					              test.fail(action + " - not present");
 				           }
-					  } 
+					  }
 			 
 			  Thread.sleep(Properties.waitShort);
 			  action = "Click RO7030B";
@@ -102,7 +102,7 @@ public class IMM_RO7030BAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(reports.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
@@ -110,7 +110,7 @@ public class IMM_RO7030BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Select Excel report output radio button";
 			  if(reports.verifyPresent_BExcelRadioButton()!= null) {
 				  reports.select_BExcelRadioButton();
@@ -119,7 +119,7 @@ public class IMM_RO7030BAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Available School text box";
 			    if(reports.verifyPresent_RO7030BAvailableSchoolTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -147,7 +147,8 @@ public class IMM_RO7030BAction extends BaseAction{
 				    if(reports.verifyPresent_RO7030BSelectSchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				    	//reports.click_RO7030BSchoolLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	//reports.waitForDisabledElement(driver, reports.getElement_RO7030BSelectSchoolList());
 				    	reports.fill_RO7030BAvailableSchoolTextBox(school, 1000);
 				        WebElement schoolList = reports.getElement_RO7030BSelectSchoolList();
 				    	List<WebElement> options = schoolList.findElements(By.xpath("//following::li"));
@@ -159,7 +160,8 @@ public class IMM_RO7030BAction extends BaseAction{
 				    		//((JavascriptExecutor)driver).executeScript("arguments[0].click();", option);
 				    	break;}
 				    	}
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7030BSelectSchoolButton());
 				    	reports.click_RO7030BSelectSchoolButton();
 					    test.pass(action + " - selected");
 				    }else {
@@ -181,7 +183,8 @@ public class IMM_RO7030BAction extends BaseAction{
 				    if(reports.verifyPresent_RO7030BGradeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				    	reports.click_RO7030BGradeLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7030BGradeList());
 				       	reports.select_RO7030BGradeList(grade);
 					    test.pass(action + " - selected");
 				    }else {
@@ -189,7 +192,7 @@ public class IMM_RO7030BAction extends BaseAction{
 			        } 
 				  }
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Available Gender text box";
 			    if(reports.verifyPresent_AvailableGenderTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -197,7 +200,7 @@ public class IMM_RO7030BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Selected Gender text box";
 			    if(reports.verifyPresent_SelectedGenderTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -205,9 +208,10 @@ public class IMM_RO7030BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Select All Gender";
 			    if(reports.verifyPresent_SelectAllGenderButton()!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_SelectAllGenderButton());
 			    	reports.click_SelectAllGenderButton_JavascriptExecutor(driver);	
 				   test.pass(action + " - selected");
 			    }else {
@@ -221,11 +225,12 @@ public class IMM_RO7030BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  if(!dobFrom.equals(""))
 			  {
 			    action = "Enter DOB from Date";
 			    if(reports.verifyPresent_DateFromTextBox()!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_DateFromTextBox());
 			    	reports.fill_DateFromTextBox(dobFrom, 1000);
 				  test.pass(action + " - entered");
 			    }else {
@@ -233,7 +238,7 @@ public class IMM_RO7030BAction extends BaseAction{
 		        } 
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Date of birth To text box";
 			    if(reports.verifyPresent_DateToTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -241,11 +246,12 @@ public class IMM_RO7030BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			  
-			  Thread.sleep(Properties.waitShort);  
+			  //Thread.sleep(Properties.waitShort);  
 			  if(!dobTo.equals(""))
 			  {
 			    action = "Enter DOB to date";
 			    if(reports.verifyPresent_DateToTextBox()!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_DateToTextBox());
 			    	reports.fill_DateToTextBox(dobTo, 1000);
 				  test.pass(action + " - entered");
 			    }else {
@@ -253,7 +259,7 @@ public class IMM_RO7030BAction extends BaseAction{
 		        } 
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			    action = "Verify Available Disease text box";
 			    if(reports.verifyPresent_RO7030BAvailableDiseaseTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -261,7 +267,7 @@ public class IMM_RO7030BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Selected Disease text box";
 			    if(reports.verifyPresent_RO7030BSelectedDiseaseTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -269,32 +275,34 @@ public class IMM_RO7030BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Select All Disease";
 			    if(reports.verifyPresent_RO7030BSelectAllDiseaseButton()!= null) {
 			    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
-			    	Thread.sleep(Properties.waitShort);
+			    	//Thread.sleep(Properties.waitShort);
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7030BSelectAllDiseaseButton());
 			    	reports.click_RO7030BSelectAllDiseaseButton();	
 				   test.pass(action + " - selected");
 			    }else {
 			     test.fail(action + " - not present");
 		        }
 			  			  		    
-			      Thread.sleep(Properties.waitShort);
+			      //Thread.sleep(Properties.waitShort);
 				  action = "Verify Group by drop down";
 				    if(reports.verifyPresent_RO7030BGroupbyList()!= null) {
 					   test.pass(action + " - verified");
 				    }else {
 				     test.fail(action + " - not present");
 			        } 
-				    Thread.sleep(Properties.waitShort); 
+				    //Thread.sleep(Properties.waitShort); 
 				    if(!groupBy.equals(""))
 					  {
 					    action = "Select Group by value";
 					    if(reports.verifyPresent_RO7030BGroupbyList()!= null) {
 					    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
 					    	reports.click_GroupbyLabel();
-					    	Thread.sleep(Properties.waitShort);
+					    	//Thread.sleep(Properties.waitShort);
+					    	reports.waitForDisabledElement(driver, reports.getElement_RO7030GroupbyList());
 					       	reports.select_RO7030BGroupbyList(groupBy);
 					    	test.pass(action + " - selected");
 					    }else {
@@ -302,7 +310,7 @@ public class IMM_RO7030BAction extends BaseAction{
 				        } 
 					  }
 				    
-				    Thread.sleep(Properties.waitShort);
+				    //Thread.sleep(Properties.waitShort);
 					  action = "Verify Not Compliant when forecast status is drop down";
 					    if(reports.verifyPresent_RO7030BNotCompliantList()!= null) {
 						   test.pass(action + " - verified");
@@ -316,7 +324,9 @@ public class IMM_RO7030BAction extends BaseAction{
 						    if(reports.verifyPresent_RO7030BNotCompliantList()!= null) {
 						    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,500)");
 						    	reports.click_RO7030BNotCompliantLabel();
-						    	Thread.sleep(Properties.waitShort);
+						    	//Thread.sleep(Properties.waitShort);
+						    	reports.waitForDisabledElement(driver, reports.getElement_RO7030NotCompliantList());
+
 						       	//reports.select_RO7030BNotCompliantList(notCompliant);
 						    	WebElement notCompliantList = reports.getElement_RO7030BNotCompliantList();
 						    	List<WebElement> options = notCompliantList.findElements(By.xpath("//following::li"));
@@ -332,21 +342,22 @@ public class IMM_RO7030BAction extends BaseAction{
 					        } 
 						  }
 					    
-					    Thread.sleep(Properties.waitShort);
+					    //Thread.sleep(Properties.waitShort);
 						  action = "Verify Show Client List drop down";
 						    if(reports.verifyPresent_RO7030BShowClientListList()!= null) {
 							   test.pass(action + " - verified");
 						    }else {
 						     test.fail(action + " - not present");
 					        } 
-						    Thread.sleep(Properties.waitShort); 
+						    //Thread.sleep(Properties.waitShort); 
 						    if(!showClientList.equals(""))
 							  {
 							    action = "Select Show Client List value";
 							    if(reports.verifyPresent_RO7030BShowClientListList()!= null) {
 							    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
 							    	reports.click_RO7030BShowClientListLabel();
-							    	Thread.sleep(Properties.waitShort);
+							    	//Thread.sleep(Properties.waitShort);
+							    	reports.waitForDisabledElement(driver, reports.getElement_RO7030BShowClientListList());
 							       	reports.select_RO7030BShowClientListList(showClientList);
 							    	test.pass(action + " - selected");
 							    }else {

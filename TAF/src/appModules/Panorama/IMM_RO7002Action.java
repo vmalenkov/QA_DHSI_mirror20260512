@@ -101,7 +101,7 @@ public class IMM_RO7002Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(reports.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
@@ -109,7 +109,7 @@ public class IMM_RO7002Action extends BaseAction{
 			     test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Select PDF report output radio button";
 			  if(reports.verifyPresent_PDFRadioButton()!= null) {
 				  reports.select_PDFRadioButton();
@@ -186,7 +186,8 @@ public class IMM_RO7002Action extends BaseAction{
 				    if(reports.verifyPresent_RO7002ActionList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				    	reports.click_RO7002ActionLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7002ActionList());
 				       	reports.select_RO7002ActionList(roAction);
 					    test.pass(action + " - selected");
 				    }else {
@@ -202,7 +203,7 @@ public class IMM_RO7002Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  if(!startDate.equals(""))
 			  {
 			    action = "Enter DOB from Date";
@@ -214,7 +215,7 @@ public class IMM_RO7002Action extends BaseAction{
 		        } 
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Date To text box";
 			    if(reports.verifyPresent_DateToTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -222,15 +223,16 @@ public class IMM_RO7002Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			  
-			  Thread.sleep(Properties.waitShort);  
+			  //Thread.sleep(Properties.waitShort);  
 			  if(!endDate.equals(""))
 			  {
 			    action = "Enter End date";
 			    if(reports.verifyPresent_DateToTextBox()!= null) {
-				  reports.fill_DateToTextBox(endDate, 1000);
-				  test.pass(action + " - entered");
+			    	reports.waitForDisabledElement(driver, reports.getElement_DateToTextBox());
+			    	reports.fill_DateToTextBox(endDate, 1000);
+			    	test.pass(action + " - entered");
 			    }else {
-			     test.fail(action + " - not present");
+			    	test.fail(action + " - not present");
 		        } 
 			  }
 			  
