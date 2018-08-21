@@ -102,7 +102,7 @@ public class IMM_CORO0001Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(reports.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
@@ -110,7 +110,7 @@ public class IMM_CORO0001Action extends BaseAction{
 			     test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Select PDF report output radio button";
 			  if(reports.verifyPresent_PDFRadioButton()!= null) {
 				  reports.select_PDFRadioButton();
@@ -119,7 +119,7 @@ public class IMM_CORO0001Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  action = "Verify Available Select Forecast Queries text box";
 			    if(reports.verifyPresent_CORO0001AvailableSchoolTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -147,7 +147,8 @@ public class IMM_CORO0001Action extends BaseAction{
 				    if(reports.verifyPresent_CORO0001SelectSchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				    	//reports.click_RO7030BSchoolLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001AvailableClientListTextBox());
 				    	reports.fill_CORO0001AvailableSchoolTextBox(school, 1000);
 				        WebElement schoolList = reports.getElement_CORO0001SelectSchoolList();
 				    	List<WebElement> options = schoolList.findElements(By.xpath("//following::li"));
@@ -167,7 +168,7 @@ public class IMM_CORO0001Action extends BaseAction{
 			        } 
 				  }
 			    
-			    Thread.sleep(Properties.waitLong);
+			    //Thread.sleep(Properties.waitLong);
 				  action = "Verify Available Client Lists text box";
 				    if(reports.verifyPresent_CORO0001AvailableClientListTextBox()!= null) {
 					   test.pass(action + " - verified");
@@ -195,7 +196,7 @@ public class IMM_CORO0001Action extends BaseAction{
 					    if(reports.verifyPresent_CORO0001SelectClientListList()!= null) {
 					    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,100)");
 					    	//reports.click_RO7030BSchoolLabel();
-					    	Thread.sleep(Properties.waitShort);
+					    	//Thread.sleep(Properties.waitShort);
 					    	reports.fill_CORO0001AvailableClientListTextBox(clientList, 1000);
 					        WebElement ClientList = reports.getElement_CORO0001SelectClientListList();
 					    	List<WebElement> options = ClientList.findElements(By.xpath("//following::li"));
@@ -215,7 +216,7 @@ public class IMM_CORO0001Action extends BaseAction{
 				        } 
 					  }
 			   
-			   Thread.sleep(Properties.waitShort);
+			   //Thread.sleep(Properties.waitShort);
 				  action = "Verify Display Header and Footer dropdown";
 				    if(reports.verifyPresent_CORO0001DisplayHeaderFooterList()!= null) {
 					   test.pass(action + " - verified");
@@ -229,7 +230,8 @@ public class IMM_CORO0001Action extends BaseAction{
 					    if(reports.verifyPresent_CORO0001DisplayHeaderFooterList()!= null) {
 					    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 					    	reports.click_CORO0001DisplayHeaderFooterLabel();
-					    	Thread.sleep(Properties.waitShort);
+					    	//Thread.sleep(Properties.waitShort);
+					    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001DisplayHeaderFooterList());
 					    	//reports.fill_CORO0001AvailableSchoolTextBox(school, 1000);
 					        WebElement headerFooterList = reports.getElement_CORO0001DisplayHeaderFooterList();
 					    	List<WebElement> options = headerFooterList.findElements(By.xpath("//following::li"));
@@ -248,7 +250,7 @@ public class IMM_CORO0001Action extends BaseAction{
 				        } 
 					  }
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Student address drop down";
 			    if(reports.verifyPresent_CORO0001StudentAddressList()!= null) {
 				   test.pass(action + " - verified");
@@ -262,8 +264,9 @@ public class IMM_CORO0001Action extends BaseAction{
 				    if(reports.verifyPresent_CORO0001StudentAddressList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				    	reports.click_CORO0001StudentAddressLabel();
-				    	Thread.sleep(Properties.waitShort);
-				       	//reports.select_CORO0001GradeList(grade);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001StudentAddressList());
+				       	//reports.select_CORO0001GradeList(grade);S
 				    	WebElement addressList = reports.getElement_CORO0001StudentAddressList();
 				    	List<WebElement> options = addressList.findElements(By.xpath("//following::li"));
 				    	for (WebElement option : options) 
@@ -291,10 +294,12 @@ public class IMM_CORO0001Action extends BaseAction{
 				    action = "Select Include Invalid Status value";
 				    if(reports.verifyPresent_CORO0001InvalidStatusList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001InvalidStatusLabel());
 				    	reports.click_CORO0001InvalidStatusLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
 				       	//reports.select_CORO0001GradeList(grade);
+				    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001InvalidStatusList());
 				    	WebElement ageList = reports.getElement_CORO0001InvalidStatusList();
 				    	List<WebElement> options = ageList.findElements(By.xpath("//following::li"));
 				    	for (WebElement option : options) 
@@ -309,7 +314,7 @@ public class IMM_CORO0001Action extends BaseAction{
 			        } 
 				  }
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 				  action = "Verify Suspension Date text box";
 				    if(reports.verifyPresent_CORO0001DateFromTextBox()!= null) {
 					   test.pass(action + " - verified");
@@ -317,19 +322,20 @@ public class IMM_CORO0001Action extends BaseAction{
 				     test.fail(action + " - not present");
 			        } 
 				    
-				  Thread.sleep(Properties.waitShort);
+				  //Thread.sleep(Properties.waitShort);
 				  if(!suspDate.equals(""))
 				  {
 				    action = "Enter Suspension Date";
 				    if(reports.verifyPresent_CORO0001DateFromTextBox()!= null) {
-					  reports.fill_CORO0001DateFromTextBox(suspDate, 1000);
-					  test.pass(action + " - entered");
+				    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001DateFromTextBox());
+				    	reports.fill_CORO0001DateFromTextBox(suspDate, 1000);
+				    	test.pass(action + " - entered");
 				    }else {
-				     test.fail(action + " - not present");
+				    	test.fail(action + " - not present");
 			        } 
 				  }
 				  
-				  Thread.sleep(Properties.waitShort);
+				  //Thread.sleep(Properties.waitShort);
 				  action = "Verify Return Deadline text box";
 				    if(reports.verifyPresent_CORO0001DateToTextBox()!= null) {
 					   test.pass(action + " - verified");
@@ -337,23 +343,26 @@ public class IMM_CORO0001Action extends BaseAction{
 				     test.fail(action + " - not present");
 			        } 
 				  
-				  Thread.sleep(Properties.waitShort);  
+				  //Thread.sleep(Properties.waitShort);  
 				  if(!returnDate.equals(""))
 				  {
 					  if(returnDate.equals("!CURRENTDATE!"))
 					  {
 						  action = "Enter return Date";
 					        if(reports.verifyPresent_CORO0001DateToTextBox()!= null) {
-					    	   reports.fill_CORO0001DateToTextBox(Util.getTimeStamp("yyyy/MM/dd"), 1000);
-						       test.pass(action + " - entered");
+						    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001DateToTextBox());
+
+						    	reports.fill_CORO0001DateToTextBox(Util.getTimeStamp("yyyy/MM/dd"), 1000);
+						    	test.pass(action + " - entered");
 					           }else {
-					                  test.fail(action + " - not present");
+					            test.fail(action + " - not present");
 				                     } 
 					  }
 					  else
 					  {
 				        action = "Enter return Date";
 				        if(reports.verifyPresent_CORO0001DateToTextBox()!= null) {
+					    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001DateToTextBox());
 				    	   reports.fill_CORO0001DateToTextBox(returnDate, 1000);
 					       test.pass(action + " - entered");
 				           }else {
@@ -363,7 +372,7 @@ public class IMM_CORO0001Action extends BaseAction{
 				  }
 			    
 			    //((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,300)");
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Consent Box drop down";
 			    if(reports.verifyPresent_CORO0001ConsentBoxList()!= null) {
 				   test.pass(action + " - verified");
@@ -376,10 +385,12 @@ public class IMM_CORO0001Action extends BaseAction{
 				    action = "Select Consent Box value";
 				    if(reports.verifyPresent_CORO0001ConsentBoxList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001ConsentBoxLabel());
 				    	reports.click_CORO0001ConsentBoxLabel_Actions(driver);
+				    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001ConsentBoxList());
 				    	//reports.click_CORO0001DiseaseLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
 				       	//reports.select_CORO0001DiseaseList(disease);
 				    	WebElement consentBoxList = reports.getElement_CORO0001ConsentBoxList();
 				    	List<WebElement> options = consentBoxList.findElements(By.xpath("//following::li"));
@@ -395,21 +406,22 @@ public class IMM_CORO0001Action extends BaseAction{
 			        } 
 				  }
 			    
-			      Thread.sleep(Properties.waitShort);
+			      //Thread.sleep(Properties.waitShort);
 				  action = "Verify Include OIID drop down";
 				    if(reports.verifyPresent_CORO0001IncludeOIIDList()!= null) {
 					   test.pass(action + " - verified");
 				    }else {
 				     test.fail(action + " - not present");
 			        } 
-				    Thread.sleep(Properties.waitShort); 
+				   //Thread.sleep(Properties.waitShort); 
 				    if(!OIID.equals(""))
 					  {
 					    action = "Select Include OIID value";
 					    if(reports.verifyPresent_CORO0001IncludeOIIDList()!= null) {
 					    	//((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
 					    	reports.click_CORO0001IncludeOIIDLabel();
-					    	Thread.sleep(Properties.waitShort);
+					    	//Thread.sleep(Properties.waitShort);
+					    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001IncludeOIIDLabel());
 					    	WebElement OIIDList = reports.getElement_CORO0001IncludeOIIDList();
 					    	List<WebElement> options = OIIDList.findElements(By.xpath("//following::li"));
 					    	for (WebElement option : options) 

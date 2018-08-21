@@ -92,7 +92,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(ro10229.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
@@ -100,7 +100,7 @@ public class IMM_RO10229Action extends BaseAction{
 			     test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Select PDF report output radio button";
 			  if(ro10229.verifyPresent_PDFRadioButton()!= null) {
 				  ro10229.select_PDFRadioButton();
@@ -130,7 +130,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Account Name text box";
 			    if(ro10229.verifyPresent_RO10229AccNameTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -203,7 +203,7 @@ public class IMM_RO10229Action extends BaseAction{
 		        } 
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify End Date text box";
 			    if(ro10229.verifyPresent_DateToTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -221,11 +221,11 @@ public class IMM_RO10229Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			  }
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  //((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 			  //ro10229.click_ReportFiltersLabel();
 			  
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Available business context text box";
 			    if(ro10229.verifyPresent_RO10229AvailableBussTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -233,7 +233,7 @@ public class IMM_RO10229Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Selected business context text box";
 			    if(ro10229.verifyPresent_RO10229selectedBussTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -241,7 +241,7 @@ public class IMM_RO10229Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Group by drop down";
 			    if(ro10229.verifyPresent_GroupbyList()!= null) {
 				   test.pass(action + " - verified");
@@ -254,9 +254,11 @@ public class IMM_RO10229Action extends BaseAction{
 				    action = "Select Group by value";
 				    if(ro10229.verifyPresent_GroupbyList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,500)");
-				    	Thread.sleep(Properties.waitShort);
+				    	ro10229.waitForDisabledElement(driver, ro10229.getElement_GroupbyLabel());
+				    	//Thread.sleep(Properties.waitShort);
 				    	ro10229.click_GroupbyLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	ro10229.waitForDisabledElement(driver, ro10229.getElement_GroupbyList());
 				      	ro10229.select_GroupbyList(groupBy);
 					    test.pass(action + " - selected");
 				    }else {

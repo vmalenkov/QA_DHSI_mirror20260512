@@ -102,7 +102,7 @@ public class IMM_RO6016Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(ro6016.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
@@ -110,7 +110,7 @@ public class IMM_RO6016Action extends BaseAction{
 			     test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Select PDF report output radio button";
 			  if(ro6016.verifyPresent_PDFRadioButton()!= null) {
 				  ro6016.select_PDFRadioButton();
@@ -133,7 +133,7 @@ public class IMM_RO6016Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			    action = "Verify Jurisdictional Organization drop down";
 			    if(ro6016.verifyPresent_RO6016BabyBirthEventList()!= null) {
 				   test.pass(action + " - verified");
@@ -146,29 +146,36 @@ public class IMM_RO6016Action extends BaseAction{
 				    action = "Select Jurisdictional Organization value";
 				    if(ro6016.verifyPresent_RO6016BabyBirthEventList()!= null) {
 				    	ro6016.click_RO6016BabyBirthEventLabel();
-				    	Thread.sleep(Properties.waitShort);
-				       	ro6016.select_RO6016BabyBirthEventList(babbyBirthDetails);
+				    	
+				    	//Thread.sleep(Properties.waitShort);
+				       	ro6016.waitForDisabledElement(driver, ro6016.getElement_RO6016BabyBirthEventList());
+				       	
+				    	ro6016.select_RO6016BabyBirthEventList(babbyBirthDetails);
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
 			        } 
 				  }
 			    
-			    Thread.sleep(Properties.waitLong);
+			    //Thread.sleep(Properties.waitLong);
 			    action = "Verify SDL drop down";
 			    if(ro6016.verifyPresent_RO6016SDLList()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
-		        } 
-			    Thread.sleep(Properties.waitLong);
+		        }
+			    
+			    //Thread.sleep(Properties.waitLong);
 			    if(!SDL.equals(""))
 				  {
 				    action = "Select SDL value";
 				    if(ro6016.verifyPresent_RO6016SDLList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				    	ro6016.click_RO6016SDLLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	
+				    	//Thread.sleep(Properties.waitShort);
+				       	ro6016.waitForDisabledElement(driver, ro6016.getElement_RO6016SDLList());
+				    	
 				    	ro6016.select_RO6016SDLList(SDL);
 				    	test.pass(action + " - selected");
 				    }else {
@@ -176,7 +183,7 @@ public class IMM_RO6016Action extends BaseAction{
 			        } 
 				  }
 			    
-			    Thread.sleep(Properties.waitLong);
+			    //Thread.sleep(Properties.waitLong);
 			    action = "Verify school drop down";
 			    if(ro6016.verifyPresent_RO6016SchoolList()!= null) {
 				   test.pass(action + " - verified");
@@ -190,7 +197,10 @@ public class IMM_RO6016Action extends BaseAction{
 				    if(ro6016.verifyPresent_RO6016SchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				    	ro6016.click_RO6016SchoolLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	
+				    	//Thread.sleep(Properties.waitShort);				    	
+				       	ro6016.waitForDisabledElement(driver, ro6016.getElement_RO6016SchoolList());
+
 				    	ro6016.select_RO6016SchoolList(school);
 				    	test.pass(action + " - selected");
 				    }else {
@@ -198,7 +208,7 @@ public class IMM_RO6016Action extends BaseAction{
 			        } 
 				  }
 			    
-			    Thread.sleep(Properties.waitLong);
+			    //Thread.sleep(Properties.waitLong);
 			    action = "Verify school year drop down";
 			    if(ro6016.verifyPresent_RO6016SchoolYearList()!= null) {
 				   test.pass(action + " - verified");
@@ -212,7 +222,10 @@ public class IMM_RO6016Action extends BaseAction{
 				    if(ro6016.verifyPresent_RO6016SchoolYearList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				    	ro6016.click_RO6016SchoolYearLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	
+				    	//Thread.sleep(Properties.waitShort);
+				       	ro6016.waitForDisabledElement(driver, ro6016.getElement_RO6016SchoolYearList());
+
 				       	ro6016.select_RO6016SchoolYearList(schoolYear);
 				        test.pass(action + " - selected");
 				    }else {
@@ -220,7 +233,7 @@ public class IMM_RO6016Action extends BaseAction{
 			        } 
 				  }
 			    
-			    Thread.sleep(Properties.waitLong);
+			    //Thread.sleep(Properties.waitLong);
 			    action = "Verify grade drop down";
 			    if(ro6016.verifyPresent_RO6016GradeList()!= null) {
 				   test.pass(action + " - verified");
@@ -234,7 +247,10 @@ public class IMM_RO6016Action extends BaseAction{
 				    if(ro6016.verifyPresent_RO6016GradeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				    	ro6016.click_RO6016GradeLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	
+				    	//Thread.sleep(Properties.waitShort);
+				       	ro6016.waitForDisabledElement(driver, ro6016.getElement_RO6016GradeList());
+				    	
 				       	ro6016.select_RO6016GradeList(grade);
 					    test.pass(action + " - selected");
 				    }else {
@@ -242,7 +258,7 @@ public class IMM_RO6016Action extends BaseAction{
 			        } 
 				  }
 			  
-			    Thread.sleep(Properties.waitLong);
+			    //Thread.sleep(Properties.waitLong);
 			    action = "Verify Available Gender text box";
 			    if(ro6016.verifyPresent_AvailableGenderTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -250,7 +266,7 @@ public class IMM_RO6016Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Selected Gender text box";
 			    if(ro6016.verifyPresent_SelectedGenderTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -258,104 +274,111 @@ public class IMM_RO6016Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			    Thread.sleep(Properties.waitLong);
+			    //Thread.sleep(Properties.waitLong);
 			    action = "Verify Select All Gender";
 			    if(ro6016.verifyPresent_SelectAllGenderButton()!= null) {
+			       ro6016.waitForDisabledElement(driver, ro6016.getElement_SelectAllGenderButton());
 			       ro6016.click_SelectAllGenderButton();	
 				   test.pass(action + " - selected");
 			    }else {
 			     test.fail(action + " - not present");
 		        }
 			    
-			    Thread.sleep(Properties.waitLong);
-			  action = "Verify Date of birth from text box";
+			    //Thread.sleep(Properties.waitLong);
+			    action = "Verify Date of birth from text box";
 			    if(ro6016.verifyPresent_DateFromTextBox()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
 			    
-			  Thread.sleep(Properties.waitLong);
-			  if(!dobFrom.equals(""))
-			  {
-			    action = "Enter DOB from Date";
-			    if(ro6016.verifyPresent_DateFromTextBox()!= null) {
-				  ro6016.fill_DateFromTextBox(dobFrom, 1000);
-				  test.pass(action + " - entered");
-			    }else {
-			     test.fail(action + " - not present");
-		        } 
-			  }
+			    //Thread.sleep(Properties.waitLong);
+				if(!dobFrom.equals("")) {
+					action = "Enter DOB from Date";
+					if(ro6016.verifyPresent_DateFromTextBox()!= null) {
+						
+				       	ro6016.waitForDisabledElement(driver, ro6016.getElement_DateFromTextBox());
+						ro6016.fill_DateFromTextBox(dobFrom, 1000);
+						test.pass(action + " - entered");
+					}else {
+					 test.fail(action + " - not present");
+					}
+				}
 			  
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  action = "Verify Date of birth To text box";
-			    if(ro6016.verifyPresent_DateToTextBox()!= null) {
-				   test.pass(action + " - verified");
-			    }else {
-			     test.fail(action + " - not present");
-		        } 
+			  if(ro6016.verifyPresent_DateToTextBox()!= null) {
+				  test.pass(action + " - verified");
+			  }else {
+				  test.fail(action + " - not present");
+		      } 
 			  
-			  Thread.sleep(Properties.waitLong);  
+			  //Thread.sleep(Properties.waitLong);  
 			  if(!dobTo.equals(""))
 			  {
-			    action = "Enter End date";
-			    if(ro6016.verifyPresent_DateToTextBox()!= null) {
-				  ro6016.fill_DateToTextBox(dobTo, 1000);
-				  test.pass(action + " - entered");
-			    }else {
+				  action = "Enter End date";
+				  if(ro6016.verifyPresent_DateToTextBox()!= null) {
+				      ro6016.waitForDisabledElement(driver, ro6016.getElement_DateToTextBox());
+					  ro6016.fill_DateToTextBox(dobTo, 1000);
+					  test.pass(action + " - entered");
+				  }else {
 			     test.fail(action + " - not present");
-		        } 
+				  } 
 			  }
 			  //Thread.sleep(Properties.waitShort);
 			  
 			  //ro6016.click_ReportFiltersLabel();
 			  
 			   
-			    
-			    Thread.sleep(Properties.waitShort);
-			    action = "Verify HCN drop down";
+			//Thread.sleep(Properties.waitShort);
+			  
+		    action = "Verify HCN drop down";
+		    if(ro6016.verifyPresent_RO6016HCNList()!= null) {
+			   test.pass(action + " - verified");
+		    }else {
+		     test.fail(action + " - not present");
+	        }
+		    
+		    if(!HCN.equals(""))
+			  {
+			    action = "Select HCN value";
 			    if(ro6016.verifyPresent_RO6016HCNList()!= null) {
-				   test.pass(action + " - verified");
+			    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,500)");
+			    	//Thread.sleep(Properties.waitShort);
+			    	ro6016.waitForDisabledElement(driver, ro6016.getElement_RO6016HCNLabel());
+			    	ro6016.click_RO6016HCNLabel();
+			    	//Thread.sleep(Properties.waitShort);
+			    	ro6016.waitForDisabledElement(driver, ro6016.getElement_RO6016HCNList());
+			    	ro6016.select_RO6016HCNList(HCN);
+				    test.pass(action + " - selected");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
-			    
-			    if(!HCN.equals(""))
-				  {
-				    action = "Select HCN value";
-				    if(ro6016.verifyPresent_RO6016HCNList()!= null) {
-				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,500)");
-				    	Thread.sleep(Properties.waitShort);
-				    	ro6016.click_RO6016HCNLabel();
-				    	Thread.sleep(Properties.waitShort);
-				       	ro6016.select_RO6016HCNList(HCN);
-					    test.pass(action + " - selected");
-				    }else {
-				     test.fail(action + " - not present");
-			        } 
-				  }
-			    
-			    Thread.sleep(Properties.waitLong);
-			    action = "Verify Student ID drop down";
+			  }
+		    
+		    //Thread.sleep(Properties.waitLong);
+		    action = "Verify Student ID drop down";
+		    if(ro6016.verifyPresent_RO6016StudentIDList()!= null) {
+			   test.pass(action + " - verified");
+		    }else {
+		     test.fail(action + " - not present");
+	        } 
+		    
+		    if(!studentID.equals(""))
+			  {
+			    action = "Select Student ID value";
 			    if(ro6016.verifyPresent_RO6016StudentIDList()!= null) {
-				   test.pass(action + " - verified");
+			    	ro6016.click_RO6016StudentIDLabel();
+			    	
+			    	//Thread.sleep(Properties.waitShort);
+			    	ro6016.waitForDisabledElement(driver, ro6016.getElement_RO6016StudentIDList());
+			       	ro6016.select_RO6016StudentIDList(studentID);
+				    test.pass(action + " - selected");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
-			    
-			    if(!studentID.equals(""))
-				  {
-				    action = "Select Student ID value";
-				    if(ro6016.verifyPresent_RO6016StudentIDList()!= null) {
-				    	ro6016.click_RO6016StudentIDLabel();
-				    	Thread.sleep(Properties.waitShort);
-				       	ro6016.select_RO6016StudentIDList(studentID);
-					    test.pass(action + " - selected");
-				    }else {
-				     test.fail(action + " - not present");
-			        } 
-				  }
-				  Thread.sleep(Properties.waitLong);  
+			  }
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 			  String res = "";
