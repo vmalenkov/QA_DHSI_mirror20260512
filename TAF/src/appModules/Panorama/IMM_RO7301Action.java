@@ -104,7 +104,7 @@ public class IMM_RO7301Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(reports.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
@@ -112,7 +112,7 @@ public class IMM_RO7301Action extends BaseAction{
 			     test.fail(action + " - not present");
 		     }
 			  
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Query ID text box";
 			    if(reports.verifyPresent_RO7301QueryIDTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -124,26 +124,30 @@ public class IMM_RO7301Action extends BaseAction{
 			  {
 			    action = "Enter Query ID";
 			    if(reports.verifyPresent_RO7301QueryIDTextBox()!= null) {
-				  reports.fill_RO7301QueryIDTextBox(queryID, 1000);
-				  test.pass(action + " - entered");
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7301QueryIDTextBox());
+			    	reports.fill_RO7301QueryIDTextBox(queryID, 1000);
+			    	test.pass(action + " - entered");
 			    }else {
-			     test.fail(action + " - not present");
+			    	test.fail(action + " - not present");
 		        } 
 			  }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  action = "Select results set value";
 			    if(reports.verifyPresent_RO7301ResultSetList()!= null) {
-			    	Thread.sleep(Properties.waitShort);
+			    	//Thread.sleep(Properties.waitShort);
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7301ResultSetLabel());
 			    	reports.click_RO7301ResultSetLabel();
-			    	Thread.sleep(Properties.waitShort);
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7301ResultSetList());
+
+			    	//Thread.sleep(Properties.waitShort);
 			    	reports.getElement_RO7301ResultSetList().click();
 				    test.pass(action + " - selected");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
 			  
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Include Agents And Diseases drop down";
 			    if(reports.verifyPresent_RO7301DiseaseList()!= null) {
 				   test.pass(action + " - verified");
@@ -156,9 +160,12 @@ public class IMM_RO7301Action extends BaseAction{
 				    action = "Select Include Agents And Diseases value";
 				    if(reports.verifyPresent_RO7301DiseaseList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7301DiseaseLabel());
 				    	reports.click_RO7301DiseaseLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7301DiseaseList());
+
+				    	//Thread.sleep(Properties.waitShort);
 				       	//reports.select_RO7040GradeList(grade);
 				    	WebElement diseaseList = reports.getElement_RO7301DiseaseList();
 				    	List<WebElement> options = diseaseList.findElements(By.xpath("//following::li"));

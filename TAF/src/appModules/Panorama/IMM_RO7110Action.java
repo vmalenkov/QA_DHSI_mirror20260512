@@ -102,7 +102,7 @@ public class IMM_RO7110Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(reports.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
@@ -110,7 +110,7 @@ public class IMM_RO7110Action extends BaseAction{
 			     test.fail(action + " - not present");
 		     }
 			 
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			    action = "Verify Location drop down";
 			    if(reports.verifyPresent_RO7110LocationList()!= null) {
 				   test.pass(action + " - verified");
@@ -123,9 +123,11 @@ public class IMM_RO7110Action extends BaseAction{
 				    action = "Select Location value";
 				    if(reports.verifyPresent_RO7110LocationList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7110LocationLabel());
 				    	reports.click_RO7110LocationLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7110LocationList());
+				    	//Thread.sleep(Properties.waitShort);
 				       	//reports.select_RO7110LocationList(sdl);
 				    	WebElement locationList = reports.getElement_RO7110LocationList();
 				    	List<WebElement> options = locationList.findElements(By.xpath("//following::li"));
@@ -142,7 +144,7 @@ public class IMM_RO7110Action extends BaseAction{
 			        } 
 				  }
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Date - From text box";
 			    if(reports.verifyPresent_DateFromTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -155,6 +157,7 @@ public class IMM_RO7110Action extends BaseAction{
 			  {
 			    action = "Enter from Date";
 			    if(reports.verifyPresent_DateFromTextBox()!= null) {
+			    	//reports.waitForDisabledElement(driver, reports.getElement_DateFromTextBox());
 			    	reports.fill_DateFromTextBox(dateFrom, 1000);
 				  test.pass(action + " - entered");
 			    }else {
@@ -162,7 +165,7 @@ public class IMM_RO7110Action extends BaseAction{
 		        } 
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Date - To text box";
 			    if(reports.verifyPresent_DateToTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -170,11 +173,12 @@ public class IMM_RO7110Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			  
-			  Thread.sleep(Properties.waitShort);  
+			  //Thread.sleep(Properties.waitShort);  
 			  if(!dateTo.equals(""))
 			  {
 			    action = "Enter To date";
 			    if(reports.verifyPresent_DateToTextBox()!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_DateToTextBox());
 			    	reports.fill_DateToTextBox(dateTo, 1000);
 				  test.pass(action + " - entered");
 			    }else {
@@ -182,7 +186,7 @@ public class IMM_RO7110Action extends BaseAction{
 		        } 
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			    action = "Verify Status drop down";
 			    if(reports.verifyPresent_RO7110StatusList()!= null) {
 				   test.pass(action + " - verified");
@@ -195,9 +199,11 @@ public class IMM_RO7110Action extends BaseAction{
 				    action = "Select Status value";
 				    if(reports.verifyPresent_RO7110StatusList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7110StatusLabel());
 				    	reports.click_RO7110StatusLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7110StatusList());
+				    	//Thread.sleep(Properties.waitShort);
 				       	//reports.select_RO7110LocationList(sdl);
 				    	WebElement statusList = reports.getElement_RO7110StatusList();
 				    	List<WebElement> options = statusList.findElements(By.xpath("//following::li"));
