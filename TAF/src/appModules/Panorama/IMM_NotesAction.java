@@ -89,10 +89,10 @@ public class IMM_NotesAction extends BaseAction{
 			  if(notes.verifyPresent_NoteTextBox()!= null) {
 				  //WebElement element1 = driver.findElement(By.xpath(".//*[@id='pageForm_richTextEditor']"));
 				  wait.until(ExpectedConditions.elementToBeClickable(notes.getElement_NoteTextBox()));
-				  Thread.sleep(Properties.waitLong);
+				  //Thread.sleep(Properties.waitLong);
 				  notes.getElement_NoteTextBox().click();
 				  notes.getElement_NoteTextBox().sendKeys("Privacy Disclaimer: Access to the System is governed and restricted by organizational privacy and protection policies. Privacy Legislation applies to all use and/or disclosure of health information.");
-				  Thread.sleep(Properties.waitLong);
+				  //Thread.sleep(Properties.waitLong);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");

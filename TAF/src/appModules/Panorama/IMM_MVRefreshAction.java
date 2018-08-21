@@ -114,9 +114,10 @@ public class IMM_MVRefreshAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Enter date to";
 			  if(ro7090b.verifyPresent_DateToTextBox()!= null) {
+				  ro7090b.waitForDisabledElement(driver, ro7090b.getElement_DateToTextBox());
 				  ro7090b.fill_DateToTextBox(sDate, 1000);
 				  test.pass(action + " - entered");
 			 }else {

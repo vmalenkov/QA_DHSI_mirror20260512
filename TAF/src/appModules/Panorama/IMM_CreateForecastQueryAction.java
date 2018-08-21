@@ -100,9 +100,10 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  action = "Select Health Region";
 			  if(createForecastQuery.verifyPresent_HealthRegionLabel()!= null) {
+				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_HealthRegionLabel());
 				  createForecastQuery.click_HealthRegionLabel();
 				  test.pass(action + " - entered");
 			 }else {
@@ -135,7 +136,7 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			 
-			 Thread.sleep(Properties.waitShort);
+			 //Thread.sleep(Properties.waitShort);
 			 action = "Select ISPA";
 			 if(createForecastQuery.verifyPresent_ISPALabel()!= null) {
 				  createForecastQuery.click_ISPALabel_JavascriptExecutor(driver);
@@ -144,19 +145,21 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			 
-			 Thread.sleep(Properties.waitShort);
+			 //Thread.sleep(Properties.waitShort);
 			 action = "Click Add All button";
 			 if(createForecastQuery.verifyPresent_AddAllButton()!= null) {
+				 createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_AddAllButton());
 				  createForecastQuery.click_AddAllButton_JavascriptExecutor(driver);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			 
-			 Thread.sleep(Properties.waitShort);
+			 //Thread.sleep(Properties.waitShort);
 			 
 			 action = "Click Generate Client List button";
 			 if(createForecastQuery.verifyPresent_GenerateClientListButton()!= null) {
+				 createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_GenerateClientListButton());
 				  createForecastQuery.click_GenerateClientListButton();
 				  test.pass(action + " - clicked");
 			 }else {
@@ -223,7 +226,8 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			 
-			 Thread.sleep(Properties.waitShort);
+			 //Thread.sleep(Properties.waitShort);
+			 createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_QueryNameTextBox());
 			 createForecastQuery.click_QueryNameTextBox();
 			 Thread.sleep(Properties.waitShort);
 			 
