@@ -366,7 +366,7 @@ public class InvProductRequisitions extends BaseTestCase {
 											appModules.Panorama.INVPickPackShipRequisitionsAction.RequisitionID, reqID);
 									
 									urlparamsvalues.put(appModules.Panorama.INVPickPackShipRequisitionsAction.ReportId, labelRepID);
-									
+									Thread.sleep(Properties.waitLong);
 									appModules.Panorama.INVPickPackShipRequisitionsAction
 											.ValidatePackRequisitionPrintLabels(driver, test,
 													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3),
@@ -389,7 +389,7 @@ public class InvProductRequisitions extends BaseTestCase {
 									LinkedHashMap<String, String> urlparamsvalues = new LinkedHashMap<String, String>();
 									urlparamsvalues.put(appModules.Panorama.INVPickPackShipRequisitionsAction.RequisitionID, reqID);
 									urlparamsvalues.put(appModules.Panorama.INVPickPackShipRequisitionsAction.ReportId, reportRepID);
-									
+									Thread.sleep(Properties.waitLong);
 									appModules.Panorama.INVPickPackShipRequisitionsAction.ValidatePackRequisitionPrintReport(driver, test,
 													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2),
 													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4).replace("%20", " "),

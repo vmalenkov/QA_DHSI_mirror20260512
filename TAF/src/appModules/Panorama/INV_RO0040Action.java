@@ -133,8 +133,8 @@ public class INV_RO0040Action extends INV_ROBaseAction {
 			action = "RO0040 Filters [DownOrderDetails List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0040DrillDownOrderDetailsList() != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
-					INV_ReportFilterPg.selectbyind_RO0040DrillDownOrderDetailsList(DefaultListElementIndex);
-					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
+					//INV_ReportFilterPg.selectbyind_RO0040DrillDownOrderDetailsList(DefaultListElementIndex);
+					//test.pass(action + " - selected [" + DefaultListElementIndex + "]");
 				}else {
 					INV_ReportFilterPg.select_RO0040DrillDownOrderDetailsList(inputdata);
 					if (INV_ReportFilterPg.verifyText_RO0040DrillDownOrderDetailsLabel(inputdata)) {
