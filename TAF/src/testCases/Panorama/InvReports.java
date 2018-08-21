@@ -242,7 +242,7 @@ public class InvReports extends BaseTestCase {
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
 
 				if (test.getStatus() == Status.PASS) {
-					Thread.sleep(Properties.waitLong);
+					//Thread.sleep(Properties.waitLong);
 					action = "RO0040 [Generate Report Now and Verify]";
 					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary
@@ -704,7 +704,7 @@ public class InvReports extends BaseTestCase {
 			
 			action = "RO0158 [Enter Start Date]";
 			appModules.Panorama.INV_RO0158Action.Enter_StartDateTextBox(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			action = "RO0158 [Enter End Date]";
 			appModules.Panorama.INV_RO0158Action.Enter_EndDateTextBox(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
 			
@@ -763,7 +763,7 @@ public class InvReports extends BaseTestCase {
 				action = "RO0160 [Select All Requisition IDs]";
 				appModules.Panorama.INV_RO0160Action.SelectAll_AvailableReqID(driver, test);
 				
-				Thread.sleep(Properties.waitLong);
+				//Thread.sleep(Properties.waitLong);
 				action = "RO0160 [Enter Number of Labels]";
 				appModules.Panorama.INV_RO0160Action.Enter_NumberOfLabels(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
 				
@@ -1394,7 +1394,7 @@ public class InvReports extends BaseTestCase {
 				Thread.sleep(Properties.waitLong);
 				action = "RO0315 [Select Drilldown Level]";
 				appModules.Panorama.INV_RO0315Action.Select_DrilldownLevel(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
-				Thread.sleep(Properties.waitLong);
+				//Thread.sleep(Properties.waitLong);
 				action = "RO0315 [Select HP Type]";
 				appModules.Panorama.INV_RO0315Action.Select_HPType(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 				
