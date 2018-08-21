@@ -89,16 +89,17 @@ public class IMM_ClientMergeAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Click Compare Demographics button";
 			  if(clientMerge.verifyPresent_CompareDemoButton()!= null) {
+				  clientMerge.waitForDisabledElement(driver, clientMerge.getElement_CompareDemoButton());
 				 clientMerge.click_CompareDemoButton();
 					  test.pass(action + " - clicked");
 				}else {
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitLong * 2);
+			  //Thread.sleep(Properties.waitLong * 2);
 			  wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_CompareDemoLabel()));
 			  
 			  action = "Verify Compare Demographics page loaded";

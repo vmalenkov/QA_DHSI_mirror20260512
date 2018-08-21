@@ -61,7 +61,7 @@ public class IMM_ClientRelationshipsAction extends BaseAction{
 		            Thread.sleep(Properties.waitLong * 2);
 		        }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  if(clientRelationship.verifyPresent_ClientRelationshipsLabel()!= null) {
 				  if(clientRelationship.verifyText_ClientRelationshipsLabel(clientRelationship.defaultvalue_ClientRelationshipsLabel())) {
 					  test.pass(action + " - verified");
@@ -81,7 +81,7 @@ public class IMM_ClientRelationshipsAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Add Relationships window";
 			  if(clientRelationship.verifyPresent_AddRelationshipsLabel()!= null) {
 				  if(clientRelationship.verifyText_AddRelationshipsLabel(clientRelationship.defaultvalue_AddRelationshipsLabel())) {
@@ -102,7 +102,7 @@ public class IMM_ClientRelationshipsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Select Relationships To";
 			  if(clientRelationship.verifyPresent_FatherLabel()!= null) {
 				  clientRelationship.click_FatherLabel();
@@ -111,7 +111,7 @@ public class IMM_ClientRelationshipsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Click Relationships From";
 			  if(clientRelationship.verifyPresent_RelationshipFromButton()!= null) {
 				  clientRelationship.click_RelationshipFromButton();
@@ -120,7 +120,7 @@ public class IMM_ClientRelationshipsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			 // Thread.sleep(Properties.waitShort);
 			  action = "Select Relationships From";
 			  if(clientRelationship.verifyPresent_ChildLabel()!= null) {
 				  clientRelationship.click_ChildLabel();
@@ -178,9 +178,10 @@ public class IMM_ClientRelationshipsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitLong * 2);
+			 //Thread.sleep(Properties.waitLong * 2);
 			  
 			  action = "Click Save Relationships";
+			  clientRelationship.waitForDisabledElement(driver, clientRelationship.getElement_SaveButton());
 			  if(clientRelationship.verifyPresent_SaveButton()!= null) {
 				  clientRelationship.click_SaveButton();
 				  test.pass(action + " - Clicked");

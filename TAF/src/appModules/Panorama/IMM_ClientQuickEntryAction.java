@@ -146,25 +146,28 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Search Client Page [Enter Lastname]";
 			  if(clientSearchPage2.verifyPresent_LastNameTextBox()!= null) {
+				  clientSearchPage2.waitForDisabledElement(driver, clientSearchPage2.getElement_LastNameTextBox());
 				  clientSearchPage2.fill_LastNameTextBox(lastName,100);
 				  test.pass(action + " "+ lastName + " - entered");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Search Client Page [Enter Firstname]";
 			  if(clientSearchPage2.verifyPresent_FirstNameTextBox()!= null) {
+				  clientSearchPage2.waitForDisabledElement(driver, clientSearchPage2.getElement_FirstNameTextBox());
 				  clientSearchPage2.fill_FirstNameTextBox(firstName,100);
 				  test.pass(action + " "+ firstName +" - entered");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
+			  clientSearchPage2.waitForDisabledElement(driver, clientSearchPage2.getElement_SearchButton());
 			  action = "Search Client Page [Click Seach button]";
 			  if(clientSearchPage2.verifyPresent_SearchButton()!=null) {
 				  //clientSearchPage2.click_SearchButton();
@@ -182,6 +185,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			     
 			  action = "Search Client Page [Click Client Quick Entry button]";
 			  if(clientSearchPage2.verifyPresent_ClientQuickEntryButton()!=null) {
+				  clientSearchPage2.waitForDisabledElement(driver, clientSearchPage2.getElement_ClientQuickEntryButton());
 				  clientSearchPage2.click_ClientQuickEntryButton();
 				  test.pass(action + " - clicked");
 				  Thread.sleep(Properties.waitLong);
@@ -251,9 +255,9 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  action = "Client Quick Entry Page [Select Province]";
 			  if(quickEntryPage.verifyPresent_ProvinceButton()!= null) {
 				  quickEntryPage.click_ProvinceButton();
-				  Thread.sleep(Properties.waitShort);
+				  //Thread.sleep(Properties.waitShort);
 				  //((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,-500)");
-				  Thread.sleep(Properties.waitShort);
+				  //Thread.sleep(Properties.waitShort);
 				  quickEntryPage.click_ProvinceLabel();
 				  test.pass(action + " "+ "Province selected");
 			  }else {
@@ -267,8 +271,9 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			  Thread.sleep(Properties.waitLong*2);
-			  
+			  //Thread.sleep(Properties.waitLong*2);
+			  wait.until(ExpectedConditions.elementToBeClickable(quickEntryPage.getElement_CityLabel()));
+
 			  action = "Client Quick Entry Page [Click City Name]";
 			  if(quickEntryPage.verifyPresent_CityLabel()!= null) {
 				  quickEntryPage.click_CityLabel();
@@ -277,10 +282,11 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Client Quick Entry Page [Enter Postal code]";
 			  if(quickEntryPage.verifyPresent_PostalCodeTextBox()!= null) {
+				  quickEntryPage.waitForDisabledElement(driver, quickEntryPage.getElement_PostalCodeTextBox());
 				  quickEntryPage.fill_PostalCodeTextBox(postalCode,100);
 				  test.pass(action + " "+ postalCode +" - entered");
 			  }else {
@@ -308,8 +314,9 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  if(quickEntryPage.verifyPresent_ConfirmDuplicateButton()!= null)
 				  quickEntryPage.click_ConfirmDuplicateButton();
 			  driver.switchTo().window(winHandleBefore);
-			  Thread.sleep(Properties.waitLong*2);
+			  //Thread.sleep(Properties.waitLong*2);
 			  
+			  wait.until(ExpectedConditions.visibilityOf(quickEntryPage.getElement_ClientSetInContextLabel()));
 			  action = "Client Quick Entry Page [Verify Client Saved successfully]";
 			  if(quickEntryPage.verifyPresent_ClientSetInContextLabel()!= null) {
 				  test.pass(action + " verified");
@@ -559,6 +566,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 
                      action = "Search Client Page [Enter Lastname]";
                      if(clientSearchPage.verifyPresent_LastNameTextBox()!= null) {
+                    	 clientSearchPage.waitForDisabledElement(driver, clientSearchPage.getElement_LastNameTextBox());
                         clientSearchPage.fill_LastNameTextBox(Client.LastName,100);
                         test.pass(action + " "+ Client.LastName + " - entered");
                      }else {
@@ -567,6 +575,8 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 
                      action = "Search Client Page [Enter Firstname]";
                      if(clientSearchPage.verifyPresent_FirstNameTextBox()!= null) {
+                    	 clientSearchPage.waitForDisabledElement(driver, clientSearchPage.getElement_FirstNameTextBox());
+
                         clientSearchPage.fill_FirstNameTextBox(Client.FirstName,100);
                         test.pass(action + " "+ Client.FirstName +" - entered");
                      }else {
@@ -575,6 +585,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 
                      action = "Search Client Page [Click Seach button]";
                      if(clientSearchPage.verifyPresent_SearchButton()!=null) {
+                    	 clientSearchPage.waitForDisabledElement(driver, clientSearchPage.getElement_SearchButton());
                         clientSearchPage.click_SearchButton();
                         test.pass(action + " - clicked");
                         //Thread.sleep(Properties.waitLong * 4);
