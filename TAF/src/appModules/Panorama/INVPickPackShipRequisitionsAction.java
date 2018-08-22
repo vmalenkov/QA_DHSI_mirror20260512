@@ -461,7 +461,6 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 			if(INV_PackReqPg.verifyEnabled_PrintReportButton()==null) {
 				test.fail(action + " - not present");
 			}else {		
-				System.out.println("reached here");
 				LinkedHashMap<String, String> urlparammap = parsemapURLParams(urlparamsString);
 				mapURLParams(urlparammap,urlparamsvalues);
 				read_validateReport(driver, test, "Pack Requisition [Packing Report]", "/Inventory/servlets/LabelsServlet", urlparammap, expectedvalues);
