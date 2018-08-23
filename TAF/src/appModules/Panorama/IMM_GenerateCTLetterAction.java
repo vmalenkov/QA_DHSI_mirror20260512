@@ -231,6 +231,7 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 		     }  */
 			  
 			  action = "Enter Header Footer Y/N";
+			  createForecastQuery.waitForDisabledElement(driver,  createForecastQuery.getElement_HeaderFooterTextBox());
 			  if(createForecastQuery.verifyPresent_HeaderFooterTextBox()!= null) {
 				  createForecastQuery.fill_HeaderFooterTextBox("y", 100);
 				  test.pass(action + " - entered");
@@ -258,7 +259,7 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Display Consent Box Y/N";
 			  if(createForecastQuery.verifyPresent_ConsentBoxTextBox()!= null) {
-				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_ConsentBoxTextBox());
+				  //createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_ConsentBoxTextBox());
 				  createForecastQuery.fill_ConsentBoxTextBox("y", 100);
 				  test.pass(action + " - entered");
 			 }else {
