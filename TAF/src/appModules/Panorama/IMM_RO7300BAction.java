@@ -135,7 +135,6 @@ public class IMM_RO7300BAction extends BaseAction{
 			  //Thread.sleep(Properties.waitLong);
 			  action = "Select results set value";
 			    if(reports.verifyPresent_RO7300BResultSetList()!= null) {
-			    	System.out.println("enter if");
 			    	//reports.waitForDisabledElement(driver, reports.getElement_RO7300BResultSetLabel());
 			    	Thread.sleep(Properties.waitShort);
 			    	reports.click_RO7300BResultSetLabel();
