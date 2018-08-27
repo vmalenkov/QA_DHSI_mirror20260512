@@ -183,7 +183,7 @@ public class BasePage {
 	public void waitForDisabledElement(WebDriver driver, WebElement elem) {
 
 		Wait<WebDriver> wait = new FluentWait<WebDriver>(driver)
-				.withTimeout(Properties.waitImplicit/1000, TimeUnit.SECONDS)
+				.withTimeout(10, TimeUnit.SECONDS)
 				.pollingEvery(500, TimeUnit.MILLISECONDS)
 				.ignoring(StaleElementReferenceException.class)
 				.ignoring(org.openqa.selenium.StaleElementReferenceException.class);
@@ -201,88 +201,92 @@ public class BasePage {
 		}
 		
 		//Given the element's tag name, execute the corresponding wait for the appropriate disabled element
-		switch(elemTagName) {
-			
+		try {
+			switch(elemTagName) {
 				
-			case "li":
-				if (elem.getAttribute("class").contains("ui-autocomplete-item")) {
-					elemXPATHLocator += "/..";
-					wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.xpath(elemXPATHLocator), 0));
-				} else { //li: class: ui-selectonemenu-item
-					
-					if (elemXPATHLocator.contains("iTermSelectOneMenu")) {
-						elemXPATHLocator = elemXPATHLocator.replaceFirst("iTermSelectOneMenu_(.*)']", "iTermSelectOneMenu_label']");
-					} else if (elemXPATHLocator.contains("selectOneMenu")) {
-						elemXPATHLocator = elemXPATHLocator.replaceFirst("selectOneMenu_(.*)']", "selectOneMenu_label']");
+				case "li":
+					if (elem.getAttribute("class").contains("ui-autocomplete-item")) {
+						elemXPATHLocator += "/..";
+						wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.xpath(elemXPATHLocator), 0));
+					} else { //li: class: ui-selectonemenu-item
+						
+						if (elemXPATHLocator.contains("iTermSelectOneMenu")) {
+							elemXPATHLocator = elemXPATHLocator.replaceFirst("iTermSelectOneMenu_(.*)']", "iTermSelectOneMenu_label']");
+						} else if (elemXPATHLocator.contains("selectOneMenu")) {
+							elemXPATHLocator = elemXPATHLocator.replaceFirst("selectOneMenu_(.*)']", "selectOneMenu_label']");
+						}
+						
+						elemXPATHLocator = elemXPATHLocator.replace("ul", "label");
+						elemXPATHLocator = elemXPATHLocator.replace("following::li", "");
+						elemXPATHLocator = (elemXPATHLocator.replace("items", "label") + "/../div[1]/input").replace("///", "/");
+						wait.until(ExpectedConditions.attributeToBe(By.xpath(elemXPATHLocator), "aria-expanded", "true"));
 					}
 					
-					elemXPATHLocator = elemXPATHLocator.replace("ul", "label");
-					elemXPATHLocator = elemXPATHLocator.replace("following::li", "");
-					elemXPATHLocator = (elemXPATHLocator.replace("items", "label") + "/../div[1]/input").replace("///", "/");
-					wait.until(ExpectedConditions.attributeToBe(By.xpath(elemXPATHLocator), "aria-expanded", "true"));
-				}
-				
-				break;
-			case "ul":
-				//Find out if selected list or dropdown list
-				if (elem.getAttribute("class").contains("ui-selectonemenu-items")) {
-					//Drop down lists
-					elemXPATHLocator = elemXPATHLocator.replace("ul", "label");
-					elemXPATHLocator = (elemXPATHLocator.replace("items", "label") + "/../div[1]/input").replace("///", "/");
-					wait.until(ExpectedConditions.attributeToBe(By.xpath(elemXPATHLocator), "aria-expanded", "true"));
-				} else {
-					elemXPATHLocator = elemXPATHLocator + "/li";
-					//Selected Lists
-					wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.xpath(elemXPATHLocator), 1));
-				}
-				
-				break;
-			case "input":
-				//do nothing since input elements is the disabled element
-				//Textboxes
-				ExpectedCondition<Boolean> textBoxCondition = new
-				        ExpectedCondition<Boolean>() {
-				            public Boolean apply(WebDriver driver) {
-				                return elem.isEnabled() && elem.isDisplayed();
-				            }
-				        };       
-				wait.until(textBoxCondition);
-				break;
-				
-			case "label":
-				//wait for enabled drop down list
-				elemXPATHLocator = elemXPATHLocator + "/..";
-				wait.until(
-						ExpectedConditions.and(
-							ExpectedConditions.not(ExpectedConditions.attributeContains(By.xpath(elemXPATHLocator), "class", "ui-state-disabled")),
-							ExpectedConditions.visibilityOfElementLocated(By.xpath(elemXPATHLocator)),
-							ExpectedConditions.elementToBeClickable(By.xpath(elemXPATHLocator))
-				));
-				break;
-			case "span":
-				elemXPATHLocator = elemXPATHLocator + "/../..";
-				wait.until(
-						ExpectedConditions.and(
-							ExpectedConditions.not(ExpectedConditions.attributeContains(By.xpath(elemXPATHLocator), "class", "ui-state-disabled")),
-							ExpectedConditions.visibilityOfElementLocated(By.xpath(elemXPATHLocator)),
-							ExpectedConditions.elementToBeClickable(By.xpath(elemXPATHLocator))
-				));
-				break;
-				
-			case "button":
-				//buttons & enabled drop down list
-				
-				wait.until(
-						ExpectedConditions.and(
-							ExpectedConditions.attributeContains(By.xpath(elemXPATHLocator), "aria-disabled", "false"),
-							ExpectedConditions.visibilityOfElementLocated(By.xpath(elemXPATHLocator)),
-							ExpectedConditions.elementToBeClickable(By.xpath(elemXPATHLocator))
-						));
-				break;
-			default:
-				throw new RuntimeException("Waiting for disabled element type: " + "[" + elem.getTagName() + "] is not implemented");
+					break;
+				case "ul":
+					//Find out if selected list or dropdown list
+					if (elem.getAttribute("class").contains("ui-selectonemenu-items")) {
+						//Drop down lists
+						elemXPATHLocator = elemXPATHLocator.replace("ul", "label");
+						elemXPATHLocator = (elemXPATHLocator.replace("items", "label") + "/../div[1]/input").replace("///", "/");
+						wait.until(ExpectedConditions.attributeToBe(By.xpath(elemXPATHLocator), "aria-expanded", "true"));
+					} else {
+						elemXPATHLocator = elemXPATHLocator + "/li";
+						//Selected Lists
+						wait.until(ExpectedConditions.numberOfElementsToBeMoreThan(By.xpath(elemXPATHLocator), 1));
+					}
+					
+					break;
+				case "input":
+					//do nothing since input elements is the disabled element
+					//Textboxes
+					ExpectedCondition<Boolean> textBoxCondition = new
+					        ExpectedCondition<Boolean>() {
+					            public Boolean apply(WebDriver driver) {
+					                return elem.isEnabled() && elem.isDisplayed();
+					            }
+					        };       
+					wait.until(textBoxCondition);
+					
+					break;
+				case "label":
+					//wait for enabled drop down list
+					elemXPATHLocator = elemXPATHLocator + "/..";
+					wait.until(
+							ExpectedConditions.and(
+								ExpectedConditions.not(ExpectedConditions.attributeContains(By.xpath(elemXPATHLocator), "class", "ui-state-disabled")),
+								ExpectedConditions.visibilityOfElementLocated(By.xpath(elemXPATHLocator)),
+								ExpectedConditions.elementToBeClickable(By.xpath(elemXPATHLocator))
+					));
+					
+					break;
+				case "span":
+					elemXPATHLocator = elemXPATHLocator + "/../..";
+					wait.until(
+							ExpectedConditions.and(
+								ExpectedConditions.not(ExpectedConditions.attributeContains(By.xpath(elemXPATHLocator), "class", "ui-state-disabled")),
+								ExpectedConditions.visibilityOfElementLocated(By.xpath(elemXPATHLocator)),
+								ExpectedConditions.elementToBeClickable(By.xpath(elemXPATHLocator))
+					));
+					
+					break;
+				case "button":
+					//buttons & enabled drop down list
+					
+					wait.until(
+							ExpectedConditions.and(
+								ExpectedConditions.attributeContains(By.xpath(elemXPATHLocator), "aria-disabled", "false"),
+								ExpectedConditions.visibilityOfElementLocated(By.xpath(elemXPATHLocator)),
+								ExpectedConditions.elementToBeClickable(By.xpath(elemXPATHLocator))
+							));
+					
+					break;
+				default:
+					throw new RuntimeException("Waiting for disabled element type: " + "[" + elem.getTagName() + "] is not implemented");
+			}
+		} catch (Exception e) {
+			System.out.println("\nExplicit Wait has timed out while waiting for element with XPATH: [" + elemXPATHLocator + "]\n");
 		}
-		
 	}
 	
 	public static WebElement waitForObject(String pageName, String objectName) {
