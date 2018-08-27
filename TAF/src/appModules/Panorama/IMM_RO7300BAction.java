@@ -134,13 +134,13 @@ public class IMM_RO7300BAction extends BaseAction{
 			  
 			  //Thread.sleep(Properties.waitLong);
 			  action = "Select results set value";
-			    if(reports.verifyPresent_RO7300BResultSetList()!= null) {
-			    	//reports.waitForDisabledElement(driver, reports.getElement_RO7300BResultSetLabel());
+			    if(reports.verifyPresent_RO7300BForecastQueryClientList()!= null) {
+			    	//Thread.sleep(Properties.waitShort);
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BForecastQueryClientLabel());
+			    	reports.click_RO7300BForecastQueryClientLabel();
 			    	Thread.sleep(Properties.waitShort);
-			    	reports.click_RO7300BResultSetLabel();
-			    	Thread.sleep(Properties.waitShort);
-			    	//reports.waitForDisabledElement(driver, reports.getElement_RO7300BResultSetList());
-			    	reports.getElement_RO7300BResultSetList().click();
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BForecastQueryClientList());
+			    	reports.getElement_RO7300BForecastQueryClientList().click();
 				    test.pass(action + " - selected");
 			    }else {
 			     test.fail(action + " - not present");
