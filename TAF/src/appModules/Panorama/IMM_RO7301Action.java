@@ -133,11 +133,11 @@ public class IMM_RO7301Action extends BaseAction{
 			  
 			  Thread.sleep(Properties.waitLong);
 			  action = "Select results set value";
-			    if(reports.verifyPresent_RO7301ResultSetList()!= null) {
+			    if(reports.verifyPresent_RO7301ForecastQueryClientList()!= null) {
 			    	Thread.sleep(Properties.waitShort);
-			    	reports.click_RO7301ResultSetLabel();
+			    	reports.click_RO7301ForecastQueryClientLabel();
 			    	Thread.sleep(Properties.waitShort);
-			    	reports.getElement_RO7301ResultSetList().click();
+			    	reports.getElement_RO7301ForecastQueryClientList().click();
 				    test.pass(action + " - selected");
 			    }else {
 			     test.fail(action + " - not present");

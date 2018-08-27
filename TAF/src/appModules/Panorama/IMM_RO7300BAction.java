@@ -133,11 +133,11 @@ public class IMM_RO7300BAction extends BaseAction{
 			  
 			  Thread.sleep(Properties.waitLong);
 			  action = "Select results set value";
-			    if(reports.verifyPresent_RO7300BResultSetList()!= null) {
+			    if(reports.verifyPresent_RO7300BForecastQueryClientList()!= null) {
 			    	Thread.sleep(Properties.waitShort);
-			    	reports.click_RO7300BResultSetLabel();
+			    	reports.click_RO7300BForecastQueryClientLabel();
 			    	Thread.sleep(Properties.waitShort);
-			    	reports.getElement_RO7300BResultSetList().click();
+			    	reports.getElement_RO7300BForecastQueryClientList().click();
 				    test.pass(action + " - selected");
 			    }else {
 			     test.fail(action + " - not present");
