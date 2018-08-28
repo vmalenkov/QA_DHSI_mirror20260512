@@ -24,9 +24,9 @@ import pageObjects.BasePage;
 import utility.Properties;
 import utility.Util;
 
-public class IMM_MVRefreshAction extends BaseAction{	
+public class IMM_ADGRefreshAction extends BaseAction{	
 
-	public static void MVRefresh(WebDriver driver,ExtentTest test) throws Exception{
+	public static void ADGRefresh(WebDriver driver,ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		
@@ -143,7 +143,7 @@ public class IMM_MVRefreshAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  action = "Verify MV refreshed";
+			  action = "Verify ADG refreshed";
 			  if(res != null){
 				  if(res.contains(Client.LastName))
 				  {

@@ -298,15 +298,15 @@ public class Immunization extends BaseTestCase{
 	
 	}
 	
-	public String VerifyMVRefreshTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String VerifyADGRefreshTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
  		   Boolean testPass = true;
  		   result = "Pass";
  		    		   
- 		   action = "Verify MV refresh";
- 		  appModules.Panorama.IMM_MVRefreshAction.MVRefresh(driver, test);
+ 		   action = "Verify ADG refresh";
+ 		  appModules.Panorama.IMM_ADGRefreshAction.ADGRefresh(driver, test);
  		  // appModules.Panorama.IMM_MVRefreshAction2.MVRefresh(driver, test);
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
