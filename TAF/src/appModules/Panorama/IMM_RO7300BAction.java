@@ -138,7 +138,7 @@ public class IMM_RO7300BAction extends BaseAction{
 			    	//Thread.sleep(Properties.waitShort);
 			    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BForecastQueryClientLabel());
 			    	reports.click_RO7300BForecastQueryClientLabel();
-			    	Thread.sleep(Properties.waitShort);
+			    	//Thread.sleep(Properties.waitShort);
 			    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BForecastQueryClientList());
 			    	reports.getElement_RO7300BForecastQueryClientList().click();
 				    test.pass(action + " - selected");

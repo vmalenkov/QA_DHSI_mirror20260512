@@ -183,7 +183,7 @@ public class BasePage {
 	public void waitForDisabledElement(WebDriver driver, WebElement elem) {
 
 		Wait<WebDriver> wait = new FluentWait<WebDriver>(driver)
-				.withTimeout(10, TimeUnit.SECONDS)
+				.withTimeout((Properties.waitLong * 2)/1000, TimeUnit.SECONDS)
 				.pollingEvery(500, TimeUnit.MILLISECONDS)
 				.ignoring(StaleElementReferenceException.class)
 				.ignoring(org.openqa.selenium.StaleElementReferenceException.class);
