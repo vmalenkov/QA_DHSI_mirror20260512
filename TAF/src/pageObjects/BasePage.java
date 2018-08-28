@@ -271,8 +271,6 @@ public class BasePage {
 					
 					break;
 				case "button":
-					//buttons & enabled drop down list
-					
 					wait.until(
 							ExpectedConditions.and(
 								ExpectedConditions.attributeContains(By.xpath(elemXPATHLocator), "aria-disabled", "false"),
