@@ -86,7 +86,9 @@ public class INV_RO0380Action extends INV_ROBaseAction {
 			action = "RO0380 Filters [Include HPL Label]";
 			INV_ReportFilterPg.click_RO0380IncludeHPLLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0380IncludeHPLList());
 			
 			action = "RO0380 Filters [Include HPL List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0380IncludeHPLList() != null) {

@@ -136,7 +136,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     } 
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  
 			  action = "Verify Mass Imms Create page displays";
 			  if(massImms.verifyPresent_CreateLabel()!= null) {
@@ -166,7 +166,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     } 
-			  Thread.sleep(Properties.waitShort);
+			 // Thread.sleep(Properties.waitShort);
 			  
 		/*	  action = "Click Add date button";
 			  if(massImms.verifyPresent_AddDateButton()!= null) {
@@ -234,14 +234,16 @@ public class IMM_MassImmsAction extends BaseAction{
 		     } 
 			  
 			  action = "Click Event type button";
+			  
 			  if(massImms.verifyPresent_EventTypeButton()!= null) {
 				  massImms.click_EventTypeButton();
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  
+			  massImms.waitForDisabledElement(driver, massImms.getElement_EventTypeLabel());
 			  action = "Select Event type";
 			  if(massImms.verifyPresent_EventTypeLabel()!= null) {
 				  massImms.click_EventTypeLabel();
@@ -250,8 +252,9 @@ public class IMM_MassImmsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  action = "Click Add agent button";
+			  massImms.waitForDisabledElement(driver, massImms.getElement_AddAgentButton());
 			  if(massImms.verifyPresent_AddAgentButton()!= null) {
 				  massImms.click_AddAgentButton();
 				  test.pass(action + " - clicked");
@@ -259,7 +262,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  
 			  action = "Verify Add agent window displays";
 			  if(massImms.verifyPresent_AddAgentLabel()!= null) {
@@ -280,9 +283,10 @@ public class IMM_MassImmsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select agent";
+			  massImms.waitForDisabledElement(driver, massImms.getElement_AgentLabel());
 			  if(massImms.verifyPresent_AgentLabel()!= null) {
 				  massImms.click_AgentLabel();
 				  test.pass(action + " - selected");
@@ -290,36 +294,42 @@ public class IMM_MassImmsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Click select Lot Number button";
+			  
 			  if(massImms.verifyPresent_LotNumberButton()!= null) {
-				  massImms.click_LotNumberButton();
+				  massImms.waitForDisabledElement(driver, massImms.getElement_LotNumberButton());
+				  massImms.click_LotNumberButton_JavascriptExecutor(driver);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select Lot Number";
+			  massImms.waitForDisabledElement(driver, massImms.getElement_LotNumberLabel());
+
 			  if(massImms.verifyPresent_LotNumberLabel()!= null) {
-				  massImms.click_LotNumberLabel();
+				  massImms.click_LotNumberLabel_JavascriptExecutor(driver);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Click select route button";
+			  massImms.waitForDisabledElement(driver, massImms.getElement_RouteButton());
 			  if(massImms.verifyPresent_RouteButton()!= null) {
 				  massImms.click_RouteButton();
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select route";
+			  massImms.waitForDisabledElement(driver, massImms.getElement_RouteLabel());
 			  if(massImms.verifyPresent_RouteLabel()!= null) {
 				  massImms.click_RouteLabel();
 				  test.pass(action + " - selected");
@@ -328,8 +338,8 @@ public class IMM_MassImmsAction extends BaseAction{
 		     }
 			  
 			  
-			  Thread.sleep(Properties.waitLong);
-			  
+			  //Thread.sleep(Properties.waitLong);
+			  massImms.waitForDisabledElement(driver, massImms.getElement_ReasonButton());
 			  action = "Click select Reason button";
 			  if(massImms.verifyPresent_ReasonButton()!= null) {
 				  massImms.click_ReasonButton();
@@ -337,9 +347,10 @@ public class IMM_MassImmsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select Reason";
+			  massImms.waitForDisabledElement(driver, massImms.getElement_ReasonLabel());
 			  if(massImms.verifyPresent_ReasonLabel()!= null) {
 				  massImms.getElement_ReasonLabel().click();
 				 // massImms.getElement_ReasonLabel().sendKeys(Keys.ENTER);
@@ -348,9 +359,10 @@ public class IMM_MassImmsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Click Apply agent button";
+			  massImms.waitForDisabledElement(driver, massImms.getElement_ApplyAgentButton());
 			  if(massImms.verifyPresent_ApplyAgentButton()!= null) {
 				  massImms.click_ApplyAgentButton();
 				  test.pass(action + " - clicked");
@@ -388,17 +400,18 @@ public class IMM_MassImmsAction extends BaseAction{
 			  action = "Enter provider name";
 			  if(massImms.verifyPresent_ProviderTextBox()!= null) {
 				  massImms.fill_ProviderTextBox("xxSupport", 100);
-				  Thread.sleep(Properties.waitLong*2);
+				  //Thread.sleep(Properties.waitLong*2);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select Provider";
 			  if(massImms.verifyPresent_ProviderLabel()!= null) {
+				  massImms.waitForDisabledElement(driver, massImms.getElement_ProviderLabel());
 				  massImms.click_ProviderLabel();
-				  Thread.sleep(Properties.waitLong);
+				  //Thread.sleep(Properties.waitLong);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -451,10 +464,11 @@ public class IMM_MassImmsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Search Client Page [Enter Lastname]";
 			  if(massImms.verifyPresent_LastNameTextBox()!= null) {
+				  massImms.waitForDisabledElement(driver, massImms.getElement_LastNameTextBox());
 				  massImms.fill_LastNameTextBox(Client.LastName,100);
 				  test.pass(action + " "+ Client.LastName + " - entered");
 			  }else {
@@ -469,7 +483,7 @@ public class IMM_MassImmsAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select DOB radio button";
 			  if(massImms.verifyPresent_DOBRadioButton()!= null) {
@@ -487,9 +501,10 @@ public class IMM_MassImmsAction extends BaseAction{
 			  test.fail(action + " - not selected");
 		     } 
 			  
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Enter DOB";
+			  massImms.waitForDisabledElement(driver, massImms.getElement_DOBTextBox());
 			  if(massImms.verifyPresent_DOBTextBox()!= null) {
 				  massImms.fill_DOBTextBox(Client.DOB_YYYYMMDD,100);
 				  test.pass(action + " "+ Client.DOB_YYYYMMDD + " - entered");
@@ -532,6 +547,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  
 			  action = "Click save button";
 			  if(massImms.verifyPresent_SaveButton()!= null) {
+				  massImms.waitForDisabledElement(driver, massImms.getElement_SaveButton());
 				  massImms.click_SaveButton();
 				  test.pass(action + " - clicked");
 			 }else {

@@ -128,7 +128,9 @@ public class INV_RO0200Action extends INV_ROBaseAction {
 			action = "RO0200 Filters [ReplenishmentSource Label]";
 			INV_ReportFilterPg.click_RO0200ReplenishmentSourceLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0200ReplenishmentSourceList());
 			
 			action = "RO0200 Filters [ReplenishmentSource List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0200ReplenishmentSourceList() != null) {
@@ -160,12 +162,16 @@ public class INV_RO0200Action extends INV_ROBaseAction {
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0200OSStatusLabel());
+
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0200 Filters [OSStatus Label]";
 			INV_ReportFilterPg.click_RO0200OSStatusLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0200OSStatusList());
+
 			action = "RO0200 Filters [OSStatus List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0200OSStatusList() != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
@@ -196,10 +202,12 @@ public class INV_RO0200Action extends INV_ROBaseAction {
 		try {
 			
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
-
+			
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0200 Filters [Selecte All OS]";
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0200SelecteAllOSButton());
+
 			INV_ReportFilterPg.click_RO0200SelecteAllOSButton();
 			test.pass(action + " - clicked");
 									

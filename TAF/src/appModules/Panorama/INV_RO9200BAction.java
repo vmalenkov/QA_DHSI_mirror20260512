@@ -164,7 +164,9 @@ public class INV_RO9200BAction extends INV_ROBaseAction {
 			action = "RO9200B Filters [Variance Based On Label]";
 			INV_ReportFilterPg.click_RO9200BVarianceBasedOnLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO9200BVarianceBasedOnList());
 			
 			action = "RO9200B Filters [Variance Based On List]";
 			if (INV_ReportFilterPg.verifyPresent_RO9200BVarianceBasedOnList() != null) {
@@ -224,11 +226,14 @@ public class INV_RO9200BAction extends INV_ROBaseAction {
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO9200BSortSequenceLabel());
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO9200B Filters [Sort Sequence Label]";
 			INV_ReportFilterPg.click_RO9200BSortSequenceLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO9200BSortSequenceList());
 			
 			action = "RO9200B Filters [Sort Sequence List]";
 			if (INV_ReportFilterPg.verifyPresent_RO9200BSortSequenceList() != null) {

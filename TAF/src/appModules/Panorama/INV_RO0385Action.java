@@ -142,8 +142,10 @@ public class INV_RO0385Action extends INV_ROBaseAction{
 			action = "RO0385 Filters [Req Type Label]";
 			INV_ReportFilterPg.click_RO0385ManufacturerLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0385ManufacturerList());
+
 			action = "RO0385 Filters [Req Type List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0385ManufacturerList() != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
@@ -176,11 +178,13 @@ public class INV_RO0385Action extends INV_ROBaseAction{
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0385 Filters [Req Status Label]";
-			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0385HPLTypeLabel());
 			INV_ReportFilterPg.click_RO0385HPLTypeLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0385HPLTypeList());
+
 			action = "RO0385 Filters [Req Status List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0385HPLTypeList() != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
@@ -214,12 +218,14 @@ public class INV_RO0385Action extends INV_ROBaseAction{
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0385 Filters [Selecte All Trade Name]";
-			try {	
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0385SelecteAllTradeNameButton());
+			INV_ReportFilterPg.click_RO0385SelecteAllTradeNameButton();
+			/*try {	
 				INV_ReportFilterPg.click_RO0385SelecteAllTradeNameButton();
 			}catch(org.openqa.selenium.WebDriverException e) {
 				Thread.sleep(Properties.waitShort);
 				INV_ReportFilterPg.click_RO0385SelecteAllTradeNameButton_JavascriptExecutor(driver);
-			}
+			}*/
 			test.pass(action + " - clicked");
 									
 		} catch (Exception e) {

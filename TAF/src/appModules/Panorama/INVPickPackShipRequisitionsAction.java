@@ -221,6 +221,7 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 			pageObjects.Panorama.INV_SrchPickShipReqPg INV_SrchPickShipReqPg=(pageObjects.Panorama.INV_SrchPickShipReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_SrchPickShipReqPg.PAGE, driver);
 
 			action = "Search Pick / Ship Requisitions [PackShip Button]";
+			INV_SrchPickShipReqPg.waitForDisabledElement(driver, INV_SrchPickShipReqPg.getElement_PackShipButton());
 			INV_SrchPickShipReqPg.click_PackShipButton();
 			// Thread.sleep(Properties.waitShort);
 			test.pass(action + " - checked");
@@ -312,7 +313,7 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 			//pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
 			//		pageObjects.Panorama.INV_PackReqPg.class);
 			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg=(pageObjects.Panorama.INV_PackReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PackReqPg.PAGE, driver);
-
+			//INV_PackReqPg.waitForDisabledElement(driver, INV_PackReqPg.getElement_PackingReportDropDown());
 			action = "Pick / Ship Requisition [PackingReport DropDown - " + reportName + "]";
 			INV_PackReqPg.select_PackingReportDropDown(reportName);
 			test.pass(action + " - selected");
@@ -411,6 +412,7 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg=(pageObjects.Panorama.INV_PackReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PackReqPg.PAGE, driver);
 
 			action = "Pack Requisition [Cancel Button]";
+			INV_PackReqPg.waitForDisabledElement(driver, INV_PackReqPg.getElement_CancelButton());
 			INV_PackReqPg.click_CancelButton();
 			test.pass(action + " - clicked");
 		} catch (Exception e) {

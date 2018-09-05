@@ -117,7 +117,7 @@ public class IMM_WarningsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Warning added";
 			  if(warnings.verifyPresent_SelectRadioButton()!= null) {
 				  test.pass(action + " - verified");
@@ -125,9 +125,10 @@ public class IMM_WarningsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			 
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 		  	  action = "Click Save button";
 			  if(warnings.verifyPresent_SaveButton()!= null) {
+				  warnings.waitForDisabledElement(driver, warnings.getElement_SaveButton());
 				  warnings.click_SaveButton();
 				  test.pass(action + " - clicked");
 			 } else {

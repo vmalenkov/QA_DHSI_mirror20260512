@@ -104,7 +104,7 @@ public class IMM_RO7015BAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(reports.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
@@ -112,7 +112,7 @@ public class IMM_RO7015BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Select Excel report output radio button";
 			  if(reports.verifyPresent_BExcelRadioButton()!= null) {
 				  reports.select_BExcelRadioButton();
@@ -133,9 +133,11 @@ public class IMM_RO7015BAction extends BaseAction{
 				    action = "Select School value";
 				    if(reports.verifyPresent_RO7015BSchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7015BSchoolLabel());
 				    	reports.click_RO7015BSchoolLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7015BSchoolList());
+				    	//Thread.sleep(Properties.waitShort);
 				       	reports.select_RO7015BSchoolList(school);
 					    test.pass(action + " - selected");
 				    }else {

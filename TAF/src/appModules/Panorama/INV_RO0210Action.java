@@ -142,7 +142,9 @@ public class INV_RO0210Action extends INV_ROBaseAction {
 			action = "RO0210 Filters [Catalogue Category Label]";
 			INV_ReportFilterPg.click_RO0210CatalogueCategoryLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210CatalogueCategoryList());
 			
 			action = "RO0210 Filters [Catalogue Category List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0210CatalogueCategoryList() != null) {
@@ -176,9 +178,12 @@ public class INV_RO0210Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0210 Filters [Prod Alt ID Label]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210ProductAlternateIDLabel());
 			INV_ReportFilterPg.click_RO0210ProductAlternateIDLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210ProductAlternateIDList());
 			
 			action = "RO0210 Filters [Prod Alt ID List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0210ProductAlternateIDList() != null) {
@@ -212,9 +217,12 @@ public class INV_RO0210Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0210 Filters [Recall Lot Num Label]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210RecallLotNumberLabel());
 			INV_ReportFilterPg.click_RO0210RecallLotNumberLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210RecallLotNumberList());
 			
 			action = "RO0210 Filters [Prod Alt ID List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0210RecallLotNumberList() != null) {
@@ -250,10 +258,12 @@ public class INV_RO0210Action extends INV_ROBaseAction {
 			action = "RO0210 Filters [HP Label]";
 			INV_ReportFilterPg.click_RO0210HoldingPointLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210HoldingPointList());
 			
 			action = "RO0210 Filters [Prod Alt ID List]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210HoldingPointLabel() != null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210HoldingPointList() != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0210HoldingPointList(DefaultListElementIndex);
 					test.pass(action + " - selected [" + DefaultListElementIndex + "]");

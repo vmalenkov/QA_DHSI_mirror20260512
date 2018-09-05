@@ -84,7 +84,9 @@ public class INV_RO0020Action extends INV_ROBaseAction {
 			action = "RO0020 Filters [Drill Down Order Details Label]";
 			INV_ReportFilterPg.click_RO0020DrillDownOrderDetailsLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0020DrillDownOrderDetailsList());
 			
 			action = "RO0020 Filters [Drill Down Order Details List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0020DrillDownOrderDetailsList() != null) {

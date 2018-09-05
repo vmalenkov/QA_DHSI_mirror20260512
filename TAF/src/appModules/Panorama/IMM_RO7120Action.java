@@ -92,7 +92,7 @@ public class IMM_RO7120Action extends BaseAction{
 				           }
 					  } 
 					 
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Click RO7120";
 			 // ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
 			  if(reports.verifyPresent_RO7120Link()!= null) {
@@ -102,7 +102,7 @@ public class IMM_RO7120Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(reports.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
@@ -110,7 +110,7 @@ public class IMM_RO7120Action extends BaseAction{
 			     test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Select PDF report output radio button";
 			  if(reports.verifyPresent_PDFRadioButton()!= null) {
 				  reports.select_PDFRadioButton();
@@ -119,7 +119,7 @@ public class IMM_RO7120Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Mass Imms Event ID text box";
 			    if(reports.verifyPresent_RO7120EventIDTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -131,10 +131,11 @@ public class IMM_RO7120Action extends BaseAction{
 			  {
 			    action = "Enter Mass imms event ID";
 			    if(reports.verifyPresent_RO7120EventIDTextBox()!= null) {
-				  reports.fill_RO7120EventIDTextBox(massImmsEventID, 1000);
-				  test.pass(action + " - entered");
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7120EventIDTextBox());
+			    	reports.fill_RO7120EventIDTextBox(massImmsEventID, 1000);
+			    	test.pass(action + " - entered");
 			    }else {
-			     test.fail(action + " - not present");
+			    	test.fail(action + " - not present");
 		        } 
 			  }
 			  

@@ -142,7 +142,9 @@ public class INV_RO0315Action extends INV_ROBaseAction{
 			action = "RO0315 Filters [Drilldown Level Label]";
 			INV_ReportFilterPg.click_RO0315DrilldownLevelLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0315DrilldownLevelList());
 			
 			action = "RO0315 Filters [Drilldown Level List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0315DrilldownLevelList() != null) {
@@ -178,8 +180,10 @@ public class INV_RO0315Action extends INV_ROBaseAction{
 			action = "RO0315 Filters [HP Type Label]";
 			INV_ReportFilterPg.click_RO0315HPTypeLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0315HPTypeList());
+
 			action = "RO0315 Filters [HP Type List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0315HPTypeList() != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
@@ -210,12 +214,16 @@ public class INV_RO0315Action extends INV_ROBaseAction{
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0315ReplenishmentSourceLabel());
+
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0315 Filters [Replenishment Source Label]";
 			INV_ReportFilterPg.click_RO0315ReplenishmentSourceLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0315ReplenishmentSourceList());
+
 			action = "RO0315 Filters [Replenishment Source List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0315ReplenishmentSourceList() != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {

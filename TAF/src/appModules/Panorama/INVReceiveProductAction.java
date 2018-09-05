@@ -385,6 +385,7 @@ public class INVReceiveProductAction extends INVProductRequisitionsAction {
 					pageObjects.Panorama.INV_SrchReceiveReqPg.class);
 
 			action = "Search Receive Requisition [ReceiveRequsition Button]";
+			INV_SrchReceiveReqPg.waitForDisabledElement(driver, INV_SrchReceiveReqPg.verifyPresent_ReceiveRequsitionButton());
 			INV_SrchReceiveReqPg.click_ReceiveRequsitionButton();
 			// Thread.sleep(Properties.waitShort);
 			test.pass(action + " - checked");

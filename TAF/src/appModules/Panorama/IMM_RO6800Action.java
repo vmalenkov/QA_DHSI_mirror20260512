@@ -102,7 +102,7 @@ public class IMM_RO6800Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(reports.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
@@ -110,7 +110,7 @@ public class IMM_RO6800Action extends BaseAction{
 			     test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Select PDF report output radio button";
 			  if(reports.verifyPresent_PDFRadioButton()!= null) {
 				  reports.select_PDFRadioButton();
@@ -119,7 +119,7 @@ public class IMM_RO6800Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Client ID text box";
 			  if(reports.verifyPresent_RO6800ClientIDTextBox()!= null) {
 				 test.pass(action + " - verified");
@@ -138,7 +138,7 @@ public class IMM_RO6800Action extends BaseAction{
 		        } 
 			  }
 			  
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Mass Imms Event ID text box";
 			    if(reports.verifyPresent_RO6800MassImmsIDTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -157,7 +157,7 @@ public class IMM_RO6800Action extends BaseAction{
 		        } 
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Result Set ID text box";
 			    if(reports.verifyPresent_RO6800ResultSetIDTextBox()!= null) {
 				   test.pass(action + " - verified");

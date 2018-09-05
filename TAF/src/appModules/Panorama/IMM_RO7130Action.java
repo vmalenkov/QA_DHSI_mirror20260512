@@ -102,7 +102,7 @@ public class IMM_RO7130Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(reports.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
@@ -110,7 +110,7 @@ public class IMM_RO7130Action extends BaseAction{
 			     test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  
 			    action = "Verify School drop down";
 			    if(reports.verifyPresent_RO7130SchoolList()!= null) {
@@ -125,7 +125,8 @@ public class IMM_RO7130Action extends BaseAction{
 				    if(reports.verifyPresent_RO7130SchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				    	reports.click_RO7130SchoolLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7130SchoolLabel());
 				        WebElement schoolList = reports.getElement_RO7130SchoolList();
 				    	List<WebElement> options = schoolList.findElements(By.xpath("//following::li"));
 				    	for (WebElement option : options) 
@@ -153,9 +154,11 @@ public class IMM_RO7130Action extends BaseAction{
 				    action = "Select Grade value";
 				    if(reports.verifyPresent_RO7130GradeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7130GradeLabel());
 				    	reports.click_RO7130GradeLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7130GradeList());
 				       	reports.select_RO7130GradeList(grade);
 					    test.pass(action + " - selected");
 				    }else {
@@ -163,7 +166,7 @@ public class IMM_RO7130Action extends BaseAction{
 			        } 
 				  }
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Available Gender text box";
 			    if(reports.verifyPresent_AvailableGenderTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -171,7 +174,7 @@ public class IMM_RO7130Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Selected Gender text box";
 			    if(reports.verifyPresent_SelectedGenderTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -179,9 +182,10 @@ public class IMM_RO7130Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Select All Gender";
 			    if(reports.verifyPresent_SelectAllGenderButton()!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_SelectAllGenderButton());
 			    	reports.click_SelectAllGenderButton();	
 				   test.pass(action + " - selected");
 			    }else {
@@ -195,11 +199,12 @@ public class IMM_RO7130Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  if(!dobFrom.equals(""))
 			  {
 			    action = "Enter DOB from Date";
 			    if(reports.verifyPresent_DateFromTextBox()!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_DateFromTextBox());
 			    	reports.fill_DateFromTextBox(dobFrom, 1000);
 				  test.pass(action + " - entered");
 			    }else {
@@ -207,7 +212,7 @@ public class IMM_RO7130Action extends BaseAction{
 		        } 
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Date of birth To text box";
 			    if(reports.verifyPresent_DateToTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -215,11 +220,12 @@ public class IMM_RO7130Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			  
-			  Thread.sleep(Properties.waitShort);  
+			  //Thread.sleep(Properties.waitShort);  
 			  if(!dobTo.equals(""))
 			  {
 			    action = "Enter DOB to date";
 			    if(reports.verifyPresent_DateToTextBox()!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_DateToTextBox());
 			    	reports.fill_DateToTextBox(dobTo, 1000);
 				  test.pass(action + " - entered");
 			    }else {
@@ -227,22 +233,24 @@ public class IMM_RO7130Action extends BaseAction{
 		        } 
 			  }
 			  
-			      Thread.sleep(Properties.waitShort);
+			      //Thread.sleep(Properties.waitShort);
 				  action = "Verify HCN drop down";
 				    if(reports.verifyPresent_RO7130HCNList()!= null) {
 					   test.pass(action + " - verified");
 				    }else {
 				     test.fail(action + " - not present");
 			        } 
-				    Thread.sleep(Properties.waitShort); 
+				    //Thread.sleep(Properties.waitShort); 
 				    if(!HCN.equals(""))
 					  {
 					    action = "Select HCN value";
 					    if(reports.verifyPresent_RO7130HCNList()!= null) {
 					    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
-					    	Thread.sleep(Properties.waitShort);
+					    	//Thread.sleep(Properties.waitShort);
+					    	reports.waitForDisabledElement(driver, reports.getElement_RO7130HCNLabel());
 					    	reports.click_RO7130HCNLabel();
-					    	Thread.sleep(Properties.waitShort);
+					    	//Thread.sleep(Properties.waitShort);
+					    	reports.waitForDisabledElement(driver, reports.getElement_RO7130HCNList());
 					       	reports.select_RO7130HCNList(HCN);
 					    	test.pass(action + " - selected");
 					    }else {

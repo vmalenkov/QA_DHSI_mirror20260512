@@ -156,6 +156,7 @@ public class INVOrderSetAction extends BaseAction {
 					pageObjects.Panorama.INV_OrderSetSearchPg.class);
 
 			action = "Order Set Search [Results First Row CheckBox]";
+			INV_OrderSetSearchPg.waitForDisabledElement(driver, INV_OrderSetSearchPg.getElement_SearchResultRow1CheckBox());
 			INV_OrderSetSearchPg.select_SearchResultRow1CheckBox();
 			test.pass(action + " - selected");
 		} catch (Exception e) {
@@ -174,6 +175,7 @@ public class INVOrderSetAction extends BaseAction {
 					pageObjects.Panorama.INV_OrderSetSearchPg.class);
 
 			action = "Order Set Search [Update Program Button]";
+			INV_OrderSetSearchPg.waitForDisabledElement(driver, INV_OrderSetSearchPg.getElement_UpdateOSButton());
 			INV_OrderSetSearchPg.click_UpdateOSButton();
 			test.pass(action + " - clicked");
 		} catch (Exception e) {

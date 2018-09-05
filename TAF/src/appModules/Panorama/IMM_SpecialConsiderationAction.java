@@ -98,27 +98,30 @@ public class IMM_SpecialConsiderationAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  
 			  action = "Select Reason";
 			  if(spConsideration.verifyPresent_ReasonLabel()!= null) {
+				  spConsideration.waitForDisabledElement(driver, spConsideration.getElement_ReasonLabel());
 				  spConsideration.click_ReasonLabel();
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Click Antigen";
 			  if(spConsideration.verifyPresent_AntigenButton()!= null) {
+				  spConsideration.waitForDisabledElement(driver, spConsideration.getElement_AntigenButton());
 				  spConsideration.click_AntigenButton();
 				  test.pass(action + " - Clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select Antigen";
 			  if(spConsideration.verifyPresent_AntigenLabel()!= null) {
+				  spConsideration.waitForDisabledElement(driver, spConsideration.getElement_AntigenLabel());
 				  spConsideration.click_AntigenLabel();
 				  test.pass(action + " - selected");
 			 }else {

@@ -258,6 +258,7 @@ public class INVHPPAction extends BaseAction {
 					pageObjects.Panorama.INV_HPPSearchPg.class);
 
 			action = "HPP Search [Update Button]";
+			INV_HPPSearchPg.waitForDisabledElement(driver, INV_HPPSearchPg.getElement_UpdateButton());
 			INV_HPPSearchPg.click_UpdateButton();
 			test.pass(action + " - clicked");
 		} catch (Exception e) {
@@ -437,6 +438,7 @@ public class INVHPPAction extends BaseAction {
 
 			action = "HPP Search [ChangeParamForMultHPs Button]";
 			
+			INV_HPPSearchPg.waitForDisabledElement(driver, INV_HPPSearchPg.getElement_ChangeParamForMultHPsButton());
 			INV_HPPSearchPg.click_ChangeParamForMultHPsButton();
 			test.pass(action + " - clicked");
 		} catch (Exception e) {

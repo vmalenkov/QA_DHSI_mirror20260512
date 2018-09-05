@@ -105,7 +105,7 @@ public class Inventory extends BaseTestCase {
 
 				action = "Holding Point Profile Search [Select HP]";
 				appModules.Panorama.INVHPPAction.SelectResultsFistRow(driver, test);
-				Thread.sleep(Properties.waitLong);
+				//Thread.sleep(Properties.waitLong);
 
 				action = "Holding Point Profile Search [Navigate HoldingPointProfile]";
 				appModules.Panorama.INVHPPAction.NavigateHoldingPointProfile(driver, test);
@@ -146,7 +146,7 @@ public class Inventory extends BaseTestCase {
 				action = "Holding Point Profile Search [Select All HPs]";
 				appModules.Panorama.INVHPPAction.SelectResultsAll(driver, test);
 
-				Thread.sleep(Properties.waitImplicit);
+				//Thread.sleep(Properties.waitImplicit);
 
 				action = "Holding Point Profile Search [Navigate ChangeParametersForMultipleHoldingPoints]";
 				appModules.Panorama.INVHPPAction.NavigateChangeParamForMultHPs(driver, test);
@@ -512,12 +512,12 @@ public class Inventory extends BaseTestCase {
 				action = "Order Set Search [Search]";
 				appModules.Panorama.INVOrderSetAction.NavigateSearch(driver, test);
 
-				Thread.sleep(Properties.waitLong);
+				//Thread.sleep(Properties.waitLong);
 
 				action = "Order Set Search [Select Order Set]";
 				appModules.Panorama.INVOrderSetAction.SelectResultsFistRow(driver, test);
 
-				Thread.sleep(Properties.waitLong);
+				//Thread.sleep(Properties.waitLong);
 
 				if (test.getStatus() == Status.PASS) {
 					action = "Order Set Search [Update Order Set]";

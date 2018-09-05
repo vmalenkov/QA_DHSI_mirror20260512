@@ -77,6 +77,7 @@ public class INV_RO0374Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0374 Filters [ASCID TextBox]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0374ASCIDTextBox());
 			if (INV_ReportFilterPg.verifyPresent_RO0374ASCIDTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0374ASCIDTextBox(inputdata, 0);
 

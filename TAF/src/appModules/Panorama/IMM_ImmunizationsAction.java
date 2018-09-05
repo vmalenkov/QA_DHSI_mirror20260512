@@ -36,6 +36,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  pageObjects.Panorama.IMMPage iMMPage=(pageObjects.Panorama.IMMPage)BasePage.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
 			  pageObjects.Panorama.IMMPage258 iMMPage258=(pageObjects.Panorama.IMMPage258)BasePage.getWebPage(pageObjects.Panorama.IMMPage258.PAGE, driver);
 			  Util.initResultSwitch(true);
+			  			  
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
 			  action = "Navigate to Immunization Profile Page";
 			  try {
@@ -119,9 +120,10 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  Date date = new Date();
 			  DateFormat format = new SimpleDateFormat("yyyy/MM/dd");
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  action = "Enter Date Administered";
 			  if(immunizations.verifyPresent_DateAdministeredTextBox()!= null) {
+				  immunizations.waitForDisabledElement(driver, immunizations.getElement_DateAdministeredTextBox());
 				  immunizations.fill_DateAdministeredTextBox(format.format(date), 100);
 				  test.pass(action + " - entered");
 			 }else {
@@ -131,19 +133,26 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			 // ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 			  action = "Enter Time Administered";
 			  if(immunizations.verifyPresent_TimeAdministeredTextBox()!= null) {
+				  immunizations.waitForDisabledElement(driver, immunizations.getElement_TimeAdministeredTextBox());
 				  immunizations.fill_TimeAdministeredTextBox(format.format(date).toString(), 100);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  Thread.sleep(Properties.waitLong);
+			  //immunizations.waitForDisabledElement(driver, immunizations.getElement_AddImmunizationsLabel());
 			  immunizations.click_AddImmunizationsLabel();
-			  Thread.sleep(Properties.waitLong*2);
+			  //Thread.sleep(Properties.waitLong*2);
 			  //((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)"); 
 			  action = "Select Consent obtained";
+			  
+			  immunizations.waitForDisabledElement(driver, immunizations.getElement_ConsentButton());
 			  if(immunizations.verifyPresent_ConsentButton()!= null) {
 				  immunizations.click_ConsentButton();
-				  Thread.sleep(Properties.waitShort);
+				  //Thread.sleep(Properties.waitShort);
+				  
+				  immunizations.waitForDisabledElement(driver, immunizations.getElement_ConsentObtainedLabel());
+
 				  if(immunizations.verifyPresent_ConsentObtainedLabel()!= null)
 				  {
 				  immunizations.click_ConsentObtainedLabel();
@@ -158,11 +167,12 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  action = "Select provider";
 			  if(immunizations.verifyPresent_ProviderTextBox()!= null) {
 				  immunizations.fill_ProviderTextBox("xxSupport", 100);
-				  Thread.sleep(Properties.waitLong*2);
+				  //Thread.sleep(Properties.waitLong*2);
+				  immunizations.waitForDisabledElement(driver, immunizations.getElement_ProviderLabel());
 				  if(immunizations.verifyPresent_ProviderLabel()!= null)
 				  {
 				  immunizations.click_ProviderLabel();
-				  Thread.sleep(Properties.waitLong);
+				  //Thread.sleep(Properties.waitLong);
 				  test.pass(action + " - selected");
 				  } else {
 					  test.fail(action + " - provider not present");
@@ -175,7 +185,8 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  action = "Select LotNumber";
 			  if(immunizations.verifyPresent_LotNumberButton()!= null) {
 				  immunizations.click_LotNumberButton();
-				  Thread.sleep(Properties.waitShort);
+				  //Thread.sleep(Properties.waitShort);
+				  immunizations.waitForDisabledElement(driver, immunizations.getElement_LotNumberLabel());
 				  if(immunizations.verifyPresent_LotNumberLabel()!= null)
 				  {
 				  immunizations.click_LotNumberLabel();
@@ -186,7 +197,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Select Site";
 			  if(immunizations.verifyPresent_SiteButton()!= null) {
 				  immunizations.click_SiteButton_JavascriptExecutor(driver);
@@ -201,11 +212,12 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
+			  immunizations.waitForDisabledElement(driver, immunizations.getElement_RouteButton());
 			  action = "Select Route";
 			  if(immunizations.verifyPresent_RouteButton()!= null) {
 				  immunizations.click_RouteButton();
-				  Thread.sleep(Properties.waitShort);
+				  //Thread.sleep(Properties.waitShort);
 				  if(immunizations.verifyPresent_RouteLabel()!= null)
 				  {
 				  immunizations.click_RouteLabel();
@@ -217,7 +229,8 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			 // ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,100)");
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
+			  immunizations.waitForDisabledElement(driver, immunizations.getElement_ApplyButton());
 			  action = "Click Apply immunization";
 			  if(immunizations.verifyPresent_ApplyButton()!= null) {
 				  immunizations.click_ApplyButton();

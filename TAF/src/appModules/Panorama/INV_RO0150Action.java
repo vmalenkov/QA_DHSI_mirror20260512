@@ -149,7 +149,9 @@ public class INV_RO0150Action extends INV_ROBaseAction {
 			action = "RO0150 Filters [ReqType Label]";
 			INV_ReportFilterPg.click_RO0150ReqTypeLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0150ReqTypeList());
 			
 			action = "RO0150 Filters [ReqType List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0150ReqTypeList() != null) {
@@ -180,10 +182,12 @@ public class INV_RO0150Action extends INV_ROBaseAction {
 		String action = "";
 		try {
 			
+
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0150 Filters [Selecte All DeliveryZone]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0150SelecteAllDeliveryZoneButton());
 			INV_ReportFilterPg.click_RO0150SelecteAllDeliveryZoneButton();
 			test.pass(action + " - clicked");
 									
@@ -203,6 +207,7 @@ public class INV_RO0150Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0150 Filters [Selecte All ReqID]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0150SelecteAllReqIDButton());
 			INV_ReportFilterPg.click_RO0150SelecteAllReqIDButton();
 			test.pass(action + " - clicked");
 									
@@ -222,7 +227,9 @@ public class INV_RO0150Action extends INV_ROBaseAction {
 			action = "RO0150 Filters [OriginalRePrint Label]";
 			INV_ReportFilterPg.click_RO0150OriginalRePrintLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0150OriginalRePrintList());
 			
 			action = "RO0150 Filters [OriginalRePrint List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0150OriginalRePrintList() != null) {
@@ -258,7 +265,9 @@ public class INV_RO0150Action extends INV_ROBaseAction {
 			action = "RO0150 Filters [ReqTypeFO2 Label]";
 			INV_ReportFilterPg.click_RO0150ReqTypeFO2Label();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0150ReqTypeFO2List());
 			
 			action = "RO0150 Filters [ReqTypeFO2 List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0150ReqTypeFO2List() != null) {
@@ -291,6 +300,7 @@ public class INV_RO0150Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0150 Filters [ReqIDText Box]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0150ReqIDTextBox());
 			if (INV_ReportFilterPg.verifyPresent_RO0150ReqIDTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0150ReqIDTextBox(inputdata, 0);
 				if (INV_ReportFilterPg.verifyText_RO0150ReqIDTextBox(inputdata)) {

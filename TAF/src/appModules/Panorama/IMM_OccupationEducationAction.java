@@ -60,7 +60,7 @@ public class IMM_OccupationEducationAction extends BaseAction{
 		            Properties.driver.switchTo().alert().accept();
 		            Thread.sleep(Properties.waitLong * 2);
 		        }
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  if(occupationEducation.verifyPresent_OccupationEduLabel()!= null) {
 				  if(occupationEducation.verifyText_OccupationEduLabel(occupationEducation.defaultvalue_OccupationEduLabel())) {
 					  test.pass(action + " - verified");
@@ -80,7 +80,7 @@ public class IMM_OccupationEducationAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Add Education window";
 			  if(occupationEducation.verifyPresent_AddEducationInfoLabel()!= null) {
 				  if(occupationEducation.verifyText_AddEducationInfoLabel(occupationEducation.defaultvalue_AddEducationInfoLabel())) {
@@ -96,9 +96,10 @@ public class IMM_OccupationEducationAction extends BaseAction{
 			  action = "Select school";
 			  if(occupationEducation.verifyPresent_SchoolTextBox()!= null) {
 				  occupationEducation.fill_SchoolTextBox("XXSupportSecondary2 UPD - XX123456", 100);
-				  Thread.sleep(Properties.waitShort);
+				  //Thread.sleep(Properties.waitShort);
+				  occupationEducation.waitForDisabledElement(driver, occupationEducation.getElement_SchoolLabel());
 				  occupationEducation.click_SchoolLabel();
-				  Thread.sleep(Properties.waitShort);
+				  //Thread.sleep(Properties.waitShort);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -107,9 +108,10 @@ public class IMM_OccupationEducationAction extends BaseAction{
 			  action = "Select school year";
 			  if(occupationEducation.verifyPresent_SchoolYearButton()!= null) {
 				  occupationEducation.click_SchoolYearButton();
-				  Thread.sleep(Properties.waitShort);
+				  //Thread.sleep(Properties.waitShort);
+				  occupationEducation.waitForDisabledElement(driver, occupationEducation.getElement_SchoolYearLabel());
 				  occupationEducation.click_SchoolYearLabel();
-				  Thread.sleep(Properties.waitShort);
+				  //Thread.sleep(Properties.waitShort);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -118,9 +120,10 @@ public class IMM_OccupationEducationAction extends BaseAction{
 			  action = "Select grade";
 			  if(occupationEducation.verifyPresent_GradeButton()!= null) {
 				  occupationEducation.click_GradeButton();
-				  Thread.sleep(Properties.waitShort);
+				  //Thread.sleep(Properties.waitShort);
+				  occupationEducation.waitForDisabledElement(driver, occupationEducation.getElement_GradeLabel());
 				  occupationEducation.click_GradeLabel();
-				  Thread.sleep(Properties.waitShort);
+				 // Thread.sleep(Properties.waitShort);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -136,6 +139,7 @@ public class IMM_OccupationEducationAction extends BaseAction{
 			  
 			  action = "Click Apply education";
 			  if(occupationEducation.verifyPresent_ApplyEduButton()!= null) {
+				  occupationEducation.waitForDisabledElement(driver, occupationEducation.getElement_ApplyEduButton());
 				  occupationEducation.click_ApplyEduButton();
 				  test.pass(action + " - Clicked");
 			 }else {

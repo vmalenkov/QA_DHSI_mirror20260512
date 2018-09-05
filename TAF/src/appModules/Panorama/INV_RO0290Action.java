@@ -114,6 +114,7 @@ public class INV_RO0290Action extends INV_ROBaseAction {
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0290 Filters [Selecte All HP Types]";
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0290SelecteAllHPTypesButton());
 			INV_ReportFilterPg.click_RO0290SelecteAllHPTypesButton();
 			test.pass(action + " - clicked");
 									

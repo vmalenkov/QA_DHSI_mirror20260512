@@ -76,6 +76,7 @@ public class INV_RO0440Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0440 Filters [PDR Number TextBox]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0440PDRNumberTextBox());
 			if (INV_ReportFilterPg.verifyPresent_RO0440PDRNumberTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0440PDRNumberTextBox(inputdata, 0);
 

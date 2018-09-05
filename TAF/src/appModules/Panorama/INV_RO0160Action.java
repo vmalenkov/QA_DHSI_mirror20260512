@@ -126,12 +126,13 @@ public class INV_RO0160Action extends INV_ROBaseAction{
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
-
+			
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0160 Filters [Req Type Label]";
 			INV_ReportFilterPg.click_RO0160ReqTypeLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0160ReqTypeList());
 			
 			action = "RO0160 Filters [Req Type List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0160ReqTypeList() != null) {
@@ -166,11 +167,14 @@ public class INV_RO0160Action extends INV_ROBaseAction{
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0160 Filters [Req Status Label]";
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0160ReqStatusLabel());
+
 			INV_ReportFilterPg.click_RO0160ReqStatusLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
 			action = "RO0160 Filters [Req Status List]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0160ReqStatusList());
 			if (INV_ReportFilterPg.verifyPresent_RO0160ReqStatusList() != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0160ReqStatusList(DefaultListElementIndex);
@@ -203,12 +207,16 @@ public class INV_RO0160Action extends INV_ROBaseAction{
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0160 Filters [Selecte All ReqID]";
-			try {
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0160SelecteAllReqIDButton());
+			INV_ReportFilterPg.click_RO0160SelecteAllReqIDButton();
+			
+			/*try {
 				INV_ReportFilterPg.click_RO0160SelecteAllReqIDButton();
 			}catch(org.openqa.selenium.WebDriverException e) {
 				Thread.sleep(Properties.waitShort);
 				INV_ReportFilterPg.click_RO0160SelecteAllReqIDButton_JavascriptExecutor(driver);
-			}
+			}*/
 			test.pass(action + " - clicked");
 									
 		} catch (Exception e) {
@@ -224,6 +232,7 @@ public class INV_RO0160Action extends INV_ROBaseAction{
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0160NumberOfLabelsTextBox());
 			action = "RO0160 Filters [NumberOfLabels TextBox]";
 			if (INV_ReportFilterPg.verifyPresent_RO0160NumberOfLabelsTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0160NumberOfLabelsTextBox(inputdata, 0);

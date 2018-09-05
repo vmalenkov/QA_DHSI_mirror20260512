@@ -179,7 +179,9 @@ public class INV_RO0158Action extends INV_ROBaseAction {
 			action = "RO0158 Filters [DrilldownLevel Label]";
 			INV_ReportFilterPg.click_RO0158DrilldownLevelLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0158DrilldownLevelList());
 			
 			action = "RO0158 Filters [DrilldownLevel List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0158DrilldownLevelList() != null) {
@@ -215,8 +217,10 @@ public class INV_RO0158Action extends INV_ROBaseAction {
 			action = "RO0158 Filters [DrilldownLevel Label]";
 			INV_ReportFilterPg.click_RO0158ReturnToHPLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0158ReturnToHPList());
+
 			action = "RO0158 Filters [ReturnToHP List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0158ReturnToHPList() != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
@@ -273,9 +277,11 @@ public class INV_RO0158Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0158 Filters [EndDate Box]";
-			if (INV_ReportFilterPg.verifyEnabled_RO0158EndDateTextBox() == null) {
+			/*if (INV_ReportFilterPg.verifyEnabled_RO0158EndDateTextBox() == null) {
 				Thread.sleep(Properties.waitImplicit);
-			}
+			}*/
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0158EndDateTextBox());
 			
 			if (INV_ReportFilterPg.verifyEnabled_RO0158EndDateTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0158EndDateTextBox(inputdata, Properties.waitShort);

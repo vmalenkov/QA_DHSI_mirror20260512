@@ -142,7 +142,9 @@ public class INV_RO0230Action extends INV_ROBaseAction {
 			action = "RO0230 Filters [HP Name Label]";
 			INV_ReportFilterPg.click_RO0230HPNameLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0230HPNameList());
 			
 			action = "RO0230 Filters [HP Name List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0230HPNameList() != null) {
@@ -200,10 +202,11 @@ public class INV_RO0230Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0230 Filters [EndDate Box]";
-			if (INV_ReportFilterPg.verifyEnabled_RO0230EndDateTextBox() == null) {
+			/*if (INV_ReportFilterPg.verifyEnabled_RO0230EndDateTextBox() == null) {
 				Thread.sleep(Properties.waitImplicit);
-			}
+			}*/
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0230EndDateTextBox());
 			if (INV_ReportFilterPg.verifyEnabled_RO0230EndDateTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0230EndDateTextBox(inputdata, Properties.waitShort);
 				if (INV_ReportFilterPg.verifyAttribute_RO0230EndDateTextBox("value", inputdata)) {
@@ -230,6 +233,7 @@ public class INV_RO0230Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0230 Filters [Selecte All Catalogue Category]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0230SelecteAllCatalogueCategoryButton());
 			INV_ReportFilterPg.click_RO0230SelecteAllCatalogueCategoryButton();
 			test.pass(action + " - clicked");
 									
@@ -249,7 +253,7 @@ public class INV_RO0230Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0230 Filters [Available Prod Alt ID All]";
-			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0230SelecteAllProductAlternateIDButton());
 			INV_ReportFilterPg.click_RO0230SelecteAllProductAlternateIDButton();
 			test.pass(action + " - clicked");
 									

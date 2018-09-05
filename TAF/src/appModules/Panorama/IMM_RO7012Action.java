@@ -102,7 +102,7 @@ public class IMM_RO7012Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(reports.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
@@ -110,7 +110,7 @@ public class IMM_RO7012Action extends BaseAction{
 			     test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Select Excel report output radio button";
 			  if(reports.verifyPresent_BExcelRadioButton()!= null) {
 				  reports.select_BExcelRadioButton();
@@ -131,8 +131,11 @@ public class IMM_RO7012Action extends BaseAction{
 				    action = "Select School value";
 				    if(reports.verifyPresent_RO7012SchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7012SchoolLabel());
 				    	reports.click_RO7012SchoolLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7012SchoolList());
 				       	reports.select_RO7012SchoolList(school);
 					    test.pass(action + " - selected");
 				    }else {
@@ -149,7 +152,7 @@ public class IMM_RO7012Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  if(!birthYearFrom.equals(""))
 			  {
 			    action = "Enter Birth Year from";
@@ -161,7 +164,7 @@ public class IMM_RO7012Action extends BaseAction{
 		        } 
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Birth Year To text box";
 			    if(reports.verifyPresent_RO7012BirthYearToTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -169,15 +172,17 @@ public class IMM_RO7012Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			  
-			  Thread.sleep(Properties.waitShort);  
+			  //Thread.sleep(Properties.waitShort);  
 			  if(!birthYearTo.equals(""))
 			  {
 			    action = "Enter Birth Year To";
 			    if(reports.verifyPresent_RO7012BirthYearToTextBox()!= null) {
-				  reports.fill_RO7012BirthYearToTextBox(birthYearTo, 1000);
-				  test.pass(action + " - entered");
+			    	//Thread.sleep(Properties.waitShort);
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7012BirthYearToTextBox());
+			    	reports.fill_RO7012BirthYearToTextBox(birthYearTo, 1000);
+			    	test.pass(action + " - entered");
 			    }else {
-			     test.fail(action + " - not present");
+			    	test.fail(action + " - not present");
 		        } 
 			  }
 			  

@@ -319,7 +319,7 @@ public class InvProductRequisitions extends BaseTestCase {
 					action = "Search Pick / Ship Requisitions [Select Requisition]";
 					appModules.Panorama.INVPickPackShipRequisitionsAction.SelectRequisition(driver, test);
 
-					Thread.sleep(Properties.waitLong);
+					//Thread.sleep(Properties.waitLong);
 					
 					if (test.getStatus() == Status.PASS) {
 						action = "Search Pick / Ship Requisitions [Pack / Ship]";
@@ -366,7 +366,7 @@ public class InvProductRequisitions extends BaseTestCase {
 											appModules.Panorama.INVPickPackShipRequisitionsAction.RequisitionID, reqID);
 									
 									urlparamsvalues.put(appModules.Panorama.INVPickPackShipRequisitionsAction.ReportId, labelRepID);
-									Thread.sleep(Properties.waitLong);
+									Thread.sleep(Properties.waitShort);
 									appModules.Panorama.INVPickPackShipRequisitionsAction
 											.ValidatePackRequisitionPrintLabels(driver, test,
 													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3),
@@ -378,7 +378,7 @@ public class InvProductRequisitions extends BaseTestCase {
 									appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver);
 								}								
 
-								Thread.sleep(Properties.waitLong);
+								//Thread.sleep(Properties.waitLong);
 								// // PackingReport
 								action = "Pack Requisition [Select PackingReport]";
 								appModules.Panorama.INVPickPackShipRequisitionsAction.SelectPackRequisitionPackingReport(driver, test,
@@ -389,7 +389,7 @@ public class InvProductRequisitions extends BaseTestCase {
 									LinkedHashMap<String, String> urlparamsvalues = new LinkedHashMap<String, String>();
 									urlparamsvalues.put(appModules.Panorama.INVPickPackShipRequisitionsAction.RequisitionID, reqID);
 									urlparamsvalues.put(appModules.Panorama.INVPickPackShipRequisitionsAction.ReportId, reportRepID);
-									Thread.sleep(Properties.waitLong);
+									Thread.sleep(Properties.waitShort);
 									appModules.Panorama.INVPickPackShipRequisitionsAction.ValidatePackRequisitionPrintReport(driver, test,
 													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2),
 													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4).replace("%20", " "),
@@ -401,7 +401,7 @@ public class InvProductRequisitions extends BaseTestCase {
 								}
 
 								
-								Thread.sleep(Properties.waitLong);
+								//Thread.sleep(Properties.waitLong);
 								action = "Pick / Ship Requisition  [Cancel Pick Requisition]";
 								appModules.Panorama.INVPickPackShipRequisitionsAction
 										.NavigatePackRequisitionCancell(driver, test);
@@ -534,7 +534,7 @@ public class InvProductRequisitions extends BaseTestCase {
 
 					if (test.getStatus() == Status.PASS) {
 						action = "Search Receive Requisition / Return [FastTrackPack]";
-						Thread.sleep(Properties.waitLong);
+						//Thread.sleep(Properties.waitLong);
 						appModules.Panorama.INVReceiveProductAction.NavigateReceiveRequisition(driver, test);
 
 						action = "Receive Shipment [Verify Page]";

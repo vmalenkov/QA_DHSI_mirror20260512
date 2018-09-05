@@ -122,10 +122,11 @@ public class INV_RO0219Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0219 Filters [EndDate Box]";
-			if (INV_ReportFilterPg.verifyEnabled_RO0219EndDateTextBox() == null) {
-				Thread.sleep(Properties.waitImplicit);
-			}
+			/*if (INV_ReportFilterPg.verifyEnabled_RO0219EndDateTextBox() == null) {
+				//Thread.sleep(Properties.waitImplicit);
+			}*/
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0219EndDateTextBox());
 			if (INV_ReportFilterPg.verifyEnabled_RO0219EndDateTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0219EndDateTextBox(inputdata, Properties.waitShort);
 				if (INV_ReportFilterPg.verifyAttribute_RO0219EndDateTextBox("value", inputdata)) {
@@ -151,9 +152,12 @@ public class INV_RO0219Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0219 Filters [HP Codename Label]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0219HPCodeNameLabel());
 			INV_ReportFilterPg.click_RO0219HPCodeNameLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0219HPCodeNameList());
 			
 			action = "RO0219 Filters [HP Codename List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0219HPCodeNameList() != null) {

@@ -127,6 +127,7 @@ public class INV_RO9200AAction extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO9200A Filters [CountNumber TextBox]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO9200ACountNumberTextBox());
 			if (INV_ReportFilterPg.verifyPresent_RO9200ACountNumberTextBox() != null) {
 				INV_ReportFilterPg.fill_RO9200ACountNumberTextBox(inputdata, 0);
 
@@ -154,11 +155,14 @@ public class INV_RO9200AAction extends INV_ROBaseAction {
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO9200APageBreakLabel());
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO9200A Filters [Page Break Label]";
 			INV_ReportFilterPg.click_RO9200APageBreakLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO9200APageBreakList());
 			
 			action = "RO9200A Filters [Page Break List]";
 			if (INV_ReportFilterPg.verifyPresent_RO9200APageBreakList() != null) {

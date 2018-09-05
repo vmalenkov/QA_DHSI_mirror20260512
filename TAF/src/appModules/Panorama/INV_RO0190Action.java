@@ -143,7 +143,8 @@ public class INV_RO0190Action extends INV_ROBaseAction{
 			action = "RO0190 Filters [HP Type Label]";
 			INV_ReportFilterPg.click_RO0190HPTypeLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0190HPTypeList());
 			
 			action = "RO0190 Filters [HP Type List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0190HPTypeList() != null) {
@@ -177,9 +178,12 @@ public class INV_RO0190Action extends INV_ROBaseAction{
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0190 Filters [HP Codename Label]";
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0190HPCodeNameLabel());
 			INV_ReportFilterPg.click_RO0190HPCodeNameLabel();
 			test.pass(action + " - clicked");
-			Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0190HPCodeNameList());
 			
 			action = "RO0190 Filters [HP Codename List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0190HPCodeNameList() != null) {

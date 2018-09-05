@@ -24,9 +24,9 @@ import pageObjects.BasePage;
 import utility.Properties;
 import utility.Util;
 
-public class IMM_MVRefreshAction extends BaseAction{	
+public class IMM_ADGRefreshAction extends BaseAction{	
 
-	public static void MVRefresh(WebDriver driver,ExtentTest test) throws Exception{
+	public static void ADGRefresh(WebDriver driver,ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		
@@ -114,9 +114,10 @@ public class IMM_MVRefreshAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Enter date to";
 			  if(ro7090b.verifyPresent_DateToTextBox()!= null) {
+				  ro7090b.waitForDisabledElement(driver, ro7090b.getElement_DateToTextBox());
 				  ro7090b.fill_DateToTextBox(sDate, 1000);
 				  test.pass(action + " - entered");
 			 }else {
@@ -142,7 +143,7 @@ public class IMM_MVRefreshAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  action = "Verify MV refreshed";
+			  action = "Verify ADG refreshed";
 			  if(res != null){
 				  if(res.contains(Client.LastName))
 				  {

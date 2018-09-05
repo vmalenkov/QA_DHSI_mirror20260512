@@ -92,7 +92,7 @@ public class IMM_RO7090BAction extends BaseAction{
 				           }
 					  } 
 			 
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Click RO7090B";
 			  //((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 			  if(reports.verifyPresent_RO7090BLink()!= null) {
@@ -102,7 +102,7 @@ public class IMM_RO7090BAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(reports.verifyPresent_ReportFiltersLabel()!= null) {
 				 test.pass(action + " - verified");
@@ -117,11 +117,12 @@ public class IMM_RO7090BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  if(!dateFrom.equals(""))
 			  {
 			    action = "Enter from Date";
 			    if(reports.verifyPresent_DateFromTextBox()!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_DateFromTextBox());
 			    	reports.fill_DateFromTextBox(dateFrom, 1000);
 				  test.pass(action + " - entered");
 			    }else {
@@ -129,7 +130,7 @@ public class IMM_RO7090BAction extends BaseAction{
 		        } 
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Date Administered - To text box";
 			    if(reports.verifyPresent_DateToTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -137,11 +138,12 @@ public class IMM_RO7090BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			  
-			  Thread.sleep(Properties.waitShort);  
+			  //Thread.sleep(Properties.waitShort);  
 			  if(!dateTo.equals(""))
 			  {
 			    action = "Enter To date";
 			    if(reports.verifyPresent_DateToTextBox()!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_DateToTextBox());
 			    	reports.fill_DateToTextBox(dateTo, 1000);
 				  test.pass(action + " - entered");
 			    }else {
@@ -149,7 +151,7 @@ public class IMM_RO7090BAction extends BaseAction{
 		        } 
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Service Delivery Location text box";
 			    if(reports.verifyPresent_RO7090BSDLTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -157,15 +159,16 @@ public class IMM_RO7090BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			  
-			  Thread.sleep(Properties.waitShort);  
+			  //Thread.sleep(Properties.waitShort);  
 			  if(!sdl.equals(""))
 			  {
 			    action = "Enter Service Delivery Location";
 			    if(reports.verifyPresent_RO7090BSDLTextBox()!= null) {
 			    	reports.clear_RO7090BSDLTextBox();
-			    	Thread.sleep(Properties.waitShort); 
+			    	//Thread.sleep(Properties.waitShort); 
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7090BSDLTextBox());
 			    	reports.fill_RO7090BSDLTextBox(sdl, 1000);
-			    	Thread.sleep(Properties.waitShort); 
+			    	//Thread.sleep(Properties.waitShort); 
 			    	reports.click_RO7090BSDLLabel();
 				  test.pass(action + " - entered");
 			    }else {
@@ -173,7 +176,7 @@ public class IMM_RO7090BAction extends BaseAction{
 		        } 
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			    action = "Verify Available Immunizing Agent text box";
 			    if(reports.verifyPresent_RO7090BAvailableAgentTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -181,7 +184,7 @@ public class IMM_RO7090BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Selected Immunizing Agent text box";
 			    if(reports.verifyPresent_RO7090BSelectedAgentTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -189,9 +192,10 @@ public class IMM_RO7090BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			    Thread.sleep(Properties.waitShort);
+			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Select All Agent";
 			    if(reports.verifyPresent_RO7090BSelectAllAgentButton()!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7090BSelectAllAgentButton());
 			    	reports.click_RO7090BSelectAllAgentButton();	
 				   test.pass(action + " - selected");
 			    }else {

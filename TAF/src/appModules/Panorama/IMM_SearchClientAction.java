@@ -134,16 +134,17 @@ public class IMM_SearchClientAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Search Client Page [Enter Lastname]";
 			  if(clientSearchPage1.verifyPresent_LastNameTextBox()!= null) {
+				  clientSearchPage1.waitForDisabledElement(driver, clientSearchPage1.getElement_LastNameTextBox());
 				  clientSearchPage1.fill_LastNameTextBox(lastName,100);
 				  test.pass(action + " - entered");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  	
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Search Client Page [Select Date of Birth range radio button]";
 			  if(clientSearchPage1.verifyPresent_DateofBirthRangeRadioButton()!=null) {
 				  Thread.sleep(Properties.waitLong);
@@ -154,44 +155,48 @@ public class IMM_SearchClientAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Search Client Page [Enter Date of Birth range From]";
 			  if(clientSearchPage1.verifyPresent_DOBRangeFromTextBox()!=null) {
 				  //wait.until(ExpectedConditions.presenceOfElementLocated(By.linkText(linkText)));
+				  clientSearchPage1.waitForDisabledElement(driver, clientSearchPage1.getElement_DOBRangeFromTextBox());
 				  clientSearchPage1.fill_DOBRangeFromTextBox(DOBFrom,100);
 				  test.pass(action + " - Date of Birth range From entered");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Search Client Page [Enter Date of Birth range To]";
 			  if(clientSearchPage1.verifyPresent_DOBRangeToTextBox()!=null) {
+				  clientSearchPage1.waitForDisabledElement(driver, clientSearchPage1.getElement_DOBRangeToTextBox());
 				  clientSearchPage1.fill_DOBRangeToTextBox(DOBTo,100);
 				  test.pass(action + " - Date of Birth range To entered");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(Properties.waitShort);
 			  action = "Search Client Page [Enter Health Region organization]";
 			  if(clientSearchPage1.verifyPresent_OrgTextBox()!=null) {
+				  clientSearchPage1.waitForDisabledElement(driver, clientSearchPage1.getElement_OrgTextBox());
 				  clientSearchPage1.fill_OrgTextBox(org,1000);
 				  test.pass(action + " - Health Region organization entered");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  //Thread.sleep(Properties.waitLong);
 			  action = "Search Client Page [Select Health Region organization]";
 			  if(clientSearchPage1.verifyPresent_OrgLabel()!=null) {
+				  clientSearchPage1.waitForDisabledElement(driver, clientSearchPage1.getElement_OrgLabel());
 				  clientSearchPage1.click_OrgLabel();
 				  test.pass(action + " - Health Region organization selected");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(Properties.waitShort);
 			  action = "Search Client Page [Click Seach button]";
 			  if(clientSearchPage1.verifyPresent_SearchButton()!=null) {
 				  clientSearchPage1.click_SearchButton();

@@ -122,6 +122,7 @@ public class IMM_RO7070Action extends BaseAction{
 				    action = "Select client ID value";
 				    if(reports.verifyPresent_RO7070ClientIDTextBox()!= null) {
 				    	//((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7070ClientIDTextBox());
 				    	reports.fill_RO7070ClientIDTextBox(clientID, 1000);
 				        test.pass(action + " - selected");
 				    }else {
@@ -141,6 +142,7 @@ public class IMM_RO7070Action extends BaseAction{
 					    action = "Select result set ID value";
 					    if(reports.verifyPresent_RO7070ResultSetIDTextBox()!= null) {
 					    	//((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+					    	reports.waitForDisabledElement(driver, reports.getElement_RO7070ResultSetIDTextBox());
 					    	reports.fill_RO7070ResultSetIDTextBox(resultSetID, 1000);
 					        test.pass(action + " - selected");
 					    }else {
@@ -159,6 +161,7 @@ public class IMM_RO7070Action extends BaseAction{
 						  {
 						    action = "Select result set ID value";
 						    if(reports.verifyPresent_RO7070MIEIDTextBox()!= null) {
+						    	reports.waitForDisabledElement(driver, reports.getElement_RO7070MIEIDTextBox());
 						    	//((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 						    	reports.fill_RO7070MIEIDTextBox(MieID, 1000);
 						        test.pass(action + " - selected");
@@ -180,9 +183,11 @@ public class IMM_RO7070Action extends BaseAction{
 				    action = "Select HCN Or OIID";
 				    if(reports.verifyPresent_RO7070HCNOrOIIDList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7070HCNOrOIIDLabel());
 				    	reports.click_RO7070HCNOrOIIDLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
 				       	//reports.select_RO7070GradeList(grade);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7070HCNOrOIIDList());
 				    	WebElement gradeList = reports.getElement_RO7070HCNOrOIIDList();
 				    	List<WebElement> options = gradeList.findElements(By.xpath("//following::li"));
 				    	for (WebElement option : options) 
@@ -197,7 +202,7 @@ public class IMM_RO7070Action extends BaseAction{
 			        } 
 				  }
 			    
-			    Thread.sleep(Properties.waitLong);
+			    //Thread.sleep(Properties.waitLong);
 			    action = "Verify include contra drop down";
 			    if(reports.verifyPresent_RO7070IncludeContraList()!= null) {
 				   test.pass(action + " - verified");
@@ -211,7 +216,8 @@ public class IMM_RO7070Action extends BaseAction{
 				    if(reports.verifyPresent_RO7070IncludeContraList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				    	reports.click_RO7070IncludeContraLabel();
-				    	Thread.sleep(Properties.waitShort);
+				    	//Thread.sleep(Properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7070IncludeContraList());
 				       	//reports.select_RO7070GradeList(grade);
 				    	WebElement gradeList = reports.getElement_RO7070IncludeContraList();
 				    	List<WebElement> options = gradeList.findElements(By.xpath("//following::li"));

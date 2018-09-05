@@ -718,11 +718,11 @@ return defaultvalue_RO7300BLink;
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7300BQueryIDTextBox")
 private WebElement RO7300BQueryIDTextBox;
 
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7300BResultSetLabel")
-private WebElement RO7300BResultSetLabel;
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7300BForecastQueryClientLabel")
+private WebElement RO7300BForecastQueryClientLabel;
 
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7300BResultSetList")
-private WebElement RO7300BResultSetList;
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7300BForecastQueryClientList")
+private WebElement RO7300BForecastQueryClientList;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7300BHCNLabel")
 private WebElement RO7300BHCNLabel;
@@ -783,11 +783,11 @@ return defaultvalue_RO7301Link;
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7301QueryIDTextBox")
 private WebElement RO7301QueryIDTextBox;
 
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7301ResultSetLabel")
-private WebElement RO7301ResultSetLabel;
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7301ForecastQueryClientLabel")
+private WebElement RO7301ForecastQueryClientLabel;
 
-@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7301ResultSetList")
-private WebElement RO7301ResultSetList;
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7301ForecastQueryClientList")
+private WebElement RO7301ForecastQueryClientList;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7301DiseaseLabel")
 private WebElement RO7301DiseaseLabel;
@@ -14762,129 +14762,129 @@ RO7300BQueryIDTextBox.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RO7300BResultSetLabel(){
-RO7300BResultSetLabel.click();
+public void click_RO7300BForecastQueryClientLabel(){
+RO7300BForecastQueryClientLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RO7300BResultSetLabel_Actions(WebDriver driver){
+public void click_RO7300BForecastQueryClientLabel_Actions(WebDriver driver){
 Actions builder = new Actions(driver);
-builder.moveToElement(RO7300BResultSetLabel).click(RO7300BResultSetLabel).perform();
+builder.moveToElement(RO7300BForecastQueryClientLabel).click(RO7300BForecastQueryClientLabel).perform();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RO7300BResultSetLabel_JavascriptExecutor(WebDriver driver){
+public void click_RO7300BForecastQueryClientLabel_JavascriptExecutor(WebDriver driver){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", RO7300BResultSetLabel);
+executor.executeScript("arguments[0].click();window.focus();", RO7300BForecastQueryClientLabel);
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_RO7300BResultSetLabel(){
-return RO7300BResultSetLabel.getText();
+public String getText_RO7300BForecastQueryClientLabel(){
+return RO7300BForecastQueryClientLabel.getText();
 }
 
-public void assertText_RO7300BResultSetLabel(String expectedValue){
-Assert.assertEquals(expectedValue, RO7300BResultSetLabel.getText());
+public void assertText_RO7300BForecastQueryClientLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO7300BForecastQueryClientLabel.getText());
 }
 
-public boolean verifyText_RO7300BResultSetLabel(String expectedValue){
-if(RO7300BResultSetLabel.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyText_RO7300BForecastQueryClientLabel(String expectedValue){
+if(RO7300BForecastQueryClientLabel.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_RO7300BResultSetLabel(String attributeName, String expectedValue){
-if(RO7300BResultSetLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_RO7300BForecastQueryClientLabel(String attributeName, String expectedValue){
+if(RO7300BForecastQueryClientLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_RO7300BResultSetLabel(){
-if (getElement_RO7300BResultSetLabel() == null) {
+public WebElement verifyPresent_RO7300BForecastQueryClientLabel(){
+if (getElement_RO7300BForecastQueryClientLabel() == null) {
 if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO7300BResultSetLabel");
+ObjectRepository.updateRepository(this.PAGE, "RO7300BForecastQueryClientLabel");
 PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO7300BResultSetLabel()==null) return null;
+if (getElement_RO7300BForecastQueryClientLabel()==null) return null;
 }
-RO7300BResultSetLabel.isDisplayed();
-return RO7300BResultSetLabel;
+RO7300BForecastQueryClientLabel.isDisplayed();
+return RO7300BForecastQueryClientLabel;
 }
 
-public WebElement verifyEnabled_RO7300BResultSetLabel() throws Exception {
+public WebElement verifyEnabled_RO7300BForecastQueryClientLabel() throws Exception {
 try{
-RO7300BResultSetLabel.isDisplayed();
+RO7300BForecastQueryClientLabel.isDisplayed();
 Thread.sleep(Properties.waitLong);
-if(!RO7300BResultSetLabel.isEnabled()) {
-throw new Exception("RO7300BResultSetLabel is not Enabled");
+if(!RO7300BForecastQueryClientLabel.isEnabled()) {
+throw new Exception("RO7300BForecastQueryClientLabel is not Enabled");
 }
-return RO7300BResultSetLabel;
+return RO7300BForecastQueryClientLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_RO7300BResultSetLabel(){
+public WebElement getElement_RO7300BForecastQueryClientLabel(){
 try{
-return waitForObject(this.PAGE, "RO7300BResultSetLabel");
+return waitForObject(this.PAGE, "RO7300BForecastQueryClientLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_RO7300BResultSetLabel(WebDriver driver){
+public void hoverover_RO7300BForecastQueryClientLabel(WebDriver driver){
 Actions builder = new Actions(driver);
-builder.moveToElement(RO7300BResultSetLabel).perform();
-RO7300BResultSetLabel.click();
+builder.moveToElement(RO7300BForecastQueryClientLabel).perform();
+RO7300BForecastQueryClientLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_RO7300BResultSetList(String attributeName, String expectedValue){
-if(RO7300BResultSetList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_RO7300BForecastQueryClientList(String attributeName, String expectedValue){
+if(RO7300BForecastQueryClientList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_RO7300BResultSetList(){
-if (getElement_RO7300BResultSetList() == null) {
+public WebElement verifyPresent_RO7300BForecastQueryClientList(){
+if (getElement_RO7300BForecastQueryClientList() == null) {
 if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO7300BResultSetList");
+ObjectRepository.updateRepository(this.PAGE, "RO7300BForecastQueryClientList");
 PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO7300BResultSetList()==null) return null;
+if (getElement_RO7300BForecastQueryClientList()==null) return null;
 }
-RO7300BResultSetList.isDisplayed();
-return RO7300BResultSetList;
+RO7300BForecastQueryClientList.isDisplayed();
+return RO7300BForecastQueryClientList;
 }
 
-public WebElement verifyEnabled_RO7300BResultSetList() throws Exception {
+public WebElement verifyEnabled_RO7300BForecastQueryClientList() throws Exception {
 try{
-RO7300BResultSetList.isDisplayed();
+RO7300BForecastQueryClientList.isDisplayed();
 Thread.sleep(Properties.waitLong);
-if(!RO7300BResultSetList.isEnabled()) {
-throw new Exception("RO7300BResultSetList is not Enabled");
+if(!RO7300BForecastQueryClientList.isEnabled()) {
+throw new Exception("RO7300BForecastQueryClientList is not Enabled");
 }
-return RO7300BResultSetList;
+return RO7300BForecastQueryClientList;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_RO7300BResultSetList(){
+public WebElement getElement_RO7300BForecastQueryClientList(){
 try{
-return waitForObject(this.PAGE, "RO7300BResultSetList");
+return waitForObject(this.PAGE, "RO7300BForecastQueryClientList");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_RO7300BResultSetList(String inputdata){
+public void select_RO7300BForecastQueryClientList(String inputdata){
 if(inputdata.trim().length()==0)return;
-List<WebElement> options = RO7300BResultSetList.findElements(By.tagName("li"));
+List<WebElement> options = RO7300BForecastQueryClientList.findElements(By.tagName("li"));
 for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
@@ -14892,9 +14892,9 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public void selectbyind_RO7300BResultSetList(int inputdata) throws Exception {
+public void selectbyind_RO7300BForecastQueryClientList(int inputdata) throws Exception {
 if(inputdata < 0)return;
-List<WebElement> options = RO7300BResultSetList.findElements(By.tagName("li"));
+List<WebElement> options = RO7300BForecastQueryClientList.findElements(By.tagName("li"));
 if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
 options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -16165,129 +16165,129 @@ RO7301QueryIDTextBox.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RO7301ResultSetLabel(){
-RO7301ResultSetLabel.click();
+public void click_RO7301ForecastQueryClientLabel(){
+RO7301ForecastQueryClientLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RO7301ResultSetLabel_Actions(WebDriver driver){
+public void click_RO7301ForecastQueryClientLabel_Actions(WebDriver driver){
 Actions builder = new Actions(driver);
-builder.moveToElement(RO7301ResultSetLabel).click(RO7301ResultSetLabel).perform();
+builder.moveToElement(RO7301ForecastQueryClientLabel).click(RO7301ForecastQueryClientLabel).perform();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RO7301ResultSetLabel_JavascriptExecutor(WebDriver driver){
+public void click_RO7301ForecastQueryClientLabel_JavascriptExecutor(WebDriver driver){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", RO7301ResultSetLabel);
+executor.executeScript("arguments[0].click();window.focus();", RO7301ForecastQueryClientLabel);
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_RO7301ResultSetLabel(){
-return RO7301ResultSetLabel.getText();
+public String getText_RO7301ForecastQueryClientLabel(){
+return RO7301ForecastQueryClientLabel.getText();
 }
 
-public void assertText_RO7301ResultSetLabel(String expectedValue){
-Assert.assertEquals(expectedValue, RO7301ResultSetLabel.getText());
+public void assertText_RO7301ForecastQueryClientLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO7301ForecastQueryClientLabel.getText());
 }
 
-public boolean verifyText_RO7301ResultSetLabel(String expectedValue){
-if(RO7301ResultSetLabel.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyText_RO7301ForecastQueryClientLabel(String expectedValue){
+if(RO7301ForecastQueryClientLabel.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_RO7301ResultSetLabel(String attributeName, String expectedValue){
-if(RO7301ResultSetLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_RO7301ForecastQueryClientLabel(String attributeName, String expectedValue){
+if(RO7301ForecastQueryClientLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_RO7301ResultSetLabel(){
-if (getElement_RO7301ResultSetLabel() == null) {
+public WebElement verifyPresent_RO7301ForecastQueryClientLabel(){
+if (getElement_RO7301ForecastQueryClientLabel() == null) {
 if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO7301ResultSetLabel");
+ObjectRepository.updateRepository(this.PAGE, "RO7301ForecastQueryClientLabel");
 PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO7301ResultSetLabel()==null) return null;
+if (getElement_RO7301ForecastQueryClientLabel()==null) return null;
 }
-RO7301ResultSetLabel.isDisplayed();
-return RO7301ResultSetLabel;
+RO7301ForecastQueryClientLabel.isDisplayed();
+return RO7301ForecastQueryClientLabel;
 }
 
-public WebElement verifyEnabled_RO7301ResultSetLabel() throws Exception {
+public WebElement verifyEnabled_RO7301ForecastQueryClientLabel() throws Exception {
 try{
-RO7301ResultSetLabel.isDisplayed();
+RO7301ForecastQueryClientLabel.isDisplayed();
 Thread.sleep(Properties.waitLong);
-if(!RO7301ResultSetLabel.isEnabled()) {
-throw new Exception("RO7301ResultSetLabel is not Enabled");
+if(!RO7301ForecastQueryClientLabel.isEnabled()) {
+throw new Exception("RO7301ForecastQueryClientLabel is not Enabled");
 }
-return RO7301ResultSetLabel;
+return RO7301ForecastQueryClientLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_RO7301ResultSetLabel(){
+public WebElement getElement_RO7301ForecastQueryClientLabel(){
 try{
-return waitForObject(this.PAGE, "RO7301ResultSetLabel");
+return waitForObject(this.PAGE, "RO7301ForecastQueryClientLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_RO7301ResultSetLabel(WebDriver driver){
+public void hoverover_RO7301ForecastQueryClientLabel(WebDriver driver){
 Actions builder = new Actions(driver);
-builder.moveToElement(RO7301ResultSetLabel).perform();
-RO7301ResultSetLabel.click();
+builder.moveToElement(RO7301ForecastQueryClientLabel).perform();
+RO7301ForecastQueryClientLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_RO7301ResultSetList(String attributeName, String expectedValue){
-if(RO7301ResultSetList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_RO7301ForecastQueryClientList(String attributeName, String expectedValue){
+if(RO7301ForecastQueryClientList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_RO7301ResultSetList(){
-if (getElement_RO7301ResultSetList() == null) {
+public WebElement verifyPresent_RO7301ForecastQueryClientList(){
+if (getElement_RO7301ForecastQueryClientList() == null) {
 if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO7301ResultSetList");
+ObjectRepository.updateRepository(this.PAGE, "RO7301ForecastQueryClientList");
 PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO7301ResultSetList()==null) return null;
+if (getElement_RO7301ForecastQueryClientList()==null) return null;
 }
-RO7301ResultSetList.isDisplayed();
-return RO7301ResultSetList;
+RO7301ForecastQueryClientList.isDisplayed();
+return RO7301ForecastQueryClientList;
 }
 
-public WebElement verifyEnabled_RO7301ResultSetList() throws Exception {
+public WebElement verifyEnabled_RO7301ForecastQueryClientList() throws Exception {
 try{
-RO7301ResultSetList.isDisplayed();
+RO7301ForecastQueryClientList.isDisplayed();
 Thread.sleep(Properties.waitLong);
-if(!RO7301ResultSetList.isEnabled()) {
-throw new Exception("RO7301ResultSetList is not Enabled");
+if(!RO7301ForecastQueryClientList.isEnabled()) {
+throw new Exception("RO7301ForecastQueryClientList is not Enabled");
 }
-return RO7301ResultSetList;
+return RO7301ForecastQueryClientList;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_RO7301ResultSetList(){
+public WebElement getElement_RO7301ForecastQueryClientList(){
 try{
-return waitForObject(this.PAGE, "RO7301ResultSetList");
+return waitForObject(this.PAGE, "RO7301ForecastQueryClientList");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_RO7301ResultSetList(String inputdata){
+public void select_RO7301ForecastQueryClientList(String inputdata){
 if(inputdata.trim().length()==0)return;
-List<WebElement> options = RO7301ResultSetList.findElements(By.tagName("li"));
+List<WebElement> options = RO7301ForecastQueryClientList.findElements(By.tagName("li"));
 for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
@@ -16295,9 +16295,9 @@ break;}}
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
 
-public void selectbyind_RO7301ResultSetList(int inputdata) throws Exception {
+public void selectbyind_RO7301ForecastQueryClientList(int inputdata) throws Exception {
 if(inputdata < 0)return;
-List<WebElement> options = RO7301ResultSetList.findElements(By.tagName("li"));
+List<WebElement> options = RO7301ForecastQueryClientList.findElements(By.tagName("li"));
 if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
 options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -20523,14 +20523,14 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_Reports [RO7300BResultSetLabel]";
-if (verifyPresent_RO7300BResultSetLabel() == null) {
+action = "IMM_Reports [RO7300BForecastQueryClientLabel]";
+if (verifyPresent_RO7300BForecastQueryClientLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_Reports [RO7300BResultSetList]";
-if (verifyPresent_RO7300BResultSetList() == null) {
+action = "IMM_Reports [RO7300BForecastQueryClientList]";
+if (verifyPresent_RO7300BForecastQueryClientList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -20643,14 +20643,14 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_Reports [RO7301ResultSetLabel]";
-if (verifyPresent_RO7301ResultSetLabel() == null) {
+action = "IMM_Reports [RO7301ForecastQueryClientLabel]";
+if (verifyPresent_RO7301ForecastQueryClientLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_Reports [RO7301ResultSetList]";
-if (verifyPresent_RO7301ResultSetList() == null) {
+action = "IMM_Reports [RO7301ForecastQueryClientList]";
+if (verifyPresent_RO7301ForecastQueryClientList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

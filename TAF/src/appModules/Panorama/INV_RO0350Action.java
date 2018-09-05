@@ -115,10 +115,12 @@ public class INV_RO0350Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0350 Filters [EndDate Box]";
-			if (INV_ReportFilterPg.verifyEnabled_RO0350EndDateTextBox() == null) {
-				Thread.sleep(Properties.waitImplicit);
-			}
+			/*if (INV_ReportFilterPg.verifyEnabled_RO0350EndDateTextBox() == null) {
+				//Thread.sleep(Properties.waitImplicit);
+			}*/
 			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0350EndDateTextBox());
+
 			if (INV_ReportFilterPg.verifyEnabled_RO0350EndDateTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0350EndDateTextBox(inputdata, Properties.waitShort);
 				if (INV_ReportFilterPg.verifyAttribute_RO0350EndDateTextBox("value", inputdata)) {
