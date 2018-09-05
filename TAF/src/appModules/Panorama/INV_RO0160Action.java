@@ -238,10 +238,6 @@ public class INV_RO0160Action extends INV_ROBaseAction{
 				INV_ReportFilterPg.fill_RO0160NumberOfLabelsTextBox(inputdata, 0);
 				
 				INV_ReportFilterPg.getElement_RO0160NumberOfLabelsTextBox().sendKeys(Keys.TAB);
-				//Remove focus from the text box to update 
-				Thread.sleep(Properties.waitShort);
-				INV_ReportFilterPg.click_RO0160ReqTypeLabel();//.click_RO0160ReportLabel();
-				//Thread.sleep(Properties.waitShort);
 				
 				if (INV_ReportFilterPg.verifyAttribute_RO0160NumberOfLabelsTextBox("value", inputdata)) {
 					test.pass(action + " - filled [" + inputdata + "]");

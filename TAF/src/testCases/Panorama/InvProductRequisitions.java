@@ -342,6 +342,13 @@ public class InvProductRequisitions extends BaseTestCase {
 							if (m.find()) {
 								labelRepID = m.group();
 							}
+							if(labelRepID == null) {
+								MY_PATTERN = Pattern.compile("(?<=option value=\")\\d+(?=\" selected=\"selected\" title=\"RO0160)");
+								m = MY_PATTERN.matcher(driver.getPageSource());
+								if (m.find()) {
+									labelRepID = m.group();
+								}
+							}							
 							System.out.println("labelRepID: " + labelRepID);
 							
 							MY_PATTERN = Pattern.compile("(?<=option selected=\"selected\" value=\")\\d+(?=\" title=\"RO0150)");
@@ -350,9 +357,17 @@ public class InvProductRequisitions extends BaseTestCase {
 							if (m.find()) {
 								reportRepID = m.group();
 							}
+							
+							if(reportRepID == null) {
+								MY_PATTERN = Pattern.compile("(?<=<option value=\")\\d+(?=\" selected=\"selected\" title=\"RO0150B)");
+								m = MY_PATTERN.matcher(driver.getPageSource());
+								if (m.find()) {
+									reportRepID = m.group();
+								}
+							}							
 							System.out.println("reportRepID: " + reportRepID);
 							
-							if (test.getStatus() == Status.PASS) {
+							//if (test.getStatus() == Status.PASS) {
 								// Shipping Label
 								action = "Pack Requisition [Select ShippingLabel]";
 								appModules.Panorama.INVPickPackShipRequisitionsAction
@@ -405,7 +420,7 @@ public class InvProductRequisitions extends BaseTestCase {
 								action = "Pick / Ship Requisition  [Cancel Pick Requisition]";
 								appModules.Panorama.INVPickPackShipRequisitionsAction
 										.NavigatePackRequisitionCancell(driver, test);
-							}
+							//}
 
 						}
 					}
