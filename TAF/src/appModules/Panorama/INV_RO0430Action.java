@@ -95,11 +95,11 @@ public class INV_RO0430Action extends INV_ROBaseAction {
 			action = "RO0430 Filters [Enter StartDate]";
 			if (INV_ReportFilterPg.verifyEnabled_RO0430StartDateTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0430StartDateTextBox(inputdata, Properties.waitShort);
-				if (INV_ReportFilterPg.verifyAttribute_RO0430StartDateTextBox("value", inputdata)) {
-					test.pass(action + " - filled [" + inputdata + "]");
-				}else {
-					test.fail(action + " - not filled [" + inputdata + "]");
-				}					
+				//if (INV_ReportFilterPg.verifyAttribute_RO0430StartDateTextBox("value", inputdata)) {
+				//	test.pass(action + " - filled [" + inputdata + "]");
+				//}else {
+				//	test.fail(action + " - not filled [" + inputdata + "]");
+				//}					
 				//test.pass(action + " - selected [" + (inputdata.equalsIgnoreCase("NA")?"" + DefaultListElementIndex + "":inputdata) + "]");
 			}
 			
@@ -127,11 +127,11 @@ public class INV_RO0430Action extends INV_ROBaseAction {
 			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0430EndDateTextBox());
 			if (INV_ReportFilterPg.verifyEnabled_RO0430EndDateTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0430EndDateTextBox(inputdata, Properties.waitShort);
-				if (INV_ReportFilterPg.verifyAttribute_RO0430EndDateTextBox("value", inputdata)) {
-					test.pass(action + " - filled [" + inputdata + "]");
-				}else {
-					test.fail(action + " - not filled [" + inputdata + "]");
-				}					
+				//if (INV_ReportFilterPg.verifyAttribute_RO0430EndDateTextBox("value", inputdata)) {
+				//	test.pass(action + " - filled [" + inputdata + "]");
+				//}else {
+				//	test.fail(action + " - not filled [" + inputdata + "]");
+				//}					
 				//test.pass(action + " - selected [" + (inputdata.equalsIgnoreCase("NA")?"" + DefaultListElementIndex + "":inputdata) + "]");
 			}
 			
