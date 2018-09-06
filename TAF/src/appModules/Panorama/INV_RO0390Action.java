@@ -1,5 +1,7 @@
  package appModules.Panorama;
 
+import org.openqa.selenium.Keys;
+
 //import java.util.List;
 //import java.util.concurrent.TimeUnit;
 
@@ -93,6 +95,7 @@ public class INV_RO0390Action extends INV_ROBaseAction {
 						
 			if (INV_ReportFilterPg.verifyEnabled_RO0390StartDateTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0390StartDateTextBox(inputdata, Properties.waitShort);
+				INV_ReportFilterPg.getElement_RO0390StartDateTextBox().sendKeys(Keys.TAB);
 				if (INV_ReportFilterPg.verifyAttribute_RO0390StartDateTextBox("value", inputdata)) {
 					test.pass(action + " - filled [" + inputdata + "]");
 				}else {
@@ -122,6 +125,7 @@ public class INV_RO0390Action extends INV_ROBaseAction {
 			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0390EndDateTextBox());
 			if (INV_ReportFilterPg.verifyEnabled_RO0390EndDateTextBox() != null) {
 				INV_ReportFilterPg.fill_RO0390EndDateTextBox(inputdata, Properties.waitShort);
+				INV_ReportFilterPg.getElement_RO0390EndDateTextBox().sendKeys(Keys.TAB);
 				if (INV_ReportFilterPg.verifyAttribute_RO0390EndDateTextBox("value", inputdata)) {
 					test.pass(action + " - filled [" + inputdata + "]");
 				}else {
