@@ -50,57 +50,9 @@ public class INVMoveInventoryAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_MoveInventoryPg.class);
-
-			action = "INV_MoveInventoryPg [PageTitleLabel]";
-			if (INV_MoveInventoryPg.verifyPresent_PageTitleLabel() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_MoveInventoryPg [HPLDisabledTextBox]";
-			if (INV_MoveInventoryPg.verifyPresent_HPLDisabledTextBox() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_MoveInventoryPg [HPCodeTextBox]";
-			if (INV_MoveInventoryPg.verifyPresent_HPCodeTextBox() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_MoveInventoryPg [HPSearchLink]";
-			if (INV_MoveInventoryPg.verifyPresent_HPSearchLink() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_MoveInventoryPg [OverrideHPSecurityCheckBox]";
-			if (INV_MoveInventoryPg.verifyPresent_OverrideHPSecurityCheckBox() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_MoveInventoryPg [SearchButton]";
-			if (INV_MoveInventoryPg.verifyPresent_SearchButton() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_MoveInventoryPg [NewMoveButton]";
-			if (INV_MoveInventoryPg.verifyPresent_NewMoveButton() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
+			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = (pageObjects.Panorama.INV_MoveInventoryPg)BasePage.getWebPage(pageObjects.Panorama.INV_MoveInventoryPg.PAGE, driver);
+			
+			INV_MoveInventoryPg.ValidatePage(driver, test);
 
 		} catch (Exception e) {
 			test.fail(action + " - failed");
@@ -174,9 +126,8 @@ public class INVMoveInventoryAction extends BaseAction {
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_MoveInventoryPg.class);
-
+			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = (pageObjects.Panorama.INV_MoveInventoryPg)BasePage.getWebPage(pageObjects.Panorama.INV_MoveInventoryPg.PAGE, driver);
+			
 			action = "Move Inventory Items within a Holding Point [Search Button]";
 			INV_MoveInventoryPg.click_SearchButton();
 			// Thread.sleep(Properties.waitShort);
@@ -192,11 +143,27 @@ public class INVMoveInventoryAction extends BaseAction {
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_MoveInventoryPg.class);
-
+			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = (pageObjects.Panorama.INV_MoveInventoryPg)BasePage.getWebPage(pageObjects.Panorama.INV_MoveInventoryPg.PAGE, driver);
+			
 			action = "Move Inventory Items within a Holding Point [HPSearch Link]";
 			INV_MoveInventoryPg.click_HPSearchLink();
+			// Thread.sleep(Properties.waitShort);
+			test.pass(action + " - clicked");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void NavigateCatalogueSearch(WebDriver driver, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = (pageObjects.Panorama.INV_MoveInventoryPg)BasePage.getWebPage(pageObjects.Panorama.INV_MoveInventoryPg.PAGE, driver);
+			
+			action = "Move Inventory Items within a Holding Point [Search Catalogue]";
+			INV_MoveInventoryPg.click_SearchCIButton();
 			// Thread.sleep(Properties.waitShort);
 			test.pass(action + " - clicked");
 
@@ -210,9 +177,8 @@ public class INVMoveInventoryAction extends BaseAction {
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_MoveInventoryPg.class);
-
+			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = (pageObjects.Panorama.INV_MoveInventoryPg)BasePage.getWebPage(pageObjects.Panorama.INV_MoveInventoryPg.PAGE, driver);
+			
 			action = "Inventory Adjustments and Reconciliation [HPTextBox]";
 			String actualValue = INV_MoveInventoryPg.getText_HPCodeTextBox();
 
@@ -240,9 +206,8 @@ public class INVMoveInventoryAction extends BaseAction {
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_MoveInventoryPg.class);
-
+			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = (pageObjects.Panorama.INV_MoveInventoryPg)BasePage.getWebPage(pageObjects.Panorama.INV_MoveInventoryPg.PAGE, driver);
+			
 			action = "Move Inventory Items within a Holding Point [HPL TextBox]";
 			if (expectedValue.equalsIgnoreCase("NA")) {
 				test.pass(action + " - fill skipped");
@@ -263,9 +228,8 @@ public class INVMoveInventoryAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_MoveInventoryPg.class);
-
+			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = (pageObjects.Panorama.INV_MoveInventoryPg)BasePage.getWebPage(pageObjects.Panorama.INV_MoveInventoryPg.PAGE, driver);
+			
 			action = "Move Inventory Items within a Holding Point [Results First Row]";
 			isResultsFirstRowPresent = (INV_MoveInventoryPg.verifyPresent_SearchResultRow1Link() != null);
 			if (isResultsFirstRowPresent) {
@@ -287,9 +251,8 @@ public class INVMoveInventoryAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_MoveInventoryPg.class);
-
+			pageObjects.Panorama.INV_MoveInventoryPg INV_MoveInventoryPg = (pageObjects.Panorama.INV_MoveInventoryPg)BasePage.getWebPage(pageObjects.Panorama.INV_MoveInventoryPg.PAGE, driver);
+			
 			action = "Move Inventory Items within a Holding Point [Results First Row Link]";
 			INV_MoveInventoryPg.click_SearchResultRow1Link();
 			test.pass(action + " - clicked");

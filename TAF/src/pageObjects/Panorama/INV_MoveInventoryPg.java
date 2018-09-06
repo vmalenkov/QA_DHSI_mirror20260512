@@ -1,44 +1,56 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
+import utility.ObjectRepository;
+
 public class INV_MoveInventoryPg extends  pageObjects.BasePage {
 
-@FindBy(how=How.XPATH, using=".//*[@id='pageTitle'][contains(.,'Move Inventory Items within a Holding Point')]")
+public static final String PAGE = "Panorama.INV_MoveInventoryPg";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+
+@SearchWith (inPage = INV_MoveInventoryPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PageTitleLabel")
 private WebElement PageTitleLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveInventoryForm:MoveSearchCriteriaSectionMoveSearchCriteriaSection:hplCodedisabledInput']")
+@SearchWith (inPage = INV_MoveInventoryPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HPLDisabledTextBox")
 private WebElement HPLDisabledTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveInventoryForm:MoveSearchCriteriaSectionMoveSearchCriteriaSection:hplCode']")
+@SearchWith (inPage = INV_MoveInventoryPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HPLTextBox")
 private WebElement HPLTextBox;
 
-@FindBy(how=How.XPATH, using=".//div[@ id='ajaxAuto_moveInventoryForm:MoveSearchCriteriaSectionMoveSearchCriteriaSection:hplCode']/ul/li[1]")
+@SearchWith (inPage = INV_MoveInventoryPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HPLPopUpLink")
 private WebElement HPLPopUpLink;
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveInventoryForm:MoveSearchCriteriaSectionMoveSearchCriteriaSection:HoldingPoint']")
+@SearchWith (inPage = INV_MoveInventoryPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HPCodeTextBox")
 private WebElement HPCodeTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveInventoryForm:MoveSearchCriteriaSectionMoveSearchCriteriaSection:idsnew2603']")
+@SearchWith (inPage = INV_MoveInventoryPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HPSearchLink")
 private WebElement HPSearchLink;
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveInventoryForm:MoveSearchCriteriaSectionMoveSearchCriteriaSection:overrideHPSecurityCheckbox']")
+@SearchWith (inPage = INV_MoveInventoryPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OverrideHPSecurityCheckBox")
 private WebElement OverrideHPSecurityCheckBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveInventoryForm:searchBtnId']")
+@SearchWith (inPage = INV_MoveInventoryPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchButton")
 private WebElement SearchButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveInventoryForm:MoveSearchResultsSectionMoveSearchResultsSection:resultsTable:0:transactionIDOutputLink']")
+@SearchWith (inPage = INV_MoveInventoryPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchResultRow1Link")
 private WebElement SearchResultRow1Link;
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveInventoryForm:MoveSearchResultsSectionMoveSearchResultsSection:displayItemsBtn']")
+@SearchWith (inPage = INV_MoveInventoryPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewMoveButton")
 private WebElement NewMoveButton;
+
+@SearchWith (inPage = INV_MoveInventoryPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchCIButton")
+private WebElement SearchCIButton;
 
 public void click_PageTitleLabel(){
 PageTitleLabel.click();
@@ -82,10 +94,33 @@ return false;
 }
 
 public WebElement verifyPresent_PageTitleLabel(){
-try{
+if (getElement_PageTitleLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "PageTitleLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_PageTitleLabel()==null) return null;
+}
 PageTitleLabel.isDisplayed();
 return PageTitleLabel;
+}
+
+public WebElement verifyEnabled_PageTitleLabel() throws Exception {
+try{
+PageTitleLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!PageTitleLabel.isEnabled()) {
+throw new Exception("PageTitleLabel is not Enabled");
+}
+return PageTitleLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PageTitleLabel(){
+try{
+return waitForObject(this.PAGE, "PageTitleLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -140,10 +175,33 @@ return false;
 }
 
 public WebElement verifyPresent_HPLDisabledTextBox(){
-try{
+if (getElement_HPLDisabledTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "HPLDisabledTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_HPLDisabledTextBox()==null) return null;
+}
 HPLDisabledTextBox.isDisplayed();
 return HPLDisabledTextBox;
+}
+
+public WebElement verifyEnabled_HPLDisabledTextBox() throws Exception {
+try{
+HPLDisabledTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!HPLDisabledTextBox.isEnabled()) {
+throw new Exception("HPLDisabledTextBox is not Enabled");
+}
+return HPLDisabledTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HPLDisabledTextBox(){
+try{
+return waitForObject(this.PAGE, "HPLDisabledTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -198,10 +256,33 @@ return false;
 }
 
 public WebElement verifyPresent_HPLTextBox(){
-try{
+if (getElement_HPLTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "HPLTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_HPLTextBox()==null) return null;
+}
 HPLTextBox.isDisplayed();
 return HPLTextBox;
+}
+
+public WebElement verifyEnabled_HPLTextBox() throws Exception {
+try{
+HPLTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!HPLTextBox.isEnabled()) {
+throw new Exception("HPLTextBox is not Enabled");
+}
+return HPLTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HPLTextBox(){
+try{
+return waitForObject(this.PAGE, "HPLTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -255,10 +336,33 @@ return false;
 }
 
 public WebElement verifyPresent_HPLPopUpLink(){
-try{
+if (getElement_HPLPopUpLink() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "HPLPopUpLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_HPLPopUpLink()==null) return null;
+}
 HPLPopUpLink.isDisplayed();
 return HPLPopUpLink;
+}
+
+public WebElement verifyEnabled_HPLPopUpLink() throws Exception {
+try{
+HPLPopUpLink.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!HPLPopUpLink.isEnabled()) {
+throw new Exception("HPLPopUpLink is not Enabled");
+}
+return HPLPopUpLink;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HPLPopUpLink(){
+try{
+return waitForObject(this.PAGE, "HPLPopUpLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -313,10 +417,33 @@ return false;
 }
 
 public WebElement verifyPresent_HPCodeTextBox(){
-try{
+if (getElement_HPCodeTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "HPCodeTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_HPCodeTextBox()==null) return null;
+}
 HPCodeTextBox.isDisplayed();
 return HPCodeTextBox;
+}
+
+public WebElement verifyEnabled_HPCodeTextBox() throws Exception {
+try{
+HPCodeTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!HPCodeTextBox.isEnabled()) {
+throw new Exception("HPCodeTextBox is not Enabled");
+}
+return HPCodeTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HPCodeTextBox(){
+try{
+return waitForObject(this.PAGE, "HPCodeTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -370,10 +497,33 @@ return false;
 }
 
 public WebElement verifyPresent_HPSearchLink(){
-try{
+if (getElement_HPSearchLink() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "HPSearchLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_HPSearchLink()==null) return null;
+}
 HPSearchLink.isDisplayed();
 return HPSearchLink;
+}
+
+public WebElement verifyEnabled_HPSearchLink() throws Exception {
+try{
+HPSearchLink.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!HPSearchLink.isEnabled()) {
+throw new Exception("HPSearchLink is not Enabled");
+}
+return HPSearchLink;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HPSearchLink(){
+try{
+return waitForObject(this.PAGE, "HPSearchLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -394,10 +544,33 @@ return false;
 }
 
 public WebElement verifyPresent_OverrideHPSecurityCheckBox(){
-try{
+if (getElement_OverrideHPSecurityCheckBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "OverrideHPSecurityCheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_OverrideHPSecurityCheckBox()==null) return null;
+}
 OverrideHPSecurityCheckBox.isDisplayed();
 return OverrideHPSecurityCheckBox;
+}
+
+public WebElement verifyEnabled_OverrideHPSecurityCheckBox() throws Exception {
+try{
+OverrideHPSecurityCheckBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!OverrideHPSecurityCheckBox.isEnabled()) {
+throw new Exception("OverrideHPSecurityCheckBox is not Enabled");
+}
+return OverrideHPSecurityCheckBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_OverrideHPSecurityCheckBox(){
+try{
+return waitForObject(this.PAGE, "OverrideHPSecurityCheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -446,10 +619,33 @@ return false;
 }
 
 public WebElement verifyPresent_SearchButton(){
-try{
+if (getElement_SearchButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "SearchButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_SearchButton()==null) return null;
+}
 SearchButton.isDisplayed();
 return SearchButton;
+}
+
+public WebElement verifyEnabled_SearchButton() throws Exception {
+try{
+SearchButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!SearchButton.isEnabled()) {
+throw new Exception("SearchButton is not Enabled");
+}
+return SearchButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SearchButton(){
+try{
+return waitForObject(this.PAGE, "SearchButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -496,10 +692,33 @@ return false;
 }
 
 public WebElement verifyPresent_SearchResultRow1Link(){
-try{
+if (getElement_SearchResultRow1Link() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "SearchResultRow1Link");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_SearchResultRow1Link()==null) return null;
+}
 SearchResultRow1Link.isDisplayed();
 return SearchResultRow1Link;
+}
+
+public WebElement verifyEnabled_SearchResultRow1Link() throws Exception {
+try{
+SearchResultRow1Link.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!SearchResultRow1Link.isEnabled()) {
+throw new Exception("SearchResultRow1Link is not Enabled");
+}
+return SearchResultRow1Link;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SearchResultRow1Link(){
+try{
+return waitForObject(this.PAGE, "SearchResultRow1Link");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -537,12 +756,141 @@ return false;
 }
 
 public WebElement verifyPresent_NewMoveButton(){
+if (getElement_NewMoveButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "NewMoveButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_NewMoveButton()==null) return null;
+}
+NewMoveButton.isDisplayed();
+return NewMoveButton;
+}
+
+public WebElement verifyEnabled_NewMoveButton() throws Exception {
 try{
 NewMoveButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!NewMoveButton.isEnabled()) {
+throw new Exception("NewMoveButton is not Enabled");
+}
 return NewMoveButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
+
+public WebElement getElement_NewMoveButton(){
+try{
+return waitForObject(this.PAGE, "NewMoveButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_SearchCIButton(){
+SearchCIButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SearchCIButton_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(SearchCIButton).click(SearchCIButton).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SearchCIButton_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SearchCIButton);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_SearchCIButton(String attributeName, String expectedValue){
+if(SearchCIButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SearchCIButton(){
+if (getElement_SearchCIButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "SearchCIButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_SearchCIButton()==null) return null;
+}
+SearchCIButton.isDisplayed();
+return SearchCIButton;
+}
+
+public WebElement verifyEnabled_SearchCIButton() throws Exception {
+try{
+SearchCIButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!SearchCIButton.isEnabled()) {
+throw new Exception("SearchCIButton is not Enabled");
+}
+return SearchCIButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SearchCIButton(){
+try{
+return waitForObject(this.PAGE, "SearchCIButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+String action = "";
+try {
+action = "INV_MoveInventoryPg [PageTitleLabel]";
+if (verifyPresent_PageTitleLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_MoveInventoryPg [HPLDisabledTextBox]";
+if (verifyPresent_HPLDisabledTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_MoveInventoryPg [HPCodeTextBox]";
+if (verifyPresent_HPCodeTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_MoveInventoryPg [HPSearchLink]";
+if (verifyPresent_HPSearchLink() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_MoveInventoryPg [OverrideHPSecurityCheckBox]";
+if (verifyPresent_OverrideHPSecurityCheckBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_MoveInventoryPg [SearchButton]";
+if (verifyPresent_SearchButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_MoveInventoryPg [NewMoveButton]";
+if (verifyPresent_NewMoveButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
 
 }

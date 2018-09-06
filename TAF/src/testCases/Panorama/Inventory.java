@@ -628,9 +628,15 @@ public class Inventory extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				action = "Product Delivery Request (PDR) Search [Search]";
 				appModules.Panorama.INVPDRAction.NavigateSearch(driver, test);
+				
+				if (!appModules.Panorama.INVPDRAction.VerifyPDRFound(driver, test)) {
+					appModules.Panorama.INVPDRAction.SelectStatus(driver, test, "Cancelled");
+					appModules.Panorama.INVPDRAction.NavigateSearch(driver, test);
+				}
 
-				action = "Product Delivery Request (PDR) Search [Select PDR]";
+				
 				if (appModules.Panorama.INVPDRAction.VerifyPDRFound(driver, test)) {
+					action = "Product Delivery Request (PDR) Search [Select PDR]";
 					appModules.Panorama.INVPDRAction.SelectResultsFistRow(driver, test);
 
 					if (test.getStatus() == Status.PASS) {
@@ -762,6 +768,17 @@ public class Inventory extends BaseTestCase {
 					action = "Move Inventory Items within a Holding Point [HPSearch - Navigate]";
 					appModules.Panorama.INVMoveInventoryAction.FillHPLTextBox(driver, test,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
+
+					action = "Move Inventory Items within a Holding Point [Search]";
+					appModules.Panorama.INVMoveInventoryAction.NavigateSearch(driver, test);
+				}
+				
+				if (!appModules.Panorama.INVMoveInventoryAction.ValidatePresentResultsFistRow(driver, test)) {
+					action = "Move Inventory Items within a Holding Point [Search Catalogue]";
+					appModules.Panorama.INVMoveInventoryAction.NavigateCatalogueSearch(driver, test);
+
+					action = "Catalogue Item Search [Add CI]";
+					appModules.Panorama.INV_CatalogueItemAction.AddCI(driver, test, "", "");
 
 					action = "Move Inventory Items within a Holding Point [Search]";
 					appModules.Panorama.INVMoveInventoryAction.NavigateSearch(driver, test);
