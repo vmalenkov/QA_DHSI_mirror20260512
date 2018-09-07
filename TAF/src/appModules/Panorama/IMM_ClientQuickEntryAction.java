@@ -586,6 +586,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
                      action = "Search Client Page [Click Seach button]";
                      if(clientSearchPage.verifyPresent_SearchButton()!=null) {
                     	 clientSearchPage.waitForDisabledElement(driver, clientSearchPage.getElement_SearchButton());
+                    	 Thread.sleep(Properties.waitLong);
                         clientSearchPage.click_SearchButton();
                         test.pass(action + " - clicked");
                         //Thread.sleep(Properties.waitLong * 4);
