@@ -149,8 +149,13 @@ public class INVContractAction extends BaseAction {
 					pageObjects.Panorama.INV_ContractSrchAddPg.class);
 
 			action = "Search or Add Contract [Results First Row CheckBox]";
-			INV_ContractSrchAddPg.select_SearchResultsRow1CheckBox();
-			test.pass(action + " - selected");
+			if (INV_ContractSrchAddPg.verifyPresent_SearchResultsRow1CheckBox() != null) {
+				INV_ContractSrchAddPg.select_SearchResultsRow1CheckBox();
+				test.pass(action + " - selected");
+			}else {
+				test.warning(action + " - Search Results are empty");
+			}
+			
 		} catch (Exception e) {
 			test.fail(action + " - failed");
 			throw e;

@@ -105,7 +105,7 @@ public class Inventory extends BaseTestCase {
 
 				action = "Holding Point Profile Search [Select HP]";
 				appModules.Panorama.INVHPPAction.SelectResultsFistRow(driver, test);
-				//Thread.sleep(Properties.waitLong);
+				// Thread.sleep(Properties.waitLong);
 
 				action = "Holding Point Profile Search [Navigate HoldingPointProfile]";
 				appModules.Panorama.INVHPPAction.NavigateHoldingPointProfile(driver, test);
@@ -146,7 +146,7 @@ public class Inventory extends BaseTestCase {
 				action = "Holding Point Profile Search [Select All HPs]";
 				appModules.Panorama.INVHPPAction.SelectResultsAll(driver, test);
 
-				//Thread.sleep(Properties.waitImplicit);
+				// Thread.sleep(Properties.waitImplicit);
 
 				action = "Holding Point Profile Search [Navigate ChangeParametersForMultipleHoldingPoints]";
 				appModules.Panorama.INVHPPAction.NavigateChangeParamForMultHPs(driver, test);
@@ -154,6 +154,8 @@ public class Inventory extends BaseTestCase {
 				if (test.getStatus() == Status.PASS) {
 					action = "ChangeParametersForMultipleHoldingPoints [Select All HPPs]";
 					appModules.Panorama.INVHPPAction.NavigateChangeParamForMultHPsSelectAll(driver, test);
+
+					Thread.sleep(Properties.waitImplicit);
 
 					action = "ChangeParametersForMultipleHoldingPoints [Verify Page]";
 					appModules.Panorama.INVHPPAction.ValidateINV_ChngParamMltHPPg(driver, test);
@@ -412,25 +414,22 @@ public class Inventory extends BaseTestCase {
 					action = "Contract Details [Verify Page]";
 					appModules.Panorama.INVContractAction.ValidateINV_ContractDetailsPG(driver, test);
 
-					if (test.getStatus() == Status.PASS) {
-						action = "Contract Details [Cancell]";
-						appModules.Panorama.INVContractAction.NavigateContractDetailsCancell(driver, test);
-
-						appModules.Panorama.INVContractAction.acceptAlert(driver);
-
-						action = "Search or Add Contract [Add Contract]";
-						appModules.Panorama.INVContractAction.NavigateAddContract(driver, test);
-
-						action = "Contract Details [Verify Page]";
-						appModules.Panorama.INVContractAction.ValidateINV_ContractDetailsPG(driver, test);
-					}
+					action = "Contract Details [Cancell]";
+					appModules.Panorama.INVContractAction.NavigateContractDetailsCancell(driver, test);
 				}
+				appModules.Panorama.INVContractAction.acceptAlert(driver);
+
+				action = "Search or Add Contract [Add Contract]";
+				appModules.Panorama.INVContractAction.NavigateAddContract(driver, test);
+
+				action = "Contract Details [Verify Page]";
+				appModules.Panorama.INVContractAction.ValidateINV_ContractDetailsPG(driver, test);
 
 			}
 
-			if (test.getStatus() != Status.PASS) {
-				result = "Fail";
-			}
+			//if (test.getStatus() != Status.PASS) {
+				result = test.getStatus().toString(); //"Fail";
+			//}
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, reportFolder);
 		} finally {
@@ -512,12 +511,12 @@ public class Inventory extends BaseTestCase {
 				action = "Order Set Search [Search]";
 				appModules.Panorama.INVOrderSetAction.NavigateSearch(driver, test);
 
-				//Thread.sleep(Properties.waitLong);
+				// Thread.sleep(Properties.waitLong);
 
 				action = "Order Set Search [Select Order Set]";
 				appModules.Panorama.INVOrderSetAction.SelectResultsFistRow(driver, test);
 
-				//Thread.sleep(Properties.waitLong);
+				// Thread.sleep(Properties.waitLong);
 
 				if (test.getStatus() == Status.PASS) {
 					action = "Order Set Search [Update Order Set]";
@@ -628,13 +627,12 @@ public class Inventory extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				action = "Product Delivery Request (PDR) Search [Search]";
 				appModules.Panorama.INVPDRAction.NavigateSearch(driver, test);
-				
+
 				if (!appModules.Panorama.INVPDRAction.VerifyPDRFound(driver, test)) {
 					appModules.Panorama.INVPDRAction.SelectStatus(driver, test, "Cancelled");
 					appModules.Panorama.INVPDRAction.NavigateSearch(driver, test);
 				}
 
-				
 				if (appModules.Panorama.INVPDRAction.VerifyPDRFound(driver, test)) {
 					action = "Product Delivery Request (PDR) Search [Select PDR]";
 					appModules.Panorama.INVPDRAction.SelectResultsFistRow(driver, test);
@@ -663,11 +661,11 @@ public class Inventory extends BaseTestCase {
 
 			}
 
-//			if (test.getStatus() != Status.PASS) {
-//				result = "Fail";
-//			}
+			// if (test.getStatus() != Status.PASS) {
+			// result = "Fail";
+			// }
 			result = test.getStatus().toString();
-			
+
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, reportFolder);
 		} finally {
@@ -772,7 +770,7 @@ public class Inventory extends BaseTestCase {
 					action = "Move Inventory Items within a Holding Point [Search]";
 					appModules.Panorama.INVMoveInventoryAction.NavigateSearch(driver, test);
 				}
-				
+
 				if (!appModules.Panorama.INVMoveInventoryAction.ValidatePresentResultsFistRow(driver, test)) {
 					action = "Move Inventory Items within a Holding Point [Search Catalogue]";
 					appModules.Panorama.INVMoveInventoryAction.NavigateCatalogueSearch(driver, test);
@@ -783,7 +781,7 @@ public class Inventory extends BaseTestCase {
 					action = "Move Inventory Items within a Holding Point [Search]";
 					appModules.Panorama.INVMoveInventoryAction.NavigateSearch(driver, test);
 				}
-				
+
 				if (appModules.Panorama.INVMoveInventoryAction.ValidatePresentResultsFistRow(driver, test)) {
 
 					action = "Move Inventory Items within a Holding Point [Navigate Transaction ID]";
@@ -793,14 +791,14 @@ public class Inventory extends BaseTestCase {
 						action = "Product Inventory and Original Location [Verify Page]";
 						appModules.Panorama.INVMoveInventoryAction.ValidateINV_MoveInvExistMovePg(driver, test);
 					}
-				}else {
+				} else {
 					test.warning(action + " - No results or too many results");
 				}
 			}
 
-			//if (test.getStatus() != Status.PASS) {
-			//	result = "Fail";
-			//}
+			// if (test.getStatus() != Status.PASS) {
+			// result = "Fail";
+			// }
 			result = test.getStatus().toString();
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, reportFolder);
