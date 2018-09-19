@@ -133,18 +133,28 @@ public class IMM_RO7015BAction extends BaseAction{
 				    action = "Select School value";
 				    if(reports.verifyPresent_RO7015BSchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7015BSchoolLabel());
 				    	reports.click_RO7015BSchoolLabel();
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7015BSchoolList());
 				    	//Thread.sleep(Properties.waitShort);
-				       	reports.select_RO7015BSchoolList(school);
+				       	//reports.select_RO7015BSchoolList(school);
+				       	WebElement schoolList = reports.getElement_RO7015BSchoolList();
+				    	List<WebElement> options = schoolList.findElements(By.xpath("//following::li"));
+				    	for (WebElement option : options) 
+				    	{
+				    	if (option.getText().equalsIgnoreCase(school)) {
+				    		((JavascriptExecutor)driver).executeScript("arguments[0].click();", option);
+				    	break;}
+				    	}
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
 			        } 
 				  }
-			    
+			  Thread.sleep(Properties.waitShort);
+			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+			  Thread.sleep(Properties.waitShort);   
 			  reports.click_ReportFiltersLabel();
 			  Thread.sleep(Properties.waitShort);
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";

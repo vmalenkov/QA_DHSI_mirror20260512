@@ -147,7 +147,7 @@ public class IMM_RO7030BAction extends BaseAction{
 				    if(reports.verifyPresent_RO7030BSelectSchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				    	//reports.click_RO7030BSchoolLabel();
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	//reports.waitForDisabledElement(driver, reports.getElement_RO7030BSelectSchoolList());
 				    	reports.fill_RO7030BAvailableSchoolTextBox(school, 1000);
 				        WebElement schoolList = reports.getElement_RO7030BSelectSchoolList();
@@ -182,6 +182,7 @@ public class IMM_RO7030BAction extends BaseAction{
 				    action = "Select Grade value";
 				    if(reports.verifyPresent_RO7030BGradeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7030BGradeLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7030BGradeList());
@@ -279,7 +280,7 @@ public class IMM_RO7030BAction extends BaseAction{
 			    action = "Verify Select All Disease";
 			    if(reports.verifyPresent_RO7030BSelectAllDiseaseButton()!= null) {
 			    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
-			    	//Thread.sleep(Properties.waitShort);
+			    	Thread.sleep(Properties.waitShort);
 			    	reports.waitForDisabledElement(driver, reports.getElement_RO7030BSelectAllDiseaseButton());
 			    	reports.click_RO7030BSelectAllDiseaseButton();	
 				   test.pass(action + " - selected");
@@ -300,6 +301,7 @@ public class IMM_RO7030BAction extends BaseAction{
 					    action = "Select Group by value";
 					    if(reports.verifyPresent_RO7030BGroupbyList()!= null) {
 					    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
+					    	Thread.sleep(Properties.waitShort);
 					    	reports.click_GroupbyLabel();
 					    	//Thread.sleep(Properties.waitShort);
 					    	reports.waitForDisabledElement(driver, reports.getElement_RO7030GroupbyList());
@@ -323,6 +325,7 @@ public class IMM_RO7030BAction extends BaseAction{
 						    action = "Select Not Compliant when forecast status is value";
 						    if(reports.verifyPresent_RO7030BNotCompliantList()!= null) {
 						    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,500)");
+						    	Thread.sleep(Properties.waitShort);
 						    	reports.click_RO7030BNotCompliantLabel();
 						    	//Thread.sleep(Properties.waitShort);
 						    	reports.waitForDisabledElement(driver, reports.getElement_RO7030NotCompliantList());
@@ -355,6 +358,7 @@ public class IMM_RO7030BAction extends BaseAction{
 							    action = "Select Show Client List value";
 							    if(reports.verifyPresent_RO7030BShowClientListList()!= null) {
 							    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
+							    	Thread.sleep(Properties.waitShort);
 							    	reports.click_RO7030BShowClientListLabel();
 							    	//Thread.sleep(Properties.waitShort);
 							    	reports.waitForDisabledElement(driver, reports.getElement_RO7030BShowClientListList());

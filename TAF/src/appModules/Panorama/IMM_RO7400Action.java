@@ -146,6 +146,7 @@ public class IMM_RO7400Action extends BaseAction{
 				    action = "Select School value";
 				    if(reports.verifyPresent_RO7400SelectSchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	//reports.click_RO7030BSchoolLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	//reports.waitForDisabledElement(driver, reports.getElement_RO7400AvailableSchoolTextBox());
@@ -181,6 +182,7 @@ public class IMM_RO7400Action extends BaseAction{
 					    action = "Select Sort Order Year value";
 					    if(reports.verifyPresent_RO7400SortOrderList()!= null) {
 					    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+					    	Thread.sleep(Properties.waitShort);
 					    	reports.click_RO7400SortOrderLabel();
 					    	//Thread.sleep(Properties.waitShort);
 					    	reports.waitForDisabledElement(driver, reports.getElement_RO7400SortOrderLabel());
@@ -215,6 +217,7 @@ public class IMM_RO7400Action extends BaseAction{
 				    action = "Select Include Client ID value";
 				    if(reports.verifyPresent_RO7400ClientIDList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7400ClientIDLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7400SortOrderLabel());
@@ -246,7 +249,7 @@ public class IMM_RO7400Action extends BaseAction{
 				    action = "Select Include Age value";
 				    if(reports.verifyPresent_RO7400AgeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7400AgeLabel());
 				    	reports.click_RO7400AgeLabel();
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7400AgeList());
@@ -281,7 +284,7 @@ public class IMM_RO7400Action extends BaseAction{
 				    action = "Select Disease value";
 				    if(reports.verifyPresent_RO7400DiseaseList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7400DiseaseLabel());
 				    	reports.click_RO7400DiseaseLabel_Actions(driver);
 				    	//reports.click_RO7400DiseaseLabel();

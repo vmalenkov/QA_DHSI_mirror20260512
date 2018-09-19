@@ -149,8 +149,16 @@ public class IMM_RO6016Action extends BaseAction{
 				    	
 				    	//Thread.sleep(Properties.waitShort);
 				       	ro6016.waitForDisabledElement(driver, ro6016.getElement_RO6016BabyBirthEventList());
-				       	
-				    	ro6016.select_RO6016BabyBirthEventList(babbyBirthDetails);
+				       	//Thread.sleep(Properties.waitShort);
+				    	//ro6016.select_RO6016BabyBirthEventList(babbyBirthDetails);
+				    	WebElement orglList = ro6016.getElement_RO6016BabyBirthEventList();
+				    	List<WebElement> options = orglList.findElements(By.xpath("//following::li"));
+				    	for (WebElement option : options) 
+				    	{
+				    	if (option.getText().equalsIgnoreCase(babbyBirthDetails)) {
+				    		((JavascriptExecutor)driver).executeScript("arguments[0].click();", option);
+				    	break;}
+				    	}
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
@@ -171,6 +179,7 @@ public class IMM_RO6016Action extends BaseAction{
 				    action = "Select SDL value";
 				    if(ro6016.verifyPresent_RO6016SDLList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	ro6016.click_RO6016SDLLabel();
 				    	
 				    	//Thread.sleep(Properties.waitShort);
@@ -196,6 +205,7 @@ public class IMM_RO6016Action extends BaseAction{
 				    action = "Select school value";
 				    if(ro6016.verifyPresent_RO6016SchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	ro6016.click_RO6016SchoolLabel();
 				    	
 				    	//Thread.sleep(Properties.waitShort);				    	
@@ -221,6 +231,7 @@ public class IMM_RO6016Action extends BaseAction{
 				    action = "Select school year value";
 				    if(ro6016.verifyPresent_RO6016SchoolYearList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	ro6016.click_RO6016SchoolYearLabel();
 				    	
 				    	//Thread.sleep(Properties.waitShort);
@@ -246,6 +257,7 @@ public class IMM_RO6016Action extends BaseAction{
 				    action = "Select grade value";
 				    if(ro6016.verifyPresent_RO6016GradeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	ro6016.click_RO6016GradeLabel();
 				    	
 				    	//Thread.sleep(Properties.waitShort);
@@ -274,7 +286,7 @@ public class IMM_RO6016Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			    //Thread.sleep(Properties.waitLong);
+			    Thread.sleep(Properties.waitShort);
 			    action = "Verify Select All Gender";
 			    if(ro6016.verifyPresent_SelectAllGenderButton()!= null) {
 			       ro6016.waitForDisabledElement(driver, ro6016.getElement_SelectAllGenderButton());
@@ -344,7 +356,7 @@ public class IMM_RO6016Action extends BaseAction{
 			    action = "Select HCN value";
 			    if(ro6016.verifyPresent_RO6016HCNList()!= null) {
 			    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,500)");
-			    	//Thread.sleep(Properties.waitShort);
+			    	Thread.sleep(Properties.waitShort);
 			    	ro6016.waitForDisabledElement(driver, ro6016.getElement_RO6016HCNLabel());
 			    	ro6016.click_RO6016HCNLabel();
 			    	//Thread.sleep(Properties.waitShort);
@@ -379,7 +391,11 @@ public class IMM_RO6016Action extends BaseAction{
 		        } 
 			  }
 			  //Thread.sleep(Properties.waitLong);
-			  
+		      Thread.sleep(Properties.waitShort);
+			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+			  Thread.sleep(Properties.waitShort);
+			  ro6016.click_ReportFiltersLabel();
+			  Thread.sleep(Properties.waitShort);  
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 			  String res = "";
 			  action = "Verify Generate button";

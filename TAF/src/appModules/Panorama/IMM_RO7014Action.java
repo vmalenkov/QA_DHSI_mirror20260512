@@ -118,7 +118,9 @@ public class IMM_RO7014Action extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  
+			  Thread.sleep(Properties.waitShort);
+			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+			  Thread.sleep(Properties.waitShort); 
 			  reports.click_ReportFiltersLabel();
 			  Thread.sleep(Properties.waitShort);
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";

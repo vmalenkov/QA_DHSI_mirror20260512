@@ -94,7 +94,7 @@ public class IMM_RO7010Action extends BaseAction{
 			  
 			  Thread.sleep(Properties.waitShort);
 			  action = "Click RO7010";
-			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+			  //((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 			  if(reports.verifyPresent_RO7010Link()!= null) {
 				  reports.click_RO7010Link_JavascriptExecutor(driver);
 				  test.pass(action + " - clicked");
@@ -131,13 +131,21 @@ public class IMM_RO7010Action extends BaseAction{
 				    action = "Select Jurisdictional Organization value";
 				    if(reports.verifyPresent_RO7010BabyBirthEventList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7010BabyBirthEventLabel());
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7010BabyBirthEventLabel();
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7010BabyBirthEventList());
 				    	//Thread.sleep(Properties.waitShort);
-				       	reports.select_RO7010BabyBirthEventList(babyBirthEvent);
+				       	//reports.select_RO7010BabyBirthEventList(babyBirthEvent);
+				    	WebElement orglList = reports.getElement_RO7010BabyBirthEventList();
+				    	List<WebElement> options = orglList.findElements(By.xpath("//following::li"));
+				    	for (WebElement option : options) 
+				    	{
+				    	if (option.getText().equalsIgnoreCase(babyBirthEvent)) {
+				    		((JavascriptExecutor)driver).executeScript("arguments[0].click();", option);
+				    	break;}
+				    	}
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
@@ -145,7 +153,7 @@ public class IMM_RO7010Action extends BaseAction{
 				  }
 			    
 			    ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-			    //Thread.sleep(Properties.waitShort);
+			    Thread.sleep(Properties.waitShort);
 			    action = "Verify SDL drop down";
 			    if(reports.verifyPresent_RO7010SDLList()!= null) {
 				   test.pass(action + " - verified");
@@ -155,64 +163,74 @@ public class IMM_RO7010Action extends BaseAction{
 			    
 			    if(!SDL.equals(""))
 				  {
-				    action = "Select action value";
+				    action = "Select SDL value";
 				    if(reports.verifyPresent_RO7010SDLList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7010SDLLabel());
 				    	reports.click_RO7010SDLLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7010SDLList());
-				       	reports.select_RO7010SDLList(SDL);
+				       	//reports.select_RO7010SDLList(SDL);
+				    	WebElement sdllList = reports.getElement_RO7010SDLList();
+				    	List<WebElement> options = sdllList.findElements(By.xpath("//following::li"));
+				    	for (WebElement option : options) 
+				    	{
+				    	if (option.getText().equalsIgnoreCase(SDL)) {
+				    		((JavascriptExecutor)driver).executeScript("arguments[0].click();", option);
+				    	break;}
+				    	}
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
 			        } 
 				  }
-			    
+			  Thread.sleep(Properties.waitShort);  
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-			  //Thread.sleep(Properties.waitShort);
+			  Thread.sleep(Properties.waitShort);
 			  action = "Verify Date from text box";
-			    if(reports.verifyPresent_DateFromTextBox()!= null) {
+			    if(reports.verifyPresent_RO7010FromDateTextBox()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
 			    
-			  //Thread.sleep(Properties.waitShort);
+			  Thread.sleep(Properties.waitShort);
 			  if(!startDate.equals(""))
 			  {
-			    action = "Enter DOB from Date";
-			    if(reports.verifyPresent_DateFromTextBox()!= null) {
-			    	reports.waitForDisabledElement(driver, reports.getElement_DateFromTextBox());
-			    	reports.fill_DateFromTextBox(startDate, 1000);
+			    action = "Enter Immunization from Date";
+			    if(reports.verifyPresent_RO7010FromDateTextBox()!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7010FromDateTextBox());
+			    	reports.fill_RO7010FromDateTextBox(startDate, 1000);
 			    	test.pass(action + " - entered");
 			    }else {
 			    	test.fail(action + " - not present");
 		        } 
 			  }
 			  
-			  //Thread.sleep(Properties.waitShort);
+			  Thread.sleep(Properties.waitShort);
 			  action = "Verify Date To text box";
-			    if(reports.verifyPresent_DateToTextBox()!= null) {
+			    if(reports.verifyPresent_RO7010ToDateTextBox()!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
 			  
-			  //Thread.sleep(Properties.waitShort);  
+			  Thread.sleep(Properties.waitShort);  
 			  if(!endDate.equals(""))
 			  {
-			    action = "Enter End date";
-			    if(reports.verifyPresent_DateToTextBox()!= null) {
-			    	reports.waitForDisabledElement(driver, reports.getElement_DateToTextBox());
-			    	reports.fill_DateToTextBox(endDate, 1000);
+			    action = "Enter Immunization To date";
+			    if(reports.verifyPresent_RO7010ToDateTextBox()!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7010ToDateTextBox());
+			    	reports.fill_RO7010ToDateTextBox(endDate, 1000);
 			    	test.pass(action + " - entered");
 			    }else {
 			    	test.fail(action + " - not present");
 		        } 
 			  }
-			  
+			  Thread.sleep(Properties.waitShort);
+			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+			  Thread.sleep(Properties.waitShort);  
 			  reports.click_ReportFiltersLabel();
 			  Thread.sleep(Properties.waitShort);
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";

@@ -146,6 +146,7 @@ public class IMM_CORO0001Action extends BaseAction{
 				    action = "Select Forecast Querie value";
 				    if(reports.verifyPresent_CORO0001SelectSchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	//reports.click_RO7030BSchoolLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001AvailableClientListTextBox());
@@ -195,6 +196,7 @@ public class IMM_CORO0001Action extends BaseAction{
 					    action = "Select Client list value";
 					    if(reports.verifyPresent_CORO0001SelectClientListList()!= null) {
 					    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,100)");
+					    	Thread.sleep(Properties.waitShort);
 					    	//reports.click_RO7030BSchoolLabel();
 					    	//Thread.sleep(Properties.waitShort);
 					    	reports.fill_CORO0001AvailableClientListTextBox(clientList, 1000);
@@ -229,6 +231,7 @@ public class IMM_CORO0001Action extends BaseAction{
 					    action = "Select Header Footer value";
 					    if(reports.verifyPresent_CORO0001DisplayHeaderFooterList()!= null) {
 					    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+					    	Thread.sleep(Properties.waitShort);
 					    	reports.click_CORO0001DisplayHeaderFooterLabel();
 					    	//Thread.sleep(Properties.waitShort);
 					    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001DisplayHeaderFooterList());
@@ -263,6 +266,7 @@ public class IMM_CORO0001Action extends BaseAction{
 				    action = "Select address value";
 				    if(reports.verifyPresent_CORO0001StudentAddressList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_CORO0001StudentAddressLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001StudentAddressList());
@@ -294,7 +298,7 @@ public class IMM_CORO0001Action extends BaseAction{
 				    action = "Select Include Invalid Status value";
 				    if(reports.verifyPresent_CORO0001InvalidStatusList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001InvalidStatusLabel());
 				    	reports.click_CORO0001InvalidStatusLabel();
 				    	//Thread.sleep(Properties.waitShort);
@@ -385,7 +389,7 @@ public class IMM_CORO0001Action extends BaseAction{
 				    action = "Select Consent Box value";
 				    if(reports.verifyPresent_CORO0001ConsentBoxList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001ConsentBoxLabel());
 				    	reports.click_CORO0001ConsentBoxLabel_Actions(driver);
 				    	reports.waitForDisabledElement(driver, reports.getElement_CORO0001ConsentBoxList());

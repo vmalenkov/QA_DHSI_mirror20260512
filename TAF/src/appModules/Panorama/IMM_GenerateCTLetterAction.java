@@ -229,42 +229,44 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }  */
-			  
-			  action = "Enter Header Footer Y/N";
+			  //New Sep 18 2018 Dropdown for Header footer
+		/*	  action = "Enter Header Footer Y/N";
 			  createForecastQuery.waitForDisabledElement(driver,  createForecastQuery.getElement_HeaderFooterTextBox());
 			  if(createForecastQuery.verifyPresent_HeaderFooterTextBox()!= null) {
 				  createForecastQuery.fill_HeaderFooterTextBox("y", 100);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
-		     }
+		     } */
 			  //QA5 has drop down
-			  action = "Display address Y/N";
+			//New Sep 18 2018 Dropdown for address
+		/*	  action = "Display address Y/N";
 			  if(createForecastQuery.verifyPresent_AddressTextBox()!= null) {
 				  createForecastQuery.fill_AddressTextBox("a", 100);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
-		     } 
-			  
-			  action = "Display Invalid Status Y/N";
+		     }  */
+			//New Sep 18 2018 Dropdown
+		/*	  action = "Display Invalid Status Y/N";
 			  if(createForecastQuery.verifyPresent_InvalidStatusTextBox()!= null) {
 				  createForecastQuery.fill_InvalidStatusTextBox("n", 100);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
-		     }
+		     } */
 			  
 			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollTop = arguments[1];",driver.findElement(By.id("form:genLetterDialogPanel")), 200);
-			  //Thread.sleep(Properties.waitShort);
-			  action = "Display Consent Box Y/N";
+			  Thread.sleep(Properties.waitShort);
+			//New Sep 18 2018 Dropdown
+		/*	  action = "Display Consent Box Y/N";
 			  if(createForecastQuery.verifyPresent_ConsentBoxTextBox()!= null) {
 				  //createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_ConsentBoxTextBox());
 				  createForecastQuery.fill_ConsentBoxTextBox("y", 100);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
-		     }
+		     } */
 			  
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Display Suspension Date Y/N";
@@ -277,14 +279,15 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 		     } 
 			  
 			  //Thread.sleep(Properties.waitShort);
-			  action = "Display Include OIID Y/N";
+			//New Sep 18 2018 Dropdown
+		/*	  action = "Display Include OIID Y/N";
 			  if(createForecastQuery.verifyPresent_IncludeOIIDTextBox()!= null) {
 				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_IncludeOIIDTextBox());
 				  createForecastQuery.fill_IncludeOIIDTextBox("n", 100);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
-		     } 
+		     }   */
 			  
 			  Date date = new Date();
 			  DateFormat format = new SimpleDateFormat("yyyy/MM/dd");

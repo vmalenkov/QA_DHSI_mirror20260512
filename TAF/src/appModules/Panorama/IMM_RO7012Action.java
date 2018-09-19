@@ -131,12 +131,20 @@ public class IMM_RO7012Action extends BaseAction{
 				    action = "Select School value";
 				    if(reports.verifyPresent_RO7012SchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7012SchoolLabel());
 				    	reports.click_RO7012SchoolLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7012SchoolList());
-				       	reports.select_RO7012SchoolList(school);
+				       	//reports.select_RO7012SchoolList(school);
+				    	WebElement schoollList = reports.getElement_RO7012SchoolList();
+				    	List<WebElement> options = schoollList.findElements(By.xpath("//following::li"));
+				    	for (WebElement option : options) 
+				    	{
+				    	if (option.getText().equalsIgnoreCase(school)) {
+				    		((JavascriptExecutor)driver).executeScript("arguments[0].click();", option);
+				    	break;}
+				    	}
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
@@ -144,7 +152,7 @@ public class IMM_RO7012Action extends BaseAction{
 				  }
 			    
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-			  
+			  Thread.sleep(Properties.waitShort);
 			  action = "Verify Birth Year from text box";
 			    if(reports.verifyPresent_RO7012BirthYearFromTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -185,7 +193,9 @@ public class IMM_RO7012Action extends BaseAction{
 			    	test.fail(action + " - not present");
 		        } 
 			  }
-			  
+			  Thread.sleep(Properties.waitShort);
+			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+			  Thread.sleep(Properties.waitShort); 
 			  reports.click_ReportFiltersLabel();
 			  Thread.sleep(Properties.waitShort);
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";

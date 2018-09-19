@@ -74,7 +74,6 @@ public class IMM_RO10229Action extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			  
 			  action = "Click Immunization Standard reports folder";
 			  if(ro10229.verifyPresent_ShowImmReportButton()!= null) {
 				  ro10229.click_ShowImmReportButton();
@@ -142,7 +141,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  {
 			    action = "Enter Account Name";
 			    if(ro10229.verifyPresent_RO10229AccNameTextBox()!= null) {
-				  ro10229.fill_RO10229AccNameTextBox(accName, 100);
+				  ro10229.fill_RO10229AccNameTextBox(accName, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
@@ -160,7 +159,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  {
 			    action = "Enter User ID";
 			    if(ro10229.verifyPresent_RO10229UserIDTextBox()!= null) {
-				  ro10229.fill_RO10229UserIDTextBox(userID, 100);
+				  ro10229.fill_RO10229UserIDTextBox(userID, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
@@ -178,7 +177,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  {
 			    action = "Enter Client ID";
 			    if(ro10229.verifyPresent_RO10229ClientIDTextBox()!= null) {
-				  ro10229.fill_RO10229ClientIDTextBox(clientID, 100);
+				  ro10229.fill_RO10229ClientIDTextBox(clientID, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
@@ -254,6 +253,7 @@ public class IMM_RO10229Action extends BaseAction{
 				    action = "Select Group by value";
 				    if(ro10229.verifyPresent_GroupbyList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,500)");
+				    	Thread.sleep(Properties.waitShort);
 				    	ro10229.waitForDisabledElement(driver, ro10229.getElement_GroupbyLabel());
 				    	//Thread.sleep(Properties.waitShort);
 				    	ro10229.click_GroupbyLabel();
@@ -265,7 +265,11 @@ public class IMM_RO10229Action extends BaseAction{
 				     test.fail(action + " - not present");
 			        } 
 				  }
+			      Thread.sleep(Properties.waitShort);
+				  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				  Thread.sleep(Properties.waitShort);  
+				  ro10229.click_ReportFiltersLabel();
+				  Thread.sleep(Properties.waitShort);   
 			  
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 			  String res = "";

@@ -191,7 +191,7 @@ public class IMM_RO7090Action extends BaseAction{
 				    action = "Select Location Type value";
 				    if(reports.verifyPresent_RO7090LocationTypeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7090LocationTypeLabel());
 				    	reports.click_RO7090LocationTypeLabel();
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7090LocationTypeList());
