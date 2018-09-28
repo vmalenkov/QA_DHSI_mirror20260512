@@ -23355,20 +23355,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0010HPCList]";
-if (verifyPresent_RO0010HPCList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0010HPLTypeLabel]";
 if (verifyPresent_RO0010HPLTypeLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0010HPLTypeList]";
-if (verifyPresent_RO0010HPLTypeList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23397,20 +23385,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0010ProductAltIDList]";
-if (verifyPresent_RO0010ProductAltIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0010MonthsToExpiryLabel]";
 if (verifyPresent_RO0010MonthsToExpiryLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0010MonthsToExpiryList]";
-if (verifyPresent_RO0010MonthsToExpiryList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23457,12 +23433,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0020DrillDownOrderDetailsList]";
-if (verifyPresent_RO0020DrillDownOrderDetailsList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0030ReportLabel]";
 if (verifyPresent_RO0030ReportLabel() == null) {
 test.fail(action + " - not present");
@@ -23499,38 +23469,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0030HPList]";
-if (verifyPresent_RO0030HPList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0030AvailableCICategoryList]";
-if (verifyPresent_RO0030AvailableCICategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0030SelectedCICategoryList]";
-if (verifyPresent_RO0030SelectedCICategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0030SelecteAllCICategoryButton]";
 if (verifyPresent_RO0030SelecteAllCICategoryButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0030AvailableProductAlternateIDList]";
-if (verifyPresent_RO0030AvailableProductAlternateIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0030SelectedProductAlternateIDList]";
-if (verifyPresent_RO0030SelectedProductAlternateIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23553,18 +23493,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0040AvailableCIList]";
-if (verifyPresent_RO0040AvailableCIList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0040SelectedCIList]";
-if (verifyPresent_RO0040SelectedCIList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0040SelecteAllCIButton]";
 if (verifyPresent_RO0040SelecteAllCIButton() == null) {
 test.fail(action + " - not present");
@@ -23577,32 +23505,14 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0040DrillDownOrderDetailsList]";
-if (verifyPresent_RO0040DrillDownOrderDetailsList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0040HPLabel]";
 if (verifyPresent_RO0040HPLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0040HPList]";
-if (verifyPresent_RO0040HPList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0040ReplenishmentSourceLabel]";
 if (verifyPresent_RO0040ReplenishmentSourceLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0040ReplenishmentSourceList]";
-if (verifyPresent_RO0040ReplenishmentSourceList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23615,18 +23525,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0050ReportOutputPDFRadioButton]";
 if (verifyPresent_RO0050ReportOutputPDFRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0050AvailableCIList]";
-if (verifyPresent_RO0050AvailableCIList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0050SelectedCIList]";
-if (verifyPresent_RO0050SelectedCIList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23649,32 +23547,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0060AvailableSDLList]";
-if (verifyPresent_RO0060AvailableSDLList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0060SelectedSDLList]";
-if (verifyPresent_RO0060SelectedSDLList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0060SelecteAllSDLButton]";
 if (verifyPresent_RO0060SelecteAllSDLButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0060AvailableHPList]";
-if (verifyPresent_RO0060AvailableHPList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0060SelectedHPList]";
-if (verifyPresent_RO0060SelectedHPList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23687,12 +23561,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0060RunByLabel]";
 if (verifyPresent_RO0060RunByLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0060RunByList]";
-if (verifyPresent_RO0060RunByList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23711,24 +23579,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0070ReturnToHPLabel]";
 if (verifyPresent_RO0070ReturnToHPLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0070ReturnToHPList]";
-if (verifyPresent_RO0070ReturnToHPList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0070AvailableDeliveryZonesList]";
-if (verifyPresent_RO0070AvailableDeliveryZonesList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0070SelectedDeliveryZonesList]";
-if (verifyPresent_RO0070SelectedDeliveryZonesList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23763,20 +23613,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0090GroupByList]";
-if (verifyPresent_RO0090GroupByList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0090ReplenishmentSourceLabel]";
 if (verifyPresent_RO0090ReplenishmentSourceLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0090ReplenishmentSourceList]";
-if (verifyPresent_RO0090ReplenishmentSourceList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23795,18 +23633,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0100ReportOutputExcelDataOnlyRadioButton]";
 if (verifyPresent_RO0100ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0100AvailableCIList]";
-if (verifyPresent_RO0100AvailableCIList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0100SelectedCIList]";
-if (verifyPresent_RO0100SelectedCIList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23835,18 +23661,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0120AvailableCIList]";
-if (verifyPresent_RO0120AvailableCIList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0120SelectedCIList]";
-if (verifyPresent_RO0120SelectedCIList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0120SelecteAllCIButton]";
 if (verifyPresent_RO0120SelecteAllCIButton() == null) {
 test.fail(action + " - not present");
@@ -23859,20 +23673,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0120HPCodeList]";
-if (verifyPresent_RO0120HPCodeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0120NumberofMonthsLabel]";
 if (verifyPresent_RO0120NumberofMonthsLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0120NumberofMonthsList]";
-if (verifyPresent_RO0120NumberofMonthsList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23895,38 +23697,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0150ReqTypeList]";
-if (verifyPresent_RO0150ReqTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0150AvailableDeliveryZoneList]";
-if (verifyPresent_RO0150AvailableDeliveryZoneList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0150SelectedDeliveryZoneList]";
-if (verifyPresent_RO0150SelectedDeliveryZoneList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0150SelecteAllDeliveryZoneButton]";
 if (verifyPresent_RO0150SelecteAllDeliveryZoneButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0150AvailableReqIDList]";
-if (verifyPresent_RO0150AvailableReqIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0150SelectedReqIDList]";
-if (verifyPresent_RO0150SelectedReqIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23943,20 +23715,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0150OriginalRePrintList]";
-if (verifyPresent_RO0150OriginalRePrintList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0150ReqTypeFO2Label]";
 if (verifyPresent_RO0150ReqTypeFO2Label() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0150ReqTypeFO2List]";
-if (verifyPresent_RO0150ReqTypeFO2List() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24003,20 +23763,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0158DrilldownLevelList]";
-if (verifyPresent_RO0158DrilldownLevelList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0158ReturnToHPLabel]";
 if (verifyPresent_RO0158ReturnToHPLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0158ReturnToHPList]";
-if (verifyPresent_RO0158ReturnToHPList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24039,56 +23787,14 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0158ReturnTypeList]";
-if (verifyPresent_RO0158ReturnTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0158AvailableReturnStatusList]";
-if (verifyPresent_RO0158AvailableReturnStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0158SelectedReturnStatusList]";
-if (verifyPresent_RO0158SelectedReturnStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0158SelecteAllReturnStatusButton]";
 if (verifyPresent_RO0158SelecteAllReturnStatusButton() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0158AvailableCatalogueCategoryList]";
-if (verifyPresent_RO0158AvailableCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0158SelectedCatalogueCategoryList]";
-if (verifyPresent_RO0158SelectedCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0158SelecteAllCatalogueCategoryButton]";
 if (verifyPresent_RO0158SelecteAllCatalogueCategoryButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0158AvailableAlternateIDList]";
-if (verifyPresent_RO0158AvailableAlternateIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0158SelectedAlternateIDList]";
-if (verifyPresent_RO0158SelectedAlternateIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24117,32 +23823,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0160ReqTypeList]";
-if (verifyPresent_RO0160ReqTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0160ReqStatusLabel]";
 if (verifyPresent_RO0160ReqStatusLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0160ReqStatusList]";
-if (verifyPresent_RO0160ReqStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0160AvailableReqIDList]";
-if (verifyPresent_RO0160AvailableReqIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0160SelectedReqIDList]";
-if (verifyPresent_RO0160SelectedReqIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24183,20 +23865,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0180StartList]";
-if (verifyPresent_RO0180StartList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0180EndLabel]";
 if (verifyPresent_RO0180EndLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0180EndList]";
-if (verifyPresent_RO0180EndList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24207,44 +23877,14 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0180ReportUOMList]";
-if (verifyPresent_RO0180ReportUOMList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0180CatalogueCategoryLabel]";
 if (verifyPresent_RO0180CatalogueCategoryLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0180CatalogueCategoryList]";
-if (verifyPresent_RO0180CatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0180AgentLabel]";
 if (verifyPresent_RO0180AgentLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0180AgentList]";
-if (verifyPresent_RO0180AgentList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0180AvailableProductAlternateIDList]";
-if (verifyPresent_RO0180AvailableProductAlternateIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0180SelectedProductAlternateIDList]";
-if (verifyPresent_RO0180SelectedProductAlternateIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24267,32 +23907,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0190AvailableCatalogueCategoryList]";
-if (verifyPresent_RO0190AvailableCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0190SelectedCatalogueCategoryList]";
-if (verifyPresent_RO0190SelectedCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0190SelecteAllCatalogueCategoryButton]";
 if (verifyPresent_RO0190SelecteAllCatalogueCategoryButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0190AvailableProductAlternateIDList]";
-if (verifyPresent_RO0190AvailableProductAlternateIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0190SelectedProductAlternateIDList]";
-if (verifyPresent_RO0190SelectedProductAlternateIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24309,20 +23925,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0190HPTypeList]";
-if (verifyPresent_RO0190HPTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0190HPCodeNameLabel]";
 if (verifyPresent_RO0190HPCodeNameLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0190HPCodeNameList]";
-if (verifyPresent_RO0190HPCodeNameList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24351,32 +23955,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0200ReplenishmentSourceList]";
-if (verifyPresent_RO0200ReplenishmentSourceList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0200OSStatusLabel]";
 if (verifyPresent_RO0200OSStatusLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0200OSStatusList]";
-if (verifyPresent_RO0200OSStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0200AvailableOSList]";
-if (verifyPresent_RO0200AvailableOSList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0200SelectedOSList]";
-if (verifyPresent_RO0200SelectedOSList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24417,20 +23997,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0210CatalogueCategoryList]";
-if (verifyPresent_RO0210CatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0210ProductAlternateIDLabel]";
 if (verifyPresent_RO0210ProductAlternateIDLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0210ProductAlternateIDList]";
-if (verifyPresent_RO0210ProductAlternateIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24441,20 +24009,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0210RecallLotNumberList]";
-if (verifyPresent_RO0210RecallLotNumberList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0210HoldingPointLabel]";
 if (verifyPresent_RO0210HoldingPointLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0210HoldingPointList]";
-if (verifyPresent_RO0210HoldingPointList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24489,12 +24045,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0219HPCodeNameList]";
-if (verifyPresent_RO0219HPCodeNameList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0230ReportLabel]";
 if (verifyPresent_RO0230ReportLabel() == null) {
 test.fail(action + " - not present");
@@ -24513,12 +24063,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0230HPNameList]";
-if (verifyPresent_RO0230HPNameList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0230StartDateTextBox]";
 if (verifyPresent_RO0230StartDateTextBox() == null) {
 test.fail(action + " - not present");
@@ -24531,32 +24075,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0230AvailableCatalogueCategoryList]";
-if (verifyPresent_RO0230AvailableCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0230SelectedCatalogueCategoryList]";
-if (verifyPresent_RO0230SelectedCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0230SelecteAllCatalogueCategoryButton]";
 if (verifyPresent_RO0230SelecteAllCatalogueCategoryButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0230AvailableProductAlternateIDList]";
-if (verifyPresent_RO0230AvailableProductAlternateIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0230SelectedProductAlternateIDList]";
-if (verifyPresent_RO0230SelectedProductAlternateIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24585,26 +24105,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0260ReqTypeList]";
-if (verifyPresent_RO0260ReqTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0260ReqIDTextBox]";
 if (verifyPresent_RO0260ReqIDTextBox() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0260AvailableDeliveryZonesList]";
-if (verifyPresent_RO0260AvailableDeliveryZonesList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0260SelectedDeliveryZonesList]";
-if (verifyPresent_RO0260SelectedDeliveryZonesList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24627,32 +24129,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0290AvailableHPTypesList]";
-if (verifyPresent_RO0290AvailableHPTypesList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0290SelectedHPTypesList]";
-if (verifyPresent_RO0290SelectedHPTypesList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0290SelecteAllHPTypesButton]";
 if (verifyPresent_RO0290SelecteAllHPTypesButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0290AvailableProductAlternateIDList]";
-if (verifyPresent_RO0290AvailableProductAlternateIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0290SelectedProductAlternateIDList]";
-if (verifyPresent_RO0290SelectedProductAlternateIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24683,18 +24161,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0295ReportOutputExcelDataOnlyRadioButton]";
 if (verifyPresent_RO0295ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0295AvailableReqStatusList]";
-if (verifyPresent_RO0295AvailableReqStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0295SelectedReqStatusList]";
-if (verifyPresent_RO0295SelectedReqStatusList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24753,32 +24219,14 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0315DrilldownLevelList]";
-if (verifyPresent_RO0315DrilldownLevelList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0315HPTypeLabel]";
 if (verifyPresent_RO0315HPTypeLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0315HPTypeList]";
-if (verifyPresent_RO0315HPTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0315ReplenishmentSourceLabel]";
 if (verifyPresent_RO0315ReplenishmentSourceLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0315ReplenishmentSourceList]";
-if (verifyPresent_RO0315ReplenishmentSourceList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24867,12 +24315,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0365PanoramaUserList]";
-if (verifyPresent_RO0365PanoramaUserList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0370ReportLabel]";
 if (verifyPresent_RO0370ReportLabel() == null) {
 test.fail(action + " - not present");
@@ -24885,32 +24327,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0370AvailableCatalogueCategoryList]";
-if (verifyPresent_RO0370AvailableCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0370SelectedCatalogueCategoryList]";
-if (verifyPresent_RO0370SelectedCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0370SelecteAllCatalogueCategoryButton]";
 if (verifyPresent_RO0370SelecteAllCatalogueCategoryButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0370AvailableContractStatusList]";
-if (verifyPresent_RO0370AvailableContractStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0370SelectedContractStatusList]";
-if (verifyPresent_RO0370SelectedContractStatusList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24957,12 +24375,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0380IncludeHPLList]";
-if (verifyPresent_RO0380IncludeHPLList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0385ReportLabel]";
 if (verifyPresent_RO0385ReportLabel() == null) {
 test.fail(action + " - not present");
@@ -24981,32 +24393,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0385ManufacturerList]";
-if (verifyPresent_RO0385ManufacturerList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0385HPLTypeLabel]";
 if (verifyPresent_RO0385HPLTypeLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0385HPLTypeList]";
-if (verifyPresent_RO0385HPLTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0385AvailableTradeNameList]";
-if (verifyPresent_RO0385AvailableTradeNameList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0385SelectedTradeNameList]";
-if (verifyPresent_RO0385SelectedTradeNameList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -25025,12 +24413,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0385LotStatusLabel]";
 if (verifyPresent_RO0385LotStatusLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0385LotStatusList]";
-if (verifyPresent_RO0385LotStatusList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -25089,18 +24471,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0390AvailableHPChartList]";
-if (verifyPresent_RO0390AvailableHPChartList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0390SelectedHPChartList]";
-if (verifyPresent_RO0390SelectedHPChartList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0390SelecteAllHPChartButton]";
 if (verifyPresent_RO0390SelecteAllHPChartButton() == null) {
 test.fail(action + " - not present");
@@ -25113,20 +24483,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0390InvoiceStatusList]";
-if (verifyPresent_RO0390InvoiceStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0390TransactionLabel]";
 if (verifyPresent_RO0390TransactionLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0390TransactionList]";
-if (verifyPresent_RO0390TransactionList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -25263,32 +24621,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO9200APageBreakList]";
-if (verifyPresent_RO9200APageBreakList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO9200AHPLTypeLabel]";
 if (verifyPresent_RO9200AHPLTypeLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO9200AHPLTypeList]";
-if (verifyPresent_RO9200AHPLTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO9200AAvailableHPLCodeList]";
-if (verifyPresent_RO9200AAvailableHPLCodeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO9200ASelectedHPLCodeList]";
-if (verifyPresent_RO9200ASelectedHPLCodeList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -25313,12 +24647,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO9200BVarianceBasedOnLabel]";
 if (verifyPresent_RO9200BVarianceBasedOnLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO9200BVarianceBasedOnList]";
-if (verifyPresent_RO9200BVarianceBasedOnList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -25353,32 +24681,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO9200BSortSequenceList]";
-if (verifyPresent_RO9200BSortSequenceList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO9200BHPLTypeLabel]";
 if (verifyPresent_RO9200BHPLTypeLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO9200BHPLTypeList]";
-if (verifyPresent_RO9200BHPLTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO9200BAvailableHPLCodeList]";
-if (verifyPresent_RO9200BAvailableHPLCodeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO9200BSelectedHPLCodeList]";
-if (verifyPresent_RO9200BSelectedHPLCodeList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

@@ -50,10 +50,14 @@ public class INVOrderSetAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_OrderSetSearchPg INV_OrderSetSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_OrderSetSearchPg.class);
+			pageObjects.Panorama.INV_OrderSetSearchPg INV_OrderSetSearchPg = (pageObjects.Panorama.INV_OrderSetSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_OrderSetSearchPg.PAGE, driver);
+			//pageObjects.Panorama.INV_ReportsPg INV_ReportsPg=(pageObjects.Panorama.INV_ReportsPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportsPg.PAGE, driver);
+			
+			action = "INV_OrderSetSearchPg [Validate Page]";
+			INV_OrderSetSearchPg.ValidatePage(driver, test);
+			test.pass(action + " - selected");
 
-			action = "INV_OrderSetSearchPg [PageTitleLabel]";
+/*			action = "INV_OrderSetSearchPg [PageTitleLabel]";
 			if (INV_OrderSetSearchPg.verifyPresent_PageTitleLabel() != null) {
 				test.pass(action + " - verified");
 			} else {
@@ -122,7 +126,7 @@ public class INVOrderSetAction extends BaseAction {
 			} else {
 				test.fail(action + " - not present");
 			}
-
+*/
 		} catch (Exception e) {
 			test.fail(action + " - failed");
 			throw e;
@@ -133,8 +137,9 @@ public class INVOrderSetAction extends BaseAction {
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_OrderSetSearchPg INV_OrderSetSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_OrderSetSearchPg.class);
+			pageObjects.Panorama.INV_OrderSetSearchPg INV_OrderSetSearchPg = (pageObjects.Panorama.INV_OrderSetSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_OrderSetSearchPg.PAGE, driver);
+			//pageObjects.Panorama.INV_OrderSetSearchPg INV_OrderSetSearchPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_OrderSetSearchPg.class);
 
 			action = "Order Set Search [Search Button]";
 			INV_OrderSetSearchPg.click_SearchButton();
@@ -152,8 +157,9 @@ public class INVOrderSetAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_OrderSetSearchPg INV_OrderSetSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_OrderSetSearchPg.class);
+			pageObjects.Panorama.INV_OrderSetSearchPg INV_OrderSetSearchPg = (pageObjects.Panorama.INV_OrderSetSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_OrderSetSearchPg.PAGE, driver);
+			//pageObjects.Panorama.INV_OrderSetSearchPg INV_OrderSetSearchPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_OrderSetSearchPg.class);
 
 			action = "Order Set Search [Results First Row CheckBox]";
 			INV_OrderSetSearchPg.waitForDisabledElement(driver, INV_OrderSetSearchPg.getElement_SearchResultRow1CheckBox());
@@ -171,8 +177,9 @@ public class INVOrderSetAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_OrderSetSearchPg INV_OrderSetSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_OrderSetSearchPg.class);
+			pageObjects.Panorama.INV_OrderSetSearchPg INV_OrderSetSearchPg = (pageObjects.Panorama.INV_OrderSetSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_OrderSetSearchPg.PAGE, driver);
+			//pageObjects.Panorama.INV_OrderSetSearchPg INV_OrderSetSearchPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_OrderSetSearchPg.class);
 
 			action = "Order Set Search [Update Program Button]";
 			INV_OrderSetSearchPg.waitForDisabledElement(driver, INV_OrderSetSearchPg.getElement_UpdateOSButton());
@@ -190,8 +197,9 @@ public class INVOrderSetAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_OrderSetSearchPg INV_OrderSetSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_OrderSetSearchPg.class);
+			pageObjects.Panorama.INV_OrderSetSearchPg INV_OrderSetSearchPg = (pageObjects.Panorama.INV_OrderSetSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_OrderSetSearchPg.PAGE, driver);
+			//pageObjects.Panorama.INV_OrderSetSearchPg INV_OrderSetSearchPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_OrderSetSearchPg.class);
 
 			action = "Order Set Search [Create Program Button]";
 			INV_OrderSetSearchPg.click_CreateOSButton();

@@ -1,46 +1,55 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
+import utility.ObjectRepository;
+
 public class INV_OrderSetSearchPg extends  pageObjects.BasePage {
 
-@FindBy(how=How.XPATH, using=".//*[@id='form']/table[1]/tbody/tr/th[contains(.,'Order Set Search')]")
+public static final String PAGE = "Panorama.INV_OrderSetSearchPg";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+
+@SearchWith (inPage = INV_OrderSetSearchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PageTitleLabel")
 private WebElement PageTitleLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:idsnew1252']")
+@SearchWith (inPage = INV_OrderSetSearchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OSNameDropDown")
 private WebElement OSNameDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:idsnew1256']")
+@SearchWith (inPage = INV_OrderSetSearchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OSStatusDropDown")
 private WebElement OSStatusDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:idsnewrepsrc3']")
+@SearchWith (inPage = INV_OrderSetSearchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReplenishmentSrsDropDown")
 private WebElement ReplenishmentSrsDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:idsnew1261']")
+@SearchWith (inPage = INV_OrderSetSearchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HPSearchLink")
 private WebElement HPSearchLink;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:searchCatLink']")
+@SearchWith (inPage = INV_OrderSetSearchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CISearchLink")
 private WebElement CISearchLink;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:idsnew1265']")
+@SearchWith (inPage = INV_OrderSetSearchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchButton")
 private WebElement SearchButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:idsnew1271']")
+@SearchWith (inPage = INV_OrderSetSearchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "UpdateOSButton")
 private WebElement UpdateOSButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:deleteBtn']")
+@SearchWith (inPage = INV_OrderSetSearchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DeleteOSButton")
 private WebElement DeleteOSButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:idsnew1273']")
+@SearchWith (inPage = INV_OrderSetSearchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CreateOSButton")
 private WebElement CreateOSButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:resultsTable:0:selection']")
+@SearchWith (inPage = INV_OrderSetSearchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchResultRow1CheckBox")
 private WebElement SearchResultRow1CheckBox;
 
 public void click_PageTitleLabel(){
@@ -84,18 +93,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PageTitleLabel() throws Exception {
-try{
+public WebElement verifyPresent_PageTitleLabel(){
+if (getElement_PageTitleLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "PageTitleLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_PageTitleLabel()==null) return null;
+}
 PageTitleLabel.isDisplayed();
 return PageTitleLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_PageTitleLabel() throws Exception {
 try{
 PageTitleLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!PageTitleLabel.isEnabled()) {
 throw new Exception("PageTitleLabel is not Enabled");
 }
@@ -107,8 +119,8 @@ return null;
 
 public WebElement getElement_PageTitleLabel(){
 try{
-return PageTitleLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "PageTitleLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -128,18 +140,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_OSNameDropDown() throws Exception {
-try{
+public WebElement verifyPresent_OSNameDropDown(){
+if (getElement_OSNameDropDown() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "OSNameDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_OSNameDropDown()==null) return null;
+}
 OSNameDropDown.isDisplayed();
 return OSNameDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_OSNameDropDown() throws Exception {
 try{
 OSNameDropDown.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!OSNameDropDown.isEnabled()) {
 throw new Exception("OSNameDropDown is not Enabled");
 }
@@ -151,8 +166,8 @@ return null;
 
 public WebElement getElement_OSNameDropDown(){
 try{
-return OSNameDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "OSNameDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -184,18 +199,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_OSStatusDropDown() throws Exception {
-try{
+public WebElement verifyPresent_OSStatusDropDown(){
+if (getElement_OSStatusDropDown() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "OSStatusDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_OSStatusDropDown()==null) return null;
+}
 OSStatusDropDown.isDisplayed();
 return OSStatusDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_OSStatusDropDown() throws Exception {
 try{
 OSStatusDropDown.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!OSStatusDropDown.isEnabled()) {
 throw new Exception("OSStatusDropDown is not Enabled");
 }
@@ -207,8 +225,8 @@ return null;
 
 public WebElement getElement_OSStatusDropDown(){
 try{
-return OSStatusDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "OSStatusDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -240,18 +258,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReplenishmentSrsDropDown() throws Exception {
-try{
+public WebElement verifyPresent_ReplenishmentSrsDropDown(){
+if (getElement_ReplenishmentSrsDropDown() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ReplenishmentSrsDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ReplenishmentSrsDropDown()==null) return null;
+}
 ReplenishmentSrsDropDown.isDisplayed();
 return ReplenishmentSrsDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_ReplenishmentSrsDropDown() throws Exception {
 try{
 ReplenishmentSrsDropDown.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!ReplenishmentSrsDropDown.isEnabled()) {
 throw new Exception("ReplenishmentSrsDropDown is not Enabled");
 }
@@ -263,8 +284,8 @@ return null;
 
 public WebElement getElement_ReplenishmentSrsDropDown(){
 try{
-return ReplenishmentSrsDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "ReplenishmentSrsDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -329,18 +350,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_HPSearchLink() throws Exception {
-try{
+public WebElement verifyPresent_HPSearchLink(){
+if (getElement_HPSearchLink() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "HPSearchLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_HPSearchLink()==null) return null;
+}
 HPSearchLink.isDisplayed();
 return HPSearchLink;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_HPSearchLink() throws Exception {
 try{
 HPSearchLink.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!HPSearchLink.isEnabled()) {
 throw new Exception("HPSearchLink is not Enabled");
 }
@@ -352,8 +376,8 @@ return null;
 
 public WebElement getElement_HPSearchLink(){
 try{
-return HPSearchLink;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "HPSearchLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -406,18 +430,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CISearchLink() throws Exception {
-try{
+public WebElement verifyPresent_CISearchLink(){
+if (getElement_CISearchLink() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "CISearchLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_CISearchLink()==null) return null;
+}
 CISearchLink.isDisplayed();
 return CISearchLink;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_CISearchLink() throws Exception {
 try{
 CISearchLink.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!CISearchLink.isEnabled()) {
 throw new Exception("CISearchLink is not Enabled");
 }
@@ -429,8 +456,8 @@ return null;
 
 public WebElement getElement_CISearchLink(){
 try{
-return CISearchLink;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "CISearchLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -467,18 +494,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SearchButton() throws Exception {
-try{
+public WebElement verifyPresent_SearchButton(){
+if (getElement_SearchButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "SearchButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_SearchButton()==null) return null;
+}
 SearchButton.isDisplayed();
 return SearchButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_SearchButton() throws Exception {
 try{
 SearchButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!SearchButton.isEnabled()) {
 throw new Exception("SearchButton is not Enabled");
 }
@@ -490,8 +520,8 @@ return null;
 
 public WebElement getElement_SearchButton(){
 try{
-return SearchButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "SearchButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -521,18 +551,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_UpdateOSButton() throws Exception {
-try{
+public WebElement verifyPresent_UpdateOSButton(){
+if (getElement_UpdateOSButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "UpdateOSButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_UpdateOSButton()==null) return null;
+}
 UpdateOSButton.isDisplayed();
 return UpdateOSButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_UpdateOSButton() throws Exception {
 try{
 UpdateOSButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!UpdateOSButton.isEnabled()) {
 throw new Exception("UpdateOSButton is not Enabled");
 }
@@ -544,8 +577,8 @@ return null;
 
 public WebElement getElement_UpdateOSButton(){
 try{
-return UpdateOSButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "UpdateOSButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -575,18 +608,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DeleteOSButton() throws Exception {
-try{
+public WebElement verifyPresent_DeleteOSButton(){
+if (getElement_DeleteOSButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "DeleteOSButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_DeleteOSButton()==null) return null;
+}
 DeleteOSButton.isDisplayed();
 return DeleteOSButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_DeleteOSButton() throws Exception {
 try{
 DeleteOSButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!DeleteOSButton.isEnabled()) {
 throw new Exception("DeleteOSButton is not Enabled");
 }
@@ -598,8 +634,8 @@ return null;
 
 public WebElement getElement_DeleteOSButton(){
 try{
-return DeleteOSButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "DeleteOSButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -629,18 +665,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CreateOSButton() throws Exception {
-try{
+public WebElement verifyPresent_CreateOSButton(){
+if (getElement_CreateOSButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "CreateOSButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_CreateOSButton()==null) return null;
+}
 CreateOSButton.isDisplayed();
 return CreateOSButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_CreateOSButton() throws Exception {
 try{
 CreateOSButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!CreateOSButton.isEnabled()) {
 throw new Exception("CreateOSButton is not Enabled");
 }
@@ -652,8 +691,8 @@ return null;
 
 public WebElement getElement_CreateOSButton(){
 try{
-return CreateOSButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "CreateOSButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -666,18 +705,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SearchResultRow1CheckBox() throws Exception {
-try{
+public WebElement verifyPresent_SearchResultRow1CheckBox(){
+if (getElement_SearchResultRow1CheckBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "SearchResultRow1CheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_SearchResultRow1CheckBox()==null) return null;
+}
 SearchResultRow1CheckBox.isDisplayed();
 return SearchResultRow1CheckBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public WebElement verifyEnabled_SearchResultRow1CheckBox() throws Exception {
 try{
 SearchResultRow1CheckBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
 if(!SearchResultRow1CheckBox.isEnabled()) {
 throw new Exception("SearchResultRow1CheckBox is not Enabled");
 }
@@ -689,8 +731,8 @@ return null;
 
 public WebElement getElement_SearchResultRow1CheckBox(){
 try{
-return SearchResultRow1CheckBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(this.PAGE, "SearchResultRow1CheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -712,5 +754,72 @@ try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 public boolean isChecked_SearchResultRow1CheckBox(){
 return SearchResultRow1CheckBox.isSelected();
 }
+public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+String action = "";
+try {
+action = "INV_OrderSetSearchPg [PageTitleLabel]";
+if (verifyPresent_PageTitleLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_OrderSetSearchPg [OSNameDropDown]";
+if (verifyPresent_OSNameDropDown() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_OrderSetSearchPg [OSStatusDropDown]";
+if (verifyPresent_OSStatusDropDown() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_OrderSetSearchPg [ReplenishmentSrsDropDown]";
+if (verifyPresent_ReplenishmentSrsDropDown() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_OrderSetSearchPg [HPSearchLink]";
+if (verifyPresent_HPSearchLink() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_OrderSetSearchPg [CISearchLink]";
+if (verifyPresent_CISearchLink() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_OrderSetSearchPg [SearchButton]";
+if (verifyPresent_SearchButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_OrderSetSearchPg [UpdateOSButton]";
+if (verifyPresent_UpdateOSButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_OrderSetSearchPg [DeleteOSButton]";
+if (verifyPresent_DeleteOSButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_OrderSetSearchPg [CreateOSButton]";
+if (verifyPresent_CreateOSButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
 
 }
