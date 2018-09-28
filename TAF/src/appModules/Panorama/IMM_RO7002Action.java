@@ -129,7 +129,7 @@ public class IMM_RO7002Action extends BaseAction{
 			  {
 			    action = "Enter Client ID";
 			    if(reports.verifyPresent_RO7002ClientIDTextBox()!= null) {
-				  reports.fill_RO7002ClientIDTextBox(clientID, 100);
+				  reports.fill_RO7002ClientIDTextBox(clientID, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
@@ -185,6 +185,7 @@ public class IMM_RO7002Action extends BaseAction{
 				    action = "Select action value";
 				    if(reports.verifyPresent_RO7002ActionList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7002ActionLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7002ActionList());
@@ -196,6 +197,7 @@ public class IMM_RO7002Action extends BaseAction{
 				  }
 			    
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+			  Thread.sleep(Properties.waitShort);
 			  action = "Verify Date from text box";
 			    if(reports.verifyPresent_DateFromTextBox()!= null) {
 				   test.pass(action + " - verified");
@@ -235,7 +237,9 @@ public class IMM_RO7002Action extends BaseAction{
 			    	test.fail(action + " - not present");
 		        } 
 			  }
-			  
+			  Thread.sleep(Properties.waitShort);
+			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+			  Thread.sleep(Properties.waitShort);
 			  reports.click_ReportFiltersLabel();
 			  Thread.sleep(Properties.waitShort);
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";

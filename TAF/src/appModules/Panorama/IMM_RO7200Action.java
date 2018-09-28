@@ -138,7 +138,7 @@ public class IMM_RO7200Action extends BaseAction{
 			    	test.fail(action + " - not present");
 		        } 
 			  }
-			  
+			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 			  Thread.sleep(Properties.waitShort);
 			  reports.click_ReportFiltersLabel();
 			  Thread.sleep(Properties.waitShort);

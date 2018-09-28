@@ -123,7 +123,7 @@ public class IMM_RO7110Action extends BaseAction{
 				    action = "Select Location value";
 				    if(reports.verifyPresent_RO7110LocationList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7110LocationLabel());
 				    	reports.click_RO7110LocationLabel();
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7110LocationList());
@@ -199,7 +199,7 @@ public class IMM_RO7110Action extends BaseAction{
 				    action = "Select Status value";
 				    if(reports.verifyPresent_RO7110StatusList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7110StatusLabel());
 				    	reports.click_RO7110StatusLabel();
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7110StatusList());

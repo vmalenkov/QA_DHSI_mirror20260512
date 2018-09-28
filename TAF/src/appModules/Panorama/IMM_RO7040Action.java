@@ -123,7 +123,7 @@ public class IMM_RO7040Action extends BaseAction{
 				    action = "Select School value";
 				    if(reports.verifyPresent_RO7040SchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7040SchoolLabel());
 				    	reports.click_RO7040SchoolLabel();
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7040SchoolList());
@@ -159,7 +159,7 @@ public class IMM_RO7040Action extends BaseAction{
 					    action = "Select School Year value";
 					    if(reports.verifyPresent_RO7040SchoolYearList()!= null) {
 					    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-					    	//Thread.sleep(Properties.waitShort);
+					    	Thread.sleep(Properties.waitShort);
 					    	reports.waitForDisabledElement(driver, reports.getElement_RO7040SchoolYearLabel());
 					    	reports.click_RO7040SchoolYearLabel();
 					    	reports.waitForDisabledElement(driver, reports.getElement_RO7040SchoolYearList());
@@ -196,7 +196,7 @@ public class IMM_RO7040Action extends BaseAction{
 				    action = "Select Grade value";
 				    if(reports.verifyPresent_RO7040GradeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7040GradeLabel());
 				    	reports.click_RO7040GradeLabel();
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7040GradeList());
@@ -284,7 +284,7 @@ public class IMM_RO7040Action extends BaseAction{
 		        }
 			    
 			    ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,300)");
-			    //Thread.sleep(Properties.waitShort);
+			    Thread.sleep(Properties.waitShort);
 			    action = "Verify Disease drop down";
 			    if(reports.verifyPresent_RO7040DiseaseList()!= null) {
 				   test.pass(action + " - verified");

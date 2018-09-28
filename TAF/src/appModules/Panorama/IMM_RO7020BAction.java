@@ -150,6 +150,7 @@ public class IMM_RO7020BAction extends BaseAction{
 				    action = "Select School value";
 				    if(reports.verifyPresent_RO7020BSchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7020BSchoolLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7020BSchoolList());
@@ -180,6 +181,7 @@ public class IMM_RO7020BAction extends BaseAction{
 				    action = "Select Grade value";
 				    if(reports.verifyPresent_RO7020BGradeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7020BGradeLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7020BGradeList());
@@ -243,7 +245,7 @@ public class IMM_RO7020BAction extends BaseAction{
 				    action = "Select Disease value";
 				    if(reports.verifyPresent_RO7020BDiseaseList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7020BDiseaseLabel());
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7020BDiseaseLabel();
@@ -277,6 +279,7 @@ public class IMM_RO7020BAction extends BaseAction{
 					    action = "Select Antigen value";
 					    if(reports.verifyPresent_RO7020BAntigenList()!= null) {
 					    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+					    	Thread.sleep(Properties.waitShort);
 					    	reports.click_RO7020BAntigenLabel();
 					    	//Thread.sleep(Properties.waitShort);
 					    	reports.waitForDisabledElement(driver, reports.getElement_RO7020BAntigenList());
@@ -308,7 +311,7 @@ public class IMM_RO7020BAction extends BaseAction{
 						    action = "Select Clients Up to Date or Eligible value";
 						    if(reports.verifyPresent_RO7020BUptodateList()!= null) {
 						    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-						    	//Thread.sleep(Properties.waitShort);
+						    	Thread.sleep(Properties.waitShort);
 						    	reports.waitForDisabledElement(driver, reports.getElement_RO7020BUptodateLabel());
 						    	reports.click_RO7020BUptodateLabel();
 						    	reports.waitForDisabledElement(driver, reports.getElement_RO7020BUptodateList());
@@ -319,7 +322,9 @@ public class IMM_RO7020BAction extends BaseAction{
 						     test.fail(action + " - not present");
 					        } 
 						  }
-			    
+			  Thread.sleep(Properties.waitShort);
+			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+			  Thread.sleep(Properties.waitShort);   
 			  reports.click_ReportFiltersLabel();
 			  Thread.sleep(Properties.waitShort);
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";

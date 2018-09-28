@@ -146,6 +146,7 @@ public class IMM_RO7040BAction extends BaseAction{
 				    action = "Select School value";
 				    if(reports.verifyPresent_RO7040BSelectSchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	//reports.click_RO7030BSchoolLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.fill_RO7040BAvailableSchoolTextBox(school, 1000);
@@ -180,7 +181,7 @@ public class IMM_RO7040BAction extends BaseAction{
 					    action = "Select School Year value";
 					    if(reports.verifyPresent_RO7040BSchoolYearList()!= null) {
 					    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-					    	//Thread.sleep(Properties.waitShort);
+					    	Thread.sleep(Properties.waitShort);
 					    	reports.waitForDisabledElement(driver, reports.getElement_RO7040BSchoolYearLabel());
 					    	reports.click_RO7040BSchoolYearLabel();
 					    	//Thread.sleep(Properties.waitShort);
@@ -216,7 +217,7 @@ public class IMM_RO7040BAction extends BaseAction{
 				    action = "Select Grade value";
 				    if(reports.verifyPresent_RO7040BGradeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7040BGradeLabel());
 				    	reports.click_RO7040BGradeLabel();
 				    	//Thread.sleep(Properties.waitShort);
@@ -317,7 +318,7 @@ public class IMM_RO7040BAction extends BaseAction{
 				    action = "Select Disease value";
 				    if(reports.verifyPresent_RO7040BDiseaseList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,600)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7040BDiseaseLabel());
 				    	reports.click_RO7040BDiseaseLabel_Actions(driver);
 				    	//reports.click_RO7040BDiseaseLabel();

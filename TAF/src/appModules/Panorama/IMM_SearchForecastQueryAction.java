@@ -77,7 +77,7 @@ public class IMM_SearchForecastQueryAction extends BaseAction{
 			  action = "Enter Query ID";
 			  if(createForecastQuery.verifyPresent_QueryIDTextBox()!= null) {
 				  createForecastQuery.fill_QueryIDTextBox(IMM_CreateForecastQueryAction.forecastQueryId, 100);
-				  //createForecastQuery.fill_QueryIDTextBox("181301", 100);
+				  //createForecastQuery.fill_QueryIDTextBox("238821", 1000);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");

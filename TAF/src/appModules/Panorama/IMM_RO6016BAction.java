@@ -149,7 +149,7 @@ public class IMM_RO6016BAction extends BaseAction{
 				    	Thread.sleep(Properties.waitShort);
 				    	//reports.select_RO6016BSchoolList(school);
 				    	WebElement schoolList = reports.getElement_RO6016BSchoolList();
-				    	List<WebElement> options = schoolList.findElements(By.tagName("li"));
+				    	List<WebElement> options = schoolList.findElements(By.xpath("//following::li"));
 				    	for (WebElement option : options) 
 				    	{
 				    	if (option.getText().equalsIgnoreCase(school)) {
@@ -176,6 +176,7 @@ public class IMM_RO6016BAction extends BaseAction{
 				    action = "Select school year value";
 				    if(reports.verifyPresent_RO6016BSchoolYearList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO6016BSchoolYearLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO6016BSchoolYearList());
@@ -199,6 +200,7 @@ public class IMM_RO6016BAction extends BaseAction{
 				    action = "Select grade value";
 				    if(reports.verifyPresent_RO6016BGradeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO6016BGradeLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO6016BGradeList());
@@ -276,9 +278,10 @@ public class IMM_RO6016BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			  }
-			  //Thread.sleep(Properties.waitShort);
-			  
-			  //reports.click_ReportFiltersLabel();
+			  Thread.sleep(Properties.waitShort);
+			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+			  Thread.sleep(Properties.waitShort);  
+			  reports.click_ReportFiltersLabel();
 			  Thread.sleep(Properties.waitShort);  
 			  
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";

@@ -124,6 +124,7 @@ public class IMM_RO7030Action extends BaseAction{
 				    action = "Select School value";
 				    if(reports.verifyPresent_RO7030SchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7030SchoolLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7030SchoolList());
@@ -154,6 +155,7 @@ public class IMM_RO7030Action extends BaseAction{
 				    action = "Select Grade value";
 				    if(reports.verifyPresent_RO7030GradeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7030GradeLabel();
 				    	Thread.sleep(Properties.waitShort);
 				       	reports.select_RO7030GradeList(grade);
@@ -250,6 +252,7 @@ public class IMM_RO7030Action extends BaseAction{
 			    action = "Verify Select All Disease";
 			    if(reports.verifyPresent_RO7030SelectAllDiseaseButton()!= null) {
 			    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
+			    	Thread.sleep(Properties.waitShort);
 			    	reports.waitForDisabledElement(driver, reports.getElement_RO7030SelectAllDiseaseButton());
 			    	reports.click_RO7030SelectAllDiseaseButton();	
 			    	Thread.sleep(Properties.waitShort);
@@ -271,6 +274,7 @@ public class IMM_RO7030Action extends BaseAction{
 					    action = "Select Group by value";
 					    if(reports.verifyPresent_RO7030GroupbyList()!= null) {
 					    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
+					    	Thread.sleep(Properties.waitShort);
 					    	reports.click_GroupbyLabel();
 					    	//Thread.sleep(Properties.waitShort);
 					    	reports.waitForDisabledElement(driver, reports.getElement_RO7030GroupbyList());
@@ -294,6 +298,7 @@ public class IMM_RO7030Action extends BaseAction{
 						    action = "Select Not Compliant when forecast status is value";
 						    if(reports.verifyPresent_RO7030NotCompliantList()!= null) {
 						    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,500)");
+						    	Thread.sleep(Properties.waitShort);
 						    	reports.click_RO7030NotCompliantLabel();
 						    	//Thread.sleep(Properties.waitShort);
 						    	reports.waitForDisabledElement(driver, reports.getElement_RO7030NotCompliantList());

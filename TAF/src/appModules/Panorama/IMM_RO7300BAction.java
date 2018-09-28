@@ -159,7 +159,7 @@ public class IMM_RO7300BAction extends BaseAction{
 				    action = "Select Grade value";
 				    if(reports.verifyPresent_RO7300BHCNList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BHCNLabel());
 				    	reports.click_RO7300BHCNLabel();
 				    	//Thread.sleep(Properties.waitShort);
@@ -192,7 +192,7 @@ public class IMM_RO7300BAction extends BaseAction{
 				    action = "Select Client ID/OIID value";
 				    if(reports.verifyPresent_RO7300BClientIDOIIDList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BClientIDOIIDLabel());
 
 				    	reports.click_RO7300BClientIDOIIDLabel();
@@ -226,7 +226,7 @@ public class IMM_RO7300BAction extends BaseAction{
 				    action = "Select Grade and Class value";
 				    if(reports.verifyPresent_RO7300BGradeClassList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BGradeClassLabel());
 
 				    	reports.click_RO7300BGradeClassLabel();
@@ -261,7 +261,7 @@ public class IMM_RO7300BAction extends BaseAction{
 				    action = "Select phone number value";
 				    if(reports.verifyPresent_RO7300BPhoneList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BPhoneLabel());
 				    	reports.click_RO7300BPhoneLabel();
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BPhoneList());
@@ -295,7 +295,7 @@ public class IMM_RO7300BAction extends BaseAction{
 				    action = "Select address value";
 				    if(reports.verifyPresent_RO7300BAddressList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BAddressLabel());
 				    	reports.click_RO7300BAddressLabel();
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BAddressList());
@@ -328,7 +328,7 @@ public class IMM_RO7300BAction extends BaseAction{
 				    action = "Select Parent/Guardian info value";
 				    if(reports.verifyPresent_RO7300BParentInfoList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BParentInfoLabel());
 				    	reports.click_RO7300BParentInfoLabel();
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BParentInfoList());
@@ -362,7 +362,7 @@ public class IMM_RO7300BAction extends BaseAction{
 				    action = "Select  Disease(s) / Agent(s) value";
 				    if(reports.verifyPresent_RO7300BDiseaseList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BDiseaseLabel());
 				    	reports.click_RO7300BDiseaseLabel();
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BDiseaseList());
@@ -382,7 +382,7 @@ public class IMM_RO7300BAction extends BaseAction{
 			        } 
 				  }
 			    
-			    //Thread.sleep(Properties.waitLong);
+			    Thread.sleep(Properties.waitShort);
 			    action = "Verify Include  Imms History and Meningococcal flag for ISPA drop down";
 			    if(reports.verifyPresent_RO7300BHistoryList()!= null) {
 				   test.pass(action + " - verified");
@@ -395,7 +395,7 @@ public class IMM_RO7300BAction extends BaseAction{
 				    action = "Select  Imms History and Meningococcal flag for ISPA value";
 				    if(reports.verifyPresent_RO7300BHistoryList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,100)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BHistoryLabel());
 				    	reports.click_RO7300BHistoryLabel();
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7300BHistoryList());

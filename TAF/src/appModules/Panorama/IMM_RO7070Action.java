@@ -183,6 +183,7 @@ public class IMM_RO7070Action extends BaseAction{
 				    action = "Select HCN Or OIID";
 				    if(reports.verifyPresent_RO7070HCNOrOIIDList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7070HCNOrOIIDLabel());
 				    	reports.click_RO7070HCNOrOIIDLabel();
 				    	//Thread.sleep(Properties.waitShort);
@@ -215,6 +216,7 @@ public class IMM_RO7070Action extends BaseAction{
 				    action = "Select include contra Yes or No";
 				    if(reports.verifyPresent_RO7070IncludeContraList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7070IncludeContraLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7070IncludeContraList());
@@ -259,11 +261,11 @@ public class IMM_RO7070Action extends BaseAction{
 			  action = "Verify RO7070 generated successfully";
 			  if(res != null)
 			  {
-				   if(res.contains("XXSupportPHU1"))
+				   if(res.contains("Mumps"))
 				      {
 				       test.pass(action + " - verified");
 				      } else {
-					          test.fail(action + " XXSupportPHU1 - is not in report text");  
+					          test.fail(action + " Mumps - is not in report text");  
 				             }
 			  }
 			  else {

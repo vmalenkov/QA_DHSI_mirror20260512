@@ -124,6 +124,7 @@ public class IMM_RO7130Action extends BaseAction{
 				    action = "Select School value";
 				    if(reports.verifyPresent_RO7130SchoolList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.click_RO7130SchoolLabel();
 				    	//Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7130SchoolLabel());
@@ -154,7 +155,7 @@ public class IMM_RO7130Action extends BaseAction{
 				    action = "Select Grade value";
 				    if(reports.verifyPresent_RO7130GradeList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7130GradeLabel());
 				    	reports.click_RO7130GradeLabel();
 				    	//Thread.sleep(Properties.waitShort);
@@ -246,7 +247,7 @@ public class IMM_RO7130Action extends BaseAction{
 					    action = "Select HCN value";
 					    if(reports.verifyPresent_RO7130HCNList()!= null) {
 					    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
-					    	//Thread.sleep(Properties.waitShort);
+					    	Thread.sleep(Properties.waitShort);
 					    	reports.waitForDisabledElement(driver, reports.getElement_RO7130HCNLabel());
 					    	reports.click_RO7130HCNLabel();
 					    	//Thread.sleep(Properties.waitShort);

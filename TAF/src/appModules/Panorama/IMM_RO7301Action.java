@@ -160,7 +160,7 @@ public class IMM_RO7301Action extends BaseAction{
 				    action = "Select Include Agents And Diseases value";
 				    if(reports.verifyPresent_RO7301DiseaseList()!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(Properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7301DiseaseLabel());
 				    	reports.click_RO7301DiseaseLabel();
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7301DiseaseList());
