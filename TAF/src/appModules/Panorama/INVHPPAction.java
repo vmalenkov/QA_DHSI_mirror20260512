@@ -50,64 +50,67 @@ public class INVHPPAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_HPPSearchPg.class);
-
-			action = "INV_HPPSearchPg [PageTitleLabel]";
-			if (INV_HPPSearchPg.verifyPresent_PageTitleLabel() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_HPPSearchPg [HPTypeDropDown]";
-			if (INV_HPPSearchPg.verifyPresent_HPTypeDropDown() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_HPPSearchPg [HPDescriptionTextBox]";
-			if (INV_HPPSearchPg.verifyPresent_HPDescriptionTextBox() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_HPPSearchPg [OverrideHPSecurityCheckBox]";
-			if (INV_HPPSearchPg.verifyPresent_OverrideHPSecurityCheckBox() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_HPPSearchPg [SearchButton]";
-			if (INV_HPPSearchPg.verifyPresent_SearchButton() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_HPPSearchPg [ClearButton]";
-			if (INV_HPPSearchPg.verifyPresent_ClearButton() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_HPPSearchPg [SelectAllButton]";
-			if (INV_HPPSearchPg.verifyPresent_SelectAllButton() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_HPPSearchPg [ChangeParamForMultHPsButton]";
-			if (INV_HPPSearchPg.verifyPresent_ChangeParamForMultHPsButton() != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
+			//pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_HPPSearchPg.class);
+			 pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg=(pageObjects.Panorama.INV_HPPSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPPSearchPg.PAGE, driver);
+			 
+			 action = "INV_HPPSearchPg [Validate Page]";
+			 INV_HPPSearchPg.ValidatePage(driver, test);
+//			action = "INV_HPPSearchPg [PageTitleLabel]";
+//			if (INV_HPPSearchPg.verifyPresent_PageTitleLabel() != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+//
+//			action = "INV_HPPSearchPg [HPTypeDropDown]";
+//			if (INV_HPPSearchPg.verifyPresent_HPTypeDropDown() != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+//
+//			action = "INV_HPPSearchPg [HPDescriptionTextBox]";
+//			if (INV_HPPSearchPg.verifyPresent_HPDescriptionTextBox() != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+//
+//			action = "INV_HPPSearchPg [OverrideHPSecurityCheckBox]";
+//			if (INV_HPPSearchPg.verifyPresent_OverrideHPSecurityCheckBox() != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+//
+//			action = "INV_HPPSearchPg [SearchButton]";
+//			if (INV_HPPSearchPg.verifyPresent_SearchButton() != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+//
+//			action = "INV_HPPSearchPg [ClearButton]";
+//			if (INV_HPPSearchPg.verifyPresent_ClearButton() != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+//
+//			action = "INV_HPPSearchPg [SelectAllButton]";
+//			if (INV_HPPSearchPg.verifyPresent_SelectAllButton() != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+//
+//			action = "INV_HPPSearchPg [ChangeParamForMultHPsButton]";
+//			if (INV_HPPSearchPg.verifyPresent_ChangeParamForMultHPsButton() != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
 
 		} catch (Exception e) {
 			test.fail(action + " - failed");
@@ -125,8 +128,9 @@ public class INVHPPAction extends BaseAction {
 			SearchHoldingPoint(driver, test, HPType, HPDesc, false);
 
 			if (test.getStatus() == Status.PASS) {
-				pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
-						pageObjects.Panorama.INV_HPPSearchPg.class);
+				//pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
+				//		pageObjects.Panorama.INV_HPPSearchPg.class);
+				 pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg=(pageObjects.Panorama.INV_HPPSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPPSearchPg.PAGE, driver);
 
 				action = "HPP Search [AddHP Button]";
 				List<WebElement> rows = INV_HPPSearchPg.verifyPresent_SearchResultsTableBodyWebElement()
@@ -169,9 +173,10 @@ public class INVHPPAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_HPPSearchPg.class);
-			
+			//pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_HPPSearchPg.class);
+			 pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg=(pageObjects.Panorama.INV_HPPSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPPSearchPg.PAGE, driver);
+			 
 			if (OverrideHPSecurity) {
 				action = "HPP Search [OverrideHPSecurity CheckBox]";
 				INV_HPPSearchPg.select_OverrideHPSecurityCheckBox();
@@ -201,6 +206,10 @@ public class INVHPPAction extends BaseAction {
 				INV_HPPSearchPg.click_HPDescriptionWebElement();
 				test.pass(action + " - filled");
 			}
+			
+			//TODO: Select HP Status
+			action = "HPP Search [HPStatus List]";
+			INV_HPPSearchPg.select_HPStatusDropDown("Active");
 
 			action = "HPP Search [Search Button]";
 			INV_HPPSearchPg.click_SearchButton();
@@ -218,8 +227,9 @@ public class INVHPPAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_HPPSearchPg.class);
+			//pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_HPPSearchPg.class);
+			 pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg=(pageObjects.Panorama.INV_HPPSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPPSearchPg.PAGE, driver);
 
 			action = "HPP Search [Results First Row CheckBox]";
 			INV_HPPSearchPg.select_FirstRowSelectCheckBox();
@@ -236,8 +246,9 @@ public class INVHPPAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_HPPSearchPg.class);
+			//pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_HPPSearchPg.class);
+			 pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg=(pageObjects.Panorama.INV_HPPSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPPSearchPg.PAGE, driver);
 
 			action = "HPP Search [Select All Button]";
 			INV_HPPSearchPg.click_SelectAllButton();
@@ -254,8 +265,9 @@ public class INVHPPAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_HPPSearchPg.class);
+			//pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_HPPSearchPg.class);
+			 pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg=(pageObjects.Panorama.INV_HPPSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPPSearchPg.PAGE, driver);
 
 			action = "HPP Search [Update Button]";
 			INV_HPPSearchPg.waitForDisabledElement(driver, INV_HPPSearchPg.getElement_UpdateButton());
