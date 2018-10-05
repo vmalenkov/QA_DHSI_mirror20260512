@@ -279,6 +279,27 @@ public class INVHPPAction extends BaseAction {
 		}
 
 	}
+	
+	public static void NavigateChangeParamForMultHPs(WebDriver driver, ExtentTest test) throws Exception {
+
+		String action = "";
+		boolean isPass = true;
+		try {
+			//pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_HPPSearchPg.class);
+			 pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg=(pageObjects.Panorama.INV_HPPSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPPSearchPg.PAGE, driver);
+
+			action = "HPP Search [ChangeParamForMultHPs Button]";
+			
+			INV_HPPSearchPg.waitForDisabledElement(driver, INV_HPPSearchPg.getElement_ChangeParamForMultHPsButton());
+			INV_HPPSearchPg.click_ChangeParamForMultHPsButton();
+			test.pass(action + " - clicked");
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+
+	}
 
 	public static void ValidateINV_HPPPage(WebDriver driver, ExtentTest test) throws Exception {
 		String action = "";
@@ -440,25 +461,7 @@ public class INVHPPAction extends BaseAction {
 		}
 	}
 
-	public static void NavigateChangeParamForMultHPs(WebDriver driver, ExtentTest test) throws Exception {
-
-		String action = "";
-		boolean isPass = true;
-		try {
-			pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_HPPSearchPg.class);
-
-			action = "HPP Search [ChangeParamForMultHPs Button]";
-			
-			INV_HPPSearchPg.waitForDisabledElement(driver, INV_HPPSearchPg.getElement_ChangeParamForMultHPsButton());
-			INV_HPPSearchPg.click_ChangeParamForMultHPsButton();
-			test.pass(action + " - clicked");
-		} catch (Exception e) {
-			test.fail(action + " - failed");
-			throw e;
-		}
-
-	}
+	
 	
 	public static void NavigateChangeParamForMultHPsSelectAll(WebDriver driver, ExtentTest test) throws Exception {
 
