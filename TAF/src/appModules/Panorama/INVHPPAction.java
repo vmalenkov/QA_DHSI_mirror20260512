@@ -142,13 +142,16 @@ public class INVHPPAction extends BaseAction {
 				}
 				
 				if (rows.size() == 1) {
+					INV_HPPSearchPg.waitForDisabledElement(driver, INV_HPPSearchPg.getElement_SelectAllButton());
 					INV_HPPSearchPg.click_SelectAllButton();
 				} else if (rows.size() > 1) {
+					INV_HPPSearchPg.waitForDisabledElement(driver, INV_HPPSearchPg.getElement_FirstRowSelectCheckBox());
 					INV_HPPSearchPg.select_FirstRowSelectCheckBox();
 				} else {
 					throw new Exception(action + "HP [" + HPType + "; " + HPDesc + "] - not found");
 				}
-
+				
+				INV_HPPSearchPg.waitForDisabledElement(driver, INV_HPPSearchPg.getElement_AddHPButton());
 				INV_HPPSearchPg.click_AddHPButton();
 				test.pass(action + " - clicked");
 			}

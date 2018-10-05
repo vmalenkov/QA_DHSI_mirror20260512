@@ -428,6 +428,7 @@ public class INVViewInventoryAction extends BaseAction {
 					pageObjects.Panorama.INV_HPInventorySrchPg.class);
 
 			action = "Search Holding Point Inventory [Show HPL Details  Button]";
+			INV_HPInventorySrchPg.waitForDisabledElement(driver, INV_HPInventorySrchPg.getElement_ShowHPLDetailsButton());
 			INV_HPInventorySrchPg.click_ShowHPLDetailsButton();
 			test.pass(action + " - clicked");
 		} catch (Exception e) {
