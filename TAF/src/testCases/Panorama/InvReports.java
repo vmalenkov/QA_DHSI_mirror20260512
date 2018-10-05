@@ -762,7 +762,7 @@ public class InvReports extends BaseTestCase {
 				
 				action = "RO0160 [Select All Requisition IDs]";
 				appModules.Panorama.INV_RO0160Action.SelectAll_AvailableReqID(driver, test);
-				
+				Thread.sleep(Properties.waitImplicit);
 				//Thread.sleep(Properties.waitLong);
 				action = "RO0160 [Enter Number of Labels]";
 				appModules.Panorama.INV_RO0160Action.Enter_NumberOfLabels(driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
@@ -771,7 +771,7 @@ public class InvReports extends BaseTestCase {
 				
 				
 				if (test.getStatus() == Status.PASS) {
-					Thread.sleep(Properties.waitShort);
+					Thread.sleep(Properties.waitImplicit);
 					action = "RO0160 [Generate Report Now and Verify]";
 					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel

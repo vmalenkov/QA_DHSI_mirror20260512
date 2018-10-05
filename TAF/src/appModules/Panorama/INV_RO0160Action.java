@@ -239,6 +239,8 @@ public class INV_RO0160Action extends INV_ROBaseAction{
 				
 				INV_ReportFilterPg.getElement_RO0160NumberOfLabelsTextBox().sendKeys(Keys.TAB);
 				
+				INV_ReportFilterPg.getElement_RO0160AvailableReqIDList().click();
+								
 				if (INV_ReportFilterPg.verifyAttribute_RO0160NumberOfLabelsTextBox("value", inputdata)) {
 					test.pass(action + " - filled [" + inputdata + "]");
 				}else {
