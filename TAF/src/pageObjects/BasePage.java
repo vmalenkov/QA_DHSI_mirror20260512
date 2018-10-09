@@ -282,6 +282,19 @@ public class BasePage {
 				default:
 					throw new RuntimeException("Waiting for disabled element type: " + "[" + elem.getTagName() + "] is not implemented");
 			}
+			
+			if (driver.findElement(By.xpath(".//*[@id='blockUI']"))
+					.getAttribute("style").contains("display: block")) {
+				
+				Wait<WebDriver> wait2 = new FluentWait<WebDriver>(driver)
+						.withTimeout(Properties.waitLong, TimeUnit.SECONDS)
+						.pollingEvery(500, TimeUnit.MILLISECONDS)
+						.ignoring(StaleElementReferenceException.class)
+						.ignoring(org.openqa.selenium.StaleElementReferenceException.class);
+				
+				wait2.until(ExpectedConditions.attributeContains(By.xpath(".//*[@id='blockUI']"), "style", "display: none"));
+			}
+			
 		} catch (Exception e) {
 			System.out.println("\nExplicit Wait has timed out while waiting for element with XPATH: [" + elemXPATHLocator + "]\n");
 		}
