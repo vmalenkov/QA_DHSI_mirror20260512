@@ -751,6 +751,8 @@ public class BaseAction {
 				connection.addRequestProperty("Authorization", "Basic " + encoding);
 				connection.addRequestProperty("Cookie", cookieString);
 				connection.setRequestMethod(requestMethod);
+				connection.setConnectTimeout(Properties.waitImplicit*300);
+				connection.setReadTimeout(Properties.waitImplicit*300);
 				// For POST only - START
 				connection.setDoOutput(true);
 				OutputStream os = connection.getOutputStream();

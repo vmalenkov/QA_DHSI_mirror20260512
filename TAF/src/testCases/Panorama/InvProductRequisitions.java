@@ -432,9 +432,9 @@ public class InvProductRequisitions extends BaseTestCase {
 								}
 							}
 							// Thread.sleep(Properties.waitLong);
-							action = "Pick / Ship Requisition  [Cancel Pick Requisition]";
-							appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePackRequisitionCancell(driver,
-									test);
+							//action = "Pick / Ship Requisition  [Cancel Pick Requisition]";
+							//appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePackRequisitionCancell(driver,
+							//		test);
 
 						}
 					}
