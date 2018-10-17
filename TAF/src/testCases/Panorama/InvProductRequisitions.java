@@ -354,7 +354,7 @@ public class InvProductRequisitions extends BaseTestCase {
 							System.out.println("labelRepID: " + labelRepID);
 
 							MY_PATTERN = Pattern
-									.compile("(?<=option selected=\"selected\" value=\")\\d+(?=\" title=\"RO0150)");
+									.compile("(?<=option selected=\"selected\" value=\")\\d+(?=\" title=\"RO0150B)");
 							m = MY_PATTERN.matcher(driver.getPageSource());
 							String reportRepID = null;
 							if (m.find()) {

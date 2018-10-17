@@ -516,7 +516,7 @@ public class Inventory extends BaseTestCase {
 				action = "Order Set Search [Select Order Set]";
 				appModules.Panorama.INVOrderSetAction.SelectResultsFistRow(driver, test);
 
-				// Thread.sleep(Properties.waitLong);
+				Thread.sleep(Properties.waitLong);
 
 				if (test.getStatus() == Status.PASS) {
 					action = "Order Set Search [Update Order Set]";
