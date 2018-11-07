@@ -731,6 +731,7 @@ public class BaseAction {
 		String charset = "UTF-8";
 		String paramsString = "";
 		//paramsString = postParam;
+		int timeout = Properties.waitImplicit*6;
 
 		System.out.println("paramnames: " + postParam);
 
@@ -751,8 +752,8 @@ public class BaseAction {
 				connection.addRequestProperty("Authorization", "Basic " + encoding);
 				connection.addRequestProperty("Cookie", cookieString);
 				connection.setRequestMethod(requestMethod);
-				connection.setConnectTimeout(Properties.waitImplicit*30);
-				connection.setReadTimeout(Properties.waitImplicit*30);
+				connection.setConnectTimeout(timeout);
+				connection.setReadTimeout(timeout);
 				// For POST only - START
 				connection.setDoOutput(true);
 				OutputStream os = connection.getOutputStream();
@@ -849,8 +850,10 @@ public class BaseAction {
 				throw new Exception("Report Format is not implemented [" + reportFormat + "]");
 			}
 			return report;
-		} catch (Exception ex) {
-			throw ex;
+		} catch(java.net.SocketTimeoutException toex) {
+			throw new java.net.SocketTimeoutException(toex.getMessage() + "[" + timeout + "ms]");
+		} catch (Exception ex) {			
+			throw ex; 
 		} finally {
 			if (inputStream != null)
 				inputStream.close();
