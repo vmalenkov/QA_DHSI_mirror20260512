@@ -731,7 +731,7 @@ public class BaseAction {
 		String charset = "UTF-8";
 		String paramsString = "";
 		//paramsString = postParam;
-		int timeout = Properties.waitImplicit*6;
+		int timeout = Properties.waitImplicit*18;
 
 		System.out.println("paramnames: " + postParam);
 
