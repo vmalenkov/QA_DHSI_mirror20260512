@@ -1,19 +1,28 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
+import utility.ObjectRepository;
+
 public class IMM_QuickEntryPage extends  pageObjects.BasePage {
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:dataTable:clientQuickEntryButtonId:commandButtonId']")
+public static final String PAGE = "Panorama.IMM_QuickEntryPage";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_imm.json";
+
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "QuickEntryButton")
 private WebElement QuickEntryButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='layout-toolbar-title']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "QuickEntryLabel")
 private WebElement QuickEntryLabel;
 private String defaultvalue_QuickEntryLabel = "Client Quick Entry";
 public String defaultvalue_QuickEntryLabel (){
@@ -21,85 +30,85 @@ return defaultvalue_QuickEntryLabel;
 }
 
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:personalInfo_Name:lastName1:inputText']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LastNameTextBox")
 private WebElement LastNameTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:personalInfo_Name:firstName1:inputText']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FirstNameTextBox")
 private WebElement FirstNameTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:birthDateAge1:birthDate:dateInput_input']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DOBTextBox")
 private WebElement DOBTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:personalInfo_Gender:iTermSelectOneMenu_label']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "GenderDropDown")
 private WebElement GenderDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:phoneNumber1:phoneNumberId:inputMask']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PhoneTextBox")
 private WebElement PhoneTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:phoneNumber1:usageId:iTermSelectOneMenu_label']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PhoneUsageDropDown")
 private WebElement PhoneUsageDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:Address:addressTypeId:iTermSelectOneMenu_label']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddressTypeDropDown")
 private WebElement AddressTypeDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:Address:addressTypeId:iTermSelectOneMenu']/div[3]/span")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddressTypeButton")
 private WebElement AddressTypeButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:Address:addressTypeId:iTermSelectOneMenu_1']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HomeLabel")
 private WebElement HomeLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:Address:streetNumberId:inputText']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "StreetNoTextBox")
 private WebElement StreetNoTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:Address:streetNameId:inputText']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "StreetNameTextBox")
 private WebElement StreetNameTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:Address:streetTypeId:iTermSelectOneMenu_label']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "StreetTypeDropDown")
 private WebElement StreetTypeDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:Address:streetTypeId:iTermSelectOneMenu']/div[3]/span")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "StreetTypeButton")
 private WebElement StreetTypeButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:Address:streetTypeId:iTermSelectOneMenu_6']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AvenueLabel")
 private WebElement AvenueLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:Address:regionId:provinceId:iTermSelectOneMenu']/div[3]/span")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProvinceButton")
 private WebElement ProvinceButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:Address:regionId:provinceId:iTermSelectOneMenu_9']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProvinceLabel")
 private WebElement ProvinceLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:Address:regionId:cityId:autoComplete_input']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CityTextBox")
 private WebElement CityTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:Address:postalCodeId:inputMask']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PostalCodeTextBox")
 private WebElement PostalCodeTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:schoolOrgFinder:orgNameAutoComplete:autoComplete_input']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SchoolTextBox")
 private WebElement SchoolTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:studentsOnly_SchoolYear:selectOneMenu_label']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SchoolYearDropDown")
 private WebElement SchoolYearDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:studentsOnly_Grade:iTermSelectOneMenu_label']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "GradeDropDown")
 private WebElement GradeDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='actionMenuSave:commandButtonId']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SaveButton")
 private WebElement SaveButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='infoMessage_container']/div/div/div[2]/span")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientSavedLabel")
 private WebElement ClientSavedLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:Address:regionId:cityId:autoComplete_panel']/ul/li/span")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CityLabel")
 private WebElement CityLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@title='Help']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HelpButton")
 private WebElement HelpButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='j_id_3_5hi:j_id_3_5hm']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ContactUsLink")
 private WebElement ContactUsLink;
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:confirmCreateUpdate']/div[1]")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConfirmDuplicateLabel")
 private WebElement ConfirmDuplicateLabel;
 private String defaultvalue_ConfirmDuplicateLabel = "Confirm Create/Update Client";
 public String defaultvalue_ConfirmDuplicateLabel (){
@@ -107,10 +116,10 @@ return defaultvalue_ConfirmDuplicateLabel;
 }
 
 
-@FindBy(how=How.XPATH, using=".//*[@id='clientQuickEntryForm:doConfirmButton']")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConfirmDuplicateButton")
 private WebElement ConfirmDuplicateButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='uiContextHeaderCCId:uiContextHeaderList:0:uiContextHeaderPanelheaderGridId:1:j_id_3_2pr']/div[2]")
+@SearchWith (inPage = IMM_QuickEntryPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientSetInContextLabel")
 private WebElement ClientSetInContextLabel;
 
 public void click_QuickEntryButton(){
@@ -139,10 +148,33 @@ return false;
 }
 
 public WebElement verifyPresent_QuickEntryButton(){
-try{
+if (getElement_QuickEntryButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "QuickEntryButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_QuickEntryButton()==null) return null;
+}
 QuickEntryButton.isDisplayed();
 return QuickEntryButton;
+}
+
+public WebElement verifyEnabled_QuickEntryButton() throws Exception {
+try{
+QuickEntryButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!QuickEntryButton.isEnabled()) {
+throw new Exception("QuickEntryButton is not Enabled");
+}
+return QuickEntryButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_QuickEntryButton(){
+try{
+return waitForObject(this.PAGE, "QuickEntryButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -189,10 +221,33 @@ return false;
 }
 
 public WebElement verifyPresent_QuickEntryLabel(){
-try{
+if (getElement_QuickEntryLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "QuickEntryLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_QuickEntryLabel()==null) return null;
+}
 QuickEntryLabel.isDisplayed();
 return QuickEntryLabel;
+}
+
+public WebElement verifyEnabled_QuickEntryLabel() throws Exception {
+try{
+QuickEntryLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!QuickEntryLabel.isEnabled()) {
+throw new Exception("QuickEntryLabel is not Enabled");
+}
+return QuickEntryLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_QuickEntryLabel(){
+try{
+return waitForObject(this.PAGE, "QuickEntryLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -247,10 +302,33 @@ return false;
 }
 
 public WebElement verifyPresent_LastNameTextBox(){
-try{
+if (getElement_LastNameTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "LastNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_LastNameTextBox()==null) return null;
+}
 LastNameTextBox.isDisplayed();
 return LastNameTextBox;
+}
+
+public WebElement verifyEnabled_LastNameTextBox() throws Exception {
+try{
+LastNameTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!LastNameTextBox.isEnabled()) {
+throw new Exception("LastNameTextBox is not Enabled");
+}
+return LastNameTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_LastNameTextBox(){
+try{
+return waitForObject(this.PAGE, "LastNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -305,10 +383,33 @@ return false;
 }
 
 public WebElement verifyPresent_FirstNameTextBox(){
-try{
+if (getElement_FirstNameTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "FirstNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_FirstNameTextBox()==null) return null;
+}
 FirstNameTextBox.isDisplayed();
 return FirstNameTextBox;
+}
+
+public WebElement verifyEnabled_FirstNameTextBox() throws Exception {
+try{
+FirstNameTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!FirstNameTextBox.isEnabled()) {
+throw new Exception("FirstNameTextBox is not Enabled");
+}
+return FirstNameTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_FirstNameTextBox(){
+try{
+return waitForObject(this.PAGE, "FirstNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -363,10 +464,33 @@ return false;
 }
 
 public WebElement verifyPresent_DOBTextBox(){
-try{
+if (getElement_DOBTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "DOBTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_DOBTextBox()==null) return null;
+}
 DOBTextBox.isDisplayed();
 return DOBTextBox;
+}
+
+public WebElement verifyEnabled_DOBTextBox() throws Exception {
+try{
+DOBTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!DOBTextBox.isEnabled()) {
+throw new Exception("DOBTextBox is not Enabled");
+}
+return DOBTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_DOBTextBox(){
+try{
+return waitForObject(this.PAGE, "DOBTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -387,10 +511,33 @@ return false;
 }
 
 public WebElement verifyPresent_GenderDropDown(){
-try{
+if (getElement_GenderDropDown() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "GenderDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_GenderDropDown()==null) return null;
+}
 GenderDropDown.isDisplayed();
 return GenderDropDown;
+}
+
+public WebElement verifyEnabled_GenderDropDown() throws Exception {
+try{
+GenderDropDown.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!GenderDropDown.isEnabled()) {
+throw new Exception("GenderDropDown is not Enabled");
+}
+return GenderDropDown;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_GenderDropDown(){
+try{
+return waitForObject(this.PAGE, "GenderDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -457,10 +604,33 @@ return false;
 }
 
 public WebElement verifyPresent_PhoneTextBox(){
-try{
+if (getElement_PhoneTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "PhoneTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_PhoneTextBox()==null) return null;
+}
 PhoneTextBox.isDisplayed();
 return PhoneTextBox;
+}
+
+public WebElement verifyEnabled_PhoneTextBox() throws Exception {
+try{
+PhoneTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!PhoneTextBox.isEnabled()) {
+throw new Exception("PhoneTextBox is not Enabled");
+}
+return PhoneTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PhoneTextBox(){
+try{
+return waitForObject(this.PAGE, "PhoneTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -481,10 +651,33 @@ return false;
 }
 
 public WebElement verifyPresent_PhoneUsageDropDown(){
-try{
+if (getElement_PhoneUsageDropDown() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "PhoneUsageDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_PhoneUsageDropDown()==null) return null;
+}
 PhoneUsageDropDown.isDisplayed();
 return PhoneUsageDropDown;
+}
+
+public WebElement verifyEnabled_PhoneUsageDropDown() throws Exception {
+try{
+PhoneUsageDropDown.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!PhoneUsageDropDown.isEnabled()) {
+throw new Exception("PhoneUsageDropDown is not Enabled");
+}
+return PhoneUsageDropDown;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PhoneUsageDropDown(){
+try{
+return waitForObject(this.PAGE, "PhoneUsageDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -517,10 +710,33 @@ return false;
 }
 
 public WebElement verifyPresent_AddressTypeDropDown(){
-try{
+if (getElement_AddressTypeDropDown() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "AddressTypeDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_AddressTypeDropDown()==null) return null;
+}
 AddressTypeDropDown.isDisplayed();
 return AddressTypeDropDown;
+}
+
+public WebElement verifyEnabled_AddressTypeDropDown() throws Exception {
+try{
+AddressTypeDropDown.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!AddressTypeDropDown.isEnabled()) {
+throw new Exception("AddressTypeDropDown is not Enabled");
+}
+return AddressTypeDropDown;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddressTypeDropDown(){
+try{
+return waitForObject(this.PAGE, "AddressTypeDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -570,10 +786,33 @@ return false;
 }
 
 public WebElement verifyPresent_AddressTypeButton(){
-try{
+if (getElement_AddressTypeButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "AddressTypeButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_AddressTypeButton()==null) return null;
+}
 AddressTypeButton.isDisplayed();
 return AddressTypeButton;
+}
+
+public WebElement verifyEnabled_AddressTypeButton() throws Exception {
+try{
+AddressTypeButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!AddressTypeButton.isEnabled()) {
+throw new Exception("AddressTypeButton is not Enabled");
+}
+return AddressTypeButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddressTypeButton(){
+try{
+return waitForObject(this.PAGE, "AddressTypeButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -620,10 +859,33 @@ return false;
 }
 
 public WebElement verifyPresent_HomeLabel(){
-try{
+if (getElement_HomeLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "HomeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_HomeLabel()==null) return null;
+}
 HomeLabel.isDisplayed();
 return HomeLabel;
+}
+
+public WebElement verifyEnabled_HomeLabel() throws Exception {
+try{
+HomeLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!HomeLabel.isEnabled()) {
+throw new Exception("HomeLabel is not Enabled");
+}
+return HomeLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HomeLabel(){
+try{
+return waitForObject(this.PAGE, "HomeLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -678,10 +940,33 @@ return false;
 }
 
 public WebElement verifyPresent_StreetNoTextBox(){
-try{
+if (getElement_StreetNoTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "StreetNoTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_StreetNoTextBox()==null) return null;
+}
 StreetNoTextBox.isDisplayed();
 return StreetNoTextBox;
+}
+
+public WebElement verifyEnabled_StreetNoTextBox() throws Exception {
+try{
+StreetNoTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!StreetNoTextBox.isEnabled()) {
+throw new Exception("StreetNoTextBox is not Enabled");
+}
+return StreetNoTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_StreetNoTextBox(){
+try{
+return waitForObject(this.PAGE, "StreetNoTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -736,10 +1021,33 @@ return false;
 }
 
 public WebElement verifyPresent_StreetNameTextBox(){
-try{
+if (getElement_StreetNameTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "StreetNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_StreetNameTextBox()==null) return null;
+}
 StreetNameTextBox.isDisplayed();
 return StreetNameTextBox;
+}
+
+public WebElement verifyEnabled_StreetNameTextBox() throws Exception {
+try{
+StreetNameTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!StreetNameTextBox.isEnabled()) {
+throw new Exception("StreetNameTextBox is not Enabled");
+}
+return StreetNameTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_StreetNameTextBox(){
+try{
+return waitForObject(this.PAGE, "StreetNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -760,10 +1068,33 @@ return false;
 }
 
 public WebElement verifyPresent_StreetTypeDropDown(){
-try{
+if (getElement_StreetTypeDropDown() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "StreetTypeDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_StreetTypeDropDown()==null) return null;
+}
 StreetTypeDropDown.isDisplayed();
 return StreetTypeDropDown;
+}
+
+public WebElement verifyEnabled_StreetTypeDropDown() throws Exception {
+try{
+StreetTypeDropDown.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!StreetTypeDropDown.isEnabled()) {
+throw new Exception("StreetTypeDropDown is not Enabled");
+}
+return StreetTypeDropDown;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_StreetTypeDropDown(){
+try{
+return waitForObject(this.PAGE, "StreetTypeDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -813,10 +1144,33 @@ return false;
 }
 
 public WebElement verifyPresent_StreetTypeButton(){
-try{
+if (getElement_StreetTypeButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "StreetTypeButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_StreetTypeButton()==null) return null;
+}
 StreetTypeButton.isDisplayed();
 return StreetTypeButton;
+}
+
+public WebElement verifyEnabled_StreetTypeButton() throws Exception {
+try{
+StreetTypeButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!StreetTypeButton.isEnabled()) {
+throw new Exception("StreetTypeButton is not Enabled");
+}
+return StreetTypeButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_StreetTypeButton(){
+try{
+return waitForObject(this.PAGE, "StreetTypeButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -863,10 +1217,33 @@ return false;
 }
 
 public WebElement verifyPresent_AvenueLabel(){
-try{
+if (getElement_AvenueLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "AvenueLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_AvenueLabel()==null) return null;
+}
 AvenueLabel.isDisplayed();
 return AvenueLabel;
+}
+
+public WebElement verifyEnabled_AvenueLabel() throws Exception {
+try{
+AvenueLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!AvenueLabel.isEnabled()) {
+throw new Exception("AvenueLabel is not Enabled");
+}
+return AvenueLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AvenueLabel(){
+try{
+return waitForObject(this.PAGE, "AvenueLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -904,10 +1281,33 @@ return false;
 }
 
 public WebElement verifyPresent_ProvinceButton(){
-try{
+if (getElement_ProvinceButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ProvinceButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ProvinceButton()==null) return null;
+}
 ProvinceButton.isDisplayed();
 return ProvinceButton;
+}
+
+public WebElement verifyEnabled_ProvinceButton() throws Exception {
+try{
+ProvinceButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ProvinceButton.isEnabled()) {
+throw new Exception("ProvinceButton is not Enabled");
+}
+return ProvinceButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ProvinceButton(){
+try{
+return waitForObject(this.PAGE, "ProvinceButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -954,10 +1354,33 @@ return false;
 }
 
 public WebElement verifyPresent_ProvinceLabel(){
-try{
+if (getElement_ProvinceLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ProvinceLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ProvinceLabel()==null) return null;
+}
 ProvinceLabel.isDisplayed();
 return ProvinceLabel;
+}
+
+public WebElement verifyEnabled_ProvinceLabel() throws Exception {
+try{
+ProvinceLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ProvinceLabel.isEnabled()) {
+throw new Exception("ProvinceLabel is not Enabled");
+}
+return ProvinceLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ProvinceLabel(){
+try{
+return waitForObject(this.PAGE, "ProvinceLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1012,10 +1435,33 @@ return false;
 }
 
 public WebElement verifyPresent_CityTextBox(){
-try{
+if (getElement_CityTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "CityTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_CityTextBox()==null) return null;
+}
 CityTextBox.isDisplayed();
 return CityTextBox;
+}
+
+public WebElement verifyEnabled_CityTextBox() throws Exception {
+try{
+CityTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!CityTextBox.isEnabled()) {
+throw new Exception("CityTextBox is not Enabled");
+}
+return CityTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CityTextBox(){
+try{
+return waitForObject(this.PAGE, "CityTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1070,10 +1516,33 @@ return false;
 }
 
 public WebElement verifyPresent_PostalCodeTextBox(){
-try{
+if (getElement_PostalCodeTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "PostalCodeTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_PostalCodeTextBox()==null) return null;
+}
 PostalCodeTextBox.isDisplayed();
 return PostalCodeTextBox;
+}
+
+public WebElement verifyEnabled_PostalCodeTextBox() throws Exception {
+try{
+PostalCodeTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!PostalCodeTextBox.isEnabled()) {
+throw new Exception("PostalCodeTextBox is not Enabled");
+}
+return PostalCodeTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PostalCodeTextBox(){
+try{
+return waitForObject(this.PAGE, "PostalCodeTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1128,10 +1597,33 @@ return false;
 }
 
 public WebElement verifyPresent_SchoolTextBox(){
-try{
+if (getElement_SchoolTextBox() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "SchoolTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_SchoolTextBox()==null) return null;
+}
 SchoolTextBox.isDisplayed();
 return SchoolTextBox;
+}
+
+public WebElement verifyEnabled_SchoolTextBox() throws Exception {
+try{
+SchoolTextBox.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!SchoolTextBox.isEnabled()) {
+throw new Exception("SchoolTextBox is not Enabled");
+}
+return SchoolTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SchoolTextBox(){
+try{
+return waitForObject(this.PAGE, "SchoolTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1152,10 +1644,33 @@ return false;
 }
 
 public WebElement verifyPresent_SchoolYearDropDown(){
-try{
+if (getElement_SchoolYearDropDown() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "SchoolYearDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_SchoolYearDropDown()==null) return null;
+}
 SchoolYearDropDown.isDisplayed();
 return SchoolYearDropDown;
+}
+
+public WebElement verifyEnabled_SchoolYearDropDown() throws Exception {
+try{
+SchoolYearDropDown.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!SchoolYearDropDown.isEnabled()) {
+throw new Exception("SchoolYearDropDown is not Enabled");
+}
+return SchoolYearDropDown;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SchoolYearDropDown(){
+try{
+return waitForObject(this.PAGE, "SchoolYearDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1188,10 +1703,33 @@ return false;
 }
 
 public WebElement verifyPresent_GradeDropDown(){
-try{
+if (getElement_GradeDropDown() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "GradeDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_GradeDropDown()==null) return null;
+}
 GradeDropDown.isDisplayed();
 return GradeDropDown;
+}
+
+public WebElement verifyEnabled_GradeDropDown() throws Exception {
+try{
+GradeDropDown.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!GradeDropDown.isEnabled()) {
+throw new Exception("GradeDropDown is not Enabled");
+}
+return GradeDropDown;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_GradeDropDown(){
+try{
+return waitForObject(this.PAGE, "GradeDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1241,10 +1779,33 @@ return false;
 }
 
 public WebElement verifyPresent_SaveButton(){
-try{
+if (getElement_SaveButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "SaveButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_SaveButton()==null) return null;
+}
 SaveButton.isDisplayed();
 return SaveButton;
+}
+
+public WebElement verifyEnabled_SaveButton() throws Exception {
+try{
+SaveButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!SaveButton.isEnabled()) {
+throw new Exception("SaveButton is not Enabled");
+}
+return SaveButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SaveButton(){
+try{
+return waitForObject(this.PAGE, "SaveButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1291,10 +1852,33 @@ return false;
 }
 
 public WebElement verifyPresent_ClientSavedLabel(){
-try{
+if (getElement_ClientSavedLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ClientSavedLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ClientSavedLabel()==null) return null;
+}
 ClientSavedLabel.isDisplayed();
 return ClientSavedLabel;
+}
+
+public WebElement verifyEnabled_ClientSavedLabel() throws Exception {
+try{
+ClientSavedLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ClientSavedLabel.isEnabled()) {
+throw new Exception("ClientSavedLabel is not Enabled");
+}
+return ClientSavedLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientSavedLabel(){
+try{
+return waitForObject(this.PAGE, "ClientSavedLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1348,10 +1932,33 @@ return false;
 }
 
 public WebElement verifyPresent_CityLabel(){
-try{
+if (getElement_CityLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "CityLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_CityLabel()==null) return null;
+}
 CityLabel.isDisplayed();
 return CityLabel;
+}
+
+public WebElement verifyEnabled_CityLabel() throws Exception {
+try{
+CityLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!CityLabel.isEnabled()) {
+throw new Exception("CityLabel is not Enabled");
+}
+return CityLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CityLabel(){
+try{
+return waitForObject(this.PAGE, "CityLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1389,10 +1996,33 @@ return false;
 }
 
 public WebElement verifyPresent_HelpButton(){
-try{
+if (getElement_HelpButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "HelpButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_HelpButton()==null) return null;
+}
 HelpButton.isDisplayed();
 return HelpButton;
+}
+
+public WebElement verifyEnabled_HelpButton() throws Exception {
+try{
+HelpButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!HelpButton.isEnabled()) {
+throw new Exception("HelpButton is not Enabled");
+}
+return HelpButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HelpButton(){
+try{
+return waitForObject(this.PAGE, "HelpButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1439,10 +2069,33 @@ return false;
 }
 
 public WebElement verifyPresent_ContactUsLink(){
-try{
+if (getElement_ContactUsLink() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ContactUsLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ContactUsLink()==null) return null;
+}
 ContactUsLink.isDisplayed();
 return ContactUsLink;
+}
+
+public WebElement verifyEnabled_ContactUsLink() throws Exception {
+try{
+ContactUsLink.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ContactUsLink.isEnabled()) {
+throw new Exception("ContactUsLink is not Enabled");
+}
+return ContactUsLink;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ContactUsLink(){
+try{
+return waitForObject(this.PAGE, "ContactUsLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1496,10 +2149,33 @@ return false;
 }
 
 public WebElement verifyPresent_ConfirmDuplicateLabel(){
-try{
+if (getElement_ConfirmDuplicateLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ConfirmDuplicateLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ConfirmDuplicateLabel()==null) return null;
+}
 ConfirmDuplicateLabel.isDisplayed();
 return ConfirmDuplicateLabel;
+}
+
+public WebElement verifyEnabled_ConfirmDuplicateLabel() throws Exception {
+try{
+ConfirmDuplicateLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ConfirmDuplicateLabel.isEnabled()) {
+throw new Exception("ConfirmDuplicateLabel is not Enabled");
+}
+return ConfirmDuplicateLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ConfirmDuplicateLabel(){
+try{
+return waitForObject(this.PAGE, "ConfirmDuplicateLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1537,10 +2213,33 @@ return false;
 }
 
 public WebElement verifyPresent_ConfirmDuplicateButton(){
-try{
+if (getElement_ConfirmDuplicateButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ConfirmDuplicateButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ConfirmDuplicateButton()==null) return null;
+}
 ConfirmDuplicateButton.isDisplayed();
 return ConfirmDuplicateButton;
+}
+
+public WebElement verifyEnabled_ConfirmDuplicateButton() throws Exception {
+try{
+ConfirmDuplicateButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ConfirmDuplicateButton.isEnabled()) {
+throw new Exception("ConfirmDuplicateButton is not Enabled");
+}
+return ConfirmDuplicateButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ConfirmDuplicateButton(){
+try{
+return waitForObject(this.PAGE, "ConfirmDuplicateButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1587,10 +2286,33 @@ return false;
 }
 
 public WebElement verifyPresent_ClientSetInContextLabel(){
-try{
+if (getElement_ClientSetInContextLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "ClientSetInContextLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_ClientSetInContextLabel()==null) return null;
+}
 ClientSetInContextLabel.isDisplayed();
 return ClientSetInContextLabel;
+}
+
+public WebElement verifyEnabled_ClientSetInContextLabel() throws Exception {
+try{
+ClientSetInContextLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!ClientSetInContextLabel.isEnabled()) {
+throw new Exception("ClientSetInContextLabel is not Enabled");
+}
+return ClientSetInContextLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientSetInContextLabel(){
+try{
+return waitForObject(this.PAGE, "ClientSetInContextLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -1601,5 +2323,198 @@ builder.moveToElement(ClientSetInContextLabel).perform();
 ClientSetInContextLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
+public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+String action = "";
+try {
+action = "IMM_QuickEntryPage [QuickEntryButton]";
+if (verifyPresent_QuickEntryButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [QuickEntryLabel]";
+if (verifyPresent_QuickEntryLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [LastNameTextBox]";
+if (verifyPresent_LastNameTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [FirstNameTextBox]";
+if (verifyPresent_FirstNameTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [DOBTextBox]";
+if (verifyPresent_DOBTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [GenderDropDown]";
+if (verifyPresent_GenderDropDown() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [PhoneTextBox]";
+if (verifyPresent_PhoneTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [PhoneUsageDropDown]";
+if (verifyPresent_PhoneUsageDropDown() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [AddressTypeDropDown]";
+if (verifyPresent_AddressTypeDropDown() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [AddressTypeButton]";
+if (verifyPresent_AddressTypeButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [HomeLabel]";
+if (verifyPresent_HomeLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [StreetNoTextBox]";
+if (verifyPresent_StreetNoTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [StreetNameTextBox]";
+if (verifyPresent_StreetNameTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [StreetTypeDropDown]";
+if (verifyPresent_StreetTypeDropDown() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [StreetTypeButton]";
+if (verifyPresent_StreetTypeButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [AvenueLabel]";
+if (verifyPresent_AvenueLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [ProvinceButton]";
+if (verifyPresent_ProvinceButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [ProvinceLabel]";
+if (verifyPresent_ProvinceLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [CityTextBox]";
+if (verifyPresent_CityTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [PostalCodeTextBox]";
+if (verifyPresent_PostalCodeTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [SchoolTextBox]";
+if (verifyPresent_SchoolTextBox() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [SchoolYearDropDown]";
+if (verifyPresent_SchoolYearDropDown() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [GradeDropDown]";
+if (verifyPresent_GradeDropDown() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [SaveButton]";
+if (verifyPresent_SaveButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [ClientSavedLabel]";
+if (verifyPresent_ClientSavedLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [CityLabel]";
+if (verifyPresent_CityLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [HelpButton]";
+if (verifyPresent_HelpButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [ContactUsLink]";
+if (verifyPresent_ContactUsLink() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [ConfirmDuplicateLabel]";
+if (verifyPresent_ConfirmDuplicateLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [ConfirmDuplicateButton]";
+if (verifyPresent_ConfirmDuplicateButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_QuickEntryPage [ClientSetInContextLabel]";
+if (verifyPresent_ClientSetInContextLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
 
 }
