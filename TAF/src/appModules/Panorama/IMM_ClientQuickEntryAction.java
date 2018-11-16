@@ -314,11 +314,12 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  if(quickEntryPage.verifyPresent_ConfirmDuplicateButton()!= null)
 				  quickEntryPage.click_ConfirmDuplicateButton();
 			  driver.switchTo().window(winHandleBefore);
-			  //Thread.sleep(Properties.waitLong*2);
+			  //Thread.sleep(Properties.waitLong);
 			  
 			  wait.until(ExpectedConditions.visibilityOf(quickEntryPage.getElement_ClientSetInContextLabel()));
+			 // wait.until(ExpectedConditions.visibilityOf(clientSearchPage2.getElement_SetInContextMessageWebElement()));
 			  action = "Client Quick Entry Page [Verify Client Saved successfully]";
-			  if(quickEntryPage.verifyPresent_ClientSetInContextLabel()!= null) {
+			  if(quickEntryPage.getText_ClientSetInContextLabel().contains(Client.LastName)) {
 				  test.pass(action + " verified");
 			  }else {
 				  test.fail(action + " - not present");
@@ -638,7 +639,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
                      }else {
                             test.fail(action + " - not present");
                      }
-                     Thread.sleep(Properties.waitLong*2);
+                     Thread.sleep(Properties.waitShort);
                       //WebDriverWait wait1 = new WebDriverWait(driver, 60); 
                       //WebElement element1 = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(".//*[@id='actionMenuSave:commandButtonId']")));
 
@@ -652,7 +653,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
                           quickEntryPage.click_ConfirmDuplicateButton();
                           driver.switchTo().window(winHandleBefore);
                       }
-                      Thread.sleep(Properties.waitLong*2);
+                      //Thread.sleep(Properties.waitLong);
 
                  /*     action = "Client Quick Entry Page [Verify Client Saved successfully]";
                       if(quickEntryPage.verifyPresent_ClientSavedLabel()!= null) {
@@ -661,11 +662,11 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
                              test.fail(action + " - not present");
                       }       */
                       
-                      WebElement element2 = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='uiContextHeaderCCId:uiContextHeaderList:0:uiContextHeaderPanelheaderGridId:1:j_id_3_2pr']/div[2]")));
-                      
+                      //WebElement element2 = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='uiContextHeaderCCId:uiContextHeaderList:0:uiContextHeaderPanelheaderGridId:1:j_id_3_2pr']/div[2]")));
+                      wait.until(ExpectedConditions.visibilityOf(quickEntryPage.getElement_ClientSetInContextLabel()));
                       action = "Client Quick Entry Page [Verify Client Saved successfully]";
-                      if(quickEntryPage.verifyPresent_ClientSetInContextLabel()!= null) {
-                    	 quickEntryPage.getText_ClientSetInContextLabel().contains(Client.LastName);
+                      if(quickEntryPage.getText_ClientSetInContextLabel().contains(Client.LastName)) {
+                    	 //quickEntryPage.getText_ClientSetInContextLabel().contains(Client.LastName);
                          test.pass(action + " verified");
                       }else {
                              test.fail(action + " - not present");

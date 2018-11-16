@@ -325,6 +325,9 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
                       "}" + 
                       "var queryString = kvpairs.join(\"&\");" +
                       "return queryString;").toString();
+			  
+			 // ((JavascriptExecutor)driver).executeScript("window.PrimeFaces.ab({4,p:\"form:comm11:emailPanelGroup form:comm11:templateParametersGroup\",ps:true,onco:function(xhr,status,args){;}})");
+			 // ((JavascriptExecutor)driver).executeScript("window.PrimeFaces.ajax.Request.handle({s:\"form:comm11:previewCommunicationBtn:commandButtonId\",ps:true},4)");
 			  String viewSate = buildReuest.substring(buildReuest.indexOf("ViewState=")+10,buildReuest.length());
 			  //System.out.println("buildReuest="+ viewSate);
 			  String[] temp = sDate.split("/");
