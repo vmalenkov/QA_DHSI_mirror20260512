@@ -160,7 +160,7 @@ public class ObjectRepository {
             }
         }
             
-        Preconditions.checkState(foundObject != null, "No entry found for the page [" + pageName + "] in the "
+        Preconditions.checkState(foundObject != null, "No entry found for the page/element [" + pageName + "/" +elementName+ "] in the "
             + "locators file [" + CurrentlocatorsFile + "]");            
         
         return foundObject;
