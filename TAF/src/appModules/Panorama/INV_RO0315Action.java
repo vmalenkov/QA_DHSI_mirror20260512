@@ -57,13 +57,6 @@ public class INV_RO0315Action extends INV_ROBaseAction{
 				test.pass(action + " - verified");
 			}
 			
-			action = "INV_ReportFilterPg [RO0315ReportOutputExcelDataOnlyRadioButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0315ReportOutputExcelDataOnlyRadioButton() == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-
 			action = "INV_ReportFilterPg [RO0315DrilldownLevelLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0315DrilldownLevelLabel() == null) {
 				test.fail(action + " - not present");

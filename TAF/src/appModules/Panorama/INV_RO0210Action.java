@@ -64,13 +64,6 @@ public class INV_RO0210Action extends INV_ROBaseAction {
 			test.pass(action + " - verified");
 			}
 			
-			action = "INV_ReportFilterPg [RO0210ReportOutputExcelDataOnlyRadioButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210ReportOutputExcelDataOnlyRadioButton() == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
-			
 			action = "INV_ReportFilterPg [RO0210CatalogueCategoryLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0210CatalogueCategoryLabel() == null) {
 			test.fail(action + " - not present");

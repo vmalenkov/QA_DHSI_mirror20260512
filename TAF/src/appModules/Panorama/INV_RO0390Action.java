@@ -59,13 +59,6 @@ public class INV_RO0390Action extends INV_ROBaseAction {
 			test.pass(action + " - verified");
 			}
 
-			action = "INV_ReportFilterPg [RO0390ReportOutputExcelDataOnlyRadioButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0390ReportOutputExcelDataOnlyRadioButton() == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
-			
 			action = "INV_ReportFilterPg [RO0390StartDateTextBox]";
 			if (INV_ReportFilterPg.verifyPresent_RO0390StartDateTextBox() == null) {
 			test.fail(action + " - not present");
