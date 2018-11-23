@@ -126,12 +126,12 @@ public class IMM_RO6016Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  action = "Verify Exceldata report output radio button";
+		/*	  action = "Verify Exceldata report output radio button";
 			  if(ro6016.verifyPresent_DataRadioButton()!= null) {
 				 test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
-		     }
+		     }        */
 			  
 			  //Thread.sleep(Properties.waitShort);
 			    action = "Verify Jurisdictional Organization drop down";
