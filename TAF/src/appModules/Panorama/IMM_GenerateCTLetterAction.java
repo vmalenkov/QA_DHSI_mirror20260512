@@ -326,20 +326,14 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
                       "var queryString = kvpairs.join(\"&\");" +
                       "return queryString;").toString();
 			  
-			 // ((JavascriptExecutor)driver).executeScript("window.PrimeFaces.ab({4,p:\"form:comm11:emailPanelGroup form:comm11:templateParametersGroup\",ps:true,onco:function(xhr,status,args){;}})");
-			 // ((JavascriptExecutor)driver).executeScript("window.PrimeFaces.ajax.Request.handle({s:\"form:comm11:previewCommunicationBtn:commandButtonId\",ps:true},4)");
 			  String viewSate = buildReuest.substring(buildReuest.indexOf("ViewState=")+10,buildReuest.length());
-			  //System.out.println("buildReuest="+ viewSate);
-			  String[] temp = sDate.split("/");
-			  sDate = temp[0] + "%2f" + temp[1] + "%2f" + temp[2];
 			  String request = "/phsdsm/ImmsWeb/pages/reminderRecall/querySearch/querySearch.xhtml";
-			  //String param1 = "javax.faces.partial.ajax=true&javax.faces.source=form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId&javax.faces.partial.execute=form%3Acomm11%3AemailPanelGroup+form%3Acomm11%3AtemplateParametersGroup&form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId=form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId&form%3Acomm11%3Aj_id_3_38v%3A0%3A_dd_%3AselectOneMenu_focus=&form%3Acomm11%3Aj_id_3_38v%3A0%3A_dd_%3AselectOneMenu_input=Yes&form%3Acomm11%3Aj_id_3_38v%3A1%3A_dd_%3AselectOneMenu_focus=&form%3Acomm11%3Aj_id_3_38v%3A1%3A_dd_%3AselectOneMenu_input=All&form%3Acomm11%3Aj_id_3_38v%3A2%3AparamDate_%3AdateInput_input=" + sDate + "&form%3Acomm11%3Aj_id_3_38v%3A3%3A_dd_%3AselectOneMenu_focus=&form%3Acomm11%3Aj_id_3_38v%3A3%3A_dd_%3AselectOneMenu_input=Yes&form%3Acomm11%3Aj_id_3_38v%3A4%3A_dd_%3AselectOneMenu_focus=&form%3Acomm11%3Aj_id_3_38v%3A4%3A_dd_%3AselectOneMenu_input=No&form%3Acomm11%3Aj_id_3_38v%3A5%3A_inpuText%3AinputText=n&form%3Acomm11%3Aj_id_3_38v%3A6%3A_dd_%3AselectOneMenu_focus=&form%3Acomm11%3Aj_id_3_38v%3A6%3A_dd_%3AselectOneMenu_input=No&javax.faces.ViewState=" + viewSate;
-			  //QA7
-			  String param1 = "javax.faces.partial.ajax=true&javax.faces.source=form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId&javax.faces.partial.execute=form%3Acomm11%3AemailPanelGroup+form%3Acomm11%3AtemplateParametersGroup&form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId=form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId&form%3Acomm11%3Aj_id_3_34c%3A0%3A_dd_%3AselectOneMenu_focus=&form%3Acomm11%3Aj_id_3_34c%3A0%3A_dd_%3AselectOneMenu_input=Yes&form%3Acomm11%3Aj_id_3_34c%3A1%3A_dd_%3AselectOneMenu_focus=&form%3Acomm11%3Aj_id_3_34c%3A1%3A_dd_%3AselectOneMenu_input=All&form%3Acomm11%3Aj_id_3_34c%3A2%3AparamDate_%3AdateInput_input=" + sDate + "&form%3Acomm11%3Aj_id_3_34c%3A3%3A_dd_%3AselectOneMenu_focus=&form%3Acomm11%3Aj_id_3_34c%3A3%3A_dd_%3AselectOneMenu_input=Yes&form%3Acomm11%3Aj_id_3_34c%3A4%3A_dd_%3AselectOneMenu_focus=&form%3Acomm11%3Aj_id_3_34c%3A4%3A_dd_%3AselectOneMenu_input=No&form%3Acomm11%3Aj_id_3_34c%3A5%3A_inpuText%3AinputText=n&form%3Acomm11%3Aj_id_3_34c%3A6%3A_dd_%3AselectOneMenu_focus=&form%3Acomm11%3Aj_id_3_34c%3A6%3A_dd_%3AselectOneMenu_input=No&javax.faces.ViewState=" + viewSate;
-			  //String param1 = BaseAction.buildRequest(driver, "form");
-			  //System.out.println(param1);
-			  String param2 = BaseAction.buildRequest(driver, "form");
-		      //System.out.println(param2);
+			  String param1 = BaseAction.buildRequest(driver, "form");
+			  String param2 = param1;
+			  param1 = param1.substring(param1.indexOf("RTF&"));
+			  param1 = param1.substring(4);
+			  param1 = "javax.faces.partial.ajax=true&javax.faces.source=form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId&javax.faces.partial.execute=form%3Acomm11%3AemailPanelGroup+form%3Acomm11%3AtemplateParametersGroup&form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId=form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId&" + param1.substring(0, param1.lastIndexOf("input=No")) + "input=No&javax.faces.ViewState=" + viewSate;
+			  //System.out.println("param1:" + param1);
 			  String res = "";
 			  
 			  action = "Verify Preview report button";
