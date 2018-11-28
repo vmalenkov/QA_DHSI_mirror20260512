@@ -106,6 +106,9 @@ return defaultvalue_ImmunizationsSavedLabel;
 }
 
 
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CloseAddImmButton")
+private WebElement CloseAddImmButton;
+
 public void click_ImmunizationsLabel(){
 ImmunizationsLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -1746,6 +1749,63 @@ builder.moveToElement(ImmunizationsSavedLabel).perform();
 ImmunizationsSavedLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
+
+public void click_CloseAddImmButton(){
+CloseAddImmButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CloseAddImmButton_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(CloseAddImmButton).click(CloseAddImmButton).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CloseAddImmButton_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CloseAddImmButton);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CloseAddImmButton(String attributeName, String expectedValue){
+if(CloseAddImmButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CloseAddImmButton(){
+if (getElement_CloseAddImmButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "CloseAddImmButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_CloseAddImmButton()==null) return null;
+}
+CloseAddImmButton.isDisplayed();
+return CloseAddImmButton;
+}
+
+public WebElement verifyEnabled_CloseAddImmButton() throws Exception {
+try{
+CloseAddImmButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!CloseAddImmButton.isEnabled()) {
+throw new Exception("CloseAddImmButton is not Enabled");
+}
+return CloseAddImmButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CloseAddImmButton(){
+try{
+return waitForObject(this.PAGE, "CloseAddImmButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
 String action = "";
 try {
@@ -1889,6 +1949,12 @@ test.pass(action + " - verified");
 }
 action = "IMM_Immunizations [ImmunizationsSavedLabel]";
 if (verifyPresent_ImmunizationsSavedLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [CloseAddImmButton]";
+if (verifyPresent_CloseAddImmButton() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

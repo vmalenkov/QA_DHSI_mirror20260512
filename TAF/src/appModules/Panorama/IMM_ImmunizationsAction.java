@@ -31,8 +31,9 @@ public class IMM_ImmunizationsAction extends BaseAction{
 	public static void AddImmunizations(WebDriver driver,ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
+		pageObjects.Panorama.IMM_Immunizations immunizations=(pageObjects.Panorama.IMM_Immunizations)BasePage.getWebPage(pageObjects.Panorama.IMM_Immunizations.PAGE, driver);
 		try{
-			  pageObjects.Panorama.IMM_Immunizations immunizations=(pageObjects.Panorama.IMM_Immunizations)BasePage.getWebPage(pageObjects.Panorama.IMM_Immunizations.PAGE, driver);
+			  //pageObjects.Panorama.IMM_Immunizations immunizations=(pageObjects.Panorama.IMM_Immunizations)BasePage.getWebPage(pageObjects.Panorama.IMM_Immunizations.PAGE, driver);
 			  pageObjects.Panorama.IMMPage iMMPage=(pageObjects.Panorama.IMMPage)BasePage.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
 			  pageObjects.Panorama.IMMPage258 iMMPage258=(pageObjects.Panorama.IMMPage258)BasePage.getWebPage(pageObjects.Panorama.IMMPage258.PAGE, driver);
 			  Util.initResultSwitch(true);
@@ -233,7 +234,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  immunizations.waitForDisabledElement(driver, immunizations.getElement_ApplyButton());
 			  action = "Click Apply immunization";
 			  if(immunizations.verifyPresent_ApplyButton()!= null) {
-				  immunizations.click_ApplyButton();
+				  immunizations.click_ApplyButton_JavascriptExecutor(driver);
 				  test.pass(action + " - Clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -271,7 +272,12 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  
 		}catch (Exception e){
 			test.fail(action + " - failed");
-			//Util.isUIblocked();
+			try
+			{
+			if(immunizations.verifyPresent_CloseAddImmButton()!= null)
+				immunizations.click_CloseAddImmButton_JavascriptExecutor(driver);
+			}
+			catch(ElementNotVisibleException e1) {}
 			throw e;
 		}
 	}
