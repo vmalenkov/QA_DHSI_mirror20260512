@@ -32,9 +32,9 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 		boolean isPass = true;
 		String clientListID = "";
 		String queryID = IMM_CreateForecastQueryAction.forecastQueryId;
-		
+		pageObjects.Panorama.IMM_ForecastQuery createForecastQuery=(pageObjects.Panorama.IMM_ForecastQuery)BasePage.getWebPage(pageObjects.Panorama.IMM_ForecastQuery.PAGE, driver);
 		try{
-			  pageObjects.Panorama.IMM_ForecastQuery createForecastQuery=(pageObjects.Panorama.IMM_ForecastQuery)BasePage.getWebPage(pageObjects.Panorama.IMM_ForecastQuery.PAGE, driver);
+			  //pageObjects.Panorama.IMM_ForecastQuery createForecastQuery=(pageObjects.Panorama.IMM_ForecastQuery)BasePage.getWebPage(pageObjects.Panorama.IMM_ForecastQuery.PAGE, driver);
 			  pageObjects.Panorama.IMMPage iMMPage=(pageObjects.Panorama.IMMPage)BasePage.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
 			  pageObjects.Panorama.IMMPage258 iMMPage258=(pageObjects.Panorama.IMMPage258)BasePage.getWebPage(pageObjects.Panorama.IMMPage258.PAGE, driver);
 			  Util.initResultSwitch(true);
@@ -370,6 +370,8 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  
 		}catch (Exception e){
 			test.fail(action + " - failed");
+			if(createForecastQuery.verifyPresent_CloseCTWindowButton()!= null)
+			createForecastQuery.click_CloseCTWindowButton();
 			//Util.isUIblocked();
 			throw e;
 		}
