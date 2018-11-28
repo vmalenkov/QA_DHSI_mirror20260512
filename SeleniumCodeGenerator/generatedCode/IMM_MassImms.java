@@ -274,6 +274,12 @@ private WebElement ReturnButton;
 @SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CohortIDLabel")
 private WebElement CohortIDLabel;
 
+@SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CloseRecordImmButton")
+private WebElement CloseRecordImmButton;
+
+@SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CloseRecordConsentButton")
+private WebElement CloseRecordConsentButton;
+
 public void click_MassImmsLabel(){
 MassImmsLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -4659,6 +4665,120 @@ builder.moveToElement(CohortIDLabel).perform();
 CohortIDLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 }
+
+public void click_CloseRecordImmButton(){
+CloseRecordImmButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CloseRecordImmButton_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(CloseRecordImmButton).click(CloseRecordImmButton).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CloseRecordImmButton_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CloseRecordImmButton);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CloseRecordImmButton(String attributeName, String expectedValue){
+if(CloseRecordImmButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CloseRecordImmButton(){
+if (getElement_CloseRecordImmButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "CloseRecordImmButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_CloseRecordImmButton()==null) return null;
+}
+CloseRecordImmButton.isDisplayed();
+return CloseRecordImmButton;
+}
+
+public WebElement verifyEnabled_CloseRecordImmButton() throws Exception {
+try{
+CloseRecordImmButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!CloseRecordImmButton.isEnabled()) {
+throw new Exception("CloseRecordImmButton is not Enabled");
+}
+return CloseRecordImmButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CloseRecordImmButton(){
+try{
+return waitForObject(this.PAGE, "CloseRecordImmButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_CloseRecordConsentButton(){
+CloseRecordConsentButton.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CloseRecordConsentButton_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(CloseRecordConsentButton).click(CloseRecordConsentButton).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CloseRecordConsentButton_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CloseRecordConsentButton);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CloseRecordConsentButton(String attributeName, String expectedValue){
+if(CloseRecordConsentButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CloseRecordConsentButton(){
+if (getElement_CloseRecordConsentButton() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "CloseRecordConsentButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_CloseRecordConsentButton()==null) return null;
+}
+CloseRecordConsentButton.isDisplayed();
+return CloseRecordConsentButton;
+}
+
+public WebElement verifyEnabled_CloseRecordConsentButton() throws Exception {
+try{
+CloseRecordConsentButton.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!CloseRecordConsentButton.isEnabled()) {
+throw new Exception("CloseRecordConsentButton is not Enabled");
+}
+return CloseRecordConsentButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CloseRecordConsentButton(){
+try{
+return waitForObject(this.PAGE, "CloseRecordConsentButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
 String action = "";
 try {
@@ -5048,6 +5168,18 @@ test.pass(action + " - verified");
 }
 action = "IMM_MassImms [CohortIDLabel]";
 if (verifyPresent_CohortIDLabel() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_MassImms [CloseRecordImmButton]";
+if (verifyPresent_CloseRecordImmButton() == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_MassImms [CloseRecordConsentButton]";
+if (verifyPresent_CloseRecordConsentButton() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

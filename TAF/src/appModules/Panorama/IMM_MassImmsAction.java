@@ -37,10 +37,10 @@ public class IMM_MassImmsAction extends BaseAction{
 	public static void MassImms(WebDriver driver,ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
-		
+		pageObjects.Panorama.IMM_MassImms massImms=(pageObjects.Panorama.IMM_MassImms)BasePage.getWebPage(pageObjects.Panorama.IMM_MassImms.PAGE, driver);
 		try{
 			  pageObjects.Panorama.IMM_Immunizations imms=(pageObjects.Panorama.IMM_Immunizations)BasePage.getWebPage(pageObjects.Panorama.IMM_Immunizations.PAGE, driver);
-			  pageObjects.Panorama.IMM_MassImms massImms=(pageObjects.Panorama.IMM_MassImms)BasePage.getWebPage(pageObjects.Panorama.IMM_MassImms.PAGE, driver);
+			  //pageObjects.Panorama.IMM_MassImms massImms=(pageObjects.Panorama.IMM_MassImms)BasePage.getWebPage(pageObjects.Panorama.IMM_MassImms.PAGE, driver);
 			  pageObjects.Panorama.IMMPage iMMPage=(pageObjects.Panorama.IMMPage)BasePage.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
 			  pageObjects.Panorama.IMMPage258 iMMPage258=(pageObjects.Panorama.IMMPage258)BasePage.getWebPage(pageObjects.Panorama.IMMPage258.PAGE, driver);
 			  Util.initResultSwitch(true);
@@ -775,7 +775,18 @@ public class IMM_MassImmsAction extends BaseAction{
 			  
 		}catch (Exception e){
 			test.fail(action + " - failed");
-			//Util.isUIblocked();
+			try
+			{
+			if(massImms.verifyPresent_CloseRecordImmButton()!= null)
+				massImms.click_CloseRecordImmButton();
+			}
+			catch(ElementNotVisibleException e1) {}
+			try
+			{
+			if(massImms.verifyPresent_CloseRecordConsentButton()!= null)
+				massImms.click_CloseRecordConsentButton();
+			}
+			catch(ElementNotVisibleException e2) {}
 			throw e;
 		}
 	}
