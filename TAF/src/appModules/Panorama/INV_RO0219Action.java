@@ -85,6 +85,13 @@ public class INV_RO0219Action extends INV_ROBaseAction {
 			test.pass(action + " - verified");
 			}
 			
+			action = "INV_ReportFilterPg [RO0219TransTypeLabel]";
+			if(INV_ReportFilterPg.verifyPresent_RO0219TransTypeLabel()!=null) {
+			test.pass(action + " - verified");
+			}else {
+			test.fail(action + " - not present");
+			}
+			
 		} catch (Exception e) {
 			test.fail(action + " - failed");
 			throw e;
