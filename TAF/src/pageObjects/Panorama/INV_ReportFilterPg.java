@@ -88,9 +88,6 @@ private WebElement RO0030ReportLabel;
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030ReportOutputExcelRadioButton")
 private WebElement RO0030ReportOutputExcelRadioButton;
 
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0030ReportOutputExcelDataOnlyRadioButton;
-
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0030StartDateTextBox")
 private WebElement RO0030StartDateTextBox;
 
@@ -226,9 +223,6 @@ private WebElement RO0090ReportLabel;
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0090ReportOutputExcelRadioButton")
 private WebElement RO0090ReportOutputExcelRadioButton;
 
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0090ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0090ReportOutputExcelDataOnlyRadioButton;
-
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0090GroupByLabel")
 private WebElement RO0090GroupByLabel;
 
@@ -247,9 +241,6 @@ private WebElement RO0100ReportLabel;
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0100ReportOutputExcelRadioButton")
 private WebElement RO0100ReportOutputExcelRadioButton;
 
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0100ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0100ReportOutputExcelDataOnlyRadioButton;
-
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0100AvailableCIList")
 private WebElement RO0100AvailableCIList;
 
@@ -264,9 +255,6 @@ private WebElement RO0120ReportLabel;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0120ReportOutputExcelRadioButton")
 private WebElement RO0120ReportOutputExcelRadioButton;
-
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0120ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0120ReportOutputExcelDataOnlyRadioButton;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0120AvailableCIList")
 private WebElement RO0120AvailableCIList;
@@ -345,9 +333,6 @@ private WebElement RO0158ReportLabel;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0158ReportOutputExcelRadioButton")
 private WebElement RO0158ReportOutputExcelRadioButton;
-
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0158ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0158ReportOutputExcelDataOnlyRadioButton;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0158DrilldownLevelLabel")
 private WebElement RO0158DrilldownLevelLabel;
@@ -436,9 +421,6 @@ private WebElement RO0180ReportLabel;
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0180ReportOutputExcelRadioButton")
 private WebElement RO0180ReportOutputExcelRadioButton;
 
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0180ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0180ReportOutputExcelDataOnlyRadioButton;
-
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0180StartLabel")
 private WebElement RO0180StartLabel;
 
@@ -520,9 +502,6 @@ private WebElement RO0200ReportLabel;
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0200ReportOutputExcelRadioButton")
 private WebElement RO0200ReportOutputExcelRadioButton;
 
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0200ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0200ReportOutputExcelDataOnlyRadioButton;
-
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0200ReplenishmentSourceLabel")
 private WebElement RO0200ReplenishmentSourceLabel;
 
@@ -552,9 +531,6 @@ private WebElement RO0210ReportOutputPDFRadioButton;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0210ReportOutputExcelRadioButton")
 private WebElement RO0210ReportOutputExcelRadioButton;
-
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0210ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0210ReportOutputExcelDataOnlyRadioButton;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0210CatalogueCategoryLabel")
 private WebElement RO0210CatalogueCategoryLabel;
@@ -597,6 +573,12 @@ private WebElement RO0219HPCodeNameLabel;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0219HPCodeNameList")
 private WebElement RO0219HPCodeNameList;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0219TransTypeLabel")
+private WebElement RO0219TransTypeLabel;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0219TransTypeList")
+private WebElement RO0219TransTypeList;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0230ReportLabel")
 private WebElement RO0230ReportLabel;
@@ -691,9 +673,6 @@ private WebElement RO0295ReportOutputPDFRadioButton;
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0295ReportOutputExcelRadioButton")
 private WebElement RO0295ReportOutputExcelRadioButton;
 
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0295ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0295ReportOutputExcelDataOnlyRadioButton;
-
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0295AvailableReqStatusList")
 private WebElement RO0295AvailableReqStatusList;
 
@@ -709,9 +688,6 @@ private WebElement RO0300ReportLabel;
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0300ReportOutputExcelRadioButton")
 private WebElement RO0300ReportOutputExcelRadioButton;
 
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0300ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0300ReportOutputExcelDataOnlyRadioButton;
-
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0300MassReqIDTextBox")
 private WebElement RO0300MassReqIDTextBox;
 
@@ -720,9 +696,6 @@ private WebElement RO0315ReportLabel;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0315ReportOutputExcelRadioButton")
 private WebElement RO0315ReportOutputExcelRadioButton;
-
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0315ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0315ReportOutputExcelDataOnlyRadioButton;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0315DrilldownLevelLabel")
 private WebElement RO0315DrilldownLevelLabel;
@@ -757,9 +730,6 @@ private WebElement RO0350ReportLabel;
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0350ReportOutputExcelRadioButton")
 private WebElement RO0350ReportOutputExcelRadioButton;
 
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0350ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0350ReportOutputExcelDataOnlyRadioButton;
-
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0350StartDateTextBox")
 private WebElement RO0350StartDateTextBox;
 
@@ -771,9 +741,6 @@ private WebElement RO0365ReportLabel;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0365ReportOutputExcelRadioButton")
 private WebElement RO0365ReportOutputExcelRadioButton;
-
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0365ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0365ReportOutputExcelDataOnlyRadioButton;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0365StartDateTextBox")
 private WebElement RO0365StartDateTextBox;
@@ -886,9 +853,6 @@ private WebElement RO0390ReportLabel;
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0390ReportOutputExcelRadioButton")
 private WebElement RO0390ReportOutputExcelRadioButton;
 
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0390ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0390ReportOutputExcelDataOnlyRadioButton;
-
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0390StartDateTextBox")
 private WebElement RO0390StartDateTextBox;
 
@@ -951,9 +915,6 @@ private WebElement RO0430ReportOutputPDFRadioButton;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0430ReportOutputExcelRadioButton")
 private WebElement RO0430ReportOutputExcelRadioButton;
-
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0430ReportOutputExcelDataOnlyRadioButton")
-private WebElement RO0430ReportOutputExcelDataOnlyRadioButton;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0430StartDateTextBox")
 private WebElement RO0430StartDateTextBox;
@@ -2527,57 +2488,6 @@ try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 
 public boolean isChecked_RO0030ReportOutputExcelRadioButton(){
 return RO0030ReportOutputExcelRadioButton.isSelected();
-}
-
-public boolean verifyAttribute_RO0030ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0030ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0030ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0030ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0030ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0030ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0030ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0030ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0030ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0030ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0030ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0030ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0030ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0030ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0030ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0030ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0030ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0030ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0030ReportOutputExcelDataOnlyRadioButton(){
-return RO0030ReportOutputExcelDataOnlyRadioButton.isSelected();
 }
 
 public void fill_RO0030StartDateTextBox(String expectedValue, long millis) throws Exception {
@@ -5436,57 +5346,6 @@ public boolean isChecked_RO0090ReportOutputExcelRadioButton(){
 return RO0090ReportOutputExcelRadioButton.isSelected();
 }
 
-public boolean verifyAttribute_RO0090ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0090ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0090ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0090ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0090ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0090ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0090ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0090ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0090ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0090ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0090ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0090ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0090ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0090ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0090ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0090ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0090ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0090ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0090ReportOutputExcelDataOnlyRadioButton(){
-return RO0090ReportOutputExcelDataOnlyRadioButton.isSelected();
-}
-
 public void click_RO0090GroupByLabel(){
 RO0090GroupByLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -5894,57 +5753,6 @@ public boolean isChecked_RO0100ReportOutputExcelRadioButton(){
 return RO0100ReportOutputExcelRadioButton.isSelected();
 }
 
-public boolean verifyAttribute_RO0100ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0100ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0100ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0100ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0100ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0100ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0100ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0100ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0100ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0100ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0100ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0100ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0100ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0100ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0100ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0100ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0100ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0100ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0100ReportOutputExcelDataOnlyRadioButton(){
-return RO0100ReportOutputExcelDataOnlyRadioButton.isSelected();
-}
-
 public boolean verifyAttribute_RO0100AvailableCIList(String attributeName, String expectedValue){
 if(RO0100AvailableCIList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
@@ -6247,57 +6055,6 @@ try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 
 public boolean isChecked_RO0120ReportOutputExcelRadioButton(){
 return RO0120ReportOutputExcelRadioButton.isSelected();
-}
-
-public boolean verifyAttribute_RO0120ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0120ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0120ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0120ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0120ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0120ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0120ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0120ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0120ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0120ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0120ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0120ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0120ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0120ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0120ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0120ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0120ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0120ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0120ReportOutputExcelDataOnlyRadioButton(){
-return RO0120ReportOutputExcelDataOnlyRadioButton.isSelected();
 }
 
 public boolean verifyAttribute_RO0120AvailableCIList(String attributeName, String expectedValue){
@@ -7981,57 +7738,6 @@ try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 
 public boolean isChecked_RO0158ReportOutputExcelRadioButton(){
 return RO0158ReportOutputExcelRadioButton.isSelected();
-}
-
-public boolean verifyAttribute_RO0158ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0158ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0158ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0158ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0158ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0158ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0158ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0158ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0158ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0158ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0158ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0158ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0158ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0158ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0158ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0158ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0158ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0158ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0158ReportOutputExcelDataOnlyRadioButton(){
-return RO0158ReportOutputExcelDataOnlyRadioButton.isSelected();
 }
 
 public void click_RO0158DrilldownLevelLabel(){
@@ -9921,57 +9627,6 @@ public boolean isChecked_RO0180ReportOutputExcelRadioButton(){
 return RO0180ReportOutputExcelRadioButton.isSelected();
 }
 
-public boolean verifyAttribute_RO0180ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0180ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0180ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0180ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0180ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0180ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0180ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0180ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0180ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0180ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0180ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0180ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0180ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0180ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0180ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0180ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0180ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0180ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0180ReportOutputExcelDataOnlyRadioButton(){
-return RO0180ReportOutputExcelDataOnlyRadioButton.isSelected();
-}
-
 public void click_RO0180StartLabel(){
 RO0180StartLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -11719,57 +11374,6 @@ public boolean isChecked_RO0200ReportOutputExcelRadioButton(){
 return RO0200ReportOutputExcelRadioButton.isSelected();
 }
 
-public boolean verifyAttribute_RO0200ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0200ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0200ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0200ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0200ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0200ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0200ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0200ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0200ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0200ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0200ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0200ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0200ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0200ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0200ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0200ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0200ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0200ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0200ReportOutputExcelDataOnlyRadioButton(){
-return RO0200ReportOutputExcelDataOnlyRadioButton.isSelected();
-}
-
 public void click_RO0200ReplenishmentSourceLabel(){
 RO0200ReplenishmentSourceLabel.click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -12399,57 +12003,6 @@ try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 
 public boolean isChecked_RO0210ReportOutputExcelRadioButton(){
 return RO0210ReportOutputExcelRadioButton.isSelected();
-}
-
-public boolean verifyAttribute_RO0210ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0210ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0210ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0210ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0210ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0210ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0210ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0210ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0210ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0210ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0210ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0210ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0210ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0210ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0210ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0210ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0210ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0210ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0210ReportOutputExcelDataOnlyRadioButton(){
-return RO0210ReportOutputExcelDataOnlyRadioButton.isSelected();
 }
 
 public void click_RO0210CatalogueCategoryLabel(){
@@ -13430,6 +12983,144 @@ try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 public void selectbyind_RO0219HPCodeNameList(int inputdata) throws Exception {
 if(inputdata < 0)return;
 List<WebElement> options = RO0219HPCodeNameList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0219TransTypeLabel(){
+RO0219TransTypeLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0219TransTypeLabel_Actions(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0219TransTypeLabel).click(RO0219TransTypeLabel).perform();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0219TransTypeLabel_JavascriptExecutor(WebDriver driver){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO0219TransTypeLabel);
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO0219TransTypeLabel(){
+return RO0219TransTypeLabel.getText();
+}
+
+public void assertText_RO0219TransTypeLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO0219TransTypeLabel.getText());
+}
+
+public boolean verifyText_RO0219TransTypeLabel(String expectedValue){
+if(RO0219TransTypeLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO0219TransTypeLabel(String attributeName, String expectedValue){
+if(RO0219TransTypeLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0219TransTypeLabel(){
+if (getElement_RO0219TransTypeLabel() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0219TransTypeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0219TransTypeLabel()==null) return null;
+}
+RO0219TransTypeLabel.isDisplayed();
+return RO0219TransTypeLabel;
+}
+
+public WebElement verifyEnabled_RO0219TransTypeLabel() throws Exception {
+try{
+RO0219TransTypeLabel.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0219TransTypeLabel.isEnabled()) {
+throw new Exception("RO0219TransTypeLabel is not Enabled");
+}
+return RO0219TransTypeLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0219TransTypeLabel(){
+try{
+return waitForObject(this.PAGE, "RO0219TransTypeLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO0219TransTypeLabel(WebDriver driver){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0219TransTypeLabel).perform();
+RO0219TransTypeLabel.click();
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0219TransTypeList(String attributeName, String expectedValue){
+if(RO0219TransTypeList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0219TransTypeList(){
+if (getElement_RO0219TransTypeList() == null) {
+if(Properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(this.PAGE, "RO0219TransTypeList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
+if (getElement_RO0219TransTypeList()==null) return null;
+}
+RO0219TransTypeList.isDisplayed();
+return RO0219TransTypeList;
+}
+
+public WebElement verifyEnabled_RO0219TransTypeList() throws Exception {
+try{
+RO0219TransTypeList.isDisplayed();
+Thread.sleep(Properties.waitLong);
+if(!RO0219TransTypeList.isEnabled()) {
+throw new Exception("RO0219TransTypeList is not Enabled");
+}
+return RO0219TransTypeList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0219TransTypeList(){
+try{
+return waitForObject(this.PAGE, "RO0219TransTypeList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO0219TransTypeList(String inputdata){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO0219TransTypeList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO0219TransTypeList(int inputdata) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO0219TransTypeList.findElements(By.tagName("li"));
 if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
 options.get(inputdata).click();
 try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
@@ -15394,57 +15085,6 @@ public boolean isChecked_RO0295ReportOutputExcelRadioButton(){
 return RO0295ReportOutputExcelRadioButton.isSelected();
 }
 
-public boolean verifyAttribute_RO0295ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0295ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0295ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0295ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0295ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0295ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0295ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0295ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0295ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0295ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0295ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0295ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0295ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0295ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0295ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0295ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0295ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0295ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0295ReportOutputExcelDataOnlyRadioButton(){
-return RO0295ReportOutputExcelDataOnlyRadioButton.isSelected();
-}
-
 public boolean verifyAttribute_RO0295AvailableReqStatusList(String attributeName, String expectedValue){
 if(RO0295AvailableReqStatusList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
@@ -15749,57 +15389,6 @@ public boolean isChecked_RO0300ReportOutputExcelRadioButton(){
 return RO0300ReportOutputExcelRadioButton.isSelected();
 }
 
-public boolean verifyAttribute_RO0300ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0300ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0300ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0300ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0300ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0300ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0300ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0300ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0300ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0300ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0300ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0300ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0300ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0300ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0300ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0300ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0300ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0300ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0300ReportOutputExcelDataOnlyRadioButton(){
-return RO0300ReportOutputExcelDataOnlyRadioButton.isSelected();
-}
-
 public void fill_RO0300MassReqIDTextBox(String expectedValue, long millis) throws Exception {
 RO0300MassReqIDTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -16010,57 +15599,6 @@ try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 
 public boolean isChecked_RO0315ReportOutputExcelRadioButton(){
 return RO0315ReportOutputExcelRadioButton.isSelected();
-}
-
-public boolean verifyAttribute_RO0315ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0315ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0315ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0315ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0315ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0315ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0315ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0315ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0315ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0315ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0315ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0315ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0315ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0315ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0315ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0315ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0315ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0315ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0315ReportOutputExcelDataOnlyRadioButton(){
-return RO0315ReportOutputExcelDataOnlyRadioButton.isSelected();
 }
 
 public void click_RO0315DrilldownLevelLabel(){
@@ -16851,57 +16389,6 @@ public boolean isChecked_RO0350ReportOutputExcelRadioButton(){
 return RO0350ReportOutputExcelRadioButton.isSelected();
 }
 
-public boolean verifyAttribute_RO0350ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0350ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0350ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0350ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0350ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0350ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0350ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0350ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0350ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0350ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0350ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0350ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0350ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0350ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0350ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0350ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0350ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0350ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0350ReportOutputExcelDataOnlyRadioButton(){
-return RO0350ReportOutputExcelDataOnlyRadioButton.isSelected();
-}
-
 public void fill_RO0350StartDateTextBox(String expectedValue, long millis) throws Exception {
 RO0350StartDateTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -17193,57 +16680,6 @@ try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 
 public boolean isChecked_RO0365ReportOutputExcelRadioButton(){
 return RO0365ReportOutputExcelRadioButton.isSelected();
-}
-
-public boolean verifyAttribute_RO0365ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0365ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0365ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0365ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0365ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0365ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0365ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0365ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0365ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0365ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0365ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0365ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0365ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0365ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0365ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0365ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0365ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0365ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0365ReportOutputExcelDataOnlyRadioButton(){
-return RO0365ReportOutputExcelDataOnlyRadioButton.isSelected();
 }
 
 public void fill_RO0365StartDateTextBox(String expectedValue, long millis) throws Exception {
@@ -19727,57 +19163,6 @@ public boolean isChecked_RO0390ReportOutputExcelRadioButton(){
 return RO0390ReportOutputExcelRadioButton.isSelected();
 }
 
-public boolean verifyAttribute_RO0390ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0390ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0390ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0390ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0390ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0390ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0390ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0390ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0390ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0390ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0390ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0390ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0390ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0390ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0390ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0390ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0390ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0390ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0390ReportOutputExcelDataOnlyRadioButton(){
-return RO0390ReportOutputExcelDataOnlyRadioButton.isSelected();
-}
-
 public void fill_RO0390StartDateTextBox(String expectedValue, long millis) throws Exception {
 RO0390StartDateTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -21205,57 +20590,6 @@ try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
 
 public boolean isChecked_RO0430ReportOutputExcelRadioButton(){
 return RO0430ReportOutputExcelRadioButton.isSelected();
-}
-
-public boolean verifyAttribute_RO0430ReportOutputExcelDataOnlyRadioButton(String attributeName, String expectedValue){
-if(RO0430ReportOutputExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0430ReportOutputExcelDataOnlyRadioButton(){
-if (getElement_RO0430ReportOutputExcelDataOnlyRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO0430ReportOutputExcelDataOnlyRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO0430ReportOutputExcelDataOnlyRadioButton()==null) return null;
-}
-RO0430ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-return RO0430ReportOutputExcelDataOnlyRadioButton;
-}
-
-public WebElement verifyEnabled_RO0430ReportOutputExcelDataOnlyRadioButton() throws Exception {
-try{
-RO0430ReportOutputExcelDataOnlyRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
-if(!RO0430ReportOutputExcelDataOnlyRadioButton.isEnabled()) {
-throw new Exception("RO0430ReportOutputExcelDataOnlyRadioButton is not Enabled");
-}
-return RO0430ReportOutputExcelDataOnlyRadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0430ReportOutputExcelDataOnlyRadioButton(){
-try{
-return waitForObject(this.PAGE, "RO0430ReportOutputExcelDataOnlyRadioButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO0430ReportOutputExcelDataOnlyRadioButton(){
-if(!RO0430ReportOutputExcelDataOnlyRadioButton.isSelected()){
-RO0430ReportOutputExcelDataOnlyRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
-}
-}
-
-public boolean isChecked_RO0430ReportOutputExcelDataOnlyRadioButton(){
-return RO0430ReportOutputExcelDataOnlyRadioButton.isSelected();
 }
 
 public void fill_RO0430StartDateTextBox(String expectedValue, long millis) throws Exception {
@@ -23355,20 +22689,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0010HPCList]";
-if (verifyPresent_RO0010HPCList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0010HPLTypeLabel]";
 if (verifyPresent_RO0010HPLTypeLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0010HPLTypeList]";
-if (verifyPresent_RO0010HPLTypeList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23397,20 +22719,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0010ProductAltIDList]";
-if (verifyPresent_RO0010ProductAltIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0010MonthsToExpiryLabel]";
 if (verifyPresent_RO0010MonthsToExpiryLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0010MonthsToExpiryList]";
-if (verifyPresent_RO0010MonthsToExpiryList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23457,12 +22767,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0020DrillDownOrderDetailsList]";
-if (verifyPresent_RO0020DrillDownOrderDetailsList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0030ReportLabel]";
 if (verifyPresent_RO0030ReportLabel() == null) {
 test.fail(action + " - not present");
@@ -23471,12 +22775,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0030ReportOutputExcelRadioButton]";
 if (verifyPresent_RO0030ReportOutputExcelRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0030ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0030ReportOutputExcelDataOnlyRadioButton() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23499,38 +22797,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0030HPList]";
-if (verifyPresent_RO0030HPList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0030AvailableCICategoryList]";
-if (verifyPresent_RO0030AvailableCICategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0030SelectedCICategoryList]";
-if (verifyPresent_RO0030SelectedCICategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0030SelecteAllCICategoryButton]";
 if (verifyPresent_RO0030SelecteAllCICategoryButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0030AvailableProductAlternateIDList]";
-if (verifyPresent_RO0030AvailableProductAlternateIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0030SelectedProductAlternateIDList]";
-if (verifyPresent_RO0030SelectedProductAlternateIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23553,18 +22821,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0040AvailableCIList]";
-if (verifyPresent_RO0040AvailableCIList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0040SelectedCIList]";
-if (verifyPresent_RO0040SelectedCIList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0040SelecteAllCIButton]";
 if (verifyPresent_RO0040SelecteAllCIButton() == null) {
 test.fail(action + " - not present");
@@ -23577,32 +22833,14 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0040DrillDownOrderDetailsList]";
-if (verifyPresent_RO0040DrillDownOrderDetailsList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0040HPLabel]";
 if (verifyPresent_RO0040HPLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0040HPList]";
-if (verifyPresent_RO0040HPList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0040ReplenishmentSourceLabel]";
 if (verifyPresent_RO0040ReplenishmentSourceLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0040ReplenishmentSourceList]";
-if (verifyPresent_RO0040ReplenishmentSourceList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23615,18 +22853,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0050ReportOutputPDFRadioButton]";
 if (verifyPresent_RO0050ReportOutputPDFRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0050AvailableCIList]";
-if (verifyPresent_RO0050AvailableCIList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0050SelectedCIList]";
-if (verifyPresent_RO0050SelectedCIList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23649,32 +22875,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0060AvailableSDLList]";
-if (verifyPresent_RO0060AvailableSDLList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0060SelectedSDLList]";
-if (verifyPresent_RO0060SelectedSDLList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0060SelecteAllSDLButton]";
 if (verifyPresent_RO0060SelecteAllSDLButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0060AvailableHPList]";
-if (verifyPresent_RO0060AvailableHPList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0060SelectedHPList]";
-if (verifyPresent_RO0060SelectedHPList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23687,12 +22889,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0060RunByLabel]";
 if (verifyPresent_RO0060RunByLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0060RunByList]";
-if (verifyPresent_RO0060RunByList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23715,24 +22911,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0070ReturnToHPList]";
-if (verifyPresent_RO0070ReturnToHPList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0070AvailableDeliveryZonesList]";
-if (verifyPresent_RO0070AvailableDeliveryZonesList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0070SelectedDeliveryZonesList]";
-if (verifyPresent_RO0070SelectedDeliveryZonesList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0070SelecteAllDeliveryZonesButton]";
 if (verifyPresent_RO0070SelecteAllDeliveryZonesButton() == null) {
 test.fail(action + " - not present");
@@ -23751,32 +22929,14 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0090ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0090ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0090GroupByLabel]";
 if (verifyPresent_RO0090GroupByLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0090GroupByList]";
-if (verifyPresent_RO0090GroupByList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0090ReplenishmentSourceLabel]";
 if (verifyPresent_RO0090ReplenishmentSourceLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0090ReplenishmentSourceList]";
-if (verifyPresent_RO0090ReplenishmentSourceList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23789,24 +22949,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0100ReportOutputExcelRadioButton]";
 if (verifyPresent_RO0100ReportOutputExcelRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0100ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0100ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0100AvailableCIList]";
-if (verifyPresent_RO0100AvailableCIList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0100SelectedCIList]";
-if (verifyPresent_RO0100SelectedCIList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23829,24 +22971,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0120ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0120ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0120AvailableCIList]";
-if (verifyPresent_RO0120AvailableCIList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0120SelectedCIList]";
-if (verifyPresent_RO0120SelectedCIList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0120SelecteAllCIButton]";
 if (verifyPresent_RO0120SelecteAllCIButton() == null) {
 test.fail(action + " - not present");
@@ -23859,20 +22983,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0120HPCodeList]";
-if (verifyPresent_RO0120HPCodeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0120NumberofMonthsLabel]";
 if (verifyPresent_RO0120NumberofMonthsLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0120NumberofMonthsList]";
-if (verifyPresent_RO0120NumberofMonthsList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23895,38 +23007,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0150ReqTypeList]";
-if (verifyPresent_RO0150ReqTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0150AvailableDeliveryZoneList]";
-if (verifyPresent_RO0150AvailableDeliveryZoneList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0150SelectedDeliveryZoneList]";
-if (verifyPresent_RO0150SelectedDeliveryZoneList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0150SelecteAllDeliveryZoneButton]";
 if (verifyPresent_RO0150SelecteAllDeliveryZoneButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0150AvailableReqIDList]";
-if (verifyPresent_RO0150AvailableReqIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0150SelectedReqIDList]";
-if (verifyPresent_RO0150SelectedReqIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23943,20 +23025,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0150OriginalRePrintList]";
-if (verifyPresent_RO0150OriginalRePrintList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0150ReqTypeFO2Label]";
 if (verifyPresent_RO0150ReqTypeFO2Label() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0150ReqTypeFO2List]";
-if (verifyPresent_RO0150ReqTypeFO2List() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -23991,32 +23061,14 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0158ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0158ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0158DrilldownLevelLabel]";
 if (verifyPresent_RO0158DrilldownLevelLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0158DrilldownLevelList]";
-if (verifyPresent_RO0158DrilldownLevelList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0158ReturnToHPLabel]";
 if (verifyPresent_RO0158ReturnToHPLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0158ReturnToHPList]";
-if (verifyPresent_RO0158ReturnToHPList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24039,56 +23091,14 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0158ReturnTypeList]";
-if (verifyPresent_RO0158ReturnTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0158AvailableReturnStatusList]";
-if (verifyPresent_RO0158AvailableReturnStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0158SelectedReturnStatusList]";
-if (verifyPresent_RO0158SelectedReturnStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0158SelecteAllReturnStatusButton]";
 if (verifyPresent_RO0158SelecteAllReturnStatusButton() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0158AvailableCatalogueCategoryList]";
-if (verifyPresent_RO0158AvailableCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0158SelectedCatalogueCategoryList]";
-if (verifyPresent_RO0158SelectedCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0158SelecteAllCatalogueCategoryButton]";
 if (verifyPresent_RO0158SelecteAllCatalogueCategoryButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0158AvailableAlternateIDList]";
-if (verifyPresent_RO0158AvailableAlternateIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0158SelectedAlternateIDList]";
-if (verifyPresent_RO0158SelectedAlternateIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24117,32 +23127,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0160ReqTypeList]";
-if (verifyPresent_RO0160ReqTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0160ReqStatusLabel]";
 if (verifyPresent_RO0160ReqStatusLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0160ReqStatusList]";
-if (verifyPresent_RO0160ReqStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0160AvailableReqIDList]";
-if (verifyPresent_RO0160AvailableReqIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0160SelectedReqIDList]";
-if (verifyPresent_RO0160SelectedReqIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24171,20 +23157,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0180ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0180ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0180StartLabel]";
 if (verifyPresent_RO0180StartLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0180StartList]";
-if (verifyPresent_RO0180StartList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24195,20 +23169,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0180EndList]";
-if (verifyPresent_RO0180EndList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0180ReportUOMLabel]";
 if (verifyPresent_RO0180ReportUOMLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0180ReportUOMList]";
-if (verifyPresent_RO0180ReportUOMList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24219,32 +23181,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0180CatalogueCategoryList]";
-if (verifyPresent_RO0180CatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0180AgentLabel]";
 if (verifyPresent_RO0180AgentLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0180AgentList]";
-if (verifyPresent_RO0180AgentList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0180AvailableProductAlternateIDList]";
-if (verifyPresent_RO0180AvailableProductAlternateIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0180SelectedProductAlternateIDList]";
-if (verifyPresent_RO0180SelectedProductAlternateIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24267,32 +23205,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0190AvailableCatalogueCategoryList]";
-if (verifyPresent_RO0190AvailableCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0190SelectedCatalogueCategoryList]";
-if (verifyPresent_RO0190SelectedCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0190SelecteAllCatalogueCategoryButton]";
 if (verifyPresent_RO0190SelecteAllCatalogueCategoryButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0190AvailableProductAlternateIDList]";
-if (verifyPresent_RO0190AvailableProductAlternateIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0190SelectedProductAlternateIDList]";
-if (verifyPresent_RO0190SelectedProductAlternateIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24309,20 +23223,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0190HPTypeList]";
-if (verifyPresent_RO0190HPTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0190HPCodeNameLabel]";
 if (verifyPresent_RO0190HPCodeNameLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0190HPCodeNameList]";
-if (verifyPresent_RO0190HPCodeNameList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24339,44 +23241,14 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0200ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0200ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0200ReplenishmentSourceLabel]";
 if (verifyPresent_RO0200ReplenishmentSourceLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0200ReplenishmentSourceList]";
-if (verifyPresent_RO0200ReplenishmentSourceList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0200OSStatusLabel]";
 if (verifyPresent_RO0200OSStatusLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0200OSStatusList]";
-if (verifyPresent_RO0200OSStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0200AvailableOSList]";
-if (verifyPresent_RO0200AvailableOSList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0200SelectedOSList]";
-if (verifyPresent_RO0200SelectedOSList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24405,20 +23277,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0210ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0210ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0210CatalogueCategoryLabel]";
 if (verifyPresent_RO0210CatalogueCategoryLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0210CatalogueCategoryList]";
-if (verifyPresent_RO0210CatalogueCategoryList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24429,32 +23289,14 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0210ProductAlternateIDList]";
-if (verifyPresent_RO0210ProductAlternateIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0210RecallLotNumberLabel]";
 if (verifyPresent_RO0210RecallLotNumberLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0210RecallLotNumberList]";
-if (verifyPresent_RO0210RecallLotNumberList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0210HoldingPointLabel]";
 if (verifyPresent_RO0210HoldingPointLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0210HoldingPointList]";
-if (verifyPresent_RO0210HoldingPointList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24489,8 +23331,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0219HPCodeNameList]";
-if (verifyPresent_RO0219HPCodeNameList() == null) {
+action = "INV_ReportFilterPg [RO0219TransTypeLabel]";
+if (verifyPresent_RO0219TransTypeLabel() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24513,12 +23355,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0230HPNameList]";
-if (verifyPresent_RO0230HPNameList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0230StartDateTextBox]";
 if (verifyPresent_RO0230StartDateTextBox() == null) {
 test.fail(action + " - not present");
@@ -24531,32 +23367,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0230AvailableCatalogueCategoryList]";
-if (verifyPresent_RO0230AvailableCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0230SelectedCatalogueCategoryList]";
-if (verifyPresent_RO0230SelectedCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0230SelecteAllCatalogueCategoryButton]";
 if (verifyPresent_RO0230SelecteAllCatalogueCategoryButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0230AvailableProductAlternateIDList]";
-if (verifyPresent_RO0230AvailableProductAlternateIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0230SelectedProductAlternateIDList]";
-if (verifyPresent_RO0230SelectedProductAlternateIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24585,26 +23397,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0260ReqTypeList]";
-if (verifyPresent_RO0260ReqTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0260ReqIDTextBox]";
 if (verifyPresent_RO0260ReqIDTextBox() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0260AvailableDeliveryZonesList]";
-if (verifyPresent_RO0260AvailableDeliveryZonesList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0260SelectedDeliveryZonesList]";
-if (verifyPresent_RO0260SelectedDeliveryZonesList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24627,32 +23421,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0290AvailableHPTypesList]";
-if (verifyPresent_RO0290AvailableHPTypesList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0290SelectedHPTypesList]";
-if (verifyPresent_RO0290SelectedHPTypesList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0290SelecteAllHPTypesButton]";
 if (verifyPresent_RO0290SelecteAllHPTypesButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0290AvailableProductAlternateIDList]";
-if (verifyPresent_RO0290AvailableProductAlternateIDList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0290SelectedProductAlternateIDList]";
-if (verifyPresent_RO0290SelectedProductAlternateIDList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24681,24 +23451,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0295ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0295ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0295AvailableReqStatusList]";
-if (verifyPresent_RO0295AvailableReqStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0295SelectedReqStatusList]";
-if (verifyPresent_RO0295SelectedReqStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0295SelecteAllReqStatusButton]";
 if (verifyPresent_RO0295SelecteAllReqStatusButton() == null) {
 test.fail(action + " - not present");
@@ -24713,12 +23465,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0300ReportOutputExcelRadioButton]";
 if (verifyPresent_RO0300ReportOutputExcelRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0300ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0300ReportOutputExcelDataOnlyRadioButton() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24741,20 +23487,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0315ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0315ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0315DrilldownLevelLabel]";
 if (verifyPresent_RO0315DrilldownLevelLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0315DrilldownLevelList]";
-if (verifyPresent_RO0315DrilldownLevelList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24765,20 +23499,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0315HPTypeList]";
-if (verifyPresent_RO0315HPTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0315ReplenishmentSourceLabel]";
 if (verifyPresent_RO0315ReplenishmentSourceLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0315ReplenishmentSourceList]";
-if (verifyPresent_RO0315ReplenishmentSourceList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24813,12 +23535,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0350ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0350ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0350StartDateTextBox]";
 if (verifyPresent_RO0350StartDateTextBox() == null) {
 test.fail(action + " - not present");
@@ -24843,12 +23559,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0365ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0365ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0365StartDateTextBox]";
 if (verifyPresent_RO0365StartDateTextBox() == null) {
 test.fail(action + " - not present");
@@ -24867,12 +23577,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0365PanoramaUserList]";
-if (verifyPresent_RO0365PanoramaUserList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0370ReportLabel]";
 if (verifyPresent_RO0370ReportLabel() == null) {
 test.fail(action + " - not present");
@@ -24885,32 +23589,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0370AvailableCatalogueCategoryList]";
-if (verifyPresent_RO0370AvailableCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0370SelectedCatalogueCategoryList]";
-if (verifyPresent_RO0370SelectedCatalogueCategoryList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0370SelecteAllCatalogueCategoryButton]";
 if (verifyPresent_RO0370SelecteAllCatalogueCategoryButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0370AvailableContractStatusList]";
-if (verifyPresent_RO0370AvailableContractStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0370SelectedContractStatusList]";
-if (verifyPresent_RO0370SelectedContractStatusList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -24957,12 +23637,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0380IncludeHPLList]";
-if (verifyPresent_RO0380IncludeHPLList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0385ReportLabel]";
 if (verifyPresent_RO0385ReportLabel() == null) {
 test.fail(action + " - not present");
@@ -24981,32 +23655,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0385ManufacturerList]";
-if (verifyPresent_RO0385ManufacturerList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0385HPLTypeLabel]";
 if (verifyPresent_RO0385HPLTypeLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0385HPLTypeList]";
-if (verifyPresent_RO0385HPLTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0385AvailableTradeNameList]";
-if (verifyPresent_RO0385AvailableTradeNameList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0385SelectedTradeNameList]";
-if (verifyPresent_RO0385SelectedTradeNameList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -25025,12 +23675,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0385LotStatusLabel]";
 if (verifyPresent_RO0385LotStatusLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0385LotStatusList]";
-if (verifyPresent_RO0385LotStatusList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -25071,12 +23715,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0390ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0390ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0390StartDateTextBox]";
 if (verifyPresent_RO0390StartDateTextBox() == null) {
 test.fail(action + " - not present");
@@ -25085,18 +23723,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0390EndDateTextBox]";
 if (verifyPresent_RO0390EndDateTextBox() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0390AvailableHPChartList]";
-if (verifyPresent_RO0390AvailableHPChartList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0390SelectedHPChartList]";
-if (verifyPresent_RO0390SelectedHPChartList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -25113,20 +23739,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0390InvoiceStatusList]";
-if (verifyPresent_RO0390InvoiceStatusList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0390TransactionLabel]";
 if (verifyPresent_RO0390TransactionLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0390TransactionList]";
-if (verifyPresent_RO0390TransactionList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -25203,12 +23817,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO0430ReportOutputExcelDataOnlyRadioButton]";
-if (verifyPresent_RO0430ReportOutputExcelDataOnlyRadioButton() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO0430StartDateTextBox]";
 if (verifyPresent_RO0430StartDateTextBox() == null) {
 test.fail(action + " - not present");
@@ -25263,32 +23871,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO9200APageBreakList]";
-if (verifyPresent_RO9200APageBreakList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO9200AHPLTypeLabel]";
 if (verifyPresent_RO9200AHPLTypeLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO9200AHPLTypeList]";
-if (verifyPresent_RO9200AHPLTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO9200AAvailableHPLCodeList]";
-if (verifyPresent_RO9200AAvailableHPLCodeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO9200ASelectedHPLCodeList]";
-if (verifyPresent_RO9200ASelectedHPLCodeList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -25313,12 +23897,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO9200BVarianceBasedOnLabel]";
 if (verifyPresent_RO9200BVarianceBasedOnLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO9200BVarianceBasedOnList]";
-if (verifyPresent_RO9200BVarianceBasedOnList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -25353,32 +23931,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_ReportFilterPg [RO9200BSortSequenceList]";
-if (verifyPresent_RO9200BSortSequenceList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "INV_ReportFilterPg [RO9200BHPLTypeLabel]";
 if (verifyPresent_RO9200BHPLTypeLabel() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO9200BHPLTypeList]";
-if (verifyPresent_RO9200BHPLTypeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO9200BAvailableHPLCodeList]";
-if (verifyPresent_RO9200BAvailableHPLCodeList() == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO9200BSelectedHPLCodeList]";
-if (verifyPresent_RO9200BSelectedHPLCodeList() == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
