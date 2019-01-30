@@ -221,6 +221,19 @@ public class IMM_RO7450Action extends BaseAction{
 			         test.fail(action + " - report not generated");
 		           }
 			  
+			  action = "Verify logo present on report";
+			  if(res != null)
+			  {
+				   if(res.contains("Logo present") || res.contains("Logopresent"))
+				      {
+				       test.pass(action + " - verified");
+				      } else {
+					          test.fail(action + " Logo not present on report");  
+				             }
+			  }
+			  else {
+			         test.fail(action + " - report not generated");
+		           }
 			  
 			  action = "Click Return to go back to reports folder";
 			    if(reports.verifyPresent_ReturnButton()!= null) {
