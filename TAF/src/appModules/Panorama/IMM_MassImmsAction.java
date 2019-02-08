@@ -94,7 +94,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,300)");
 			  action = "Click Immunization forecast by Agent folder";
 			  if(imms.verifyPresent_ForecastByAgentButton()!= null) {
-				  imms.click_ForecastByAgentButton();
+				  imms.click_ForecastByAgentButton_JavascriptExecutor(driver);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -102,7 +102,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  
 			  action = "Click Refresh Forecast button";
 			  if(imms.verifyPresent_RefreshForecastButton()!= null) {
-				  imms.click_RefreshForecastButton();
+				  imms.click_RefreshForecastButton_JavascriptExecutor(driver);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
