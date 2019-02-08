@@ -91,7 +91,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  
 			  if (DOB.equals("!RANDOM!")) {
 				  //DOB = simpleDateFormat.format(simpleDateFormat.parse(ClientAutoGen.getDateOfBirth()));
-				  LocalDate startDate = LocalDate.of(1990, 1, 1); //start date
+				  LocalDate startDate = LocalDate.of(2005, 1, 1); //start date
 				    long start = startDate.toEpochDay();
 				    //System.out.println(start);
 				    LocalDate endDate = LocalDate.of(2017, 1, 1); //end date
