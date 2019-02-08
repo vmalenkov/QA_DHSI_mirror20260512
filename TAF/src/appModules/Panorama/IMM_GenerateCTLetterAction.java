@@ -11,6 +11,8 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Random;
 import java.util.Set;
+import java.util.regex.Pattern;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementNotVisibleException;
 import org.openqa.selenium.JavascriptExecutor;
@@ -358,7 +360,7 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  
 			  action = "Verify generated letter";
 			  if(res != null){
-				  if(res.contains(Client.LastName))
+				  if(Pattern.compile(Pattern.quote(Client.LastName), Pattern.CASE_INSENSITIVE).matcher(res).find())
 				  {
 				  test.pass(action + " - verified");
 				  } else {
