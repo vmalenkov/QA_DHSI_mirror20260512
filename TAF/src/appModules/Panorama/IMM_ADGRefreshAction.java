@@ -78,7 +78,7 @@ public class IMM_ADGRefreshAction extends BaseAction{
 			  Thread.sleep(Properties.waitLong);
 			  action = "Click Immunization Standard reports folder";
 			  if(ro7090b.verifyPresent_ShowImmReportButton()!= null) {
-				  ro7090b.click_ShowImmReportButton();
+				  ro7090b.click_ShowImmReportButton_JavascriptExecutor(driver);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -87,7 +87,7 @@ public class IMM_ADGRefreshAction extends BaseAction{
 			  action = "Click RO7090B";
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
 			  if(ro7090b.verifyPresent_RO7090BLink()!= null) {
-				  ro7090b.click_RO7090BLink();
+				  ro7090b.click_RO7090BLink_JavascriptExecutor(driver);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");

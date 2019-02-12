@@ -251,7 +251,7 @@ public class IMM_RO7002Action extends BaseAction{
 				  {
 					  //Provide form id in BaseAction.buildRequest method for which encoded key value paired request build is required to generate report
 					  res = BaseAction.postFormData(driver, Properties.host, request, "POST", Properties.user, Properties.psw, BaseAction.buildRequest(driver, "displayreport"), "pdf").replaceAll("[^A-Za-z0-9]+", "");
-					 // System.out.println(res);
+					  //System.out.println(res);
 				  test.pass(action + " - verified");
 				  } else {
 					  test.fail(action + " - not clickable");  
@@ -295,6 +295,19 @@ public class IMM_RO7002Action extends BaseAction{
 			         test.fail(action + " - report not generated");
 		           }
 			  
+			  action = "Verify logo present on report";
+			  if(res != null)
+			  {
+				   if(res.contains("Logo present") || res.contains("Logopresent"))
+				      {
+				       test.pass(action + " - verified");
+				      } else {
+					          test.fail(action + " Logo not present on report");  
+				             }
+			  }
+			  else {
+			         test.fail(action + " - report not generated");
+		           }
 			  
 			  action = "Click Return to go back to reports folder";
 			    if(reports.verifyPresent_ReturnButton()!= null) {

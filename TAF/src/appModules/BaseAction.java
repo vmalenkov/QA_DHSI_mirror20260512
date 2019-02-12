@@ -89,6 +89,7 @@ import com.aventstack.extentreports.Status;
 import utility.Properties;
 import utility.ScreenShot;
 import utility.Util;
+import utility.SaveImagesInPdf;
 
 public class BaseAction {
 
@@ -771,6 +772,9 @@ public class BaseAction {
 				TestPDF.parse();
 				report = new PDFTextStripper().getText(TestPDF.getPDDocument());
 				System.out.println("parse pdf:" + (Properties.reportingLevel<3 && report.length() > 99 ? report.substring(0,100) : report));
+				SaveImagesInPdf logo = new SaveImagesInPdf();
+				logo.getImage(TestPDF.getPDDocument());
+				report = report + logo.logoPresent;
 				break;
 			case "binary":
 				BufferedReader bufferedReader = null;
