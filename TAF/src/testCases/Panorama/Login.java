@@ -1,13 +1,6 @@
 package testCases.Panorama;
 
-import java.awt.Robot;
-import java.awt.Toolkit;
-import java.awt.datatransfer.Clipboard;
-import java.awt.datatransfer.StringSelection;
-import java.awt.event.KeyEvent;
 import java.io.IOException;
-//import java.util.concurrent.TimeUnit;
-
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
@@ -15,9 +8,6 @@ import org.openqa.selenium.Alert;
 import org.openqa.selenium.NoAlertPresentException;
 import org.openqa.selenium.UnhandledAlertException;
 import org.openqa.selenium.WebDriver;
-//import org.openqa.selenium.security.Credentials;
-//import org.openqa.selenium.security.UserAndPassword;
-
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
@@ -26,11 +16,10 @@ import appModules.BaseAction;
 import testCases.BaseTestCase;
 import utility.ExcelUtils;
 import utility.Properties;
-import utility.ScreenShot;
 import utility.Util;
 
 public class Login extends BaseTestCase{
-	public String Login_PROD(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String Login_PROD(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -42,9 +31,9 @@ public class Login extends BaseTestCase{
 			// 3));
 			driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));//.navigate().to
 
-			BaseAction.closeAlert(driver);
-			BaseAction.closeAlert(driver);
-			BaseAction.closeAlert(driver);
+			BaseAction.closeAlert(driver, properties);
+			BaseAction.closeAlert(driver, properties);
+			BaseAction.closeAlert(driver, properties);
 			
 			try {
 				appModules.BaseAction.clickOverridelink(driver);
@@ -59,7 +48,7 @@ public class Login extends BaseTestCase{
 			    }
 			}
 
-			appModules.eHealthPortal.eHealthPortalAction.LoginPROD(driver, test,
+			appModules.eHealthPortal.eHealthPortalAction.LoginPROD(driver, properties,test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 
@@ -84,14 +73,14 @@ public class Login extends BaseTestCase{
 			//}
 			// Switch window: Panorama-IMMU-AUP
 			action = "LoginPage_PPE [eHealth Portal - Panorama Window]";
-			if (appModules.BaseAction.waitForWindow(driver,"panorama.prod")) {    //for PROD
+			if (appModules.BaseAction.waitForWindow(driver,"panorama.prod",properties)) {    //for PROD
 			//	if (appModules.BaseAction.waitForWindow(driver,"trpanoramadhir.prod")) {  //for TRAIN
 				test.pass(action + " - switch");
 			} else {
 				throw new Exception(action);
 			};            
 			// TODO: SecurityWeb/Portal
-			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
+			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, properties ,test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
 			//Properties.host = "www.panorama.prod.ehealthontario.ca:8005";
@@ -99,14 +88,14 @@ public class Login extends BaseTestCase{
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5,properties);
 		return result;
 
 	}
 	
-	public String Login_PPE(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String Login_PPE(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -118,9 +107,9 @@ public class Login extends BaseTestCase{
 			// 3));
 			driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));//.navigate().to
 
-			BaseAction.closeAlert(driver);
-			BaseAction.closeAlert(driver);
-			BaseAction.closeAlert(driver);
+			BaseAction.closeAlert(driver, properties);
+			BaseAction.closeAlert(driver, properties);
+			BaseAction.closeAlert(driver, properties);
 			
 			try {
 				appModules.BaseAction.clickOverridelink(driver);
@@ -135,13 +124,13 @@ public class Login extends BaseTestCase{
 			    }
 			}
 
-			appModules.eHealthPortal.eHealthPortalAction.LoginPPE(driver, test,
+			appModules.eHealthPortal.eHealthPortalAction.LoginPPE(driver, properties, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 
 			// Switch window: Panorama-IMMU-AUP
 			action = "LoginPage_PPE [eHealth Portal - Panorama Window]";
-			if (appModules.BaseAction.switchToWindow(driver, "panorama.*\\.ppe\\.ehealthontario\\.ca")) {
+			if (appModules.BaseAction.switchToWindow(driver, "panorama.*\\.ppe\\.ehealthontario\\.ca",properties)) {
 				test.pass(action + " - switch");
 			} else {
 				throw new Exception(action);
@@ -157,39 +146,39 @@ public class Login extends BaseTestCase{
 			//appModules.Panorama.TermsOfAccessAction.agreeToTermsOfAccess(driver, test);
 			//Thread.sleep(Properties.waitLong*2);
 			// TODO: SecurityWeb/Portal
-			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
+			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, properties, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
            // Properties.host = "www.panoramadhir.ppe.ehealthontario.ca:8005";
-            Properties.user = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4);
-            Properties.psw = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5);
+            properties.user = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4);
+            properties.psw = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5);
             
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5,properties);
 		return result;
 
 	}
 	
-	public String Login_DTE(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String Login_DTE(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
 			// Thread.sleep(60000);
 			result = "Pass";
-			Properties.host = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).split("/")[0];
-			Properties.user = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2);
-			Properties.psw = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3);
+			properties.host = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).split("/")[0];
+			properties.user = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2);
+			properties.psw = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3);
 			
 			action = "LoginPage_DTE [Navigate to " + ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1) + " with User Name and Password]";
 			
-			String URL = "https://" + Properties.user 
+			String URL = "https://" + properties.user 
 									+ ":"
-									+ Properties.psw
+									+ properties.psw
 									+ "@" 
 									+ ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1);
 			
@@ -202,10 +191,10 @@ public class Login extends BaseTestCase{
 			}
 			
 			action = "Security Web Portal [Verify Page]";
-			appModules.Panorama.SecurityWebPortalAction.ValidateSecurityWebPortalPage(driver, test);
+			appModules.Panorama.SecurityWebPortalAction.ValidateSecurityWebPortalPage(driver, properties, test);
 			
 			// TODO: SecurityWeb/Portal
-			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, test,
+			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, properties, test,
 								ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
 								ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));				
 
@@ -214,10 +203,10 @@ public class Login extends BaseTestCase{
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 			
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5,properties);
 		return result;
 
 	}

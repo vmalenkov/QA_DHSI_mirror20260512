@@ -26,7 +26,7 @@ import utility.Util;
 
 public class InvPhysicalInventory extends BaseTestCase {
 
-	public String ManageCount_CreateNewTest(WebDriver driver, String dataRowNumber,
+	public String ManageCount_CreateNewTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,
 			ExtentReports report, ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -34,30 +34,30 @@ public class InvPhysicalInventory extends BaseTestCase {
 			result = "Pass";
 
 			action = "PhysicalInventory [Manage Count Navigate]";
-			appModules.Panorama.INVPhysicalInventoryAction.NavigateSearchAddPhysicalInventoryCount(driver, test);
+			appModules.Panorama.INVPhysicalInventoryAction.NavigateSearchAddPhysicalInventoryCount(driver, properties, test);
 
 			// Verify Page
 			action = "Search / Add Physical Inventory Count [Verify Page]";
-			appModules.Panorama.INVPhysicalInventoryAction.ValidateINV_SearchAddPhInCntPg(driver, test);
+			appModules.Panorama.INVPhysicalInventoryAction.ValidateINV_SearchAddPhInCntPg(driver, properties, test);
 
 			action = "Search / Add Physical Inventory Count [Create New Count Navigate]";
-			appModules.Panorama.INVPhysicalInventoryAction.NavigateCreateNewCount(driver, test);
+			appModules.Panorama.INVPhysicalInventoryAction.NavigateCreateNewCount(driver, properties, test);
 
 			action = "Create/Edit Count Parameters [Verify Page]";
-			appModules.Panorama.INVPhysicalInventoryAction.ValidateINV_CreateEditCntPrPg(driver, test);
+			appModules.Panorama.INVPhysicalInventoryAction.ValidateINV_CreateEditCntPrPg(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 
 	}
 
-	public String EnterRecountCountTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String EnterRecountCountTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -65,24 +65,24 @@ public class InvPhysicalInventory extends BaseTestCase {
 			result = "Pass";
 
 			action = "PhysicalInventory [Recount Data Navigate]";
-			appModules.Panorama.INVPhysicalInventoryAction.NavigateEnterRecountData(driver, test);
+			appModules.Panorama.INVPhysicalInventoryAction.NavigateEnterRecountData(driver, properties, test);
 
 			// Verify Page
 			action = "Search / Add Physical Inventory Count [Verify Page]";
-			appModules.Panorama.INVPhysicalInventoryAction.ValidateINV_PhsInvCntRecountPg(driver, test);
+			appModules.Panorama.INVPhysicalInventoryAction.ValidateINV_PhsInvCntRecountPg(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 
 	}
 
-	public String ProcessVarianceReportTest(WebDriver driver, String dataRowNumber,
+	public String ProcessVarianceReportTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,
 			ExtentReports report, ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -90,19 +90,19 @@ public class InvPhysicalInventory extends BaseTestCase {
 			result = "Pass";
 
 			action = "PhysicalInventory [Process Variance Report Navigate]";
-			appModules.Panorama.INVPhysicalInventoryAction.NavigateProcessVarianceReport(driver, test);
+			appModules.Panorama.INVPhysicalInventoryAction.NavigateProcessVarianceReport(driver, properties, test);
 
 			// Verify Page
 			action = "Reconcile Variance Parameters [Verify Page]";
-			appModules.Panorama.INVPhysicalInventoryAction.ValidateINV_RecncVarncPrmPg(driver, test);
+			appModules.Panorama.INVPhysicalInventoryAction.ValidateINV_RecncVarncPrmPg(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 
 	}

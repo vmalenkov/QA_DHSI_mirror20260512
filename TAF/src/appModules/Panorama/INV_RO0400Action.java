@@ -17,14 +17,14 @@ import utility.Properties;
 
 public class INV_RO0400Action extends INV_ROBaseAction {
 
-	public static void NavigateFilterPage(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateFilterPage(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportsPg INV_ReportsPg=(pageObjects.Panorama.INV_ReportsPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportsPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "Reports [RO0400 Navigate]";
-			INV_ReportsPg.click_RO0400Link_JavascriptExecutor(driver);
+			INV_ReportsPg.click_RO0400Link_JavascriptExecutor(driver, properties);
 			test.pass(action + " - clicked");
 						
 		} catch (Exception e) {
@@ -35,30 +35,30 @@ public class INV_RO0400Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void ValidateINV_ReportFilterPg(WebDriver driver, ExtentTest test) throws Exception {
+	public static void ValidateINV_ReportFilterPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, test);
+			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, properties, test);
 			
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "INV_ReportFilterPg [RO0400ReportLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO0400ReportLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0400ReportLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0400ReportOutputPDFRadioButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0400ReportOutputPDFRadioButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0400ReportOutputPDFRadioButton(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0400SPRNumberTextBox]";
-			if (INV_ReportFilterPg.verifyPresent_RO0400SPRNumberTextBox() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0400SPRNumberTextBox(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
@@ -71,19 +71,19 @@ public class INV_RO0400Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void Enter_SPRNumber(WebDriver driver, ExtentTest test, String inputdata) throws Exception {
+	public static void Enter_SPRNumber(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0400 Filters [SPRNumber TextBox]";
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0400SPRNumberTextBox());
-			if (INV_ReportFilterPg.verifyPresent_RO0400SPRNumberTextBox() != null) {
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0400SPRNumberTextBox(driver, properties), properties);
+			if (INV_ReportFilterPg.verifyPresent_RO0400SPRNumberTextBox(driver, properties) != null) {
 				INV_ReportFilterPg.fill_RO0400SPRNumberTextBox(inputdata, 0);
 
 				//Remove focus from the text box to update 
 				//Thread.sleep(Properties.waitImplicit);
-				INV_ReportFilterPg.click_RO0400ReportLabel();
+				INV_ReportFilterPg.click_RO0400ReportLabel(properties);
 				
 				if (INV_ReportFilterPg.verifyAttribute_RO0400SPRNumberTextBox("value", inputdata)) {
 					test.pass(action + " - filled [" + inputdata + "]");

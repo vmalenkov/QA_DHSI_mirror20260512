@@ -17,14 +17,14 @@ import utility.Properties;
 
 public class INV_RO0155Action extends INV_ROBaseAction {
 
-	public static void NavigateFilterPage(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateFilterPage(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportsPg INV_ReportsPg=(pageObjects.Panorama.INV_ReportsPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportsPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "Reports [RO0155 Navigate]";
-			INV_ReportsPg.click_RO0155Link_JavascriptExecutor(driver);
+			INV_ReportsPg.click_RO0155Link_JavascriptExecutor(driver, properties);
 			test.pass(action + " - clicked");
 						
 		} catch (Exception e) {
@@ -35,22 +35,22 @@ public class INV_RO0155Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void ValidateINV_ReportFilterPg(WebDriver driver, ExtentTest test) throws Exception {
+	public static void ValidateINV_ReportFilterPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, test);
+			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, properties, test);
 			
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "INV_ReportFilterPg [RO0155ReportLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO0155ReportLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0155ReportLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [RO0155ReportOutputPDFRadioButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0155ReportOutputPDFRadioButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0155ReportOutputPDFRadioButton(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");

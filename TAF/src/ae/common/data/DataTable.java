@@ -12,6 +12,7 @@ import jxl.write.WritableCell;
 import jxl.write.WritableSheet;
 import jxl.write.WriteException;
 import jxl.write.biff.RowsExceededException;
+import utility.Properties;
 
 public class DataTable {
 	private String tableNm = "";
@@ -20,11 +21,11 @@ public class DataTable {
 	
 	public DataTable(){}
 	
-	public DataTable(Sheet xlsSheet){
-		load(xlsSheet);
+	public DataTable(Sheet xlsSheet, Properties properties){
+		load(xlsSheet, properties);
 	}
 	
-	public void load(Sheet xlsSheet){
+	public void load(Sheet xlsSheet, Properties properties){
 		columns = new HashMap <Integer,String>();
 		rows = new HashMap <Integer,DataRow>();
 		
@@ -45,7 +46,7 @@ public class DataTable {
 			for (int j = 0;j<cells.length; j++ ){
 				cells[j] = xlsSheet.getRow(i).getCell(j);
 			}
-			DataRow row = new DataRow(i,columns,cells);
+			DataRow row = new DataRow(i,columns,cells, properties);
 			
 			rows.put(new Integer(i), row);
 		}

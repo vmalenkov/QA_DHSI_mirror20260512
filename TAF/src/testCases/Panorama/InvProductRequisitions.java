@@ -23,85 +23,85 @@ import utility.Util;
 
 public class InvProductRequisitions extends BaseTestCase {
 
-	public String SearchViewCreateRequisitionsTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String SearchViewCreateRequisitionsTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
 			result = "Pass";
 			// Thread.sleep(60000);
 			action = "Inventory Setup [Manage Requisitions - Navigate]";
-			appModules.Panorama.INVManageRequisitionsAction.NavigateManageRequisitions(driver, test);
+			appModules.Panorama.INVManageRequisitionsAction.NavigateManageRequisitions(driver, properties, test);
 
 			action = "Search / Add Requisition Product [Verify Page]";
-			appModules.Panorama.INVManageRequisitionsAction.ValidateINV_SrchAddReqProdPg(driver, test);
+			appModules.Panorama.INVManageRequisitionsAction.ValidateINV_SrchAddReqProdPg(driver, properties, test);
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Search / Add Requisition Produc [Add Ship To HP]";
-				appModules.Panorama.INVManageRequisitionsAction.NavigateShipToHPSearch(driver, test);
-				appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test,
+				appModules.Panorama.INVManageRequisitionsAction.NavigateShipToHPSearch(driver, properties, test);
+				appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, properties, test,
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1),
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 
 				action = "Search / Add Requisition Produc [Select Requisition Status]";
-				appModules.Panorama.INVManageRequisitionsAction.SelectStatus(driver, test, "Pending Approval");
+				appModules.Panorama.INVManageRequisitionsAction.SelectStatus(driver, properties, test, "Pending Approval");
 
 				action = "Search / Add Requisition Produc [Search Requisitions]";
-				appModules.Panorama.INVManageRequisitionsAction.NavigateSearch(driver, test);
+				appModules.Panorama.INVManageRequisitionsAction.NavigateSearch(driver, properties, test);
 
-				if (!appModules.Panorama.INVManageRequisitionsAction.VerifyRequisitionFound(driver, test)) {
+				if (!appModules.Panorama.INVManageRequisitionsAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Search / Add Requisition Produc [Select Requisition Status]";
-					appModules.Panorama.INVManageRequisitionsAction.SelectStatus(driver, test, "Pending Pick");
+					appModules.Panorama.INVManageRequisitionsAction.SelectStatus(driver, properties, test, "Pending Pick");
 
 					action = "Search / Add Requisition Produc [Search Requisitions]";
-					appModules.Panorama.INVManageRequisitionsAction.NavigateSearch(driver, test);
+					appModules.Panorama.INVManageRequisitionsAction.NavigateSearch(driver, properties, test);
 				}
 
-				if (appModules.Panorama.INVManageRequisitionsAction.VerifyRequisitionFound(driver, test)) {
+				if (appModules.Panorama.INVManageRequisitionsAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Search / Add Requisition Produc [Navigate Requisition ID]";
-					appModules.Panorama.INVManageRequisitionsAction.NavigateRequisitionIDLink(driver, test);
+					appModules.Panorama.INVManageRequisitionsAction.NavigateRequisitionIDLink(driver, properties, test);
 
 					if (test.getStatus() == Status.PASS) {
 						action = "View/Edit Requisition [Verify Page]";
-						appModules.Panorama.INVManageRequisitionsAction.ValidateINV_ViewEditReqPg(driver, test);
+						appModules.Panorama.INVManageRequisitionsAction.ValidateINV_ViewEditReqPg(driver, properties, test);
 
 						action = "View/Edit Requisition [Cancel Edit Requisition]";
-						appModules.Panorama.INVManageRequisitionsAction.NavigateViewEditReqPgCancell(driver, test);
+						appModules.Panorama.INVManageRequisitionsAction.NavigateViewEditReqPgCancell(driver, properties, test);
 					}
 				}
 
 				action = "Search / Add Requisition Produc [Create New Requisitions]";
-				appModules.Panorama.INVManageRequisitionsAction.NavigateCreateRequisition(driver, test);
+				appModules.Panorama.INVManageRequisitionsAction.NavigateCreateRequisition(driver, properties, test);
 
 				action = "Create New Requisition [Verify Page]";
-				appModules.Panorama.INVManageRequisitionsAction.ValidateINV_CreateNewReqPg(driver, test);
+				appModules.Panorama.INVManageRequisitionsAction.ValidateINV_CreateNewReqPg(driver, properties, test);
 
 				action = "Create New Requisition [Cancel Create Requisition]";
-				appModules.Panorama.INVManageRequisitionsAction.NavigateCreateNewReqPgCancell(driver, test);
+				appModules.Panorama.INVManageRequisitionsAction.NavigateCreateNewReqPgCancell(driver, properties, test);
 			}
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		} finally {
-			appModules.Panorama.INVProductRequisitionsAction.acceptAlert(driver);
+			appModules.Panorama.INVProductRequisitionsAction.acceptAlert(driver, properties);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 	}
 
-	public String ApproveRequisitionsTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String ApproveRequisitionsTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
 			result = "Pass";
 			// Thread.sleep(60000);
 			action = "Inventory Setup [Authorize / Approve - Navigate]";
-			appModules.Panorama.INVAuthorizeApproveRequisitionsAction.NavigateAuthorizeApprove(driver, test);
+			appModules.Panorama.INVAuthorizeApproveRequisitionsAction.NavigateAuthorizeApprove(driver, properties, test);
 
 			action = "Approve / Authorize - Search Requisitions [Verify Page]";
-			appModules.Panorama.INVAuthorizeApproveRequisitionsAction.ValidateINV_AuthAppReqSearchPg(driver, test);
+			appModules.Panorama.INVAuthorizeApproveRequisitionsAction.ValidateINV_AuthAppReqSearchPg(driver, properties, test);
 
 			if (test.getStatus() == Status.PASS) {
 				// action = "Approve / Authorize - Search Requisitions [Add Ship To HP]";
@@ -110,41 +110,41 @@ public class InvProductRequisitions extends BaseTestCase {
 				// appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test, "", "");
 
 				action = "Approve / Authorize - Search Requisitions [Search Requisitions]";
-				appModules.Panorama.INVAuthorizeApproveRequisitionsAction.NavigateSearch(driver, test);
+				appModules.Panorama.INVAuthorizeApproveRequisitionsAction.NavigateSearch(driver, properties, test);
 
-				if (!appModules.Panorama.INVAuthorizeApproveRequisitionsAction.VerifyRequisitionFound(driver, test)) {
+				if (!appModules.Panorama.INVAuthorizeApproveRequisitionsAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Approve / Authorize - Search Requisitions [Select Requisition Status]";
-					appModules.Panorama.INVAuthorizeApproveRequisitionsAction.SelectStatus(driver, test,
+					appModules.Panorama.INVAuthorizeApproveRequisitionsAction.SelectStatus(driver, properties, test,
 							"Pending Approval");
 
 					action = "Approve / Authorize - Search Requisitions [Search Requisitions]";
-					appModules.Panorama.INVAuthorizeApproveRequisitionsAction.NavigateSearch(driver, test);
+					appModules.Panorama.INVAuthorizeApproveRequisitionsAction.NavigateSearch(driver, properties, test);
 				}
 
-				if (!appModules.Panorama.INVAuthorizeApproveRequisitionsAction.VerifyRequisitionFound(driver, test)) {
+				if (!appModules.Panorama.INVAuthorizeApproveRequisitionsAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Approve / Authorize - Search Requisitions [Select Requisition Status]";
-					appModules.Panorama.INVAuthorizeApproveRequisitionsAction.SelectStatus(driver, test,
+					appModules.Panorama.INVAuthorizeApproveRequisitionsAction.SelectStatus(driver, properties, test,
 							"Pending Pick");
 
 					action = "Approve / Authorize - Search Requisitions [Search Requisitions]";
-					appModules.Panorama.INVAuthorizeApproveRequisitionsAction.NavigateSearch(driver, test);
+					appModules.Panorama.INVAuthorizeApproveRequisitionsAction.NavigateSearch(driver, properties, test);
 				}
 
-				if (appModules.Panorama.INVAuthorizeApproveRequisitionsAction.VerifyRequisitionFound(driver, test)) {
+				if (appModules.Panorama.INVAuthorizeApproveRequisitionsAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Approve / Authorize - Search Requisitions [Select Requisition]";
-					appModules.Panorama.INVAuthorizeApproveRequisitionsAction.SelectRequisition(driver, test);
+					appModules.Panorama.INVAuthorizeApproveRequisitionsAction.SelectRequisition(driver, properties, test);
 
 					if (test.getStatus() == Status.PASS) {
 						action = "Approve / Authorize - Search Requisitions [Navigate Approve]";
-						appModules.Panorama.INVAuthorizeApproveRequisitionsAction.NavigateApprove(driver, test);
+						appModules.Panorama.INVAuthorizeApproveRequisitionsAction.NavigateApprove(driver, properties, test);
 
 						action = "Approve / Authorize - Approve Requisition [Verify Page]";
-						appModules.Panorama.INVAuthorizeApproveRequisitionsAction.ValidateINV_ApproveReqPg(driver,
+						appModules.Panorama.INVAuthorizeApproveRequisitionsAction.ValidateINV_ApproveReqPg(driver, properties, 
 								test);
 
 						action = "Approve / Authorize - Approve Requisition [Cancel Approve Requisition]";
 						appModules.Panorama.INVAuthorizeApproveRequisitionsAction
-								.NavigateApproveRequisitionPgCancell(driver, test);
+								.NavigateApproveRequisitionPgCancell(driver, properties, test);
 					}
 				}
 
@@ -154,57 +154,57 @@ public class InvProductRequisitions extends BaseTestCase {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		} finally {
-			appModules.Panorama.INVAuthorizeApproveRequisitionsAction.acceptAlert(driver);
+			appModules.Panorama.INVAuthorizeApproveRequisitionsAction.acceptAlert(driver, properties);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 	}
 
-	public String PickRequisitionsTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String PickRequisitionsTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
 			result = "Pass";
 			// Thread.sleep(60000);
 			action = "Inventory Setup [Pick/pack/Ship Product - Navigate]";
-			appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePickPackShipProduct(driver, test);
+			appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePickPackShipProduct(driver, properties, test);
 
 			action = "Search Pick / Ship Requisitions [Verify Page]";
-			appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_SrchPickShipReqPg(driver, test);
+			appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_SrchPickShipReqPg(driver, properties, test);
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Search Pick / Ship Requisitions [Select Requisition Status]";
-				appModules.Panorama.INVPickPackShipRequisitionsAction.SelectStatus(driver, test, "Pending Pick");
+				appModules.Panorama.INVPickPackShipRequisitionsAction.SelectStatus(driver, properties, test, "Pending Pick");
 
 				action = "Search Pick / Ship Requisitions [Search Requisitions]";
-				appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, test);
+				appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, properties, test);
 
-				if (!appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, test)) {
+				if (!appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Search Pick / Ship Requisitions [Add Ship To HP]";
-					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateShipToHPSearch(driver, test);
-					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test,
+					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateShipToHPSearch(driver, properties, test);
+					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, properties, test,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1),
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 
 					action = "Search Pick / Ship Requisitions [Search Requisitions]";
-					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, test);
+					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, properties, test);
 				}
 
-				if (appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, test)) {
+				if (appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Search Pick / Ship Requisitions [Select Requisition]";
-					appModules.Panorama.INVPickPackShipRequisitionsAction.SelectRequisition(driver, test);
+					appModules.Panorama.INVPickPackShipRequisitionsAction.SelectRequisition(driver, properties, test);
 
 					if (test.getStatus() == Status.PASS) {
 						action = "Search Pick / Ship Requisitions [Pick List]";
-						appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePickList(driver, test);
+						appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePickList(driver, properties, test);
 
 						action = "Pick / Ship Requisition [Verify Page]";
-						appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_PickShipReqPg(driver, test);
+						appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_PickShipReqPg(driver, properties, test);
 
 						action = "Pick / Ship Requisition  [Cancel Pick Requisition]";
-						appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePickShipRequisitionCancell(driver,
+						appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePickShipRequisitionCancell(driver, properties, 
 								test);
 					}
 				}
@@ -215,55 +215,55 @@ public class InvProductRequisitions extends BaseTestCase {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		} finally {
-			appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver);
+			appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver, properties);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 	}
 
-	public String PackRequisitionsTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String PackRequisitionsTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
 			result = "Pass";
 			// Thread.sleep(60000);
 			action = "Inventory Setup [Pick/pack/Ship Product - Navigate]";
-			appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePickPackShipProduct(driver, test);
+			appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePickPackShipProduct(driver, properties, test);
 
 			action = "Search Pick / Ship Requisitions [Verify Page]";
-			appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_SrchPickShipReqPg(driver, test);
+			appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_SrchPickShipReqPg(driver, properties, test);
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Search Pick / Ship Requisitions [Select Requisition Status]";
-				appModules.Panorama.INVPickPackShipRequisitionsAction.SelectStatus(driver, test, "Picked");
+				appModules.Panorama.INVPickPackShipRequisitionsAction.SelectStatus(driver, properties, test, "Picked");
 
 				action = "Search Pick / Ship Requisitions [Search Requisitions]";
-				appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, test);
+				appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, properties, test);
 
-				if (!appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, test)) {
+				if (!appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Search Pick / Ship Requisitions [Add Ship To HP]";
-					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateShipToHPSearch(driver, test);
-					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test, "", "");
+					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateShipToHPSearch(driver, properties, test);
+					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, properties, test, "", "");
 
 					action = "Search Pick / Ship Requisitions [Search Requisitions]";
-					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, test);
+					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, properties, test);
 				}
 
-				if (appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, test)) {
+				if (appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Search Pick / Ship Requisitions [Select Requisition]";
-					appModules.Panorama.INVPickPackShipRequisitionsAction.SelectRequisition(driver, test);
+					appModules.Panorama.INVPickPackShipRequisitionsAction.SelectRequisition(driver, properties, test);
 
 					if (test.getStatus() == Status.PASS) {
 						action = "Search Pick / Ship Requisitions [Pack / Ship]";
-						appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePackShip(driver, test);
+						appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePackShip(driver, properties, test);
 
 						action = "Pack Requisition [Verify Page]";
-						appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_PackReqPg(driver, test);
+						appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_PackReqPg(driver, properties, test);
 
 						action = "Pick / Ship Requisition  [Cancel Pick Requisition]";
-						appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePackRequisitionCancell(driver,
+						appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePackRequisitionCancell(driver, properties, 
 								test);
 					}
 				}
@@ -274,15 +274,15 @@ public class InvProductRequisitions extends BaseTestCase {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		} finally {
-			appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver);
+			appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver, properties);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 	}
 
-	public String ShipRequisitionsTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String ShipRequisitionsTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -290,48 +290,48 @@ public class InvProductRequisitions extends BaseTestCase {
 			// Thread.sleep(60000);
 			action = "Inventory Setup [Pick/pack/Ship Product - Navigate]";
 
-			appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePickPackShipProduct(driver, test);
+			appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePickPackShipProduct(driver, properties, test);
 
 			action = "Search Pick / Ship Requisitions [Verify Page]";
-			appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_SrchPickShipReqPg(driver, test);
+			appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_SrchPickShipReqPg(driver, properties, test);
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Search Pick / Ship Requisitions [Select Ship from HP]";
-				appModules.Panorama.INVPickPackShipRequisitionsAction.SelectShipFrom(driver, test,
+				appModules.Panorama.INVPickPackShipRequisitionsAction.SelectShipFrom(driver, properties, test,
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6));
 
 				action = "Search Pick / Ship Requisitions [Select Requisition Status]";
-				appModules.Panorama.INVPickPackShipRequisitionsAction.SelectStatus(driver, test, "Shipped");
+				appModules.Panorama.INVPickPackShipRequisitionsAction.SelectStatus(driver, properties, test, "Shipped");
 
 				action = "Search Pick / Ship Requisitions [Search Requisitions]";
-				appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, test);
+				appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, properties, test);
 
-				if (!appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, test)) {
+				if (!appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Search Pick / Ship Requisitions [Add Ship To HP]";
-					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateShipToHPSearch(driver, test);
-					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test, "", "");
+					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateShipToHPSearch(driver, properties, test);
+					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, properties, test, "", "");
 
 					action = "Search Pick / Ship Requisitions [Search Requisitions]";
-					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, test);
+					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, properties, test);
 				}
 
-				if (appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, test)) {
+				if (appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Search Pick / Ship Requisitions [Select Requisition]";
-					appModules.Panorama.INVPickPackShipRequisitionsAction.SelectRequisition(driver, test);
+					appModules.Panorama.INVPickPackShipRequisitionsAction.SelectRequisition(driver, properties, test);
 
 					// Thread.sleep(Properties.waitLong);
 
 					if (test.getStatus() == Status.PASS) {
 						action = "Search Pick / Ship Requisitions [Pack / Ship]";
-						appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePackShip(driver, test);
+						appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePackShip(driver, properties, test);
 
 						action = "Pack Requisition [Verify Page]";
-						appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_PackReqPg(driver, test);
+						appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_PackReqPg(driver, properties, test);
 
 						if (test.getStatus() == Status.PASS) {
 							action = "Pack Requisition [Extract Requisition ID]";
 							String reqID = appModules.Panorama.INVPickPackShipRequisitionsAction
-									.ExtractPackRequisitionRequisitionID(driver, test);
+									.ExtractPackRequisitionRequisitionID(driver, properties, test);
 							System.out.println("reqID: " + reqID);
 
 							// TODO extract report id
@@ -374,7 +374,7 @@ public class InvProductRequisitions extends BaseTestCase {
 							// Shipping Label
 							action = "Pack Requisition [Select ShippingLabel]";
 							appModules.Panorama.INVPickPackShipRequisitionsAction
-									.SelectPackRequisitionPrintShippingLabel(driver, test,
+									.SelectPackRequisitionPrintShippingLabel(driver, properties, test,
 											ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 
 							if (labelRepID == null) {
@@ -388,17 +388,17 @@ public class InvProductRequisitions extends BaseTestCase {
 
 									urlparamsvalues.put(appModules.Panorama.INVPickPackShipRequisitionsAction.ReportId,
 											labelRepID);
-									Thread.sleep(Properties.waitShort);
+									Thread.sleep(properties.waitShort);
 									appModules.Panorama.INVPickPackShipRequisitionsAction
-											.ValidatePackRequisitionPrintLabels(driver, test,
+											.ValidatePackRequisitionPrintLabels(driver, properties, test,
 													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3),
 													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5)
 															.replace("%20", " "),
 													urlparamsvalues, new String[] { reqID });
 								} catch (Exception e) {
-									result = this.reportException(action, test, e, driver, reportFolder);
+									result = this.reportException(action, test, e, driver, properties, reportFolder);
 								} finally {
-									appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver);
+									appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver, properties);
 								}
 							}
 
@@ -406,7 +406,7 @@ public class InvProductRequisitions extends BaseTestCase {
 							// // PackingReport
 							action = "Pack Requisition [Select PackingReport]";
 							appModules.Panorama.INVPickPackShipRequisitionsAction.SelectPackRequisitionPackingReport(
-									driver, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
+									driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 
 							if (labelRepID == null) {
 								test.warning("Packing Report id is required");
@@ -418,17 +418,17 @@ public class InvProductRequisitions extends BaseTestCase {
 											appModules.Panorama.INVPickPackShipRequisitionsAction.RequisitionID, reqID);
 									urlparamsvalues.put(appModules.Panorama.INVPickPackShipRequisitionsAction.ReportId,
 											reportRepID);
-									Thread.sleep(Properties.waitShort);
+									Thread.sleep(properties.waitShort);
 									appModules.Panorama.INVPickPackShipRequisitionsAction
-											.ValidatePackRequisitionPrintReport(driver, test,
+											.ValidatePackRequisitionPrintReport(driver, properties, test,
 													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2),
 													ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)
 															.replace("%20", " "),
 													urlparamsvalues, new String[] { reqID });
 								} catch (Exception e) {
-									result = this.reportException(action, test, e, driver, reportFolder);
+									result = this.reportException(action, test, e, driver, properties, reportFolder);
 								} finally {
-									appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver);
+									appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver, properties);
 								}
 							}
 							// Thread.sleep(Properties.waitLong);
@@ -446,15 +446,15 @@ public class InvProductRequisitions extends BaseTestCase {
 			result = test.getStatus().toString();// "Fail";
 			// }
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		} finally {
-			appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver);
+			appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver, properties);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 	}
 
-	public String FastTrackPackRequisitionsTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String FastTrackPackRequisitionsTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -462,31 +462,31 @@ public class InvProductRequisitions extends BaseTestCase {
 			// Thread.sleep(60000);
 			action = "Inventory Setup [Pick/pack/Ship Product - Navigate]";
 
-			appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePickPackShipProduct(driver, test);
+			appModules.Panorama.INVPickPackShipRequisitionsAction.NavigatePickPackShipProduct(driver, properties, test);
 
 			action = "Search Pick / Ship Requisitions [Verify Page]";
-			appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_SrchPickShipReqPg(driver, test);
+			appModules.Panorama.INVPickPackShipRequisitionsAction.ValidateINV_SrchPickShipReqPg(driver, properties, test);
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Search Pick / Ship Requisitions [Select Requisition Status]";
-				appModules.Panorama.INVPickPackShipRequisitionsAction.SelectStatus(driver, test, "Picked");
+				appModules.Panorama.INVPickPackShipRequisitionsAction.SelectStatus(driver, properties, test, "Picked");
 
 				action = "Search Pick / Ship Requisitions [Search Requisitions]";
-				appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, test);
+				appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, properties, test);
 
-				if (!appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, test)) {
+				if (!appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Search Pick / Ship Requisitions [Add Ship To HP]";
-					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateShipToHPSearch(driver, test);
-					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test,
+					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateShipToHPSearch(driver, properties, test);
+					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, properties, test,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "");
 
 					action = "Search Pick / Ship Requisitions [Search Requisitions]";
-					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, test);
+					appModules.Panorama.INVPickPackShipRequisitionsAction.NavigateSearch(driver, properties, test);
 				}
 
-				if (appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, test)) {
+				if (appModules.Panorama.INVPickPackShipRequisitionsAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Search Pick / Ship Requisitions [Select Requisition]";
-					appModules.Panorama.INVPickPackShipRequisitionsAction.SelectRequisition(driver, test);
+					appModules.Panorama.INVPickPackShipRequisitionsAction.SelectRequisition(driver, properties, test);
 
 					/*
 					 * if (test.getStatus() == Status.PASS) { action =
@@ -517,58 +517,58 @@ public class InvProductRequisitions extends BaseTestCase {
 		} catch (
 
 		Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		} finally {
-			appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver);
+			appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver, properties);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 	}
 
-	public String ReceiveRequisitionTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String ReceiveRequisitionTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
 			result = "Pass";
 			// Thread.sleep(60000);
 			action = "Inventory Setup [ReceiveProduct - Navigate]";
-			appModules.Panorama.INVReceiveProductAction.NavigateReqReceiveProduct(driver, test);
+			appModules.Panorama.INVReceiveProductAction.NavigateReqReceiveProduct(driver, properties, test);
 
 			action = "Search Receive Requisition / Return [Verify Page]";
-			appModules.Panorama.INVReceiveProductAction.ValidateINV_SrchReceiveReqPg(driver, test);
+			appModules.Panorama.INVReceiveProductAction.ValidateINV_SrchReceiveReqPg(driver, properties, test);
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Search Receive Requisition / Return [Select Requisition Status]";
-				appModules.Panorama.INVReceiveProductAction.SelectStatus(driver, test, "Shipped");
+				appModules.Panorama.INVReceiveProductAction.SelectStatus(driver, properties, test, "Shipped");
 
 				action = "Search Receive Requisition / Return [Select Requisition Status]";
-				appModules.Panorama.INVReceiveProductAction.SelectRequisitionType(driver, test, "Regular");
+				appModules.Panorama.INVReceiveProductAction.SelectRequisitionType(driver, properties, test, "Regular");
 
 				action = "Search Receive Requisition / Return [Search Requisitions]";
-				appModules.Panorama.INVReceiveProductAction.NavigateSearch(driver, test);
+				appModules.Panorama.INVReceiveProductAction.NavigateSearch(driver, properties, test);
 
 				// test.fail("debug");
 
-				if (!appModules.Panorama.INVReceiveProductAction.VerifyRequisitionFound(driver, test)) {
+				if (!appModules.Panorama.INVReceiveProductAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Search Receive Requisition / Return [Add Ship To HP]";
-					appModules.Panorama.INVReceiveProductAction.NavigateShipToHPSearch(driver, test);
-					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test, "", "");
+					appModules.Panorama.INVReceiveProductAction.NavigateShipToHPSearch(driver, properties, test);
+					appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, properties, test, "", "");
 
 					action = "Search Receive Requisition / Return [Search Requisitions]";
-					appModules.Panorama.INVReceiveProductAction.NavigateSearch(driver, test);
+					appModules.Panorama.INVReceiveProductAction.NavigateSearch(driver, properties, test);
 				}
 
-				if (appModules.Panorama.INVReceiveProductAction.VerifyRequisitionFound(driver, test)) {
+				if (appModules.Panorama.INVReceiveProductAction.VerifyRequisitionFound(driver, properties, test)) {
 					action = "Search Receive Requisition / Return [Select Requisition]";
-					appModules.Panorama.INVReceiveProductAction.SelectRequisition(driver, test);
+					appModules.Panorama.INVReceiveProductAction.SelectRequisition(driver, properties, test);
 
 					if (test.getStatus() == Status.PASS) {
 						action = "Search Receive Requisition / Return [FastTrackPack]";
 						// Thread.sleep(Properties.waitLong);
-						appModules.Panorama.INVReceiveProductAction.NavigateReceiveRequisition(driver, test);
+						appModules.Panorama.INVReceiveProductAction.NavigateReceiveRequisition(driver, properties, test);
 
 						action = "Receive Shipment [Verify Page]";
-						appModules.Panorama.INVReceiveProductAction.ValidateINV_ReceiveShipmentPg(driver, test);
+						appModules.Panorama.INVReceiveProductAction.ValidateINV_ReceiveShipmentPg(driver, properties, test);
 
 					}
 				}
@@ -579,11 +579,11 @@ public class InvProductRequisitions extends BaseTestCase {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		} finally {
-			appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver);
+			appModules.Panorama.INVPickPackShipRequisitionsAction.acceptAlert(driver, properties);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 	}
 }

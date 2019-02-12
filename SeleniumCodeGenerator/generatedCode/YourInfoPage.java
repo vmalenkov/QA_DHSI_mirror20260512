@@ -1,85 +1,94 @@
 package pageObjects.ICON;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
+import utility.ObjectRepository;
+
 public class YourInfoPage extends  pageObjects.BasePage {
 
-@FindBy(how=How.XPATH, using=".//*[@id='patient-first-name']")
+public static final String PAGE = "ICON.YourInfoPage";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PatientFistNameTextBox")
 private WebElement PatientFistNameTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='patient-last-name']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PatientLastNameTextBox")
 private WebElement PatientLastNameTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='patient-dob']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PatientDOBTextBox")
 private WebElement PatientDOBTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='patient-sex-male']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PatientSexMaleButton")
 private WebElement PatientSexMaleButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='patient-sex-female']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PatientSexFemaleButton")
 private WebElement PatientSexFemaleButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='patient-sex-other']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PatientSexOtherButton")
 private WebElement PatientSexOtherButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='patient-oiid'][1]")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PatientOIIDTextBox")
 private WebElement PatientOIIDTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='submitter-email']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SubmitterEmailTextBox")
 private WebElement SubmitterEmailTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='submitter-email-confirm']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SubmitterEmailConfirmTextBox")
 private WebElement SubmitterEmailConfirmTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='pager-next-button'][./span='Address']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SaveYourInfoButton")
 private WebElement SaveYourInfoButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='submitter-phone']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PhoneTextBox")
 private WebElement PhoneTextBox;
 
-@FindBy(how=How.XPATH, using=".//datepicker/.//button")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DatePickerButton")
 private WebElement DatePickerButton;
 
-@FindBy(how=How.XPATH, using=".//datepicker/.//button[.='Today']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DatePickerTodayButton")
 private WebElement DatePickerTodayButton;
 
-@FindBy(how=How.XPATH, using=".//datepicker/.//button[.='2001']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DatePicker2001Button")
 private WebElement DatePicker2001Button;
 
-@FindBy(how=How.XPATH, using=".//datepicker/.//button[.='May']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DatePickerMayButton")
 private WebElement DatePickerMayButton;
 
-@FindBy(how=How.XPATH, using=".//datepicker/.//button[.='22']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DatePicker22Button")
 private WebElement DatePicker22Button;
 
-@FindBy(how=How.XPATH, using=".//datepicker")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DatePickerWebElement")
 private WebElement DatePickerWebElement;
 
-@FindBy(how=How.XPATH, using=".//*[@id='patient-dob-error']/div")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PatientDOBInputErrorLabel")
 private WebElement PatientDOBInputErrorLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='patient-first-name-error']/div")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PatientFirstNameInputErrorLabel")
 private WebElement PatientFirstNameInputErrorLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='patient-last-name-error']/div")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PatientLastNameInputErrorLabel")
 private WebElement PatientLastNameInputErrorLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='patient-sex-error']/div")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PatientSexInputErrorLabel")
 private WebElement PatientSexInputErrorLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='submitter-phone-error']/div")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PatientPhoneInputErrorLabel")
 private WebElement PatientPhoneInputErrorLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='submitter-first-name']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SubmitterFistNameTextBox")
 private WebElement SubmitterFistNameTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='submitter-last-name']")
+@SearchWith (inPage = YourInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SubmitterLastNameTextBox")
 private WebElement SubmitterLastNameTextBox;
 
 public void fill_PatientFistNameTextBox(String expectedValue, long millis) throws Exception {
@@ -90,14 +99,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_PatientFistNameTextBox(){
+public  void clear_PatientFistNameTextBox(Properties properties){
 PatientFistNameTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientFistNameTextBox(){
+public void click_PatientFistNameTextBox(Properties properties){
 PatientFistNameTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PatientFistNameTextBox(){
@@ -124,20 +133,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PatientFistNameTextBox(){
+public WebElement verifyPresent_PatientFistNameTextBox(WebDriver driver, Properties properties){
+if (getElement_PatientFistNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "PatientFistNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PatientFistNameTextBox(driver, properties)==null) return null;
+}
+PatientFistNameTextBox.isDisplayed();
+return PatientFistNameTextBox;
+}
+
+public WebElement verifyEnabled_PatientFistNameTextBox(Properties properties) throws Exception {
 try{
 PatientFistNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PatientFistNameTextBox.isEnabled()) {
+throw new Exception("PatientFistNameTextBox is not Enabled");
+}
 return PatientFistNameTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PatientFistNameTextBox(WebDriver driver){
+public WebElement getElement_PatientFistNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "PatientFistNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PatientFistNameTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientFistNameTextBox).perform();
 PatientFistNameTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_PatientLastNameTextBox(String expectedValue, long millis) throws Exception {
@@ -148,14 +180,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_PatientLastNameTextBox(){
+public  void clear_PatientLastNameTextBox(Properties properties){
 PatientLastNameTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientLastNameTextBox(){
+public void click_PatientLastNameTextBox(Properties properties){
 PatientLastNameTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PatientLastNameTextBox(){
@@ -182,20 +214,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PatientLastNameTextBox(){
+public WebElement verifyPresent_PatientLastNameTextBox(WebDriver driver, Properties properties){
+if (getElement_PatientLastNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "PatientLastNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PatientLastNameTextBox(driver, properties)==null) return null;
+}
+PatientLastNameTextBox.isDisplayed();
+return PatientLastNameTextBox;
+}
+
+public WebElement verifyEnabled_PatientLastNameTextBox(Properties properties) throws Exception {
 try{
 PatientLastNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PatientLastNameTextBox.isEnabled()) {
+throw new Exception("PatientLastNameTextBox is not Enabled");
+}
 return PatientLastNameTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PatientLastNameTextBox(WebDriver driver){
+public WebElement getElement_PatientLastNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "PatientLastNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PatientLastNameTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientLastNameTextBox).perform();
 PatientLastNameTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_PatientDOBTextBox(String expectedValue, long millis) throws Exception {
@@ -206,14 +261,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_PatientDOBTextBox(){
+public  void clear_PatientDOBTextBox(Properties properties){
 PatientDOBTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientDOBTextBox(){
+public void click_PatientDOBTextBox(Properties properties){
 PatientDOBTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PatientDOBTextBox(){
@@ -240,37 +295,60 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PatientDOBTextBox(){
+public WebElement verifyPresent_PatientDOBTextBox(WebDriver driver, Properties properties){
+if (getElement_PatientDOBTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "PatientDOBTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PatientDOBTextBox(driver, properties)==null) return null;
+}
+PatientDOBTextBox.isDisplayed();
+return PatientDOBTextBox;
+}
+
+public WebElement verifyEnabled_PatientDOBTextBox(Properties properties) throws Exception {
 try{
 PatientDOBTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PatientDOBTextBox.isEnabled()) {
+throw new Exception("PatientDOBTextBox is not Enabled");
+}
 return PatientDOBTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PatientDOBTextBox(WebDriver driver){
+public WebElement getElement_PatientDOBTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "PatientDOBTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PatientDOBTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientDOBTextBox).perform();
 PatientDOBTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientSexMaleButton(){
+public void click_PatientSexMaleButton(Properties properties){
 PatientSexMaleButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientSexMaleButton_Actions(WebDriver driver){
+public void click_PatientSexMaleButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientSexMaleButton).click(PatientSexMaleButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientSexMaleButton_JavascriptExecutor(WebDriver driver){
+public void click_PatientSexMaleButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PatientSexMaleButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_PatientSexMaleButton(String attributeName, String expectedValue){
@@ -281,30 +359,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PatientSexMaleButton(){
+public WebElement verifyPresent_PatientSexMaleButton(WebDriver driver, Properties properties){
+if (getElement_PatientSexMaleButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "PatientSexMaleButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PatientSexMaleButton(driver, properties)==null) return null;
+}
+PatientSexMaleButton.isDisplayed();
+return PatientSexMaleButton;
+}
+
+public WebElement verifyEnabled_PatientSexMaleButton(Properties properties) throws Exception {
 try{
 PatientSexMaleButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PatientSexMaleButton.isEnabled()) {
+throw new Exception("PatientSexMaleButton is not Enabled");
+}
 return PatientSexMaleButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_PatientSexFemaleButton(){
-PatientSexFemaleButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_PatientSexMaleButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "PatientSexMaleButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_PatientSexFemaleButton_Actions(WebDriver driver){
+public void click_PatientSexFemaleButton(Properties properties){
+PatientSexFemaleButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PatientSexFemaleButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientSexFemaleButton).click(PatientSexFemaleButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientSexFemaleButton_JavascriptExecutor(WebDriver driver){
+public void click_PatientSexFemaleButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PatientSexFemaleButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_PatientSexFemaleButton(String attributeName, String expectedValue){
@@ -315,30 +416,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PatientSexFemaleButton(){
+public WebElement verifyPresent_PatientSexFemaleButton(WebDriver driver, Properties properties){
+if (getElement_PatientSexFemaleButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "PatientSexFemaleButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PatientSexFemaleButton(driver, properties)==null) return null;
+}
+PatientSexFemaleButton.isDisplayed();
+return PatientSexFemaleButton;
+}
+
+public WebElement verifyEnabled_PatientSexFemaleButton(Properties properties) throws Exception {
 try{
 PatientSexFemaleButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PatientSexFemaleButton.isEnabled()) {
+throw new Exception("PatientSexFemaleButton is not Enabled");
+}
 return PatientSexFemaleButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_PatientSexOtherButton(){
-PatientSexOtherButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_PatientSexFemaleButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "PatientSexFemaleButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_PatientSexOtherButton_Actions(WebDriver driver){
+public void click_PatientSexOtherButton(Properties properties){
+PatientSexOtherButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PatientSexOtherButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientSexOtherButton).click(PatientSexOtherButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientSexOtherButton_JavascriptExecutor(WebDriver driver){
+public void click_PatientSexOtherButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PatientSexOtherButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_PatientSexOtherButton(String attributeName, String expectedValue){
@@ -349,11 +473,34 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PatientSexOtherButton(){
-try{
+public WebElement verifyPresent_PatientSexOtherButton(WebDriver driver, Properties properties){
+if (getElement_PatientSexOtherButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "PatientSexOtherButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PatientSexOtherButton(driver, properties)==null) return null;
+}
 PatientSexOtherButton.isDisplayed();
 return PatientSexOtherButton;
+}
+
+public WebElement verifyEnabled_PatientSexOtherButton(Properties properties) throws Exception {
+try{
+PatientSexOtherButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PatientSexOtherButton.isEnabled()) {
+throw new Exception("PatientSexOtherButton is not Enabled");
+}
+return PatientSexOtherButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PatientSexOtherButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "PatientSexOtherButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -366,14 +513,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_PatientOIIDTextBox(){
+public  void clear_PatientOIIDTextBox(Properties properties){
 PatientOIIDTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientOIIDTextBox(){
+public void click_PatientOIIDTextBox(Properties properties){
 PatientOIIDTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PatientOIIDTextBox(){
@@ -400,20 +547,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PatientOIIDTextBox(){
+public WebElement verifyPresent_PatientOIIDTextBox(WebDriver driver, Properties properties){
+if (getElement_PatientOIIDTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "PatientOIIDTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PatientOIIDTextBox(driver, properties)==null) return null;
+}
+PatientOIIDTextBox.isDisplayed();
+return PatientOIIDTextBox;
+}
+
+public WebElement verifyEnabled_PatientOIIDTextBox(Properties properties) throws Exception {
 try{
 PatientOIIDTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PatientOIIDTextBox.isEnabled()) {
+throw new Exception("PatientOIIDTextBox is not Enabled");
+}
 return PatientOIIDTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PatientOIIDTextBox(WebDriver driver){
+public WebElement getElement_PatientOIIDTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "PatientOIIDTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PatientOIIDTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientOIIDTextBox).perform();
 PatientOIIDTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_SubmitterEmailTextBox(String expectedValue, long millis) throws Exception {
@@ -424,14 +594,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_SubmitterEmailTextBox(){
+public  void clear_SubmitterEmailTextBox(Properties properties){
 SubmitterEmailTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SubmitterEmailTextBox(){
+public void click_SubmitterEmailTextBox(Properties properties){
 SubmitterEmailTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_SubmitterEmailTextBox(){
@@ -458,20 +628,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SubmitterEmailTextBox(){
+public WebElement verifyPresent_SubmitterEmailTextBox(WebDriver driver, Properties properties){
+if (getElement_SubmitterEmailTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "SubmitterEmailTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SubmitterEmailTextBox(driver, properties)==null) return null;
+}
+SubmitterEmailTextBox.isDisplayed();
+return SubmitterEmailTextBox;
+}
+
+public WebElement verifyEnabled_SubmitterEmailTextBox(Properties properties) throws Exception {
 try{
 SubmitterEmailTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SubmitterEmailTextBox.isEnabled()) {
+throw new Exception("SubmitterEmailTextBox is not Enabled");
+}
 return SubmitterEmailTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_SubmitterEmailTextBox(WebDriver driver){
+public WebElement getElement_SubmitterEmailTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "SubmitterEmailTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SubmitterEmailTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SubmitterEmailTextBox).perform();
 SubmitterEmailTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_SubmitterEmailConfirmTextBox(String expectedValue, long millis) throws Exception {
@@ -482,14 +675,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_SubmitterEmailConfirmTextBox(){
+public  void clear_SubmitterEmailConfirmTextBox(Properties properties){
 SubmitterEmailConfirmTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SubmitterEmailConfirmTextBox(){
+public void click_SubmitterEmailConfirmTextBox(Properties properties){
 SubmitterEmailConfirmTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_SubmitterEmailConfirmTextBox(){
@@ -516,37 +709,60 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SubmitterEmailConfirmTextBox(){
+public WebElement verifyPresent_SubmitterEmailConfirmTextBox(WebDriver driver, Properties properties){
+if (getElement_SubmitterEmailConfirmTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "SubmitterEmailConfirmTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SubmitterEmailConfirmTextBox(driver, properties)==null) return null;
+}
+SubmitterEmailConfirmTextBox.isDisplayed();
+return SubmitterEmailConfirmTextBox;
+}
+
+public WebElement verifyEnabled_SubmitterEmailConfirmTextBox(Properties properties) throws Exception {
 try{
 SubmitterEmailConfirmTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SubmitterEmailConfirmTextBox.isEnabled()) {
+throw new Exception("SubmitterEmailConfirmTextBox is not Enabled");
+}
 return SubmitterEmailConfirmTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_SubmitterEmailConfirmTextBox(WebDriver driver){
+public WebElement getElement_SubmitterEmailConfirmTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "SubmitterEmailConfirmTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SubmitterEmailConfirmTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SubmitterEmailConfirmTextBox).perform();
 SubmitterEmailConfirmTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SaveYourInfoButton(){
+public void click_SaveYourInfoButton(Properties properties){
 SaveYourInfoButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SaveYourInfoButton_Actions(WebDriver driver){
+public void click_SaveYourInfoButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SaveYourInfoButton).click(SaveYourInfoButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SaveYourInfoButton_JavascriptExecutor(WebDriver driver){
+public void click_SaveYourInfoButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SaveYourInfoButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SaveYourInfoButton(String attributeName, String expectedValue){
@@ -557,11 +773,34 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SaveYourInfoButton(){
-try{
+public WebElement verifyPresent_SaveYourInfoButton(WebDriver driver, Properties properties){
+if (getElement_SaveYourInfoButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "SaveYourInfoButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SaveYourInfoButton(driver, properties)==null) return null;
+}
 SaveYourInfoButton.isDisplayed();
 return SaveYourInfoButton;
+}
+
+public WebElement verifyEnabled_SaveYourInfoButton(Properties properties) throws Exception {
+try{
+SaveYourInfoButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SaveYourInfoButton.isEnabled()) {
+throw new Exception("SaveYourInfoButton is not Enabled");
+}
+return SaveYourInfoButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SaveYourInfoButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "SaveYourInfoButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -574,14 +813,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_PhoneTextBox(){
+public  void clear_PhoneTextBox(Properties properties){
 PhoneTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PhoneTextBox(){
+public void click_PhoneTextBox(Properties properties){
 PhoneTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PhoneTextBox(){
@@ -608,37 +847,60 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PhoneTextBox(){
+public WebElement verifyPresent_PhoneTextBox(WebDriver driver, Properties properties){
+if (getElement_PhoneTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "PhoneTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PhoneTextBox(driver, properties)==null) return null;
+}
+PhoneTextBox.isDisplayed();
+return PhoneTextBox;
+}
+
+public WebElement verifyEnabled_PhoneTextBox(Properties properties) throws Exception {
 try{
 PhoneTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PhoneTextBox.isEnabled()) {
+throw new Exception("PhoneTextBox is not Enabled");
+}
 return PhoneTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PhoneTextBox(WebDriver driver){
+public WebElement getElement_PhoneTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "PhoneTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PhoneTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PhoneTextBox).perform();
 PhoneTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DatePickerButton(){
+public void click_DatePickerButton(Properties properties){
 DatePickerButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DatePickerButton_Actions(WebDriver driver){
+public void click_DatePickerButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(DatePickerButton).click(DatePickerButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DatePickerButton_JavascriptExecutor(WebDriver driver){
+public void click_DatePickerButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", DatePickerButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_DatePickerButton(String attributeName, String expectedValue){
@@ -649,30 +911,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DatePickerButton(){
+public WebElement verifyPresent_DatePickerButton(WebDriver driver, Properties properties){
+if (getElement_DatePickerButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "DatePickerButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DatePickerButton(driver, properties)==null) return null;
+}
+DatePickerButton.isDisplayed();
+return DatePickerButton;
+}
+
+public WebElement verifyEnabled_DatePickerButton(Properties properties) throws Exception {
 try{
 DatePickerButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DatePickerButton.isEnabled()) {
+throw new Exception("DatePickerButton is not Enabled");
+}
 return DatePickerButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_DatePickerTodayButton(){
-DatePickerTodayButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_DatePickerButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "DatePickerButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_DatePickerTodayButton_Actions(WebDriver driver){
+public void click_DatePickerTodayButton(Properties properties){
+DatePickerTodayButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DatePickerTodayButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(DatePickerTodayButton).click(DatePickerTodayButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DatePickerTodayButton_JavascriptExecutor(WebDriver driver){
+public void click_DatePickerTodayButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", DatePickerTodayButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_DatePickerTodayButton(String attributeName, String expectedValue){
@@ -683,30 +968,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DatePickerTodayButton(){
+public WebElement verifyPresent_DatePickerTodayButton(WebDriver driver, Properties properties){
+if (getElement_DatePickerTodayButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "DatePickerTodayButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DatePickerTodayButton(driver, properties)==null) return null;
+}
+DatePickerTodayButton.isDisplayed();
+return DatePickerTodayButton;
+}
+
+public WebElement verifyEnabled_DatePickerTodayButton(Properties properties) throws Exception {
 try{
 DatePickerTodayButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DatePickerTodayButton.isEnabled()) {
+throw new Exception("DatePickerTodayButton is not Enabled");
+}
 return DatePickerTodayButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_DatePicker2001Button(){
-DatePicker2001Button.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_DatePickerTodayButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "DatePickerTodayButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_DatePicker2001Button_Actions(WebDriver driver){
+public void click_DatePicker2001Button(Properties properties){
+DatePicker2001Button.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DatePicker2001Button_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(DatePicker2001Button).click(DatePicker2001Button).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DatePicker2001Button_JavascriptExecutor(WebDriver driver){
+public void click_DatePicker2001Button_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", DatePicker2001Button);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_DatePicker2001Button(String attributeName, String expectedValue){
@@ -717,30 +1025,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DatePicker2001Button(){
+public WebElement verifyPresent_DatePicker2001Button(WebDriver driver, Properties properties){
+if (getElement_DatePicker2001Button(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "DatePicker2001Button");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DatePicker2001Button(driver, properties)==null) return null;
+}
+DatePicker2001Button.isDisplayed();
+return DatePicker2001Button;
+}
+
+public WebElement verifyEnabled_DatePicker2001Button(Properties properties) throws Exception {
 try{
 DatePicker2001Button.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DatePicker2001Button.isEnabled()) {
+throw new Exception("DatePicker2001Button is not Enabled");
+}
 return DatePicker2001Button;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_DatePickerMayButton(){
-DatePickerMayButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_DatePicker2001Button(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "DatePicker2001Button");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_DatePickerMayButton_Actions(WebDriver driver){
+public void click_DatePickerMayButton(Properties properties){
+DatePickerMayButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DatePickerMayButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(DatePickerMayButton).click(DatePickerMayButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DatePickerMayButton_JavascriptExecutor(WebDriver driver){
+public void click_DatePickerMayButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", DatePickerMayButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_DatePickerMayButton(String attributeName, String expectedValue){
@@ -751,30 +1082,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DatePickerMayButton(){
+public WebElement verifyPresent_DatePickerMayButton(WebDriver driver, Properties properties){
+if (getElement_DatePickerMayButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "DatePickerMayButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DatePickerMayButton(driver, properties)==null) return null;
+}
+DatePickerMayButton.isDisplayed();
+return DatePickerMayButton;
+}
+
+public WebElement verifyEnabled_DatePickerMayButton(Properties properties) throws Exception {
 try{
 DatePickerMayButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DatePickerMayButton.isEnabled()) {
+throw new Exception("DatePickerMayButton is not Enabled");
+}
 return DatePickerMayButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_DatePicker22Button(){
-DatePicker22Button.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_DatePickerMayButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "DatePickerMayButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_DatePicker22Button_Actions(WebDriver driver){
+public void click_DatePicker22Button(Properties properties){
+DatePicker22Button.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DatePicker22Button_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(DatePicker22Button).click(DatePicker22Button).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DatePicker22Button_JavascriptExecutor(WebDriver driver){
+public void click_DatePicker22Button_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", DatePicker22Button);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_DatePicker22Button(String attributeName, String expectedValue){
@@ -785,18 +1139,41 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DatePicker22Button(){
+public WebElement verifyPresent_DatePicker22Button(WebDriver driver, Properties properties){
+if (getElement_DatePicker22Button(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "DatePicker22Button");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DatePicker22Button(driver, properties)==null) return null;
+}
+DatePicker22Button.isDisplayed();
+return DatePicker22Button;
+}
+
+public WebElement verifyEnabled_DatePicker22Button(Properties properties) throws Exception {
 try{
 DatePicker22Button.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DatePicker22Button.isEnabled()) {
+throw new Exception("DatePicker22Button is not Enabled");
+}
 return DatePicker22Button;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_DatePickerWebElement(){
+public WebElement getElement_DatePicker22Button(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "DatePicker22Button");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_DatePickerWebElement(Properties properties){
 DatePickerWebElement.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_DatePickerWebElement(){
@@ -823,30 +1200,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DatePickerWebElement(){
+public WebElement verifyPresent_DatePickerWebElement(WebDriver driver, Properties properties){
+if (getElement_DatePickerWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "DatePickerWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DatePickerWebElement(driver, properties)==null) return null;
+}
+DatePickerWebElement.isDisplayed();
+return DatePickerWebElement;
+}
+
+public WebElement verifyEnabled_DatePickerWebElement(Properties properties) throws Exception {
 try{
 DatePickerWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DatePickerWebElement.isEnabled()) {
+throw new Exception("DatePickerWebElement is not Enabled");
+}
 return DatePickerWebElement;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_PatientDOBInputErrorLabel(){
-PatientDOBInputErrorLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_DatePickerWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "DatePickerWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_PatientDOBInputErrorLabel_Actions(WebDriver driver){
+public void click_PatientDOBInputErrorLabel(Properties properties){
+PatientDOBInputErrorLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PatientDOBInputErrorLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientDOBInputErrorLabel).click(PatientDOBInputErrorLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientDOBInputErrorLabel_JavascriptExecutor(WebDriver driver){
+public void click_PatientDOBInputErrorLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PatientDOBInputErrorLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PatientDOBInputErrorLabel(){
@@ -873,37 +1273,60 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PatientDOBInputErrorLabel(){
+public WebElement verifyPresent_PatientDOBInputErrorLabel(WebDriver driver, Properties properties){
+if (getElement_PatientDOBInputErrorLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "PatientDOBInputErrorLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PatientDOBInputErrorLabel(driver, properties)==null) return null;
+}
+PatientDOBInputErrorLabel.isDisplayed();
+return PatientDOBInputErrorLabel;
+}
+
+public WebElement verifyEnabled_PatientDOBInputErrorLabel(Properties properties) throws Exception {
 try{
 PatientDOBInputErrorLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PatientDOBInputErrorLabel.isEnabled()) {
+throw new Exception("PatientDOBInputErrorLabel is not Enabled");
+}
 return PatientDOBInputErrorLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PatientDOBInputErrorLabel(WebDriver driver){
+public WebElement getElement_PatientDOBInputErrorLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "PatientDOBInputErrorLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PatientDOBInputErrorLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientDOBInputErrorLabel).perform();
 PatientDOBInputErrorLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientFirstNameInputErrorLabel(){
+public void click_PatientFirstNameInputErrorLabel(Properties properties){
 PatientFirstNameInputErrorLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientFirstNameInputErrorLabel_Actions(WebDriver driver){
+public void click_PatientFirstNameInputErrorLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientFirstNameInputErrorLabel).click(PatientFirstNameInputErrorLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientFirstNameInputErrorLabel_JavascriptExecutor(WebDriver driver){
+public void click_PatientFirstNameInputErrorLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PatientFirstNameInputErrorLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PatientFirstNameInputErrorLabel(){
@@ -930,37 +1353,60 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PatientFirstNameInputErrorLabel(){
+public WebElement verifyPresent_PatientFirstNameInputErrorLabel(WebDriver driver, Properties properties){
+if (getElement_PatientFirstNameInputErrorLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "PatientFirstNameInputErrorLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PatientFirstNameInputErrorLabel(driver, properties)==null) return null;
+}
+PatientFirstNameInputErrorLabel.isDisplayed();
+return PatientFirstNameInputErrorLabel;
+}
+
+public WebElement verifyEnabled_PatientFirstNameInputErrorLabel(Properties properties) throws Exception {
 try{
 PatientFirstNameInputErrorLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PatientFirstNameInputErrorLabel.isEnabled()) {
+throw new Exception("PatientFirstNameInputErrorLabel is not Enabled");
+}
 return PatientFirstNameInputErrorLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PatientFirstNameInputErrorLabel(WebDriver driver){
+public WebElement getElement_PatientFirstNameInputErrorLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "PatientFirstNameInputErrorLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PatientFirstNameInputErrorLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientFirstNameInputErrorLabel).perform();
 PatientFirstNameInputErrorLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientLastNameInputErrorLabel(){
+public void click_PatientLastNameInputErrorLabel(Properties properties){
 PatientLastNameInputErrorLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientLastNameInputErrorLabel_Actions(WebDriver driver){
+public void click_PatientLastNameInputErrorLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientLastNameInputErrorLabel).click(PatientLastNameInputErrorLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientLastNameInputErrorLabel_JavascriptExecutor(WebDriver driver){
+public void click_PatientLastNameInputErrorLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PatientLastNameInputErrorLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PatientLastNameInputErrorLabel(){
@@ -987,37 +1433,60 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PatientLastNameInputErrorLabel(){
+public WebElement verifyPresent_PatientLastNameInputErrorLabel(WebDriver driver, Properties properties){
+if (getElement_PatientLastNameInputErrorLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "PatientLastNameInputErrorLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PatientLastNameInputErrorLabel(driver, properties)==null) return null;
+}
+PatientLastNameInputErrorLabel.isDisplayed();
+return PatientLastNameInputErrorLabel;
+}
+
+public WebElement verifyEnabled_PatientLastNameInputErrorLabel(Properties properties) throws Exception {
 try{
 PatientLastNameInputErrorLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PatientLastNameInputErrorLabel.isEnabled()) {
+throw new Exception("PatientLastNameInputErrorLabel is not Enabled");
+}
 return PatientLastNameInputErrorLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PatientLastNameInputErrorLabel(WebDriver driver){
+public WebElement getElement_PatientLastNameInputErrorLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "PatientLastNameInputErrorLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PatientLastNameInputErrorLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientLastNameInputErrorLabel).perform();
 PatientLastNameInputErrorLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientSexInputErrorLabel(){
+public void click_PatientSexInputErrorLabel(Properties properties){
 PatientSexInputErrorLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientSexInputErrorLabel_Actions(WebDriver driver){
+public void click_PatientSexInputErrorLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientSexInputErrorLabel).click(PatientSexInputErrorLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientSexInputErrorLabel_JavascriptExecutor(WebDriver driver){
+public void click_PatientSexInputErrorLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PatientSexInputErrorLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PatientSexInputErrorLabel(){
@@ -1044,37 +1513,60 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PatientSexInputErrorLabel(){
+public WebElement verifyPresent_PatientSexInputErrorLabel(WebDriver driver, Properties properties){
+if (getElement_PatientSexInputErrorLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "PatientSexInputErrorLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PatientSexInputErrorLabel(driver, properties)==null) return null;
+}
+PatientSexInputErrorLabel.isDisplayed();
+return PatientSexInputErrorLabel;
+}
+
+public WebElement verifyEnabled_PatientSexInputErrorLabel(Properties properties) throws Exception {
 try{
 PatientSexInputErrorLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PatientSexInputErrorLabel.isEnabled()) {
+throw new Exception("PatientSexInputErrorLabel is not Enabled");
+}
 return PatientSexInputErrorLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PatientSexInputErrorLabel(WebDriver driver){
+public WebElement getElement_PatientSexInputErrorLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "PatientSexInputErrorLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PatientSexInputErrorLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientSexInputErrorLabel).perform();
 PatientSexInputErrorLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientPhoneInputErrorLabel(){
+public void click_PatientPhoneInputErrorLabel(Properties properties){
 PatientPhoneInputErrorLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientPhoneInputErrorLabel_Actions(WebDriver driver){
+public void click_PatientPhoneInputErrorLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientPhoneInputErrorLabel).click(PatientPhoneInputErrorLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PatientPhoneInputErrorLabel_JavascriptExecutor(WebDriver driver){
+public void click_PatientPhoneInputErrorLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PatientPhoneInputErrorLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PatientPhoneInputErrorLabel(){
@@ -1101,20 +1593,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PatientPhoneInputErrorLabel(){
+public WebElement verifyPresent_PatientPhoneInputErrorLabel(WebDriver driver, Properties properties){
+if (getElement_PatientPhoneInputErrorLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "PatientPhoneInputErrorLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PatientPhoneInputErrorLabel(driver, properties)==null) return null;
+}
+PatientPhoneInputErrorLabel.isDisplayed();
+return PatientPhoneInputErrorLabel;
+}
+
+public WebElement verifyEnabled_PatientPhoneInputErrorLabel(Properties properties) throws Exception {
 try{
 PatientPhoneInputErrorLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PatientPhoneInputErrorLabel.isEnabled()) {
+throw new Exception("PatientPhoneInputErrorLabel is not Enabled");
+}
 return PatientPhoneInputErrorLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PatientPhoneInputErrorLabel(WebDriver driver){
+public WebElement getElement_PatientPhoneInputErrorLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "PatientPhoneInputErrorLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PatientPhoneInputErrorLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PatientPhoneInputErrorLabel).perform();
 PatientPhoneInputErrorLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_SubmitterFistNameTextBox(String expectedValue, long millis) throws Exception {
@@ -1125,14 +1640,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_SubmitterFistNameTextBox(){
+public  void clear_SubmitterFistNameTextBox(Properties properties){
 SubmitterFistNameTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SubmitterFistNameTextBox(){
+public void click_SubmitterFistNameTextBox(Properties properties){
 SubmitterFistNameTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_SubmitterFistNameTextBox(){
@@ -1159,20 +1674,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SubmitterFistNameTextBox(){
+public WebElement verifyPresent_SubmitterFistNameTextBox(WebDriver driver, Properties properties){
+if (getElement_SubmitterFistNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "SubmitterFistNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SubmitterFistNameTextBox(driver, properties)==null) return null;
+}
+SubmitterFistNameTextBox.isDisplayed();
+return SubmitterFistNameTextBox;
+}
+
+public WebElement verifyEnabled_SubmitterFistNameTextBox(Properties properties) throws Exception {
 try{
 SubmitterFistNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SubmitterFistNameTextBox.isEnabled()) {
+throw new Exception("SubmitterFistNameTextBox is not Enabled");
+}
 return SubmitterFistNameTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_SubmitterFistNameTextBox(WebDriver driver){
+public WebElement getElement_SubmitterFistNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "SubmitterFistNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SubmitterFistNameTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SubmitterFistNameTextBox).perform();
 SubmitterFistNameTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_SubmitterLastNameTextBox(String expectedValue, long millis) throws Exception {
@@ -1183,14 +1721,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_SubmitterLastNameTextBox(){
+public  void clear_SubmitterLastNameTextBox(Properties properties){
 SubmitterLastNameTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SubmitterLastNameTextBox(){
+public void click_SubmitterLastNameTextBox(Properties properties){
 SubmitterLastNameTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_SubmitterLastNameTextBox(){
@@ -1217,20 +1755,194 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SubmitterLastNameTextBox(){
+public WebElement verifyPresent_SubmitterLastNameTextBox(WebDriver driver, Properties properties){
+if (getElement_SubmitterLastNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourInfoPage.PAGE, "SubmitterLastNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SubmitterLastNameTextBox(driver, properties)==null) return null;
+}
+SubmitterLastNameTextBox.isDisplayed();
+return SubmitterLastNameTextBox;
+}
+
+public WebElement verifyEnabled_SubmitterLastNameTextBox(Properties properties) throws Exception {
 try{
 SubmitterLastNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SubmitterLastNameTextBox.isEnabled()) {
+throw new Exception("SubmitterLastNameTextBox is not Enabled");
+}
 return SubmitterLastNameTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_SubmitterLastNameTextBox(WebDriver driver){
+public WebElement getElement_SubmitterLastNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourInfoPage.PAGE, "SubmitterLastNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SubmitterLastNameTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SubmitterLastNameTextBox).perform();
 SubmitterLastNameTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
+String action = "";
+try {
+action = "YourInfoPage [PatientFistNameTextBox]";
+if (verifyPresent_PatientFistNameTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [PatientLastNameTextBox]";
+if (verifyPresent_PatientLastNameTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [PatientDOBTextBox]";
+if (verifyPresent_PatientDOBTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [PatientSexMaleButton]";
+if (verifyPresent_PatientSexMaleButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [PatientSexFemaleButton]";
+if (verifyPresent_PatientSexFemaleButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [PatientSexOtherButton]";
+if (verifyPresent_PatientSexOtherButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [PatientOIIDTextBox]";
+if (verifyPresent_PatientOIIDTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [SubmitterEmailTextBox]";
+if (verifyPresent_SubmitterEmailTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [SubmitterEmailConfirmTextBox]";
+if (verifyPresent_SubmitterEmailConfirmTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [SaveYourInfoButton]";
+if (verifyPresent_SaveYourInfoButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [PhoneTextBox]";
+if (verifyPresent_PhoneTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [DatePickerButton]";
+if (verifyPresent_DatePickerButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [DatePickerTodayButton]";
+if (verifyPresent_DatePickerTodayButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [DatePicker2001Button]";
+if (verifyPresent_DatePicker2001Button(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [DatePickerMayButton]";
+if (verifyPresent_DatePickerMayButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [DatePicker22Button]";
+if (verifyPresent_DatePicker22Button(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [DatePickerWebElement]";
+if (verifyPresent_DatePickerWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [PatientDOBInputErrorLabel]";
+if (verifyPresent_PatientDOBInputErrorLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [PatientFirstNameInputErrorLabel]";
+if (verifyPresent_PatientFirstNameInputErrorLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [PatientLastNameInputErrorLabel]";
+if (verifyPresent_PatientLastNameInputErrorLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [PatientSexInputErrorLabel]";
+if (verifyPresent_PatientSexInputErrorLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [PatientPhoneInputErrorLabel]";
+if (verifyPresent_PatientPhoneInputErrorLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [SubmitterFistNameTextBox]";
+if (verifyPresent_SubmitterFistNameTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourInfoPage [SubmitterLastNameTextBox]";
+if (verifyPresent_SubmitterLastNameTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
 
 }

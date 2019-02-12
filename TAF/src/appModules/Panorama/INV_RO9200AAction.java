@@ -17,14 +17,14 @@ import utility.Properties;
 
 public class INV_RO9200AAction extends INV_ROBaseAction {
 
-	public static void NavigateFilterPage(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateFilterPage(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportsPg INV_ReportsPg=(pageObjects.Panorama.INV_ReportsPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportsPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "Reports [RO9200A Navigate]";
-			INV_ReportsPg.click_RO9200ALink_JavascriptExecutor(driver);
+			INV_ReportsPg.click_RO9200ALink_JavascriptExecutor(driver, properties);
 			test.pass(action + " - clicked");
 						
 		} catch (Exception e) {
@@ -35,44 +35,44 @@ public class INV_RO9200AAction extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void ValidateINV_ReportFilterPg(WebDriver driver, ExtentTest test) throws Exception {
+	public static void ValidateINV_ReportFilterPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, test);
+			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, properties, test);
 			
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "INV_ReportFilterPg [RO9200AReportLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200AReportLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO9200AReportLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO9200AReportOutputPDFRadioButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200AReportOutputPDFRadioButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO9200AReportOutputPDFRadioButton(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO9200ACountNumberTextBox]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200ACountNumberTextBox() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO9200ACountNumberTextBox(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO9200APageBreakLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200APageBreakLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO9200APageBreakLabel(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO9200APageBreakList]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200APageBreakList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO9200APageBreakList(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
@@ -80,35 +80,35 @@ public class INV_RO9200AAction extends INV_ROBaseAction {
 			
 			
 			action = "INV_ReportFilterPg [RO9200AHPLTypeLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200AHPLTypeLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO9200AHPLTypeLabel(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO9200AHPLTypeList]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200AHPLTypeList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO9200AHPLTypeList(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO9200AAvailableHPLCodeList]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200AAvailableHPLCodeList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO9200AAvailableHPLCodeList(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO9200ASelectedHPLCodeList]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200ASelectedHPLCodeList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO9200ASelectedHPLCodeList(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO9200ASelecteAllHPLCodeButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200ASelecteAllHPLCodeButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO9200ASelecteAllHPLCodeButton(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
@@ -121,14 +121,14 @@ public class INV_RO9200AAction extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void Enter_CountNumber(WebDriver driver, ExtentTest test, String inputdata) throws Exception {
+	public static void Enter_CountNumber(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO9200A Filters [CountNumber TextBox]";
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO9200ACountNumberTextBox());
-			if (INV_ReportFilterPg.verifyPresent_RO9200ACountNumberTextBox() != null) {
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO9200ACountNumberTextBox(driver, properties), properties);
+			if (INV_ReportFilterPg.verifyPresent_RO9200ACountNumberTextBox(driver, properties) != null) {
 				INV_ReportFilterPg.fill_RO9200ACountNumberTextBox(inputdata, 0);
 
 				//Remove focus from the text box to update 
@@ -150,27 +150,27 @@ public class INV_RO9200AAction extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void Select_PageBreak(WebDriver driver, ExtentTest test, String inputdata) throws Exception {
+	public static void Select_PageBreak(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO9200APageBreakLabel());
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO9200APageBreakLabel(driver, properties), properties);
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO9200A Filters [Page Break Label]";
-			INV_ReportFilterPg.click_RO9200APageBreakLabel();
+			INV_ReportFilterPg.click_RO9200APageBreakLabel(properties);
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO9200APageBreakList());
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO9200APageBreakList(driver, properties), properties);
 			
 			action = "RO9200A Filters [Page Break List]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200APageBreakList() != null) {
+			if (INV_ReportFilterPg.verifyPresent_RO9200APageBreakList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
-					INV_ReportFilterPg.selectbyind_RO9200APageBreakList(DefaultListElementIndex);
+					INV_ReportFilterPg.selectbyind_RO9200APageBreakList(DefaultListElementIndex, properties);
 					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
 				}else {
-					INV_ReportFilterPg.select_RO9200APageBreakList(inputdata);
+					INV_ReportFilterPg.select_RO9200APageBreakList(inputdata, properties);
 					if (INV_ReportFilterPg.verifyText_RO9200APageBreakLabel(inputdata)) {
 						test.pass(action + " - selected [" + inputdata + "]");
 					}else {

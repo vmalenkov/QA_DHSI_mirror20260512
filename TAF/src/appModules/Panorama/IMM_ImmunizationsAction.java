@@ -28,7 +28,7 @@ import utility.Util;
 
 public class IMM_ImmunizationsAction extends BaseAction{	
 
-	public static void AddImmunizations(WebDriver driver,ExtentTest test) throws Exception{
+	public static void AddImmunizations(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		pageObjects.Panorama.IMM_Immunizations immunizations=(pageObjects.Panorama.IMM_Immunizations)BasePage.getWebPage(pageObjects.Panorama.IMM_Immunizations.PAGE, driver);
@@ -41,31 +41,31 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
 			  action = "Navigate to Immunization Profile Page";
 			  try {
-				  iMMPage258.click_ImmunizationProfileLink();
+				  iMMPage258.click_ImmunizationProfileLink(properties);
 			  } catch (ElementNotVisibleException e1)
 			  {
-				  iMMPage258.click_ImmunizationsLink();
-				  Thread.sleep(Properties.waitShort);
-				  iMMPage258.click_ImmunizationProfileLink();
+				  iMMPage258.click_ImmunizationsLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage258.click_ImmunizationProfileLink(properties);
 			  } catch (NoSuchElementException e1)
 			  { 
 				  try {
-				  iMMPage.click_ImmunizationProfileLink();
+				  iMMPage.click_ImmunizationProfileLink(properties);
 				  } catch (ElementNotVisibleException e2)
 				  {
-					  iMMPage.click_ImmunizationsLink();
-					  Thread.sleep(Properties.waitShort);
-					  iMMPage.click_ImmunizationProfileLink();
+					  iMMPage.click_ImmunizationsLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage.click_ImmunizationProfileLink(properties);
 				  }
 			  }
 			  
-			  if(Util.isAlertPresent()){
-		            System.out.println(Util.isAlertPresent());
-		            Properties.driver.switchTo().alert().accept();
-		            Thread.sleep(Properties.waitLong * 2);
+			  if(Util.isAlertPresent(driver)){
+		            System.out.println(Util.isAlertPresent(driver));
+		            properties.driver.switchTo().alert().accept();
+		            Thread.sleep(properties.waitLong * 2);
 		        }
 			  
-			  if(immunizations.verifyPresent_ImmunizationsLabel()!= null) {
+			  if(immunizations.verifyPresent_ImmunizationsLabel(driver, properties)!= null) {
 				  if(immunizations.verifyText_ImmunizationsLabel(immunizations.defaultvalue_ImmunizationsLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -77,23 +77,23 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  }
 			  
 			  action = "Click Add One Immunization";
-			  if(immunizations.verifyPresent_AddOneImmunizationButton()!= null) {
-				  immunizations.click_AddOneImmunizationButton();
+			  if(immunizations.verifyPresent_AddOneImmunizationButton(driver, properties)!= null) {
+				  immunizations.click_AddOneImmunizationButton(properties);
 					  test.pass(action + " - Clicked");
 				}else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "Click Add non-provider";
-			  if(immunizations.verifyPresent_AddNonProviderButton()!= null) {
-				  immunizations.click_AddNonProviderButton();
+			  if(immunizations.verifyPresent_AddNonProviderButton(driver, properties)!= null) {
+				  immunizations.click_AddNonProviderButton(properties);
 					  test.pass(action + " - Clicked");
 				}else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "Verify Add Immunizations window";
-			  if(immunizations.verifyPresent_AddImmunizationsLabel()!= null) {
+			  if(immunizations.verifyPresent_AddImmunizationsLabel(driver, properties)!= null) {
 				  if(immunizations.verifyText_AddImmunizationsLabel(immunizations.defaultvalue_AddImmunizationsLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -105,11 +105,11 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  }
 			  
 			  action = "Select agent";
-			  if(immunizations.verifyPresent_AgentButton()!= null) {
-				  immunizations.click_AgentButton();
-				  if(immunizations.verifyPresent_AgentLabel()!= null)
+			  if(immunizations.verifyPresent_AgentButton(driver, properties)!= null) {
+				  immunizations.click_AgentButton(properties);
+				  if(immunizations.verifyPresent_AgentLabel(driver, properties)!= null)
 				  {
-				  immunizations.click_AgentLabel();
+				  immunizations.click_AgentLabel(properties);
 				  test.pass(action + " - selected");
 				  } else {
 					  test.fail(action + " - agent not present");
@@ -123,8 +123,8 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 			  //Thread.sleep(Properties.waitLong);
 			  action = "Enter Date Administered";
-			  if(immunizations.verifyPresent_DateAdministeredTextBox()!= null) {
-				  immunizations.waitForDisabledElement(driver, immunizations.getElement_DateAdministeredTextBox());
+			  if(immunizations.verifyPresent_DateAdministeredTextBox(driver, properties)!= null) {
+				  immunizations.waitForDisabledElement(driver, immunizations.getElement_DateAdministeredTextBox(driver, properties), properties);
 				  immunizations.fill_DateAdministeredTextBox(format.format(date), 100);
 				  test.pass(action + " - entered");
 			 }else {
@@ -133,30 +133,30 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  format = new SimpleDateFormat("HH:mm");
 			 // ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 			  action = "Enter Time Administered";
-			  if(immunizations.verifyPresent_TimeAdministeredTextBox()!= null) {
-				  immunizations.waitForDisabledElement(driver, immunizations.getElement_TimeAdministeredTextBox());
+			  if(immunizations.verifyPresent_TimeAdministeredTextBox(driver, properties)!= null) {
+				  immunizations.waitForDisabledElement(driver, immunizations.getElement_TimeAdministeredTextBox(driver, properties), properties);
 				  immunizations.fill_TimeAdministeredTextBox(format.format(date).toString(), 100);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  //immunizations.waitForDisabledElement(driver, immunizations.getElement_AddImmunizationsLabel());
-			  immunizations.click_AddImmunizationsLabel();
+			  immunizations.click_AddImmunizationsLabel(properties);
 			  //Thread.sleep(Properties.waitLong*2);
 			  //((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)"); 
 			  action = "Select Consent obtained";
 			  
-			  immunizations.waitForDisabledElement(driver, immunizations.getElement_ConsentButton());
-			  if(immunizations.verifyPresent_ConsentButton()!= null) {
-				  immunizations.click_ConsentButton();
+			  immunizations.waitForDisabledElement(driver, immunizations.getElement_ConsentButton(driver, properties), properties);
+			  if(immunizations.verifyPresent_ConsentButton(driver, properties)!= null) {
+				  immunizations.click_ConsentButton(properties);
 				  //Thread.sleep(Properties.waitShort);
 				  
-				  immunizations.waitForDisabledElement(driver, immunizations.getElement_ConsentObtainedLabel());
+				  immunizations.waitForDisabledElement(driver, immunizations.getElement_ConsentObtainedLabel(driver, properties), properties);
 
-				  if(immunizations.verifyPresent_ConsentObtainedLabel()!= null)
+				  if(immunizations.verifyPresent_ConsentObtainedLabel(driver, properties)!= null)
 				  {
-				  immunizations.click_ConsentObtainedLabel();
+				  immunizations.click_ConsentObtainedLabel(properties);
 				  test.pass(action + " - selected");
 				  } else {
 					  test.fail(action + " - not present");
@@ -166,13 +166,13 @@ public class IMM_ImmunizationsAction extends BaseAction{
 		     }
 			  
 			  action = "Select provider";
-			  if(immunizations.verifyPresent_ProviderTextBox()!= null) {
+			  if(immunizations.verifyPresent_ProviderTextBox(driver, properties)!= null) {
 				  immunizations.fill_ProviderTextBox("xxSupport", 100);
 				  //Thread.sleep(Properties.waitLong*2);
-				  immunizations.waitForDisabledElement(driver, immunizations.getElement_ProviderLabel());
-				  if(immunizations.verifyPresent_ProviderLabel()!= null)
+				  immunizations.waitForDisabledElement(driver, immunizations.getElement_ProviderLabel(driver, properties), properties);
+				  if(immunizations.verifyPresent_ProviderLabel(driver, properties)!= null)
 				  {
-				  immunizations.click_ProviderLabel();
+				  immunizations.click_ProviderLabel(properties);
 				  //Thread.sleep(Properties.waitLong);
 				  test.pass(action + " - selected");
 				  } else {
@@ -182,15 +182,15 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  action = "Select LotNumber";
-			  if(immunizations.verifyPresent_LotNumberButton()!= null) {
-				  immunizations.click_LotNumberButton();
+			  if(immunizations.verifyPresent_LotNumberButton(driver, properties)!= null) {
+				  immunizations.click_LotNumberButton(properties);
 				  //Thread.sleep(Properties.waitShort);
-				  immunizations.waitForDisabledElement(driver, immunizations.getElement_LotNumberLabel());
-				  if(immunizations.verifyPresent_LotNumberLabel()!= null)
+				  immunizations.waitForDisabledElement(driver, immunizations.getElement_LotNumberLabel(driver, properties), properties);
+				  if(immunizations.verifyPresent_LotNumberLabel(driver, properties)!= null)
 				  {
-				  immunizations.click_LotNumberLabel();
+				  immunizations.click_LotNumberLabel(properties);
 				  test.pass(action + " - selected");
 				  } else {
 					  test.fail(action + " - lot number not present");
@@ -200,12 +200,12 @@ public class IMM_ImmunizationsAction extends BaseAction{
 		     }
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Select Site";
-			  if(immunizations.verifyPresent_SiteButton()!= null) {
-				  immunizations.click_SiteButton_JavascriptExecutor(driver);
-				  Thread.sleep(Properties.waitShort);
-				  if(immunizations.verifyPresent_SiteLabel()!= null)
+			  if(immunizations.verifyPresent_SiteButton(driver, properties)!= null) {
+				  immunizations.click_SiteButton_JavascriptExecutor(driver, properties);
+				  Thread.sleep(properties.waitShort);
+				  if(immunizations.verifyPresent_SiteLabel(driver, properties)!= null)
 				  {
-				  immunizations.click_SiteLabel_JavascriptExecutor(driver);
+				  immunizations.click_SiteLabel_JavascriptExecutor(driver, properties);
 				  test.pass(action + " - selected");
 				  } else {
 					  test.fail(action + " - site not present");
@@ -214,14 +214,14 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  //Thread.sleep(Properties.waitShort);
-			  immunizations.waitForDisabledElement(driver, immunizations.getElement_RouteButton());
+			  immunizations.waitForDisabledElement(driver, immunizations.getElement_RouteButton(driver, properties), properties);
 			  action = "Select Route";
-			  if(immunizations.verifyPresent_RouteButton()!= null) {
-				  immunizations.click_RouteButton();
+			  if(immunizations.verifyPresent_RouteButton(driver, properties)!= null) {
+				  immunizations.click_RouteButton(properties);
 				  //Thread.sleep(Properties.waitShort);
-				  if(immunizations.verifyPresent_RouteLabel()!= null)
+				  if(immunizations.verifyPresent_RouteLabel(driver, properties)!= null)
 				  {
-				  immunizations.click_RouteLabel();
+				  immunizations.click_RouteLabel(properties);
 				  test.pass(action + " - selected");
 				  } else {
 					  test.fail(action + " - Route not present");
@@ -231,25 +231,25 @@ public class IMM_ImmunizationsAction extends BaseAction{
 		     }
 			 // ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,100)");
 			  //Thread.sleep(Properties.waitShort);
-			  immunizations.waitForDisabledElement(driver, immunizations.getElement_ApplyButton());
+			  immunizations.waitForDisabledElement(driver, immunizations.getElement_ApplyButton(driver, properties), properties);
 			  action = "Click Apply immunization";
-			  if(immunizations.verifyPresent_ApplyButton()!= null) {
-				  immunizations.click_ApplyButton_JavascriptExecutor(driver);
+			  if(immunizations.verifyPresent_ApplyButton(driver, properties)!= null) {
+				  immunizations.click_ApplyButton_JavascriptExecutor(driver, properties);
 				  test.pass(action + " - Clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Verify immunization added";
-			  if(immunizations.verifyPresent_SelectRadioButton()!= null) {
+			  if(immunizations.verifyPresent_SelectRadioButton(driver, properties)!= null) {
 				  test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Click Save immunization";
-			  if(immunizations.verifyPresent_SaveButton()!= null) {
-				  immunizations.click_SaveButton();
+			  if(immunizations.verifyPresent_SaveButton(driver, properties)!= null) {
+				  immunizations.click_SaveButton(properties);
 				  test.pass(action + " - Clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -259,7 +259,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
 			  
 			  action = "Verify immunization saved successfully";
-			  if(immunizations.verifyPresent_ImmunizationsSavedLabel()!= null) {
+			  if(immunizations.verifyPresent_ImmunizationsSavedLabel(driver, properties)!= null) {
 				  if(immunizations.verifyText_ImmunizationsSavedLabel(immunizations.defaultvalue_ImmunizationsSavedLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -274,8 +274,8 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			test.fail(action + " - failed");
 			try
 			{
-			if(immunizations.verifyPresent_CloseAddImmButton()!= null)
-				immunizations.click_CloseAddImmButton_JavascriptExecutor(driver);
+			if(immunizations.verifyPresent_CloseAddImmButton(driver, properties)!= null)
+				immunizations.click_CloseAddImmButton_JavascriptExecutor(driver, properties);
 			}
 			catch(ElementNotVisibleException e1) {}
 			throw e;

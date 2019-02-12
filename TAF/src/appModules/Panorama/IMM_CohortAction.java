@@ -30,7 +30,7 @@ import utility.Util;
 
 public class IMM_CohortAction extends BaseAction{	
 
-	public static void Cohort(WebDriver driver,ExtentTest test) throws Exception{
+	public static void Cohort(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		try{
@@ -41,21 +41,21 @@ public class IMM_CohortAction extends BaseAction{
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
 			  action = "Navigate to search cohort Page";
 			  try {
-				  iMMPage.click_SearchCohortsLink();
+				  iMMPage.click_SearchCohortsLink(properties);
 			  } catch (ElementNotVisibleException e1)
 			  {
-				  iMMPage.click_CohortLink();
-				  Thread.sleep(Properties.waitShort);
-				  iMMPage.click_SearchCohortsLink();
+				  iMMPage.click_CohortLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage.click_SearchCohortsLink(properties);
 			  } 
 			  
-			  if(Util.isAlertPresent()){
-		            System.out.println(Util.isAlertPresent());
-		            Properties.driver.switchTo().alert().accept();
-		            Thread.sleep(Properties.waitLong * 2);
+			  if(Util.isAlertPresent(driver)){
+		            System.out.println(Util.isAlertPresent(driver));
+		            properties.driver.switchTo().alert().accept();
+		            Thread.sleep(properties.waitLong * 2);
 		        }
 			  
-			  if(cohort.verifyPresent_CohortLabel()!= null) {
+			  if(cohort.verifyPresent_CohortLabel(driver, properties)!= null) {
 				  if(cohort.verifyText_CohortLabel(cohort.defaultvalue_CohortLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -67,7 +67,7 @@ public class IMM_CohortAction extends BaseAction{
 			  }
 			  
 			  action = "Enter cohort ID";
-			  if(cohort.verifyPresent_CohortIdTextBox()!= null) {
+			  if(cohort.verifyPresent_CohortIdTextBox(driver, properties)!= null) {
 				  cohort.fill_CohortIdTextBox(IMM_MassImmsAction.cohortId, 100);
 				  test.pass(action + " " + IMM_MassImmsAction.cohortId +" - entered");
 			 }else {
@@ -75,8 +75,8 @@ public class IMM_CohortAction extends BaseAction{
 		     }
 			 
 		  	  action = "Click search button";
-			  if(cohort.verifyPresent_SearchButton()!= null) {
-				  cohort.click_SearchButton();
+			  if(cohort.verifyPresent_SearchButton(driver, properties)!= null) {
+				  cohort.click_SearchButton(properties);
 				  test.pass(action + " - clicked");
 			 } else {
 			   test.fail(action + " - not present");
@@ -84,10 +84,10 @@ public class IMM_CohortAction extends BaseAction{
 			  
 			//WebDriverWait wait = new WebDriverWait(driver, 10); 
 			//WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(".//*[@id='pageForm:validateButton']")));
-			  Thread.sleep(Properties.waitShort);  
+			  Thread.sleep(properties.waitShort);  
 			  
 			  action = "Verify search result display";
-			  if(cohort.verifyPresent_TotalLabel()!= null) {
+			  if(cohort.verifyPresent_TotalLabel(driver, properties)!= null) {
 				  if(cohort.verifyText_TotalLabel(cohort.defaultvalue_TotalLabel())) {
 					  test.pass(action + " - verified");
 				  }else {

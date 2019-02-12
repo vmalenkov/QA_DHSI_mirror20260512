@@ -42,18 +42,18 @@ public class BasePage {
 	protected WebElement element = null;
 	//public static boolean isElementFound = false;
 	
-	public void waitForElement(WebDriver driver, WebElement we){
-		Util.printLog(null,"**************"+ we.getTagName() +" checking..............",6);
+	public void waitForElement(WebDriver driver, WebElement we, Properties properties){
+		Util.printLog(null,"**************"+ we.getTagName() +" checking..............",6, properties);
 		WebDriverWait wait = new WebDriverWait(driver, 60);
 		wait.until(ExpectedConditions.elementToBeClickable(we));
-		Util.printLog(null,"**************"+ we.getTagName() +" is ready**************",6);
+		Util.printLog(null,"**************"+ we.getTagName() +" is ready**************",6, properties);
 
 	}
 	
-	public WebElement findObj(WebDriver driver, IdentifierType identifierType, String identifier, boolean doHighlight,long MaxWaitSec) throws Exception {
+	public WebElement findObj(WebDriver driver, IdentifierType identifierType, String identifier, boolean doHighlight,long MaxWaitSec, Properties properties) throws Exception {
 		//System.out.println("HERE");
 		if (element!=null) element = null; 
-		Util.printLog(null,"IDENTIFIER TYPE "+ identifierType + " "+ "IDENTIFIER "+identifier,6);
+		Util.printLog(null,"IDENTIFIER TYPE "+ identifierType + " "+ "IDENTIFIER "+identifier,6, properties);
 		WebDriverWait wait = new WebDriverWait(driver, MaxWaitSec);	
 		//System.out.println("HERE3");
 		try{
@@ -74,11 +74,11 @@ public class BasePage {
 					int frameIndex = Integer.parseInt(identifier);
 					driver.switchTo().defaultContent();
 					List<WebElement> frameset=driver.findElements(By.tagName("frame"));
-					if(Properties.reportingLevel>1){
-						Util.printLog(null,"Current FrameSet:",6);
+					if(properties.reportingLevel>1){
+						Util.printLog(null,"Current FrameSet:",6, properties);
 						for (WebElement framename :frameset)
 						{
-							Util.printLog(null,"frame id:" + framename.getAttribute("name"),6);
+							Util.printLog(null,"frame id:" + framename.getAttribute("name"),6, properties);
 				        }
 					}
 					if(frameset.size()>=frameIndex){
@@ -118,13 +118,13 @@ public class BasePage {
 		}
 	}
 	
-	public static boolean superClick(WebElement we, WebDriver driver) throws Exception {
+	public static boolean superClick(WebElement we, WebDriver driver, Properties properties) throws Exception {
 		Actions actions = new Actions(driver);
 		JavascriptExecutor executor = (JavascriptExecutor) driver;
 
-		driver.manage().timeouts().implicitlyWait(Properties.waitLong, TimeUnit.MILLISECONDS);
-		for (int i = 0; i <= Properties.numberOfRetries; i++) {
-			Util.printLog(null,"SuperClick[# " + Integer.toString(i) + "]",6);
+		driver.manage().timeouts().implicitlyWait(properties.waitLong, TimeUnit.MILLISECONDS);
+		for (int i = 0; i <= properties.numberOfRetries; i++) {
+			Util.printLog(null,"SuperClick[# " + Integer.toString(i) + "]",6, properties);
 
 			if (verifyPresent(we) == null)
 				break;
@@ -139,7 +139,7 @@ public class BasePage {
 			executor.executeScript("arguments[0].click();window.focus();", we);
 			Thread.sleep(1000);			
 		}
-		driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		driver.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
 		return (verifyPresent(we) == null);
 	}
 	
@@ -152,7 +152,7 @@ public class BasePage {
 		}
 	}
 	
-	public static boolean clickButton(WebElement button, WebDriver driver, ExtentTest test, int nbOfReTries, String action)
+	public static boolean clickButton(WebElement button, WebDriver driver, ExtentTest test, int nbOfReTries, String action, Properties properties)
 			throws Exception {
 		JavascriptExecutor executor = (JavascriptExecutor) driver;
 		boolean isClicled = false;
@@ -160,10 +160,10 @@ public class BasePage {
 			driver.manage().timeouts().implicitlyWait(500, TimeUnit.MILLISECONDS);
 			for (int i = 0; i <= nbOfReTries; i++) {
 				executor.executeScript("arguments[0].click();window.focus();", button);
-				Util.printLog(null,action + " - clickButton [# " + Integer.toString(i) + "]",6);
-				Thread.sleep(Properties.waitLong);
+				Util.printLog(null,action + " - clickButton [# " + Integer.toString(i) + "]",6, properties);
+				Thread.sleep(properties.waitLong);
 				if (verifyPresent(button) == null) {					
-					Util.printLog(null,action + " NULL",6);
+					Util.printLog(null,action + " NULL",6, properties);
 					test.pass(action + " - clicked");
 					isClicled = true;
 					break;
@@ -175,15 +175,15 @@ public class BasePage {
 			test.fail(action + " - failed");
 			throw e;
 		} finally {
-			driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+			driver.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
 		}
 		
 	}
 	
-	public void waitForDisabledElement(WebDriver driver, WebElement elem) {
+	public void waitForDisabledElement(WebDriver driver, WebElement elem, Properties properties) {
 
 		Wait<WebDriver> wait = new FluentWait<WebDriver>(driver)
-				.withTimeout((Properties.waitLong * 2)/1000, TimeUnit.SECONDS)
+				.withTimeout((properties.waitLong * 2)/1000, TimeUnit.SECONDS)
 				.pollingEvery(500, TimeUnit.MILLISECONDS)
 				.ignoring(StaleElementReferenceException.class)
 				.ignoring(org.openqa.selenium.StaleElementReferenceException.class);
@@ -287,7 +287,7 @@ public class BasePage {
 					.getAttribute("style").contains("display: block")) {
 				
 				Wait<WebDriver> wait2 = new FluentWait<WebDriver>(driver)
-						.withTimeout(Properties.waitLong, TimeUnit.SECONDS)
+						.withTimeout(properties.waitLong, TimeUnit.SECONDS)
 						.pollingEvery(500, TimeUnit.MILLISECONDS)
 						.ignoring(StaleElementReferenceException.class)
 						.ignoring(org.openqa.selenium.StaleElementReferenceException.class);
@@ -300,8 +300,8 @@ public class BasePage {
 		}
 	}
 	
-	public static WebElement waitForObject(String pageName, String objectName) {
-		WebDriverWait wait = new WebDriverWait(Properties.driver, Properties.waitImplicit/1000);	
+	public static WebElement waitForObject(WebDriver driver, Properties properties, String pageName, String objectName) {
+		WebDriverWait wait = new WebDriverWait(driver, properties.waitImplicit/1000);	
 		By by = null;
 		JsonObject testObject = ObjectRepository.findObject(pageName, objectName);
 		if(testObject == null) {
@@ -327,13 +327,13 @@ public class BasePage {
 		return wait.until(ExpectedConditions.presenceOfElementLocated(by));
 	}	
 	
-	private static HashMap<String,BasePage> webPages = new HashMap<String,BasePage>();
+	//private static HashMap<String,BasePage> webPages = new HashMap<String,BasePage>();
 	
 	public static BasePage getWebPage (String pageName,WebDriver driver) throws Exception {
 		BasePage page = null;
-		if(webPages.containsKey(pageName)) {
-			page = webPages.get(pageName) ;
-		}else {
+	//	if(webPages.containsKey(pageName)) {
+	//		page = webPages.get(pageName) ;
+	//	}else {
 			//pageObjects.Panorama.SecurityWebPortalPage SecurityWebPortalPage = new pageObjects.Panorama.SecurityWebPortalPage();// PageFactory.initElements(driver,
 			//page = new pageObjects.Panorama.SecurityWebPortalPage(driver);
 			Class<?> c = Class.forName("pageObjects." + pageName);
@@ -343,8 +343,8 @@ public class BasePage {
 			ElementLocatorFactory factory = new FileBasedElementLocatorFactory(driver);
 			PageFactory.initElements(factory, page);
 			
-			webPages.put(pageName, page);			
-		}
+	//		webPages.put(pageName, page);			
+	//	}
 		
 		return page;
 	}

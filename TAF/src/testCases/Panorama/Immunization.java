@@ -27,12 +27,13 @@ import testCases.BaseTestCase;
 //import pageObjects.EnterPINPage;
 //import pageObjects.UserPolicyPage;
 import utility.ExcelUtils;
+import utility.Properties;
 import utility.ScreenShot;
 import utility.Util;
 
 public class Immunization extends BaseTestCase{
 	
-	public String SearchSetInContextTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String SearchSetInContextTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(60000);
@@ -40,10 +41,10 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    
  		   action = "Search Client [Verify page]";
- 		   appModules.Panorama.IMM_SearchClientAction.VerifyClientSearchPage(driver, test);	 
+ 		   appModules.Panorama.IMM_SearchClientAction.VerifyClientSearchPage(driver, properties, test);	 
  		   
  		   action = "Search Client [Search and set in context]";
- 		   appModules.Panorama.IMM_SearchClientAction.SearchSetInContext(driver, test,(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
+ 		   appModules.Panorama.IMM_SearchClientAction.SearchSetInContext(driver,  properties, test,(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
  				                                                                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
  				                                                                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)),
  				                                                                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)),
@@ -53,14 +54,14 @@ public class Immunization extends BaseTestCase{
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String ClientQuickEntryTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String ClientQuickEntryTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -68,7 +69,7 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Client Quick Entry";
- 		   appModules.Panorama.IMM_ClientQuickEntryAction.ClientQuickEntry(driver, test, dataRowNumber, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
+ 		   appModules.Panorama.IMM_ClientQuickEntryAction.ClientQuickEntry(driver,  properties, test, dataRowNumber, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
  				                                                                                        (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
  				                                                                                        (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)),
  				                                                                                        (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)),
@@ -81,14 +82,14 @@ public class Immunization extends BaseTestCase{
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String VerifyHelpButtonTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String VerifyHelpButtonTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -96,20 +97,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Verify Help Button";
- 		   appModules.Panorama.IMM_ClientQuickEntryAction.VarifyHelpButton(driver, test);
+ 		   appModules.Panorama.IMM_ClientQuickEntryAction.VarifyHelpButton(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String VerifyContactUsLinkTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String VerifyContactUsLinkTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -117,20 +118,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Verify Contact Us Link";
- 		   appModules.Panorama.IMM_ClientQuickEntryAction.VarifyContactUsLink(driver, test);
+ 		   appModules.Panorama.IMM_ClientQuickEntryAction.VarifyContactUsLink(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String CreateDuplicateTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String CreateDuplicateTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -138,20 +139,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Create Duplicate client";
- 		   appModules.Panorama.IMM_ClientQuickEntryAction.CreateDuplicate(driver, test);
+ 		   appModules.Panorama.IMM_ClientQuickEntryAction.CreateDuplicate(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String ClientRelationshipsTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String ClientRelationshipsTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -159,20 +160,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Add client relationships";
- 		   appModules.Panorama.IMM_ClientRelationshipsAction.AddClientRelationship(driver, test);
+ 		   appModules.Panorama.IMM_ClientRelationshipsAction.AddClientRelationship(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String OccupationEducationTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String OccupationEducationTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -180,20 +181,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Add client education";
- 		   appModules.Panorama.IMM_OccupationEducationAction.AddClientOccuEdu(driver, test);
+ 		   appModules.Panorama.IMM_OccupationEducationAction.AddClientOccuEdu(driver, properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String RecordAndUpdateImmsTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String RecordAndUpdateImmsTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -201,20 +202,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Add client immunization";
- 		   appModules.Panorama.IMM_ImmunizationsAction.AddImmunizations(driver, test);
+ 		   appModules.Panorama.IMM_ImmunizationsAction.AddImmunizations(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String AddNoteTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String AddNoteTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -222,20 +223,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Add Note";
- 		   appModules.Panorama.IMM_NotesAction.AddNote(driver, test);
+ 		   appModules.Panorama.IMM_NotesAction.AddNote(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String AddWarningTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String AddWarningTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -243,20 +244,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Add Warning";
- 		   appModules.Panorama.IMM_WarningsAction.AddWarning(driver, test);
+ 		   appModules.Panorama.IMM_WarningsAction.AddWarning(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String AddSpecialConsiderationTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String AddSpecialConsiderationTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -264,20 +265,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Add Special Consideration";
- 		   appModules.Panorama.IMM_SpecialConsiderationAction.AddSpecialConsideration(driver, test);
+ 		   appModules.Panorama.IMM_SpecialConsiderationAction.AddSpecialConsideration(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String SubjectSummaryEncounterTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String SubjectSummaryEncounterTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -285,20 +286,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Verify subject summary encounter";
- 		   appModules.Panorama.IMM_SubjectSummaryAction.SubjectSummary(driver, test);
+ 		   appModules.Panorama.IMM_SubjectSummaryAction.SubjectSummary(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String VerifyADGRefreshTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String VerifyADGRefreshTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -306,20 +307,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Verify ADG refresh";
- 		  appModules.Panorama.IMM_ADGRefreshAction.ADGRefresh(driver, test);
+ 		  appModules.Panorama.IMM_ADGRefreshAction.ADGRefresh(driver,  properties, test);
  		  // appModules.Panorama.IMM_MVRefreshAction2.MVRefresh(driver, test);
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String MassImmsAssessImmunizeTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String MassImmsAssessImmunizeTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -327,20 +328,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Mass Imms Event";
- 		   appModules.Panorama.IMM_MassImmsAction.MassImms(driver, test);
+ 		   appModules.Panorama.IMM_MassImmsAction.MassImms(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String SearchCohortTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String SearchCohortTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -348,20 +349,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Search Cohort";
- 		   appModules.Panorama.IMM_CohortAction.Cohort(driver, test);
+ 		   appModules.Panorama.IMM_CohortAction.Cohort(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String CreateForecastQueryTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String CreateForecastQueryTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -369,20 +370,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Create Forecast Query";
- 		   appModules.Panorama.IMM_CreateForecastQueryAction.CreateForecastQuery(driver, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)));
+ 		   appModules.Panorama.IMM_CreateForecastQueryAction.CreateForecastQuery(driver,  properties, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)));
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String SearchForecastQueryTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String SearchForecastQueryTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -390,20 +391,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Search Forecast Query";
- 		   appModules.Panorama.IMM_SearchForecastQueryAction.SearchForecastQuery(driver, test);
+ 		   appModules.Panorama.IMM_SearchForecastQueryAction.SearchForecastQuery(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String GenerateCTLetterTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String GenerateCTLetterTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -411,20 +412,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Generate Communication Letter";
- 		   appModules.Panorama.IMM_GenerateCTLetterAction.GenerateCTLetter(driver, test);
+ 		   appModules.Panorama.IMM_GenerateCTLetterAction.GenerateCTLetter(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String ClientMergeTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String ClientMergeTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -432,20 +433,20 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Merge Client";
- 		   appModules.Panorama.IMM_ClientMergeAction.ClientMerge(driver, test);
+ 		   appModules.Panorama.IMM_ClientMergeAction.ClientMerge(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String ResolvedClientMatchesTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String ResolvedClientMatchesTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -453,15 +454,15 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "Resolved Client Matches Test";
- 		   appModules.Panorama.IMM_ResolvedClientMatchesAction.ResolvedClientMatches(driver, test);
+ 		   appModules.Panorama.IMM_ResolvedClientMatchesAction.ResolvedClientMatches(driver,  properties, test);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}

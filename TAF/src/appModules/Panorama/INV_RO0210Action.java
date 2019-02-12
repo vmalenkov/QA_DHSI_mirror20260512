@@ -17,14 +17,14 @@ import utility.Properties;
 
 public class INV_RO0210Action extends INV_ROBaseAction {
 
-	public static void NavigateFilterPage(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateFilterPage(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportsPg INV_ReportsPg=(pageObjects.Panorama.INV_ReportsPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportsPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "Reports [RO0210 Navigate]";
-			INV_ReportsPg.click_RO0210Link_JavascriptExecutor(driver);
+			INV_ReportsPg.click_RO0210Link_JavascriptExecutor(driver, properties);
 			test.pass(action + " - clicked");
 						
 		} catch (Exception e) {
@@ -35,86 +35,86 @@ public class INV_RO0210Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void ValidateINV_ReportFilterPg(WebDriver driver, ExtentTest test) throws Exception {
+	public static void ValidateINV_ReportFilterPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, test);
+			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, properties, test);
 			
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "INV_ReportFilterPg [RO0210ReportLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210ReportLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210ReportLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0210ReportOutputPDFRadioButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210ReportOutputPDFRadioButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210ReportOutputPDFRadioButton(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0210ReportOutputExcelRadioButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210ReportOutputExcelRadioButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210ReportOutputExcelRadioButton(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0210CatalogueCategoryLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210CatalogueCategoryLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210CatalogueCategoryLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0210CatalogueCategoryList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210CatalogueCategoryList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210CatalogueCategoryList(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0210ProductAlternateIDLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210ProductAlternateIDLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210ProductAlternateIDLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0210ProductAlternateIDList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210ProductAlternateIDList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210ProductAlternateIDList(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0210RecallLotNumberLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210RecallLotNumberLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210RecallLotNumberLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0210RecallLotNumberList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210RecallLotNumberList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210RecallLotNumberList(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0210HoldingPointLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210HoldingPointLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210HoldingPointLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0210HoldingPointList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210HoldingPointList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210HoldingPointList(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
@@ -126,26 +126,26 @@ public class INV_RO0210Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void Select_CatalogueCategory(WebDriver driver, ExtentTest test, String inputdata) throws Exception {
+	public static void Select_CatalogueCategory(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0210 Filters [Catalogue Category Label]";
-			INV_ReportFilterPg.click_RO0210CatalogueCategoryLabel();
+			INV_ReportFilterPg.click_RO0210CatalogueCategoryLabel(properties);
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210CatalogueCategoryList());
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210CatalogueCategoryList(driver, properties), properties);
 			
 			action = "RO0210 Filters [Catalogue Category List]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210CatalogueCategoryList() != null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210CatalogueCategoryList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
-					INV_ReportFilterPg.selectbyind_RO0210CatalogueCategoryList(DefaultListElementIndex);
+					INV_ReportFilterPg.selectbyind_RO0210CatalogueCategoryList(DefaultListElementIndex, properties);
 					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
 				}else {
-					INV_ReportFilterPg.select_RO0210CatalogueCategoryList(inputdata);
+					INV_ReportFilterPg.select_RO0210CatalogueCategoryList(inputdata, properties);
 					if (INV_ReportFilterPg.verifyText_RO0210CatalogueCategoryLabel(inputdata)) {
 						test.pass(action + " - selected [" + inputdata + "]");
 					}else {
@@ -164,27 +164,27 @@ public class INV_RO0210Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void Select_ProdAltID(WebDriver driver, ExtentTest test, String inputdata) throws Exception {
+	public static void Select_ProdAltID(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0210 Filters [Prod Alt ID Label]";
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210ProductAlternateIDLabel());
-			INV_ReportFilterPg.click_RO0210ProductAlternateIDLabel();
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210ProductAlternateIDLabel(driver, properties), properties);
+			INV_ReportFilterPg.click_RO0210ProductAlternateIDLabel(properties);
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210ProductAlternateIDList());
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210ProductAlternateIDList(driver, properties), properties);
 			
 			action = "RO0210 Filters [Prod Alt ID List]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210ProductAlternateIDList() != null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210ProductAlternateIDList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
-					INV_ReportFilterPg.selectbyind_RO0210ProductAlternateIDList(DefaultListElementIndex);
+					INV_ReportFilterPg.selectbyind_RO0210ProductAlternateIDList(DefaultListElementIndex, properties);
 					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
 				}else {
-					INV_ReportFilterPg.select_RO0210ProductAlternateIDList(inputdata);
+					INV_ReportFilterPg.select_RO0210ProductAlternateIDList(inputdata, properties);
 					if (INV_ReportFilterPg.verifyText_RO0210ProductAlternateIDLabel(inputdata)) {
 						test.pass(action + " - selected [" + inputdata + "]");
 					}else {
@@ -203,27 +203,27 @@ public class INV_RO0210Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void Select_RecallLotNum(WebDriver driver, ExtentTest test, String inputdata) throws Exception {
+	public static void Select_RecallLotNum(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0210 Filters [Recall Lot Num Label]";
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210RecallLotNumberLabel());
-			INV_ReportFilterPg.click_RO0210RecallLotNumberLabel();
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210RecallLotNumberLabel(driver, properties), properties);
+			INV_ReportFilterPg.click_RO0210RecallLotNumberLabel(properties);
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210RecallLotNumberList());
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210RecallLotNumberList(driver, properties), properties);
 			
 			action = "RO0210 Filters [Prod Alt ID List]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210RecallLotNumberList() != null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210RecallLotNumberList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
-					INV_ReportFilterPg.selectbyind_RO0210RecallLotNumberList(DefaultListElementIndex);
+					INV_ReportFilterPg.selectbyind_RO0210RecallLotNumberList(DefaultListElementIndex, properties);
 					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
 				}else {
-					INV_ReportFilterPg.select_RO0210RecallLotNumberList(inputdata);
+					INV_ReportFilterPg.select_RO0210RecallLotNumberList(inputdata, properties);
 					if (INV_ReportFilterPg.verifyText_RO0210RecallLotNumberLabel(inputdata)) {
 						test.pass(action + " - selected [" + inputdata + "]");
 					}else {
@@ -242,26 +242,26 @@ public class INV_RO0210Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void Select_HP(WebDriver driver, ExtentTest test, String inputdata) throws Exception {
+	public static void Select_HP(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0210 Filters [HP Label]";
-			INV_ReportFilterPg.click_RO0210HoldingPointLabel();
+			INV_ReportFilterPg.click_RO0210HoldingPointLabel(properties);
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210HoldingPointList());
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0210HoldingPointList(driver, properties), properties);
 			
 			action = "RO0210 Filters [Prod Alt ID List]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210HoldingPointList() != null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0210HoldingPointList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
-					INV_ReportFilterPg.selectbyind_RO0210HoldingPointList(DefaultListElementIndex);
+					INV_ReportFilterPg.selectbyind_RO0210HoldingPointList(DefaultListElementIndex, properties);
 					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
 				}else {
-					INV_ReportFilterPg.select_RO0210HoldingPointList(inputdata);
+					INV_ReportFilterPg.select_RO0210HoldingPointList(inputdata, properties);
 					if (INV_ReportFilterPg.verifyText_RO0210HoldingPointLabel(inputdata)) {
 						test.pass(action + " - selected [" + inputdata + "]");
 					}else {

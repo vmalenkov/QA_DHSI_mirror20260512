@@ -50,12 +50,14 @@ import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
 import jxl.WorkbookSettings;
+import pageObjects.BasePage;
 
 public class Util {
 
 	private static ca.moh.panorama.client.Client ClientAutoGen = null;
 	private static SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyyMMdd");
-	private static pageObjects.Panorama.IMMPage iMMPage=PageFactory.initElements(Properties.driver, pageObjects.Panorama.IMMPage.class);
+	//private static pageObjects.Panorama.IMMPage iMMPage=PageFactory.initElements(Properties.driver, pageObjects.Panorama.IMMPage.class);
+	//pageObjects.Panorama.IMMPage iMMPage=(pageObjects.Panorama.IMMPage)BasePage.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
 	public static enum BrowserType {
 		// Util.mapForSwitch("IE=>0;FF=>1;CH=>2;Remote=>3",BrowserType.toUpperCase());
 		IE, FF, CH, HTMLUNIT, REMOTE, EDGE
@@ -146,18 +148,18 @@ public class Util {
 		return TScsheets;
 	}
 
-	public static String processDataKeyword(String val) {
+	public static String processDataKeyword(String val, Properties properties) {
 		SimpleDateFormat dFormat = null;
 
 		switch (val.toUpperCase()) {
 		case "!CURRENTDATESHORT!":
-			dFormat = new SimpleDateFormat(Properties.dateFormatShort);
+			dFormat = new SimpleDateFormat(properties.dateFormatShort);
 			return dFormat.format(new Date());
 		case "!CURRENTDATE!":
-			dFormat = new SimpleDateFormat(Properties.dateFormat);
+			dFormat = new SimpleDateFormat(properties.dateFormat);
 			return dFormat.format(new Date());
 		case "!CURRENTTIME!":
-			dFormat = new SimpleDateFormat(Properties.timeFormat);
+			dFormat = new SimpleDateFormat(properties.timeFormat);
 			return dFormat.format(new Date());
 		}
 
@@ -172,27 +174,27 @@ public class Util {
 		return (new SimpleDateFormat(format)).format(new Date());
 	}
 
-	public static void mapClientComplete(String dataRowNumber) throws Exception {
-		mapClient(dataRowNumber);
-		mapAddresses(dataRowNumber);
-		mapImmunizations(dataRowNumber);
+	public static void mapClientComplete(String dataRowNumber, Properties properties, ExcelUtils ExcelUtils) throws Exception {
+		mapClient(dataRowNumber, properties, ExcelUtils);
+		mapAddresses(dataRowNumber, properties, ExcelUtils);
+		mapImmunizations(dataRowNumber, properties, ExcelUtils);
 	}
 
-	public static void mapClient(String dataRowNumber) throws Exception {
+	public static void mapClient(String dataRowNumber, Properties properties, ExcelUtils ExcelUtils) throws Exception {
 		int dataRowNb = Integer.parseInt(dataRowNumber) - 1;
 		// Client client = new Client();
 		Client.reset();
 
-		if (!ExcelUtils.getCurrentSheetName().equalsIgnoreCase(Properties.environment)) {
-			ExcelUtils.setExcelFile(Properties.environment);
+		if (!ExcelUtils.getCurrentSheetName().equalsIgnoreCase(properties.environment)) {
+			ExcelUtils.setExcelFile(properties.environment);
 		}
 		String clientInfoDataPath = ExcelUtils.getCellData(dataRowNb, 1);
 		if (clientInfoDataPath.equalsIgnoreCase("NA")) {
 			throw new Exception("Client Info is not provided");
 		}
 
-		String clientInfoTab = clientInfoDataPath.split(Properties.paramsDelimiter)[0];
-		int clientInfoRow = Integer.parseInt(clientInfoDataPath.split(Properties.paramsDelimiter)[1]) - 1;
+		String clientInfoTab = clientInfoDataPath.split(properties.paramsDelimiter)[0];
+		int clientInfoRow = Integer.parseInt(clientInfoDataPath.split(properties.paramsDelimiter)[1]) - 1;
 
 		ExcelUtils.setExcelFile(clientInfoTab);
 
@@ -201,39 +203,39 @@ public class Util {
 		if (Client.FirstName.equals("!RANDOM!")) {
 			Client.FirstName = ClientAutoGen.getFirstName();
 			// save back to Excel
-			ExcelUtils.setCellData(Properties.testSuite, clientInfoRow, "FirstName", Client.FirstName);
+			ExcelUtils.setCellData(properties.testSuite, clientInfoRow, "FirstName", Client.FirstName);
 		}
 
 		Client.LastName = ExcelUtils.getCellData(clientInfoRow, "LastName");
 		if (Client.LastName.equals("!RANDOM!")) {
 			Client.LastName = ClientAutoGen.getLastName();
-			ExcelUtils.setCellData(Properties.testSuite, clientInfoRow, "LastName", Client.LastName);
+			ExcelUtils.setCellData(properties.testSuite, clientInfoRow, "LastName", Client.LastName);
 		}
 
 		Client.DOB_YYYYMMDD = ExcelUtils.getCellData(clientInfoRow, "DOB_YYYYMMDD");
 		if (Client.DOB_YYYYMMDD.equals("!RANDOM!")) {
 			Client.DOB_YYYYMMDD = simpleDateFormat.format(simpleDateFormat.parse(ClientAutoGen.getDateOfBirth()));
-			ExcelUtils.setCellData(Properties.testSuite, clientInfoRow, "DOB_YYYYMMDD", Client.DOB_YYYYMMDD);
+			ExcelUtils.setCellData(properties.testSuite, clientInfoRow, "DOB_YYYYMMDD", Client.DOB_YYYYMMDD);
 		}
 
 		Client.Sex_MFO = ExcelUtils.getCellData(clientInfoRow, "Sex_MFO");
 		if (Client.Sex_MFO.equals("!RANDOM!")) {
 			Client.Sex_MFO = (!ClientAutoGen.getGender().equalsIgnoreCase("M")
 					&& !ClientAutoGen.getGender().equalsIgnoreCase("F") ? "O" : ClientAutoGen.getGender());
-			ExcelUtils.setCellData(Properties.testSuite, clientInfoRow, "Sex_MFO", Client.Sex_MFO);
+			ExcelUtils.setCellData(properties.testSuite, clientInfoRow, "Sex_MFO", Client.Sex_MFO);
 		}
 
 		Client.OIID = ExcelUtils.getCellData(clientInfoRow, "OIID");
 		Client.Email = ExcelUtils.getCellData(clientInfoRow, "Email");
 		if (Client.Email.equals("!RANDOM!")) {
 			Client.Email = (ClientAutoGen.getEmailAddress().length() == 0 ? "NA" : ClientAutoGen.getEmailAddress());
-			ExcelUtils.setCellData(Properties.testSuite, clientInfoRow, "Email", Client.Email);
+			ExcelUtils.setCellData(properties.testSuite, clientInfoRow, "Email", Client.Email);
 		}
 
 		Client.Phone = ExcelUtils.getCellData(clientInfoRow, "Phone");
 		if (Client.Phone.equals("!RANDOM!")) {
 			Client.Phone = ClientAutoGen.getPhone1AreaCode() + ClientAutoGen.getPhone1Number();
-			ExcelUtils.setCellData(Properties.testSuite, clientInfoRow, "Phone", Client.Phone);
+			ExcelUtils.setCellData(properties.testSuite, clientInfoRow, "Phone", Client.Phone);
 		}
 
 		Client.ReceivedLetter = ExcelUtils.getCellData(clientInfoRow, "ReceivedLetter");
@@ -243,75 +245,75 @@ public class Util {
 
 	}
 
-	public static Address mapAddresses(String dataRowNumber) throws Exception {
+	public static Address mapAddresses(String dataRowNumber, Properties properties, ExcelUtils ExcelUtils) throws Exception {
 
 		int dataRowNb = Integer.parseInt(dataRowNumber) - 1;
-		if (!ExcelUtils.getCurrentSheetName().equalsIgnoreCase(Properties.environment)) {
-			ExcelUtils.setExcelFile(Properties.environment);
+		if (!ExcelUtils.getCurrentSheetName().equalsIgnoreCase(properties.environment)) {
+			ExcelUtils.setExcelFile(properties.environment);
 		}
 		String clientInfoDataPath = ExcelUtils.getCellData(dataRowNb, 1);
 		if (clientInfoDataPath.equalsIgnoreCase("NA")) {
 			throw new Exception("Client Info is not provided");
 		}
-		String clientInfoTab = clientInfoDataPath.split(Properties.paramsDelimiter)[0];
-		int clientInfoRow = Integer.parseInt(clientInfoDataPath.split(Properties.paramsDelimiter)[1]) - 1;
+		String clientInfoTab = clientInfoDataPath.split(properties.paramsDelimiter)[0];
+		int clientInfoRow = Integer.parseInt(clientInfoDataPath.split(properties.paramsDelimiter)[1]) - 1;
 		ExcelUtils.setExcelFile(clientInfoTab);
 
 		String addressDataPath = ExcelUtils.getCellData(clientInfoRow, "Address");
 		if (addressDataPath.equalsIgnoreCase("NA")) {
 			throw new Exception("Client Address is not provided");
 		}
-		String[] addresses = addressDataPath.split(Properties.datasetsDelimiter);
+		String[] addresses = addressDataPath.split(properties.datasetsDelimiter);
 		String addressTab = "";
 		Address address = null;
 		for (int i = 0; i < addresses.length; i++) {
-			if (!addressTab.equalsIgnoreCase(addresses[i].split(Properties.paramsDelimiter)[0])) {
-				addressTab = addresses[i].split(Properties.paramsDelimiter)[0];
+			if (!addressTab.equalsIgnoreCase(addresses[i].split(properties.paramsDelimiter)[0])) {
+				addressTab = addresses[i].split(properties.paramsDelimiter)[0];
 				ExcelUtils.setExcelFile(addressTab);
 			}
-			int addressRow = Integer.parseInt(addresses[i].split(Properties.paramsDelimiter)[1]) - 1;
+			int addressRow = Integer.parseInt(addresses[i].split(properties.paramsDelimiter)[1]) - 1;
 
 			address = new Address();
 			address.AddressType = ExcelUtils.getCellData(addressRow, "AddressType");
 			address.StreetNb = ExcelUtils.getCellData(addressRow, "StreetNb");
 			if (address.StreetNb.equals("!RANDOM!")) {
 				address.StreetNb = ClientAutoGen.getAddressStreetNum().replace('"', ' ').trim();
-				ExcelUtils.setCellData(Properties.testSuite, addressRow, "StreetNb", address.StreetNb);
+				ExcelUtils.setCellData(properties.testSuite, addressRow, "StreetNb", address.StreetNb);
 			}
 			address.Unit = ExcelUtils.getCellData(addressRow, "Unit");
 			if (address.Unit.equals("!RANDOM!")) {
 				address.Unit = ClientAutoGen.getAddressUnitNumber().replace('"', ' ').trim();
-				ExcelUtils.setCellData(Properties.testSuite, addressRow, "Unit", address.Unit);
+				ExcelUtils.setCellData(properties.testSuite, addressRow, "Unit", address.Unit);
 			}
 			address.Street = ExcelUtils.getCellData(addressRow, "Street");
 			if (address.Street.equals("!RANDOM!")) {
 				address.Street = ClientAutoGen.getAddressStreetName().replace('"', ' ').trim();
-				ExcelUtils.setCellData(Properties.testSuite, addressRow, "Street", address.Street);
+				ExcelUtils.setCellData(properties.testSuite, addressRow, "Street", address.Street);
 			}
 			address.StreetType = ExcelUtils.getCellData(addressRow, "StreetType");
 			if (address.StreetType.equals("!RANDOM!")) {
 				address.StreetType = ClientAutoGen.getAddressStreetType().replace('"', ' ').trim();
-				ExcelUtils.setCellData(Properties.testSuite, addressRow, "StreetType", address.StreetType);
+				ExcelUtils.setCellData(properties.testSuite, addressRow, "StreetType", address.StreetType);
 			}
 			address.StreetDirection = ExcelUtils.getCellData(addressRow, "StreetDirection");
 			if (address.StreetDirection.equals("!RANDOM!")) {
 				address.StreetDirection = ClientAutoGen.getAddressStringDirection().replace('"', ' ').trim();
-				ExcelUtils.setCellData(Properties.testSuite, addressRow, "StreetDirection", address.StreetDirection);
+				ExcelUtils.setCellData(properties.testSuite, addressRow, "StreetDirection", address.StreetDirection);
 			}
 			address.City = ExcelUtils.getCellData(addressRow, "City");
 			if (address.City.equals("!RANDOM!")) {
 				address.City = ClientAutoGen.getAddressCity().replace('"', ' ').trim();
-				ExcelUtils.setCellData(Properties.testSuite, addressRow, "City", address.City);
+				ExcelUtils.setCellData(properties.testSuite, addressRow, "City", address.City);
 			}
 			address.Province = ExcelUtils.getCellData(addressRow, "Province");
 			if (address.Province.equals("!RANDOM!")) {
 				address.Province = mapProvince(ClientAutoGen.getAddressProvince().replace('"', ' ').trim());
-				ExcelUtils.setCellData(Properties.testSuite, addressRow, "Province", address.Province);
+				ExcelUtils.setCellData(properties.testSuite, addressRow, "Province", address.Province);
 			}
 			address.ZIP = ExcelUtils.getCellData(addressRow, "ZIP");
 			if (address.ZIP.equals("!RANDOM!")) {
 				address.ZIP = ClientAutoGen.getAddressPostalCode().replace('"', ' ').trim();
-				ExcelUtils.setCellData(Properties.testSuite, addressRow, "ZIP", address.ZIP);
+				ExcelUtils.setCellData(properties.testSuite, addressRow, "ZIP", address.ZIP);
 			}
 
 			Client.Addresses.put(address.AddressType, address);
@@ -320,33 +322,33 @@ public class Util {
 		return address;
 	}
 
-	public static int mapImmunizations(String dataRowNumber) throws Exception {
+	public static int mapImmunizations(String dataRowNumber, Properties properties, ExcelUtils ExcelUtils) throws Exception {
 		int dataRowNb = Integer.parseInt(dataRowNumber) - 1;
-		if (!ExcelUtils.getCurrentSheetName().equalsIgnoreCase(Properties.environment)) {
-			ExcelUtils.setExcelFile(Properties.environment);
+		if (!ExcelUtils.getCurrentSheetName().equalsIgnoreCase(properties.environment)) {
+			ExcelUtils.setExcelFile(properties.environment);
 		}
 		String clientInfoDataPath = ExcelUtils.getCellData(dataRowNb, 1);
 		if (clientInfoDataPath.equalsIgnoreCase("NA")) {
 			throw new Exception("Client Info is not provided");
 		}
-		String clientInfoTab = clientInfoDataPath.split(Properties.paramsDelimiter)[0];
-		int clientInfoRow = Integer.parseInt(clientInfoDataPath.split(Properties.paramsDelimiter)[1]) - 1;
+		String clientInfoTab = clientInfoDataPath.split(properties.paramsDelimiter)[0];
+		int clientInfoRow = Integer.parseInt(clientInfoDataPath.split(properties.paramsDelimiter)[1]) - 1;
 		ExcelUtils.setExcelFile(clientInfoTab);
 
 		String immunizationDataPath = ExcelUtils.getCellData(clientInfoRow, "Immunization");
 		if (immunizationDataPath.equalsIgnoreCase("NA")) {
 			throw new Exception("Client Immunization is not provided");
 		}
-		String[] immunizations = immunizationDataPath.split(Properties.datasetsDelimiter);
+		String[] immunizations = immunizationDataPath.split(properties.datasetsDelimiter);
 		String immunizationTab = "";
 		Immunization immunization = null;
 		for (int i = 0; i < immunizations.length; i++) {
-			if (immunizations[i].split(Properties.paramsDelimiter)[0].length() > 0
-					& !immunizationTab.equalsIgnoreCase(immunizations[i].split(Properties.paramsDelimiter)[0])) {
-				immunizationTab = immunizations[i].split(Properties.paramsDelimiter)[0];
+			if (immunizations[i].split(properties.paramsDelimiter)[0].length() > 0
+					& !immunizationTab.equalsIgnoreCase(immunizations[i].split(properties.paramsDelimiter)[0])) {
+				immunizationTab = immunizations[i].split(properties.paramsDelimiter)[0];
 				ExcelUtils.setExcelFile(immunizationTab);
 			}
-			int immunizationRow = Integer.parseInt(immunizations[i].split(Properties.paramsDelimiter)[1]) - 1;
+			int immunizationRow = Integer.parseInt(immunizations[i].split(properties.paramsDelimiter)[1]) - 1;
 
 			immunization = new Immunization();
 			immunization.Date_YYYYMMDD = ExcelUtils.getCellData(immunizationRow, "Date_YYYYMMDD");
@@ -359,17 +361,17 @@ public class Util {
 		return Client.Immunizations.size();
 	}
 
-	public static void generateClient() {
+	public static void generateClient(Properties properties) {
 		ca.moh.panorama.client.ClientGenerator clientGen = new ca.moh.panorama.client.ClientGenerator();
 		do {
 			ClientAutoGen = clientGen.getClient();
 			System.out.println("Next Client: " + ClientAutoGen.getLastName() + " - "
 					+ ClientAutoGen.getAddressPostalCode() + " - " + ClientAutoGen.getAddressProvince());
 
-		} while ((!Properties.defaultProvince.equalsIgnoreCase("NA")
+		} while ((!properties.defaultProvince.equalsIgnoreCase("NA")
 				&& (ClientAutoGen.getAddressPostalCode().replace('"', ' ').trim().length() == 0 || !ClientAutoGen
-						.getAddressProvince().replace('"', ' ').trim().matches(Properties.defaultProvince)))
-				|| (Properties.defaultProvince.equalsIgnoreCase("NA")
+						.getAddressProvince().replace('"', ' ').trim().matches(properties.defaultProvince)))
+				|| (properties.defaultProvince.equalsIgnoreCase("NA")
 						&& (ClientAutoGen.getAddressPostalCode().replace('"', ' ').trim().length() == 0)));
 
 		// System.out.println("getLastName: " + ClientAutoGen.getLastName());
@@ -396,10 +398,10 @@ public class Util {
 		return map.get(source);
 	}
 
-	public static void printLog(ExtentTest test, String log, int logTypeId) {
+	public static void printLog(ExtentTest test, String log, int logTypeId, Properties properties) {
 
-		if ((Properties.reportingLevel == 0 && logTypeId == 4) || (Properties.reportingLevel == 1 && logTypeId < 6)
-				|| (Properties.reportingLevel >=2)) {
+		if ((properties.reportingLevel == 0 && logTypeId == 4) || (properties.reportingLevel == 1 && logTypeId < 6)
+				|| (properties.reportingLevel >=2)) {
 			if (test != null) {
 				if (logTypeId == 4) {
 					test.fail(log);
@@ -408,7 +410,7 @@ public class Util {
 				}
 			}
 			try {
-				SqLiteUtil.insertRunLog(Properties.logURL, Properties.runid, log, logTypeId);
+				SqLiteUtil.insertRunLog(properties.logURL, properties.runid, log, logTypeId);
 			} catch (Exception e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
@@ -417,12 +419,12 @@ public class Util {
 		}
 	}
 
-	public static WebDriver initBrowser(String BrowserType, String brBinaryPath) throws Exception {
+	public static WebDriver initBrowser(String BrowserType, String brBinaryPath, Properties properties) throws Exception {
 		// if (wDriver != null) wDriver.quit();
-		WebDriver wd = null;
+		WebDriver wd = DriverFactory.getInstance().getDriver();
 		DesiredCapabilities capabilities = null;
 
-		Util.printLog(null, BrowserType, 6);
+		Util.printLog(null, BrowserType, 6, properties);
 		switch (Util.BrowserType.valueOf(BrowserType.toUpperCase())) {
 
 		case IE:
@@ -467,12 +469,12 @@ public class Util {
 			FirefoxProfile profile = new FirefoxProfile();
 			
 			//TODO: load firebug
-			if(Properties.reportingLevel==4) {
-				File firebug = new File(Properties.fireBugPath);//"./common/SeleniumResources/firebug@software.joehewitt.com.xpi");
+			if(properties.reportingLevel==4) {
+				File firebug = new File(properties.fireBugPath);//"./common/SeleniumResources/firebug@software.joehewitt.com.xpi");
 				profile.addExtension(firebug);				
-				profile.setPreference("extensions.firebug.currentVersion",Properties.fireBugVersion);// "2.0.19");
+				profile.setPreference("extensions.firebug.currentVersion",properties.fireBugVersion);// "2.0.19");
 				
-				File firepath = new File(Properties.firePathPath);//"./common/SeleniumResources/FireXPath@pierre.tholence.com.xpi");
+				File firepath = new File(properties.firePathPath);//"./common/SeleniumResources/FireXPath@pierre.tholence.com.xpi");
 				profile.addExtension(firepath);
 			}
 			
@@ -490,7 +492,7 @@ public class Util {
 			capabilities.setJavascriptEnabled(true);
 			
 			wd = new FirefoxDriver(binary, profile, capabilities);
-
+			//DriverFactory.getInstance().setDriver(wd);
 			//wd.get("https://google.com");
 			
 			break;
@@ -551,7 +553,7 @@ public class Util {
 		}
 		
 		wd.manage().window().maximize();
-		wd.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		wd.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
 		return wd;
 	}
 
@@ -592,29 +594,29 @@ public class Util {
 		return isResultSwitchPass;
 	}
 	
-	public static boolean isAlertPresent() {
+	public static boolean isAlertPresent(WebDriver driver) {
         try {
-        	Properties.driver.switchTo().alert();
+        	driver.switchTo().alert();
             return true;
             } catch (NoAlertPresentException e) {
           return false;
           }
         }
 	
-	public static void isUIblocked() {
+	public static void isUIblocked(WebDriver driver, Properties properties) {
           try {
         	   //String styleBottom = iMMPage.getElement_BlockUIBottomWebElement().getCssValue("display"); //Properties.driver.findElement(By.xpath("//div[@class='ui-widget-overlay ui-spotlight ui-spotlight-bottom ui-helper-hidden']")).getCssValue("display");
         	   //String styleLeft = iMMPage.getElement_BlockUILeftWebElement().getCssValue("display"); //Properties.driver.findElement(By.xpath("//div[@class='ui-widget-overlay ui-spotlight ui-spotlight-left ui-helper-hidden']")).getCssValue("display");
         	
-        	   String styleBottom = Properties.driver.findElement(By.xpath("//div[@class='ui-widget-overlay ui-spotlight ui-spotlight-bottom ui-helper-hidden']")).getCssValue("display");
-        	   String styleLeft = Properties.driver.findElement(By.xpath("//div[@class='ui-widget-overlay ui-spotlight ui-spotlight-left ui-helper-hidden']")).getCssValue("display");
+        	   String styleBottom = driver.findElement(By.xpath("//div[@class='ui-widget-overlay ui-spotlight ui-spotlight-bottom ui-helper-hidden']")).getCssValue("display");
+        	   String styleLeft = driver.findElement(By.xpath("//div[@class='ui-widget-overlay ui-spotlight ui-spotlight-left ui-helper-hidden']")).getCssValue("display");
         	   if(styleBottom.contains("block") || styleLeft.contains("block"))
         	   {
         		   //iMMPage.click_CloseButton();
-        		   Properties.driver.findElement(By.xpath("//div[@class='phsdsm-ui-command-button-cc phsdsm-ui-button-right']")).click();
-        		   Properties.driver.switchTo().alert().accept();
+        		   driver.findElement(By.xpath("//div[@class='phsdsm-ui-command-button-cc phsdsm-ui-button-right']")).click();
+        		   driver.switchTo().alert().accept();
 				   try {
-					Thread.sleep(Properties.waitLong * 2);
+					Thread.sleep(properties.waitLong * 2);
 				    } catch (InterruptedException e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();

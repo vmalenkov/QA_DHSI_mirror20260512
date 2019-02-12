@@ -1,42 +1,51 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
+import utility.ObjectRepository;
+
 public class INV_SearchJNsPage extends  pageObjects.BasePage {
 
-@FindBy(how=How.XPATH, using=".//*[@id='pageTitle'][contains(., 'JN Search')]")
+public static final String PAGE = "Panorama.INV_SearchJNsPage";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+
+@SearchWith (inPage = INV_SearchJNsPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PageTitleLabel")
 private WebElement PageTitleLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='pageForm:buttonSearch']")
+@SearchWith (inPage = INV_SearchJNsPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchButton")
 private WebElement SearchButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='pageForm:buttonCreateJN']")
+@SearchWith (inPage = INV_SearchJNsPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CreateJNButton")
 private WebElement CreateJNButton;
 
-@FindBy(how=How.XPATH, using=".//table [@id='pageForm:jnSearchResultsDataTable']")
+@SearchWith (inPage = INV_SearchJNsPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TableWebElement")
 private WebElement TableWebElement;
 
-public void click_PageTitleLabel(){
+public void click_PageTitleLabel(Properties properties){
 PageTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PageTitleLabel_Actions(WebDriver driver){
+public void click_PageTitleLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PageTitleLabel).click(PageTitleLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PageTitleLabel_JavascriptExecutor(WebDriver driver){
+public void click_PageTitleLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PageTitleLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PageTitleLabel(){
@@ -63,37 +72,60 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PageTitleLabel(){
+public WebElement verifyPresent_PageTitleLabel(WebDriver driver, Properties properties){
+if (getElement_PageTitleLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SearchJNsPage.PAGE, "PageTitleLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PageTitleLabel(driver, properties)==null) return null;
+}
+PageTitleLabel.isDisplayed();
+return PageTitleLabel;
+}
+
+public WebElement verifyEnabled_PageTitleLabel(Properties properties) throws Exception {
 try{
 PageTitleLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PageTitleLabel.isEnabled()) {
+throw new Exception("PageTitleLabel is not Enabled");
+}
 return PageTitleLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PageTitleLabel(WebDriver driver){
+public WebElement getElement_PageTitleLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SearchJNsPage.PAGE, "PageTitleLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PageTitleLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PageTitleLabel).perform();
 PageTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchButton(){
+public void click_SearchButton(Properties properties){
 SearchButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchButton_Actions(WebDriver driver){
+public void click_SearchButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SearchButton).click(SearchButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchButton_JavascriptExecutor(WebDriver driver){
+public void click_SearchButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SearchButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SearchButton(String attributeName, String expectedValue){
@@ -104,30 +136,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SearchButton(){
+public WebElement verifyPresent_SearchButton(WebDriver driver, Properties properties){
+if (getElement_SearchButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SearchJNsPage.PAGE, "SearchButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SearchButton(driver, properties)==null) return null;
+}
+SearchButton.isDisplayed();
+return SearchButton;
+}
+
+public WebElement verifyEnabled_SearchButton(Properties properties) throws Exception {
 try{
 SearchButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SearchButton.isEnabled()) {
+throw new Exception("SearchButton is not Enabled");
+}
 return SearchButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_CreateJNButton(){
-CreateJNButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_SearchButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SearchJNsPage.PAGE, "SearchButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_CreateJNButton_Actions(WebDriver driver){
+public void click_CreateJNButton(Properties properties){
+CreateJNButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CreateJNButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CreateJNButton).click(CreateJNButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CreateJNButton_JavascriptExecutor(WebDriver driver){
+public void click_CreateJNButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", CreateJNButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_CreateJNButton(String attributeName, String expectedValue){
@@ -138,18 +193,41 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CreateJNButton(){
+public WebElement verifyPresent_CreateJNButton(WebDriver driver, Properties properties){
+if (getElement_CreateJNButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SearchJNsPage.PAGE, "CreateJNButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CreateJNButton(driver, properties)==null) return null;
+}
+CreateJNButton.isDisplayed();
+return CreateJNButton;
+}
+
+public WebElement verifyEnabled_CreateJNButton(Properties properties) throws Exception {
 try{
 CreateJNButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CreateJNButton.isEnabled()) {
+throw new Exception("CreateJNButton is not Enabled");
+}
 return CreateJNButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_TableWebElement(){
+public WebElement getElement_CreateJNButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SearchJNsPage.PAGE, "CreateJNButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_TableWebElement(Properties properties){
 TableWebElement.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_TableWebElement(){
@@ -176,13 +254,67 @@ return false;
 }
 }
 
-public WebElement verifyPresent_TableWebElement(){
+public WebElement verifyPresent_TableWebElement(WebDriver driver, Properties properties){
+if (getElement_TableWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SearchJNsPage.PAGE, "TableWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_TableWebElement(driver, properties)==null) return null;
+}
+TableWebElement.isDisplayed();
+return TableWebElement;
+}
+
+public WebElement verifyEnabled_TableWebElement(Properties properties) throws Exception {
 try{
 TableWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!TableWebElement.isEnabled()) {
+throw new Exception("TableWebElement is not Enabled");
+}
 return TableWebElement;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
+
+public WebElement getElement_TableWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SearchJNsPage.PAGE, "TableWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
+String action = "";
+try {
+action = "INV_SearchJNsPage [PageTitleLabel]";
+if (verifyPresent_PageTitleLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SearchJNsPage [SearchButton]";
+if (verifyPresent_SearchButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SearchJNsPage [CreateJNButton]";
+if (verifyPresent_CreateJNButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SearchJNsPage [TableWebElement]";
+if (verifyPresent_TableWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
 
 }

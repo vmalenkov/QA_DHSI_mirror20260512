@@ -1,58 +1,67 @@
 package pageObjects.ICON;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
+import utility.ObjectRepository;
+
 public class YourAddressPage extends  pageObjects.BasePage {
 
-@FindBy(how=How.XPATH, using=".//*[@id='address-postal-autocomplete']")
+public static final String PAGE = "ICON.YourAddressPage";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ZIPAutoTextBox")
 private WebElement ZIPAutoTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='address-skip-typeahead']")
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DoNotSeeAddressCheckBox")
 private WebElement DoNotSeeAddressCheckBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='address-street-number']")
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "StreetNbTextBox")
 private WebElement StreetNbTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='address-unit-number']")
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "UnitTextBox")
 private WebElement UnitTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='address-street-name']")
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "StreetTextBox")
 private WebElement StreetTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='address-street-type']")
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "StreetTypeTextBox")
 private WebElement StreetTypeTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='address-street-direction']")
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "StreetDirectionTextBox")
 private WebElement StreetDirectionTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='address-city']")
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CityTextBox")
 private WebElement CityTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='address-province']")
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProvinceDropDown")
 private WebElement ProvinceDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='address-postal']")
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ZIPTextBox")
 private WebElement ZIPTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='pager-next-button'][./span='Immunizations']")
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SaveAndProceedToImmunizationsButton")
 private WebElement SaveAndProceedToImmunizationsButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='address-type-street']")
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddressTypeStreetButton")
 private WebElement AddressTypeStreetButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='address-type-rural']")
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddressTypeRuralButton")
 private WebElement AddressTypeRuralButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='address-type-pobox']")
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddressTypePoBoxButton")
 private WebElement AddressTypePoBoxButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='page-previous-button']")
+@SearchWith (inPage = YourAddressPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "BackToPatientButton")
 private WebElement BackToPatientButton;
 
 public void fill_ZIPAutoTextBox(String expectedValue, long millis) throws Exception {
@@ -63,14 +72,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_ZIPAutoTextBox(){
+public  void clear_ZIPAutoTextBox(Properties properties){
 ZIPAutoTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ZIPAutoTextBox(){
+public void click_ZIPAutoTextBox(Properties properties){
 ZIPAutoTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ZIPAutoTextBox(){
@@ -97,20 +106,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ZIPAutoTextBox(){
+public WebElement verifyPresent_ZIPAutoTextBox(WebDriver driver, Properties properties){
+if (getElement_ZIPAutoTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "ZIPAutoTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ZIPAutoTextBox(driver, properties)==null) return null;
+}
+ZIPAutoTextBox.isDisplayed();
+return ZIPAutoTextBox;
+}
+
+public WebElement verifyEnabled_ZIPAutoTextBox(Properties properties) throws Exception {
 try{
 ZIPAutoTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ZIPAutoTextBox.isEnabled()) {
+throw new Exception("ZIPAutoTextBox is not Enabled");
+}
 return ZIPAutoTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ZIPAutoTextBox(WebDriver driver){
+public WebElement getElement_ZIPAutoTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "ZIPAutoTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ZIPAutoTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ZIPAutoTextBox).perform();
 ZIPAutoTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_DoNotSeeAddressCheckBox(String attributeName, String expectedValue){
@@ -121,26 +153,49 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DoNotSeeAddressCheckBox(){
+public WebElement verifyPresent_DoNotSeeAddressCheckBox(WebDriver driver, Properties properties){
+if (getElement_DoNotSeeAddressCheckBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "DoNotSeeAddressCheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DoNotSeeAddressCheckBox(driver, properties)==null) return null;
+}
+DoNotSeeAddressCheckBox.isDisplayed();
+return DoNotSeeAddressCheckBox;
+}
+
+public WebElement verifyEnabled_DoNotSeeAddressCheckBox(Properties properties) throws Exception {
 try{
 DoNotSeeAddressCheckBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DoNotSeeAddressCheckBox.isEnabled()) {
+throw new Exception("DoNotSeeAddressCheckBox is not Enabled");
+}
 return DoNotSeeAddressCheckBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_DoNotSeeAddressCheckBox(){
-if(!DoNotSeeAddressCheckBox.isSelected()){
-DoNotSeeAddressCheckBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_DoNotSeeAddressCheckBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "DoNotSeeAddressCheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
 }
 }
 
-public void deSelect_DoNotSeeAddressCheckBox(){
+public void select_DoNotSeeAddressCheckBox(Properties properties){
+if(!DoNotSeeAddressCheckBox.isSelected()){
+DoNotSeeAddressCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public void deSelect_DoNotSeeAddressCheckBox(Properties properties){
 if(DoNotSeeAddressCheckBox.isSelected()){
 DoNotSeeAddressCheckBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 }
 
@@ -156,14 +211,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_StreetNbTextBox(){
+public  void clear_StreetNbTextBox(Properties properties){
 StreetNbTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_StreetNbTextBox(){
+public void click_StreetNbTextBox(Properties properties){
 StreetNbTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_StreetNbTextBox(){
@@ -190,20 +245,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_StreetNbTextBox(){
+public WebElement verifyPresent_StreetNbTextBox(WebDriver driver, Properties properties){
+if (getElement_StreetNbTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "StreetNbTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_StreetNbTextBox(driver, properties)==null) return null;
+}
+StreetNbTextBox.isDisplayed();
+return StreetNbTextBox;
+}
+
+public WebElement verifyEnabled_StreetNbTextBox(Properties properties) throws Exception {
 try{
 StreetNbTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!StreetNbTextBox.isEnabled()) {
+throw new Exception("StreetNbTextBox is not Enabled");
+}
 return StreetNbTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_StreetNbTextBox(WebDriver driver){
+public WebElement getElement_StreetNbTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "StreetNbTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_StreetNbTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(StreetNbTextBox).perform();
 StreetNbTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_UnitTextBox(String expectedValue, long millis) throws Exception {
@@ -214,14 +292,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_UnitTextBox(){
+public  void clear_UnitTextBox(Properties properties){
 UnitTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_UnitTextBox(){
+public void click_UnitTextBox(Properties properties){
 UnitTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_UnitTextBox(){
@@ -248,20 +326,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_UnitTextBox(){
+public WebElement verifyPresent_UnitTextBox(WebDriver driver, Properties properties){
+if (getElement_UnitTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "UnitTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_UnitTextBox(driver, properties)==null) return null;
+}
+UnitTextBox.isDisplayed();
+return UnitTextBox;
+}
+
+public WebElement verifyEnabled_UnitTextBox(Properties properties) throws Exception {
 try{
 UnitTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!UnitTextBox.isEnabled()) {
+throw new Exception("UnitTextBox is not Enabled");
+}
 return UnitTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_UnitTextBox(WebDriver driver){
+public WebElement getElement_UnitTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "UnitTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_UnitTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(UnitTextBox).perform();
 UnitTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_StreetTextBox(String expectedValue, long millis) throws Exception {
@@ -272,14 +373,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_StreetTextBox(){
+public  void clear_StreetTextBox(Properties properties){
 StreetTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_StreetTextBox(){
+public void click_StreetTextBox(Properties properties){
 StreetTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_StreetTextBox(){
@@ -306,20 +407,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_StreetTextBox(){
+public WebElement verifyPresent_StreetTextBox(WebDriver driver, Properties properties){
+if (getElement_StreetTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "StreetTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_StreetTextBox(driver, properties)==null) return null;
+}
+StreetTextBox.isDisplayed();
+return StreetTextBox;
+}
+
+public WebElement verifyEnabled_StreetTextBox(Properties properties) throws Exception {
 try{
 StreetTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!StreetTextBox.isEnabled()) {
+throw new Exception("StreetTextBox is not Enabled");
+}
 return StreetTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_StreetTextBox(WebDriver driver){
+public WebElement getElement_StreetTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "StreetTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_StreetTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(StreetTextBox).perform();
 StreetTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_StreetTypeTextBox(String expectedValue, long millis) throws Exception {
@@ -330,14 +454,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_StreetTypeTextBox(){
+public  void clear_StreetTypeTextBox(Properties properties){
 StreetTypeTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_StreetTypeTextBox(){
+public void click_StreetTypeTextBox(Properties properties){
 StreetTypeTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_StreetTypeTextBox(){
@@ -364,20 +488,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_StreetTypeTextBox(){
+public WebElement verifyPresent_StreetTypeTextBox(WebDriver driver, Properties properties){
+if (getElement_StreetTypeTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "StreetTypeTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_StreetTypeTextBox(driver, properties)==null) return null;
+}
+StreetTypeTextBox.isDisplayed();
+return StreetTypeTextBox;
+}
+
+public WebElement verifyEnabled_StreetTypeTextBox(Properties properties) throws Exception {
 try{
 StreetTypeTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!StreetTypeTextBox.isEnabled()) {
+throw new Exception("StreetTypeTextBox is not Enabled");
+}
 return StreetTypeTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_StreetTypeTextBox(WebDriver driver){
+public WebElement getElement_StreetTypeTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "StreetTypeTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_StreetTypeTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(StreetTypeTextBox).perform();
 StreetTypeTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_StreetDirectionTextBox(String expectedValue, long millis) throws Exception {
@@ -388,14 +535,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_StreetDirectionTextBox(){
+public  void clear_StreetDirectionTextBox(Properties properties){
 StreetDirectionTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_StreetDirectionTextBox(){
+public void click_StreetDirectionTextBox(Properties properties){
 StreetDirectionTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_StreetDirectionTextBox(){
@@ -422,20 +569,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_StreetDirectionTextBox(){
+public WebElement verifyPresent_StreetDirectionTextBox(WebDriver driver, Properties properties){
+if (getElement_StreetDirectionTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "StreetDirectionTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_StreetDirectionTextBox(driver, properties)==null) return null;
+}
+StreetDirectionTextBox.isDisplayed();
+return StreetDirectionTextBox;
+}
+
+public WebElement verifyEnabled_StreetDirectionTextBox(Properties properties) throws Exception {
 try{
 StreetDirectionTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!StreetDirectionTextBox.isEnabled()) {
+throw new Exception("StreetDirectionTextBox is not Enabled");
+}
 return StreetDirectionTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_StreetDirectionTextBox(WebDriver driver){
+public WebElement getElement_StreetDirectionTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "StreetDirectionTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_StreetDirectionTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(StreetDirectionTextBox).perform();
 StreetDirectionTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_CityTextBox(String expectedValue, long millis) throws Exception {
@@ -446,14 +616,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_CityTextBox(){
+public  void clear_CityTextBox(Properties properties){
 CityTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CityTextBox(){
+public void click_CityTextBox(Properties properties){
 CityTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_CityTextBox(){
@@ -480,20 +650,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CityTextBox(){
+public WebElement verifyPresent_CityTextBox(WebDriver driver, Properties properties){
+if (getElement_CityTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "CityTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CityTextBox(driver, properties)==null) return null;
+}
+CityTextBox.isDisplayed();
+return CityTextBox;
+}
+
+public WebElement verifyEnabled_CityTextBox(Properties properties) throws Exception {
 try{
 CityTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CityTextBox.isEnabled()) {
+throw new Exception("CityTextBox is not Enabled");
+}
 return CityTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_CityTextBox(WebDriver driver){
+public WebElement getElement_CityTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "CityTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CityTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CityTextBox).perform();
 CityTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProvinceDropDown(String attributeName, String expectedValue){
@@ -504,24 +697,47 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProvinceDropDown(){
+public WebElement verifyPresent_ProvinceDropDown(WebDriver driver, Properties properties){
+if (getElement_ProvinceDropDown(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "ProvinceDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProvinceDropDown(driver, properties)==null) return null;
+}
+ProvinceDropDown.isDisplayed();
+return ProvinceDropDown;
+}
+
+public WebElement verifyEnabled_ProvinceDropDown(Properties properties) throws Exception {
 try{
 ProvinceDropDown.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ProvinceDropDown.isEnabled()) {
+throw new Exception("ProvinceDropDown is not Enabled");
+}
 return ProvinceDropDown;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_ProvinceDropDown(String inputdata){
-if(inputdata.trim().length()==0)return;
-new Select (ProvinceDropDown).selectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_ProvinceDropDown(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "ProvinceDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void deSelect_ProvinceDropDown(String inputdata){
+public void select_ProvinceDropDown(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+new Select (ProvinceDropDown).selectByVisibleText(inputdata);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void deSelect_ProvinceDropDown(String inputdata, Properties properties){
 new Select (ProvinceDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getSelectedText_ProvinceDropDown(){
@@ -540,14 +756,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_ZIPTextBox(){
+public  void clear_ZIPTextBox(Properties properties){
 ZIPTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ZIPTextBox(){
+public void click_ZIPTextBox(Properties properties){
 ZIPTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ZIPTextBox(){
@@ -574,37 +790,60 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ZIPTextBox(){
+public WebElement verifyPresent_ZIPTextBox(WebDriver driver, Properties properties){
+if (getElement_ZIPTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "ZIPTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ZIPTextBox(driver, properties)==null) return null;
+}
+ZIPTextBox.isDisplayed();
+return ZIPTextBox;
+}
+
+public WebElement verifyEnabled_ZIPTextBox(Properties properties) throws Exception {
 try{
 ZIPTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ZIPTextBox.isEnabled()) {
+throw new Exception("ZIPTextBox is not Enabled");
+}
 return ZIPTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ZIPTextBox(WebDriver driver){
+public WebElement getElement_ZIPTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "ZIPTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ZIPTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ZIPTextBox).perform();
 ZIPTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SaveAndProceedToImmunizationsButton(){
+public void click_SaveAndProceedToImmunizationsButton(Properties properties){
 SaveAndProceedToImmunizationsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SaveAndProceedToImmunizationsButton_Actions(WebDriver driver){
+public void click_SaveAndProceedToImmunizationsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SaveAndProceedToImmunizationsButton).click(SaveAndProceedToImmunizationsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SaveAndProceedToImmunizationsButton_JavascriptExecutor(WebDriver driver){
+public void click_SaveAndProceedToImmunizationsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SaveAndProceedToImmunizationsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SaveAndProceedToImmunizationsButton(String attributeName, String expectedValue){
@@ -615,30 +854,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SaveAndProceedToImmunizationsButton(){
+public WebElement verifyPresent_SaveAndProceedToImmunizationsButton(WebDriver driver, Properties properties){
+if (getElement_SaveAndProceedToImmunizationsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "SaveAndProceedToImmunizationsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SaveAndProceedToImmunizationsButton(driver, properties)==null) return null;
+}
+SaveAndProceedToImmunizationsButton.isDisplayed();
+return SaveAndProceedToImmunizationsButton;
+}
+
+public WebElement verifyEnabled_SaveAndProceedToImmunizationsButton(Properties properties) throws Exception {
 try{
 SaveAndProceedToImmunizationsButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SaveAndProceedToImmunizationsButton.isEnabled()) {
+throw new Exception("SaveAndProceedToImmunizationsButton is not Enabled");
+}
 return SaveAndProceedToImmunizationsButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_AddressTypeStreetButton(){
-AddressTypeStreetButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_SaveAndProceedToImmunizationsButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "SaveAndProceedToImmunizationsButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_AddressTypeStreetButton_Actions(WebDriver driver){
+public void click_AddressTypeStreetButton(Properties properties){
+AddressTypeStreetButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddressTypeStreetButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AddressTypeStreetButton).click(AddressTypeStreetButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddressTypeStreetButton_JavascriptExecutor(WebDriver driver){
+public void click_AddressTypeStreetButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AddressTypeStreetButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AddressTypeStreetButton(String attributeName, String expectedValue){
@@ -649,30 +911,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AddressTypeStreetButton(){
+public WebElement verifyPresent_AddressTypeStreetButton(WebDriver driver, Properties properties){
+if (getElement_AddressTypeStreetButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "AddressTypeStreetButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddressTypeStreetButton(driver, properties)==null) return null;
+}
+AddressTypeStreetButton.isDisplayed();
+return AddressTypeStreetButton;
+}
+
+public WebElement verifyEnabled_AddressTypeStreetButton(Properties properties) throws Exception {
 try{
 AddressTypeStreetButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddressTypeStreetButton.isEnabled()) {
+throw new Exception("AddressTypeStreetButton is not Enabled");
+}
 return AddressTypeStreetButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_AddressTypeRuralButton(){
-AddressTypeRuralButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_AddressTypeStreetButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "AddressTypeStreetButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_AddressTypeRuralButton_Actions(WebDriver driver){
+public void click_AddressTypeRuralButton(Properties properties){
+AddressTypeRuralButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddressTypeRuralButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AddressTypeRuralButton).click(AddressTypeRuralButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddressTypeRuralButton_JavascriptExecutor(WebDriver driver){
+public void click_AddressTypeRuralButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AddressTypeRuralButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AddressTypeRuralButton(String attributeName, String expectedValue){
@@ -683,30 +968,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AddressTypeRuralButton(){
+public WebElement verifyPresent_AddressTypeRuralButton(WebDriver driver, Properties properties){
+if (getElement_AddressTypeRuralButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "AddressTypeRuralButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddressTypeRuralButton(driver, properties)==null) return null;
+}
+AddressTypeRuralButton.isDisplayed();
+return AddressTypeRuralButton;
+}
+
+public WebElement verifyEnabled_AddressTypeRuralButton(Properties properties) throws Exception {
 try{
 AddressTypeRuralButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddressTypeRuralButton.isEnabled()) {
+throw new Exception("AddressTypeRuralButton is not Enabled");
+}
 return AddressTypeRuralButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_AddressTypePoBoxButton(){
-AddressTypePoBoxButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_AddressTypeRuralButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "AddressTypeRuralButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_AddressTypePoBoxButton_Actions(WebDriver driver){
+public void click_AddressTypePoBoxButton(Properties properties){
+AddressTypePoBoxButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddressTypePoBoxButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AddressTypePoBoxButton).click(AddressTypePoBoxButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddressTypePoBoxButton_JavascriptExecutor(WebDriver driver){
+public void click_AddressTypePoBoxButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AddressTypePoBoxButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AddressTypePoBoxButton(String attributeName, String expectedValue){
@@ -717,30 +1025,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AddressTypePoBoxButton(){
+public WebElement verifyPresent_AddressTypePoBoxButton(WebDriver driver, Properties properties){
+if (getElement_AddressTypePoBoxButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "AddressTypePoBoxButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddressTypePoBoxButton(driver, properties)==null) return null;
+}
+AddressTypePoBoxButton.isDisplayed();
+return AddressTypePoBoxButton;
+}
+
+public WebElement verifyEnabled_AddressTypePoBoxButton(Properties properties) throws Exception {
 try{
 AddressTypePoBoxButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddressTypePoBoxButton.isEnabled()) {
+throw new Exception("AddressTypePoBoxButton is not Enabled");
+}
 return AddressTypePoBoxButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_BackToPatientButton(){
-BackToPatientButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_AddressTypePoBoxButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "AddressTypePoBoxButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_BackToPatientButton_Actions(WebDriver driver){
+public void click_BackToPatientButton(Properties properties){
+BackToPatientButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_BackToPatientButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(BackToPatientButton).click(BackToPatientButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_BackToPatientButton_JavascriptExecutor(WebDriver driver){
+public void click_BackToPatientButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", BackToPatientButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_BackToPatientButton(String attributeName, String expectedValue){
@@ -751,13 +1082,133 @@ return false;
 }
 }
 
-public WebElement verifyPresent_BackToPatientButton(){
+public WebElement verifyPresent_BackToPatientButton(WebDriver driver, Properties properties){
+if (getElement_BackToPatientButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(YourAddressPage.PAGE, "BackToPatientButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_BackToPatientButton(driver, properties)==null) return null;
+}
+BackToPatientButton.isDisplayed();
+return BackToPatientButton;
+}
+
+public WebElement verifyEnabled_BackToPatientButton(Properties properties) throws Exception {
 try{
 BackToPatientButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!BackToPatientButton.isEnabled()) {
+throw new Exception("BackToPatientButton is not Enabled");
+}
 return BackToPatientButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
+
+public WebElement getElement_BackToPatientButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, YourAddressPage.PAGE, "BackToPatientButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
+String action = "";
+try {
+action = "YourAddressPage [ZIPAutoTextBox]";
+if (verifyPresent_ZIPAutoTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourAddressPage [DoNotSeeAddressCheckBox]";
+if (verifyPresent_DoNotSeeAddressCheckBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourAddressPage [StreetNbTextBox]";
+if (verifyPresent_StreetNbTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourAddressPage [UnitTextBox]";
+if (verifyPresent_UnitTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourAddressPage [StreetTextBox]";
+if (verifyPresent_StreetTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourAddressPage [StreetTypeTextBox]";
+if (verifyPresent_StreetTypeTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourAddressPage [StreetDirectionTextBox]";
+if (verifyPresent_StreetDirectionTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourAddressPage [CityTextBox]";
+if (verifyPresent_CityTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourAddressPage [ProvinceDropDown]";
+if (verifyPresent_ProvinceDropDown(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourAddressPage [ZIPTextBox]";
+if (verifyPresent_ZIPTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourAddressPage [SaveAndProceedToImmunizationsButton]";
+if (verifyPresent_SaveAndProceedToImmunizationsButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourAddressPage [AddressTypeStreetButton]";
+if (verifyPresent_AddressTypeStreetButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourAddressPage [AddressTypeRuralButton]";
+if (verifyPresent_AddressTypeRuralButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourAddressPage [AddressTypePoBoxButton]";
+if (verifyPresent_AddressTypePoBoxButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "YourAddressPage [BackToPatientButton]";
+if (verifyPresent_BackToPatientButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
 
 }

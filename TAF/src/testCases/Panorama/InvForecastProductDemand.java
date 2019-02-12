@@ -29,17 +29,17 @@ import utility.Util;
 
 public class InvForecastProductDemand extends BaseTestCase {
 
-	public String ShowDemandForecastTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String ShowDemandForecastTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
 			result = "Pass";
 			// Thread.sleep(60000);
 			action = "Inventory Setup [Forecast Product Demand- Navigate]";
-			appModules.Panorama.INVForecastProductDemandAction.NavigateForecastProductDemand(driver, test);
+			appModules.Panorama.INVForecastProductDemandAction.NavigateForecastProductDemand(driver, properties, test);
 
 			action = "Demand Forecasting Search [Verify Page]";
-			appModules.Panorama.INVForecastProductDemandAction.ValidateINVSrchFrcstPrdDmndPg(driver, test);
+			appModules.Panorama.INVForecastProductDemandAction.ValidateINVSrchFrcstPrdDmndPg(driver,  properties, test);
 			
 			Calendar cal = Calendar.getInstance();
 		    cal.add(Calendar.MONTH, -1);
@@ -50,34 +50,34 @@ public class InvForecastProductDemand extends BaseTestCase {
 			
 			if (test.getStatus() == Status.PASS) {
 				action = "Demand Forecasting Search  [Select Start Year]";
-				appModules.Panorama.INVForecastProductDemandAction.SelectStartYear(driver, test, Integer.toString(year-2));
+				appModules.Panorama.INVForecastProductDemandAction.SelectStartYear(driver,  properties, test, Integer.toString(year-2));
 				
 				action = "Demand Forecasting Search  [Select Start Period]";
-				appModules.Panorama.INVForecastProductDemandAction.SelectStartPeriod(driver, test, Integer.toString(month));
+				appModules.Panorama.INVForecastProductDemandAction.SelectStartPeriod(driver,  properties, test, Integer.toString(month));
 				
 				action = "Demand Forecasting Search  [Select End Year]";
-				appModules.Panorama.INVForecastProductDemandAction.SelectEndYear(driver, test, Integer.toString(year-1));
+				appModules.Panorama.INVForecastProductDemandAction.SelectEndYear(driver,  properties, test, Integer.toString(year-1));
 				
 				action = "Demand Forecasting Search  [Select End Period]";
-				appModules.Panorama.INVForecastProductDemandAction.SelectEndPeriod(driver, test, Integer.toString(month));
+				appModules.Panorama.INVForecastProductDemandAction.SelectEndPeriod(driver,  properties, test, Integer.toString(month));
 
 				action = "Demand Forecasting Search [Search Returns]";
-				appModules.Panorama.INVForecastProductDemandAction.NavigateSearchHoldingPoint(driver, test);
-				appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test,
+				appModules.Panorama.INVForecastProductDemandAction.NavigateSearchHoldingPoint(driver,  properties, test);
+				appModules.Panorama.INVHPPAction.AddHoldingPoint(driver,  properties, test,
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1),
 						"");
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "Demand Forecasting Search [Search Catalogue]";
-					appModules.Panorama.INVForecastProductDemandAction.NavigateSearchCatalogue(driver, test);
-					appModules.Panorama.INV_CatalogueItemAction.AddCI(driver, test, "", "");
+					appModules.Panorama.INVForecastProductDemandAction.NavigateSearchCatalogue(driver,  properties, test);
+					appModules.Panorama.INV_CatalogueItemAction.AddCI(driver,  properties, test, "", "");
 					
 					if (test.getStatus() == Status.PASS) {
 						action = "Demand Forecasting Search [Search Catalogue]";
-						appModules.Panorama.INVForecastProductDemandAction.NavigateShowDemandForecast(driver, test);
+						appModules.Panorama.INVForecastProductDemandAction.NavigateShowDemandForecast(driver,  properties, test);
 						
 						action = "Forecast Product Demand [Verify Page]";
-						appModules.Panorama.INVForecastProductDemandAction.ValidateINVFrcstPrdDemandPg(driver, test);
+						appModules.Panorama.INVForecastProductDemandAction.ValidateINVFrcstPrdDemandPg(driver,  properties, test);
 					}					
 				}
 			}
@@ -85,11 +85,11 @@ public class InvForecastProductDemand extends BaseTestCase {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		} finally {
-			appModules.BaseAction.acceptAlert(driver);
+			appModules.BaseAction.acceptAlert(driver,  properties);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5,  properties);
 		return result;
 	}
 }

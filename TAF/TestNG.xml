@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
-<suite guice-stage="DEVELOPMENT" name="Default suite">
-  <test verbose="2" name="Default test">
+<suite name="Default suite" parallel="tests" thread-count="2" >
+  <test name="IMM" >
     <classes>
-      <class name="TestEngine.TestEngine"/>
+        <class name="TestEngine.TestEngine" />
+        
     </classes>
-  </test> <!-- Default test -->
-	<listeners>
-			 <listener class-name="utility.ReportGenerator" />
-	</listeners>
+  </test>
+  <test name="IMM2" >
+    <classes>
+        <class name="TestEngine.TestEngine" />
+        
+    </classes>
+  </test>
+   <!-- Default test -->
+	
 </suite> <!-- Default suite -->

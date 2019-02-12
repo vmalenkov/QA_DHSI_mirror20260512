@@ -17,14 +17,14 @@ import utility.Properties;
 
 public class INV_RO0120Action extends INV_ROBaseAction {
 
-	public static void NavigateFilterPage(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateFilterPage(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportsPg INV_ReportsPg=(pageObjects.Panorama.INV_ReportsPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportsPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "Reports [RO0120 Navigate]";
-			INV_ReportsPg.click_RO0120Link_JavascriptExecutor(driver);
+			INV_ReportsPg.click_RO0120Link_JavascriptExecutor(driver, properties);
 			test.pass(action + " - clicked");
 						
 		} catch (Exception e) {
@@ -35,65 +35,65 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void ValidateINV_ReportFilterPg(WebDriver driver, ExtentTest test) throws Exception {
+	public static void ValidateINV_ReportFilterPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, test);
+			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, properties, test);
 			
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "INV_ReportFilterPg [RO0120ReportLabel]";
 			
-			if (INV_ReportFilterPg.verifyPresent_RO0120ReportLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0120ReportLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [RO0120ReportOutputExcelRadioButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0120ReportOutputExcelRadioButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0120ReportOutputExcelRadioButton(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [RO0120AvailableCIList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0120AvailableCIList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0120AvailableCIList(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [RO0120SelectedCIList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0120SelectedCIList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0120SelectedCIList(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [RO0120SelecteAllCIButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0120SelecteAllCIButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0120SelecteAllCIButton(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [RO0120HPCodeLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO0120HPCodeLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0120HPCodeLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [RO0120HPCodeList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0120HPCodeList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0120HPCodeList(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [RO0120NumberofMonthsLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO0120NumberofMonthsLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0120NumberofMonthsLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [RO0120NumberofMonthsList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0120NumberofMonthsList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0120NumberofMonthsList(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
@@ -105,7 +105,7 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 		}
 	}	
 	
-	public static void SelectAll_AvailableCatalogueCategory(WebDriver driver, ExtentTest test) throws Exception {
+	public static void SelectAll_AvailableCatalogueCategory(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 			
@@ -114,9 +114,9 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0120 Filters [Selecte All Catalogue Category]";
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120SelecteAllCIButton());
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120SelecteAllCIButton(driver, properties), properties);
 			
-			INV_ReportFilterPg.click_RO0120SelecteAllCIButton();
+			INV_ReportFilterPg.click_RO0120SelecteAllCIButton(properties);
 			test.pass(action + " - clicked");
 									
 		} catch (Exception e) {
@@ -127,27 +127,27 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void Select_HPCode(WebDriver driver, ExtentTest test, String inputdata) throws Exception {
+	public static void Select_HPCode(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0120 Filters [HPCode Label]";
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120HPCodeLabel());
-			INV_ReportFilterPg.click_RO0120HPCodeLabel();
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120HPCodeLabel(driver, properties), properties);
+			INV_ReportFilterPg.click_RO0120HPCodeLabel(properties);
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120HPCodeList());
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120HPCodeList(driver, properties), properties);
 			
 			action = "RO0120 Filters [HPCode List]";
-			if (INV_ReportFilterPg.verifyPresent_RO0120HPCodeList() != null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0120HPCodeList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
-					INV_ReportFilterPg.selectbyind_RO0120HPCodeList(DefaultListElementIndex);
+					INV_ReportFilterPg.selectbyind_RO0120HPCodeList(DefaultListElementIndex, properties);
 					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
 				}else {
-					INV_ReportFilterPg.select_RO0120HPCodeList(inputdata);
+					INV_ReportFilterPg.select_RO0120HPCodeList(inputdata, properties);
 					if (INV_ReportFilterPg.verifyText_RO0120HPCodeLabel(inputdata)) {
 						test.pass(action + " - selected [" + inputdata + "]");
 					}else {
@@ -166,26 +166,26 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void Select_NumberofMonths(WebDriver driver, ExtentTest test, String inputdata) throws Exception {
+	public static void Select_NumberofMonths(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0120 Filters [NumberofMonths Label]";
-			INV_ReportFilterPg.click_RO0120NumberofMonthsLabel();
+			INV_ReportFilterPg.click_RO0120NumberofMonthsLabel(properties);
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120NumberofMonthsList());
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120NumberofMonthsList(driver, properties), properties);
 			
 			action = "RO0120 Filters [NumberofMonths List]";
-			if (INV_ReportFilterPg.verifyPresent_RO0120NumberofMonthsList() != null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0120NumberofMonthsList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
-					INV_ReportFilterPg.selectbyind_RO0120NumberofMonthsList(DefaultListElementIndex);
+					INV_ReportFilterPg.selectbyind_RO0120NumberofMonthsList(DefaultListElementIndex, properties);
 					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
 				}else {
-					INV_ReportFilterPg.select_RO0120NumberofMonthsList(inputdata);
+					INV_ReportFilterPg.select_RO0120NumberofMonthsList(inputdata, properties);
 					if (INV_ReportFilterPg.verifyText_RO0120NumberofMonthsLabel(inputdata)) {
 						test.pass(action + " - selected [" + inputdata + "]");
 					}else {

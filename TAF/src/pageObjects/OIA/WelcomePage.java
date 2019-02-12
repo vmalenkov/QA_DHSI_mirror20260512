@@ -40,21 +40,21 @@ private WebElement ProductButton;
 @SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "BackToPanoramaButton")
 private WebElement BackToPanoramaButton;
 
-public void click_HeaderTitleLabel(){
+public void click_HeaderTitleLabel(Properties properties){
 HeaderTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HeaderTitleLabel_Actions(WebDriver driver){
+public void click_HeaderTitleLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HeaderTitleLabel).click(HeaderTitleLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HeaderTitleLabel_JavascriptExecutor(WebDriver driver){
+public void click_HeaderTitleLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", HeaderTitleLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_HeaderTitleLabel(){
@@ -81,21 +81,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_HeaderTitleLabel(){
-if (getElement_HeaderTitleLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "HeaderTitleLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_HeaderTitleLabel()==null) return null;
+public WebElement verifyPresent_HeaderTitleLabel(WebDriver driver, Properties properties){
+if (getElement_HeaderTitleLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "HeaderTitleLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HeaderTitleLabel(driver, properties)==null) return null;
 }
 HeaderTitleLabel.isDisplayed();
 return HeaderTitleLabel;
 }
 
-public WebElement verifyEnabled_HeaderTitleLabel() throws Exception {
+public WebElement verifyEnabled_HeaderTitleLabel(Properties properties) throws Exception {
 try{
 HeaderTitleLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!HeaderTitleLabel.isEnabled()) {
 throw new Exception("HeaderTitleLabel is not Enabled");
 }
@@ -105,36 +105,36 @@ return null;
 }
 }
 
-public WebElement getElement_HeaderTitleLabel(){
+public WebElement getElement_HeaderTitleLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "HeaderTitleLabel");
+return waitForObject(driver, properties, WelcomePage.PAGE, "HeaderTitleLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_HeaderTitleLabel(WebDriver driver){
+public void hoverover_HeaderTitleLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HeaderTitleLabel).perform();
 HeaderTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_NOVAButton(){
+public void click_NOVAButton(Properties properties){
 NOVAButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_NOVAButton_Actions(WebDriver driver){
+public void click_NOVAButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(NOVAButton).click(NOVAButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_NOVAButton_JavascriptExecutor(WebDriver driver){
+public void click_NOVAButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", NOVAButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_NOVAButton(String attributeName, String expectedValue){
@@ -145,21 +145,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_NOVAButton(){
-if (getElement_NOVAButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "NOVAButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_NOVAButton()==null) return null;
+public WebElement verifyPresent_NOVAButton(WebDriver driver, Properties properties){
+if (getElement_NOVAButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "NOVAButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NOVAButton(driver, properties)==null) return null;
 }
 NOVAButton.isDisplayed();
 return NOVAButton;
 }
 
-public WebElement verifyEnabled_NOVAButton() throws Exception {
+public WebElement verifyEnabled_NOVAButton(Properties properties) throws Exception {
 try{
 NOVAButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!NOVAButton.isEnabled()) {
 throw new Exception("NOVAButton is not Enabled");
 }
@@ -169,29 +169,29 @@ return null;
 }
 }
 
-public WebElement getElement_NOVAButton(){
+public WebElement getElement_NOVAButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "NOVAButton");
+return waitForObject(driver, properties, WelcomePage.PAGE, "NOVAButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_IFISButton(){
+public void click_IFISButton(Properties properties){
 IFISButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_IFISButton_Actions(WebDriver driver){
+public void click_IFISButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(IFISButton).click(IFISButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_IFISButton_JavascriptExecutor(WebDriver driver){
+public void click_IFISButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", IFISButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_IFISButton(String attributeName, String expectedValue){
@@ -202,21 +202,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_IFISButton(){
-if (getElement_IFISButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "IFISButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_IFISButton()==null) return null;
+public WebElement verifyPresent_IFISButton(WebDriver driver, Properties properties){
+if (getElement_IFISButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "IFISButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_IFISButton(driver, properties)==null) return null;
 }
 IFISButton.isDisplayed();
 return IFISButton;
 }
 
-public WebElement verifyEnabled_IFISButton() throws Exception {
+public WebElement verifyEnabled_IFISButton(Properties properties) throws Exception {
 try{
 IFISButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!IFISButton.isEnabled()) {
 throw new Exception("IFISButton is not Enabled");
 }
@@ -226,29 +226,29 @@ return null;
 }
 }
 
-public WebElement getElement_IFISButton(){
+public WebElement getElement_IFISButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "IFISButton");
+return waitForObject(driver, properties, WelcomePage.PAGE, "IFISButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_SupportButton(){
+public void click_SupportButton(Properties properties){
 SupportButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SupportButton_Actions(WebDriver driver){
+public void click_SupportButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SupportButton).click(SupportButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SupportButton_JavascriptExecutor(WebDriver driver){
+public void click_SupportButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SupportButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SupportButton(String attributeName, String expectedValue){
@@ -259,21 +259,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SupportButton(){
-if (getElement_SupportButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SupportButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SupportButton()==null) return null;
+public WebElement verifyPresent_SupportButton(WebDriver driver, Properties properties){
+if (getElement_SupportButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "SupportButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SupportButton(driver, properties)==null) return null;
 }
 SupportButton.isDisplayed();
 return SupportButton;
 }
 
-public WebElement verifyEnabled_SupportButton() throws Exception {
+public WebElement verifyEnabled_SupportButton(Properties properties) throws Exception {
 try{
 SupportButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SupportButton.isEnabled()) {
 throw new Exception("SupportButton is not Enabled");
 }
@@ -283,29 +283,29 @@ return null;
 }
 }
 
-public WebElement getElement_SupportButton(){
+public WebElement getElement_SupportButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SupportButton");
+return waitForObject(driver, properties, WelcomePage.PAGE, "SupportButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_RequisitionButton(){
+public void click_RequisitionButton(Properties properties){
 RequisitionButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RequisitionButton_Actions(WebDriver driver){
+public void click_RequisitionButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(RequisitionButton).click(RequisitionButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RequisitionButton_JavascriptExecutor(WebDriver driver){
+public void click_RequisitionButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", RequisitionButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_RequisitionButton(String attributeName, String expectedValue){
@@ -316,21 +316,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_RequisitionButton(){
-if (getElement_RequisitionButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RequisitionButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RequisitionButton()==null) return null;
+public WebElement verifyPresent_RequisitionButton(WebDriver driver, Properties properties){
+if (getElement_RequisitionButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "RequisitionButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RequisitionButton(driver, properties)==null) return null;
 }
 RequisitionButton.isDisplayed();
 return RequisitionButton;
 }
 
-public WebElement verifyEnabled_RequisitionButton() throws Exception {
+public WebElement verifyEnabled_RequisitionButton(Properties properties) throws Exception {
 try{
 RequisitionButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!RequisitionButton.isEnabled()) {
 throw new Exception("RequisitionButton is not Enabled");
 }
@@ -340,29 +340,29 @@ return null;
 }
 }
 
-public WebElement getElement_RequisitionButton(){
+public WebElement getElement_RequisitionButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "RequisitionButton");
+return waitForObject(driver, properties, WelcomePage.PAGE, "RequisitionButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ProductButton(){
+public void click_ProductButton(Properties properties){
 ProductButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductButton_Actions(WebDriver driver){
+public void click_ProductButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProductButton).click(ProductButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductButton_JavascriptExecutor(WebDriver driver){
+public void click_ProductButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProductButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProductButton(String attributeName, String expectedValue){
@@ -373,21 +373,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProductButton(){
-if (getElement_ProductButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ProductButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ProductButton()==null) return null;
+public WebElement verifyPresent_ProductButton(WebDriver driver, Properties properties){
+if (getElement_ProductButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "ProductButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProductButton(driver, properties)==null) return null;
 }
 ProductButton.isDisplayed();
 return ProductButton;
 }
 
-public WebElement verifyEnabled_ProductButton() throws Exception {
+public WebElement verifyEnabled_ProductButton(Properties properties) throws Exception {
 try{
 ProductButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProductButton.isEnabled()) {
 throw new Exception("ProductButton is not Enabled");
 }
@@ -397,29 +397,29 @@ return null;
 }
 }
 
-public WebElement getElement_ProductButton(){
+public WebElement getElement_ProductButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ProductButton");
+return waitForObject(driver, properties, WelcomePage.PAGE, "ProductButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_BackToPanoramaButton(){
+public void click_BackToPanoramaButton(Properties properties){
 BackToPanoramaButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_BackToPanoramaButton_Actions(WebDriver driver){
+public void click_BackToPanoramaButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(BackToPanoramaButton).click(BackToPanoramaButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_BackToPanoramaButton_JavascriptExecutor(WebDriver driver){
+public void click_BackToPanoramaButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", BackToPanoramaButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_BackToPanoramaButton(String attributeName, String expectedValue){
@@ -430,21 +430,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_BackToPanoramaButton(){
-if (getElement_BackToPanoramaButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "BackToPanoramaButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_BackToPanoramaButton()==null) return null;
+public WebElement verifyPresent_BackToPanoramaButton(WebDriver driver, Properties properties){
+if (getElement_BackToPanoramaButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "BackToPanoramaButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_BackToPanoramaButton(driver, properties)==null) return null;
 }
 BackToPanoramaButton.isDisplayed();
 return BackToPanoramaButton;
 }
 
-public WebElement verifyEnabled_BackToPanoramaButton() throws Exception {
+public WebElement verifyEnabled_BackToPanoramaButton(Properties properties) throws Exception {
 try{
 BackToPanoramaButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!BackToPanoramaButton.isEnabled()) {
 throw new Exception("BackToPanoramaButton is not Enabled");
 }
@@ -454,54 +454,54 @@ return null;
 }
 }
 
-public WebElement getElement_BackToPanoramaButton(){
+public WebElement getElement_BackToPanoramaButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "BackToPanoramaButton");
+return waitForObject(driver, properties, WelcomePage.PAGE, "BackToPanoramaButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
-public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
 action = "WelcomePage [HeaderTitleLabel]";
-if (verifyPresent_HeaderTitleLabel() == null) {
+if (verifyPresent_HeaderTitleLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "WelcomePage [NOVAButton]";
-if (verifyPresent_NOVAButton() == null) {
+if (verifyPresent_NOVAButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "WelcomePage [IFISButton]";
-if (verifyPresent_IFISButton() == null) {
+if (verifyPresent_IFISButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "WelcomePage [SupportButton]";
-if (verifyPresent_SupportButton() == null) {
+if (verifyPresent_SupportButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "WelcomePage [RequisitionButton]";
-if (verifyPresent_RequisitionButton() == null) {
+if (verifyPresent_RequisitionButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "WelcomePage [ProductButton]";
-if (verifyPresent_ProductButton() == null) {
+if (verifyPresent_ProductButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "WelcomePage [BackToPanoramaButton]";
-if (verifyPresent_BackToPanoramaButton() == null) {
+if (verifyPresent_BackToPanoramaButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

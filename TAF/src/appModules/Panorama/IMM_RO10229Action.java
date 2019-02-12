@@ -28,7 +28,7 @@ import utility.Util;
 
 public class IMM_RO10229Action extends BaseAction{	
 	
-	public static void RO10229(WebDriver driver,ExtentTest test,String accName,String userID,String clientID,String startDate,String endDate,String groupBy) throws Exception{
+	public static void RO10229(WebDriver driver,Properties properties, ExtentTest test,String accName,String userID,String clientID,String startDate,String endDate,String groupBy) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		
@@ -40,31 +40,31 @@ public class IMM_RO10229Action extends BaseAction{
 	    try{	  
 			  action = "Navigate to Standard Reports Page";
 			  try {
-				  iMMPage258.click_StandardReportsLink();
+				  iMMPage258.click_StandardReportsLink(properties);
 			  } catch (ElementNotVisibleException e1)
 			  {
-				  iMMPage258.click_ReportingAnalysisLink();
-				  Thread.sleep(Properties.waitShort);
-				  iMMPage258.click_StandardReportsLink();
+				  iMMPage258.click_ReportingAnalysisLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage258.click_StandardReportsLink(properties);
 			  } catch (NoSuchElementException e1)
 			  { 
 				  try {
-				  iMMPage.click_StandardReportsLink();
+				  iMMPage.click_StandardReportsLink(properties);
 				  } catch (ElementNotVisibleException e2)
 				  {
-					  iMMPage.click_ReportingAnalysisLink();
-					  Thread.sleep(Properties.waitShort);
-					  iMMPage.click_StandardReportsLink();
+					  iMMPage.click_ReportingAnalysisLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage.click_StandardReportsLink(properties);
 				  }
 			  }
 			  
-			  if(Util.isAlertPresent()){
-		            System.out.println(Util.isAlertPresent());
-		            Properties.driver.switchTo().alert().accept();
-		            Thread.sleep(Properties.waitLong * 2);
+			  if(Util.isAlertPresent(driver)){
+		            System.out.println(Util.isAlertPresent(driver));
+		            properties.driver.switchTo().alert().accept();
+		            Thread.sleep(properties.waitLong * 2);
 		        }
 			  
-			  if(ro10229.verifyPresent_StandardReportsLabel()!= null) {
+			  if(ro10229.verifyPresent_StandardReportsLabel(driver, properties)!= null) {
 				  if(ro10229.verifyText_StandardReportsLabel(ro10229.defaultvalue_StandardReportsLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -75,8 +75,8 @@ public class IMM_RO10229Action extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  action = "Click Immunization Standard reports folder";
-			  if(ro10229.verifyPresent_ShowImmReportButton()!= null) {
-				  ro10229.click_ShowImmReportButton();
+			  if(ro10229.verifyPresent_ShowImmReportButton(driver, properties)!= null) {
+				  ro10229.click_ShowImmReportButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -84,8 +84,8 @@ public class IMM_RO10229Action extends BaseAction{
 			  
 			  action = "Click ro10229";
 			 // ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
-			  if(ro10229.verifyPresent_RO10229Link()!= null) {
-				  ro10229.click_RO10229Link_JavascriptExecutor(driver);
+			  if(ro10229.verifyPresent_RO10229Link(driver, properties)!= null) {
+				  ro10229.click_RO10229Link_JavascriptExecutor(driver, properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -93,7 +93,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify report filter page displays";
-			  if(ro10229.verifyPresent_ReportFiltersLabel()!= null) {
+			  if(ro10229.verifyPresent_ReportFiltersLabel(driver, properties)!= null) {
 				 test.pass(action + " - verified");
 			 }else {
 			     test.fail(action + " - not present");
@@ -101,29 +101,29 @@ public class IMM_RO10229Action extends BaseAction{
 			  
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Select PDF report output radio button";
-			  if(ro10229.verifyPresent_PDFRadioButton()!= null) {
-				  ro10229.select_PDFRadioButton();
+			  if(ro10229.verifyPresent_PDFRadioButton(driver, properties)!= null) {
+				  ro10229.select_PDFRadioButton(properties);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Verify Excel report output radio button";
-			  if(ro10229.verifyPresent_ExcelRadioButton()!= null) {
+			  if(ro10229.verifyPresent_ExcelRadioButton(driver, properties)!= null) {
 				 test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Verify Exceldata report output radio button";
-			  if(ro10229.verifyPresent_DataRadioButton()!= null) {
+			  if(ro10229.verifyPresent_DataRadioButton(driver, properties)!= null) {
 				 test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Verify Organization text box";
-			  if(ro10229.verifyPresent_RO10229OrgTextBox()!= null) {
+			  if(ro10229.verifyPresent_RO10229OrgTextBox(driver, properties)!= null) {
 				 test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
@@ -131,7 +131,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Account Name text box";
-			    if(ro10229.verifyPresent_RO10229AccNameTextBox()!= null) {
+			    if(ro10229.verifyPresent_RO10229AccNameTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -140,7 +140,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  if(!accName.equals(""))
 			  {
 			    action = "Enter Account Name";
-			    if(ro10229.verifyPresent_RO10229AccNameTextBox()!= null) {
+			    if(ro10229.verifyPresent_RO10229AccNameTextBox(driver, properties)!= null) {
 				  ro10229.fill_RO10229AccNameTextBox(accName, 1000);
 				  test.pass(action + " - entered");
 			    }else {
@@ -149,7 +149,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  }
 			  
 			    action = "Verify User ID text box";
-			    if(ro10229.verifyPresent_RO10229UserIDTextBox()!= null) {
+			    if(ro10229.verifyPresent_RO10229UserIDTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -158,7 +158,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  if(!userID.equals(""))
 			  {
 			    action = "Enter User ID";
-			    if(ro10229.verifyPresent_RO10229UserIDTextBox()!= null) {
+			    if(ro10229.verifyPresent_RO10229UserIDTextBox(driver, properties)!= null) {
 				  ro10229.fill_RO10229UserIDTextBox(userID, 1000);
 				  test.pass(action + " - entered");
 			    }else {
@@ -167,7 +167,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  }
 			  
 			  action = "Verify Client ID text box";
-			    if(ro10229.verifyPresent_RO10229ClientIDTextBox()!= null) {
+			    if(ro10229.verifyPresent_RO10229ClientIDTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -176,7 +176,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  if(!clientID.equals(""))
 			  {
 			    action = "Enter Client ID";
-			    if(ro10229.verifyPresent_RO10229ClientIDTextBox()!= null) {
+			    if(ro10229.verifyPresent_RO10229ClientIDTextBox(driver, properties)!= null) {
 				  ro10229.fill_RO10229ClientIDTextBox(clientID, 1000);
 				  test.pass(action + " - entered");
 			    }else {
@@ -185,7 +185,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  }
 			  
 			  action = "Verify Start Date text box";
-			    if(ro10229.verifyPresent_DateFromTextBox()!= null) {
+			    if(ro10229.verifyPresent_DateFromTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -194,7 +194,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  if(!startDate.equals(""))
 			  {
 			    action = "Enter Start Date";
-			    if(ro10229.verifyPresent_DateFromTextBox()!= null) {
+			    if(ro10229.verifyPresent_DateFromTextBox(driver, properties)!= null) {
 				  ro10229.fill_DateFromTextBox(startDate, 1000);
 				  test.pass(action + " - entered");
 			    }else {
@@ -204,7 +204,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify End Date text box";
-			    if(ro10229.verifyPresent_DateToTextBox()!= null) {
+			    if(ro10229.verifyPresent_DateToTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -213,7 +213,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  if(!endDate.equals(""))
 			  {
 			    action = "Enter End date";
-			    if(ro10229.verifyPresent_DateToTextBox()!= null) {
+			    if(ro10229.verifyPresent_DateToTextBox(driver, properties)!= null) {
 				  ro10229.fill_DateToTextBox(endDate, 1000);
 				  test.pass(action + " - entered");
 			    }else {
@@ -226,7 +226,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  
 			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Available business context text box";
-			    if(ro10229.verifyPresent_RO10229AvailableBussTextBox()!= null) {
+			    if(ro10229.verifyPresent_RO10229AvailableBussTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -234,7 +234,7 @@ public class IMM_RO10229Action extends BaseAction{
 			    
 			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Selected business context text box";
-			    if(ro10229.verifyPresent_RO10229selectedBussTextBox()!= null) {
+			    if(ro10229.verifyPresent_RO10229selectedBussTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -242,7 +242,7 @@ public class IMM_RO10229Action extends BaseAction{
 			    
 			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Group by drop down";
-			    if(ro10229.verifyPresent_GroupbyList()!= null) {
+			    if(ro10229.verifyPresent_GroupbyList(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -251,35 +251,35 @@ public class IMM_RO10229Action extends BaseAction{
 			    if(!groupBy.equals(""))
 				  {
 				    action = "Select Group by value";
-				    if(ro10229.verifyPresent_GroupbyList()!= null) {
+				    if(ro10229.verifyPresent_GroupbyList(driver, properties)!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,500)");
-				    	Thread.sleep(Properties.waitShort);
-				    	ro10229.waitForDisabledElement(driver, ro10229.getElement_GroupbyLabel());
+				    	Thread.sleep(properties.waitShort);
+				    	ro10229.waitForDisabledElement(driver, ro10229.getElement_GroupbyLabel(driver, properties), properties);
 				    	//Thread.sleep(Properties.waitShort);
-				    	ro10229.click_GroupbyLabel();
+				    	ro10229.click_GroupbyLabel(properties);
 				    	//Thread.sleep(Properties.waitShort);
-				    	ro10229.waitForDisabledElement(driver, ro10229.getElement_GroupbyList());
-				      	ro10229.select_GroupbyList(groupBy);
+				    	ro10229.waitForDisabledElement(driver, ro10229.getElement_GroupbyList(driver, properties), properties);
+				      	ro10229.select_GroupbyList(groupBy, properties);
 					    test.pass(action + " - selected");
 				    }else {
 				     test.fail(action + " - not present");
 			        } 
 				  }
-			      Thread.sleep(Properties.waitShort);
+			      Thread.sleep(properties.waitShort);
 				  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				  Thread.sleep(Properties.waitShort);  
-				  ro10229.click_ReportFiltersLabel();
-				  Thread.sleep(Properties.waitShort);   
+				  Thread.sleep(properties.waitShort);  
+				  ro10229.click_ReportFiltersLabel(properties);
+				  Thread.sleep(properties.waitShort);   
 			  
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 			  String res = "";
 			  action = "Verify Generate button";
-			  if(ro10229.verifyPresent_GenerateReportButton()!= null) {
-				  WebElement generateButton = ro10229.getElement_GenerateReportButton();
+			  if(ro10229.verifyPresent_GenerateReportButton(driver, properties)!= null) {
+				  WebElement generateButton = ro10229.getElement_GenerateReportButton(driver, properties);
 				  if(generateButton.isEnabled())
 				  {
 					  //Provide form id in BaseAction.buildRequest method for which encoded key value paired request build is required to generate report
-					  res = BaseAction.postFormData(driver, Properties.host, request, "POST", Properties.user, Properties.psw, BaseAction.buildRequest(driver, "displayreport"), "pdf").replaceAll("[^A-Za-z0-9]+", "");
+					  res = BaseAction.postFormData(driver, properties, properties.host, request, "POST", properties.user, properties.psw, BaseAction.buildRequest(driver, "displayreport"), "pdf").replaceAll("[^A-Za-z0-9]+", "");
 					 // System.out.println(res);
 				  test.pass(action + " - verified");
 				  } else {
@@ -302,8 +302,8 @@ public class IMM_RO10229Action extends BaseAction{
 		      }
 			  
 			  action = "Click Return to go back to reports folder";
-			    if(ro10229.verifyPresent_ReturnButton()!= null) {
-			       ro10229.click_ReturnButton();
+			    if(ro10229.verifyPresent_ReturnButton(driver, properties)!= null) {
+			       ro10229.click_ReturnButton(properties);
 				   test.pass(action + " - clicked");
 			    }else {
 			     test.fail(action + " - not present");
@@ -311,7 +311,7 @@ public class IMM_RO10229Action extends BaseAction{
 			  
 		}catch (Exception e){
 			test.fail(action + " - failed");
-			ro10229.click_ReturnButton();
+			ro10229.click_ReturnButton(properties);
 			//Util.isUIblocked();
 			throw e;
 		}

@@ -1,9 +1,11 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
@@ -39,21 +41,21 @@ return defaultvalue_TotalLabel;
 }
 
 
-public void click_CohortLabel(){
+public void click_CohortLabel(Properties properties){
 CohortLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CohortLabel_Actions(WebDriver driver){
+public void click_CohortLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CohortLabel).click(CohortLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CohortLabel_JavascriptExecutor(WebDriver driver){
+public void click_CohortLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", CohortLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_CohortLabel(){
@@ -80,21 +82,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CohortLabel(){
-if (getElement_CohortLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "CohortLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_CohortLabel()==null) return null;
+public WebElement verifyPresent_CohortLabel(WebDriver driver, Properties properties){
+if (getElement_CohortLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Cohort.PAGE, "CohortLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CohortLabel(driver, properties)==null) return null;
 }
 CohortLabel.isDisplayed();
 return CohortLabel;
 }
 
-public WebElement verifyEnabled_CohortLabel() throws Exception {
+public WebElement verifyEnabled_CohortLabel(Properties properties) throws Exception {
 try{
 CohortLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!CohortLabel.isEnabled()) {
 throw new Exception("CohortLabel is not Enabled");
 }
@@ -104,19 +106,19 @@ return null;
 }
 }
 
-public WebElement getElement_CohortLabel(){
+public WebElement getElement_CohortLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "CohortLabel");
+return waitForObject(driver, properties, IMM_Cohort.PAGE, "CohortLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_CohortLabel(WebDriver driver){
+public void hoverover_CohortLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CohortLabel).perform();
 CohortLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_CohortIdTextBox(String expectedValue, long millis) throws Exception {
@@ -127,14 +129,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_CohortIdTextBox(){
+public  void clear_CohortIdTextBox(Properties properties){
 CohortIdTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CohortIdTextBox(){
+public void click_CohortIdTextBox(Properties properties){
 CohortIdTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_CohortIdTextBox(){
@@ -161,21 +163,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CohortIdTextBox(){
-if (getElement_CohortIdTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "CohortIdTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_CohortIdTextBox()==null) return null;
+public WebElement verifyPresent_CohortIdTextBox(WebDriver driver, Properties properties){
+if (getElement_CohortIdTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Cohort.PAGE, "CohortIdTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CohortIdTextBox(driver, properties)==null) return null;
 }
 CohortIdTextBox.isDisplayed();
 return CohortIdTextBox;
 }
 
-public WebElement verifyEnabled_CohortIdTextBox() throws Exception {
+public WebElement verifyEnabled_CohortIdTextBox(Properties properties) throws Exception {
 try{
 CohortIdTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!CohortIdTextBox.isEnabled()) {
 throw new Exception("CohortIdTextBox is not Enabled");
 }
@@ -185,36 +187,36 @@ return null;
 }
 }
 
-public WebElement getElement_CohortIdTextBox(){
+public WebElement getElement_CohortIdTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "CohortIdTextBox");
+return waitForObject(driver, properties, IMM_Cohort.PAGE, "CohortIdTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_CohortIdTextBox(WebDriver driver){
+public void hoverover_CohortIdTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CohortIdTextBox).perform();
 CohortIdTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchButton(){
+public void click_SearchButton(Properties properties){
 SearchButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchButton_Actions(WebDriver driver){
+public void click_SearchButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SearchButton).click(SearchButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchButton_JavascriptExecutor(WebDriver driver){
+public void click_SearchButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SearchButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SearchButton(String attributeName, String expectedValue){
@@ -225,21 +227,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SearchButton(){
-if (getElement_SearchButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SearchButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SearchButton()==null) return null;
+public WebElement verifyPresent_SearchButton(WebDriver driver, Properties properties){
+if (getElement_SearchButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Cohort.PAGE, "SearchButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SearchButton(driver, properties)==null) return null;
 }
 SearchButton.isDisplayed();
 return SearchButton;
 }
 
-public WebElement verifyEnabled_SearchButton() throws Exception {
+public WebElement verifyEnabled_SearchButton(Properties properties) throws Exception {
 try{
 SearchButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SearchButton.isEnabled()) {
 throw new Exception("SearchButton is not Enabled");
 }
@@ -249,29 +251,29 @@ return null;
 }
 }
 
-public WebElement getElement_SearchButton(){
+public WebElement getElement_SearchButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SearchButton");
+return waitForObject(driver, properties, IMM_Cohort.PAGE, "SearchButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_TotalLabel(){
+public void click_TotalLabel(Properties properties){
 TotalLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_TotalLabel_Actions(WebDriver driver){
+public void click_TotalLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(TotalLabel).click(TotalLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_TotalLabel_JavascriptExecutor(WebDriver driver){
+public void click_TotalLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", TotalLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_TotalLabel(){
@@ -298,21 +300,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_TotalLabel(){
-if (getElement_TotalLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "TotalLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_TotalLabel()==null) return null;
+public WebElement verifyPresent_TotalLabel(WebDriver driver, Properties properties){
+if (getElement_TotalLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Cohort.PAGE, "TotalLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_TotalLabel(driver, properties)==null) return null;
 }
 TotalLabel.isDisplayed();
 return TotalLabel;
 }
 
-public WebElement verifyEnabled_TotalLabel() throws Exception {
+public WebElement verifyEnabled_TotalLabel(Properties properties) throws Exception {
 try{
 TotalLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!TotalLabel.isEnabled()) {
 throw new Exception("TotalLabel is not Enabled");
 }
@@ -322,43 +324,43 @@ return null;
 }
 }
 
-public WebElement getElement_TotalLabel(){
+public WebElement getElement_TotalLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "TotalLabel");
+return waitForObject(driver, properties, IMM_Cohort.PAGE, "TotalLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_TotalLabel(WebDriver driver){
+public void hoverover_TotalLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(TotalLabel).perform();
 TotalLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
-public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
 action = "IMM_Cohort [CohortLabel]";
-if (verifyPresent_CohortLabel() == null) {
+if (verifyPresent_CohortLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_Cohort [CohortIdTextBox]";
-if (verifyPresent_CohortIdTextBox() == null) {
+if (verifyPresent_CohortIdTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_Cohort [SearchButton]";
-if (verifyPresent_SearchButton() == null) {
+if (verifyPresent_SearchButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_Cohort [TotalLabel]";
-if (verifyPresent_TotalLabel() == null) {
+if (verifyPresent_TotalLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

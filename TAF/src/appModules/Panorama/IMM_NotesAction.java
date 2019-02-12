@@ -29,7 +29,7 @@ import utility.Util;
 
 public class IMM_NotesAction extends BaseAction{	
 
-	public static void AddNote(WebDriver driver,ExtentTest test) throws Exception{
+	public static void AddNote(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		try{
@@ -38,8 +38,8 @@ public class IMM_NotesAction extends BaseAction{
 			  Util.initResultSwitch(true);
 			  WebDriverWait wait = new WebDriverWait(driver, 60);
 			  action = "Navigate to Clinical Notes Page";
-			  iMMPage.click_NotesLink();
-			  if(notes.verifyPresent_NotesLabel()!= null) {
+			  iMMPage.click_NotesLink(properties);
+			  if(notes.verifyPresent_NotesLabel(driver, properties)!= null) {
 				  if(notes.verifyText_NotesLabel(notes.defaultvalue_NotesLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -50,22 +50,22 @@ public class IMM_NotesAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
-			  if(Util.isAlertPresent()){
-		            System.out.println(Util.isAlertPresent());
-		            Properties.driver.switchTo().alert().accept();
-		            Thread.sleep(Properties.waitLong * 2);
+			  if(Util.isAlertPresent(driver)){
+		            System.out.println(Util.isAlertPresent(driver));
+		            properties.driver.switchTo().alert().accept();
+		            Thread.sleep(properties.waitLong * 2);
 		        }
 			  
 			  action = "Click Author Note";
-			  if(notes.verifyPresent_AuthorNoteButton()!= null) {
-				  notes.click_AuthorNoteButton();
+			  if(notes.verifyPresent_AuthorNoteButton(driver, properties)!= null) {
+				  notes.click_AuthorNoteButton(properties);
 					  test.pass(action + " - Clicked");
 				}else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "Verify Author notes page title";
-			  if(notes.verifyPresent_AuthorNoteLabel()!= null) {
+			  if(notes.verifyPresent_AuthorNoteLabel(driver, properties)!= null) {
 				  if(notes.verifyText_AuthorNoteLabel(notes.defaultvalue_AuthorNoteLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -77,21 +77,21 @@ public class IMM_NotesAction extends BaseAction{
 			  }
 			  
 			  action = "Enter subject";
-			  if(notes.verifyPresent_SubjectTextBox()!= null) {
+			  if(notes.verifyPresent_SubjectTextBox(driver, properties)!= null) {
 				  notes.fill_SubjectTextBox("Test", 100);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 		  	  
 		  action = "Enter note";
-			  if(notes.verifyPresent_NoteTextBox()!= null) {
+			  if(notes.verifyPresent_NoteTextBox(driver, properties)!= null) {
 				  //WebElement element1 = driver.findElement(By.xpath(".//*[@id='pageForm_richTextEditor']"));
-				  wait.until(ExpectedConditions.elementToBeClickable(notes.getElement_NoteTextBox()));
+				  wait.until(ExpectedConditions.elementToBeClickable(notes.getElement_NoteTextBox(driver, properties)));
 				  //Thread.sleep(Properties.waitLong);
-				  notes.getElement_NoteTextBox().click();
-				  notes.getElement_NoteTextBox().sendKeys("Privacy Disclaimer: Access to the System is governed and restricted by organizational privacy and protection policies. Privacy Legislation applies to all use and/or disclosure of health information.");
+				  notes.getElement_NoteTextBox(driver, properties).click();
+				  notes.getElement_NoteTextBox(driver, properties).sendKeys("Privacy Disclaimer: Access to the System is governed and restricted by organizational privacy and protection policies. Privacy Legislation applies to all use and/or disclosure of health information.");
 				  //Thread.sleep(Properties.waitLong);
 				  test.pass(action + " - entered");
 			 }else {
@@ -99,8 +99,8 @@ public class IMM_NotesAction extends BaseAction{
 		     }  
 			 
 			  action = "Click Note Complete button";
-			  if(notes.verifyPresent_NoteCompleteButton()!= null) {
-				  notes.click_NoteCompleteButton();
+			  if(notes.verifyPresent_NoteCompleteButton(driver, properties)!= null) {
+				  notes.click_NoteCompleteButton(properties);
 				  test.pass(action + " - clicked");
 			 } else {
 			   test.fail(action + " - not present");
@@ -108,10 +108,10 @@ public class IMM_NotesAction extends BaseAction{
 			  
 			//WebDriverWait wait = new WebDriverWait(driver, 10); 
 			//WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(".//*[@id='pageForm:validateButton']")));
-			  Thread.sleep(Properties.waitShort);  
+			  Thread.sleep(properties.waitShort);  
 			  
 			  action = "Verify note saved successfully";
-			  if(notes.verifyPresent_NoteSavedLabel()!= null) {
+			  if(notes.verifyPresent_NoteSavedLabel(driver, properties)!= null) {
 				  if(notes.verifyText_NoteSavedLabel(notes.defaultvalue_NoteSavedLabel())) {
 					  test.pass(action + " - verified");
 				  }else {

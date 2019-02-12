@@ -25,14 +25,8 @@ public class ObjectRepository {
 	private static String CurrentlocatorsFile = null;	
 	private static HashMap<String,JsonArray> objectRep = new HashMap<String,JsonArray>();
 	
-//	public static void main(String[] args) {
-//		// TODO Auto-generated method stub
-//		ObjectRepository or = new ObjectRepository();
-//		or.askForNewLocator("","","");
-//	}
-	
 	public static JsonArray loadObjectRepository(String locatorsFile) throws Exception {
-		if(!ObjectRepository.objectRep.keySet().contains(locatorsFile)) {
+		if(!objectRep.keySet().contains(locatorsFile)) {
     		File file = new File(locatorsFile);
             Preconditions.checkArgument(file.exists(), "Unable to locate " + locatorsFile);
     		objectRep.put(locatorsFile, new JsonParser().parse(new FileReader(file)).getAsJsonArray());
@@ -134,10 +128,32 @@ public class ObjectRepository {
 	}
 	
 	public static JsonObject findObject(String pageName, String elementName) {
+		
+		if (pageName.startsWith("Panorama.IMM") || pageName.startsWith("Panorama.PanoramaDashboardPage"))
+		{
+		//CurrentlocatorsFile = "../TAF/common/locators_imm.json";
+		try {
+			loadObjectRepository("../TAF/common/locators_imm.json");
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		JsonArray locatorsArray = objectRep.get(CurrentlocatorsFile);
-		JsonObject foundObject = findObject(locatorsArray, pageName, elementName) ;     
-        
-        return foundObject;
+		JsonObject foundObject = findObject(locatorsArray, pageName, elementName) ;  
+		return foundObject;
+		} else
+		{
+			//CurrentlocatorsFile = "../TAF/common/locators_inv.json";
+			try {
+				loadObjectRepository("../TAF/common/locators_inv.json");
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+			JsonArray locatorsArray = objectRep.get(CurrentlocatorsFile);
+			JsonObject foundObject = findObject(locatorsArray, pageName, elementName) ;  
+			return foundObject;
+		}
 	}
 	
 	public static JsonObject findObject(JsonArray array, String pageName, String elementName) {

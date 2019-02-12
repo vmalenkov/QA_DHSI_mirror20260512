@@ -19,98 +19,97 @@ import utility.Util;
 
 public class INVSupplierAction extends BaseAction {
 
-	public static void NavigateSuppliert(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateSuppliert(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 
 		String action = "";
 		try {
 			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
 			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
 			
-			driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
+			driver.manage().timeouts().implicitlyWait(properties.waitShort, TimeUnit.MILLISECONDS);
 
-			if (INVPage.verifyPresent_InventorySetupButton() != null) {
+			if (INVPage.verifyPresent_InventorySetupButton(driver, properties) != null) {
 				action = "Inventory [Inventory Setup]";
-				INVPage.click_InventorySetupButton();
+				INVPage.click_InventorySetupButton(properties);
 				test.pass(action + " - clicked");
 			}
 
 			action = "Inventory [Supplier]";
-			INVPage.click_SupplierButton();
+			INVPage.click_SupplierButton(properties);
 			test.pass(action + " - clicked");
 
 		} catch (Exception e) {
 			test.fail(action + " - failed");
 			throw e;
 		} finally {
-			driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+			driver.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
 		}
 	}
 
-	public static void ValidateINV_SupplierSrchAddPg(WebDriver driver, ExtentTest test) throws Exception {
+	public static void ValidateINV_SupplierSrchAddPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SupplierSrchAddPg.class);
-
+		//	pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg = PageFactory.initElements(driver,	pageObjects.Panorama.INV_SupplierSrchAddPg.class);
+			pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg=(pageObjects.Panorama.INV_SupplierSrchAddPg)BasePage.getWebPage(pageObjects.Panorama.INV_SupplierSrchAddPg.PAGE, driver);
 			action = "INV_SupplierSrchAddPg [PageTitleLabel]";
-			if (INV_SupplierSrchAddPg.verifyPresent_PageTitleLabel() != null) {
+			if (INV_SupplierSrchAddPg.verifyPresent_PageTitleLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierSrchAddPg [SupplierCodeTextBox]";
-			if (INV_SupplierSrchAddPg.verifyPresent_SupplierCodeTextBox() != null) {
+			if (INV_SupplierSrchAddPg.verifyPresent_SupplierCodeTextBox(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierSrchAddPg [SupplierNameTextBox]";
-			if (INV_SupplierSrchAddPg.verifyPresent_SupplierNameTextBox() != null) {
+			if (INV_SupplierSrchAddPg.verifyPresent_SupplierNameTextBox(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierSrchAddPg [SupplierTypeDropDown]";
-			if (INV_SupplierSrchAddPg.verifyPresent_SupplierTypeDropDown() != null) {
+			if (INV_SupplierSrchAddPg.verifyPresent_SupplierTypeDropDown(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierSrchAddPg [StatusDropDown]";
-			if (INV_SupplierSrchAddPg.verifyPresent_StatusDropDown() != null) {
+			if (INV_SupplierSrchAddPg.verifyPresent_StatusDropDown(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierSrchAddPg [UpdateSupplierButton]";
-			if (INV_SupplierSrchAddPg.verifyPresent_UpdateSupplierButton() != null) {
+			if (INV_SupplierSrchAddPg.verifyPresent_UpdateSupplierButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierSrchAddPg [PlanButton]";
-			if (INV_SupplierSrchAddPg.verifyPresent_PlanButton() != null) {
+			if (INV_SupplierSrchAddPg.verifyPresent_PlanButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierSrchAddPg [CreateNewSupplierButton]";
-			if (INV_SupplierSrchAddPg.verifyPresent_CreateNewSupplierButton() != null) {
+			if (INV_SupplierSrchAddPg.verifyPresent_CreateNewSupplierButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierSrchAddPg [SearchButton]";
-			if (INV_SupplierSrchAddPg.verifyPresent_SearchButton() != null) {
+			if (INV_SupplierSrchAddPg.verifyPresent_SearchButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
@@ -122,15 +121,14 @@ public class INVSupplierAction extends BaseAction {
 		}
 	}
 
-	public static void NavigateSearch(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateSearch(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SupplierSrchAddPg.class);
-
+		//	pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg = PageFactory.initElements(driver,	pageObjects.Panorama.INV_SupplierSrchAddPg.class);
+			pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg=(pageObjects.Panorama.INV_SupplierSrchAddPg)BasePage.getWebPage(pageObjects.Panorama.INV_SupplierSrchAddPg.PAGE, driver);
 			action = "Search / Add Supplier [Search Button]";
-			INV_SupplierSrchAddPg.click_SearchButton();
+			INV_SupplierSrchAddPg.click_SearchButton(properties);
 			// Thread.sleep(Properties.waitShort);
 			test.pass(action + " - clicked");
 
@@ -140,16 +138,15 @@ public class INVSupplierAction extends BaseAction {
 		}
 	}
 
-	public static void SelectResultsFistRow(WebDriver driver, ExtentTest test) throws Exception {
+	public static void SelectResultsFistRow(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SupplierSrchAddPg.class);
-
+		//	pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg = PageFactory.initElements(driver,	pageObjects.Panorama.INV_SupplierSrchAddPg.class);
+			pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg=(pageObjects.Panorama.INV_SupplierSrchAddPg)BasePage.getWebPage(pageObjects.Panorama.INV_SupplierSrchAddPg.PAGE, driver);
 			action = "Search / Add Supplier [Results First Row CheckBox]";
-			INV_SupplierSrchAddPg.select_SearchResultsRow1CheckBox();
+			INV_SupplierSrchAddPg.select_SearchResultsRow1CheckBox(properties);
 			test.pass(action + " - selected");
 		} catch (Exception e) {
 			test.fail(action + " - failed");
@@ -158,16 +155,15 @@ public class INVSupplierAction extends BaseAction {
 
 	}
 
-	public static void NavigateUpdateSupplier(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateUpdateSupplier(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SupplierSrchAddPg.class);
-
+		//	pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg = PageFactory.initElements(driver,	pageObjects.Panorama.INV_SupplierSrchAddPg.class);
+			pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg=(pageObjects.Panorama.INV_SupplierSrchAddPg)BasePage.getWebPage(pageObjects.Panorama.INV_SupplierSrchAddPg.PAGE, driver);
 			action = "Search / Add Supplier [Update Supplier Button]";
-			INV_SupplierSrchAddPg.click_UpdateSupplierButton();
+			INV_SupplierSrchAddPg.click_UpdateSupplierButton(properties);
 			test.pass(action + " - clicked");
 		} catch (Exception e) {
 			test.fail(action + " - failed");
@@ -176,16 +172,15 @@ public class INVSupplierAction extends BaseAction {
 
 	}
 
-	public static void NavigateCreateNewSupplier(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateCreateNewSupplier(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SupplierSrchAddPg.class);
-
+		//	pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg = PageFactory.initElements(driver,	pageObjects.Panorama.INV_SupplierSrchAddPg.class);
+			pageObjects.Panorama.INV_SupplierSrchAddPg INV_SupplierSrchAddPg=(pageObjects.Panorama.INV_SupplierSrchAddPg)BasePage.getWebPage(pageObjects.Panorama.INV_SupplierSrchAddPg.PAGE, driver);
 			action = "Search / Add Supplier [Create New Supplier Button]";
-			INV_SupplierSrchAddPg.click_CreateNewSupplierButton();
+			INV_SupplierSrchAddPg.click_CreateNewSupplierButton(properties);
 			test.pass(action + " - clicked");
 		} catch (Exception e) {
 			test.fail(action + " - failed");
@@ -194,120 +189,119 @@ public class INVSupplierAction extends BaseAction {
 
 	}
 
-	public static void ValidateINV_SupplierMntnInfoPg(WebDriver driver, ExtentTest test) throws Exception {
+	public static void ValidateINV_SupplierMntnInfoPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_SupplierMntnInfoPg INV_SupplierMntnInfoPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SupplierMntnInfoPg.class);
-
+		//	pageObjects.Panorama.INV_SupplierMntnInfoPg INV_SupplierMntnInfoPg = PageFactory.initElements(driver, pageObjects.Panorama.INV_SupplierMntnInfoPg.class);
+			pageObjects.Panorama.INV_SupplierMntnInfoPg INV_SupplierMntnInfoPg=(pageObjects.Panorama.INV_SupplierMntnInfoPg)BasePage.getWebPage(pageObjects.Panorama.INV_SupplierMntnInfoPg.PAGE, driver);
 			action = "INV_SupplierMntnInfoPg [PageTitleLabel]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_PageTitleLabel() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_PageTitleLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [SupplierCodeTextBox]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_SupplierCodeTextBox() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_SupplierCodeTextBox(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [SupplierNameTextBox]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_SupplierNameTextBox() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_SupplierNameTextBox(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [SupplierTypeDropDown]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_SupplierTypeDropDown() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_SupplierTypeDropDown(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [StatusLabel]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_StatusLabel() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_StatusLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [EffectiveFromYTextBox]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_EffectiveFromYTextBox() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_EffectiveFromYTextBox(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [EffectiveFromMTextBox]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_EffectiveFromMTextBox() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_EffectiveFromMTextBox(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [EffectiveFromDTextBox]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_EffectiveFromDTextBox() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_EffectiveFromDTextBox(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [UpdateAddressButton]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_UpdateAddressButton() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_UpdateAddressButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [DeleteAddressButton]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_DeleteAddressButton() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_DeleteAddressButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [AddNewAddressButton]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_AddNewAddressButton() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_AddNewAddressButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [UpdateContactButton]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_UpdateContactButton() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_UpdateContactButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [DeleteContactButton]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_DeleteContactButton() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_DeleteContactButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [AddNewContactButton]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_AddNewContactButton() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_AddNewContactButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [SaveButton]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_SaveButton() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_SaveButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_SupplierMntnInfoPg [CancelButton]";
-			if (INV_SupplierMntnInfoPg.verifyPresent_CancelButton() != null) {
+			if (INV_SupplierMntnInfoPg.verifyPresent_CancelButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
@@ -319,16 +313,15 @@ public class INVSupplierAction extends BaseAction {
 		}
 	}
 	
-	public static void NavigateMaintainSupplierInformationCancell(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateMaintainSupplierInformationCancell(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_SupplierMntnInfoPg INV_SupplierMntnInfoPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_SupplierMntnInfoPg.class);
-
+		//	pageObjects.Panorama.INV_SupplierMntnInfoPg INV_SupplierMntnInfoPg = PageFactory.initElements(driver, pageObjects.Panorama.INV_SupplierMntnInfoPg.class);
+			pageObjects.Panorama.INV_SupplierMntnInfoPg INV_SupplierMntnInfoPg=(pageObjects.Panorama.INV_SupplierMntnInfoPg)BasePage.getWebPage(pageObjects.Panorama.INV_SupplierMntnInfoPg.PAGE, driver);
 			action = "Maintain Supplier Information [Cancel Button]";
-			INV_SupplierMntnInfoPg.click_CancelButton();
+			INV_SupplierMntnInfoPg.click_CancelButton(properties);
 			test.pass(action + " - clicked");
 		} catch (Exception e) {
 			test.fail(action + " - failed");

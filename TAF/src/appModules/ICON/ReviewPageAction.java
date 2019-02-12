@@ -12,16 +12,17 @@ import com.aventstack.extentreports.ExtentTest;
 import ae.common.data.Client;
 import ae.common.data.Immunization;
 import appModules.BaseAction;
+import utility.Properties;
 
 public class ReviewPageAction extends BaseAction{	
 	
-	public static void submitImmunizations(WebDriver driver,ExtentTest test) throws Exception{
+	public static void submitImmunizations(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		try{
 			  pageObjects.ICON.ReviewPage ReviewPage=PageFactory.initElements(driver, pageObjects.ICON.ReviewPage.class);
 			  
 			  action = "ICON [ReviewPage SubmitImmunizations Button]";	
-			  ReviewPage.click_SubmitImmunizationsButton_JavascriptExecutor(driver)	 ; 
+			  ReviewPage.click_SubmitImmunizationsButton_JavascriptExecutor(driver, properties)	 ; 
 			  test.pass(action + " - clicked");
 		
 		}catch (Exception e){

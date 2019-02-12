@@ -18,7 +18,7 @@ import utility.ScreenShot;
 
 public class NavigateToClient {
 	
-	public static String NavigateToClientTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public static String NavigateToClientTest(WebDriver driver,ExcelUtils ExcelUtils,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		try {
 	    	   Boolean testPass = true;
 		       result = "Pass";

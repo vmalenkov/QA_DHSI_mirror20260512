@@ -1,9 +1,11 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
@@ -37,21 +39,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_orgSelectDropDown(){
-if (getElement_orgSelectDropDown() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "orgSelectDropDown");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_orgSelectDropDown()==null) return null;
+public WebElement verifyPresent_orgSelectDropDown(WebDriver driver, Properties properties){
+if (getElement_orgSelectDropDown(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SecurityWebPortalPage.PAGE, "orgSelectDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_orgSelectDropDown(driver, properties)==null) return null;
 }
 orgSelectDropDown.isDisplayed();
 return orgSelectDropDown;
 }
 
-public WebElement verifyEnabled_orgSelectDropDown() throws Exception {
+public WebElement verifyEnabled_orgSelectDropDown(Properties properties) throws Exception {
 try{
 orgSelectDropDown.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!orgSelectDropDown.isEnabled()) {
 throw new Exception("orgSelectDropDown is not Enabled");
 }
@@ -61,23 +63,23 @@ return null;
 }
 }
 
-public WebElement getElement_orgSelectDropDown(){
+public WebElement getElement_orgSelectDropDown(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "orgSelectDropDown");
+return waitForObject(driver, properties, SecurityWebPortalPage.PAGE, "orgSelectDropDown");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_orgSelectDropDown(String inputdata){
+public void select_orgSelectDropDown(String inputdata, Properties properties){
 if(inputdata.trim().length()==0)return;
 new Select (orgSelectDropDown).selectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void deSelect_orgSelectDropDown(String inputdata){
+public void deSelect_orgSelectDropDown(String inputdata, Properties properties){
 new Select (orgSelectDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getSelectedText_orgSelectDropDown(){
@@ -88,21 +90,21 @@ public String getSelectedID_orgSelectDropDown(){
 return new Select (orgSelectDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
-public void click_oneroleValueLabel(){
+public void click_oneroleValueLabel(Properties properties){
 oneroleValueLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_oneroleValueLabel_Actions(WebDriver driver){
+public void click_oneroleValueLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(oneroleValueLabel).click(oneroleValueLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_oneroleValueLabel_JavascriptExecutor(WebDriver driver){
+public void click_oneroleValueLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", oneroleValueLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_oneroleValueLabel(){
@@ -129,21 +131,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_oneroleValueLabel(){
-if (getElement_oneroleValueLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "oneroleValueLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_oneroleValueLabel()==null) return null;
+public WebElement verifyPresent_oneroleValueLabel(WebDriver driver, Properties properties){
+if (getElement_oneroleValueLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SecurityWebPortalPage.PAGE, "oneroleValueLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_oneroleValueLabel(driver, properties)==null) return null;
 }
 oneroleValueLabel.isDisplayed();
 return oneroleValueLabel;
 }
 
-public WebElement verifyEnabled_oneroleValueLabel() throws Exception {
+public WebElement verifyEnabled_oneroleValueLabel(Properties properties) throws Exception {
 try{
 oneroleValueLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!oneroleValueLabel.isEnabled()) {
 throw new Exception("oneroleValueLabel is not Enabled");
 }
@@ -153,19 +155,19 @@ return null;
 }
 }
 
-public WebElement getElement_oneroleValueLabel(){
+public WebElement getElement_oneroleValueLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "oneroleValueLabel");
+return waitForObject(driver, properties, SecurityWebPortalPage.PAGE, "oneroleValueLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_oneroleValueLabel(WebDriver driver){
+public void hoverover_oneroleValueLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(oneroleValueLabel).perform();
 oneroleValueLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_roleSelectDropDown(String attributeName, String expectedValue){
@@ -176,21 +178,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_roleSelectDropDown(){
-if (getElement_roleSelectDropDown() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "roleSelectDropDown");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_roleSelectDropDown()==null) return null;
+public WebElement verifyPresent_roleSelectDropDown(WebDriver driver, Properties properties){
+if (getElement_roleSelectDropDown(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SecurityWebPortalPage.PAGE, "roleSelectDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_roleSelectDropDown(driver, properties)==null) return null;
 }
 roleSelectDropDown.isDisplayed();
 return roleSelectDropDown;
 }
 
-public WebElement verifyEnabled_roleSelectDropDown() throws Exception {
+public WebElement verifyEnabled_roleSelectDropDown(Properties properties) throws Exception {
 try{
 roleSelectDropDown.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!roleSelectDropDown.isEnabled()) {
 throw new Exception("roleSelectDropDown is not Enabled");
 }
@@ -200,23 +202,23 @@ return null;
 }
 }
 
-public WebElement getElement_roleSelectDropDown(){
+public WebElement getElement_roleSelectDropDown(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "roleSelectDropDown");
+return waitForObject(driver, properties, SecurityWebPortalPage.PAGE, "roleSelectDropDown");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_roleSelectDropDown(String inputdata){
+public void select_roleSelectDropDown(String inputdata, Properties properties){
 if(inputdata.trim().length()==0)return;
 new Select (roleSelectDropDown).selectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void deSelect_roleSelectDropDown(String inputdata){
+public void deSelect_roleSelectDropDown(String inputdata, Properties properties){
 new Select (roleSelectDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getSelectedText_roleSelectDropDown(){
@@ -227,21 +229,21 @@ public String getSelectedID_roleSelectDropDown(){
 return new Select (roleSelectDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
-public void click_submitButton(){
+public void click_submitButton(Properties properties){
 submitButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_submitButton_Actions(WebDriver driver){
+public void click_submitButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(submitButton).click(submitButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_submitButton_JavascriptExecutor(WebDriver driver){
+public void click_submitButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", submitButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_submitButton(String attributeName, String expectedValue){
@@ -252,21 +254,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_submitButton(){
-if (getElement_submitButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "submitButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_submitButton()==null) return null;
+public WebElement verifyPresent_submitButton(WebDriver driver, Properties properties){
+if (getElement_submitButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SecurityWebPortalPage.PAGE, "submitButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_submitButton(driver, properties)==null) return null;
 }
 submitButton.isDisplayed();
 return submitButton;
 }
 
-public WebElement verifyEnabled_submitButton() throws Exception {
+public WebElement verifyEnabled_submitButton(Properties properties) throws Exception {
 try{
 submitButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!submitButton.isEnabled()) {
 throw new Exception("submitButton is not Enabled");
 }
@@ -276,30 +278,30 @@ return null;
 }
 }
 
-public WebElement getElement_submitButton(){
+public WebElement getElement_submitButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "submitButton");
+return waitForObject(driver, properties, SecurityWebPortalPage.PAGE, "submitButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
-public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
 action = "SecurityWebPortalPage [orgSelectDropDown]";
-if (verifyPresent_orgSelectDropDown() == null) {
+if (verifyPresent_orgSelectDropDown(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SecurityWebPortalPage [roleSelectDropDown]";
-if (verifyPresent_roleSelectDropDown() == null) {
+if (verifyPresent_roleSelectDropDown(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SecurityWebPortalPage [submitButton]";
-if (verifyPresent_submitButton() == null) {
+if (verifyPresent_submitButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

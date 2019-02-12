@@ -94,21 +94,21 @@ private WebElement LastRequestDateAndTimeLabel;
 @SearchWith (inPage = SearchPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LastRequestPHULabel")
 private WebElement LastRequestPHULabel;
 
-public void click_HeaderTitleLabel(){
+public void click_HeaderTitleLabel(Properties properties){
 HeaderTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HeaderTitleLabel_Actions(WebDriver driver){
+public void click_HeaderTitleLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HeaderTitleLabel).click(HeaderTitleLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HeaderTitleLabel_JavascriptExecutor(WebDriver driver){
+public void click_HeaderTitleLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", HeaderTitleLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_HeaderTitleLabel(){
@@ -135,21 +135,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_HeaderTitleLabel(){
-if (getElement_HeaderTitleLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "HeaderTitleLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_HeaderTitleLabel()==null) return null;
+public WebElement verifyPresent_HeaderTitleLabel(WebDriver driver, Properties properties){
+if (getElement_HeaderTitleLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "HeaderTitleLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HeaderTitleLabel(driver, properties)==null) return null;
 }
 HeaderTitleLabel.isDisplayed();
 return HeaderTitleLabel;
 }
 
-public WebElement verifyEnabled_HeaderTitleLabel() throws Exception {
+public WebElement verifyEnabled_HeaderTitleLabel(Properties properties) throws Exception {
 try{
 HeaderTitleLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!HeaderTitleLabel.isEnabled()) {
 throw new Exception("HeaderTitleLabel is not Enabled");
 }
@@ -159,19 +159,19 @@ return null;
 }
 }
 
-public WebElement getElement_HeaderTitleLabel(){
+public WebElement getElement_HeaderTitleLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "HeaderTitleLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "HeaderTitleLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_HeaderTitleLabel(WebDriver driver){
+public void hoverover_HeaderTitleLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HeaderTitleLabel).perform();
 HeaderTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_OIIDSearchTextBox(String expectedValue, long millis) throws Exception {
@@ -182,14 +182,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_OIIDSearchTextBox(){
+public  void clear_OIIDSearchTextBox(Properties properties){
 OIIDSearchTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OIIDSearchTextBox(){
+public void click_OIIDSearchTextBox(Properties properties){
 OIIDSearchTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_OIIDSearchTextBox(){
@@ -216,21 +216,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_OIIDSearchTextBox(){
-if (getElement_OIIDSearchTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "OIIDSearchTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_OIIDSearchTextBox()==null) return null;
+public WebElement verifyPresent_OIIDSearchTextBox(WebDriver driver, Properties properties){
+if (getElement_OIIDSearchTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "OIIDSearchTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_OIIDSearchTextBox(driver, properties)==null) return null;
 }
 OIIDSearchTextBox.isDisplayed();
 return OIIDSearchTextBox;
 }
 
-public WebElement verifyEnabled_OIIDSearchTextBox() throws Exception {
+public WebElement verifyEnabled_OIIDSearchTextBox(Properties properties) throws Exception {
 try{
 OIIDSearchTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!OIIDSearchTextBox.isEnabled()) {
 throw new Exception("OIIDSearchTextBox is not Enabled");
 }
@@ -240,36 +240,36 @@ return null;
 }
 }
 
-public WebElement getElement_OIIDSearchTextBox(){
+public WebElement getElement_OIIDSearchTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "OIIDSearchTextBox");
+return waitForObject(driver, properties, SearchPage.PAGE, "OIIDSearchTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_OIIDSearchTextBox(WebDriver driver){
+public void hoverover_OIIDSearchTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(OIIDSearchTextBox).perform();
 OIIDSearchTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OIIDSearchButton(){
+public void click_OIIDSearchButton(Properties properties){
 OIIDSearchButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OIIDSearchButton_Actions(WebDriver driver){
+public void click_OIIDSearchButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(OIIDSearchButton).click(OIIDSearchButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OIIDSearchButton_JavascriptExecutor(WebDriver driver){
+public void click_OIIDSearchButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", OIIDSearchButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_OIIDSearchButton(String attributeName, String expectedValue){
@@ -280,21 +280,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_OIIDSearchButton(){
-if (getElement_OIIDSearchButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "OIIDSearchButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_OIIDSearchButton()==null) return null;
+public WebElement verifyPresent_OIIDSearchButton(WebDriver driver, Properties properties){
+if (getElement_OIIDSearchButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "OIIDSearchButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_OIIDSearchButton(driver, properties)==null) return null;
 }
 OIIDSearchButton.isDisplayed();
 return OIIDSearchButton;
 }
 
-public WebElement verifyEnabled_OIIDSearchButton() throws Exception {
+public WebElement verifyEnabled_OIIDSearchButton(Properties properties) throws Exception {
 try{
 OIIDSearchButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!OIIDSearchButton.isEnabled()) {
 throw new Exception("OIIDSearchButton is not Enabled");
 }
@@ -304,29 +304,29 @@ return null;
 }
 }
 
-public WebElement getElement_OIIDSearchButton(){
+public WebElement getElement_OIIDSearchButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "OIIDSearchButton");
+return waitForObject(driver, properties, SearchPage.PAGE, "OIIDSearchButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_OIIDClearButton(){
+public void click_OIIDClearButton(Properties properties){
 OIIDClearButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OIIDClearButton_Actions(WebDriver driver){
+public void click_OIIDClearButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(OIIDClearButton).click(OIIDClearButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OIIDClearButton_JavascriptExecutor(WebDriver driver){
+public void click_OIIDClearButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", OIIDClearButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_OIIDClearButton(String attributeName, String expectedValue){
@@ -337,21 +337,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_OIIDClearButton(){
-if (getElement_OIIDClearButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "OIIDClearButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_OIIDClearButton()==null) return null;
+public WebElement verifyPresent_OIIDClearButton(WebDriver driver, Properties properties){
+if (getElement_OIIDClearButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "OIIDClearButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_OIIDClearButton(driver, properties)==null) return null;
 }
 OIIDClearButton.isDisplayed();
 return OIIDClearButton;
 }
 
-public WebElement verifyEnabled_OIIDClearButton() throws Exception {
+public WebElement verifyEnabled_OIIDClearButton(Properties properties) throws Exception {
 try{
 OIIDClearButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!OIIDClearButton.isEnabled()) {
 throw new Exception("OIIDClearButton is not Enabled");
 }
@@ -361,29 +361,29 @@ return null;
 }
 }
 
-public WebElement getElement_OIIDClearButton(){
+public WebElement getElement_OIIDClearButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "OIIDClearButton");
+return waitForObject(driver, properties, SearchPage.PAGE, "OIIDClearButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ResetPINButton(){
+public void click_ResetPINButton(Properties properties){
 ResetPINButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ResetPINButton_Actions(WebDriver driver){
+public void click_ResetPINButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ResetPINButton).click(ResetPINButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ResetPINButton_JavascriptExecutor(WebDriver driver){
+public void click_ResetPINButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ResetPINButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ResetPINButton(String attributeName, String expectedValue){
@@ -394,21 +394,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ResetPINButton(){
-if (getElement_ResetPINButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ResetPINButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ResetPINButton()==null) return null;
+public WebElement verifyPresent_ResetPINButton(WebDriver driver, Properties properties){
+if (getElement_ResetPINButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "ResetPINButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ResetPINButton(driver, properties)==null) return null;
 }
 ResetPINButton.isDisplayed();
 return ResetPINButton;
 }
 
-public WebElement verifyEnabled_ResetPINButton() throws Exception {
+public WebElement verifyEnabled_ResetPINButton(Properties properties) throws Exception {
 try{
 ResetPINButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ResetPINButton.isEnabled()) {
 throw new Exception("ResetPINButton is not Enabled");
 }
@@ -418,29 +418,29 @@ return null;
 }
 }
 
-public WebElement getElement_ResetPINButton(){
+public WebElement getElement_ResetPINButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ResetPINButton");
+return waitForObject(driver, properties, SearchPage.PAGE, "ResetPINButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_UpdateEmailButton(){
+public void click_UpdateEmailButton(Properties properties){
 UpdateEmailButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_UpdateEmailButton_Actions(WebDriver driver){
+public void click_UpdateEmailButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(UpdateEmailButton).click(UpdateEmailButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_UpdateEmailButton_JavascriptExecutor(WebDriver driver){
+public void click_UpdateEmailButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", UpdateEmailButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_UpdateEmailButton(String attributeName, String expectedValue){
@@ -451,21 +451,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_UpdateEmailButton(){
-if (getElement_UpdateEmailButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "UpdateEmailButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_UpdateEmailButton()==null) return null;
+public WebElement verifyPresent_UpdateEmailButton(WebDriver driver, Properties properties){
+if (getElement_UpdateEmailButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "UpdateEmailButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_UpdateEmailButton(driver, properties)==null) return null;
 }
 UpdateEmailButton.isDisplayed();
 return UpdateEmailButton;
 }
 
-public WebElement verifyEnabled_UpdateEmailButton() throws Exception {
+public WebElement verifyEnabled_UpdateEmailButton(Properties properties) throws Exception {
 try{
 UpdateEmailButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!UpdateEmailButton.isEnabled()) {
 throw new Exception("UpdateEmailButton is not Enabled");
 }
@@ -475,29 +475,29 @@ return null;
 }
 }
 
-public WebElement getElement_UpdateEmailButton(){
+public WebElement getElement_UpdateEmailButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "UpdateEmailButton");
+return waitForObject(driver, properties, SearchPage.PAGE, "UpdateEmailButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_DisablePINButton(){
+public void click_DisablePINButton(Properties properties){
 DisablePINButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DisablePINButton_Actions(WebDriver driver){
+public void click_DisablePINButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(DisablePINButton).click(DisablePINButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DisablePINButton_JavascriptExecutor(WebDriver driver){
+public void click_DisablePINButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", DisablePINButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_DisablePINButton(String attributeName, String expectedValue){
@@ -508,21 +508,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DisablePINButton(){
-if (getElement_DisablePINButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "DisablePINButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_DisablePINButton()==null) return null;
+public WebElement verifyPresent_DisablePINButton(WebDriver driver, Properties properties){
+if (getElement_DisablePINButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "DisablePINButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DisablePINButton(driver, properties)==null) return null;
 }
 DisablePINButton.isDisplayed();
 return DisablePINButton;
 }
 
-public WebElement verifyEnabled_DisablePINButton() throws Exception {
+public WebElement verifyEnabled_DisablePINButton(Properties properties) throws Exception {
 try{
 DisablePINButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!DisablePINButton.isEnabled()) {
 throw new Exception("DisablePINButton is not Enabled");
 }
@@ -532,29 +532,29 @@ return null;
 }
 }
 
-public WebElement getElement_DisablePINButton(){
+public WebElement getElement_DisablePINButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "DisablePINButton");
+return waitForObject(driver, properties, SearchPage.PAGE, "DisablePINButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ClientTabButton(){
+public void click_ClientTabButton(Properties properties){
 ClientTabButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientTabButton_Actions(WebDriver driver){
+public void click_ClientTabButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientTabButton).click(ClientTabButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientTabButton_JavascriptExecutor(WebDriver driver){
+public void click_ClientTabButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ClientTabButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ClientTabButton(String attributeName, String expectedValue){
@@ -565,21 +565,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ClientTabButton(){
-if (getElement_ClientTabButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ClientTabButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ClientTabButton()==null) return null;
+public WebElement verifyPresent_ClientTabButton(WebDriver driver, Properties properties){
+if (getElement_ClientTabButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "ClientTabButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientTabButton(driver, properties)==null) return null;
 }
 ClientTabButton.isDisplayed();
 return ClientTabButton;
 }
 
-public WebElement verifyEnabled_ClientTabButton() throws Exception {
+public WebElement verifyEnabled_ClientTabButton(Properties properties) throws Exception {
 try{
 ClientTabButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ClientTabButton.isEnabled()) {
 throw new Exception("ClientTabButton is not Enabled");
 }
@@ -589,29 +589,29 @@ return null;
 }
 }
 
-public WebElement getElement_ClientTabButton(){
+public WebElement getElement_ClientTabButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ClientTabButton");
+return waitForObject(driver, properties, SearchPage.PAGE, "ClientTabButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_LoginAttemptsButton(){
+public void click_LoginAttemptsButton(Properties properties){
 LoginAttemptsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LoginAttemptsButton_Actions(WebDriver driver){
+public void click_LoginAttemptsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LoginAttemptsButton).click(LoginAttemptsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LoginAttemptsButton_JavascriptExecutor(WebDriver driver){
+public void click_LoginAttemptsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", LoginAttemptsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_LoginAttemptsButton(String attributeName, String expectedValue){
@@ -622,21 +622,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_LoginAttemptsButton(){
-if (getElement_LoginAttemptsButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "LoginAttemptsButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_LoginAttemptsButton()==null) return null;
+public WebElement verifyPresent_LoginAttemptsButton(WebDriver driver, Properties properties){
+if (getElement_LoginAttemptsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "LoginAttemptsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LoginAttemptsButton(driver, properties)==null) return null;
 }
 LoginAttemptsButton.isDisplayed();
 return LoginAttemptsButton;
 }
 
-public WebElement verifyEnabled_LoginAttemptsButton() throws Exception {
+public WebElement verifyEnabled_LoginAttemptsButton(Properties properties) throws Exception {
 try{
 LoginAttemptsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!LoginAttemptsButton.isEnabled()) {
 throw new Exception("LoginAttemptsButton is not Enabled");
 }
@@ -646,29 +646,29 @@ return null;
 }
 }
 
-public WebElement getElement_LoginAttemptsButton(){
+public WebElement getElement_LoginAttemptsButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "LoginAttemptsButton");
+return waitForObject(driver, properties, SearchPage.PAGE, "LoginAttemptsButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ClientFirstNameLabel(){
+public void click_ClientFirstNameLabel(Properties properties){
 ClientFirstNameLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientFirstNameLabel_Actions(WebDriver driver){
+public void click_ClientFirstNameLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientFirstNameLabel).click(ClientFirstNameLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientFirstNameLabel_JavascriptExecutor(WebDriver driver){
+public void click_ClientFirstNameLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ClientFirstNameLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ClientFirstNameLabel(){
@@ -695,21 +695,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ClientFirstNameLabel(){
-if (getElement_ClientFirstNameLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ClientFirstNameLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ClientFirstNameLabel()==null) return null;
+public WebElement verifyPresent_ClientFirstNameLabel(WebDriver driver, Properties properties){
+if (getElement_ClientFirstNameLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "ClientFirstNameLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientFirstNameLabel(driver, properties)==null) return null;
 }
 ClientFirstNameLabel.isDisplayed();
 return ClientFirstNameLabel;
 }
 
-public WebElement verifyEnabled_ClientFirstNameLabel() throws Exception {
+public WebElement verifyEnabled_ClientFirstNameLabel(Properties properties) throws Exception {
 try{
 ClientFirstNameLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ClientFirstNameLabel.isEnabled()) {
 throw new Exception("ClientFirstNameLabel is not Enabled");
 }
@@ -719,36 +719,36 @@ return null;
 }
 }
 
-public WebElement getElement_ClientFirstNameLabel(){
+public WebElement getElement_ClientFirstNameLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ClientFirstNameLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "ClientFirstNameLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ClientFirstNameLabel(WebDriver driver){
+public void hoverover_ClientFirstNameLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientFirstNameLabel).perform();
 ClientFirstNameLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientMiddleNameLabel(){
+public void click_ClientMiddleNameLabel(Properties properties){
 ClientMiddleNameLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientMiddleNameLabel_Actions(WebDriver driver){
+public void click_ClientMiddleNameLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientMiddleNameLabel).click(ClientMiddleNameLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientMiddleNameLabel_JavascriptExecutor(WebDriver driver){
+public void click_ClientMiddleNameLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ClientMiddleNameLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ClientMiddleNameLabel(){
@@ -775,21 +775,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ClientMiddleNameLabel(){
-if (getElement_ClientMiddleNameLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ClientMiddleNameLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ClientMiddleNameLabel()==null) return null;
+public WebElement verifyPresent_ClientMiddleNameLabel(WebDriver driver, Properties properties){
+if (getElement_ClientMiddleNameLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "ClientMiddleNameLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientMiddleNameLabel(driver, properties)==null) return null;
 }
 ClientMiddleNameLabel.isDisplayed();
 return ClientMiddleNameLabel;
 }
 
-public WebElement verifyEnabled_ClientMiddleNameLabel() throws Exception {
+public WebElement verifyEnabled_ClientMiddleNameLabel(Properties properties) throws Exception {
 try{
 ClientMiddleNameLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ClientMiddleNameLabel.isEnabled()) {
 throw new Exception("ClientMiddleNameLabel is not Enabled");
 }
@@ -799,36 +799,36 @@ return null;
 }
 }
 
-public WebElement getElement_ClientMiddleNameLabel(){
+public WebElement getElement_ClientMiddleNameLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ClientMiddleNameLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "ClientMiddleNameLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ClientMiddleNameLabel(WebDriver driver){
+public void hoverover_ClientMiddleNameLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientMiddleNameLabel).perform();
 ClientMiddleNameLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientLastNameLabel(){
+public void click_ClientLastNameLabel(Properties properties){
 ClientLastNameLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientLastNameLabel_Actions(WebDriver driver){
+public void click_ClientLastNameLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientLastNameLabel).click(ClientLastNameLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientLastNameLabel_JavascriptExecutor(WebDriver driver){
+public void click_ClientLastNameLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ClientLastNameLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ClientLastNameLabel(){
@@ -855,21 +855,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ClientLastNameLabel(){
-if (getElement_ClientLastNameLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ClientLastNameLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ClientLastNameLabel()==null) return null;
+public WebElement verifyPresent_ClientLastNameLabel(WebDriver driver, Properties properties){
+if (getElement_ClientLastNameLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "ClientLastNameLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientLastNameLabel(driver, properties)==null) return null;
 }
 ClientLastNameLabel.isDisplayed();
 return ClientLastNameLabel;
 }
 
-public WebElement verifyEnabled_ClientLastNameLabel() throws Exception {
+public WebElement verifyEnabled_ClientLastNameLabel(Properties properties) throws Exception {
 try{
 ClientLastNameLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ClientLastNameLabel.isEnabled()) {
 throw new Exception("ClientLastNameLabel is not Enabled");
 }
@@ -879,36 +879,36 @@ return null;
 }
 }
 
-public WebElement getElement_ClientLastNameLabel(){
+public WebElement getElement_ClientLastNameLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ClientLastNameLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "ClientLastNameLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ClientLastNameLabel(WebDriver driver){
+public void hoverover_ClientLastNameLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientLastNameLabel).perform();
 ClientLastNameLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientHCNLabel(){
+public void click_ClientHCNLabel(Properties properties){
 ClientHCNLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientHCNLabel_Actions(WebDriver driver){
+public void click_ClientHCNLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientHCNLabel).click(ClientHCNLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientHCNLabel_JavascriptExecutor(WebDriver driver){
+public void click_ClientHCNLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ClientHCNLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ClientHCNLabel(){
@@ -935,21 +935,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ClientHCNLabel(){
-if (getElement_ClientHCNLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ClientHCNLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ClientHCNLabel()==null) return null;
+public WebElement verifyPresent_ClientHCNLabel(WebDriver driver, Properties properties){
+if (getElement_ClientHCNLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "ClientHCNLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientHCNLabel(driver, properties)==null) return null;
 }
 ClientHCNLabel.isDisplayed();
 return ClientHCNLabel;
 }
 
-public WebElement verifyEnabled_ClientHCNLabel() throws Exception {
+public WebElement verifyEnabled_ClientHCNLabel(Properties properties) throws Exception {
 try{
 ClientHCNLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ClientHCNLabel.isEnabled()) {
 throw new Exception("ClientHCNLabel is not Enabled");
 }
@@ -959,36 +959,36 @@ return null;
 }
 }
 
-public WebElement getElement_ClientHCNLabel(){
+public WebElement getElement_ClientHCNLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ClientHCNLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "ClientHCNLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ClientHCNLabel(WebDriver driver){
+public void hoverover_ClientHCNLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientHCNLabel).perform();
 ClientHCNLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientGenderLabel(){
+public void click_ClientGenderLabel(Properties properties){
 ClientGenderLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientGenderLabel_Actions(WebDriver driver){
+public void click_ClientGenderLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientGenderLabel).click(ClientGenderLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientGenderLabel_JavascriptExecutor(WebDriver driver){
+public void click_ClientGenderLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ClientGenderLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ClientGenderLabel(){
@@ -1015,21 +1015,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ClientGenderLabel(){
-if (getElement_ClientGenderLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ClientGenderLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ClientGenderLabel()==null) return null;
+public WebElement verifyPresent_ClientGenderLabel(WebDriver driver, Properties properties){
+if (getElement_ClientGenderLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "ClientGenderLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientGenderLabel(driver, properties)==null) return null;
 }
 ClientGenderLabel.isDisplayed();
 return ClientGenderLabel;
 }
 
-public WebElement verifyEnabled_ClientGenderLabel() throws Exception {
+public WebElement verifyEnabled_ClientGenderLabel(Properties properties) throws Exception {
 try{
 ClientGenderLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ClientGenderLabel.isEnabled()) {
 throw new Exception("ClientGenderLabel is not Enabled");
 }
@@ -1039,36 +1039,36 @@ return null;
 }
 }
 
-public WebElement getElement_ClientGenderLabel(){
+public WebElement getElement_ClientGenderLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ClientGenderLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "ClientGenderLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ClientGenderLabel(WebDriver driver){
+public void hoverover_ClientGenderLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientGenderLabel).perform();
 ClientGenderLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientDOBLabel(){
+public void click_ClientDOBLabel(Properties properties){
 ClientDOBLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientDOBLabel_Actions(WebDriver driver){
+public void click_ClientDOBLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientDOBLabel).click(ClientDOBLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientDOBLabel_JavascriptExecutor(WebDriver driver){
+public void click_ClientDOBLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ClientDOBLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ClientDOBLabel(){
@@ -1095,21 +1095,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ClientDOBLabel(){
-if (getElement_ClientDOBLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ClientDOBLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ClientDOBLabel()==null) return null;
+public WebElement verifyPresent_ClientDOBLabel(WebDriver driver, Properties properties){
+if (getElement_ClientDOBLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "ClientDOBLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientDOBLabel(driver, properties)==null) return null;
 }
 ClientDOBLabel.isDisplayed();
 return ClientDOBLabel;
 }
 
-public WebElement verifyEnabled_ClientDOBLabel() throws Exception {
+public WebElement verifyEnabled_ClientDOBLabel(Properties properties) throws Exception {
 try{
 ClientDOBLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ClientDOBLabel.isEnabled()) {
 throw new Exception("ClientDOBLabel is not Enabled");
 }
@@ -1119,36 +1119,36 @@ return null;
 }
 }
 
-public WebElement getElement_ClientDOBLabel(){
+public WebElement getElement_ClientDOBLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ClientDOBLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "ClientDOBLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ClientDOBLabel(WebDriver driver){
+public void hoverover_ClientDOBLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientDOBLabel).perform();
 ClientDOBLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientAgeLabel(){
+public void click_ClientAgeLabel(Properties properties){
 ClientAgeLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientAgeLabel_Actions(WebDriver driver){
+public void click_ClientAgeLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientAgeLabel).click(ClientAgeLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientAgeLabel_JavascriptExecutor(WebDriver driver){
+public void click_ClientAgeLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ClientAgeLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ClientAgeLabel(){
@@ -1175,21 +1175,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ClientAgeLabel(){
-if (getElement_ClientAgeLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ClientAgeLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ClientAgeLabel()==null) return null;
+public WebElement verifyPresent_ClientAgeLabel(WebDriver driver, Properties properties){
+if (getElement_ClientAgeLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "ClientAgeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientAgeLabel(driver, properties)==null) return null;
 }
 ClientAgeLabel.isDisplayed();
 return ClientAgeLabel;
 }
 
-public WebElement verifyEnabled_ClientAgeLabel() throws Exception {
+public WebElement verifyEnabled_ClientAgeLabel(Properties properties) throws Exception {
 try{
 ClientAgeLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ClientAgeLabel.isEnabled()) {
 throw new Exception("ClientAgeLabel is not Enabled");
 }
@@ -1199,36 +1199,36 @@ return null;
 }
 }
 
-public WebElement getElement_ClientAgeLabel(){
+public WebElement getElement_ClientAgeLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ClientAgeLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "ClientAgeLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ClientAgeLabel(WebDriver driver){
+public void hoverover_ClientAgeLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientAgeLabel).perform();
 ClientAgeLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestHistoryButton(){
+public void click_LastRequestHistoryButton(Properties properties){
 LastRequestHistoryButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestHistoryButton_Actions(WebDriver driver){
+public void click_LastRequestHistoryButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LastRequestHistoryButton).click(LastRequestHistoryButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestHistoryButton_JavascriptExecutor(WebDriver driver){
+public void click_LastRequestHistoryButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", LastRequestHistoryButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_LastRequestHistoryButton(String attributeName, String expectedValue){
@@ -1239,21 +1239,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_LastRequestHistoryButton(){
-if (getElement_LastRequestHistoryButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "LastRequestHistoryButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_LastRequestHistoryButton()==null) return null;
+public WebElement verifyPresent_LastRequestHistoryButton(WebDriver driver, Properties properties){
+if (getElement_LastRequestHistoryButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "LastRequestHistoryButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LastRequestHistoryButton(driver, properties)==null) return null;
 }
 LastRequestHistoryButton.isDisplayed();
 return LastRequestHistoryButton;
 }
 
-public WebElement verifyEnabled_LastRequestHistoryButton() throws Exception {
+public WebElement verifyEnabled_LastRequestHistoryButton(Properties properties) throws Exception {
 try{
 LastRequestHistoryButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!LastRequestHistoryButton.isEnabled()) {
 throw new Exception("LastRequestHistoryButton is not Enabled");
 }
@@ -1263,29 +1263,29 @@ return null;
 }
 }
 
-public WebElement getElement_LastRequestHistoryButton(){
+public WebElement getElement_LastRequestHistoryButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "LastRequestHistoryButton");
+return waitForObject(driver, properties, SearchPage.PAGE, "LastRequestHistoryButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_LastRequestDescriptionLabel(){
+public void click_LastRequestDescriptionLabel(Properties properties){
 LastRequestDescriptionLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestDescriptionLabel_Actions(WebDriver driver){
+public void click_LastRequestDescriptionLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LastRequestDescriptionLabel).click(LastRequestDescriptionLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestDescriptionLabel_JavascriptExecutor(WebDriver driver){
+public void click_LastRequestDescriptionLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", LastRequestDescriptionLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_LastRequestDescriptionLabel(){
@@ -1312,21 +1312,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_LastRequestDescriptionLabel(){
-if (getElement_LastRequestDescriptionLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "LastRequestDescriptionLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_LastRequestDescriptionLabel()==null) return null;
+public WebElement verifyPresent_LastRequestDescriptionLabel(WebDriver driver, Properties properties){
+if (getElement_LastRequestDescriptionLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "LastRequestDescriptionLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LastRequestDescriptionLabel(driver, properties)==null) return null;
 }
 LastRequestDescriptionLabel.isDisplayed();
 return LastRequestDescriptionLabel;
 }
 
-public WebElement verifyEnabled_LastRequestDescriptionLabel() throws Exception {
+public WebElement verifyEnabled_LastRequestDescriptionLabel(Properties properties) throws Exception {
 try{
 LastRequestDescriptionLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!LastRequestDescriptionLabel.isEnabled()) {
 throw new Exception("LastRequestDescriptionLabel is not Enabled");
 }
@@ -1336,36 +1336,36 @@ return null;
 }
 }
 
-public WebElement getElement_LastRequestDescriptionLabel(){
+public WebElement getElement_LastRequestDescriptionLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "LastRequestDescriptionLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "LastRequestDescriptionLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_LastRequestDescriptionLabel(WebDriver driver){
+public void hoverover_LastRequestDescriptionLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LastRequestDescriptionLabel).perform();
 LastRequestDescriptionLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RequestorFirstNameLabel(){
+public void click_RequestorFirstNameLabel(Properties properties){
 RequestorFirstNameLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RequestorFirstNameLabel_Actions(WebDriver driver){
+public void click_RequestorFirstNameLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(RequestorFirstNameLabel).click(RequestorFirstNameLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RequestorFirstNameLabel_JavascriptExecutor(WebDriver driver){
+public void click_RequestorFirstNameLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", RequestorFirstNameLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_RequestorFirstNameLabel(){
@@ -1392,21 +1392,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_RequestorFirstNameLabel(){
-if (getElement_RequestorFirstNameLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RequestorFirstNameLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RequestorFirstNameLabel()==null) return null;
+public WebElement verifyPresent_RequestorFirstNameLabel(WebDriver driver, Properties properties){
+if (getElement_RequestorFirstNameLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "RequestorFirstNameLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RequestorFirstNameLabel(driver, properties)==null) return null;
 }
 RequestorFirstNameLabel.isDisplayed();
 return RequestorFirstNameLabel;
 }
 
-public WebElement verifyEnabled_RequestorFirstNameLabel() throws Exception {
+public WebElement verifyEnabled_RequestorFirstNameLabel(Properties properties) throws Exception {
 try{
 RequestorFirstNameLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!RequestorFirstNameLabel.isEnabled()) {
 throw new Exception("RequestorFirstNameLabel is not Enabled");
 }
@@ -1416,36 +1416,36 @@ return null;
 }
 }
 
-public WebElement getElement_RequestorFirstNameLabel(){
+public WebElement getElement_RequestorFirstNameLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "RequestorFirstNameLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "RequestorFirstNameLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_RequestorFirstNameLabel(WebDriver driver){
+public void hoverover_RequestorFirstNameLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(RequestorFirstNameLabel).perform();
 RequestorFirstNameLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RequestorLastNameLabel(){
+public void click_RequestorLastNameLabel(Properties properties){
 RequestorLastNameLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RequestorLastNameLabel_Actions(WebDriver driver){
+public void click_RequestorLastNameLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(RequestorLastNameLabel).click(RequestorLastNameLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RequestorLastNameLabel_JavascriptExecutor(WebDriver driver){
+public void click_RequestorLastNameLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", RequestorLastNameLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_RequestorLastNameLabel(){
@@ -1472,21 +1472,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_RequestorLastNameLabel(){
-if (getElement_RequestorLastNameLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RequestorLastNameLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RequestorLastNameLabel()==null) return null;
+public WebElement verifyPresent_RequestorLastNameLabel(WebDriver driver, Properties properties){
+if (getElement_RequestorLastNameLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "RequestorLastNameLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RequestorLastNameLabel(driver, properties)==null) return null;
 }
 RequestorLastNameLabel.isDisplayed();
 return RequestorLastNameLabel;
 }
 
-public WebElement verifyEnabled_RequestorLastNameLabel() throws Exception {
+public WebElement verifyEnabled_RequestorLastNameLabel(Properties properties) throws Exception {
 try{
 RequestorLastNameLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!RequestorLastNameLabel.isEnabled()) {
 throw new Exception("RequestorLastNameLabel is not Enabled");
 }
@@ -1496,36 +1496,36 @@ return null;
 }
 }
 
-public WebElement getElement_RequestorLastNameLabel(){
+public WebElement getElement_RequestorLastNameLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "RequestorLastNameLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "RequestorLastNameLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_RequestorLastNameLabel(WebDriver driver){
+public void hoverover_RequestorLastNameLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(RequestorLastNameLabel).perform();
 RequestorLastNameLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestRelationshipToClientLabel(){
+public void click_LastRequestRelationshipToClientLabel(Properties properties){
 LastRequestRelationshipToClientLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestRelationshipToClientLabel_Actions(WebDriver driver){
+public void click_LastRequestRelationshipToClientLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LastRequestRelationshipToClientLabel).click(LastRequestRelationshipToClientLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestRelationshipToClientLabel_JavascriptExecutor(WebDriver driver){
+public void click_LastRequestRelationshipToClientLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", LastRequestRelationshipToClientLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_LastRequestRelationshipToClientLabel(){
@@ -1552,21 +1552,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_LastRequestRelationshipToClientLabel(){
-if (getElement_LastRequestRelationshipToClientLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "LastRequestRelationshipToClientLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_LastRequestRelationshipToClientLabel()==null) return null;
+public WebElement verifyPresent_LastRequestRelationshipToClientLabel(WebDriver driver, Properties properties){
+if (getElement_LastRequestRelationshipToClientLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "LastRequestRelationshipToClientLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LastRequestRelationshipToClientLabel(driver, properties)==null) return null;
 }
 LastRequestRelationshipToClientLabel.isDisplayed();
 return LastRequestRelationshipToClientLabel;
 }
 
-public WebElement verifyEnabled_LastRequestRelationshipToClientLabel() throws Exception {
+public WebElement verifyEnabled_LastRequestRelationshipToClientLabel(Properties properties) throws Exception {
 try{
 LastRequestRelationshipToClientLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!LastRequestRelationshipToClientLabel.isEnabled()) {
 throw new Exception("LastRequestRelationshipToClientLabel is not Enabled");
 }
@@ -1576,36 +1576,36 @@ return null;
 }
 }
 
-public WebElement getElement_LastRequestRelationshipToClientLabel(){
+public WebElement getElement_LastRequestRelationshipToClientLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "LastRequestRelationshipToClientLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "LastRequestRelationshipToClientLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_LastRequestRelationshipToClientLabel(WebDriver driver){
+public void hoverover_LastRequestRelationshipToClientLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LastRequestRelationshipToClientLabel).perform();
 LastRequestRelationshipToClientLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestPhoneNumberLabel(){
+public void click_LastRequestPhoneNumberLabel(Properties properties){
 LastRequestPhoneNumberLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestPhoneNumberLabel_Actions(WebDriver driver){
+public void click_LastRequestPhoneNumberLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LastRequestPhoneNumberLabel).click(LastRequestPhoneNumberLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestPhoneNumberLabel_JavascriptExecutor(WebDriver driver){
+public void click_LastRequestPhoneNumberLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", LastRequestPhoneNumberLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_LastRequestPhoneNumberLabel(){
@@ -1632,21 +1632,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_LastRequestPhoneNumberLabel(){
-if (getElement_LastRequestPhoneNumberLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "LastRequestPhoneNumberLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_LastRequestPhoneNumberLabel()==null) return null;
+public WebElement verifyPresent_LastRequestPhoneNumberLabel(WebDriver driver, Properties properties){
+if (getElement_LastRequestPhoneNumberLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "LastRequestPhoneNumberLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LastRequestPhoneNumberLabel(driver, properties)==null) return null;
 }
 LastRequestPhoneNumberLabel.isDisplayed();
 return LastRequestPhoneNumberLabel;
 }
 
-public WebElement verifyEnabled_LastRequestPhoneNumberLabel() throws Exception {
+public WebElement verifyEnabled_LastRequestPhoneNumberLabel(Properties properties) throws Exception {
 try{
 LastRequestPhoneNumberLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!LastRequestPhoneNumberLabel.isEnabled()) {
 throw new Exception("LastRequestPhoneNumberLabel is not Enabled");
 }
@@ -1656,36 +1656,36 @@ return null;
 }
 }
 
-public WebElement getElement_LastRequestPhoneNumberLabel(){
+public WebElement getElement_LastRequestPhoneNumberLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "LastRequestPhoneNumberLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "LastRequestPhoneNumberLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_LastRequestPhoneNumberLabel(WebDriver driver){
+public void hoverover_LastRequestPhoneNumberLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LastRequestPhoneNumberLabel).perform();
 LastRequestPhoneNumberLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestEmailLabel(){
+public void click_LastRequestEmailLabel(Properties properties){
 LastRequestEmailLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestEmailLabel_Actions(WebDriver driver){
+public void click_LastRequestEmailLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LastRequestEmailLabel).click(LastRequestEmailLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestEmailLabel_JavascriptExecutor(WebDriver driver){
+public void click_LastRequestEmailLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", LastRequestEmailLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_LastRequestEmailLabel(){
@@ -1712,21 +1712,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_LastRequestEmailLabel(){
-if (getElement_LastRequestEmailLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "LastRequestEmailLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_LastRequestEmailLabel()==null) return null;
+public WebElement verifyPresent_LastRequestEmailLabel(WebDriver driver, Properties properties){
+if (getElement_LastRequestEmailLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "LastRequestEmailLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LastRequestEmailLabel(driver, properties)==null) return null;
 }
 LastRequestEmailLabel.isDisplayed();
 return LastRequestEmailLabel;
 }
 
-public WebElement verifyEnabled_LastRequestEmailLabel() throws Exception {
+public WebElement verifyEnabled_LastRequestEmailLabel(Properties properties) throws Exception {
 try{
 LastRequestEmailLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!LastRequestEmailLabel.isEnabled()) {
 throw new Exception("LastRequestEmailLabel is not Enabled");
 }
@@ -1736,36 +1736,36 @@ return null;
 }
 }
 
-public WebElement getElement_LastRequestEmailLabel(){
+public WebElement getElement_LastRequestEmailLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "LastRequestEmailLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "LastRequestEmailLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_LastRequestEmailLabel(WebDriver driver){
+public void hoverover_LastRequestEmailLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LastRequestEmailLabel).perform();
 LastRequestEmailLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestDateAndTimeLabel(){
+public void click_LastRequestDateAndTimeLabel(Properties properties){
 LastRequestDateAndTimeLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestDateAndTimeLabel_Actions(WebDriver driver){
+public void click_LastRequestDateAndTimeLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LastRequestDateAndTimeLabel).click(LastRequestDateAndTimeLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestDateAndTimeLabel_JavascriptExecutor(WebDriver driver){
+public void click_LastRequestDateAndTimeLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", LastRequestDateAndTimeLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_LastRequestDateAndTimeLabel(){
@@ -1792,21 +1792,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_LastRequestDateAndTimeLabel(){
-if (getElement_LastRequestDateAndTimeLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "LastRequestDateAndTimeLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_LastRequestDateAndTimeLabel()==null) return null;
+public WebElement verifyPresent_LastRequestDateAndTimeLabel(WebDriver driver, Properties properties){
+if (getElement_LastRequestDateAndTimeLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "LastRequestDateAndTimeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LastRequestDateAndTimeLabel(driver, properties)==null) return null;
 }
 LastRequestDateAndTimeLabel.isDisplayed();
 return LastRequestDateAndTimeLabel;
 }
 
-public WebElement verifyEnabled_LastRequestDateAndTimeLabel() throws Exception {
+public WebElement verifyEnabled_LastRequestDateAndTimeLabel(Properties properties) throws Exception {
 try{
 LastRequestDateAndTimeLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!LastRequestDateAndTimeLabel.isEnabled()) {
 throw new Exception("LastRequestDateAndTimeLabel is not Enabled");
 }
@@ -1816,36 +1816,36 @@ return null;
 }
 }
 
-public WebElement getElement_LastRequestDateAndTimeLabel(){
+public WebElement getElement_LastRequestDateAndTimeLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "LastRequestDateAndTimeLabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "LastRequestDateAndTimeLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_LastRequestDateAndTimeLabel(WebDriver driver){
+public void hoverover_LastRequestDateAndTimeLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LastRequestDateAndTimeLabel).perform();
 LastRequestDateAndTimeLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestPHULabel(){
+public void click_LastRequestPHULabel(Properties properties){
 LastRequestPHULabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestPHULabel_Actions(WebDriver driver){
+public void click_LastRequestPHULabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LastRequestPHULabel).click(LastRequestPHULabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LastRequestPHULabel_JavascriptExecutor(WebDriver driver){
+public void click_LastRequestPHULabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", LastRequestPHULabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_LastRequestPHULabel(){
@@ -1872,21 +1872,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_LastRequestPHULabel(){
-if (getElement_LastRequestPHULabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "LastRequestPHULabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_LastRequestPHULabel()==null) return null;
+public WebElement verifyPresent_LastRequestPHULabel(WebDriver driver, Properties properties){
+if (getElement_LastRequestPHULabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchPage.PAGE, "LastRequestPHULabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LastRequestPHULabel(driver, properties)==null) return null;
 }
 LastRequestPHULabel.isDisplayed();
 return LastRequestPHULabel;
 }
 
-public WebElement verifyEnabled_LastRequestPHULabel() throws Exception {
+public WebElement verifyEnabled_LastRequestPHULabel(Properties properties) throws Exception {
 try{
 LastRequestPHULabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!LastRequestPHULabel.isEnabled()) {
 throw new Exception("LastRequestPHULabel is not Enabled");
 }
@@ -1896,169 +1896,169 @@ return null;
 }
 }
 
-public WebElement getElement_LastRequestPHULabel(){
+public WebElement getElement_LastRequestPHULabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "LastRequestPHULabel");
+return waitForObject(driver, properties, SearchPage.PAGE, "LastRequestPHULabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_LastRequestPHULabel(WebDriver driver){
+public void hoverover_LastRequestPHULabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LastRequestPHULabel).perform();
 LastRequestPHULabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
-public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
 action = "SearchPage [HeaderTitleLabel]";
-if (verifyPresent_HeaderTitleLabel() == null) {
+if (verifyPresent_HeaderTitleLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [OIIDSearchTextBox]";
-if (verifyPresent_OIIDSearchTextBox() == null) {
+if (verifyPresent_OIIDSearchTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [OIIDSearchButton]";
-if (verifyPresent_OIIDSearchButton() == null) {
+if (verifyPresent_OIIDSearchButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [OIIDClearButton]";
-if (verifyPresent_OIIDClearButton() == null) {
+if (verifyPresent_OIIDClearButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [ResetPINButton]";
-if (verifyPresent_ResetPINButton() == null) {
+if (verifyPresent_ResetPINButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [UpdateEmailButton]";
-if (verifyPresent_UpdateEmailButton() == null) {
+if (verifyPresent_UpdateEmailButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [DisablePINButton]";
-if (verifyPresent_DisablePINButton() == null) {
+if (verifyPresent_DisablePINButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [ClientTabButton]";
-if (verifyPresent_ClientTabButton() == null) {
+if (verifyPresent_ClientTabButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [LoginAttemptsButton]";
-if (verifyPresent_LoginAttemptsButton() == null) {
+if (verifyPresent_LoginAttemptsButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [ClientFirstNameLabel]";
-if (verifyPresent_ClientFirstNameLabel() == null) {
+if (verifyPresent_ClientFirstNameLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [ClientMiddleNameLabel]";
-if (verifyPresent_ClientMiddleNameLabel() == null) {
+if (verifyPresent_ClientMiddleNameLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [ClientLastNameLabel]";
-if (verifyPresent_ClientLastNameLabel() == null) {
+if (verifyPresent_ClientLastNameLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [ClientHCNLabel]";
-if (verifyPresent_ClientHCNLabel() == null) {
+if (verifyPresent_ClientHCNLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [ClientGenderLabel]";
-if (verifyPresent_ClientGenderLabel() == null) {
+if (verifyPresent_ClientGenderLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [ClientDOBLabel]";
-if (verifyPresent_ClientDOBLabel() == null) {
+if (verifyPresent_ClientDOBLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [ClientAgeLabel]";
-if (verifyPresent_ClientAgeLabel() == null) {
+if (verifyPresent_ClientAgeLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [LastRequestHistoryButton]";
-if (verifyPresent_LastRequestHistoryButton() == null) {
+if (verifyPresent_LastRequestHistoryButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [LastRequestDescriptionLabel]";
-if (verifyPresent_LastRequestDescriptionLabel() == null) {
+if (verifyPresent_LastRequestDescriptionLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [RequestorFirstNameLabel]";
-if (verifyPresent_RequestorFirstNameLabel() == null) {
+if (verifyPresent_RequestorFirstNameLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [RequestorLastNameLabel]";
-if (verifyPresent_RequestorLastNameLabel() == null) {
+if (verifyPresent_RequestorLastNameLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [LastRequestRelationshipToClientLabel]";
-if (verifyPresent_LastRequestRelationshipToClientLabel() == null) {
+if (verifyPresent_LastRequestRelationshipToClientLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [LastRequestPhoneNumberLabel]";
-if (verifyPresent_LastRequestPhoneNumberLabel() == null) {
+if (verifyPresent_LastRequestPhoneNumberLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [LastRequestEmailLabel]";
-if (verifyPresent_LastRequestEmailLabel() == null) {
+if (verifyPresent_LastRequestEmailLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [LastRequestDateAndTimeLabel]";
-if (verifyPresent_LastRequestDateAndTimeLabel() == null) {
+if (verifyPresent_LastRequestDateAndTimeLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "SearchPage [LastRequestPHULabel]";
-if (verifyPresent_LastRequestPHULabel() == null) {
+if (verifyPresent_LastRequestPHULabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

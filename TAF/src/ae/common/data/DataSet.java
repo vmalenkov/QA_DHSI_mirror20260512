@@ -9,6 +9,7 @@ import org.apache.poi.ss.usermodel.Workbook;
 //import jxl.Sheet;
 //import jxl.Workbook;
 import jxl.write.WritableWorkbook;
+import utility.Properties;
 
 public class DataSet {
 	private HashSet <String> tableNames = null;
@@ -16,27 +17,27 @@ public class DataSet {
 	
 	public DataSet(){};
 	
-	public DataSet(Workbook xlsWorkbook ){
-		load(xlsWorkbook);
+	public DataSet(Workbook xlsWorkbook, Properties properties ){
+		load(xlsWorkbook, properties);
 	}
 	
-	public void load(Workbook xlsWorkbook){
+	public void load(Workbook xlsWorkbook, Properties properties){
 		//Sheet[] xlsSheets = xlsWorkbook.getSheets();	
 		Sheet[] xlsSheets = new Sheet[xlsWorkbook.getNumberOfSheets()];
 		for (int i=0; i<xlsWorkbook.getNumberOfSheets(); i++){
 			xlsSheets[i] = xlsWorkbook.getSheetAt(i);
 		}
-		load(xlsSheets);
+		load(xlsSheets, properties);
 	}
 	
-	public void load(Sheet [] xlsSheets){
+	public void load(Sheet [] xlsSheets, Properties properties){
 		tableNames = new HashSet <String>();
 		tables = new HashMap <String,DataTable>();
 		for(int i=0; i<xlsSheets.length; i++){
 			//tableNames.add(xlsSheets[i].getName());
 			tableNames.add(xlsSheets[i].getSheetName());
 			
-			DataTable table = new DataTable(xlsSheets[i]);
+			DataTable table = new DataTable(xlsSheets[i], properties);
 			tables.put(xlsSheets[i].getSheetName(), table);			
 		}
 	}

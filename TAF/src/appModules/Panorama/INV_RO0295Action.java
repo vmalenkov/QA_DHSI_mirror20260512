@@ -17,14 +17,14 @@ import utility.Properties;
 
 public class INV_RO0295Action extends INV_ROBaseAction {
 
-	public static void NavigateFilterPage(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateFilterPage(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportsPg INV_ReportsPg=(pageObjects.Panorama.INV_ReportsPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportsPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "Reports [RO0295 Navigate]";
-			INV_ReportsPg.click_RO0295Link_JavascriptExecutor(driver);
+			INV_ReportsPg.click_RO0295Link_JavascriptExecutor(driver, properties);
 			test.pass(action + " - clicked");
 						
 		} catch (Exception e) {
@@ -35,30 +35,30 @@ public class INV_RO0295Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void ValidateINV_ReportFilterPg(WebDriver driver, ExtentTest test) throws Exception {
+	public static void ValidateINV_ReportFilterPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, test);
+			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, properties, test);
 			
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "INV_ReportFilterPg [RO0295ReportLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO0295ReportLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0295ReportLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0295ReportOutputPDFRadioButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0295ReportOutputPDFRadioButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0295ReportOutputPDFRadioButton(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0295ReportOutputExcelRadioButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0295ReportOutputExcelRadioButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0295ReportOutputExcelRadioButton(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
@@ -66,21 +66,21 @@ public class INV_RO0295Action extends INV_ROBaseAction {
 			
 			
 			action = "INV_ReportFilterPg [RO0295AvailableReqStatusList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0295AvailableReqStatusList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0295AvailableReqStatusList(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0295SelectedReqStatusList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0295SelectedReqStatusList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0295SelectedReqStatusList(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			
 			action = "INV_ReportFilterPg [RO0295SelecteAllReqStatusButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0295SelecteAllReqStatusButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0295SelecteAllReqStatusButton(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
@@ -92,7 +92,7 @@ public class INV_RO0295Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void SelectAll_AvailableReqStatus(WebDriver driver, ExtentTest test) throws Exception {
+	public static void SelectAll_AvailableReqStatus(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 			
@@ -100,8 +100,8 @@ public class INV_RO0295Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0295 Filters [Selecte All Req Status]";
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0295SelecteAllReqStatusButton());
-			INV_ReportFilterPg.click_RO0295SelecteAllReqStatusButton();
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0295SelecteAllReqStatusButton(driver, properties), properties);
+			INV_ReportFilterPg.click_RO0295SelecteAllReqStatusButton(properties);
 			test.pass(action + " - clicked");
 									
 		} catch (Exception e) {

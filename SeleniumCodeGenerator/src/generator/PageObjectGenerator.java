@@ -51,7 +51,7 @@ public class PageObjectGenerator {
 		// List <Page> pages = new ArrayList<Page>();
 
 		String pageCompleteName = "";
-		String pageName = "";
+	    String pageName = "";
 		String pageSubpackage = "";
 		String[] pagePath;
 		//if (targetPageName.startsWith("Panorama.IMM")) {
@@ -89,7 +89,7 @@ public class PageObjectGenerator {
 			// TODO: Add class members
 			this.addClassMembers(pageCompleteName, pageName);
 			// TODO: Add fields methods
-			this.generatePageMethods(fields.toArray(new Field[0]));
+			this.generatePageMethods(fields.toArray(new Field[0]), pageName);
 			
 			//TODO: add page very method			
 			this.buildPageMethodVerifyPage(pageName);
@@ -227,7 +227,7 @@ public class PageObjectGenerator {
 				
 				verifyPageBody.add("action = \""+pageName+" ["+field.objectLabel+"]\";");
 				//verifyPageBody.add("verifyEllementPresent(\""+field.objectLabel+"\", this, action, driver, test);");
-				verifyPageBody.add("if (verifyPresent_" + field.objectLabel + "() == null) {");
+				verifyPageBody.add("if (verifyPresent_" + field.objectLabel + "(driver, properties) == null) {");
 				verifyPageBody.add("test.fail(action + \" - not present\");");
 				verifyPageBody.add("} else {");
 				verifyPageBody.add("test.pass(action + \" - verified\");");
@@ -259,7 +259,7 @@ public class PageObjectGenerator {
 	 *            Fields[] fields or locators for which code to be generated
 	 * 
 	 */
-	public void generatePageMethods(Field[] fields) throws IOException {
+	public void generatePageMethods(Field[] fields, String pageName) throws IOException {
 
 		// pageObjectMethodsFilePath="./generatedCode/code_pom.txt";
 
@@ -269,7 +269,7 @@ public class PageObjectGenerator {
 		for (Field field : fields) {
 			String fieldName = field.objectName;
 			System.out.println("Object: " + fieldName);
-			this.addObjectMethods(field);
+			this.addObjectMethods(field, pageName);
 			
 		}
 	}
@@ -292,7 +292,7 @@ public class PageObjectGenerator {
 	 *            String
 	 * 
 	 */
-	private void addObjectMethods(Field field) throws IOException {
+	private void addObjectMethods(Field field, String pageName) throws IOException {
 		List<String> methodType = getMethodTypesToBeGenerated(field.objectType);
 		if (methodType.size() > 0)
 			outPageCode = new BufferedWriter(new FileWriter(pageClassPath, true));
@@ -344,7 +344,7 @@ public class PageObjectGenerator {
 		}
 		// verifyPresent
 		if (methodType.contains("verifypresent")) {
-			this.verifypresentMethod(field);
+			this.verifypresentMethod(field, pageName);
 		}
 		//verifyEnabledMethod
 		if (methodType.contains("verifyenabled")) {
@@ -352,7 +352,7 @@ public class PageObjectGenerator {
 		}
 		// getElement
 		if (methodType.contains("getelement")) {
-			this.getelementMethod(field);
+			this.getelementMethod(field, pageName);
 		}
 		// ************hoverover
 		if (methodType.contains("hoverover")) {
@@ -399,11 +399,11 @@ public class PageObjectGenerator {
 
 	private void clickMethod(Field field) throws IOException {
 		outPageCode.newLine();
-		outPageCode.write("public void click_" + field.objectLabel + "(){");
+		outPageCode.write("public void click_" + field.objectLabel + "(Properties properties){");
 		outPageCode.newLine();
 		outPageCode.write(field.objectLabel + ".click();");
 		outPageCode.newLine();
-		outPageCode.write("try{Thread.sleep(Properties.waitShort);}catch(Exception e){}");
+		outPageCode.write("try{Thread.sleep(properties.waitShort);}catch(Exception e){}");
 		outPageCode.newLine();
 		outPageCode.write("}");
 		outPageCode.newLine();
@@ -411,14 +411,14 @@ public class PageObjectGenerator {
 
 	private void clickActionsMethod(Field field) throws IOException {
 		outPageCode.newLine();
-		outPageCode.write("public void click_" + field.objectLabel + "_Actions(WebDriver driver){");
+		outPageCode.write("public void click_" + field.objectLabel + "_Actions(WebDriver driver, Properties properties){");
 		outPageCode.newLine();
 		outPageCode.write("Actions builder = new Actions(driver);");
 		outPageCode.newLine();
 		outPageCode
 				.write("builder.moveToElement(" + field.objectLabel + ").click(" + field.objectLabel + ").perform();");
 		outPageCode.newLine();
-		outPageCode.write("try{Thread.sleep(Properties.waitShort);}catch(Exception e){}");
+		outPageCode.write("try{Thread.sleep(properties.waitShort);}catch(Exception e){}");
 		outPageCode.newLine();
 		outPageCode.write("}");
 		outPageCode.newLine();
@@ -426,14 +426,14 @@ public class PageObjectGenerator {
 
 	private void clickJavascriptExecutorMethod(Field field) throws IOException {
 		outPageCode.newLine();
-		outPageCode.write("public void click_" + field.objectLabel + "_JavascriptExecutor(WebDriver driver){");
+		outPageCode.write("public void click_" + field.objectLabel + "_JavascriptExecutor(WebDriver driver, Properties properties){");
 		outPageCode.newLine();
 		outPageCode.write("JavascriptExecutor executor = (JavascriptExecutor) driver;");
 		outPageCode.newLine();
 		outPageCode
 				.write("executor.executeScript(\"arguments[0].click();window.focus();\", " + field.objectLabel + ");");
 		outPageCode.newLine();
-		outPageCode.write("try{Thread.sleep(Properties.waitShort);}catch(Exception e){}");
+		outPageCode.write("try{Thread.sleep(properties.waitShort);}catch(Exception e){}");
 
 		outPageCode.newLine();
 		outPageCode.write("}");
@@ -442,7 +442,7 @@ public class PageObjectGenerator {
 
 	private void hoveroverMethod(Field field) throws IOException {
 		outPageCode.newLine();
-		outPageCode.write("public void hoverover_" + field.objectLabel + "(WebDriver driver){");
+		outPageCode.write("public void hoverover_" + field.objectLabel + "(WebDriver driver, Properties properties){");
 		outPageCode.newLine();
 		outPageCode.write("Actions builder = new Actions(driver);");
 		outPageCode.newLine();
@@ -450,7 +450,7 @@ public class PageObjectGenerator {
 		outPageCode.newLine();
 		outPageCode.write(field.objectLabel + ".click();");
 		outPageCode.newLine();
-		outPageCode.write("try{Thread.sleep(Properties.waitShort);}catch(Exception e){}");
+		outPageCode.write("try{Thread.sleep(properties.waitShort);}catch(Exception e){}");
 
 		outPageCode.newLine();
 		outPageCode.write("}");
@@ -518,19 +518,19 @@ public class PageObjectGenerator {
 		outPageCode.newLine();
 	}
 
-	private void verifypresentMethod(Field field) throws IOException {
+	private void verifypresentMethod(Field field, String pageName) throws IOException {
 		outPageCode.newLine();
-		outPageCode.write("public WebElement verifyPresent_" + field.objectLabel + "(){");
+		outPageCode.write("public WebElement verifyPresent_" + field.objectLabel + "(WebDriver driver, Properties properties){");
 		outPageCode.newLine();
-		outPageCode.write("if (getElement_"+field.objectLabel+"() == null) {");
+		outPageCode.write("if (getElement_"+field.objectLabel+"(driver, properties) == null) {");
 		outPageCode.newLine();
-		outPageCode.write("if(Properties.reportingLevel < 4) return null;");
+		outPageCode.write("if(properties.reportingLevel < 4) return null;");
 		outPageCode.newLine();
-		outPageCode.write("ObjectRepository.updateRepository(this.PAGE, \""+field.objectLabel+"\");");
+		outPageCode.write("ObjectRepository.updateRepository("+ pageName +".PAGE, \""+field.objectLabel+"\");");
 		outPageCode.newLine();
-		outPageCode.write("PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);");
+		outPageCode.write("PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);");
 		outPageCode.newLine();
-		outPageCode.write("if (getElement_"+ field.objectLabel+"()==null) return null;");
+		outPageCode.write("if (getElement_"+ field.objectLabel+"(driver, properties)==null) return null;");
 		outPageCode.newLine();		
 		outPageCode.write("}");
 		outPageCode.newLine();
@@ -547,13 +547,13 @@ public class PageObjectGenerator {
 	
 	private void verifyenabledMethod(Field field) throws IOException {
 		outPageCode.newLine();
-		outPageCode.write("public WebElement verifyEnabled_" + field.objectLabel + "() throws Exception {");
+		outPageCode.write("public WebElement verifyEnabled_" + field.objectLabel + "(Properties properties) throws Exception {");
 		outPageCode.newLine();
 		outPageCode.write("try{");
 		outPageCode.newLine();
 		outPageCode.write(field.objectLabel + ".isDisplayed();");
 		outPageCode.newLine();
-		outPageCode.write("Thread.sleep(Properties.waitLong);");
+		outPageCode.write("Thread.sleep(properties.waitLong);");
 		outPageCode.newLine();
 		outPageCode.write("if(!"+field.objectLabel+".isEnabled()) {");
 		outPageCode.newLine();
@@ -573,13 +573,13 @@ public class PageObjectGenerator {
 		outPageCode.newLine();
 	}
 
-	private void getelementMethod(Field field) throws IOException {
+	private void getelementMethod(Field field, String pageName) throws IOException {
 		outPageCode.newLine();
-		outPageCode.write("public WebElement getElement_" + field.objectLabel + "(){");
+		outPageCode.write("public WebElement getElement_" + field.objectLabel + "(WebDriver driver, Properties properties){");
 		outPageCode.newLine();
 		outPageCode.write("try{");
 		outPageCode.newLine();
-		outPageCode.write("return waitForObject(this.PAGE, \""+field.objectLabel+"\");");
+		outPageCode.write("return waitForObject(driver, properties, "+ pageName +".PAGE, \""+field.objectLabel+"\");");
 		outPageCode.newLine();
 		outPageCode.write("}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){");
 		outPageCode.newLine();
@@ -613,13 +613,13 @@ public class PageObjectGenerator {
 
 	private void selectMethod(Field field) throws IOException {
 		outPageCode.newLine();
-		outPageCode.write("public void select_" + field.objectLabel + "(){");
+		outPageCode.write("public void select_" + field.objectLabel + "(Properties properties){");
 		outPageCode.newLine();
 		outPageCode.write("if(!" + field.objectLabel + ".isSelected()){");
 		outPageCode.newLine();
 		outPageCode.write(field.objectLabel + ".click();");
 		outPageCode.newLine();
-		outPageCode.write("try{Thread.sleep(Properties.waitShort);}catch(Exception e){}");
+		outPageCode.write("try{Thread.sleep(properties.waitShort);}catch(Exception e){}");
 
 		outPageCode.newLine();
 		outPageCode.write("}");
@@ -630,13 +630,13 @@ public class PageObjectGenerator {
 
 	private void deselectMethod(Field field) throws IOException {
 		outPageCode.newLine();
-		outPageCode.write("public void deSelect_" + field.objectLabel + "(){");
+		outPageCode.write("public void deSelect_" + field.objectLabel + "(Properties properties){");
 		outPageCode.newLine();
 		outPageCode.write("if(" + field.objectLabel + ".isSelected()){");
 		outPageCode.newLine();
 		outPageCode.write(field.objectLabel + ".click();");
 		outPageCode.newLine();
-		outPageCode.write("try{Thread.sleep(Properties.waitShort);}catch(Exception e){}");
+		outPageCode.write("try{Thread.sleep(properties.waitShort);}catch(Exception e){}");
 
 		outPageCode.newLine();
 		outPageCode.write("}");
@@ -666,11 +666,11 @@ public class PageObjectGenerator {
 
 	private void clearMethod(Field field) throws IOException {
 		outPageCode.newLine();
-		outPageCode.write("public  void clear_" + field.objectLabel + "(){");
+		outPageCode.write("public  void clear_" + field.objectLabel + "(Properties properties){");
 		outPageCode.newLine();
 		outPageCode.write(field.objectLabel + ".clear();");
 		outPageCode.newLine();
-		outPageCode.write("try{Thread.sleep(Properties.waitShort);}catch(Exception e){}");
+		outPageCode.write("try{Thread.sleep(properties.waitShort);}catch(Exception e){}");
 
 		outPageCode.newLine();
 		outPageCode.write("}");
@@ -690,7 +690,7 @@ public class PageObjectGenerator {
 	
 	private void selectFromListMethod(Field field) throws IOException {
 		outPageCode.newLine();
-		outPageCode.write("public void select_" + field.objectLabel + "(String inputdata){");
+		outPageCode.write("public void select_" + field.objectLabel + "(String inputdata, Properties properties){");
 		outPageCode.newLine();
 		outPageCode.write("if(inputdata.trim().length()==0)return;");
 		outPageCode.newLine(); //List<WebElement> options = RO6016BabyBirthEventDropDown.findElements(By.tagName("li"));
@@ -704,7 +704,7 @@ public class PageObjectGenerator {
 		outPageCode.newLine();
 		outPageCode.write("break;}}");
 		outPageCode.newLine();
-		outPageCode.write("try{Thread.sleep(Properties.waitShort);}catch(Exception e){}");
+		outPageCode.write("try{Thread.sleep(properties.waitShort);}catch(Exception e){}");
 
 		outPageCode.newLine();
 		outPageCode.write("}");
@@ -713,7 +713,7 @@ public class PageObjectGenerator {
 	
 	private void selectByIndFromListMethod(Field field) throws IOException {
 		outPageCode.newLine();
-		outPageCode.write("public void selectbyind_" + field.objectLabel + "(int inputdata) throws Exception {");
+		outPageCode.write("public void selectbyind_" + field.objectLabel + "(int inputdata, Properties properties) throws Exception {");
 		outPageCode.newLine();
 		outPageCode.write("if(inputdata < 0)return;");
 		outPageCode.newLine(); //List<WebElement> options = RO6016BabyBirthEventDropDown.findElements(By.tagName("li"));
@@ -723,7 +723,7 @@ public class PageObjectGenerator {
 		outPageCode.newLine();
 		outPageCode.write("options.get(inputdata).click();");
 		outPageCode.newLine();
-		outPageCode.write("try{Thread.sleep(Properties.waitShort);}catch(Exception e){}");
+		outPageCode.write("try{Thread.sleep(properties.waitShort);}catch(Exception e){}");
 
 		outPageCode.newLine();
 		outPageCode.write("}");
@@ -732,13 +732,13 @@ public class PageObjectGenerator {
 
 	private void selectFromDropDownMethod(Field field) throws IOException {
 		outPageCode.newLine();
-		outPageCode.write("public void select_" + field.objectLabel + "(String inputdata){");
+		outPageCode.write("public void select_" + field.objectLabel + "(String inputdata, Properties properties){");
 		outPageCode.newLine();
 		outPageCode.write("if(inputdata.trim().length()==0)return;");
 		outPageCode.newLine();
 		outPageCode.write("new Select (" + field.objectLabel + ").selectByVisibleText(inputdata);");
 		outPageCode.newLine();
-		outPageCode.write("try{Thread.sleep(Properties.waitShort);}catch(Exception e){}");
+		outPageCode.write("try{Thread.sleep(properties.waitShort);}catch(Exception e){}");
 
 		outPageCode.newLine();
 		outPageCode.write("}");
@@ -747,11 +747,11 @@ public class PageObjectGenerator {
 
 	private void unselectFromDropDownMethod(Field field) throws IOException {
 		outPageCode.newLine();
-		outPageCode.write("public void deSelect_" + field.objectLabel + "(String inputdata){");
+		outPageCode.write("public void deSelect_" + field.objectLabel + "(String inputdata, Properties properties){");
 		outPageCode.newLine();
 		outPageCode.write("new Select (" + field.objectLabel + ").deselectByVisibleText(inputdata);");
 		outPageCode.newLine();
-		outPageCode.write("try{Thread.sleep(Properties.waitShort);}catch(Exception e){}");
+		outPageCode.write("try{Thread.sleep(properties.waitShort);}catch(Exception e){}");
 
 		outPageCode.newLine();
 		outPageCode.write("}");
@@ -836,7 +836,7 @@ public class PageObjectGenerator {
 	private void addMemberToVerifyPage(String pageName, String memberName) {
 		verifyPageMethod += "action = \"" + pageName + " [" + memberName + "]\";";
 		verifyPageMethod += "\n";
-		verifyPageMethod += "if(" + pageName + ".verifyPresent_" + memberName + "()!=null) {";
+		verifyPageMethod += "if(" + pageName + ".verifyPresent_" + memberName + "(driver)!=null) {";
 		verifyPageMethod += "\n";
 		verifyPageMethod += "test.pass(action + \" - verified\");";
 		verifyPageMethod += "\n";
@@ -868,7 +868,7 @@ public class PageObjectGenerator {
 		try {
 			outPageCode = new BufferedWriter(new FileWriter(pageClassPath, true));
 			
-			outPageCode.write("public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {");
+			outPageCode.write("public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {");
 			outPageCode.newLine();
 			outPageCode.write("String action = \"\";");
 			outPageCode.newLine();

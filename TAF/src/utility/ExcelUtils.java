@@ -11,16 +11,16 @@ import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 public class ExcelUtils {
-	private static FileInputStream ExcelFile = null;
-	private static XSSFSheet ExcelWSheet;
-	private static XSSFWorkbook ExcelWBook;
-	private static XSSFCell Cell;
+	private FileInputStream ExcelFile = null;
+	private XSSFSheet ExcelWSheet;
+	private XSSFWorkbook ExcelWBook;
+	private XSSFCell Cell;
 
 	private static HashMap<String, Integer> columnsMap;
 
 	// This method is to set the File path and to open the Excel file
 	// Pass Excel Path and SheetName as Arguments to this method
-	public static int setExcelFile(String Path, String SheetName) throws Exception {
+	public int setExcelFile(String Path, String SheetName) throws Exception {
 		try{
 			ExcelFile = new FileInputStream(Path);
 			ExcelWBook = new XSSFWorkbook(ExcelFile);
@@ -32,7 +32,7 @@ public class ExcelUtils {
 		}
 	}
 
-	public static int setExcelFile(String SheetName) throws Exception {
+	public int setExcelFile(String SheetName) throws Exception {
 		if (ExcelWBook == null)
 			throw new Exception("ExcelUtils.setExcelFile Error: Excel Book is not loaded");
 
@@ -44,14 +44,14 @@ public class ExcelUtils {
 		return ExcelWSheet.getLastRowNum() + 1;
 	}
 
-	public static String getCurrentSheetName() {
+	public String getCurrentSheetName() {
 		if (ExcelWSheet == null)
 			return null;
 
 		return ExcelWSheet.getSheetName();
 	}
 
-	private static void setColumnsMap() throws Exception {
+	private void setColumnsMap() throws Exception {
 		columnsMap = new HashMap<String, Integer>();
 
 		int ColNum = 0;
@@ -61,11 +61,11 @@ public class ExcelUtils {
 		}
 	}
 
-	public static Set<String> getColumnList() {
+	public Set<String> getColumnList() {
 		return columnsMap.keySet();
 	}
 
-	public static XSSFCell getCell(int RowNum, int ColNum) throws Exception {
+	public XSSFCell getCell(int RowNum, int ColNum) throws Exception {
 
 		if (RowNum > ExcelWSheet.getLastRowNum()) {
 			throw new Exception("Sheet/Row Count [" + ExcelWSheet.getSheetName() + "/"
@@ -76,7 +76,7 @@ public class ExcelUtils {
 		return Cell;
 	}
 
-	public static String getCellData(int RowNum, int ColNum) throws Exception {
+	public String getCellData(int RowNum, int ColNum) throws Exception {
 
 		if (RowNum > ExcelWSheet.getLastRowNum()) {
 			throw new Exception("Sheet/Row Count [" + ExcelWSheet.getSheetName() + "/"
@@ -91,7 +91,7 @@ public class ExcelUtils {
 		return CellData;
 	}
 
-	public static String getCellData(int RowNum, String ColName) throws Exception {
+	public String getCellData(int RowNum, String ColName) throws Exception {
 		if (!columnsMap.containsKey(ColName)) {
 			throw new Exception("Test Data Column doesn't exists [" + ColName + "]");
 		}
@@ -99,7 +99,7 @@ public class ExcelUtils {
 		return getCellData(RowNum, columnsMap.get(ColName));
 	}
 
-	public static String setCellData(String Path,int RowNum, String ColName, String Data) throws Exception {
+	public String setCellData(String Path,int RowNum, String ColName, String Data) throws Exception {
 		//System.out.println(ExcelFile.);
 		if (!columnsMap.containsKey(ColName)) {
 			throw new Exception("Test Data Column doesn't exists [" + ColName + "]");
@@ -120,7 +120,7 @@ public class ExcelUtils {
 	}
 
 	// This method is to get the row count used of the excel sheet
-	public static int getRowCount(String SheetName) {
+	public int getRowCount(String SheetName) {
 		ExcelWSheet = ExcelWBook.getSheet(SheetName);
 		int number = ExcelWSheet.getLastRowNum() + 1;
 		return number;

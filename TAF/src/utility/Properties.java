@@ -2,41 +2,43 @@ package utility;
 
 import org.apache.poi.ss.usermodel.Sheet;
 import org.openqa.selenium.WebDriver;
-
 import ae.common.data.DataRow;
 import ae.common.data.DataSet;
 //import jxl.Sheet;
 
 ///Desc: Object to manage properties global for execution
 public class Properties {
-	public static final String utilityPath = "././Common/XLS/AutomationEngineConfigurations.xls";
+	
+	
+	public String utilityPath = "././Common/XLS/AutomationEngineConfigurations.xls";
 	//public static final String ObjectRepositoryINV = "./Common/locators_inv.json";
 	//public static final String ObjectRepositoryIMM = "./Common/locators_imm.json";
 	
 	//public static final String runFlag = "r";
-	public static WebDriver driver;
-	public static String testSuiteNM;	
-	public static String testSuite;
-	public static String testScript;
-	public static String objectRepository;
-	public static String reportsPath;
-	public static String browserType;
-	public static String pageEngineRepositoryPath;
+	public WebDriver driver;
+	
+	public String testSuiteNM;	
+	public String testSuite;
+	public String testScript;
+	public String objectRepository;
+	public String reportsPath;
+	public String browserType;
+	public String pageEngineRepositoryPath;
 		
 	//Reporting level: 0=>execution; 1=>collect log; 2=>debug; 3=>debug wit play-back highlight
-	public static int reportingLevel = 2;
-	public static String dateFormatShort = "yyyy/MM/dd";
-	public static String dateFormat = "yyyy/MM/dd";
-	public static String timeFormat = "yyyy/MM/dd";
-	public static String paramsDelimiter = "";
-	public static String datasetsDelimiter = "";
+	public int reportingLevel = 2;
+	public String dateFormatShort = "yyyy/MM/dd";
+	public String dateFormat = "yyyy/MM/dd";
+	public String timeFormat = "yyyy/MM/dd";
+	public String paramsDelimiter = "";
+	public String datasetsDelimiter = "";
 	//public static String firefoxBinary = "";
-	public static String brBinaryPath = "../Common/SeleniumResources/IEDriverServer.exe";
-	public static int numberOfRetries = 3;
+	public String brBinaryPath = "../Common/SeleniumResources/IEDriverServer.exe";
+	public int numberOfRetries = 3;
 	
-	public static int rowCnt;
+	public int rowCnt;
 	
-	public static String environment;
+	public String environment;
 	
 			
 	private DataSet data = null;
@@ -44,39 +46,47 @@ public class Properties {
 	
 	public String execResultDetails = null;
 	
-	public static int waitShort;
-	public static int waitLong;
-	public static int waitImplicit;
+	public int waitShort;
+	public int waitLong;
+	public int waitImplicit;
 	
-	public static String defaultProvince;
+	public String defaultProvince;
 	
-	public static String logURL = "jdbc:sqlite:./common/testdata/taf.db";
-	public static int runid = 0;
-	public static int runStatus = 1;
-	public static String runComments = "";
+	public String logURL = "jdbc:sqlite:./common/testdata/taf.db";
+	public int runid = 0;
+	public int runStatus = 1;
+	public String runComments = "";
 	
-	public static String host = "";
-	public static String user = "";
-	public static String psw = "";
+	public String host = "";
+	public String user = "";
+	public String psw = "";
 	
 	
-	public static boolean doClearLogs = false;
+	public boolean doClearLogs = false;
 	
-	public static String fireBugPath = "";
-	public static String fireBugVersion = "";
-	public static String firePathPath = "";
+	public String fireBugPath = "";
+	public String fireBugVersion = "";
+	public String firePathPath = "";
 	
+	public Properties() {
+		try {
+			readConfig();
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
 		
 	public void setTestData(DataSet data){
 		this.data = data;
 	}	
 	
-	public void loadData(String tcInstructionTarget,String tcTargetAction) throws Exception{
+	public void loadData(String tcInstructionTarget,String tcTargetAction, Properties properties) throws Exception{
 		Sheet [] xlsSheets = null;
 		dataPath = tcInstructionTarget;
 		
 		if(tcTargetAction.length()>0){
-			xlsSheets = Util.getXLCSheets(dataPath, tcTargetAction.split(Properties.datasetsDelimiter));
+			xlsSheets = Util.getXLCSheets(dataPath, tcTargetAction.split(datasetsDelimiter));
 		}else{
 			xlsSheets = Util.getXLCSheets(dataPath, null);
 		}
@@ -87,10 +97,10 @@ public class Properties {
 		
 		if (data == null) data = new DataSet();
 		
-		data.load(xlsSheets);		
+		data.load(xlsSheets, properties);		
 	}
 	
-	public void putDynamicValue(String [] tcActionDataParams, String val) throws Exception{
+	public void putDynamicValue(String [] tcActionDataParams, String val, Properties properties) throws Exception{
 		
 		if (val.equalsIgnoreCase("Invalid syntax")) {
 			throw new Exception("Extracted Value is wrong [Invalid syntax]");
@@ -99,7 +109,7 @@ public class Properties {
 		if(tcActionDataParams.length!=3){
 			throw new Exception("AutomationEngineProperties ERROR - Expect ActionData as <TABLE:=COLUMN:=ROW_NB>");
 		}
-		this.data.get(tcActionDataParams[0]).get(Integer.parseInt(tcActionDataParams[2])).put(tcActionDataParams[1], val);
+		this.data.get(tcActionDataParams[0]).get(Integer.parseInt(tcActionDataParams[2])).put(tcActionDataParams[1], val, properties);
 	}	
 	
 	public String getTestData(String [] tcActionDataParams) throws Exception{
@@ -123,64 +133,47 @@ public class Properties {
 		return data.get(dtName).get(dtRowNb);
 	}
 	
-	//public void saveData(String xlsDestinationPath) throws Exception{
-	//	if (data==null)return;
-	//	
-	//	Util.saveDataSet(dataPath, xlsDestinationPath, data);
-	//}
-	
-	//TODO:
-	//Messages management
-	/*
-	private HashMap <String,HashMap <String,HashMap <String,String>>> messages = new HashMap<String,HashMap <String,HashMap <String,String>>>(); 
-	
-	public void putMessage(String tcNm, String tsNm, String msg){
-		HashMap <String,HashMap <String,String>> testCase = null;
+	private void readConfig() throws Exception {
 		
-		if(messages.containsKey(tcNm)){
-			testCase = messages.get(tcNm);
-		}else{
-			testCase = new HashMap <String,HashMap <String,String>>();
-		}
-		
-		HashMap <String,String> testStep = null;
-		
-		if(testCase.containsKey(tsNm)){
-			testStep = testCase.get(tsNm);
-		}else{
-			testStep = new HashMap <String,String>();
-		}
-		
-		testStep.put(tsNm, msg);	
-		testCase.put(tcNm, testStep);
-		messages.put(tcNm, testCase);
+		Sheet sheet = Util.getXLCSheets(utilityPath, null)[0];
+
+		String ExecPath = sheet.getRow(1).getCell(1).getStringCellValue();// .getCell(1,
+																			// 1).getContents();
+		testSuiteNM = sheet.getRow(2).getCell(1).getStringCellValue();// getCell(1,
+																					// 2).getContents();
+		testSuite = ExecPath + "TestSuites/" + testSuiteNM;
+		testScript = ExecPath + "TestCases/";
+		objectRepository = ExecPath + sheet.getRow(3).getCell(1).getStringCellValue();// .getCell(1,
+																									// 3).getContents();
+		reportsPath = sheet.getRow(4).getCell(1).getStringCellValue();
+		paramsDelimiter = sheet.getRow(5).getCell(1).getStringCellValue();// getCell(1,
+																						// 5).getContents();
+		datasetsDelimiter = sheet.getRow(6).getCell(1).getStringCellValue();// getCell(1,
+																						// 6).getContents();
+		browserType = sheet.getRow(7).getCell(1).getStringCellValue();// getCell(1,
+																					// 7).getContents();
+		reportingLevel = (int) sheet.getRow(8).getCell(1).getNumericCellValue();// getCell(1,
+																							// 8).getContents());
+		pageEngineRepositoryPath = sheet.getRow(9).getCell(1).getStringCellValue();// getCell(1,
+																								// 9).getContents();
+		dateFormatShort = sheet.getRow(10).getCell(1).getStringCellValue();// getCell(1,
+																						// 10).getContents();
+		dateFormat = sheet.getRow(11).getCell(1).getStringCellValue();// getCell(1,
+																					// 11).getContents();
+		timeFormat = sheet.getRow(11).getCell(1).getStringCellValue();// getCell(1,
+																					// 11).getContents();
+		brBinaryPath = sheet.getRow(13).getCell(1).getStringCellValue();// getCell(1,
+																					// 13).getContents();
+		numberOfRetries = (int) sheet.getRow(14).getCell(1).getNumericCellValue();// getCell(1,
+																								// 14).getContents());
+		waitShort = (int) sheet.getRow(15).getCell(1).getNumericCellValue();
+		waitLong = (int) sheet.getRow(16).getCell(1).getNumericCellValue();
+		waitImplicit = (int) sheet.getRow(17).getCell(1).getNumericCellValue();
+		defaultProvince = sheet.getRow(18).getCell(1).getStringCellValue();
+		environment = sheet.getRow(19).getCell(1).getStringCellValue();
+		doClearLogs = ((int) sheet.getRow(20).getCell(1).getNumericCellValue()==1);
+		fireBugPath = sheet.getRow(21).getCell(1).getStringCellValue();
+		fireBugVersion = sheet.getRow(22).getCell(1).getStringCellValue();
+		firePathPath = sheet.getRow(23).getCell(1).getStringCellValue();
 	}
-	//get test execution messages
-	public String getMessages(){
-		String ret = "";
-			
-		return ret;
-	}
-		
-	//get test case messages
-	public String getMessages(String tcNm){
-		String ret = "";
-		
-		return ret;
-	}
-	
-	//get test step messages
-	public String getMessages(String tcNm,String tsNm){
-		String ret = "";		
-		HashMap <String,String> testCase = messages.get(tcNm);
-		
-		for(String testStep : testCase.keySet()){
-			if(ret.length()==0) ret = testStep;
-			
-			ret += System.getProperty("line.separator") + "    " + testCase.get(testStep);
-		}
-		
-		return ret;
-	}
-	*/
 }

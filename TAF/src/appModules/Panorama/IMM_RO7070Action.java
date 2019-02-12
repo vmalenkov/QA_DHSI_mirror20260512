@@ -28,7 +28,7 @@ import utility.Util;
 
 public class IMM_RO7070Action extends BaseAction{	
 	
-	public static void RO7070(WebDriver driver,ExtentTest test,String clientID,String resultSetID,String MieID,String HCNorOIID,String includeContra) throws Exception{
+	public static void RO7070(WebDriver driver,Properties properties, ExtentTest test,String clientID,String resultSetID,String MieID,String HCNorOIID,String includeContra) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		
@@ -41,38 +41,38 @@ public class IMM_RO7070Action extends BaseAction{
 					 try
 					  {
 					    action = "Click Immunization Standard reports folder";
-					    reports.click_ShowImmReportButton();
+					    reports.click_ShowImmReportButton(properties);
 						test.pass(action + " - clicked");
 					  } catch(NoSuchElementException ne1)
 					  {
 					   action = "Navigate to Standard Reports Page";
 					   try {
-						  iMMPage258.click_StandardReportsLink();
+						  iMMPage258.click_StandardReportsLink(properties);
 					     } catch (ElementNotVisibleException e1)
 					     {
-						  iMMPage258.click_ReportingAnalysisLink();
-						  Thread.sleep(Properties.waitShort);
-						  iMMPage258.click_StandardReportsLink();
+						  iMMPage258.click_ReportingAnalysisLink(properties);
+						  Thread.sleep(properties.waitShort);
+						  iMMPage258.click_StandardReportsLink(properties);
 					     } catch (NoSuchElementException e1)
 					       { 
 						    try {
-						         iMMPage.click_StandardReportsLink();
+						         iMMPage.click_StandardReportsLink(properties);
 						        } catch (ElementNotVisibleException e2)
 						          {
-							       iMMPage.click_ReportingAnalysisLink();
-							       Thread.sleep(Properties.waitShort);
-							       iMMPage.click_StandardReportsLink();
+							       iMMPage.click_ReportingAnalysisLink(properties);
+							       Thread.sleep(properties.waitShort);
+							       iMMPage.click_StandardReportsLink(properties);
 						          }
 						  
 					         }
 					  
-					      if(Util.isAlertPresent()){
-				            System.out.println(Util.isAlertPresent());
-				            Properties.driver.switchTo().alert().accept();
-				            Thread.sleep(Properties.waitLong * 2);
+					      if(Util.isAlertPresent(driver)){
+				            System.out.println(Util.isAlertPresent(driver));
+				            properties.driver.switchTo().alert().accept();
+				            Thread.sleep(properties.waitLong * 2);
 				            }
 					  
-					      if(reports.verifyPresent_StandardReportsLabel()!= null) {
+					      if(reports.verifyPresent_StandardReportsLabel(driver, properties)!= null) {
 						  if(reports.verifyText_StandardReportsLabel(reports.defaultvalue_StandardReportsLabel())) {
 							  test.pass(action + " - verified");
 						  }else {
@@ -84,34 +84,34 @@ public class IMM_RO7070Action extends BaseAction{
 					      }
 					  
 					     action = "Click Immunization Standard reports folder";
-					     if(reports.verifyPresent_ShowImmReportButton()!= null) {
-					    	 reports.click_ShowImmReportButton();
+					     if(reports.verifyPresent_ShowImmReportButton(driver, properties)!= null) {
+					    	 reports.click_ShowImmReportButton(properties);
 						    test.pass(action + " - clicked");
 					       }else {
 					              test.fail(action + " - not present");
 				           }
 					  } 
 			 
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  action = "Click RO7070";
 			  //((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-			  if(reports.verifyPresent_RO7070Link()!= null) {
-				  reports.click_RO7070Link_JavascriptExecutor(driver);
+			  if(reports.verifyPresent_RO7070Link(driver, properties)!= null) {
+				  reports.click_RO7070Link_JavascriptExecutor(driver, properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  action = "Verify report filter page displays";
-			  if(reports.verifyPresent_ReportFiltersLabel()!= null) {
+			  if(reports.verifyPresent_ReportFiltersLabel(driver, properties)!= null) {
 				 test.pass(action + " - verified");
 			 }else {
 			     test.fail(action + " - not present");
 		     }
 			  
 			    action = "Verify Selected Client ID text box";
-			    if(reports.verifyPresent_RO7070ClientIDTextBox()!= null) {
+			    if(reports.verifyPresent_RO7070ClientIDTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -120,9 +120,9 @@ public class IMM_RO7070Action extends BaseAction{
 			     if(!clientID.equals(""))
 				  {
 				    action = "Select client ID value";
-				    if(reports.verifyPresent_RO7070ClientIDTextBox()!= null) {
+				    if(reports.verifyPresent_RO7070ClientIDTextBox(driver, properties)!= null) {
 				    	//((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	reports.waitForDisabledElement(driver, reports.getElement_RO7070ClientIDTextBox());
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7070ClientIDTextBox(driver, properties), properties);
 				    	reports.fill_RO7070ClientIDTextBox(clientID, 1000);
 				        test.pass(action + " - selected");
 				    }else {
@@ -131,7 +131,7 @@ public class IMM_RO7070Action extends BaseAction{
 				  }
 			     
 			     action = "Verify Selected Result Set ID text box";
-				    if(reports.verifyPresent_RO7070ResultSetIDTextBox()!= null) {
+				    if(reports.verifyPresent_RO7070ResultSetIDTextBox(driver, properties)!= null) {
 					   test.pass(action + " - verified");
 				    }else {
 				     test.fail(action + " - not present");
@@ -140,9 +140,9 @@ public class IMM_RO7070Action extends BaseAction{
 				     if(!resultSetID.equals(""))
 					  {
 					    action = "Select result set ID value";
-					    if(reports.verifyPresent_RO7070ResultSetIDTextBox()!= null) {
+					    if(reports.verifyPresent_RO7070ResultSetIDTextBox(driver, properties)!= null) {
 					    	//((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-					    	reports.waitForDisabledElement(driver, reports.getElement_RO7070ResultSetIDTextBox());
+					    	reports.waitForDisabledElement(driver, reports.getElement_RO7070ResultSetIDTextBox(driver, properties), properties);
 					    	reports.fill_RO7070ResultSetIDTextBox(resultSetID, 1000);
 					        test.pass(action + " - selected");
 					    }else {
@@ -151,7 +151,7 @@ public class IMM_RO7070Action extends BaseAction{
 					  }
 				     
 				     action = "Verify Selected MIE ID text box";
-					    if(reports.verifyPresent_RO7070MIEIDTextBox()!= null) {
+					    if(reports.verifyPresent_RO7070MIEIDTextBox(driver, properties)!= null) {
 						   test.pass(action + " - verified");
 					    }else {
 					     test.fail(action + " - not present");
@@ -160,8 +160,8 @@ public class IMM_RO7070Action extends BaseAction{
 					     if(!MieID.equals(""))
 						  {
 						    action = "Select result set ID value";
-						    if(reports.verifyPresent_RO7070MIEIDTextBox()!= null) {
-						    	reports.waitForDisabledElement(driver, reports.getElement_RO7070MIEIDTextBox());
+						    if(reports.verifyPresent_RO7070MIEIDTextBox(driver, properties)!= null) {
+						    	reports.waitForDisabledElement(driver, reports.getElement_RO7070MIEIDTextBox(driver, properties), properties);
 						    	//((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 						    	reports.fill_RO7070MIEIDTextBox(MieID, 1000);
 						        test.pass(action + " - selected");
@@ -170,9 +170,9 @@ public class IMM_RO7070Action extends BaseAction{
 					        } 
 						  }
 			   
-			    Thread.sleep(Properties.waitLong);
+			    Thread.sleep(properties.waitLong);
 			    action = "Verify display HCN or OIID drop down";
-			    if(reports.verifyPresent_RO7070HCNOrOIIDList()!= null) {
+			    if(reports.verifyPresent_RO7070HCNOrOIIDList(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -181,15 +181,15 @@ public class IMM_RO7070Action extends BaseAction{
 			    if(!HCNorOIID.equals(""))
 				  {
 				    action = "Select HCN Or OIID";
-				    if(reports.verifyPresent_RO7070HCNOrOIIDList()!= null) {
+				    if(reports.verifyPresent_RO7070HCNOrOIIDList(driver, properties)!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	Thread.sleep(Properties.waitShort);
-				    	reports.waitForDisabledElement(driver, reports.getElement_RO7070HCNOrOIIDLabel());
-				    	reports.click_RO7070HCNOrOIIDLabel();
+				    	Thread.sleep(properties.waitShort);
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7070HCNOrOIIDLabel(driver, properties), properties);
+				    	reports.click_RO7070HCNOrOIIDLabel(properties);
 				    	//Thread.sleep(Properties.waitShort);
 				       	//reports.select_RO7070GradeList(grade);
-				    	reports.waitForDisabledElement(driver, reports.getElement_RO7070HCNOrOIIDList());
-				    	WebElement gradeList = reports.getElement_RO7070HCNOrOIIDList();
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7070HCNOrOIIDList(driver, properties), properties);
+				    	WebElement gradeList = reports.getElement_RO7070HCNOrOIIDList(driver, properties);
 				    	List<WebElement> options = gradeList.findElements(By.xpath("//following::li"));
 				    	for (WebElement option : options) 
 				    	{
@@ -205,7 +205,7 @@ public class IMM_RO7070Action extends BaseAction{
 			    
 			    //Thread.sleep(Properties.waitLong);
 			    action = "Verify include contra drop down";
-			    if(reports.verifyPresent_RO7070IncludeContraList()!= null) {
+			    if(reports.verifyPresent_RO7070IncludeContraList(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -214,14 +214,14 @@ public class IMM_RO7070Action extends BaseAction{
 			    if(!includeContra.equals(""))
 				  {
 				    action = "Select include contra Yes or No";
-				    if(reports.verifyPresent_RO7070IncludeContraList()!= null) {
+				    if(reports.verifyPresent_RO7070IncludeContraList(driver, properties)!= null) {
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-				    	Thread.sleep(Properties.waitShort);
-				    	reports.click_RO7070IncludeContraLabel();
+				    	Thread.sleep(properties.waitShort);
+				    	reports.click_RO7070IncludeContraLabel(properties);
 				    	//Thread.sleep(Properties.waitShort);
-				    	reports.waitForDisabledElement(driver, reports.getElement_RO7070IncludeContraList());
+				    	reports.waitForDisabledElement(driver, reports.getElement_RO7070IncludeContraList(driver, properties), properties);
 				       	//reports.select_RO7070GradeList(grade);
-				    	WebElement gradeList = reports.getElement_RO7070IncludeContraList();
+				    	WebElement gradeList = reports.getElement_RO7070IncludeContraList(driver, properties);
 				    	List<WebElement> options = gradeList.findElements(By.xpath("//following::li"));
 				    	for (WebElement option : options) 
 				    	{
@@ -235,20 +235,20 @@ public class IMM_RO7070Action extends BaseAction{
 			        } 
 				  }
 			
-		      Thread.sleep(Properties.waitShort);
+		      Thread.sleep(properties.waitShort);
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)"); 
-			  Thread.sleep(Properties.waitShort);
-			  reports.click_ReportFiltersLabel();
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
+			  reports.click_ReportFiltersLabel(properties);
+			  Thread.sleep(properties.waitShort);
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 			  String res = "";
 			  action = "Verify Generate button";
-			  if(reports.verifyPresent_GenerateReportButton()!= null) {
-				  WebElement generateButton = reports.getElement_GenerateReportButton();
+			  if(reports.verifyPresent_GenerateReportButton(driver, properties)!= null) {
+				  WebElement generateButton = reports.getElement_GenerateReportButton(driver, properties);
 				  if(generateButton.isEnabled())
 				  {
 					  //Provide form id in BaseAction.buildRequest method for which encoded key value paired request build is required to generate report
-					  res = BaseAction.postFormData(driver, Properties.host, request, "POST", Properties.user, Properties.psw, BaseAction.buildRequest(driver, "displayreport"), "pdf").replaceAll("[^A-Za-z0-9]+", "");
+					  res = BaseAction.postFormData(driver, properties, properties.host, request, "POST", properties.user, properties.psw, BaseAction.buildRequest(driver, "displayreport"), "pdf").replaceAll("[^A-Za-z0-9]+", "");
 					 //System.out.println(res);
 				  test.pass(action + " - verified");
 				  } else {
@@ -274,8 +274,8 @@ public class IMM_RO7070Action extends BaseAction{
 			  
 			  
 			  action = "Click Return to go back to reports folder";
-			    if(reports.verifyPresent_ReturnButton()!= null) {
-			       reports.click_ReturnButton();
+			    if(reports.verifyPresent_ReturnButton(driver, properties)!= null) {
+			       reports.click_ReturnButton(properties);
 				   test.pass(action + " - clicked");
 			    }else {
 			     test.fail(action + " - not present");
@@ -283,7 +283,7 @@ public class IMM_RO7070Action extends BaseAction{
 			  
 		}catch (Exception e){
 			test.fail(action + " - failed");
-			reports.click_ReturnButton();
+			reports.click_ReturnButton(properties);
 			//Util.isUIblocked();
 			throw e;
 		}

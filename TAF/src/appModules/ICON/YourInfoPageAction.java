@@ -18,7 +18,7 @@ import utility.Properties;
 
 public class YourInfoPageAction extends BaseAction {
 
-	public static void enterYourInfo(WebDriver driver,ExtentTest test,boolean isPatient) throws Exception {
+	public static void enterYourInfo(WebDriver driver, Properties properties, ExtentTest test,boolean isPatient) throws Exception {
 		String action = "";
 		try {
 			pageObjects.ICON.YourInfoPage YourInfoPage = PageFactory.initElements(driver,
@@ -49,15 +49,15 @@ public class YourInfoPageAction extends BaseAction {
 			// YourInfoPage.fill_PatientDOBTextBox(Client.DOB_YYYYMMDD,0);
 			// test.pass(action + " - entered");
 			// }
-			driver.manage().timeouts().implicitlyWait(Properties.waitLong, TimeUnit.MILLISECONDS);
+			driver.manage().timeouts().implicitlyWait(properties.waitLong, TimeUnit.MILLISECONDS);
 			if (!Client.DOB_YYYYMMDD.equalsIgnoreCase("NA")) {
 
-				YourInfoPage.click_DatePickerButton_JavascriptExecutor(driver);
+				YourInfoPage.click_DatePickerButton_JavascriptExecutor(driver, properties);
 				// YourInfoPage.click_DatePicker2001Button_JavascriptExecutor(driver);
 				// YourInfoPage.click_DatePickerMayButton_JavascriptExecutor(driver);
 				// YourInfoPage.click_DatePicker22Button_JavascriptExecutor(driver);
 
-				WebElement dataPicker = YourInfoPage.verifyPresent_DatePickerWebElement();
+				WebElement dataPicker = YourInfoPage.verifyPresent_DatePickerWebElement(driver, properties);
 
 				JavascriptExecutor executor = (JavascriptExecutor) driver;
 				executor.executeScript("arguments[0].click();",
@@ -73,24 +73,24 @@ public class YourInfoPageAction extends BaseAction {
 				executor.executeScript("arguments[0].click();",
 						dataPicker.findElement(By.xpath(".//button[.='" + Client.DOB_YYYYMMDD.substring(6, 8) + "']")));
 
-				if (YourInfoPage.verifyPresent_PatientDOBInputErrorLabel() != null) {
+				if (YourInfoPage.verifyPresent_PatientDOBInputErrorLabel(driver, properties) != null) {
 					throw new Exception(action + " Error: PatientDOB Input");
 				}
 				test.pass(action + " - filled");
 			}
-			driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+			driver.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
 
 			action = "ICON [YourInfoPage Sex]";
 			if (!Client.Sex_MFO.equalsIgnoreCase("NA")) {
 				switch (Client.Sex_MFO) {
 				case "M":
-					YourInfoPage.click_PatientSexMaleButton_JavascriptExecutor(driver);
+					YourInfoPage.click_PatientSexMaleButton_JavascriptExecutor(driver, properties);
 					break;
 				case "F":
-					YourInfoPage.click_PatientSexFemaleButton_JavascriptExecutor(driver);
+					YourInfoPage.click_PatientSexFemaleButton_JavascriptExecutor(driver, properties);
 					break;
 				default:
-					YourInfoPage.click_PatientSexOtherButton_JavascriptExecutor(driver);
+					YourInfoPage.click_PatientSexOtherButton_JavascriptExecutor(driver, properties);
 					break;
 				// default:
 				// throw new Exception("Sex not implemented[" + Client.Sex_MFO +
@@ -131,7 +131,7 @@ public class YourInfoPageAction extends BaseAction {
 		}
 	}
 
-	public static void verifyYourInfoPage_ErrorLebels(WebDriver driver, ExtentTest test) throws Exception {
+	public static void verifyYourInfoPage_ErrorLebels(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		// System.out.println("action: browseFile");
 		// System.out.println(" fileName: " + fileName);
@@ -140,35 +140,35 @@ public class YourInfoPageAction extends BaseAction {
 					pageObjects.ICON.YourInfoPage.class);
 
 			action = "ICON [YourInfoPage - PatientLastNameInputErrorLabel]";
-			if (YourInfoPage.verifyPresent_PatientLastNameInputErrorLabel() != null) {
+			if (YourInfoPage.verifyPresent_PatientLastNameInputErrorLabel(driver, properties) != null) {
 				test.pass(action + " - present");
 			} else {
 				test.fail(action + " - missing");
 			}
 
 			action = "ICON [YourInfoPage - PatientLastNameInputErrorLabel]";
-			if (YourInfoPage.verifyPresent_PatientLastNameInputErrorLabel() != null) {
+			if (YourInfoPage.verifyPresent_PatientLastNameInputErrorLabel(driver, properties) != null) {
 				test.pass(action + " - present");
 			} else {
 				test.fail(action + " - missing");
 			}
 
 			action = "ICON [YourInfoPage - PatientDOBInputErrorLabel]";
-			if (YourInfoPage.verifyPresent_PatientDOBInputErrorLabel() != null) {
+			if (YourInfoPage.verifyPresent_PatientDOBInputErrorLabel(driver, properties) != null) {
 				test.pass(action + " - present");
 			} else {
 				test.fail(action + " - missing");
 			}
 
 			action = "ICON [YourInfoPage - PatientSexInputErrorLabel]";
-			if (YourInfoPage.verifyPresent_PatientSexInputErrorLabel() != null) {
+			if (YourInfoPage.verifyPresent_PatientSexInputErrorLabel(driver, properties) != null) {
 				test.pass(action + " - present");
 			} else {
 				test.fail(action + " - missing");
 			}
 
 			action = "ICON [YourInfoPage - PatientPhoneInputErrorLabel]";
-			if (YourInfoPage.verifyPresent_PatientPhoneInputErrorLabel() != null) {
+			if (YourInfoPage.verifyPresent_PatientPhoneInputErrorLabel(driver, properties) != null) {
 				test.pass(action + " - present");
 			} else {
 				test.fail(action + " - missing");
@@ -180,7 +180,7 @@ public class YourInfoPageAction extends BaseAction {
 		}
 	}
 
-	public static void saveYourInfo(WebDriver driver, ExtentTest test, int nbOfReTries) throws Exception {
+	public static void saveYourInfo(WebDriver driver, Properties properties, ExtentTest test, int nbOfReTries) throws Exception {
 		String action = "";
 		// System.out.println("action: browseFile");
 		// System.out.println(" fileName: " + fileName);
@@ -201,14 +201,14 @@ public class YourInfoPageAction extends BaseAction {
 //					break;
 //				}
 //			}			
-			pageObjects.BasePage.clickButton(YourInfoPage.verifyPresent_SaveYourInfoButton(), driver, test, nbOfReTries, action);
+			pageObjects.BasePage.clickButton(YourInfoPage.verifyPresent_SaveYourInfoButton(driver, properties), driver, test, nbOfReTries, action, properties);
 		} catch (Exception e) {
 			test.fail(action + " - failed");
 			throw e;
 		}
 	}
 	
-	public static void verifyYourInfoPage(WebDriver driver, ExtentTest test) throws Exception {
+	public static void verifyYourInfoPage(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		// System.out.println("action: browseFile");
 		// System.out.println(" fileName: " + fileName);
@@ -217,42 +217,42 @@ public class YourInfoPageAction extends BaseAction {
 					pageObjects.ICON.YourInfoPage.class);
 
 			action = "ICON [YourInfoPage - PatientFistNameTextBox]";
-			if (YourInfoPage.verifyPresent_PatientFistNameTextBox() != null) {
+			if (YourInfoPage.verifyPresent_PatientFistNameTextBox(driver, properties) != null) {
 				test.pass(action + " - present");
 			} else {
 				test.fail(action + " - missing");
 			}
 
 			action = "ICON [YourInfoPage - PatientLastNameTextBox]";
-			if (YourInfoPage.verifyPresent_PatientLastNameTextBox() != null) {
+			if (YourInfoPage.verifyPresent_PatientLastNameTextBox(driver, properties) != null) {
 				test.pass(action + " - present");
 			} else {
 				test.fail(action + " - missing");
 			}
 
 			action = "ICON [YourInfoPage - PatientDOBTextBox]";
-			if (YourInfoPage.verifyPresent_PatientDOBTextBox() != null) {
+			if (YourInfoPage.verifyPresent_PatientDOBTextBox(driver, properties) != null) {
 				test.pass(action + " - present");
 			} else {
 				test.fail(action + " - missing");
 			}
 
 			action = "ICON [YourInfoPage - PatientSexFemaleButton]";
-			if (YourInfoPage.verifyPresent_PatientSexFemaleButton() != null) {
+			if (YourInfoPage.verifyPresent_PatientSexFemaleButton(driver, properties) != null) {
 				test.pass(action + " - present");
 			} else {
 				test.fail(action + " - missing");
 			}
 
 			action = "ICON [YourInfoPage - PhoneTextBox]";
-			if (YourInfoPage.verifyPresent_PhoneTextBox() != null) {
+			if (YourInfoPage.verifyPresent_PhoneTextBox(driver, properties) != null) {
 				test.pass(action + " - present");
 			} else {
 				test.fail(action + " - missing");
 			}
 			
 			action = "ICON [YourInfoPage - SaveYourInfoButton]";
-			if (YourInfoPage.verifyPresent_SaveYourInfoButton() != null) {
+			if (YourInfoPage.verifyPresent_SaveYourInfoButton(driver, properties) != null) {
 				test.pass(action + " - present");
 			} else {
 				test.fail(action + " - missing");

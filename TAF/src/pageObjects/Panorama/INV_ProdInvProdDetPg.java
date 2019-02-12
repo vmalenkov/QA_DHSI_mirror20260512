@@ -1,45 +1,54 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
+import utility.ObjectRepository;
+
 public class INV_ProdInvProdDetPg extends  pageObjects.BasePage {
 
-@FindBy(how=How.XPATH, using=".//*[@id='form']/table[1]/tbody/tr/th[contains(.,'Product Details')]")
+public static final String PAGE = "Panorama.INV_ProdInvProdDetPg";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+
+@SearchWith (inPage = INV_ProdInvProdDetPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PageTitleLabel")
 private WebElement PageTitleLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids7222']")
+@SearchWith (inPage = INV_ProdInvProdDetPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProdAltIDLabel")
 private WebElement ProdAltIDLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids7221']")
+@SearchWith (inPage = INV_ProdInvProdDetPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CICodeLabel")
 private WebElement CICodeLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:productInventoryTable:0:holdingPointOutput']")
+@SearchWith (inPage = INV_ProdInvProdDetPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchResultRow1Button")
 private WebElement SearchResultRow1Button;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids7261']")
+@SearchWith (inPage = INV_ProdInvProdDetPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CloseButton")
 private WebElement CloseButton;
 
-public void click_PageTitleLabel(){
+public void click_PageTitleLabel(Properties properties){
 PageTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PageTitleLabel_Actions(WebDriver driver){
+public void click_PageTitleLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PageTitleLabel).click(PageTitleLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PageTitleLabel_JavascriptExecutor(WebDriver driver){
+public void click_PageTitleLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PageTitleLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PageTitleLabel(){
@@ -66,37 +75,60 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PageTitleLabel(){
+public WebElement verifyPresent_PageTitleLabel(WebDriver driver, Properties properties){
+if (getElement_PageTitleLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ProdInvProdDetPg.PAGE, "PageTitleLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PageTitleLabel(driver, properties)==null) return null;
+}
+PageTitleLabel.isDisplayed();
+return PageTitleLabel;
+}
+
+public WebElement verifyEnabled_PageTitleLabel(Properties properties) throws Exception {
 try{
 PageTitleLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PageTitleLabel.isEnabled()) {
+throw new Exception("PageTitleLabel is not Enabled");
+}
 return PageTitleLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PageTitleLabel(WebDriver driver){
+public WebElement getElement_PageTitleLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ProdInvProdDetPg.PAGE, "PageTitleLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PageTitleLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PageTitleLabel).perform();
 PageTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProdAltIDLabel(){
+public void click_ProdAltIDLabel(Properties properties){
 ProdAltIDLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProdAltIDLabel_Actions(WebDriver driver){
+public void click_ProdAltIDLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProdAltIDLabel).click(ProdAltIDLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProdAltIDLabel_JavascriptExecutor(WebDriver driver){
+public void click_ProdAltIDLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProdAltIDLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ProdAltIDLabel(){
@@ -123,37 +155,60 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProdAltIDLabel(){
+public WebElement verifyPresent_ProdAltIDLabel(WebDriver driver, Properties properties){
+if (getElement_ProdAltIDLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ProdInvProdDetPg.PAGE, "ProdAltIDLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProdAltIDLabel(driver, properties)==null) return null;
+}
+ProdAltIDLabel.isDisplayed();
+return ProdAltIDLabel;
+}
+
+public WebElement verifyEnabled_ProdAltIDLabel(Properties properties) throws Exception {
 try{
 ProdAltIDLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ProdAltIDLabel.isEnabled()) {
+throw new Exception("ProdAltIDLabel is not Enabled");
+}
 return ProdAltIDLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ProdAltIDLabel(WebDriver driver){
+public WebElement getElement_ProdAltIDLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ProdInvProdDetPg.PAGE, "ProdAltIDLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ProdAltIDLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProdAltIDLabel).perform();
 ProdAltIDLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CICodeLabel(){
+public void click_CICodeLabel(Properties properties){
 CICodeLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CICodeLabel_Actions(WebDriver driver){
+public void click_CICodeLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CICodeLabel).click(CICodeLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CICodeLabel_JavascriptExecutor(WebDriver driver){
+public void click_CICodeLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", CICodeLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_CICodeLabel(){
@@ -180,37 +235,60 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CICodeLabel(){
+public WebElement verifyPresent_CICodeLabel(WebDriver driver, Properties properties){
+if (getElement_CICodeLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ProdInvProdDetPg.PAGE, "CICodeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CICodeLabel(driver, properties)==null) return null;
+}
+CICodeLabel.isDisplayed();
+return CICodeLabel;
+}
+
+public WebElement verifyEnabled_CICodeLabel(Properties properties) throws Exception {
 try{
 CICodeLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CICodeLabel.isEnabled()) {
+throw new Exception("CICodeLabel is not Enabled");
+}
 return CICodeLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_CICodeLabel(WebDriver driver){
+public WebElement getElement_CICodeLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ProdInvProdDetPg.PAGE, "CICodeLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CICodeLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CICodeLabel).perform();
 CICodeLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchResultRow1Button(){
+public void click_SearchResultRow1Button(Properties properties){
 SearchResultRow1Button.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchResultRow1Button_Actions(WebDriver driver){
+public void click_SearchResultRow1Button_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SearchResultRow1Button).click(SearchResultRow1Button).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchResultRow1Button_JavascriptExecutor(WebDriver driver){
+public void click_SearchResultRow1Button_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SearchResultRow1Button);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SearchResultRow1Button(String attributeName, String expectedValue){
@@ -221,30 +299,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SearchResultRow1Button(){
+public WebElement verifyPresent_SearchResultRow1Button(WebDriver driver, Properties properties){
+if (getElement_SearchResultRow1Button(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ProdInvProdDetPg.PAGE, "SearchResultRow1Button");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SearchResultRow1Button(driver, properties)==null) return null;
+}
+SearchResultRow1Button.isDisplayed();
+return SearchResultRow1Button;
+}
+
+public WebElement verifyEnabled_SearchResultRow1Button(Properties properties) throws Exception {
 try{
 SearchResultRow1Button.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SearchResultRow1Button.isEnabled()) {
+throw new Exception("SearchResultRow1Button is not Enabled");
+}
 return SearchResultRow1Button;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_CloseButton(){
-CloseButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_SearchResultRow1Button(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ProdInvProdDetPg.PAGE, "SearchResultRow1Button");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_CloseButton_Actions(WebDriver driver){
+public void click_CloseButton(Properties properties){
+CloseButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CloseButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CloseButton).click(CloseButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CloseButton_JavascriptExecutor(WebDriver driver){
+public void click_CloseButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", CloseButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_CloseButton(String attributeName, String expectedValue){
@@ -255,13 +356,73 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CloseButton(){
+public WebElement verifyPresent_CloseButton(WebDriver driver, Properties properties){
+if (getElement_CloseButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ProdInvProdDetPg.PAGE, "CloseButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CloseButton(driver, properties)==null) return null;
+}
+CloseButton.isDisplayed();
+return CloseButton;
+}
+
+public WebElement verifyEnabled_CloseButton(Properties properties) throws Exception {
 try{
 CloseButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CloseButton.isEnabled()) {
+throw new Exception("CloseButton is not Enabled");
+}
 return CloseButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
+
+public WebElement getElement_CloseButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ProdInvProdDetPg.PAGE, "CloseButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
+String action = "";
+try {
+action = "INV_ProdInvProdDetPg [PageTitleLabel]";
+if (verifyPresent_PageTitleLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ProdInvProdDetPg [ProdAltIDLabel]";
+if (verifyPresent_ProdAltIDLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ProdInvProdDetPg [CICodeLabel]";
+if (verifyPresent_CICodeLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ProdInvProdDetPg [SearchResultRow1Button]";
+if (verifyPresent_SearchResultRow1Button(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ProdInvProdDetPg [CloseButton]";
+if (verifyPresent_CloseButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
 
 }

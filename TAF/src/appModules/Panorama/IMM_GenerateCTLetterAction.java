@@ -29,7 +29,7 @@ import utility.Util;
 
 public class IMM_GenerateCTLetterAction extends BaseAction{	
 	
-	public static void GenerateCTLetter(WebDriver driver,ExtentTest test) throws Exception{
+	public static void GenerateCTLetter(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		String clientListID = "";
@@ -42,18 +42,18 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  Util.initResultSwitch(true);
 			  
 			  action = "Expand Query row";
-			  if(createForecastQuery.verifyPresent_ExpandButton()!= null) {
-				  createForecastQuery.click_ExpandButton();
+			  if(createForecastQuery.verifyPresent_ExpandButton(driver, properties)!= null) {
+				  createForecastQuery.click_ExpandButton(properties);
 				  test.pass(action + " - expanded");
 			 }else {
 			  test.fail(action + " - not present");
 		     } 
 			  
-			 Thread.sleep(Properties.waitShort);
+			 Thread.sleep(properties.waitShort);
 			  
 			 action = "Select query result";
-			 if(createForecastQuery.verifyPresent_SelectListRadioButton()!= null) {
-				  createForecastQuery.select_SelectListRadioButton();
+			 if(createForecastQuery.verifyPresent_SelectListRadioButton(driver, properties)!= null) {
+				  createForecastQuery.select_SelectListRadioButton(properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -63,9 +63,9 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			 
 			 //Start - QA5 get client list id
 			 action = "Click Update Client List button";
-			  if(createForecastQuery.verifyPresent_UpdateClientListButton()!= null) {
-				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_UpdateClientListButton());
-				  createForecastQuery.click_UpdateClientListButton();
+			  if(createForecastQuery.verifyPresent_UpdateClientListButton(driver, properties)!= null) {
+				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_UpdateClientListButton(driver, properties), properties);
+				  createForecastQuery.click_UpdateClientListButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -74,7 +74,7 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			 //Thread.sleep(Properties.waitShort);
 			 
 			 action = "Get Client List ID";
-			  if(createForecastQuery.verifyPresent_ClientListIDLink()!= null) {
+			  if(createForecastQuery.verifyPresent_ClientListIDLink(driver, properties)!= null) {
 				  clientListID = createForecastQuery.getText_ClientListIDLink();
 				  String[] temp = clientListID.split("/");
 				  clientListID = temp[1].trim();
@@ -86,9 +86,9 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			 //Thread.sleep(Properties.waitShort);
 			 
 			 action = "Click Return from Client List update";
-			  if(createForecastQuery.verifyPresent_ReturnFromClientListButton()!= null) {
-				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_ReturnFromClientListButton());
-				  createForecastQuery.click_ReturnFromClientListButton();
+			  if(createForecastQuery.verifyPresent_ReturnFromClientListButton(driver, properties)!= null) {
+				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_ReturnFromClientListButton(driver, properties), properties);
+				  createForecastQuery.click_ReturnFromClientListButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -99,8 +99,8 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  
 			 //Start - QA5 Repeat search query after getting client list id
 			 action = "Enter Query ID";
-			  if(createForecastQuery.verifyPresent_QueryIDTextBox()!= null) {
-				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_QueryIDTextBox());
+			  if(createForecastQuery.verifyPresent_QueryIDTextBox(driver, properties)!= null) {
+				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_QueryIDTextBox(driver, properties), properties);
 				  createForecastQuery.fill_QueryIDTextBox(IMM_CreateForecastQueryAction.forecastQueryId, 100);
 				  //createForecastQuery.fill_QueryIDTextBox("238821", 1000);
 				  test.pass(action + " - entered");
@@ -109,18 +109,18 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 		     } 
 			  
 			 action = "Click Search button";
-			 if(createForecastQuery.verifyPresent_SearchButton()!= null) {
-				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_SearchButton());
-				  createForecastQuery.click_SearchButton();
+			 if(createForecastQuery.verifyPresent_SearchButton(driver, properties)!= null) {
+				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_SearchButton(driver, properties), properties);
+				  createForecastQuery.click_SearchButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			 
-			 Thread.sleep(Properties.waitShort);
+			 Thread.sleep(properties.waitShort);
 			 
 			 action = "Verify search result display";
-			  if(createForecastQuery.verifyPresent_Total1Label()!= null) {
+			  if(createForecastQuery.verifyPresent_Total1Label(driver, properties)!= null) {
 				  if(createForecastQuery.verifyText_Total1Label(createForecastQuery.defaultvalue_Total1Label())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -132,18 +132,18 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  }
 			  
 			  action = "Expand Query row";
-			  if(createForecastQuery.verifyPresent_ExpandButton()!= null) {
-				  createForecastQuery.click_ExpandButton();
+			  if(createForecastQuery.verifyPresent_ExpandButton(driver, properties)!= null) {
+				  createForecastQuery.click_ExpandButton(properties);
 				  test.pass(action + " - expanded");
 			 }else {
 			  test.fail(action + " - not present");
 		     } 
 			  
-			 Thread.sleep(Properties.waitShort);
+			 Thread.sleep(properties.waitShort);
 			  
 			 action = "Select query result";
-			 if(createForecastQuery.verifyPresent_SelectListRadioButton()!= null) {
-				  createForecastQuery.select_SelectListRadioButton();
+			 if(createForecastQuery.verifyPresent_SelectListRadioButton(driver, properties)!= null) {
+				  createForecastQuery.select_SelectListRadioButton(properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -151,17 +151,17 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			 //QA5 Repeat search query after getting client list id 
 			 
 			 action = "Click Generate Document button";
-			  if(createForecastQuery.verifyPresent_GenerateDocumentButton()!= null) {
-				  createForecastQuery.click_GenerateDocumentButton();
+			  if(createForecastQuery.verifyPresent_GenerateDocumentButton(driver, properties)!= null) {
+				  createForecastQuery.click_GenerateDocumentButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
-			 Thread.sleep(Properties.waitLong);
+			 Thread.sleep(properties.waitLong);
 			 
 			  action = "Verify communication templates window display";
-			  if(createForecastQuery.verifyPresent_CommTemplatesLabel()!= null) {
+			  if(createForecastQuery.verifyPresent_CommTemplatesLabel(driver, properties)!= null) {
 				  if(createForecastQuery.verifyText_CommTemplatesLabel(createForecastQuery.defaultvalue_CommTemplatesLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -173,32 +173,32 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  }
 			  
 			  action = "Click Encounter group button";
-			  if(createForecastQuery.verifyPresent_EncounterGroupButton()!= null) {
-				  createForecastQuery.click_EncounterGroupButton();
+			  if(createForecastQuery.verifyPresent_EncounterGroupButton(driver, properties)!= null) {
+				  createForecastQuery.click_EncounterGroupButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Select Immunization for Encounter group";
-			  if(createForecastQuery.verifyPresent_ImmunizationLabel()!= null) {
-				  createForecastQuery.click_ImmunizationLabel();
+			  if(createForecastQuery.verifyPresent_ImmunizationLabel(driver, properties)!= null) {
+				  createForecastQuery.click_ImmunizationLabel(properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Click Category button";
-			  if(createForecastQuery.verifyPresent_CategoryButton()!= null) {
-				  createForecastQuery.click_CategoryButton();
+			  if(createForecastQuery.verifyPresent_CategoryButton(driver, properties)!= null) {
+				  createForecastQuery.click_CategoryButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Select Category";
-			  if(createForecastQuery.verifyPresent_CategoryLabel()!= null) {
-				  createForecastQuery.click_CategoryLabel();
+			  if(createForecastQuery.verifyPresent_CategoryLabel(driver, properties)!= null) {
+				  createForecastQuery.click_CategoryLabel(properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -207,18 +207,18 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  //Thread.sleep(Properties.waitLong*2);
 			  
 			  action = "Click Templates button";
-			  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_TemplatesButton());
-			  if(createForecastQuery.verifyPresent_TemplatesButton()!= null) {
-				  createForecastQuery.click_TemplatesButton();
+			  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_TemplatesButton(driver, properties), properties);
+			  if(createForecastQuery.verifyPresent_TemplatesButton(driver, properties)!= null) {
+				  createForecastQuery.click_TemplatesButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Select Template";
-			  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_TemplatesLabel());
-			  if(createForecastQuery.verifyPresent_TemplatesLabel()!= null) {
-				  createForecastQuery.click_TemplatesLabel();
+			  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_TemplatesLabel(driver, properties), properties);
+			  if(createForecastQuery.verifyPresent_TemplatesLabel(driver, properties)!= null) {
+				  createForecastQuery.click_TemplatesLabel(properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -259,7 +259,7 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 		     } */
 			  
 			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollTop = arguments[1];",driver.findElement(By.id("form:genLetterDialogPanel")), 200);
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			//New Sep 18 2018 Dropdown
 		/*	  action = "Display Consent Box Y/N";
 			  if(createForecastQuery.verifyPresent_ConsentBoxTextBox()!= null) {
@@ -272,8 +272,8 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Display Suspension Date Y/N";
-			  if(createForecastQuery.verifyPresent_SuspensionDateTextBox()!= null) {
-				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_SuspensionDateTextBox());
+			  if(createForecastQuery.verifyPresent_SuspensionDateTextBox(driver, properties)!= null) {
+				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_SuspensionDateTextBox(driver, properties), properties);
 				  createForecastQuery.fill_SuspensionDateTextBox("n", 100);
 				  test.pass(action + " - entered");
 			 }else {
@@ -296,7 +296,7 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  String sDate = format.format(date).toString();
 			  
 			  action = "Enter return date";
-			  if(createForecastQuery.verifyPresent_ReturnDateTextBox()!= null) {
+			  if(createForecastQuery.verifyPresent_ReturnDateTextBox(driver, properties)!= null) {
 				  createForecastQuery.fill_ReturnDateTextBox(sDate, 100);
 				  test.pass(action + " - entered");
 			 }else {
@@ -305,9 +305,9 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  
 			  //((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
 			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollTop = arguments[1];",driver.findElement(By.id("form:genLetterDialogPanel")), 400);
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  action = "Verify Save/Send Report button";
-			  if(createForecastQuery.verifyPresent_SaveSendReportButton()!= null) {
+			  if(createForecastQuery.verifyPresent_SaveSendReportButton(driver, properties)!= null) {
 				  WebElement saveSendButton= driver.findElement(By.xpath(".//*[@id='form:comm11:generateCommunicationBtn:commandButtonId']"));
 				  if(saveSendButton.isEnabled())
 				  {
@@ -339,12 +339,12 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  String res = "";
 			  
 			  action = "Verify Preview report button";
-			  if(createForecastQuery.verifyPresent_PreviewReportButton()!= null) {
+			  if(createForecastQuery.verifyPresent_PreviewReportButton(driver, properties)!= null) {
 				  WebElement previewButton= driver.findElement(By.xpath(".//*[@id='form:comm11:previewCommunicationBtn:commandButtonId']"));
 				  if(previewButton.isEnabled())
 				  {
-					  BaseAction.postFormData(driver, Properties.host, request, "POST", Properties.user, Properties.psw, param1, "binary").replaceAll("[^A-Za-z0-9]+", "");
-					  res = BaseAction.postFormData(driver, Properties.host, request, "POST", Properties.user, Properties.psw, param2, "pdf").replaceAll("[^A-Za-z0-9]+", "");
+					  BaseAction.postFormData(driver, properties, properties.host, request, "POST", properties.user, properties.psw, param1, "binary").replaceAll("[^A-Za-z0-9]+", "");
+					  res = BaseAction.postFormData(driver, properties, properties.host, request, "POST", properties.user, properties.psw, param2, "pdf").replaceAll("[^A-Za-z0-9]+", "");
 					  //System.out.println(res);
 				  test.pass(action + " - verified");
 				  } else {
@@ -354,9 +354,9 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  createForecastQuery.click_CloseCTWindowButton();
+			  createForecastQuery.click_CloseCTWindowButton(properties);
 			  
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  
 			  action = "Verify generated letter";
 			  if(res != null){
@@ -372,8 +372,8 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  
 		}catch (Exception e){
 			test.fail(action + " - failed");
-			if(createForecastQuery.verifyPresent_CloseCTWindowButton()!= null)
-			createForecastQuery.click_CloseCTWindowButton();
+			if(createForecastQuery.verifyPresent_CloseCTWindowButton(driver, properties)!= null)
+			createForecastQuery.click_CloseCTWindowButton(properties);
 			//Util.isUIblocked();
 			throw e;
 		}

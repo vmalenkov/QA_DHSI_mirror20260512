@@ -17,14 +17,14 @@ import utility.Properties;
 
 public class INV_RO0050Action extends INV_ROBaseAction {
 
-	public static void NavigateFilterPage(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateFilterPage(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportsPg INV_ReportsPg=(pageObjects.Panorama.INV_ReportsPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportsPg.PAGE, driver);
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "Reports [RO0050 Navigate]";
-			INV_ReportsPg.click_RO0050Link();
+			INV_ReportsPg.click_RO0050Link(properties);
 			test.pass(action + " - clicked");
 						
 		} catch (Exception e) {
@@ -35,41 +35,41 @@ public class INV_RO0050Action extends INV_ROBaseAction {
 		}
 	}
 	
-	public static void ValidateINV_ReportFilterPg(WebDriver driver, ExtentTest test) throws Exception {
+	public static void ValidateINV_ReportFilterPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, test);
+			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, properties, test);
 			
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 
 			action = "INV_ReportFilterPg [RO0050ReportLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO0050ReportLabel() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0050ReportLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [RO0050ReportOutputPDFRadioButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0050ReportOutputPDFRadioButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0050ReportOutputPDFRadioButton(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [RO0050AvailableCIList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0050AvailableCIList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0050AvailableCIList(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [RO0050SelectedCIList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0050SelectedCIList() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0050SelectedCIList(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [RO0050SelecteAllCIButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0050SelecteAllCIButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_RO0050SelecteAllCIButton(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
@@ -80,7 +80,7 @@ public class INV_RO0050Action extends INV_ROBaseAction {
 		}
 	}	
 		
-	public static void SelectAll_AvailableCI(WebDriver driver, ExtentTest test) throws Exception {
+	public static void SelectAll_AvailableCI(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 			
@@ -88,8 +88,8 @@ public class INV_RO0050Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "RO0030 Filters [Selecte All CI Button]";
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0050SelecteAllCIButton());
-			INV_ReportFilterPg.click_RO0050SelecteAllCIButton();
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0050SelecteAllCIButton(driver, properties), properties);
+			INV_ReportFilterPg.click_RO0050SelecteAllCIButton(properties);
 			test.pass(action + " - clicked");
 									
 		} catch (Exception e) {

@@ -54,21 +54,21 @@ private WebElement DateFromDateTextBox;
 @SearchWith (inPage = IMM_RO7090B.PAGE, locatorsFile = ObjectRepositoryJSON, name = "GenerateReportButton")
 private WebElement GenerateReportButton;
 
-public void click_StandardReportsLabel(){
+public void click_StandardReportsLabel(Properties properties){
 StandardReportsLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_StandardReportsLabel_Actions(WebDriver driver){
+public void click_StandardReportsLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(StandardReportsLabel).click(StandardReportsLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_StandardReportsLabel_JavascriptExecutor(WebDriver driver){
+public void click_StandardReportsLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", StandardReportsLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_StandardReportsLabel(){
@@ -95,21 +95,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_StandardReportsLabel(){
-if (getElement_StandardReportsLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "StandardReportsLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_StandardReportsLabel()==null) return null;
+public WebElement verifyPresent_StandardReportsLabel(WebDriver driver, Properties properties){
+if (getElement_StandardReportsLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_RO7090B.PAGE, "StandardReportsLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_StandardReportsLabel(driver, properties)==null) return null;
 }
 StandardReportsLabel.isDisplayed();
 return StandardReportsLabel;
 }
 
-public WebElement verifyEnabled_StandardReportsLabel() throws Exception {
+public WebElement verifyEnabled_StandardReportsLabel(Properties properties) throws Exception {
 try{
 StandardReportsLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!StandardReportsLabel.isEnabled()) {
 throw new Exception("StandardReportsLabel is not Enabled");
 }
@@ -119,36 +119,36 @@ return null;
 }
 }
 
-public WebElement getElement_StandardReportsLabel(){
+public WebElement getElement_StandardReportsLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "StandardReportsLabel");
+return waitForObject(driver, properties, IMM_RO7090B.PAGE, "StandardReportsLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_StandardReportsLabel(WebDriver driver){
+public void hoverover_StandardReportsLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(StandardReportsLabel).perform();
 StandardReportsLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ShowImmReportButton(){
+public void click_ShowImmReportButton(Properties properties){
 ShowImmReportButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ShowImmReportButton_Actions(WebDriver driver){
+public void click_ShowImmReportButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ShowImmReportButton).click(ShowImmReportButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ShowImmReportButton_JavascriptExecutor(WebDriver driver){
+public void click_ShowImmReportButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ShowImmReportButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ShowImmReportButton(String attributeName, String expectedValue){
@@ -159,21 +159,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ShowImmReportButton(){
-if (getElement_ShowImmReportButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ShowImmReportButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ShowImmReportButton()==null) return null;
+public WebElement verifyPresent_ShowImmReportButton(WebDriver driver, Properties properties){
+if (getElement_ShowImmReportButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_RO7090B.PAGE, "ShowImmReportButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ShowImmReportButton(driver, properties)==null) return null;
 }
 ShowImmReportButton.isDisplayed();
 return ShowImmReportButton;
 }
 
-public WebElement verifyEnabled_ShowImmReportButton() throws Exception {
+public WebElement verifyEnabled_ShowImmReportButton(Properties properties) throws Exception {
 try{
 ShowImmReportButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ShowImmReportButton.isEnabled()) {
 throw new Exception("ShowImmReportButton is not Enabled");
 }
@@ -183,29 +183,29 @@ return null;
 }
 }
 
-public WebElement getElement_ShowImmReportButton(){
+public WebElement getElement_ShowImmReportButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ShowImmReportButton");
+return waitForObject(driver, properties, IMM_RO7090B.PAGE, "ShowImmReportButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_RO7090BLink(){
+public void click_RO7090BLink(Properties properties){
 RO7090BLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RO7090BLink_Actions(WebDriver driver){
+public void click_RO7090BLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(RO7090BLink).click(RO7090BLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_RO7090BLink_JavascriptExecutor(WebDriver driver){
+public void click_RO7090BLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", RO7090BLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_RO7090BLink(){
@@ -232,21 +232,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_RO7090BLink(){
-if (getElement_RO7090BLink() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "RO7090BLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_RO7090BLink()==null) return null;
+public WebElement verifyPresent_RO7090BLink(WebDriver driver, Properties properties){
+if (getElement_RO7090BLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_RO7090B.PAGE, "RO7090BLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO7090BLink(driver, properties)==null) return null;
 }
 RO7090BLink.isDisplayed();
 return RO7090BLink;
 }
 
-public WebElement verifyEnabled_RO7090BLink() throws Exception {
+public WebElement verifyEnabled_RO7090BLink(Properties properties) throws Exception {
 try{
 RO7090BLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!RO7090BLink.isEnabled()) {
 throw new Exception("RO7090BLink is not Enabled");
 }
@@ -256,19 +256,19 @@ return null;
 }
 }
 
-public WebElement getElement_RO7090BLink(){
+public WebElement getElement_RO7090BLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "RO7090BLink");
+return waitForObject(driver, properties, IMM_RO7090B.PAGE, "RO7090BLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_RO7090BLink(WebDriver driver){
+public void hoverover_RO7090BLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(RO7090BLink).perform();
 RO7090BLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ReportOutputRadioButton(String attributeName, String expectedValue){
@@ -279,21 +279,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReportOutputRadioButton(){
-if (getElement_ReportOutputRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ReportOutputRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ReportOutputRadioButton()==null) return null;
+public WebElement verifyPresent_ReportOutputRadioButton(WebDriver driver, Properties properties){
+if (getElement_ReportOutputRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_RO7090B.PAGE, "ReportOutputRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReportOutputRadioButton(driver, properties)==null) return null;
 }
 ReportOutputRadioButton.isDisplayed();
 return ReportOutputRadioButton;
 }
 
-public WebElement verifyEnabled_ReportOutputRadioButton() throws Exception {
+public WebElement verifyEnabled_ReportOutputRadioButton(Properties properties) throws Exception {
 try{
 ReportOutputRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ReportOutputRadioButton.isEnabled()) {
 throw new Exception("ReportOutputRadioButton is not Enabled");
 }
@@ -303,18 +303,18 @@ return null;
 }
 }
 
-public WebElement getElement_ReportOutputRadioButton(){
+public WebElement getElement_ReportOutputRadioButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ReportOutputRadioButton");
+return waitForObject(driver, properties, IMM_RO7090B.PAGE, "ReportOutputRadioButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_ReportOutputRadioButton(){
+public void select_ReportOutputRadioButton(Properties properties){
 if(!ReportOutputRadioButton.isSelected()){
 ReportOutputRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 }
 
@@ -330,14 +330,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_DateFromTextBox(){
+public  void clear_DateFromTextBox(Properties properties){
 DateFromTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DateFromTextBox(){
+public void click_DateFromTextBox(Properties properties){
 DateFromTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_DateFromTextBox(){
@@ -364,21 +364,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DateFromTextBox(){
-if (getElement_DateFromTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "DateFromTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_DateFromTextBox()==null) return null;
+public WebElement verifyPresent_DateFromTextBox(WebDriver driver, Properties properties){
+if (getElement_DateFromTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_RO7090B.PAGE, "DateFromTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DateFromTextBox(driver, properties)==null) return null;
 }
 DateFromTextBox.isDisplayed();
 return DateFromTextBox;
 }
 
-public WebElement verifyEnabled_DateFromTextBox() throws Exception {
+public WebElement verifyEnabled_DateFromTextBox(Properties properties) throws Exception {
 try{
 DateFromTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!DateFromTextBox.isEnabled()) {
 throw new Exception("DateFromTextBox is not Enabled");
 }
@@ -388,19 +388,19 @@ return null;
 }
 }
 
-public WebElement getElement_DateFromTextBox(){
+public WebElement getElement_DateFromTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "DateFromTextBox");
+return waitForObject(driver, properties, IMM_RO7090B.PAGE, "DateFromTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_DateFromTextBox(WebDriver driver){
+public void hoverover_DateFromTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(DateFromTextBox).perform();
 DateFromTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_DateToTextBox(String expectedValue, long millis) throws Exception {
@@ -411,14 +411,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_DateToTextBox(){
+public  void clear_DateToTextBox(Properties properties){
 DateToTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DateToTextBox(){
+public void click_DateToTextBox(Properties properties){
 DateToTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_DateToTextBox(){
@@ -445,21 +445,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DateToTextBox(){
-if (getElement_DateToTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "DateToTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_DateToTextBox()==null) return null;
+public WebElement verifyPresent_DateToTextBox(WebDriver driver, Properties properties){
+if (getElement_DateToTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_RO7090B.PAGE, "DateToTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DateToTextBox(driver, properties)==null) return null;
 }
 DateToTextBox.isDisplayed();
 return DateToTextBox;
 }
 
-public WebElement verifyEnabled_DateToTextBox() throws Exception {
+public WebElement verifyEnabled_DateToTextBox(Properties properties) throws Exception {
 try{
 DateToTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!DateToTextBox.isEnabled()) {
 throw new Exception("DateToTextBox is not Enabled");
 }
@@ -469,19 +469,19 @@ return null;
 }
 }
 
-public WebElement getElement_DateToTextBox(){
+public WebElement getElement_DateToTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "DateToTextBox");
+return waitForObject(driver, properties, IMM_RO7090B.PAGE, "DateToTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_DateToTextBox(WebDriver driver){
+public void hoverover_DateToTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(DateToTextBox).perform();
 DateToTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_DateFromYearTextBox(String expectedValue, long millis) throws Exception {
@@ -492,14 +492,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_DateFromYearTextBox(){
+public  void clear_DateFromYearTextBox(Properties properties){
 DateFromYearTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DateFromYearTextBox(){
+public void click_DateFromYearTextBox(Properties properties){
 DateFromYearTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_DateFromYearTextBox(){
@@ -526,21 +526,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DateFromYearTextBox(){
-if (getElement_DateFromYearTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "DateFromYearTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_DateFromYearTextBox()==null) return null;
+public WebElement verifyPresent_DateFromYearTextBox(WebDriver driver, Properties properties){
+if (getElement_DateFromYearTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_RO7090B.PAGE, "DateFromYearTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DateFromYearTextBox(driver, properties)==null) return null;
 }
 DateFromYearTextBox.isDisplayed();
 return DateFromYearTextBox;
 }
 
-public WebElement verifyEnabled_DateFromYearTextBox() throws Exception {
+public WebElement verifyEnabled_DateFromYearTextBox(Properties properties) throws Exception {
 try{
 DateFromYearTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!DateFromYearTextBox.isEnabled()) {
 throw new Exception("DateFromYearTextBox is not Enabled");
 }
@@ -550,19 +550,19 @@ return null;
 }
 }
 
-public WebElement getElement_DateFromYearTextBox(){
+public WebElement getElement_DateFromYearTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "DateFromYearTextBox");
+return waitForObject(driver, properties, IMM_RO7090B.PAGE, "DateFromYearTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_DateFromYearTextBox(WebDriver driver){
+public void hoverover_DateFromYearTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(DateFromYearTextBox).perform();
 DateFromYearTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_DateFromMonthTextBox(String expectedValue, long millis) throws Exception {
@@ -573,14 +573,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_DateFromMonthTextBox(){
+public  void clear_DateFromMonthTextBox(Properties properties){
 DateFromMonthTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DateFromMonthTextBox(){
+public void click_DateFromMonthTextBox(Properties properties){
 DateFromMonthTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_DateFromMonthTextBox(){
@@ -607,21 +607,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DateFromMonthTextBox(){
-if (getElement_DateFromMonthTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "DateFromMonthTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_DateFromMonthTextBox()==null) return null;
+public WebElement verifyPresent_DateFromMonthTextBox(WebDriver driver, Properties properties){
+if (getElement_DateFromMonthTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_RO7090B.PAGE, "DateFromMonthTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DateFromMonthTextBox(driver, properties)==null) return null;
 }
 DateFromMonthTextBox.isDisplayed();
 return DateFromMonthTextBox;
 }
 
-public WebElement verifyEnabled_DateFromMonthTextBox() throws Exception {
+public WebElement verifyEnabled_DateFromMonthTextBox(Properties properties) throws Exception {
 try{
 DateFromMonthTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!DateFromMonthTextBox.isEnabled()) {
 throw new Exception("DateFromMonthTextBox is not Enabled");
 }
@@ -631,19 +631,19 @@ return null;
 }
 }
 
-public WebElement getElement_DateFromMonthTextBox(){
+public WebElement getElement_DateFromMonthTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "DateFromMonthTextBox");
+return waitForObject(driver, properties, IMM_RO7090B.PAGE, "DateFromMonthTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_DateFromMonthTextBox(WebDriver driver){
+public void hoverover_DateFromMonthTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(DateFromMonthTextBox).perform();
 DateFromMonthTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_DateFromDateTextBox(String expectedValue, long millis) throws Exception {
@@ -654,14 +654,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_DateFromDateTextBox(){
+public  void clear_DateFromDateTextBox(Properties properties){
 DateFromDateTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DateFromDateTextBox(){
+public void click_DateFromDateTextBox(Properties properties){
 DateFromDateTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_DateFromDateTextBox(){
@@ -688,21 +688,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DateFromDateTextBox(){
-if (getElement_DateFromDateTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "DateFromDateTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_DateFromDateTextBox()==null) return null;
+public WebElement verifyPresent_DateFromDateTextBox(WebDriver driver, Properties properties){
+if (getElement_DateFromDateTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_RO7090B.PAGE, "DateFromDateTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DateFromDateTextBox(driver, properties)==null) return null;
 }
 DateFromDateTextBox.isDisplayed();
 return DateFromDateTextBox;
 }
 
-public WebElement verifyEnabled_DateFromDateTextBox() throws Exception {
+public WebElement verifyEnabled_DateFromDateTextBox(Properties properties) throws Exception {
 try{
 DateFromDateTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!DateFromDateTextBox.isEnabled()) {
 throw new Exception("DateFromDateTextBox is not Enabled");
 }
@@ -712,36 +712,36 @@ return null;
 }
 }
 
-public WebElement getElement_DateFromDateTextBox(){
+public WebElement getElement_DateFromDateTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "DateFromDateTextBox");
+return waitForObject(driver, properties, IMM_RO7090B.PAGE, "DateFromDateTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_DateFromDateTextBox(WebDriver driver){
+public void hoverover_DateFromDateTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(DateFromDateTextBox).perform();
 DateFromDateTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_GenerateReportButton(){
+public void click_GenerateReportButton(Properties properties){
 GenerateReportButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_GenerateReportButton_Actions(WebDriver driver){
+public void click_GenerateReportButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(GenerateReportButton).click(GenerateReportButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_GenerateReportButton_JavascriptExecutor(WebDriver driver){
+public void click_GenerateReportButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", GenerateReportButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_GenerateReportButton(String attributeName, String expectedValue){
@@ -752,21 +752,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_GenerateReportButton(){
-if (getElement_GenerateReportButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "GenerateReportButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_GenerateReportButton()==null) return null;
+public WebElement verifyPresent_GenerateReportButton(WebDriver driver, Properties properties){
+if (getElement_GenerateReportButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_RO7090B.PAGE, "GenerateReportButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_GenerateReportButton(driver, properties)==null) return null;
 }
 GenerateReportButton.isDisplayed();
 return GenerateReportButton;
 }
 
-public WebElement verifyEnabled_GenerateReportButton() throws Exception {
+public WebElement verifyEnabled_GenerateReportButton(Properties properties) throws Exception {
 try{
 GenerateReportButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!GenerateReportButton.isEnabled()) {
 throw new Exception("GenerateReportButton is not Enabled");
 }
@@ -776,72 +776,72 @@ return null;
 }
 }
 
-public WebElement getElement_GenerateReportButton(){
+public WebElement getElement_GenerateReportButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "GenerateReportButton");
+return waitForObject(driver, properties, IMM_RO7090B.PAGE, "GenerateReportButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
-public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
 action = "IMM_RO7090B [StandardReportsLabel]";
-if (verifyPresent_StandardReportsLabel() == null) {
+if (verifyPresent_StandardReportsLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_RO7090B [ShowImmReportButton]";
-if (verifyPresent_ShowImmReportButton() == null) {
+if (verifyPresent_ShowImmReportButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_RO7090B [RO7090BLink]";
-if (verifyPresent_RO7090BLink() == null) {
+if (verifyPresent_RO7090BLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_RO7090B [ReportOutputRadioButton]";
-if (verifyPresent_ReportOutputRadioButton() == null) {
+if (verifyPresent_ReportOutputRadioButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_RO7090B [DateFromTextBox]";
-if (verifyPresent_DateFromTextBox() == null) {
+if (verifyPresent_DateFromTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_RO7090B [DateToTextBox]";
-if (verifyPresent_DateToTextBox() == null) {
+if (verifyPresent_DateToTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_RO7090B [DateFromYearTextBox]";
-if (verifyPresent_DateFromYearTextBox() == null) {
+if (verifyPresent_DateFromYearTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_RO7090B [DateFromMonthTextBox]";
-if (verifyPresent_DateFromMonthTextBox() == null) {
+if (verifyPresent_DateFromMonthTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_RO7090B [DateFromDateTextBox]";
-if (verifyPresent_DateFromDateTextBox() == null) {
+if (verifyPresent_DateFromDateTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_RO7090B [GenerateReportButton]";
-if (verifyPresent_GenerateReportButton() == null) {
+if (verifyPresent_GenerateReportButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

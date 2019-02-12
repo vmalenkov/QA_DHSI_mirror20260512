@@ -21,6 +21,7 @@ import testCases.BaseTestCase;
 //import pageObjects.EnterPINPage;
 //import pageObjects.UserPolicyPage;
 import utility.ExcelUtils;
+import utility.Properties;
 import utility.ScreenShot;
 import utility.Util;
 
@@ -29,6 +30,7 @@ public class PHIX extends BaseTestCase{
 	
 	public PHIX(){
 		immMap = new ImmMap();
+		ExcelUtils ExcelUtils = new ExcelUtils();
 		String currentSheetName = ExcelUtils.getCurrentSheetName();
 		try {
 			
@@ -55,7 +57,7 @@ public class PHIX extends BaseTestCase{
 		}
 		
 	}
-	public String DashboardTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String DashboardTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = "PHIX.DashboardTest"; 
 		try {
  		   //Thread.sleep(60000);
@@ -63,32 +65,32 @@ public class PHIX extends BaseTestCase{
  		   result = "Pass";
  		    
  		   //action = "PHIX Dashboard [Page Loaded]";
- 		   appModules.PHIX.PHIXDashboardAction.verifyPageLoaded(driver, test);	   
+ 		   appModules.PHIX.PHIXDashboardAction.verifyPageLoaded(driver, properties, test);	   
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}	
 	
-	public String FilterClientGridTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String FilterClientGridTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "PHIX.FilterClientGridTest";
 		try {
 			result = "Pass";
 
-			Util.mapClientComplete(dataRowNumber);
+			Util.mapClientComplete(dataRowNumber, properties, ExcelUtils);
 			if(Client.ICONReferenceNumber == null || Client.ICONReferenceNumber.equalsIgnoreCase("NA")){
 				throw new Exception ("Client.ICONReferenceNumber is not provided");
 			}
-			appModules.PHIX.PHIXDashboardAction.filterClientsGrid(driver, test, Client.ICONReferenceNumber);
+			appModules.PHIX.PHIXDashboardAction.filterClientsGrid(driver, properties, test, Client.ICONReferenceNumber);
 			
-			if (!appModules.PHIX.ClientInfoPageAction.verifyClientInfoPageLoaded(driver, test)){
+			if (!appModules.PHIX.ClientInfoPageAction.verifyClientInfoPageLoaded(driver, properties, test)){
 				throw new Exception(action + " - Error: ClientInfo Page not loaded");
 			}
 
@@ -96,80 +98,80 @@ public class PHIX extends BaseTestCase{
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 
 	}
 	
-	public String NavigateFileUploadTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String NavigateFileUploadTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = "PHIX.NavigateFileUploadTest"; 
 		try {
  		   //Thread.sleep(60000);
  		   Boolean testPass = true;
  		   result = "Pass";
  		    
- 		   appModules.PHIX.PHIXDashboardAction.navigateFileUpload(driver, test);	   
+ 		   appModules.PHIX.PHIXDashboardAction.navigateFileUpload(driver, properties, test);	   
  		   
  		   if(test.getStatus() != Status.PASS){
  			   result = "Fail";
  		   }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String BrowseFileTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String BrowseFileTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = "PHIX.BrowseFileTest"; 
 		try {
  		   //Thread.sleep(60000);
  		   Boolean testPass = true;
  		   result = "Pass";
  		    
- 		   appModules.PHIX.PHIXFileUploadAction.browseFile( driver, test
+ 		   appModules.PHIX.PHIXFileUploadAction.browseFile( driver, properties, test
  				   											,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber)-1, 8));
 		  
  		   if(test.getStatus() != Status.PASS){
  			   result = "Fail";
  		   }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	
 	}
 	
-	public String ValidateSelectedFileTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String ValidateSelectedFileTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = "PHIX.ValidateSelectedFileTest"; 
 		try {
  		   //Thread.sleep(60000);
  		   Boolean testPass = true;
  		   result = "Pass";
  		    
- 		   appModules.PHIX.PHIXFileUploadAction.validateFileSelected(driver, test
+ 		   appModules.PHIX.PHIXFileUploadAction.validateFileSelected(driver, properties, test
  				   											,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber)-1, 8));
 		  
  		   if(test.getStatus() != Status.PASS){
  			   result = "Fail";
  		   }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 	
 	}	
 	
-	public String UploadFileTest(WebDriver driver,String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String UploadFileTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = "PHIX.UploadFileTest"; 
 		try {
  		   result = "Pass";
  		    
- 		   appModules.PHIX.PHIXFileUploadAction.uploadFile(driver, test
+ 		   appModules.PHIX.PHIXFileUploadAction.uploadFile(driver, properties, test
  				   											,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber)-1, 5)
  				   											,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber)-1, 9));
 		  
@@ -177,13 +179,13 @@ public class PHIX extends BaseTestCase{
  			   result = "Fail";
  		   }
 		}catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 	
 	}	
 	
-	public String VerifyClientInformationTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String VerifyClientInformationTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "PHIX.VerifyClientInformationTest";
 		try {
@@ -191,19 +193,19 @@ public class PHIX extends BaseTestCase{
 			Boolean testPass = true;
 			result = "Pass";
 
-			Util.mapClientComplete(dataRowNumber);
+			Util.mapClientComplete(dataRowNumber, properties, ExcelUtils);
 			
-			appModules.PHIX.ClientInfoPageAction.verifyClientInfo(driver, test);
+			appModules.PHIX.ClientInfoPageAction.verifyClientInfo(driver, properties, test);
 			
-			appModules.PHIX.ClientInfoPageAction.verifyImmInfo(driver, test, immMap);
+			appModules.PHIX.ClientInfoPageAction.verifyImmInfo(driver, properties, test, immMap);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 	}
 }

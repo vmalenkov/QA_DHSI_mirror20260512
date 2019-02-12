@@ -70,9 +70,9 @@ return defaultvalue_ContactUsLink;
 }
 
 
-public void click_LogoWebElement(){
+public void click_LogoWebElement(Properties properties){
 LogoWebElement.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_LogoWebElement(){
@@ -99,21 +99,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_LogoWebElement(){
-if (getElement_LogoWebElement() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "LogoWebElement");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_LogoWebElement()==null) return null;
+public WebElement verifyPresent_LogoWebElement(WebDriver driver, Properties properties){
+if (getElement_LogoWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_HelpWindow.PAGE, "LogoWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LogoWebElement(driver, properties)==null) return null;
 }
 LogoWebElement.isDisplayed();
 return LogoWebElement;
 }
 
-public WebElement verifyEnabled_LogoWebElement() throws Exception {
+public WebElement verifyEnabled_LogoWebElement(Properties properties) throws Exception {
 try{
 LogoWebElement.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!LogoWebElement.isEnabled()) {
 throw new Exception("LogoWebElement is not Enabled");
 }
@@ -123,29 +123,29 @@ return null;
 }
 }
 
-public WebElement getElement_LogoWebElement(){
+public WebElement getElement_LogoWebElement(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "LogoWebElement");
+return waitForObject(driver, properties, IMM_HelpWindow.PAGE, "LogoWebElement");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_IMMOnlineHelpLink(){
+public void click_IMMOnlineHelpLink(Properties properties){
 IMMOnlineHelpLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_IMMOnlineHelpLink_Actions(WebDriver driver){
+public void click_IMMOnlineHelpLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(IMMOnlineHelpLink).click(IMMOnlineHelpLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_IMMOnlineHelpLink_JavascriptExecutor(WebDriver driver){
+public void click_IMMOnlineHelpLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", IMMOnlineHelpLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_IMMOnlineHelpLink(){
@@ -172,21 +172,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_IMMOnlineHelpLink(){
-if (getElement_IMMOnlineHelpLink() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "IMMOnlineHelpLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_IMMOnlineHelpLink()==null) return null;
+public WebElement verifyPresent_IMMOnlineHelpLink(WebDriver driver, Properties properties){
+if (getElement_IMMOnlineHelpLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_HelpWindow.PAGE, "IMMOnlineHelpLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_IMMOnlineHelpLink(driver, properties)==null) return null;
 }
 IMMOnlineHelpLink.isDisplayed();
 return IMMOnlineHelpLink;
 }
 
-public WebElement verifyEnabled_IMMOnlineHelpLink() throws Exception {
+public WebElement verifyEnabled_IMMOnlineHelpLink(Properties properties) throws Exception {
 try{
 IMMOnlineHelpLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!IMMOnlineHelpLink.isEnabled()) {
 throw new Exception("IMMOnlineHelpLink is not Enabled");
 }
@@ -196,36 +196,36 @@ return null;
 }
 }
 
-public WebElement getElement_IMMOnlineHelpLink(){
+public WebElement getElement_IMMOnlineHelpLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "IMMOnlineHelpLink");
+return waitForObject(driver, properties, IMM_HelpWindow.PAGE, "IMMOnlineHelpLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_IMMOnlineHelpLink(WebDriver driver){
+public void hoverover_IMMOnlineHelpLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(IMMOnlineHelpLink).perform();
 IMMOnlineHelpLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_IMMKnowledgeBaseLink(){
+public void click_IMMKnowledgeBaseLink(Properties properties){
 IMMKnowledgeBaseLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_IMMKnowledgeBaseLink_Actions(WebDriver driver){
+public void click_IMMKnowledgeBaseLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(IMMKnowledgeBaseLink).click(IMMKnowledgeBaseLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_IMMKnowledgeBaseLink_JavascriptExecutor(WebDriver driver){
+public void click_IMMKnowledgeBaseLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", IMMKnowledgeBaseLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_IMMKnowledgeBaseLink(){
@@ -252,21 +252,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_IMMKnowledgeBaseLink(){
-if (getElement_IMMKnowledgeBaseLink() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "IMMKnowledgeBaseLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_IMMKnowledgeBaseLink()==null) return null;
+public WebElement verifyPresent_IMMKnowledgeBaseLink(WebDriver driver, Properties properties){
+if (getElement_IMMKnowledgeBaseLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_HelpWindow.PAGE, "IMMKnowledgeBaseLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_IMMKnowledgeBaseLink(driver, properties)==null) return null;
 }
 IMMKnowledgeBaseLink.isDisplayed();
 return IMMKnowledgeBaseLink;
 }
 
-public WebElement verifyEnabled_IMMKnowledgeBaseLink() throws Exception {
+public WebElement verifyEnabled_IMMKnowledgeBaseLink(Properties properties) throws Exception {
 try{
 IMMKnowledgeBaseLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!IMMKnowledgeBaseLink.isEnabled()) {
 throw new Exception("IMMKnowledgeBaseLink is not Enabled");
 }
@@ -276,36 +276,36 @@ return null;
 }
 }
 
-public WebElement getElement_IMMKnowledgeBaseLink(){
+public WebElement getElement_IMMKnowledgeBaseLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "IMMKnowledgeBaseLink");
+return waitForObject(driver, properties, IMM_HelpWindow.PAGE, "IMMKnowledgeBaseLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_IMMKnowledgeBaseLink(WebDriver driver){
+public void hoverover_IMMKnowledgeBaseLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(IMMKnowledgeBaseLink).perform();
 IMMKnowledgeBaseLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_INVOnlineHelpLink(){
+public void click_INVOnlineHelpLink(Properties properties){
 INVOnlineHelpLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_INVOnlineHelpLink_Actions(WebDriver driver){
+public void click_INVOnlineHelpLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(INVOnlineHelpLink).click(INVOnlineHelpLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_INVOnlineHelpLink_JavascriptExecutor(WebDriver driver){
+public void click_INVOnlineHelpLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", INVOnlineHelpLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_INVOnlineHelpLink(){
@@ -332,21 +332,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_INVOnlineHelpLink(){
-if (getElement_INVOnlineHelpLink() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "INVOnlineHelpLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_INVOnlineHelpLink()==null) return null;
+public WebElement verifyPresent_INVOnlineHelpLink(WebDriver driver, Properties properties){
+if (getElement_INVOnlineHelpLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_HelpWindow.PAGE, "INVOnlineHelpLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_INVOnlineHelpLink(driver, properties)==null) return null;
 }
 INVOnlineHelpLink.isDisplayed();
 return INVOnlineHelpLink;
 }
 
-public WebElement verifyEnabled_INVOnlineHelpLink() throws Exception {
+public WebElement verifyEnabled_INVOnlineHelpLink(Properties properties) throws Exception {
 try{
 INVOnlineHelpLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!INVOnlineHelpLink.isEnabled()) {
 throw new Exception("INVOnlineHelpLink is not Enabled");
 }
@@ -356,36 +356,36 @@ return null;
 }
 }
 
-public WebElement getElement_INVOnlineHelpLink(){
+public WebElement getElement_INVOnlineHelpLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "INVOnlineHelpLink");
+return waitForObject(driver, properties, IMM_HelpWindow.PAGE, "INVOnlineHelpLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_INVOnlineHelpLink(WebDriver driver){
+public void hoverover_INVOnlineHelpLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(INVOnlineHelpLink).perform();
 INVOnlineHelpLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_INVKnowledgeBaseLink(){
+public void click_INVKnowledgeBaseLink(Properties properties){
 INVKnowledgeBaseLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_INVKnowledgeBaseLink_Actions(WebDriver driver){
+public void click_INVKnowledgeBaseLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(INVKnowledgeBaseLink).click(INVKnowledgeBaseLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_INVKnowledgeBaseLink_JavascriptExecutor(WebDriver driver){
+public void click_INVKnowledgeBaseLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", INVKnowledgeBaseLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_INVKnowledgeBaseLink(){
@@ -412,21 +412,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_INVKnowledgeBaseLink(){
-if (getElement_INVKnowledgeBaseLink() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "INVKnowledgeBaseLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_INVKnowledgeBaseLink()==null) return null;
+public WebElement verifyPresent_INVKnowledgeBaseLink(WebDriver driver, Properties properties){
+if (getElement_INVKnowledgeBaseLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_HelpWindow.PAGE, "INVKnowledgeBaseLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_INVKnowledgeBaseLink(driver, properties)==null) return null;
 }
 INVKnowledgeBaseLink.isDisplayed();
 return INVKnowledgeBaseLink;
 }
 
-public WebElement verifyEnabled_INVKnowledgeBaseLink() throws Exception {
+public WebElement verifyEnabled_INVKnowledgeBaseLink(Properties properties) throws Exception {
 try{
 INVKnowledgeBaseLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!INVKnowledgeBaseLink.isEnabled()) {
 throw new Exception("INVKnowledgeBaseLink is not Enabled");
 }
@@ -436,36 +436,36 @@ return null;
 }
 }
 
-public WebElement getElement_INVKnowledgeBaseLink(){
+public WebElement getElement_INVKnowledgeBaseLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "INVKnowledgeBaseLink");
+return waitForObject(driver, properties, IMM_HelpWindow.PAGE, "INVKnowledgeBaseLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_INVKnowledgeBaseLink(WebDriver driver){
+public void hoverover_INVKnowledgeBaseLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(INVKnowledgeBaseLink).perform();
 INVKnowledgeBaseLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_INVOGPMSSOnlineHelpLink(){
+public void click_INVOGPMSSOnlineHelpLink(Properties properties){
 INVOGPMSSOnlineHelpLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_INVOGPMSSOnlineHelpLink_Actions(WebDriver driver){
+public void click_INVOGPMSSOnlineHelpLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(INVOGPMSSOnlineHelpLink).click(INVOGPMSSOnlineHelpLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_INVOGPMSSOnlineHelpLink_JavascriptExecutor(WebDriver driver){
+public void click_INVOGPMSSOnlineHelpLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", INVOGPMSSOnlineHelpLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_INVOGPMSSOnlineHelpLink(){
@@ -492,21 +492,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_INVOGPMSSOnlineHelpLink(){
-if (getElement_INVOGPMSSOnlineHelpLink() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "INVOGPMSSOnlineHelpLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_INVOGPMSSOnlineHelpLink()==null) return null;
+public WebElement verifyPresent_INVOGPMSSOnlineHelpLink(WebDriver driver, Properties properties){
+if (getElement_INVOGPMSSOnlineHelpLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_HelpWindow.PAGE, "INVOGPMSSOnlineHelpLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_INVOGPMSSOnlineHelpLink(driver, properties)==null) return null;
 }
 INVOGPMSSOnlineHelpLink.isDisplayed();
 return INVOGPMSSOnlineHelpLink;
 }
 
-public WebElement verifyEnabled_INVOGPMSSOnlineHelpLink() throws Exception {
+public WebElement verifyEnabled_INVOGPMSSOnlineHelpLink(Properties properties) throws Exception {
 try{
 INVOGPMSSOnlineHelpLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!INVOGPMSSOnlineHelpLink.isEnabled()) {
 throw new Exception("INVOGPMSSOnlineHelpLink is not Enabled");
 }
@@ -516,36 +516,36 @@ return null;
 }
 }
 
-public WebElement getElement_INVOGPMSSOnlineHelpLink(){
+public WebElement getElement_INVOGPMSSOnlineHelpLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "INVOGPMSSOnlineHelpLink");
+return waitForObject(driver, properties, IMM_HelpWindow.PAGE, "INVOGPMSSOnlineHelpLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_INVOGPMSSOnlineHelpLink(WebDriver driver){
+public void hoverover_INVOGPMSSOnlineHelpLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(INVOGPMSSOnlineHelpLink).perform();
 INVOGPMSSOnlineHelpLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ContactUsLink(){
+public void click_ContactUsLink(Properties properties){
 ContactUsLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ContactUsLink_Actions(WebDriver driver){
+public void click_ContactUsLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ContactUsLink).click(ContactUsLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ContactUsLink_JavascriptExecutor(WebDriver driver){
+public void click_ContactUsLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ContactUsLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ContactUsLink(){
@@ -572,21 +572,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ContactUsLink(){
-if (getElement_ContactUsLink() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ContactUsLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ContactUsLink()==null) return null;
+public WebElement verifyPresent_ContactUsLink(WebDriver driver, Properties properties){
+if (getElement_ContactUsLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_HelpWindow.PAGE, "ContactUsLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ContactUsLink(driver, properties)==null) return null;
 }
 ContactUsLink.isDisplayed();
 return ContactUsLink;
 }
 
-public WebElement verifyEnabled_ContactUsLink() throws Exception {
+public WebElement verifyEnabled_ContactUsLink(Properties properties) throws Exception {
 try{
 ContactUsLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ContactUsLink.isEnabled()) {
 throw new Exception("ContactUsLink is not Enabled");
 }
@@ -596,61 +596,61 @@ return null;
 }
 }
 
-public WebElement getElement_ContactUsLink(){
+public WebElement getElement_ContactUsLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ContactUsLink");
+return waitForObject(driver, properties, IMM_HelpWindow.PAGE, "ContactUsLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ContactUsLink(WebDriver driver){
+public void hoverover_ContactUsLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ContactUsLink).perform();
 ContactUsLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
-public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
 action = "IMM_HelpWindow [LogoWebElement]";
-if (verifyPresent_LogoWebElement() == null) {
+if (verifyPresent_LogoWebElement(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_HelpWindow [IMMOnlineHelpLink]";
-if (verifyPresent_IMMOnlineHelpLink() == null) {
+if (verifyPresent_IMMOnlineHelpLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_HelpWindow [IMMKnowledgeBaseLink]";
-if (verifyPresent_IMMKnowledgeBaseLink() == null) {
+if (verifyPresent_IMMKnowledgeBaseLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_HelpWindow [INVOnlineHelpLink]";
-if (verifyPresent_INVOnlineHelpLink() == null) {
+if (verifyPresent_INVOnlineHelpLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_HelpWindow [INVKnowledgeBaseLink]";
-if (verifyPresent_INVKnowledgeBaseLink() == null) {
+if (verifyPresent_INVKnowledgeBaseLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_HelpWindow [INVOGPMSSOnlineHelpLink]";
-if (verifyPresent_INVOGPMSSOnlineHelpLink() == null) {
+if (verifyPresent_INVOGPMSSOnlineHelpLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_HelpWindow [ContactUsLink]";
-if (verifyPresent_ContactUsLink() == null) {
+if (verifyPresent_ContactUsLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

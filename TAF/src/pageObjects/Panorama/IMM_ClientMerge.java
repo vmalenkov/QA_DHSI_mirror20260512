@@ -150,21 +150,21 @@ return defaultvalue_ResolvedClientLabel;
 @SearchWith (inPage = IMM_ClientMerge.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ResolvedClientNameLabel")
 private WebElement ResolvedClientNameLabel;
 
-public void click_ClientMergeLabel(){
+public void click_ClientMergeLabel(Properties properties){
 ClientMergeLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientMergeLabel_Actions(WebDriver driver){
+public void click_ClientMergeLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientMergeLabel).click(ClientMergeLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientMergeLabel_JavascriptExecutor(WebDriver driver){
+public void click_ClientMergeLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ClientMergeLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ClientMergeLabel(){
@@ -191,21 +191,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ClientMergeLabel(){
-if (getElement_ClientMergeLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ClientMergeLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ClientMergeLabel()==null) return null;
+public WebElement verifyPresent_ClientMergeLabel(WebDriver driver, Properties properties){
+if (getElement_ClientMergeLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "ClientMergeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientMergeLabel(driver, properties)==null) return null;
 }
 ClientMergeLabel.isDisplayed();
 return ClientMergeLabel;
 }
 
-public WebElement verifyEnabled_ClientMergeLabel() throws Exception {
+public WebElement verifyEnabled_ClientMergeLabel(Properties properties) throws Exception {
 try{
 ClientMergeLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ClientMergeLabel.isEnabled()) {
 throw new Exception("ClientMergeLabel is not Enabled");
 }
@@ -215,36 +215,36 @@ return null;
 }
 }
 
-public WebElement getElement_ClientMergeLabel(){
+public WebElement getElement_ClientMergeLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ClientMergeLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "ClientMergeLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ClientMergeLabel(WebDriver driver){
+public void hoverover_ClientMergeLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClientMergeLabel).perform();
 ClientMergeLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PotentialMatchLabel(){
+public void click_PotentialMatchLabel(Properties properties){
 PotentialMatchLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PotentialMatchLabel_Actions(WebDriver driver){
+public void click_PotentialMatchLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PotentialMatchLabel).click(PotentialMatchLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PotentialMatchLabel_JavascriptExecutor(WebDriver driver){
+public void click_PotentialMatchLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PotentialMatchLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PotentialMatchLabel(){
@@ -271,21 +271,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PotentialMatchLabel(){
-if (getElement_PotentialMatchLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PotentialMatchLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PotentialMatchLabel()==null) return null;
+public WebElement verifyPresent_PotentialMatchLabel(WebDriver driver, Properties properties){
+if (getElement_PotentialMatchLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "PotentialMatchLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PotentialMatchLabel(driver, properties)==null) return null;
 }
 PotentialMatchLabel.isDisplayed();
 return PotentialMatchLabel;
 }
 
-public WebElement verifyEnabled_PotentialMatchLabel() throws Exception {
+public WebElement verifyEnabled_PotentialMatchLabel(Properties properties) throws Exception {
 try{
 PotentialMatchLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PotentialMatchLabel.isEnabled()) {
 throw new Exception("PotentialMatchLabel is not Enabled");
 }
@@ -295,19 +295,19 @@ return null;
 }
 }
 
-public WebElement getElement_PotentialMatchLabel(){
+public WebElement getElement_PotentialMatchLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PotentialMatchLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "PotentialMatchLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PotentialMatchLabel(WebDriver driver){
+public void hoverover_PotentialMatchLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PotentialMatchLabel).perform();
 PotentialMatchLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SelectMatchRadioButton(String attributeName, String expectedValue){
@@ -318,21 +318,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SelectMatchRadioButton(){
-if (getElement_SelectMatchRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SelectMatchRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SelectMatchRadioButton()==null) return null;
+public WebElement verifyPresent_SelectMatchRadioButton(WebDriver driver, Properties properties){
+if (getElement_SelectMatchRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "SelectMatchRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SelectMatchRadioButton(driver, properties)==null) return null;
 }
 SelectMatchRadioButton.isDisplayed();
 return SelectMatchRadioButton;
 }
 
-public WebElement verifyEnabled_SelectMatchRadioButton() throws Exception {
+public WebElement verifyEnabled_SelectMatchRadioButton(Properties properties) throws Exception {
 try{
 SelectMatchRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SelectMatchRadioButton.isEnabled()) {
 throw new Exception("SelectMatchRadioButton is not Enabled");
 }
@@ -342,18 +342,18 @@ return null;
 }
 }
 
-public WebElement getElement_SelectMatchRadioButton(){
+public WebElement getElement_SelectMatchRadioButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SelectMatchRadioButton");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "SelectMatchRadioButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_SelectMatchRadioButton(){
+public void select_SelectMatchRadioButton(Properties properties){
 if(!SelectMatchRadioButton.isSelected()){
 SelectMatchRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 }
 
@@ -361,21 +361,21 @@ public boolean isChecked_SelectMatchRadioButton(){
 return SelectMatchRadioButton.isSelected();
 }
 
-public void click_CompareDemoButton(){
+public void click_CompareDemoButton(Properties properties){
 CompareDemoButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CompareDemoButton_Actions(WebDriver driver){
+public void click_CompareDemoButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CompareDemoButton).click(CompareDemoButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CompareDemoButton_JavascriptExecutor(WebDriver driver){
+public void click_CompareDemoButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", CompareDemoButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_CompareDemoButton(String attributeName, String expectedValue){
@@ -386,21 +386,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CompareDemoButton(){
-if (getElement_CompareDemoButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "CompareDemoButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_CompareDemoButton()==null) return null;
+public WebElement verifyPresent_CompareDemoButton(WebDriver driver, Properties properties){
+if (getElement_CompareDemoButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "CompareDemoButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CompareDemoButton(driver, properties)==null) return null;
 }
 CompareDemoButton.isDisplayed();
 return CompareDemoButton;
 }
 
-public WebElement verifyEnabled_CompareDemoButton() throws Exception {
+public WebElement verifyEnabled_CompareDemoButton(Properties properties) throws Exception {
 try{
 CompareDemoButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!CompareDemoButton.isEnabled()) {
 throw new Exception("CompareDemoButton is not Enabled");
 }
@@ -410,29 +410,29 @@ return null;
 }
 }
 
-public WebElement getElement_CompareDemoButton(){
+public WebElement getElement_CompareDemoButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "CompareDemoButton");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "CompareDemoButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_CompareDemoLabel(){
+public void click_CompareDemoLabel(Properties properties){
 CompareDemoLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CompareDemoLabel_Actions(WebDriver driver){
+public void click_CompareDemoLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CompareDemoLabel).click(CompareDemoLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CompareDemoLabel_JavascriptExecutor(WebDriver driver){
+public void click_CompareDemoLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", CompareDemoLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_CompareDemoLabel(){
@@ -459,21 +459,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CompareDemoLabel(){
-if (getElement_CompareDemoLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "CompareDemoLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_CompareDemoLabel()==null) return null;
+public WebElement verifyPresent_CompareDemoLabel(WebDriver driver, Properties properties){
+if (getElement_CompareDemoLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "CompareDemoLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CompareDemoLabel(driver, properties)==null) return null;
 }
 CompareDemoLabel.isDisplayed();
 return CompareDemoLabel;
 }
 
-public WebElement verifyEnabled_CompareDemoLabel() throws Exception {
+public WebElement verifyEnabled_CompareDemoLabel(Properties properties) throws Exception {
 try{
 CompareDemoLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!CompareDemoLabel.isEnabled()) {
 throw new Exception("CompareDemoLabel is not Enabled");
 }
@@ -483,36 +483,36 @@ return null;
 }
 }
 
-public WebElement getElement_CompareDemoLabel(){
+public WebElement getElement_CompareDemoLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "CompareDemoLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "CompareDemoLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_CompareDemoLabel(WebDriver driver){
+public void hoverover_CompareDemoLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CompareDemoLabel).perform();
 CompareDemoLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DestClientIDLabel(){
+public void click_DestClientIDLabel(Properties properties){
 DestClientIDLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DestClientIDLabel_Actions(WebDriver driver){
+public void click_DestClientIDLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(DestClientIDLabel).click(DestClientIDLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DestClientIDLabel_JavascriptExecutor(WebDriver driver){
+public void click_DestClientIDLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", DestClientIDLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_DestClientIDLabel(){
@@ -539,21 +539,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DestClientIDLabel(){
-if (getElement_DestClientIDLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "DestClientIDLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_DestClientIDLabel()==null) return null;
+public WebElement verifyPresent_DestClientIDLabel(WebDriver driver, Properties properties){
+if (getElement_DestClientIDLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "DestClientIDLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DestClientIDLabel(driver, properties)==null) return null;
 }
 DestClientIDLabel.isDisplayed();
 return DestClientIDLabel;
 }
 
-public WebElement verifyEnabled_DestClientIDLabel() throws Exception {
+public WebElement verifyEnabled_DestClientIDLabel(Properties properties) throws Exception {
 try{
 DestClientIDLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!DestClientIDLabel.isEnabled()) {
 throw new Exception("DestClientIDLabel is not Enabled");
 }
@@ -563,36 +563,36 @@ return null;
 }
 }
 
-public WebElement getElement_DestClientIDLabel(){
+public WebElement getElement_DestClientIDLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "DestClientIDLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "DestClientIDLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_DestClientIDLabel(WebDriver driver){
+public void hoverover_DestClientIDLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(DestClientIDLabel).perform();
 DestClientIDLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_MergeClientIDLabel(){
+public void click_MergeClientIDLabel(Properties properties){
 MergeClientIDLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_MergeClientIDLabel_Actions(WebDriver driver){
+public void click_MergeClientIDLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(MergeClientIDLabel).click(MergeClientIDLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_MergeClientIDLabel_JavascriptExecutor(WebDriver driver){
+public void click_MergeClientIDLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", MergeClientIDLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_MergeClientIDLabel(){
@@ -619,21 +619,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_MergeClientIDLabel(){
-if (getElement_MergeClientIDLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "MergeClientIDLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_MergeClientIDLabel()==null) return null;
+public WebElement verifyPresent_MergeClientIDLabel(WebDriver driver, Properties properties){
+if (getElement_MergeClientIDLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "MergeClientIDLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_MergeClientIDLabel(driver, properties)==null) return null;
 }
 MergeClientIDLabel.isDisplayed();
 return MergeClientIDLabel;
 }
 
-public WebElement verifyEnabled_MergeClientIDLabel() throws Exception {
+public WebElement verifyEnabled_MergeClientIDLabel(Properties properties) throws Exception {
 try{
 MergeClientIDLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!MergeClientIDLabel.isEnabled()) {
 throw new Exception("MergeClientIDLabel is not Enabled");
 }
@@ -643,19 +643,19 @@ return null;
 }
 }
 
-public WebElement getElement_MergeClientIDLabel(){
+public WebElement getElement_MergeClientIDLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "MergeClientIDLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "MergeClientIDLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_MergeClientIDLabel(WebDriver driver){
+public void hoverover_MergeClientIDLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(MergeClientIDLabel).perform();
 MergeClientIDLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_PreMergeReportDesDropDown(String attributeName, String expectedValue){
@@ -666,21 +666,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PreMergeReportDesDropDown(){
-if (getElement_PreMergeReportDesDropDown() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PreMergeReportDesDropDown");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PreMergeReportDesDropDown()==null) return null;
+public WebElement verifyPresent_PreMergeReportDesDropDown(WebDriver driver, Properties properties){
+if (getElement_PreMergeReportDesDropDown(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "PreMergeReportDesDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PreMergeReportDesDropDown(driver, properties)==null) return null;
 }
 PreMergeReportDesDropDown.isDisplayed();
 return PreMergeReportDesDropDown;
 }
 
-public WebElement verifyEnabled_PreMergeReportDesDropDown() throws Exception {
+public WebElement verifyEnabled_PreMergeReportDesDropDown(Properties properties) throws Exception {
 try{
 PreMergeReportDesDropDown.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PreMergeReportDesDropDown.isEnabled()) {
 throw new Exception("PreMergeReportDesDropDown is not Enabled");
 }
@@ -690,23 +690,23 @@ return null;
 }
 }
 
-public WebElement getElement_PreMergeReportDesDropDown(){
+public WebElement getElement_PreMergeReportDesDropDown(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PreMergeReportDesDropDown");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "PreMergeReportDesDropDown");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_PreMergeReportDesDropDown(String inputdata){
+public void select_PreMergeReportDesDropDown(String inputdata, Properties properties){
 if(inputdata.trim().length()==0)return;
 new Select (PreMergeReportDesDropDown).selectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void deSelect_PreMergeReportDesDropDown(String inputdata){
+public void deSelect_PreMergeReportDesDropDown(String inputdata, Properties properties){
 new Select (PreMergeReportDesDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getSelectedText_PreMergeReportDesDropDown(){
@@ -717,21 +717,21 @@ public String getSelectedID_PreMergeReportDesDropDown(){
 return new Select (PreMergeReportDesDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
-public void click_PreMergeReportDesLabel(){
+public void click_PreMergeReportDesLabel(Properties properties){
 PreMergeReportDesLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PreMergeReportDesLabel_Actions(WebDriver driver){
+public void click_PreMergeReportDesLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PreMergeReportDesLabel).click(PreMergeReportDesLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PreMergeReportDesLabel_JavascriptExecutor(WebDriver driver){
+public void click_PreMergeReportDesLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PreMergeReportDesLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PreMergeReportDesLabel(){
@@ -758,21 +758,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PreMergeReportDesLabel(){
-if (getElement_PreMergeReportDesLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PreMergeReportDesLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PreMergeReportDesLabel()==null) return null;
+public WebElement verifyPresent_PreMergeReportDesLabel(WebDriver driver, Properties properties){
+if (getElement_PreMergeReportDesLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "PreMergeReportDesLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PreMergeReportDesLabel(driver, properties)==null) return null;
 }
 PreMergeReportDesLabel.isDisplayed();
 return PreMergeReportDesLabel;
 }
 
-public WebElement verifyEnabled_PreMergeReportDesLabel() throws Exception {
+public WebElement verifyEnabled_PreMergeReportDesLabel(Properties properties) throws Exception {
 try{
 PreMergeReportDesLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PreMergeReportDesLabel.isEnabled()) {
 throw new Exception("PreMergeReportDesLabel is not Enabled");
 }
@@ -782,36 +782,36 @@ return null;
 }
 }
 
-public WebElement getElement_PreMergeReportDesLabel(){
+public WebElement getElement_PreMergeReportDesLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PreMergeReportDesLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "PreMergeReportDesLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PreMergeReportDesLabel(WebDriver driver){
+public void hoverover_PreMergeReportDesLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PreMergeReportDesLabel).perform();
 PreMergeReportDesLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewPreMergeReportDesButton(){
+public void click_ViewPreMergeReportDesButton(Properties properties){
 ViewPreMergeReportDesButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewPreMergeReportDesButton_Actions(WebDriver driver){
+public void click_ViewPreMergeReportDesButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ViewPreMergeReportDesButton).click(ViewPreMergeReportDesButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewPreMergeReportDesButton_JavascriptExecutor(WebDriver driver){
+public void click_ViewPreMergeReportDesButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ViewPreMergeReportDesButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ViewPreMergeReportDesButton(String attributeName, String expectedValue){
@@ -822,21 +822,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ViewPreMergeReportDesButton(){
-if (getElement_ViewPreMergeReportDesButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ViewPreMergeReportDesButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ViewPreMergeReportDesButton()==null) return null;
+public WebElement verifyPresent_ViewPreMergeReportDesButton(WebDriver driver, Properties properties){
+if (getElement_ViewPreMergeReportDesButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "ViewPreMergeReportDesButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ViewPreMergeReportDesButton(driver, properties)==null) return null;
 }
 ViewPreMergeReportDesButton.isDisplayed();
 return ViewPreMergeReportDesButton;
 }
 
-public WebElement verifyEnabled_ViewPreMergeReportDesButton() throws Exception {
+public WebElement verifyEnabled_ViewPreMergeReportDesButton(Properties properties) throws Exception {
 try{
 ViewPreMergeReportDesButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ViewPreMergeReportDesButton.isEnabled()) {
 throw new Exception("ViewPreMergeReportDesButton is not Enabled");
 }
@@ -846,9 +846,9 @@ return null;
 }
 }
 
-public WebElement getElement_ViewPreMergeReportDesButton(){
+public WebElement getElement_ViewPreMergeReportDesButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ViewPreMergeReportDesButton");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "ViewPreMergeReportDesButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -862,21 +862,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PreMergeReportMergDropDown(){
-if (getElement_PreMergeReportMergDropDown() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PreMergeReportMergDropDown");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PreMergeReportMergDropDown()==null) return null;
+public WebElement verifyPresent_PreMergeReportMergDropDown(WebDriver driver, Properties properties){
+if (getElement_PreMergeReportMergDropDown(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "PreMergeReportMergDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PreMergeReportMergDropDown(driver, properties)==null) return null;
 }
 PreMergeReportMergDropDown.isDisplayed();
 return PreMergeReportMergDropDown;
 }
 
-public WebElement verifyEnabled_PreMergeReportMergDropDown() throws Exception {
+public WebElement verifyEnabled_PreMergeReportMergDropDown(Properties properties) throws Exception {
 try{
 PreMergeReportMergDropDown.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PreMergeReportMergDropDown.isEnabled()) {
 throw new Exception("PreMergeReportMergDropDown is not Enabled");
 }
@@ -886,23 +886,23 @@ return null;
 }
 }
 
-public WebElement getElement_PreMergeReportMergDropDown(){
+public WebElement getElement_PreMergeReportMergDropDown(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PreMergeReportMergDropDown");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "PreMergeReportMergDropDown");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_PreMergeReportMergDropDown(String inputdata){
+public void select_PreMergeReportMergDropDown(String inputdata, Properties properties){
 if(inputdata.trim().length()==0)return;
 new Select (PreMergeReportMergDropDown).selectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void deSelect_PreMergeReportMergDropDown(String inputdata){
+public void deSelect_PreMergeReportMergDropDown(String inputdata, Properties properties){
 new Select (PreMergeReportMergDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getSelectedText_PreMergeReportMergDropDown(){
@@ -913,21 +913,21 @@ public String getSelectedID_PreMergeReportMergDropDown(){
 return new Select (PreMergeReportMergDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
-public void click_PreMergeReportMergLabel(){
+public void click_PreMergeReportMergLabel(Properties properties){
 PreMergeReportMergLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PreMergeReportMergLabel_Actions(WebDriver driver){
+public void click_PreMergeReportMergLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PreMergeReportMergLabel).click(PreMergeReportMergLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PreMergeReportMergLabel_JavascriptExecutor(WebDriver driver){
+public void click_PreMergeReportMergLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PreMergeReportMergLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PreMergeReportMergLabel(){
@@ -954,21 +954,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PreMergeReportMergLabel(){
-if (getElement_PreMergeReportMergLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PreMergeReportMergLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PreMergeReportMergLabel()==null) return null;
+public WebElement verifyPresent_PreMergeReportMergLabel(WebDriver driver, Properties properties){
+if (getElement_PreMergeReportMergLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "PreMergeReportMergLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PreMergeReportMergLabel(driver, properties)==null) return null;
 }
 PreMergeReportMergLabel.isDisplayed();
 return PreMergeReportMergLabel;
 }
 
-public WebElement verifyEnabled_PreMergeReportMergLabel() throws Exception {
+public WebElement verifyEnabled_PreMergeReportMergLabel(Properties properties) throws Exception {
 try{
 PreMergeReportMergLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PreMergeReportMergLabel.isEnabled()) {
 throw new Exception("PreMergeReportMergLabel is not Enabled");
 }
@@ -978,36 +978,36 @@ return null;
 }
 }
 
-public WebElement getElement_PreMergeReportMergLabel(){
+public WebElement getElement_PreMergeReportMergLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PreMergeReportMergLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "PreMergeReportMergLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PreMergeReportMergLabel(WebDriver driver){
+public void hoverover_PreMergeReportMergLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PreMergeReportMergLabel).perform();
 PreMergeReportMergLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewPreMergeReportMergButton(){
+public void click_ViewPreMergeReportMergButton(Properties properties){
 ViewPreMergeReportMergButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewPreMergeReportMergButton_Actions(WebDriver driver){
+public void click_ViewPreMergeReportMergButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ViewPreMergeReportMergButton).click(ViewPreMergeReportMergButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewPreMergeReportMergButton_JavascriptExecutor(WebDriver driver){
+public void click_ViewPreMergeReportMergButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ViewPreMergeReportMergButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ViewPreMergeReportMergButton(String attributeName, String expectedValue){
@@ -1018,21 +1018,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ViewPreMergeReportMergButton(){
-if (getElement_ViewPreMergeReportMergButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ViewPreMergeReportMergButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ViewPreMergeReportMergButton()==null) return null;
+public WebElement verifyPresent_ViewPreMergeReportMergButton(WebDriver driver, Properties properties){
+if (getElement_ViewPreMergeReportMergButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "ViewPreMergeReportMergButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ViewPreMergeReportMergButton(driver, properties)==null) return null;
 }
 ViewPreMergeReportMergButton.isDisplayed();
 return ViewPreMergeReportMergButton;
 }
 
-public WebElement verifyEnabled_ViewPreMergeReportMergButton() throws Exception {
+public WebElement verifyEnabled_ViewPreMergeReportMergButton(Properties properties) throws Exception {
 try{
 ViewPreMergeReportMergButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ViewPreMergeReportMergButton.isEnabled()) {
 throw new Exception("ViewPreMergeReportMergButton is not Enabled");
 }
@@ -1042,9 +1042,9 @@ return null;
 }
 }
 
-public WebElement getElement_ViewPreMergeReportMergButton(){
+public WebElement getElement_ViewPreMergeReportMergButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ViewPreMergeReportMergButton");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "ViewPreMergeReportMergButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -1058,14 +1058,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_CommentTextBox(){
+public  void clear_CommentTextBox(Properties properties){
 CommentTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CommentTextBox(){
+public void click_CommentTextBox(Properties properties){
 CommentTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_CommentTextBox(){
@@ -1092,21 +1092,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CommentTextBox(){
-if (getElement_CommentTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "CommentTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_CommentTextBox()==null) return null;
+public WebElement verifyPresent_CommentTextBox(WebDriver driver, Properties properties){
+if (getElement_CommentTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "CommentTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CommentTextBox(driver, properties)==null) return null;
 }
 CommentTextBox.isDisplayed();
 return CommentTextBox;
 }
 
-public WebElement verifyEnabled_CommentTextBox() throws Exception {
+public WebElement verifyEnabled_CommentTextBox(Properties properties) throws Exception {
 try{
 CommentTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!CommentTextBox.isEnabled()) {
 throw new Exception("CommentTextBox is not Enabled");
 }
@@ -1116,36 +1116,36 @@ return null;
 }
 }
 
-public WebElement getElement_CommentTextBox(){
+public WebElement getElement_CommentTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "CommentTextBox");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "CommentTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_CommentTextBox(WebDriver driver){
+public void hoverover_CommentTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CommentTextBox).perform();
 CommentTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_StartMergeButton(){
+public void click_StartMergeButton(Properties properties){
 StartMergeButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_StartMergeButton_Actions(WebDriver driver){
+public void click_StartMergeButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(StartMergeButton).click(StartMergeButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_StartMergeButton_JavascriptExecutor(WebDriver driver){
+public void click_StartMergeButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", StartMergeButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_StartMergeButton(String attributeName, String expectedValue){
@@ -1156,21 +1156,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_StartMergeButton(){
-if (getElement_StartMergeButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "StartMergeButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_StartMergeButton()==null) return null;
+public WebElement verifyPresent_StartMergeButton(WebDriver driver, Properties properties){
+if (getElement_StartMergeButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "StartMergeButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_StartMergeButton(driver, properties)==null) return null;
 }
 StartMergeButton.isDisplayed();
 return StartMergeButton;
 }
 
-public WebElement verifyEnabled_StartMergeButton() throws Exception {
+public WebElement verifyEnabled_StartMergeButton(Properties properties) throws Exception {
 try{
 StartMergeButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!StartMergeButton.isEnabled()) {
 throw new Exception("StartMergeButton is not Enabled");
 }
@@ -1180,29 +1180,29 @@ return null;
 }
 }
 
-public WebElement getElement_StartMergeButton(){
+public WebElement getElement_StartMergeButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "StartMergeButton");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "StartMergeButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_MergeStartedLabel(){
+public void click_MergeStartedLabel(Properties properties){
 MergeStartedLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_MergeStartedLabel_Actions(WebDriver driver){
+public void click_MergeStartedLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(MergeStartedLabel).click(MergeStartedLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_MergeStartedLabel_JavascriptExecutor(WebDriver driver){
+public void click_MergeStartedLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", MergeStartedLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_MergeStartedLabel(){
@@ -1229,21 +1229,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_MergeStartedLabel(){
-if (getElement_MergeStartedLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "MergeStartedLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_MergeStartedLabel()==null) return null;
+public WebElement verifyPresent_MergeStartedLabel(WebDriver driver, Properties properties){
+if (getElement_MergeStartedLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "MergeStartedLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_MergeStartedLabel(driver, properties)==null) return null;
 }
 MergeStartedLabel.isDisplayed();
 return MergeStartedLabel;
 }
 
-public WebElement verifyEnabled_MergeStartedLabel() throws Exception {
+public WebElement verifyEnabled_MergeStartedLabel(Properties properties) throws Exception {
 try{
 MergeStartedLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!MergeStartedLabel.isEnabled()) {
 throw new Exception("MergeStartedLabel is not Enabled");
 }
@@ -1253,19 +1253,19 @@ return null;
 }
 }
 
-public WebElement getElement_MergeStartedLabel(){
+public WebElement getElement_MergeStartedLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "MergeStartedLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "MergeStartedLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_MergeStartedLabel(WebDriver driver){
+public void hoverover_MergeStartedLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(MergeStartedLabel).perform();
 MergeStartedLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AttachPreMergeReportDesDropDown(String attributeName, String expectedValue){
@@ -1276,21 +1276,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AttachPreMergeReportDesDropDown(){
-if (getElement_AttachPreMergeReportDesDropDown() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AttachPreMergeReportDesDropDown");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AttachPreMergeReportDesDropDown()==null) return null;
+public WebElement verifyPresent_AttachPreMergeReportDesDropDown(WebDriver driver, Properties properties){
+if (getElement_AttachPreMergeReportDesDropDown(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "AttachPreMergeReportDesDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AttachPreMergeReportDesDropDown(driver, properties)==null) return null;
 }
 AttachPreMergeReportDesDropDown.isDisplayed();
 return AttachPreMergeReportDesDropDown;
 }
 
-public WebElement verifyEnabled_AttachPreMergeReportDesDropDown() throws Exception {
+public WebElement verifyEnabled_AttachPreMergeReportDesDropDown(Properties properties) throws Exception {
 try{
 AttachPreMergeReportDesDropDown.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AttachPreMergeReportDesDropDown.isEnabled()) {
 throw new Exception("AttachPreMergeReportDesDropDown is not Enabled");
 }
@@ -1300,23 +1300,23 @@ return null;
 }
 }
 
-public WebElement getElement_AttachPreMergeReportDesDropDown(){
+public WebElement getElement_AttachPreMergeReportDesDropDown(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AttachPreMergeReportDesDropDown");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "AttachPreMergeReportDesDropDown");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_AttachPreMergeReportDesDropDown(String inputdata){
+public void select_AttachPreMergeReportDesDropDown(String inputdata, Properties properties){
 if(inputdata.trim().length()==0)return;
 new Select (AttachPreMergeReportDesDropDown).selectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void deSelect_AttachPreMergeReportDesDropDown(String inputdata){
+public void deSelect_AttachPreMergeReportDesDropDown(String inputdata, Properties properties){
 new Select (AttachPreMergeReportDesDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getSelectedText_AttachPreMergeReportDesDropDown(){
@@ -1327,21 +1327,21 @@ public String getSelectedID_AttachPreMergeReportDesDropDown(){
 return new Select (AttachPreMergeReportDesDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
-public void click_AttachPreMergeReportDesLabel(){
+public void click_AttachPreMergeReportDesLabel(Properties properties){
 AttachPreMergeReportDesLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AttachPreMergeReportDesLabel_Actions(WebDriver driver){
+public void click_AttachPreMergeReportDesLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AttachPreMergeReportDesLabel).click(AttachPreMergeReportDesLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AttachPreMergeReportDesLabel_JavascriptExecutor(WebDriver driver){
+public void click_AttachPreMergeReportDesLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AttachPreMergeReportDesLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_AttachPreMergeReportDesLabel(){
@@ -1368,21 +1368,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AttachPreMergeReportDesLabel(){
-if (getElement_AttachPreMergeReportDesLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AttachPreMergeReportDesLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AttachPreMergeReportDesLabel()==null) return null;
+public WebElement verifyPresent_AttachPreMergeReportDesLabel(WebDriver driver, Properties properties){
+if (getElement_AttachPreMergeReportDesLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "AttachPreMergeReportDesLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AttachPreMergeReportDesLabel(driver, properties)==null) return null;
 }
 AttachPreMergeReportDesLabel.isDisplayed();
 return AttachPreMergeReportDesLabel;
 }
 
-public WebElement verifyEnabled_AttachPreMergeReportDesLabel() throws Exception {
+public WebElement verifyEnabled_AttachPreMergeReportDesLabel(Properties properties) throws Exception {
 try{
 AttachPreMergeReportDesLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AttachPreMergeReportDesLabel.isEnabled()) {
 throw new Exception("AttachPreMergeReportDesLabel is not Enabled");
 }
@@ -1392,36 +1392,36 @@ return null;
 }
 }
 
-public WebElement getElement_AttachPreMergeReportDesLabel(){
+public WebElement getElement_AttachPreMergeReportDesLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AttachPreMergeReportDesLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "AttachPreMergeReportDesLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_AttachPreMergeReportDesLabel(WebDriver driver){
+public void hoverover_AttachPreMergeReportDesLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AttachPreMergeReportDesLabel).perform();
 AttachPreMergeReportDesLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AttachPreMergeReportDesButton(){
+public void click_AttachPreMergeReportDesButton(Properties properties){
 AttachPreMergeReportDesButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AttachPreMergeReportDesButton_Actions(WebDriver driver){
+public void click_AttachPreMergeReportDesButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AttachPreMergeReportDesButton).click(AttachPreMergeReportDesButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AttachPreMergeReportDesButton_JavascriptExecutor(WebDriver driver){
+public void click_AttachPreMergeReportDesButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AttachPreMergeReportDesButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AttachPreMergeReportDesButton(String attributeName, String expectedValue){
@@ -1432,21 +1432,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AttachPreMergeReportDesButton(){
-if (getElement_AttachPreMergeReportDesButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AttachPreMergeReportDesButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AttachPreMergeReportDesButton()==null) return null;
+public WebElement verifyPresent_AttachPreMergeReportDesButton(WebDriver driver, Properties properties){
+if (getElement_AttachPreMergeReportDesButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "AttachPreMergeReportDesButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AttachPreMergeReportDesButton(driver, properties)==null) return null;
 }
 AttachPreMergeReportDesButton.isDisplayed();
 return AttachPreMergeReportDesButton;
 }
 
-public WebElement verifyEnabled_AttachPreMergeReportDesButton() throws Exception {
+public WebElement verifyEnabled_AttachPreMergeReportDesButton(Properties properties) throws Exception {
 try{
 AttachPreMergeReportDesButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AttachPreMergeReportDesButton.isEnabled()) {
 throw new Exception("AttachPreMergeReportDesButton is not Enabled");
 }
@@ -1456,29 +1456,29 @@ return null;
 }
 }
 
-public WebElement getElement_AttachPreMergeReportDesButton(){
+public WebElement getElement_AttachPreMergeReportDesButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AttachPreMergeReportDesButton");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "AttachPreMergeReportDesButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_PreMergeReportAttachedDesLabel(){
+public void click_PreMergeReportAttachedDesLabel(Properties properties){
 PreMergeReportAttachedDesLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PreMergeReportAttachedDesLabel_Actions(WebDriver driver){
+public void click_PreMergeReportAttachedDesLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PreMergeReportAttachedDesLabel).click(PreMergeReportAttachedDesLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PreMergeReportAttachedDesLabel_JavascriptExecutor(WebDriver driver){
+public void click_PreMergeReportAttachedDesLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PreMergeReportAttachedDesLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PreMergeReportAttachedDesLabel(){
@@ -1505,21 +1505,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PreMergeReportAttachedDesLabel(){
-if (getElement_PreMergeReportAttachedDesLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PreMergeReportAttachedDesLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PreMergeReportAttachedDesLabel()==null) return null;
+public WebElement verifyPresent_PreMergeReportAttachedDesLabel(WebDriver driver, Properties properties){
+if (getElement_PreMergeReportAttachedDesLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "PreMergeReportAttachedDesLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PreMergeReportAttachedDesLabel(driver, properties)==null) return null;
 }
 PreMergeReportAttachedDesLabel.isDisplayed();
 return PreMergeReportAttachedDesLabel;
 }
 
-public WebElement verifyEnabled_PreMergeReportAttachedDesLabel() throws Exception {
+public WebElement verifyEnabled_PreMergeReportAttachedDesLabel(Properties properties) throws Exception {
 try{
 PreMergeReportAttachedDesLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PreMergeReportAttachedDesLabel.isEnabled()) {
 throw new Exception("PreMergeReportAttachedDesLabel is not Enabled");
 }
@@ -1529,19 +1529,19 @@ return null;
 }
 }
 
-public WebElement getElement_PreMergeReportAttachedDesLabel(){
+public WebElement getElement_PreMergeReportAttachedDesLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PreMergeReportAttachedDesLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "PreMergeReportAttachedDesLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PreMergeReportAttachedDesLabel(WebDriver driver){
+public void hoverover_PreMergeReportAttachedDesLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PreMergeReportAttachedDesLabel).perform();
 PreMergeReportAttachedDesLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AttachPreMergeReportMergDropDown(String attributeName, String expectedValue){
@@ -1552,21 +1552,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AttachPreMergeReportMergDropDown(){
-if (getElement_AttachPreMergeReportMergDropDown() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AttachPreMergeReportMergDropDown");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AttachPreMergeReportMergDropDown()==null) return null;
+public WebElement verifyPresent_AttachPreMergeReportMergDropDown(WebDriver driver, Properties properties){
+if (getElement_AttachPreMergeReportMergDropDown(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "AttachPreMergeReportMergDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AttachPreMergeReportMergDropDown(driver, properties)==null) return null;
 }
 AttachPreMergeReportMergDropDown.isDisplayed();
 return AttachPreMergeReportMergDropDown;
 }
 
-public WebElement verifyEnabled_AttachPreMergeReportMergDropDown() throws Exception {
+public WebElement verifyEnabled_AttachPreMergeReportMergDropDown(Properties properties) throws Exception {
 try{
 AttachPreMergeReportMergDropDown.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AttachPreMergeReportMergDropDown.isEnabled()) {
 throw new Exception("AttachPreMergeReportMergDropDown is not Enabled");
 }
@@ -1576,23 +1576,23 @@ return null;
 }
 }
 
-public WebElement getElement_AttachPreMergeReportMergDropDown(){
+public WebElement getElement_AttachPreMergeReportMergDropDown(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AttachPreMergeReportMergDropDown");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "AttachPreMergeReportMergDropDown");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_AttachPreMergeReportMergDropDown(String inputdata){
+public void select_AttachPreMergeReportMergDropDown(String inputdata, Properties properties){
 if(inputdata.trim().length()==0)return;
 new Select (AttachPreMergeReportMergDropDown).selectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void deSelect_AttachPreMergeReportMergDropDown(String inputdata){
+public void deSelect_AttachPreMergeReportMergDropDown(String inputdata, Properties properties){
 new Select (AttachPreMergeReportMergDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getSelectedText_AttachPreMergeReportMergDropDown(){
@@ -1603,21 +1603,21 @@ public String getSelectedID_AttachPreMergeReportMergDropDown(){
 return new Select (AttachPreMergeReportMergDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
-public void click_AttachPreMergeReportMergLabel(){
+public void click_AttachPreMergeReportMergLabel(Properties properties){
 AttachPreMergeReportMergLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AttachPreMergeReportMergLabel_Actions(WebDriver driver){
+public void click_AttachPreMergeReportMergLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AttachPreMergeReportMergLabel).click(AttachPreMergeReportMergLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AttachPreMergeReportMergLabel_JavascriptExecutor(WebDriver driver){
+public void click_AttachPreMergeReportMergLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AttachPreMergeReportMergLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_AttachPreMergeReportMergLabel(){
@@ -1644,21 +1644,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AttachPreMergeReportMergLabel(){
-if (getElement_AttachPreMergeReportMergLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AttachPreMergeReportMergLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AttachPreMergeReportMergLabel()==null) return null;
+public WebElement verifyPresent_AttachPreMergeReportMergLabel(WebDriver driver, Properties properties){
+if (getElement_AttachPreMergeReportMergLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "AttachPreMergeReportMergLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AttachPreMergeReportMergLabel(driver, properties)==null) return null;
 }
 AttachPreMergeReportMergLabel.isDisplayed();
 return AttachPreMergeReportMergLabel;
 }
 
-public WebElement verifyEnabled_AttachPreMergeReportMergLabel() throws Exception {
+public WebElement verifyEnabled_AttachPreMergeReportMergLabel(Properties properties) throws Exception {
 try{
 AttachPreMergeReportMergLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AttachPreMergeReportMergLabel.isEnabled()) {
 throw new Exception("AttachPreMergeReportMergLabel is not Enabled");
 }
@@ -1668,36 +1668,36 @@ return null;
 }
 }
 
-public WebElement getElement_AttachPreMergeReportMergLabel(){
+public WebElement getElement_AttachPreMergeReportMergLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AttachPreMergeReportMergLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "AttachPreMergeReportMergLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_AttachPreMergeReportMergLabel(WebDriver driver){
+public void hoverover_AttachPreMergeReportMergLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AttachPreMergeReportMergLabel).perform();
 AttachPreMergeReportMergLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AttachPreMergeReportMergButton(){
+public void click_AttachPreMergeReportMergButton(Properties properties){
 AttachPreMergeReportMergButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AttachPreMergeReportMergButton_Actions(WebDriver driver){
+public void click_AttachPreMergeReportMergButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AttachPreMergeReportMergButton).click(AttachPreMergeReportMergButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AttachPreMergeReportMergButton_JavascriptExecutor(WebDriver driver){
+public void click_AttachPreMergeReportMergButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AttachPreMergeReportMergButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AttachPreMergeReportMergButton(String attributeName, String expectedValue){
@@ -1708,21 +1708,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AttachPreMergeReportMergButton(){
-if (getElement_AttachPreMergeReportMergButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AttachPreMergeReportMergButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AttachPreMergeReportMergButton()==null) return null;
+public WebElement verifyPresent_AttachPreMergeReportMergButton(WebDriver driver, Properties properties){
+if (getElement_AttachPreMergeReportMergButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "AttachPreMergeReportMergButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AttachPreMergeReportMergButton(driver, properties)==null) return null;
 }
 AttachPreMergeReportMergButton.isDisplayed();
 return AttachPreMergeReportMergButton;
 }
 
-public WebElement verifyEnabled_AttachPreMergeReportMergButton() throws Exception {
+public WebElement verifyEnabled_AttachPreMergeReportMergButton(Properties properties) throws Exception {
 try{
 AttachPreMergeReportMergButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AttachPreMergeReportMergButton.isEnabled()) {
 throw new Exception("AttachPreMergeReportMergButton is not Enabled");
 }
@@ -1732,29 +1732,29 @@ return null;
 }
 }
 
-public WebElement getElement_AttachPreMergeReportMergButton(){
+public WebElement getElement_AttachPreMergeReportMergButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AttachPreMergeReportMergButton");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "AttachPreMergeReportMergButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_PreMergeReportAttachedMergLabel(){
+public void click_PreMergeReportAttachedMergLabel(Properties properties){
 PreMergeReportAttachedMergLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PreMergeReportAttachedMergLabel_Actions(WebDriver driver){
+public void click_PreMergeReportAttachedMergLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PreMergeReportAttachedMergLabel).click(PreMergeReportAttachedMergLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PreMergeReportAttachedMergLabel_JavascriptExecutor(WebDriver driver){
+public void click_PreMergeReportAttachedMergLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PreMergeReportAttachedMergLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PreMergeReportAttachedMergLabel(){
@@ -1781,21 +1781,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PreMergeReportAttachedMergLabel(){
-if (getElement_PreMergeReportAttachedMergLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PreMergeReportAttachedMergLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PreMergeReportAttachedMergLabel()==null) return null;
+public WebElement verifyPresent_PreMergeReportAttachedMergLabel(WebDriver driver, Properties properties){
+if (getElement_PreMergeReportAttachedMergLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "PreMergeReportAttachedMergLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PreMergeReportAttachedMergLabel(driver, properties)==null) return null;
 }
 PreMergeReportAttachedMergLabel.isDisplayed();
 return PreMergeReportAttachedMergLabel;
 }
 
-public WebElement verifyEnabled_PreMergeReportAttachedMergLabel() throws Exception {
+public WebElement verifyEnabled_PreMergeReportAttachedMergLabel(Properties properties) throws Exception {
 try{
 PreMergeReportAttachedMergLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PreMergeReportAttachedMergLabel.isEnabled()) {
 throw new Exception("PreMergeReportAttachedMergLabel is not Enabled");
 }
@@ -1805,36 +1805,36 @@ return null;
 }
 }
 
-public WebElement getElement_PreMergeReportAttachedMergLabel(){
+public WebElement getElement_PreMergeReportAttachedMergLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PreMergeReportAttachedMergLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "PreMergeReportAttachedMergLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PreMergeReportAttachedMergLabel(WebDriver driver){
+public void hoverover_PreMergeReportAttachedMergLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PreMergeReportAttachedMergLabel).perform();
 PreMergeReportAttachedMergLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PreviewMergeButton(){
+public void click_PreviewMergeButton(Properties properties){
 PreviewMergeButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PreviewMergeButton_Actions(WebDriver driver){
+public void click_PreviewMergeButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PreviewMergeButton).click(PreviewMergeButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PreviewMergeButton_JavascriptExecutor(WebDriver driver){
+public void click_PreviewMergeButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PreviewMergeButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_PreviewMergeButton(String attributeName, String expectedValue){
@@ -1845,21 +1845,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PreviewMergeButton(){
-if (getElement_PreviewMergeButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PreviewMergeButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PreviewMergeButton()==null) return null;
+public WebElement verifyPresent_PreviewMergeButton(WebDriver driver, Properties properties){
+if (getElement_PreviewMergeButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "PreviewMergeButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PreviewMergeButton(driver, properties)==null) return null;
 }
 PreviewMergeButton.isDisplayed();
 return PreviewMergeButton;
 }
 
-public WebElement verifyEnabled_PreviewMergeButton() throws Exception {
+public WebElement verifyEnabled_PreviewMergeButton(Properties properties) throws Exception {
 try{
 PreviewMergeButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PreviewMergeButton.isEnabled()) {
 throw new Exception("PreviewMergeButton is not Enabled");
 }
@@ -1869,29 +1869,29 @@ return null;
 }
 }
 
-public WebElement getElement_PreviewMergeButton(){
+public WebElement getElement_PreviewMergeButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PreviewMergeButton");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "PreviewMergeButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_PreviewDestinationClientLabel(){
+public void click_PreviewDestinationClientLabel(Properties properties){
 PreviewDestinationClientLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PreviewDestinationClientLabel_Actions(WebDriver driver){
+public void click_PreviewDestinationClientLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PreviewDestinationClientLabel).click(PreviewDestinationClientLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PreviewDestinationClientLabel_JavascriptExecutor(WebDriver driver){
+public void click_PreviewDestinationClientLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PreviewDestinationClientLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PreviewDestinationClientLabel(){
@@ -1918,21 +1918,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PreviewDestinationClientLabel(){
-if (getElement_PreviewDestinationClientLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PreviewDestinationClientLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PreviewDestinationClientLabel()==null) return null;
+public WebElement verifyPresent_PreviewDestinationClientLabel(WebDriver driver, Properties properties){
+if (getElement_PreviewDestinationClientLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "PreviewDestinationClientLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PreviewDestinationClientLabel(driver, properties)==null) return null;
 }
 PreviewDestinationClientLabel.isDisplayed();
 return PreviewDestinationClientLabel;
 }
 
-public WebElement verifyEnabled_PreviewDestinationClientLabel() throws Exception {
+public WebElement verifyEnabled_PreviewDestinationClientLabel(Properties properties) throws Exception {
 try{
 PreviewDestinationClientLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PreviewDestinationClientLabel.isEnabled()) {
 throw new Exception("PreviewDestinationClientLabel is not Enabled");
 }
@@ -1942,36 +1942,36 @@ return null;
 }
 }
 
-public WebElement getElement_PreviewDestinationClientLabel(){
+public WebElement getElement_PreviewDestinationClientLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PreviewDestinationClientLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "PreviewDestinationClientLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PreviewDestinationClientLabel(WebDriver driver){
+public void hoverover_PreviewDestinationClientLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PreviewDestinationClientLabel).perform();
 PreviewDestinationClientLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SubmitMergeButton(){
+public void click_SubmitMergeButton(Properties properties){
 SubmitMergeButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SubmitMergeButton_Actions(WebDriver driver){
+public void click_SubmitMergeButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SubmitMergeButton).click(SubmitMergeButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SubmitMergeButton_JavascriptExecutor(WebDriver driver){
+public void click_SubmitMergeButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SubmitMergeButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SubmitMergeButton(String attributeName, String expectedValue){
@@ -1982,21 +1982,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SubmitMergeButton(){
-if (getElement_SubmitMergeButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SubmitMergeButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SubmitMergeButton()==null) return null;
+public WebElement verifyPresent_SubmitMergeButton(WebDriver driver, Properties properties){
+if (getElement_SubmitMergeButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "SubmitMergeButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SubmitMergeButton(driver, properties)==null) return null;
 }
 SubmitMergeButton.isDisplayed();
 return SubmitMergeButton;
 }
 
-public WebElement verifyEnabled_SubmitMergeButton() throws Exception {
+public WebElement verifyEnabled_SubmitMergeButton(Properties properties) throws Exception {
 try{
 SubmitMergeButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SubmitMergeButton.isEnabled()) {
 throw new Exception("SubmitMergeButton is not Enabled");
 }
@@ -2006,29 +2006,29 @@ return null;
 }
 }
 
-public WebElement getElement_SubmitMergeButton(){
+public WebElement getElement_SubmitMergeButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SubmitMergeButton");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "SubmitMergeButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_MergeSubmittedLabel(){
+public void click_MergeSubmittedLabel(Properties properties){
 MergeSubmittedLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_MergeSubmittedLabel_Actions(WebDriver driver){
+public void click_MergeSubmittedLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(MergeSubmittedLabel).click(MergeSubmittedLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_MergeSubmittedLabel_JavascriptExecutor(WebDriver driver){
+public void click_MergeSubmittedLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", MergeSubmittedLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_MergeSubmittedLabel(){
@@ -2055,21 +2055,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_MergeSubmittedLabel(){
-if (getElement_MergeSubmittedLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "MergeSubmittedLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_MergeSubmittedLabel()==null) return null;
+public WebElement verifyPresent_MergeSubmittedLabel(WebDriver driver, Properties properties){
+if (getElement_MergeSubmittedLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "MergeSubmittedLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_MergeSubmittedLabel(driver, properties)==null) return null;
 }
 MergeSubmittedLabel.isDisplayed();
 return MergeSubmittedLabel;
 }
 
-public WebElement verifyEnabled_MergeSubmittedLabel() throws Exception {
+public WebElement verifyEnabled_MergeSubmittedLabel(Properties properties) throws Exception {
 try{
 MergeSubmittedLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!MergeSubmittedLabel.isEnabled()) {
 throw new Exception("MergeSubmittedLabel is not Enabled");
 }
@@ -2079,36 +2079,36 @@ return null;
 }
 }
 
-public WebElement getElement_MergeSubmittedLabel(){
+public WebElement getElement_MergeSubmittedLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "MergeSubmittedLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "MergeSubmittedLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_MergeSubmittedLabel(WebDriver driver){
+public void hoverover_MergeSubmittedLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(MergeSubmittedLabel).perform();
 MergeSubmittedLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CompleteMergeButton(){
+public void click_CompleteMergeButton(Properties properties){
 CompleteMergeButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CompleteMergeButton_Actions(WebDriver driver){
+public void click_CompleteMergeButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CompleteMergeButton).click(CompleteMergeButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CompleteMergeButton_JavascriptExecutor(WebDriver driver){
+public void click_CompleteMergeButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", CompleteMergeButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_CompleteMergeButton(String attributeName, String expectedValue){
@@ -2119,21 +2119,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CompleteMergeButton(){
-if (getElement_CompleteMergeButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "CompleteMergeButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_CompleteMergeButton()==null) return null;
+public WebElement verifyPresent_CompleteMergeButton(WebDriver driver, Properties properties){
+if (getElement_CompleteMergeButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "CompleteMergeButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CompleteMergeButton(driver, properties)==null) return null;
 }
 CompleteMergeButton.isDisplayed();
 return CompleteMergeButton;
 }
 
-public WebElement verifyEnabled_CompleteMergeButton() throws Exception {
+public WebElement verifyEnabled_CompleteMergeButton(Properties properties) throws Exception {
 try{
 CompleteMergeButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!CompleteMergeButton.isEnabled()) {
 throw new Exception("CompleteMergeButton is not Enabled");
 }
@@ -2143,29 +2143,29 @@ return null;
 }
 }
 
-public WebElement getElement_CompleteMergeButton(){
+public WebElement getElement_CompleteMergeButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "CompleteMergeButton");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "CompleteMergeButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_MergeCompletedLabel(){
+public void click_MergeCompletedLabel(Properties properties){
 MergeCompletedLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_MergeCompletedLabel_Actions(WebDriver driver){
+public void click_MergeCompletedLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(MergeCompletedLabel).click(MergeCompletedLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_MergeCompletedLabel_JavascriptExecutor(WebDriver driver){
+public void click_MergeCompletedLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", MergeCompletedLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_MergeCompletedLabel(){
@@ -2192,21 +2192,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_MergeCompletedLabel(){
-if (getElement_MergeCompletedLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "MergeCompletedLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_MergeCompletedLabel()==null) return null;
+public WebElement verifyPresent_MergeCompletedLabel(WebDriver driver, Properties properties){
+if (getElement_MergeCompletedLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "MergeCompletedLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_MergeCompletedLabel(driver, properties)==null) return null;
 }
 MergeCompletedLabel.isDisplayed();
 return MergeCompletedLabel;
 }
 
-public WebElement verifyEnabled_MergeCompletedLabel() throws Exception {
+public WebElement verifyEnabled_MergeCompletedLabel(Properties properties) throws Exception {
 try{
 MergeCompletedLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!MergeCompletedLabel.isEnabled()) {
 throw new Exception("MergeCompletedLabel is not Enabled");
 }
@@ -2216,36 +2216,36 @@ return null;
 }
 }
 
-public WebElement getElement_MergeCompletedLabel(){
+public WebElement getElement_MergeCompletedLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "MergeCompletedLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "MergeCompletedLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_MergeCompletedLabel(WebDriver driver){
+public void hoverover_MergeCompletedLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(MergeCompletedLabel).perform();
 MergeCompletedLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ResolvedClientLabel(){
+public void click_ResolvedClientLabel(Properties properties){
 ResolvedClientLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ResolvedClientLabel_Actions(WebDriver driver){
+public void click_ResolvedClientLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ResolvedClientLabel).click(ResolvedClientLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ResolvedClientLabel_JavascriptExecutor(WebDriver driver){
+public void click_ResolvedClientLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ResolvedClientLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ResolvedClientLabel(){
@@ -2272,21 +2272,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ResolvedClientLabel(){
-if (getElement_ResolvedClientLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ResolvedClientLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ResolvedClientLabel()==null) return null;
+public WebElement verifyPresent_ResolvedClientLabel(WebDriver driver, Properties properties){
+if (getElement_ResolvedClientLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "ResolvedClientLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ResolvedClientLabel(driver, properties)==null) return null;
 }
 ResolvedClientLabel.isDisplayed();
 return ResolvedClientLabel;
 }
 
-public WebElement verifyEnabled_ResolvedClientLabel() throws Exception {
+public WebElement verifyEnabled_ResolvedClientLabel(Properties properties) throws Exception {
 try{
 ResolvedClientLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ResolvedClientLabel.isEnabled()) {
 throw new Exception("ResolvedClientLabel is not Enabled");
 }
@@ -2296,36 +2296,36 @@ return null;
 }
 }
 
-public WebElement getElement_ResolvedClientLabel(){
+public WebElement getElement_ResolvedClientLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ResolvedClientLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "ResolvedClientLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ResolvedClientLabel(WebDriver driver){
+public void hoverover_ResolvedClientLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ResolvedClientLabel).perform();
 ResolvedClientLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ResolvedClientNameLabel(){
+public void click_ResolvedClientNameLabel(Properties properties){
 ResolvedClientNameLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ResolvedClientNameLabel_Actions(WebDriver driver){
+public void click_ResolvedClientNameLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ResolvedClientNameLabel).click(ResolvedClientNameLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ResolvedClientNameLabel_JavascriptExecutor(WebDriver driver){
+public void click_ResolvedClientNameLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ResolvedClientNameLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ResolvedClientNameLabel(){
@@ -2352,21 +2352,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ResolvedClientNameLabel(){
-if (getElement_ResolvedClientNameLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ResolvedClientNameLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ResolvedClientNameLabel()==null) return null;
+public WebElement verifyPresent_ResolvedClientNameLabel(WebDriver driver, Properties properties){
+if (getElement_ResolvedClientNameLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientMerge.PAGE, "ResolvedClientNameLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ResolvedClientNameLabel(driver, properties)==null) return null;
 }
 ResolvedClientNameLabel.isDisplayed();
 return ResolvedClientNameLabel;
 }
 
-public WebElement verifyEnabled_ResolvedClientNameLabel() throws Exception {
+public WebElement verifyEnabled_ResolvedClientNameLabel(Properties properties) throws Exception {
 try{
 ResolvedClientNameLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ResolvedClientNameLabel.isEnabled()) {
 throw new Exception("ResolvedClientNameLabel is not Enabled");
 }
@@ -2376,211 +2376,211 @@ return null;
 }
 }
 
-public WebElement getElement_ResolvedClientNameLabel(){
+public WebElement getElement_ResolvedClientNameLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ResolvedClientNameLabel");
+return waitForObject(driver, properties, IMM_ClientMerge.PAGE, "ResolvedClientNameLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ResolvedClientNameLabel(WebDriver driver){
+public void hoverover_ResolvedClientNameLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ResolvedClientNameLabel).perform();
 ResolvedClientNameLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
-public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
 action = "IMM_ClientMerge [ClientMergeLabel]";
-if (verifyPresent_ClientMergeLabel() == null) {
+if (verifyPresent_ClientMergeLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [PotentialMatchLabel]";
-if (verifyPresent_PotentialMatchLabel() == null) {
+if (verifyPresent_PotentialMatchLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [SelectMatchRadioButton]";
-if (verifyPresent_SelectMatchRadioButton() == null) {
+if (verifyPresent_SelectMatchRadioButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [CompareDemoButton]";
-if (verifyPresent_CompareDemoButton() == null) {
+if (verifyPresent_CompareDemoButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [CompareDemoLabel]";
-if (verifyPresent_CompareDemoLabel() == null) {
+if (verifyPresent_CompareDemoLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [DestClientIDLabel]";
-if (verifyPresent_DestClientIDLabel() == null) {
+if (verifyPresent_DestClientIDLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [MergeClientIDLabel]";
-if (verifyPresent_MergeClientIDLabel() == null) {
+if (verifyPresent_MergeClientIDLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [PreMergeReportDesDropDown]";
-if (verifyPresent_PreMergeReportDesDropDown() == null) {
+if (verifyPresent_PreMergeReportDesDropDown(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [PreMergeReportDesLabel]";
-if (verifyPresent_PreMergeReportDesLabel() == null) {
+if (verifyPresent_PreMergeReportDesLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [ViewPreMergeReportDesButton]";
-if (verifyPresent_ViewPreMergeReportDesButton() == null) {
+if (verifyPresent_ViewPreMergeReportDesButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [PreMergeReportMergDropDown]";
-if (verifyPresent_PreMergeReportMergDropDown() == null) {
+if (verifyPresent_PreMergeReportMergDropDown(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [PreMergeReportMergLabel]";
-if (verifyPresent_PreMergeReportMergLabel() == null) {
+if (verifyPresent_PreMergeReportMergLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [ViewPreMergeReportMergButton]";
-if (verifyPresent_ViewPreMergeReportMergButton() == null) {
+if (verifyPresent_ViewPreMergeReportMergButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [CommentTextBox]";
-if (verifyPresent_CommentTextBox() == null) {
+if (verifyPresent_CommentTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [StartMergeButton]";
-if (verifyPresent_StartMergeButton() == null) {
+if (verifyPresent_StartMergeButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [MergeStartedLabel]";
-if (verifyPresent_MergeStartedLabel() == null) {
+if (verifyPresent_MergeStartedLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [AttachPreMergeReportDesDropDown]";
-if (verifyPresent_AttachPreMergeReportDesDropDown() == null) {
+if (verifyPresent_AttachPreMergeReportDesDropDown(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [AttachPreMergeReportDesLabel]";
-if (verifyPresent_AttachPreMergeReportDesLabel() == null) {
+if (verifyPresent_AttachPreMergeReportDesLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [AttachPreMergeReportDesButton]";
-if (verifyPresent_AttachPreMergeReportDesButton() == null) {
+if (verifyPresent_AttachPreMergeReportDesButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [PreMergeReportAttachedDesLabel]";
-if (verifyPresent_PreMergeReportAttachedDesLabel() == null) {
+if (verifyPresent_PreMergeReportAttachedDesLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [AttachPreMergeReportMergDropDown]";
-if (verifyPresent_AttachPreMergeReportMergDropDown() == null) {
+if (verifyPresent_AttachPreMergeReportMergDropDown(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [AttachPreMergeReportMergLabel]";
-if (verifyPresent_AttachPreMergeReportMergLabel() == null) {
+if (verifyPresent_AttachPreMergeReportMergLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [AttachPreMergeReportMergButton]";
-if (verifyPresent_AttachPreMergeReportMergButton() == null) {
+if (verifyPresent_AttachPreMergeReportMergButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [PreMergeReportAttachedMergLabel]";
-if (verifyPresent_PreMergeReportAttachedMergLabel() == null) {
+if (verifyPresent_PreMergeReportAttachedMergLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [PreviewMergeButton]";
-if (verifyPresent_PreviewMergeButton() == null) {
+if (verifyPresent_PreviewMergeButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [PreviewDestinationClientLabel]";
-if (verifyPresent_PreviewDestinationClientLabel() == null) {
+if (verifyPresent_PreviewDestinationClientLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [SubmitMergeButton]";
-if (verifyPresent_SubmitMergeButton() == null) {
+if (verifyPresent_SubmitMergeButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [MergeSubmittedLabel]";
-if (verifyPresent_MergeSubmittedLabel() == null) {
+if (verifyPresent_MergeSubmittedLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [CompleteMergeButton]";
-if (verifyPresent_CompleteMergeButton() == null) {
+if (verifyPresent_CompleteMergeButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [MergeCompletedLabel]";
-if (verifyPresent_MergeCompletedLabel() == null) {
+if (verifyPresent_MergeCompletedLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [ResolvedClientLabel]";
-if (verifyPresent_ResolvedClientLabel() == null) {
+if (verifyPresent_ResolvedClientLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_ClientMerge [ResolvedClientNameLabel]";
-if (verifyPresent_ResolvedClientNameLabel() == null) {
+if (verifyPresent_ResolvedClientNameLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

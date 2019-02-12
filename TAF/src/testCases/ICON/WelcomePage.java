@@ -30,7 +30,7 @@ import utility.Util;
 
 public class WelcomePage extends BaseTestCase {
 
-	public String NavigateWelcomePageTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String NavigateWelcomePageTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "ICON.NavigateWelcomePageTest";
 		try {
@@ -38,7 +38,7 @@ public class WelcomePage extends BaseTestCase {
 			// Boolean testPass = true;
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.navigateWelcomePage(driver, test,
+			appModules.ICON.WelcomePageAction.navigateWelcomePage(driver, properties, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));
 					// driver.navigate().to(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber)-1,
 					// 1));
@@ -52,22 +52,22 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 
 	}
 
-	public String VerifyWelcomePagePHUDetailsTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String VerifyWelcomePagePHUDetailsTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyWelcomePagePHUDetailsTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.verifyWellcomePage_PHULogo(driver, test);
+			appModules.ICON.WelcomePageAction.verifyWellcomePage_PHULogo(driver, properties, test);
 
-			appModules.ICON.WelcomePageAction.verifyWellcomePage_PHUName(driver, test,
+			appModules.ICON.WelcomePageAction.verifyWellcomePage_PHUName(driver, properties, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));
 
 			if (test.getStatus() != Status.PASS) {
@@ -76,20 +76,20 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 
 	}
 
-	public String VerifyWelcomePageStructureTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String VerifyWelcomePageStructureTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyWelcomePageStructureTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.verifyWellcomePage_Sections(driver, test);
+			appModules.ICON.WelcomePageAction.verifyWellcomePage_Sections(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
@@ -97,20 +97,20 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 
 	}
 
-	public String VerifyWelcomePageHyperlinksTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String VerifyWelcomePageHyperlinksTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyWelcomePageHyperlinksTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.verifyWellcomePage_Hyperlinks(driver, test);
+			appModules.ICON.WelcomePageAction.verifyWellcomePage_Hyperlinks(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
@@ -118,20 +118,20 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 
 	}
 
-	public String VerifyPHUHomePageTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String VerifyPHUHomePageTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyPHUHomePageTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.verifyPHUHomePageNavigate(driver, test,
+			appModules.ICON.WelcomePageAction.verifyPHUHomePageNavigate(driver, properties, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), reportFolder);
 			appModules.BaseAction.closeSubWindow(driver);
 
@@ -141,22 +141,22 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 
 	}
 
-	public String VerifyLanguageSelectLinkTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String VerifyLanguageSelectLinkTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyLanguageSelectLinkTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.verifyLanguageSelectLink(driver, test,
+			appModules.ICON.WelcomePageAction.verifyLanguageSelectLink(driver, properties, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2), reportFolder);
-			appModules.ICON.WelcomePageAction.verifyLanguageSelectLink(driver, test,
+			appModules.ICON.WelcomePageAction.verifyLanguageSelectLink(driver, properties, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), reportFolder);
 
 			if (test.getStatus() != Status.PASS) {
@@ -165,25 +165,25 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 
 	}
 
-	public String VerifyNavigateImmunizationSchoolsPupilActLinkTest(WebDriver driver, String dataRowNumber,
+	public String VerifyNavigateImmunizationSchoolsPupilActLinkTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,
 			ExtentReports report, ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyNavigateImmunizationSchoolsPupilActLinkTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.navigateImmunizationSchoolsPupilActLink(driver, test);
+			appModules.ICON.WelcomePageAction.navigateImmunizationSchoolsPupilActLink(driver, properties, test);
 
 			action = "ICON [Immunization of School Pupils Act, R.S.O. 1990, c. I.1]";
 			String currentUrl = driver.getCurrentUrl();
 			if (appModules.BaseAction.waitForWindow(driver,
-					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1))) {
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), properties)) {
 				test.pass(action + " - switched");
 			} else {
 				test.fail(action + " - not switched");
@@ -191,7 +191,7 @@ public class WelcomePage extends BaseTestCase {
 			BaseAction.takeScreenShot(action, test, driver, reportFolder);
 			appModules.BaseAction.closeSubWindow(driver);
 			action = "ICON [WelcomePage]";
-			if (!appModules.BaseAction.waitForWindow(driver, currentUrl)) {
+			if (!appModules.BaseAction.waitForWindow(driver, currentUrl, properties)) {
 				throw new Exception(action + "Error: cannot switch to URL [" + currentUrl + "]");
 			}
 
@@ -201,25 +201,25 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 
 	}
 
-	public String VerifyNavigateChildCareActLinkTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String VerifyNavigateChildCareActLinkTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyNavigateChildCareActLinkTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.navigateChildCareActLink(driver, test);
+			appModules.ICON.WelcomePageAction.navigateChildCareActLink(driver, properties, test);
 
 			action = "ICON [Child Care and Early Years Act, 2014, S.O. 2014, c. 11, Sched. 1]";
 			String currentUrl = driver.getCurrentUrl();
 			if (appModules.BaseAction.waitForWindow(driver,
-					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1))) {
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), properties)) {
 				test.pass(action + " - switched");
 			} else {
 				test.fail(action + " - not switched");
@@ -227,7 +227,7 @@ public class WelcomePage extends BaseTestCase {
 			BaseAction.takeScreenShot(action, test, driver, reportFolder);
 			appModules.BaseAction.closeSubWindow(driver);
 			action = "ICON [WelcomePage]";
-			if (!appModules.BaseAction.waitForWindow(driver, currentUrl)) {
+			if (!appModules.BaseAction.waitForWindow(driver, currentUrl, properties)) {
 				throw new Exception(action + "Error: cannot switch to URL [" + currentUrl + "]");
 			}
 
@@ -237,29 +237,29 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 	}
 
-	public String VerifyNavigateDownloadPrintableScheduleLinkTest(WebDriver driver, String dataRowNumber,
+	public String VerifyNavigateDownloadPrintableScheduleLinkTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,
 			ExtentReports report, ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyNavigateDownloadPrintableScheduleLinkTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.navigateDownloadPrintableScheduleLink(driver, test);
+			appModules.ICON.WelcomePageAction.navigateDownloadPrintableScheduleLink(driver, properties, test);
 
 			action = "ICON [Download Printable Schedule]";
 			String currentUrl = driver.getCurrentUrl();
 			if (appModules.BaseAction.waitForWindow(driver,
-					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1))) {
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), properties)) {
 				test.pass(action + " - switched");
 				HashMap<String,PDFValidations> validations = new HashMap<String,PDFValidations>();
 				validations.put(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2),PDFValidations.REGEX_EXISTS);
 				BaseAction.verifyPDF(BaseAction.takePDF(new URL(driver.getCurrentUrl()), action, test, reportFolder),
-						action, test, validations);
+						action, test, validations, properties);
 
 			} else {
 				test.fail(action + " - not switched");
@@ -267,7 +267,7 @@ public class WelcomePage extends BaseTestCase {
 
 			appModules.BaseAction.closeSubWindow(driver);
 			action = "ICON [WelcomePage - return]";
-			if (!appModules.BaseAction.waitForWindow(driver, currentUrl)) {
+			if (!appModules.BaseAction.waitForWindow(driver, currentUrl, properties)) {
 				throw new Exception(action + "Error: cannot switch to URL [" + currentUrl + "]");
 			}
 
@@ -277,21 +277,21 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 	}
 
-	public String VerifyNavigateViewYellowCardLinkTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String VerifyNavigateViewYellowCardLinkTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyNavigateViewYellowCardLinkTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.navigateViewYellowCardLink(driver, test, reportFolder);
-			appModules.ICON.WelcomePageAction.verifyModalPopup(driver, test, reportFolder);
-			appModules.ICON.WelcomePageAction.closeModalPopup(driver, test);
+			appModules.ICON.WelcomePageAction.navigateViewYellowCardLink(driver, properties, test, reportFolder);
+			appModules.ICON.WelcomePageAction.verifyModalPopup(driver, properties, test, reportFolder);
+			appModules.ICON.WelcomePageAction.closeModalPopup(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
@@ -299,19 +299,19 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 	}
 
-	public String VerifyNavigateScrollToTopLinkTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String VerifyNavigateScrollToTopLinkTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyNavigateScrollToTopLinkTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.navigateScrollToTopButton(driver, test, reportFolder);
+			appModules.ICON.WelcomePageAction.navigateScrollToTopButton(driver, properties, test, reportFolder);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
@@ -319,19 +319,19 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 	}
 
-	public String VerifyNavigatePHUPhoneLinkTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String VerifyNavigatePHUPhoneLinkTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyNavigatePHUPhoneLinkTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.validatePHUPhoneLink(driver, test, reportFolder);
+			appModules.ICON.WelcomePageAction.validatePHUPhoneLink(driver, properties, test, reportFolder);
 			// appModules.ICON.WelcomePageAction.navigatePHUPhoneLink(driver,
 			// test, reportFolder);
 
@@ -357,21 +357,21 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 	}
 
-	public String VerifyNavigateCheckUpcomingImmLinkTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String VerifyNavigateCheckUpcomingImmLinkTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyNavigateCheckUpcomingImmLinkTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.navigateCheckUpcomingImmButton(driver, test);
-			appModules.ICON.WelcomePageAction.verifyModalPopup(driver, test, reportFolder);
-			appModules.ICON.WelcomePageAction.closeModalPopup(driver, test);
+			appModules.ICON.WelcomePageAction.navigateCheckUpcomingImmButton(driver, properties, test);
+			appModules.ICON.WelcomePageAction.verifyModalPopup(driver, properties, test, reportFolder);
+			appModules.ICON.WelcomePageAction.closeModalPopup(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
@@ -379,20 +379,20 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 	}
 
-	public String VerifyNavigateLearnMoreLinkTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String VerifyNavigateLearnMoreLinkTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyNavigateLearnMoreLinkTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.navigateLearnMoreLink(driver, test, reportFolder);
-			appModules.ICON.WelcomePageAction.closeModalLearnMore(driver, test);
+			appModules.ICON.WelcomePageAction.navigateLearnMoreLink(driver, properties, test, reportFolder);
+			appModules.ICON.WelcomePageAction.closeModalLearnMore(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
@@ -400,20 +400,20 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 	}
 
-	public String VerifyNavigateOntarioImmunizationIDandPINLinkTest(WebDriver driver, String dataRowNumber,
+	public String VerifyNavigateOntarioImmunizationIDandPINLinkTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,
 			ExtentReports report, ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyNavigateOntarioImmunizationIDandPINLinkTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.navigateOntarioImmunizationIDandPINLink(driver, test, reportFolder);
-			appModules.ICON.WelcomePageAction.closeModalLearnMore(driver, test);
+			appModules.ICON.WelcomePageAction.navigateOntarioImmunizationIDandPINLink(driver, properties, test, reportFolder);
+			appModules.ICON.WelcomePageAction.closeModalLearnMore(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
@@ -421,21 +421,21 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 	}
 
-	public String VerifyNavigateAuthSubmitImmLinkTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String VerifyNavigateAuthSubmitImmLinkTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "ICON.VerifyNavigateCheckUpcomingImmLinkTest";
 		try {
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.navigateAuthSubmitImmButton(driver, test);
-			appModules.ICON.WelcomePageAction.verifyModalPopup(driver, test, reportFolder);
-			appModules.ICON.WelcomePageAction.closeModalPopup(driver, test);
+			appModules.ICON.WelcomePageAction.navigateAuthSubmitImmButton(driver, properties, test);
+			appModules.ICON.WelcomePageAction.verifyModalPopup(driver, properties, test, reportFolder);
+			appModules.ICON.WelcomePageAction.closeModalPopup(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
@@ -443,23 +443,23 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 	}
 
-	public String NavigateAnonSubmitMySelfTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String NavigateAnonSubmitMySelfTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "ICON.NavigateAnonSubmitMySelfTest";
 		try {
 
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.navigateImmSubmit(driver, test);
+			appModules.ICON.WelcomePageAction.navigateImmSubmit(driver, properties, test);
 			//appModules.ICON.WelcomePageAction.navigateModalMySelfButton(driver, test);
-			appModules.ICON.WelcomePageAction.acceptModalUsePolicy(driver, test);
-			appModules.ICON.TwoOptionsPageAction.navigateSubmitForMyself(driver, test);
+			appModules.ICON.WelcomePageAction.acceptModalUsePolicy(driver, properties, test);
+			appModules.ICON.TwoOptionsPageAction.navigateSubmitForMyself(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
@@ -467,24 +467,24 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 
 	}
 	
-	public String NavigateAnonSubmitDependentTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String NavigateAnonSubmitDependentTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "ICON.NavigateAnonSubmitDependentTest";
 		try {
 
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.navigateImmSubmit(driver, test);
+			appModules.ICON.WelcomePageAction.navigateImmSubmit(driver, properties, test);
 			//appModules.ICON.WelcomePageAction.navigateModalDependentButton(driver, test);
-			appModules.ICON.WelcomePageAction.acceptModalUsePolicy(driver, test);
-			appModules.ICON.TwoOptionsPageAction.navigateSubmitForDependent(driver, test);
+			appModules.ICON.WelcomePageAction.acceptModalUsePolicy(driver, properties, test);
+			appModules.ICON.TwoOptionsPageAction.navigateSubmitForDependent(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
@@ -492,24 +492,24 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 
 	}
 	
-	public String DeclineUsePolicyTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String DeclineUsePolicyTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "ICON.DeclineUsePolicyTest";
 		try {
 
 			result = "Pass";
 
-			appModules.ICON.WelcomePageAction.navigateImmSubmit(driver, test);
+			appModules.ICON.WelcomePageAction.navigateImmSubmit(driver, properties, test);
 			//appModules.ICON.WelcomePageAction.navigateModalMySelfButton(driver, test);
-			appModules.ICON.WelcomePageAction.declineModalUsePolicy(driver, test);
-			appModules.ICON.WelcomePageAction.verifyWellcomePage_Sections(driver, test);
+			appModules.ICON.WelcomePageAction.declineModalUsePolicy(driver, properties, test);
+			appModules.ICON.WelcomePageAction.verifyWellcomePage_Sections(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
@@ -517,9 +517,9 @@ public class WelcomePage extends BaseTestCase {
 				test.addScreenCaptureFromPath(action + ".png");
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test,action + " - " + result,5);
+		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 
 	}

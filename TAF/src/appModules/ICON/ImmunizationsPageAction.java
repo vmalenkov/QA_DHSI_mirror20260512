@@ -19,7 +19,7 @@ import utility.Properties;
 
 public class ImmunizationsPageAction extends BaseAction{	
 	
-	public static void enterImmEntryQuestions(WebDriver driver,ExtentTest test/*, Client client*/) throws Exception{
+	public static void enterImmEntryQuestions(WebDriver driver,Properties properties, ExtentTest test/*, Client client*/) throws Exception{
 		String action = "";
 		try{
 			  pageObjects.ICON.ImmunizationsPage ImmunizationsPage=PageFactory.initElements(driver, pageObjects.ICON.ImmunizationsPage.class);
@@ -28,10 +28,10 @@ public class ImmunizationsPageAction extends BaseAction{
 			  if(!Client.ReceivedLetter.equalsIgnoreCase("NA")) {
 				  switch(Client.ReceivedLetter){
 				  case "Yes":
-					  ImmunizationsPage.select_ReceivedLetterYesRadioButton();
+					  ImmunizationsPage.select_ReceivedLetterYesRadioButton(properties);
 					  break;
 				  case "No":
-					  ImmunizationsPage.select_ReceivedLetterNoRadioButton();
+					  ImmunizationsPage.select_ReceivedLetterNoRadioButton(properties);
 					  break;
 				  default:
 					  throw new Exception("ReceivedLetter value is not implemented[" + Client.ReceivedLetter + "]");
@@ -45,18 +45,18 @@ public class ImmunizationsPageAction extends BaseAction{
 			  if(!Client.IsOntario.equalsIgnoreCase("NA")) {
 				  switch(Client.IsOntario){
 				  case "Yes":
-					  if(ImmunizationsPage.verifyPresent_OntarioImmsYesRadioButton()!=null){
-						  ImmunizationsPage.select_OntarioImmsYesRadioButton();
+					  if(ImmunizationsPage.verifyPresent_OntarioImmsYesRadioButton(driver, properties)!=null){
+						  ImmunizationsPage.select_OntarioImmsYesRadioButton(properties);
 					  }
 					  break;
 				  case "No":
-					  if(ImmunizationsPage.verifyPresent_OntarioImmsNoRadioButton()!=null){
-						  ImmunizationsPage.select_OntarioImmsNoRadioButton();
+					  if(ImmunizationsPage.verifyPresent_OntarioImmsNoRadioButton(driver, properties)!=null){
+						  ImmunizationsPage.select_OntarioImmsNoRadioButton(properties);
 					  }
 					  break;
 				  case "Unsure":
-					  if(ImmunizationsPage.verifyPresent_OntarioImmsUnsureRadioButton()!=null){
-						  ImmunizationsPage.select_OntarioImmsUnsureRadioButton();
+					  if(ImmunizationsPage.verifyPresent_OntarioImmsUnsureRadioButton(driver, properties)!=null){
+						  ImmunizationsPage.select_OntarioImmsUnsureRadioButton(properties);
 					  }
 					  break;
 				  default:
@@ -71,13 +71,13 @@ public class ImmunizationsPageAction extends BaseAction{
 			  if(!Client.Format.equalsIgnoreCase("NA")) {
 				  switch(Client.Format){
 				  case "by Date / Yellow Card":
-					  if(ImmunizationsPage.verifyPresent_GroupedByDateYellowCardRadioButton()!=null){
-						  ImmunizationsPage.select_GroupedByDateYellowCardRadioButton();
+					  if(ImmunizationsPage.verifyPresent_GroupedByDateYellowCardRadioButton(driver, properties)!=null){
+						  ImmunizationsPage.select_GroupedByDateYellowCardRadioButton(properties);
 					  }
 					  break;
 				  case "by Immunization":
-					  if(ImmunizationsPage.verifyPresent_GroupedByImmunizationRadioButton()!=null){
-						  ImmunizationsPage.select_GroupedByImmunizationRadioButton();
+					  if(ImmunizationsPage.verifyPresent_GroupedByImmunizationRadioButton(driver, properties)!=null){
+						  ImmunizationsPage.select_GroupedByImmunizationRadioButton(properties);
 					  }
 					  break;
 				  default:
@@ -94,7 +94,7 @@ public class ImmunizationsPageAction extends BaseAction{
 		}
 	}
 	
-	public static void openImmEntryModal(WebDriver driver,ExtentTest test) throws Exception{
+	public static void openImmEntryModal(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		//System.out.println("action: browseFile");
 		//System.out.println("	fileName: " + fileName);
@@ -102,7 +102,7 @@ public class ImmunizationsPageAction extends BaseAction{
 			  pageObjects.ICON.ImmunizationsPage ImmunizationsPage=PageFactory.initElements(driver, pageObjects.ICON.ImmunizationsPage.class);
 			  
 			  action = "ICON [ImmunizationsPage AddDateImm Button]";	
-			  ImmunizationsPage.click_AddDateImmButton_JavascriptExecutor(driver);		  
+			  ImmunizationsPage.click_AddDateImmButton_JavascriptExecutor(driver, properties);		  
 			  test.pass(action + " - clicked");
 		
 		}catch (Exception e){
@@ -111,23 +111,23 @@ public class ImmunizationsPageAction extends BaseAction{
 		}
 	}
 	
-	public static void enterImmunization(WebDriver driver,ExtentTest test, Immunization immunization) throws Exception{
+	public static void enterImmunization(WebDriver driver,Properties properties, ExtentTest test, Immunization immunization) throws Exception{
 		String action = "";
 		try{
 			
 			  pageObjects.ICON.ImmunizationsPage ImmunizationsPage=PageFactory.initElements(driver, pageObjects.ICON.ImmunizationsPage.class);
 			  
-			  driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
+			  driver.manage().timeouts().implicitlyWait(properties.waitShort, TimeUnit.MILLISECONDS);
 			  action = "ICON [ImmunizationsPage ImmunizationDate]";	
 			  if(!immunization.Date_YYYYMMDD.equalsIgnoreCase("NA")) {
 				  //ImmunizationsPage.fill_ImmunizationDateTextBox(immunization.Date_YYYYMMDD,10000);
-				  if(ImmunizationsPage.verifyPresent_DatePickerButton()==null){
+				  if(ImmunizationsPage.verifyPresent_DatePickerButton(driver, properties)==null){
 					  throw new Exception(action + " Error: DatePicker Button not found"); 
 				  }
-				  ImmunizationsPage.click_DatePickerButton_JavascriptExecutor(driver);
+				  ImmunizationsPage.click_DatePickerButton_JavascriptExecutor(driver, properties);
 				  
 				  //ImmunizationsPage.click_DatePickerTodayButton_JavascriptExecutor(driver);				  
-				  WebElement dataPicker = ImmunizationsPage.verifyPresent_DatePickerWebElement();
+				  WebElement dataPicker = ImmunizationsPage.verifyPresent_DatePickerWebElement(driver, properties);
 				  
 				  JavascriptExecutor executor = (JavascriptExecutor) driver;
 				  executor.executeScript("arguments[0].click();", dataPicker.findElement(By.xpath(".//button[.='" + immunization.Date_YYYYMMDD.substring(0, 4) + "']")));
@@ -135,7 +135,7 @@ public class ImmunizationsPageAction extends BaseAction{
 				  executor.executeScript("arguments[0].click();", dataPicker.findElement(By.xpath(".//button[.='" + immunization.Date_YYYYMMDD.substring(6, 8) + "']")));
 				  
 				  
-				  if(ImmunizationsPage.verifyPresent_ImmunizationDateInputErrorLabel()!= null){
+				  if(ImmunizationsPage.verifyPresent_ImmunizationDateInputErrorLabel(driver, properties)!= null){
 					throw new Exception(action + " Error: ImmunizationDate Input");  
 				  }
 				  test.pass(action + " - filled");				  
@@ -146,7 +146,7 @@ public class ImmunizationsPageAction extends BaseAction{
 				  switch(immunization.DateIsEstimated_YesNo){
 				  case "Yes":
 					  //ImmunizationsPage.select_IsDateApproximateCheckBox();
-					  ImmunizationsPage.click_IsDateApproximateButton_JavascriptExecutor(driver);
+					  ImmunizationsPage.click_IsDateApproximateButton_JavascriptExecutor(driver, properties);
 					  test.pass(action + " - selected");
 					  break;
 				  case "No":
@@ -165,12 +165,12 @@ public class ImmunizationsPageAction extends BaseAction{
 			  if(!immunization.ImmunizationBrand.equalsIgnoreCase("NA")) {
 				  ImmunizationsPage.fill_ImmunizationTextBox(immunization.ImmunizationBrand,3000);
 				  
-				  if(ImmunizationsPage.verifyPresent_ImmunizationInputErrorLabel()!= null){
+				  if(ImmunizationsPage.verifyPresent_ImmunizationInputErrorLabel(driver, properties)!= null){
 					  test.error(action + " Error: ImmunizationInputError");
 					  throw new Exception(action + " Error: ImmunizationInputError");
 				  }
-				  driver.manage().timeouts().implicitlyWait(Properties.waitImplicit*10, TimeUnit.MILLISECONDS);
-				  WebElement dd = ImmunizationsPage.verifyPresent_ImmunizationsDropDown();
+				  driver.manage().timeouts().implicitlyWait(properties.waitImplicit*10, TimeUnit.MILLISECONDS);
+				  WebElement dd = ImmunizationsPage.verifyPresent_ImmunizationsDropDown(driver, properties);
 				  
 				  if(dd==null){
 					  throw new Exception(action + " Error: Immunizations DropDown not found");
@@ -189,15 +189,15 @@ public class ImmunizationsPageAction extends BaseAction{
 			  }
 			  
 			  action = "ICON [ImmunizationsPage ImmunizationSave Button]";	
-			  ImmunizationsPage.click_ImmunizationSaveButton_JavascriptExecutor(driver);
+			  ImmunizationsPage.click_ImmunizationSaveButton_JavascriptExecutor(driver, properties);
 			  test.pass(action + " - clicked");
-			  driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+			  driver.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
 			  
 			  action = "ICON [ImmunizationsPage Immunization Entry]";
-			  if (ImmunizationsPage.verifyPresent_ImmunizationInputModalDialogWebElement()!=null){
+			  if (ImmunizationsPage.verifyPresent_ImmunizationInputModalDialogWebElement(driver, properties)!=null){
 				  Thread.sleep(1000);
 			  }
-			  if (ImmunizationsPage.verifyPresent_ImmunizationInputModalDialogWebElement()==null){
+			  if (ImmunizationsPage.verifyPresent_ImmunizationInputModalDialogWebElement(driver, properties)==null){
 				  test.pass(action + " - added");
 			  }else{
 				  throw new Exception(action + " - Error");
@@ -207,11 +207,11 @@ public class ImmunizationsPageAction extends BaseAction{
 			test.fail(action + " - failed");
 			throw e;
 		}finally{
-			driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+			driver.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
 		}
 	}
 	
-	public static void saveAndProceedToDocuments(WebDriver driver,ExtentTest test, int numberOfRetries) throws Exception{
+	public static void saveAndProceedToDocuments(WebDriver driver,Properties properties, ExtentTest test, int numberOfRetries) throws Exception{
 		String action = "";
 		try{
 			  pageObjects.ICON.ImmunizationsPage ImmunizationsPage=PageFactory.initElements(driver, pageObjects.ICON.ImmunizationsPage.class);
@@ -225,7 +225,7 @@ public class ImmunizationsPageAction extends BaseAction{
 //					  break;
 //				  }
 //			  }
-			  pageObjects.BasePage.clickButton(ImmunizationsPage.verifyPresent_SaveAndProceedToDocumentsButton(), driver, test, numberOfRetries, action);
+			  pageObjects.BasePage.clickButton(ImmunizationsPage.verifyPresent_SaveAndProceedToDocumentsButton(driver, properties), driver, test, numberOfRetries, action, properties);
 			  
 		}catch (Exception e){
 			test.fail(action + " - failed");

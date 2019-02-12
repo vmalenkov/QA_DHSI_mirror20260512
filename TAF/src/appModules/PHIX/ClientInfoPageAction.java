@@ -34,7 +34,7 @@ import utility.Util;
 
 public class ClientInfoPageAction extends BaseAction {
 
-	public static boolean verifyClientInfoPageLoaded(WebDriver driver, ExtentTest test) throws Exception {
+	public static boolean verifyClientInfoPageLoaded(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		boolean isLoaded = false;
 		try {
@@ -43,14 +43,14 @@ public class ClientInfoPageAction extends BaseAction {
 
 			action = "PHIX [ClientInfo]";
 			
-			for(int i=0;i<Properties.numberOfRetries;i++){
-				Util.printLog(test,action + " - #" + i,6);
+			for(int i=0;i<properties.numberOfRetries;i++){
+				Util.printLog(test,action + " - #" + i,6, properties);
 				
-				if(ClientInfoPage.verifyPresent_FirstNameLabel() != null){
+				if(ClientInfoPage.verifyPresent_FirstNameLabel(driver, properties) != null){
 					isLoaded = true;
 					break;
 				}
-				Thread.sleep(Properties.waitLong);
+				Thread.sleep(properties.waitLong);
 			}
 			if(!isLoaded){
 				test.fail(action + " - not loaded");
@@ -66,13 +66,13 @@ public class ClientInfoPageAction extends BaseAction {
 
 		} catch (Exception e) {
 			//test.error(action + " - Error: " + e.getMessage());
-			Util.printLog(test,action + " - Error: " + e.getMessage(),4);
+			Util.printLog(test,action + " - Error: " + e.getMessage(),4, properties);
 			e.printStackTrace();
 			throw e;
 		}
 	}
 	
-	public static void verifyClientInfo(WebDriver driver, ExtentTest test) throws Exception {
+	public static void verifyClientInfo(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 			pageObjects.PHIX.ClientInfoPage ClientInfoPage = PageFactory.initElements(driver,
@@ -80,7 +80,7 @@ public class ClientInfoPageAction extends BaseAction {
 
 			action = "PHIX [ClientInfo - Demographics]";
 			
-			if(ClientInfoPage.verifyPresent_FirstNameLabel() == null){
+			if(ClientInfoPage.verifyPresent_FirstNameLabel(driver, properties) == null){
 				throw new Exception(action + " - not loaded");
 			}
 			
@@ -144,7 +144,7 @@ public class ClientInfoPageAction extends BaseAction {
 			// address
 			action = "PHIX [ClientInfo - Address/";
 			String actualAddress = ClientInfoPage.getText_AddressLabel().toLowerCase();
-			Util.printLog(test,"actualAddress: " + actualAddress,6);
+			Util.printLog(test,"actualAddress: " + actualAddress,6, properties);
 			if (actualAddress.indexOf(Client.Addresses.get("Default").City.toLowerCase()) < 0) {
 				test.fail(action + "City]: expected [" + Client.Addresses.get("Default").City + "] actual ["
 						+ actualAddress + "]");
@@ -173,20 +173,20 @@ public class ClientInfoPageAction extends BaseAction {
 
 		} catch (Exception e) {
 			//test.error(action + " - Error: " + e.getMessage());
-			Util.printLog(test,action + " - Error: " + e.getMessage(),4);
+			Util.printLog(test,action + " - Error: " + e.getMessage(),4, properties);
 			e.printStackTrace();
 			throw e;
 		}
 	}
 
-	public static void verifyImmInfo(WebDriver driver, ExtentTest test,ImmMap immMap) throws Exception {
+	public static void verifyImmInfo(WebDriver driver, Properties properties, ExtentTest test,ImmMap immMap) throws Exception {
 		String action = "";
 		try {
 			pageObjects.PHIX.ClientInfoPage ClientInfoPage = PageFactory.initElements(driver,
 																pageObjects.PHIX.ClientInfoPage.class);
 
 			action = "PHIX [ClientInfo - Immunizations]";
-			WebElement immsGrid = ClientInfoPage.verifyPresent_SibmuttedImmsWebElement();
+			WebElement immsGrid = ClientInfoPage.verifyPresent_SibmuttedImmsWebElement(driver, properties);
 			if (immsGrid == null) {
 				test.fail(action + " Error: Cannot find SibmuttedImmsGrid");
 			} else {
@@ -221,7 +221,7 @@ public class ClientInfoPageAction extends BaseAction {
 							
 							if (PHIXExpImmunizingAgent.equalsIgnoreCase(ImmunizingAgent)) {
 								isExpectedImmFound = true;
-								Util.printLog(test,"Expected Immunization is found in Submitted list ["+ImmunizingAgent+"/" + PHIXExpImmunizingAgent+ "]",6);
+								Util.printLog(test,"Expected Immunization is found in Submitted list ["+ImmunizingAgent+"/" + PHIXExpImmunizingAgent+ "]",6,properties);
 								break;
 							}
 						}
