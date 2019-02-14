@@ -109,6 +109,41 @@ return defaultvalue_ImmunizationsSavedLabel;
 @SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CloseAddImmButton")
 private WebElement CloseAddImmButton;
 
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "MoreButton")
+private WebElement MoreButton;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LaunchReportButton")
+private WebElement LaunchReportButton;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LaunchReportLabel")
+private WebElement LaunchReportLabel;
+private String defaultvalue_LaunchReportLabel = "Launch Report";
+public String defaultvalue_LaunchReportLabel (){
+return defaultvalue_LaunchReportLabel;
+}
+
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReportLabel")
+private WebElement ReportLabel;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6800List")
+private WebElement RO6800List;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7070List")
+private WebElement RO7070List;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConfirmButton")
+private WebElement ConfirmButton;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CancelButton")
+private WebElement CancelButton;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PDFRadioButton")
+private WebElement PDFRadioButton;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ExcelDataOnlyRadioButton")
+private WebElement ExcelDataOnlyRadioButton;
+
 public void click_ImmunizationsLabel(Properties properties){
 ImmunizationsLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -1806,6 +1841,612 @@ return waitForObject(driver, properties, IMM_Immunizations.PAGE, "CloseAddImmBut
 return null;
 }
 }
+
+public void click_MoreButton(Properties properties){
+MoreButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_MoreButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(MoreButton).click(MoreButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_MoreButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", MoreButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_MoreButton(String attributeName, String expectedValue){
+if(MoreButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_MoreButton(WebDriver driver, Properties properties){
+if (getElement_MoreButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "MoreButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_MoreButton(driver, properties)==null) return null;
+}
+MoreButton.isDisplayed();
+return MoreButton;
+}
+
+public WebElement verifyEnabled_MoreButton(Properties properties) throws Exception {
+try{
+MoreButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!MoreButton.isEnabled()) {
+throw new Exception("MoreButton is not Enabled");
+}
+return MoreButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_MoreButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "MoreButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_LaunchReportButton(Properties properties){
+LaunchReportButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_LaunchReportButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(LaunchReportButton).click(LaunchReportButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_LaunchReportButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", LaunchReportButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_LaunchReportButton(String attributeName, String expectedValue){
+if(LaunchReportButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_LaunchReportButton(WebDriver driver, Properties properties){
+if (getElement_LaunchReportButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "LaunchReportButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LaunchReportButton(driver, properties)==null) return null;
+}
+LaunchReportButton.isDisplayed();
+return LaunchReportButton;
+}
+
+public WebElement verifyEnabled_LaunchReportButton(Properties properties) throws Exception {
+try{
+LaunchReportButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!LaunchReportButton.isEnabled()) {
+throw new Exception("LaunchReportButton is not Enabled");
+}
+return LaunchReportButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_LaunchReportButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "LaunchReportButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_LaunchReportLabel(Properties properties){
+LaunchReportLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_LaunchReportLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(LaunchReportLabel).click(LaunchReportLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_LaunchReportLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", LaunchReportLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_LaunchReportLabel(){
+return LaunchReportLabel.getText();
+}
+
+public void assertText_LaunchReportLabel(String expectedValue){
+Assert.assertEquals(expectedValue, LaunchReportLabel.getText());
+}
+
+public boolean verifyText_LaunchReportLabel(String expectedValue){
+if(LaunchReportLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_LaunchReportLabel(String attributeName, String expectedValue){
+if(LaunchReportLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_LaunchReportLabel(WebDriver driver, Properties properties){
+if (getElement_LaunchReportLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "LaunchReportLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LaunchReportLabel(driver, properties)==null) return null;
+}
+LaunchReportLabel.isDisplayed();
+return LaunchReportLabel;
+}
+
+public WebElement verifyEnabled_LaunchReportLabel(Properties properties) throws Exception {
+try{
+LaunchReportLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!LaunchReportLabel.isEnabled()) {
+throw new Exception("LaunchReportLabel is not Enabled");
+}
+return LaunchReportLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_LaunchReportLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "LaunchReportLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_LaunchReportLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(LaunchReportLabel).perform();
+LaunchReportLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReportLabel(Properties properties){
+ReportLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReportLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ReportLabel).click(ReportLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReportLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ReportLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ReportLabel(){
+return ReportLabel.getText();
+}
+
+public void assertText_ReportLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ReportLabel.getText());
+}
+
+public boolean verifyText_ReportLabel(String expectedValue){
+if(ReportLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ReportLabel(String attributeName, String expectedValue){
+if(ReportLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ReportLabel(WebDriver driver, Properties properties){
+if (getElement_ReportLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "ReportLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReportLabel(driver, properties)==null) return null;
+}
+ReportLabel.isDisplayed();
+return ReportLabel;
+}
+
+public WebElement verifyEnabled_ReportLabel(Properties properties) throws Exception {
+try{
+ReportLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ReportLabel.isEnabled()) {
+throw new Exception("ReportLabel is not Enabled");
+}
+return ReportLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ReportLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "ReportLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ReportLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ReportLabel).perform();
+ReportLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO6800List(String attributeName, String expectedValue){
+if(RO6800List.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6800List(WebDriver driver, Properties properties){
+if (getElement_RO6800List(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "RO6800List");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO6800List(driver, properties)==null) return null;
+}
+RO6800List.isDisplayed();
+return RO6800List;
+}
+
+public WebElement verifyEnabled_RO6800List(Properties properties) throws Exception {
+try{
+RO6800List.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO6800List.isEnabled()) {
+throw new Exception("RO6800List is not Enabled");
+}
+return RO6800List;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6800List(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "RO6800List");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO6800List(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO6800List.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO6800List(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6800List.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO7070List(String attributeName, String expectedValue){
+if(RO7070List.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO7070List(WebDriver driver, Properties properties){
+if (getElement_RO7070List(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "RO7070List");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO7070List(driver, properties)==null) return null;
+}
+RO7070List.isDisplayed();
+return RO7070List;
+}
+
+public WebElement verifyEnabled_RO7070List(Properties properties) throws Exception {
+try{
+RO7070List.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO7070List.isEnabled()) {
+throw new Exception("RO7070List is not Enabled");
+}
+return RO7070List;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO7070List(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "RO7070List");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO7070List(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO7070List.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO7070List(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO7070List.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConfirmButton(Properties properties){
+ConfirmButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConfirmButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ConfirmButton).click(ConfirmButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConfirmButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ConfirmButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ConfirmButton(String attributeName, String expectedValue){
+if(ConfirmButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ConfirmButton(WebDriver driver, Properties properties){
+if (getElement_ConfirmButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "ConfirmButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ConfirmButton(driver, properties)==null) return null;
+}
+ConfirmButton.isDisplayed();
+return ConfirmButton;
+}
+
+public WebElement verifyEnabled_ConfirmButton(Properties properties) throws Exception {
+try{
+ConfirmButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ConfirmButton.isEnabled()) {
+throw new Exception("ConfirmButton is not Enabled");
+}
+return ConfirmButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ConfirmButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "ConfirmButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_CancelButton(Properties properties){
+CancelButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CancelButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CancelButton).click(CancelButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CancelButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CancelButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CancelButton(String attributeName, String expectedValue){
+if(CancelButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CancelButton(WebDriver driver, Properties properties){
+if (getElement_CancelButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "CancelButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CancelButton(driver, properties)==null) return null;
+}
+CancelButton.isDisplayed();
+return CancelButton;
+}
+
+public WebElement verifyEnabled_CancelButton(Properties properties) throws Exception {
+try{
+CancelButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CancelButton.isEnabled()) {
+throw new Exception("CancelButton is not Enabled");
+}
+return CancelButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CancelButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "CancelButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public boolean verifyAttribute_PDFRadioButton(String attributeName, String expectedValue){
+if(PDFRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PDFRadioButton(WebDriver driver, Properties properties){
+if (getElement_PDFRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "PDFRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PDFRadioButton(driver, properties)==null) return null;
+}
+PDFRadioButton.isDisplayed();
+return PDFRadioButton;
+}
+
+public WebElement verifyEnabled_PDFRadioButton(Properties properties) throws Exception {
+try{
+PDFRadioButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PDFRadioButton.isEnabled()) {
+throw new Exception("PDFRadioButton is not Enabled");
+}
+return PDFRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PDFRadioButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "PDFRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_PDFRadioButton(Properties properties){
+if(!PDFRadioButton.isSelected()){
+PDFRadioButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_PDFRadioButton(){
+return PDFRadioButton.isSelected();
+}
+
+public boolean verifyAttribute_ExcelDataOnlyRadioButton(String attributeName, String expectedValue){
+if(ExcelDataOnlyRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ExcelDataOnlyRadioButton(WebDriver driver, Properties properties){
+if (getElement_ExcelDataOnlyRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "ExcelDataOnlyRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ExcelDataOnlyRadioButton(driver, properties)==null) return null;
+}
+ExcelDataOnlyRadioButton.isDisplayed();
+return ExcelDataOnlyRadioButton;
+}
+
+public WebElement verifyEnabled_ExcelDataOnlyRadioButton(Properties properties) throws Exception {
+try{
+ExcelDataOnlyRadioButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ExcelDataOnlyRadioButton.isEnabled()) {
+throw new Exception("ExcelDataOnlyRadioButton is not Enabled");
+}
+return ExcelDataOnlyRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ExcelDataOnlyRadioButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "ExcelDataOnlyRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_ExcelDataOnlyRadioButton(Properties properties){
+if(!ExcelDataOnlyRadioButton.isSelected()){
+ExcelDataOnlyRadioButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_ExcelDataOnlyRadioButton(){
+return ExcelDataOnlyRadioButton.isSelected();
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -1955,6 +2596,66 @@ test.pass(action + " - verified");
 }
 action = "IMM_Immunizations [CloseAddImmButton]";
 if (verifyPresent_CloseAddImmButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [MoreButton]";
+if (verifyPresent_MoreButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [LaunchReportButton]";
+if (verifyPresent_LaunchReportButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [LaunchReportLabel]";
+if (verifyPresent_LaunchReportLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ReportLabel]";
+if (verifyPresent_ReportLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [RO6800List]";
+if (verifyPresent_RO6800List(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [RO7070List]";
+if (verifyPresent_RO7070List(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ConfirmButton]";
+if (verifyPresent_ConfirmButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [CancelButton]";
+if (verifyPresent_CancelButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [PDFRadioButton]";
+if (verifyPresent_PDFRadioButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ExcelDataOnlyRadioButton]";
+if (verifyPresent_ExcelDataOnlyRadioButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

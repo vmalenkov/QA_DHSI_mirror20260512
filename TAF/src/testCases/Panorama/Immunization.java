@@ -466,4 +466,30 @@ public class Immunization extends BaseTestCase{
 		return result; 
 	
 	}
+	
+	public String InDeDucRO6800Test(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+		String action = ""; 
+		try {
+ 		   //Thread.sleep(10000);
+ 		   Boolean testPass = true;
+ 		   result = "Pass";
+ 		   action = "Search Client [Search and set in context]";
+		   appModules.Panorama.IMM_SearchClientAction.SearchSetInContext(driver,  properties, test,(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
+				                                                                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
+				                                                                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)),
+				                                                                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)),
+				                                                                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5))); 		   
+ 		   action = "In DeDuc RO6800 Test";
+ 		   appModules.Panorama.IMM_InDeDucRO6800Action.InDeDucRO6800Action(driver,  properties, test);
+		  
+		  if(test.getStatus() != Status.PASS){
+			  result = "Fail";
+		  }
+		}catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+   		}
+		Util.printLog(test,action + " - " + result,5, properties);
+		return result; 
+	
+	}
 }

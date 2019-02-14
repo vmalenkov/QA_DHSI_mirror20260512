@@ -10,7 +10,7 @@ public class CodeGenerator {
 	//change name of the page for which you want to generate code	
 	//public static String pageName = "Panorama.IMM_QuickEntryPage";
 	//Use tesDataIMM for Panorama.PanoramaDashboardPage and Panorama.TermsOfAccessPage
-	private static String targetPageName = "Panorama.IMM_QuickEntryPage";
+	private static String targetPageName = "Panorama.IMM_Reports";
 	
 	//Framework parameters
 	private static boolean doSourceFileUpdate = true;

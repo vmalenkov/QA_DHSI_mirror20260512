@@ -32,6 +32,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 		String action = "";
 		boolean isPass = true;
 		pageObjects.Panorama.IMM_Immunizations immunizations=(pageObjects.Panorama.IMM_Immunizations)BasePage.getWebPage(pageObjects.Panorama.IMM_Immunizations.PAGE, driver);
+		pageObjects.Panorama.IMM_Reports reports=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
 		try{
 			  //pageObjects.Panorama.IMM_Immunizations immunizations=(pageObjects.Panorama.IMM_Immunizations)BasePage.getWebPage(pageObjects.Panorama.IMM_Immunizations.PAGE, driver);
 			  pageObjects.Panorama.IMMPage iMMPage=(pageObjects.Panorama.IMMPage)BasePage.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
@@ -269,7 +270,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			  
+		  
 		}catch (Exception e){
 			test.fail(action + " - failed");
 			try

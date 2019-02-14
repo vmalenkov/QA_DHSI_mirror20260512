@@ -111,8 +111,29 @@ public class IMM_SearchClientAction extends BaseAction{
 		WebDriverWait wait = new WebDriverWait(driver, 60);
 		try{
 			  pageObjects.Panorama.IMM_ClientSearchPage clientSearchPage1=(pageObjects.Panorama.IMM_ClientSearchPage)BasePage.getWebPage(pageObjects.Panorama.IMM_ClientSearchPage.PAGE, driver);
+			  pageObjects.Panorama.IMMPage iMMPage=(pageObjects.Panorama.IMMPage)BasePage.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
 			  
 			  Util.initResultSwitch(true);
+			  
+			  action = "Navigate to Search Client Page";
+			  if(iMMPage.verifyPresent_SearchClientLink(driver, properties)!= null) {
+				  iMMPage.click_SearchClientLink_JavascriptExecutor(driver, properties);
+				  test.pass(action + " - clicked");
+				  }else {
+					  test.fail(action + " - not present");
+				  }
+			  
+			  action = "Search Client Page [PageTitle]";
+			  if(clientSearchPage1.verifyPresent_SearchClientLabel(driver, properties)!= null) {
+				  if(clientSearchPage1.verifyText_SearchClientLabel(clientSearchPage1.defaultvalue_SearchClientLabel())) {
+					  test.pass(action + " - verified");
+				  }else {
+					  test.fail(action + " - Title [" + clientSearchPage1.getText_SearchClientLabel() 
+					  				+ "] doesn't match expected [" + clientSearchPage1.defaultvalue_SearchClientLabel() + "]");
+				  }
+			  }else {
+				  test.fail(action + " - not present");
+			  }
 			  
 			  action = "Search Client Page [Select Gender]";
 			  if(clientSearchPage1.verifyPresent_GenderDropDown(driver, properties)!= null && clientSearchPage1.verifyPresent_GenderSelectButton(driver, properties)!= null) {
