@@ -467,7 +467,7 @@ public class Immunization extends BaseTestCase{
 	
 	}
 	
-	public String InDeDucRO6800Test(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String InDeDucRO6800ImmsProfileTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -475,7 +475,7 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		    		   
  		   action = "In DeDuc RO6800 Test";
- 		   appModules.Panorama.IMM_InDeDucRO6800Action.InDeDucRO6800Action(driver,  properties, test, ExcelUtils, dataRowNumber);
+ 		   appModules.Panorama.IMM_InDeDucRO6800ImmsProfileAction.InDeDucRO6800Action(driver,  properties, test, ExcelUtils, dataRowNumber);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
@@ -488,7 +488,7 @@ public class Immunization extends BaseTestCase{
 	
 	}
 	
-	public String InDeDucRO7070Test(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String InDeDucRO7070ImmsProfileTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -496,7 +496,7 @@ public class Immunization extends BaseTestCase{
  		   result = "Pass";
  		   	   
  		   action = "In DeDuc RO7070 Test";
- 		   appModules.Panorama.IMM_InDeDucRO7070Action.InDeDucRO7070Action(driver,  properties, test, ExcelUtils, dataRowNumber);
+ 		   appModules.Panorama.IMM_InDeDucRO7070ImmsProfileAction.InDeDucRO7070Action(driver,  properties, test, ExcelUtils, dataRowNumber);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
