@@ -126,11 +126,8 @@ return defaultvalue_LaunchReportLabel;
 @SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReportLabel")
 private WebElement ReportLabel;
 
-@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6800List")
-private WebElement RO6800List;
-
-@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7070List")
-private WebElement RO7070List;
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReportList")
+private WebElement ReportList;
 
 @SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConfirmButton")
 private WebElement ConfirmButton;
@@ -2116,49 +2113,49 @@ ReportLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_RO6800List(String attributeName, String expectedValue){
-if(RO6800List.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_ReportList(String attributeName, String expectedValue){
+if(ReportList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_RO6800List(WebDriver driver, Properties properties){
-if (getElement_RO6800List(driver, properties) == null) {
+public WebElement verifyPresent_ReportList(WebDriver driver, Properties properties){
+if (getElement_ReportList(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "RO6800List");
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "ReportList");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_RO6800List(driver, properties)==null) return null;
+if (getElement_ReportList(driver, properties)==null) return null;
 }
-RO6800List.isDisplayed();
-return RO6800List;
+ReportList.isDisplayed();
+return ReportList;
 }
 
-public WebElement verifyEnabled_RO6800List(Properties properties) throws Exception {
+public WebElement verifyEnabled_ReportList(Properties properties) throws Exception {
 try{
-RO6800List.isDisplayed();
+ReportList.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!RO6800List.isEnabled()) {
-throw new Exception("RO6800List is not Enabled");
+if(!ReportList.isEnabled()) {
+throw new Exception("ReportList is not Enabled");
 }
-return RO6800List;
+return ReportList;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_RO6800List(WebDriver driver, Properties properties){
+public WebElement getElement_ReportList(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, IMM_Immunizations.PAGE, "RO6800List");
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "ReportList");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_RO6800List(String inputdata, Properties properties){
+public void select_ReportList(String inputdata, Properties properties){
 if(inputdata.trim().length()==0)return;
-List<WebElement> options = RO6800List.findElements(By.tagName("li"));
+List<WebElement> options = ReportList.findElements(By.tagName("li"));
 for (WebElement option : options) {
 if (option.getText().equalsIgnoreCase(inputdata)) {
 option.click();
@@ -2166,67 +2163,9 @@ break;}}
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void selectbyind_RO6800List(int inputdata, Properties properties) throws Exception {
+public void selectbyind_ReportList(int inputdata, Properties properties) throws Exception {
 if(inputdata < 0)return;
-List<WebElement> options = RO6800List.findElements(By.tagName("li"));
-if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
-options.get(inputdata).click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public boolean verifyAttribute_RO7070List(String attributeName, String expectedValue){
-if(RO7070List.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO7070List(WebDriver driver, Properties properties){
-if (getElement_RO7070List(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "RO7070List");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_RO7070List(driver, properties)==null) return null;
-}
-RO7070List.isDisplayed();
-return RO7070List;
-}
-
-public WebElement verifyEnabled_RO7070List(Properties properties) throws Exception {
-try{
-RO7070List.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!RO7070List.isEnabled()) {
-throw new Exception("RO7070List is not Enabled");
-}
-return RO7070List;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO7070List(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, IMM_Immunizations.PAGE, "RO7070List");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void select_RO7070List(String inputdata, Properties properties){
-if(inputdata.trim().length()==0)return;
-List<WebElement> options = RO7070List.findElements(By.tagName("li"));
-for (WebElement option : options) {
-if (option.getText().equalsIgnoreCase(inputdata)) {
-option.click();
-break;}}
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void selectbyind_RO7070List(int inputdata, Properties properties) throws Exception {
-if(inputdata < 0)return;
-List<WebElement> options = RO7070List.findElements(By.tagName("li"));
+List<WebElement> options = ReportList.findElements(By.tagName("li"));
 if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
 options.get(inputdata).click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -2624,14 +2563,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_Immunizations [RO6800List]";
-if (verifyPresent_RO6800List(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "IMM_Immunizations [RO7070List]";
-if (verifyPresent_RO7070List(driver, properties) == null) {
+action = "IMM_Immunizations [ReportList]";
+if (verifyPresent_ReportList(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

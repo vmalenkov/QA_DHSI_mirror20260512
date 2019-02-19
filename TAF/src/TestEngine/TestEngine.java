@@ -162,9 +162,15 @@ public class TestEngine {
 						properties.runStatus = 2;
 						properties.runComments += testCase + "[" + result + "];" + System.lineSeparator();
 						
+						if(Util.isAlertPresent(driver)){
+				            System.out.println(Util.isAlertPresent(driver));
+				            driver.switchTo().alert().accept();
+				            Thread.sleep(properties.waitLong * 2);
+				        }
+						
 						Method methodTakeScreenShot = testClass.getMethod("takeScreenShot", String.class, ExtentTest.class,
 																			WebDriver.class, String.class);
-						methodTakeScreenShot.invoke(oTest, testCase,test,driver, reportFolder);
+						methodTakeScreenShot.invoke(oTest, testCase, test, driver, reportFolder);
 					}
 					
 					this.tcLog.put(testCase, result);
