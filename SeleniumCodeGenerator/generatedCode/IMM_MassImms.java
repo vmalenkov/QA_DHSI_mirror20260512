@@ -33,6 +33,9 @@ private WebElement EventIDTextBox;
 @SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchEventButton")
 private WebElement SearchEventButton;
 
+@SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SelectEventRadioButton")
+private WebElement SelectEventRadioButton;
+
 @SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CreateButton")
 private WebElement CreateButton;
 
@@ -496,6 +499,57 @@ return waitForObject(driver, properties, IMM_MassImms.PAGE, "SearchEventButton")
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
+}
+
+public boolean verifyAttribute_SelectEventRadioButton(String attributeName, String expectedValue){
+if(SelectEventRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SelectEventRadioButton(WebDriver driver, Properties properties){
+if (getElement_SelectEventRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_MassImms.PAGE, "SelectEventRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SelectEventRadioButton(driver, properties)==null) return null;
+}
+SelectEventRadioButton.isDisplayed();
+return SelectEventRadioButton;
+}
+
+public WebElement verifyEnabled_SelectEventRadioButton(Properties properties) throws Exception {
+try{
+SelectEventRadioButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SelectEventRadioButton.isEnabled()) {
+throw new Exception("SelectEventRadioButton is not Enabled");
+}
+return SelectEventRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SelectEventRadioButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_MassImms.PAGE, "SelectEventRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_SelectEventRadioButton(Properties properties){
+if(!SelectEventRadioButton.isSelected()){
+SelectEventRadioButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_SelectEventRadioButton(){
+return SelectEventRadioButton.isSelected();
 }
 
 public void click_CreateButton(Properties properties){
@@ -4796,6 +4850,12 @@ test.pass(action + " - verified");
 }
 action = "IMM_MassImms [SearchEventButton]";
 if (verifyPresent_SearchEventButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_MassImms [SelectEventRadioButton]";
+if (verifyPresent_SelectEventRadioButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

@@ -30,7 +30,7 @@ import utility.Util;
 
 public class IMM_InDeDucRO6800Action extends BaseAction{	
 
-	public static void InDeDucRO6800Action(WebDriver driver,Properties properties, ExtentTest test, ExcelUtils ExcelUtils, String dataRowNumber) throws Exception{
+	public static void InDeDucRO6800Action(WebDriver driver,Properties properties, ExtentTest test, ExcelUtils ExcelUtils, String dataRowNumber, String request) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		pageObjects.Panorama.IMM_Immunizations immunizations=(pageObjects.Panorama.IMM_Immunizations)BasePage.getWebPage(pageObjects.Panorama.IMM_Immunizations.PAGE, driver);
@@ -102,26 +102,30 @@ public class IMM_InDeDucRO6800Action extends BaseAction{
 			  action = "Verify Client ID text box";
 			  if(reports.verifyPresent_RO6800ClientIDTextBox(driver, properties)!= null) {
 				  clientID = reports.getText_RO6800ClientIDTextBox();
-				 test.pass(action + " - verified");
+				  test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
+			  String massImmsID = null;
 			  action = "Verify Mass Imms Event ID text box";
 			  if(reports.verifyPresent_RO6800MassImmsIDTextBox(driver, properties)!= null) {
+				   massImmsID = reports.getText_RO6800MassImmsIDTextBox();
 				   test.pass(action + " - verified");
 			  }else {
 			       test.fail(action + " - not present");
 		      }
-			    
+			  
+			  String resultSetID = null;
 			  action = "Verify Result Set ID text box";
 			  if(reports.verifyPresent_RO6800ResultSetIDTextBox(driver, properties)!= null) {
+				   resultSetID = reports.getText_RO6800ResultSetIDTextBox();
 				   test.pass(action + " - verified");
 			  }else {
 			       test.fail(action + " - not present");
 		      } 
 			  
-			  String request = "/phsdsm/ImmsWeb/pages/recordImms/recordImms.xhtml";
+			  //String request = "/phsdsm/ImmsWeb/pages/recordImms/recordImms.xhtml";
 			  String res = "";
 			  String param1 = BaseAction.buildRequest(driver, "reportLaunch:reportLaunchDialogId:dialogForm");
 			  String viewState = param1.substring(param1.indexOf("ViewState=")+10,param1.length());
@@ -162,6 +166,24 @@ public class IMM_InDeDucRO6800Action extends BaseAction{
 				       test.pass(action + " - verified");
 				     } else {
 					          test.fail(action + " " +clientID + " - is not in report text");  
+				             }
+			         }
+				  if(!massImmsID.equals(""))
+				    {
+				      if(res.contains(massImmsID))
+				    {
+				       test.pass(action + " - verified");
+				     } else {
+					          test.fail(action + " " +massImmsID + " - is not in report text");  
+				             }
+			         }
+				  if(!resultSetID.equals(""))
+				    {
+				      if(res.contains(resultSetID))
+				    {
+				       test.pass(action + " - verified");
+				     } else {
+					          test.fail(action + " " +resultSetID + " - is not in report text");  
 				             }
 			         }
 			  }

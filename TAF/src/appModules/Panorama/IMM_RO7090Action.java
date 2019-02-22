@@ -111,7 +111,7 @@ public class IMM_RO7090Action extends BaseAction{
 		     }
 			  
 			  action = "Verify Date Immunization Administered or Wasted - From text box";
-			    if(reports.verifyPresent_DateFromTextBox(driver, properties)!= null) {
+			    if(reports.verifyPresent_RO7090DateAdminFromTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -121,9 +121,9 @@ public class IMM_RO7090Action extends BaseAction{
 			  if(!dateFrom.equals(""))
 			  {
 			    action = "Enter from Date";
-			    if(reports.verifyPresent_DateFromTextBox(driver, properties)!= null) {
-			    	reports.waitForDisabledElement(driver, reports.getElement_DateFromTextBox(driver, properties), properties);
-			    	reports.fill_DateFromTextBox(dateFrom, 1000);
+			    if(reports.verifyPresent_RO7090DateAdminFromTextBox(driver, properties)!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7090DateAdminFromTextBox(driver, properties), properties);
+			    	reports.fill_RO7090DateAdminFromTextBox(dateFrom, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
@@ -132,7 +132,7 @@ public class IMM_RO7090Action extends BaseAction{
 			  
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Date Immunization Administered or Wasted - To text box";
-			    if(reports.verifyPresent_DateToTextBox(driver, properties)!= null) {
+			    if(reports.verifyPresent_RO7090DateAdminToTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -142,9 +142,9 @@ public class IMM_RO7090Action extends BaseAction{
 			  if(!dateTo.equals(""))
 			  {
 			    action = "Enter To date";
-			    if(reports.verifyPresent_DateToTextBox(driver, properties)!= null) {
-			    	reports.waitForDisabledElement(driver, reports.getElement_DateToTextBox(driver, properties), properties);
-			    	reports.fill_DateToTextBox(dateTo, 1000);
+			    if(reports.verifyPresent_RO7090DateAdminToTextBox(driver, properties)!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7090DateAdminToTextBox(driver, properties), properties);
+			    	reports.fill_RO7090DateAdminToTextBox(dateTo, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");

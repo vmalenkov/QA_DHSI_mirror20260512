@@ -474,7 +474,7 @@ public class Immunization extends BaseTestCase{
  		   Boolean testPass = true;
  		   result = "Pass";
  		    		   
- 		   action = "In DeDuc RO6800 Test";
+ 		   action = "In DeDuc RO6800 from Imms profile Test";
  		   appModules.Panorama.IMM_InDeDucRO6800ImmsProfileAction.InDeDucRO6800Action(driver,  properties, test, ExcelUtils, dataRowNumber);
 		  
 		  if(test.getStatus() != Status.PASS){
@@ -495,8 +495,50 @@ public class Immunization extends BaseTestCase{
  		   Boolean testPass = true;
  		   result = "Pass";
  		   	   
- 		   action = "In DeDuc RO7070 Test";
+ 		   action = "In DeDuc RO7070 from Imms profile Test";
  		   appModules.Panorama.IMM_InDeDucRO7070ImmsProfileAction.InDeDucRO7070Action(driver,  properties, test, ExcelUtils, dataRowNumber);
+		  
+		  if(test.getStatus() != Status.PASS){
+			  result = "Fail";
+		  }
+		}catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+   		}
+		Util.printLog(test,action + " - " + result,5, properties);
+		return result; 
+	
+	}
+	
+	public String InDeDucRO6800MassImmsTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+		String action = ""; 
+		try {
+ 		   //Thread.sleep(10000);
+ 		   Boolean testPass = true;
+ 		   result = "Pass";
+ 		    		   
+ 		   action = "In DeDuc RO6800 from Mass Imms worksheet Test";
+ 		   appModules.Panorama.IMM_InDeDucRO6800MassImmsAction.InDeDucRO6800Action(driver,  properties, test, ExcelUtils, dataRowNumber);
+		  
+		  if(test.getStatus() != Status.PASS){
+			  result = "Fail";
+		  }
+		}catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+   		}
+		Util.printLog(test,action + " - " + result,5, properties);
+		return result; 
+	
+	}
+	
+	public String InDeDucRO7090MassImmsTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+		String action = ""; 
+		try {
+ 		   //Thread.sleep(10000);
+ 		   Boolean testPass = true;
+ 		   result = "Pass";
+ 		    		   
+ 		   action = "In DeDuc RO7070 from Mass Imms worksheet Test";
+ 		   appModules.Panorama.IMM_InDeDucRO7090MassImmsAction.InDeDucRO7090Action(driver,  properties, test, ExcelUtils, dataRowNumber);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";

@@ -30,7 +30,7 @@ import utility.Util;
 
 public class IMM_InDeDucRO7070Action extends BaseAction{	
 
-	public static void InDeDucRO7070Action(WebDriver driver,Properties properties, ExtentTest test, ExcelUtils ExcelUtils, String dataRowNumber) throws Exception{
+	public static void InDeDucRO7070Action(WebDriver driver,Properties properties, ExtentTest test, ExcelUtils ExcelUtils, String dataRowNumber, String request) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		pageObjects.Panorama.IMM_Immunizations immunizations=(pageObjects.Panorama.IMM_Immunizations)BasePage.getWebPage(pageObjects.Panorama.IMM_Immunizations.PAGE, driver);
@@ -134,7 +134,7 @@ public class IMM_InDeDucRO7070Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        }  
 			  
-			  String request = "/phsdsm/ImmsWeb/pages/recordImms/recordImms.xhtml";
+			  //String request = "/phsdsm/ImmsWeb/pages/recordImms/recordImms.xhtml";
 			  String res = "";
 			  String param1 = BaseAction.buildRequest(driver, "reportLaunch:reportLaunchDialogId:dialogForm");
 			  String viewState = param1.substring(param1.indexOf("ViewState=")+10,param1.length());

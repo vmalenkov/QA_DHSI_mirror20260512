@@ -595,6 +595,12 @@ return defaultvalue_RO7090Link;
 }
 
 
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090DateAdminFromTextBox")
+private WebElement RO7090DateAdminFromTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090DateAdminToTextBox")
+private WebElement RO7090DateAdminToTextBox;
+
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090AvailableAgentTextBox")
 private WebElement RO7090AvailableAgentTextBox;
 
@@ -12450,6 +12456,168 @@ RO7090Link.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void fill_RO7090DateAdminFromTextBox(String expectedValue, long millis) throws Exception {
+RO7090DateAdminFromTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO7090DateAdminFromTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO7090DateAdminFromTextBox(Properties properties){
+RO7090DateAdminFromTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO7090DateAdminFromTextBox(Properties properties){
+RO7090DateAdminFromTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO7090DateAdminFromTextBox(){
+return RO7090DateAdminFromTextBox.getAttribute("value");
+}
+
+public void assertText_RO7090DateAdminFromTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO7090DateAdminFromTextBox.getText());
+}
+
+public boolean verifyText_RO7090DateAdminFromTextBox(String expectedValue){
+if(RO7090DateAdminFromTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO7090DateAdminFromTextBox(String attributeName, String expectedValue){
+if(RO7090DateAdminFromTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO7090DateAdminFromTextBox(WebDriver driver, Properties properties){
+if (getElement_RO7090DateAdminFromTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO7090DateAdminFromTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO7090DateAdminFromTextBox(driver, properties)==null) return null;
+}
+RO7090DateAdminFromTextBox.isDisplayed();
+return RO7090DateAdminFromTextBox;
+}
+
+public WebElement verifyEnabled_RO7090DateAdminFromTextBox(Properties properties) throws Exception {
+try{
+RO7090DateAdminFromTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO7090DateAdminFromTextBox.isEnabled()) {
+throw new Exception("RO7090DateAdminFromTextBox is not Enabled");
+}
+return RO7090DateAdminFromTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO7090DateAdminFromTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO7090DateAdminFromTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO7090DateAdminFromTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO7090DateAdminFromTextBox).perform();
+RO7090DateAdminFromTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_RO7090DateAdminToTextBox(String expectedValue, long millis) throws Exception {
+RO7090DateAdminToTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO7090DateAdminToTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO7090DateAdminToTextBox(Properties properties){
+RO7090DateAdminToTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO7090DateAdminToTextBox(Properties properties){
+RO7090DateAdminToTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO7090DateAdminToTextBox(){
+return RO7090DateAdminToTextBox.getAttribute("value");
+}
+
+public void assertText_RO7090DateAdminToTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO7090DateAdminToTextBox.getText());
+}
+
+public boolean verifyText_RO7090DateAdminToTextBox(String expectedValue){
+if(RO7090DateAdminToTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO7090DateAdminToTextBox(String attributeName, String expectedValue){
+if(RO7090DateAdminToTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO7090DateAdminToTextBox(WebDriver driver, Properties properties){
+if (getElement_RO7090DateAdminToTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO7090DateAdminToTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO7090DateAdminToTextBox(driver, properties)==null) return null;
+}
+RO7090DateAdminToTextBox.isDisplayed();
+return RO7090DateAdminToTextBox;
+}
+
+public WebElement verifyEnabled_RO7090DateAdminToTextBox(Properties properties) throws Exception {
+try{
+RO7090DateAdminToTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO7090DateAdminToTextBox.isEnabled()) {
+throw new Exception("RO7090DateAdminToTextBox is not Enabled");
+}
+return RO7090DateAdminToTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO7090DateAdminToTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO7090DateAdminToTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO7090DateAdminToTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO7090DateAdminToTextBox).perform();
+RO7090DateAdminToTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void fill_RO7090AvailableAgentTextBox(String expectedValue, long millis) throws Exception {
 RO7090AvailableAgentTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -20333,6 +20501,18 @@ test.pass(action + " - verified");
 }
 action = "IMM_Reports [RO7090Link]";
 if (verifyPresent_RO7090Link(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO7090DateAdminFromTextBox]";
+if (verifyPresent_RO7090DateAdminFromTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO7090DateAdminToTextBox]";
+if (verifyPresent_RO7090DateAdminToTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

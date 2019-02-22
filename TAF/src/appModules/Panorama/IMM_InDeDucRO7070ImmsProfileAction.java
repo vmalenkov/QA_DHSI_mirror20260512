@@ -88,8 +88,8 @@ public class IMM_InDeDucRO7070ImmsProfileAction extends BaseAction{
 			     }
 			  }
 			  //Thread.sleep(properties.waitShort);
-			  
-			  appModules.Panorama.IMM_InDeDucRO7070Action.InDeDucRO7070Action(driver, properties, test, ExcelUtils, dataRowNumber);
+			  String request = "/phsdsm/ImmsWeb/pages/recordImms/recordImms.xhtml";
+			  appModules.Panorama.IMM_InDeDucRO7070Action.InDeDucRO7070Action(driver, properties, test, ExcelUtils, dataRowNumber, request);
 			  
 			  
 		}catch (Exception e){
