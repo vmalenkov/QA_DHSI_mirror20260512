@@ -537,7 +537,7 @@ public class Immunization extends BaseTestCase{
  		   Boolean testPass = true;
  		   result = "Pass";
  		    		   
- 		   action = "In DeDuc RO7070 from Mass Imms worksheet Test";
+ 		   action = "In DeDuc RO7090 from Mass Imms worksheet Test";
  		   appModules.Panorama.IMM_InDeDucRO7090MassImmsAction.InDeDucRO7090Action(driver,  properties, test, ExcelUtils, dataRowNumber);
 		  
 		  if(test.getStatus() != Status.PASS){
