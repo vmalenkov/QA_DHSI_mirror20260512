@@ -65,6 +65,12 @@ private WebElement BExcelRadioButton;
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "BExcelDataRadioButton")
 private WebElement BExcelDataRadioButton;
 
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InDeDucExcelRadioButton")
+private WebElement InDeDucExcelRadioButton;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InDeDucExcelDataRadioButton")
+private WebElement InDeDucExcelDataRadioButton;
+
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DateFromTextBox")
 private WebElement DateFromTextBox;
 
@@ -629,6 +635,12 @@ public String defaultvalue_RO7090BLink (){
 return defaultvalue_RO7090BLink;
 }
 
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090BDateAdminFromTextBox")
+private WebElement RO7090BDateAdminFromTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090BDateAdminToTextBox")
+private WebElement RO7090BDateAdminToTextBox;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090BSDLTextBox")
 private WebElement RO7090BSDLTextBox;
@@ -1640,6 +1652,108 @@ try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 
 public boolean isChecked_BExcelDataRadioButton(){
 return BExcelDataRadioButton.isSelected();
+}
+
+public boolean verifyAttribute_InDeDucExcelRadioButton(String attributeName, String expectedValue){
+if(InDeDucExcelRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_InDeDucExcelRadioButton(WebDriver driver, Properties properties){
+if (getElement_InDeDucExcelRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "InDeDucExcelRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_InDeDucExcelRadioButton(driver, properties)==null) return null;
+}
+InDeDucExcelRadioButton.isDisplayed();
+return InDeDucExcelRadioButton;
+}
+
+public WebElement verifyEnabled_InDeDucExcelRadioButton(Properties properties) throws Exception {
+try{
+InDeDucExcelRadioButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!InDeDucExcelRadioButton.isEnabled()) {
+throw new Exception("InDeDucExcelRadioButton is not Enabled");
+}
+return InDeDucExcelRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_InDeDucExcelRadioButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "InDeDucExcelRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_InDeDucExcelRadioButton(Properties properties){
+if(!InDeDucExcelRadioButton.isSelected()){
+InDeDucExcelRadioButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_InDeDucExcelRadioButton(){
+return InDeDucExcelRadioButton.isSelected();
+}
+
+public boolean verifyAttribute_InDeDucExcelDataRadioButton(String attributeName, String expectedValue){
+if(InDeDucExcelDataRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_InDeDucExcelDataRadioButton(WebDriver driver, Properties properties){
+if (getElement_InDeDucExcelDataRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "InDeDucExcelDataRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_InDeDucExcelDataRadioButton(driver, properties)==null) return null;
+}
+InDeDucExcelDataRadioButton.isDisplayed();
+return InDeDucExcelDataRadioButton;
+}
+
+public WebElement verifyEnabled_InDeDucExcelDataRadioButton(Properties properties) throws Exception {
+try{
+InDeDucExcelDataRadioButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!InDeDucExcelDataRadioButton.isEnabled()) {
+throw new Exception("InDeDucExcelDataRadioButton is not Enabled");
+}
+return InDeDucExcelDataRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_InDeDucExcelDataRadioButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "InDeDucExcelDataRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_InDeDucExcelDataRadioButton(Properties properties){
+if(!InDeDucExcelDataRadioButton.isSelected()){
+InDeDucExcelDataRadioButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_InDeDucExcelDataRadioButton(){
+return InDeDucExcelDataRadioButton.isSelected();
 }
 
 public void fill_DateFromTextBox(String expectedValue, long millis) throws Exception {
@@ -13217,6 +13331,168 @@ RO7090BLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void fill_RO7090BDateAdminFromTextBox(String expectedValue, long millis) throws Exception {
+RO7090BDateAdminFromTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO7090BDateAdminFromTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO7090BDateAdminFromTextBox(Properties properties){
+RO7090BDateAdminFromTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO7090BDateAdminFromTextBox(Properties properties){
+RO7090BDateAdminFromTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO7090BDateAdminFromTextBox(){
+return RO7090BDateAdminFromTextBox.getAttribute("value");
+}
+
+public void assertText_RO7090BDateAdminFromTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO7090BDateAdminFromTextBox.getText());
+}
+
+public boolean verifyText_RO7090BDateAdminFromTextBox(String expectedValue){
+if(RO7090BDateAdminFromTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO7090BDateAdminFromTextBox(String attributeName, String expectedValue){
+if(RO7090BDateAdminFromTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO7090BDateAdminFromTextBox(WebDriver driver, Properties properties){
+if (getElement_RO7090BDateAdminFromTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO7090BDateAdminFromTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO7090BDateAdminFromTextBox(driver, properties)==null) return null;
+}
+RO7090BDateAdminFromTextBox.isDisplayed();
+return RO7090BDateAdminFromTextBox;
+}
+
+public WebElement verifyEnabled_RO7090BDateAdminFromTextBox(Properties properties) throws Exception {
+try{
+RO7090BDateAdminFromTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO7090BDateAdminFromTextBox.isEnabled()) {
+throw new Exception("RO7090BDateAdminFromTextBox is not Enabled");
+}
+return RO7090BDateAdminFromTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO7090BDateAdminFromTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO7090BDateAdminFromTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO7090BDateAdminFromTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO7090BDateAdminFromTextBox).perform();
+RO7090BDateAdminFromTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_RO7090BDateAdminToTextBox(String expectedValue, long millis) throws Exception {
+RO7090BDateAdminToTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO7090BDateAdminToTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO7090BDateAdminToTextBox(Properties properties){
+RO7090BDateAdminToTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO7090BDateAdminToTextBox(Properties properties){
+RO7090BDateAdminToTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO7090BDateAdminToTextBox(){
+return RO7090BDateAdminToTextBox.getAttribute("value");
+}
+
+public void assertText_RO7090BDateAdminToTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO7090BDateAdminToTextBox.getText());
+}
+
+public boolean verifyText_RO7090BDateAdminToTextBox(String expectedValue){
+if(RO7090BDateAdminToTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO7090BDateAdminToTextBox(String attributeName, String expectedValue){
+if(RO7090BDateAdminToTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO7090BDateAdminToTextBox(WebDriver driver, Properties properties){
+if (getElement_RO7090BDateAdminToTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO7090BDateAdminToTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO7090BDateAdminToTextBox(driver, properties)==null) return null;
+}
+RO7090BDateAdminToTextBox.isDisplayed();
+return RO7090BDateAdminToTextBox;
+}
+
+public WebElement verifyEnabled_RO7090BDateAdminToTextBox(Properties properties) throws Exception {
+try{
+RO7090BDateAdminToTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO7090BDateAdminToTextBox.isEnabled()) {
+throw new Exception("RO7090BDateAdminToTextBox is not Enabled");
+}
+return RO7090BDateAdminToTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO7090BDateAdminToTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO7090BDateAdminToTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO7090BDateAdminToTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO7090BDateAdminToTextBox).perform();
+RO7090BDateAdminToTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void fill_RO7090BSDLTextBox(String expectedValue, long millis) throws Exception {
 RO7090BSDLTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -19605,6 +19881,18 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
+action = "IMM_Reports [InDeDucExcelRadioButton]";
+if (verifyPresent_InDeDucExcelRadioButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [InDeDucExcelDataRadioButton]";
+if (verifyPresent_InDeDucExcelDataRadioButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
 action = "IMM_Reports [DateFromTextBox]";
 if (verifyPresent_DateFromTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
@@ -20561,6 +20849,18 @@ test.pass(action + " - verified");
 }
 action = "IMM_Reports [RO7090BLink]";
 if (verifyPresent_RO7090BLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO7090BDateAdminFromTextBox]";
+if (verifyPresent_RO7090BDateAdminFromTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO7090BDateAdminToTextBox]";
+if (verifyPresent_RO7090BDateAdminToTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

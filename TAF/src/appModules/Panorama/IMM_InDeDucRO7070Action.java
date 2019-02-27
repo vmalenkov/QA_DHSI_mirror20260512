@@ -156,7 +156,7 @@ public class IMM_InDeDucRO7070Action extends BaseAction{
 					  //Provide form id in BaseAction.buildRequest method for which encoded key value paired request build is required to generate report
 					  BaseAction.postFormData(driver, properties, properties.host, request, "POST", properties.user, properties.psw, param1, "binary").replaceAll("[^A-Za-z0-9]+", "");
 					  res = BaseAction.postFormData(driver, properties, properties.host, request, "POST", properties.user, properties.psw, BaseAction.buildRequest(driver, "reportLaunch:reportLaunchDialogId:dialogForm"), "pdf").replaceAll("[^A-Za-z0-9]+", "");
-					  System.out.println(res);
+					  //System.out.println(res);
 				  test.pass(action + " - verified");
 				  } else {
 					  test.fail(action + " - not clickable");  

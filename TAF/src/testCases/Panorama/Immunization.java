@@ -550,4 +550,25 @@ public class Immunization extends BaseTestCase{
 		return result; 
 	
 	}
+	
+	public String InDeDucRO7090BMassImmsTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+		String action = ""; 
+		try {
+ 		   //Thread.sleep(10000);
+ 		   Boolean testPass = true;
+ 		   result = "Pass";
+ 		    		   
+ 		   action = "In DeDuc RO7090B from Mass Imms worksheet Test";
+ 		   appModules.Panorama.IMM_InDeDucRO7090BMassImmsAction.InDeDucRO7090BAction(driver,  properties, test, ExcelUtils, dataRowNumber);
+		  
+		  if(test.getStatus() != Status.PASS){
+			  result = "Fail";
+		  }
+		}catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+   		}
+		Util.printLog(test,action + " - " + result,5, properties);
+		return result; 
+	
+	}
 }
