@@ -60,7 +60,14 @@ public class eHealthPortalAction extends BaseAction{
 				test.pass(action + " - clicked");
 				
 			}
+			if(eHealthPortalPage.getElement_AgreeButton(driver, properties) != null)
+			{
 			eHealthPortalPage.click_AgreeButton(properties);
+			} else
+			{
+				eHealthPortalPage.findObj(driver, IdentifierType.xpath, ".//a[contains(text(),'Panorama Immunization')]", false,properties.waitShort/1000, properties).click();	
+				eHealthPortalPage.click_AgreeButton(properties);
+			}
 			//change tab
 			//BaseAction.switchToWindow(driver, "gateway");
 			

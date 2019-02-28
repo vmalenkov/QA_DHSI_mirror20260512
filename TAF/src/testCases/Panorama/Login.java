@@ -72,9 +72,9 @@ public class Login extends BaseTestCase{
 			//    driver.switchTo().window(winHandle);
 			//}
 			// Switch window: Panorama-IMMU-AUP
-			action = "LoginPage_PPE [eHealth Portal - Panorama Window]";
-			if (appModules.BaseAction.waitForWindow(driver,"panorama.prod",properties)) {    //for PROD
-			//	if (appModules.BaseAction.waitForWindow(driver,"trpanoramadhir.prod")) {  //for TRAIN
+			action = "LoginPage_PROD [eHealth Portal - Panorama Window]";
+			if (appModules.BaseAction.waitForWindow(driver,"panorama|trpanoramadhir.prod",properties)) {    //for PROD
+			//	if (appModules.BaseAction.waitForWindow(driver,"trpanoramadhir.prod",properties)) {  //for TRAIN
 				test.pass(action + " - switch");
 			} else {
 				throw new Exception(action);
