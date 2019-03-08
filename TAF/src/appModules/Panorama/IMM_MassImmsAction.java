@@ -741,13 +741,15 @@ public class IMM_MassImmsAction extends BaseAction{
 		     }
 			  
 			  Thread.sleep(properties.waitShort);
-			  
-			  if(massImms.getElement_ConfirmationLabel(driver, properties) != null)
+			  if(massImms.getElement_ImmsSavedLabel(driver, properties) == null)
 			  {
+			    if(massImms.getElement_ConfirmationLabel(driver, properties) != null)
+			    {
 				  massImms.click_ConfirmButton(properties);
-			  }
+			     }
+			   }
 			  
-			  Thread.sleep(properties.waitShort);
+			  //Thread.sleep(properties.waitShort);
 			  
 			  element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
 			  
@@ -756,8 +758,8 @@ public class IMM_MassImmsAction extends BaseAction{
 				  if(massImms.verifyText_ImmsSavedLabel(massImms.defaultvalue_ImmsSavedLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
-					  test.fail(action + " - Title [" + massImms.getText_ConsentSavedLabel() 
-					  				+ "] doesn't match expected [" + massImms.defaultvalue_ConsentSavedLabel() + "]");
+					  test.fail(action + " - Title [" + massImms.getText_ImmsSavedLabel() 
+					  				+ "] doesn't match expected [" + massImms.defaultvalue_ImmsSavedLabel() + "]");
 				  }
 			  }else {
 				  test.fail(action + " - not present");
@@ -786,14 +788,15 @@ public class IMM_MassImmsAction extends BaseAction{
 			{
 			if(massImms.verifyPresent_CloseRecordImmButton(driver, properties)!= null)
 				massImms.click_CloseRecordImmButton(properties);
-			}
+			 }
 			catch(ElementNotVisibleException e1) {}
 			try
 			{
 			if(massImms.verifyPresent_CloseRecordConsentButton(driver, properties)!= null)
 				massImms.click_CloseRecordConsentButton(properties);
-			}
-			catch(ElementNotVisibleException e2) {}
+			 }
+			catch(ElementNotVisibleException e2){}
+			massImms.click_ReturnButton(properties);
 			throw e;
 		}
 	}
