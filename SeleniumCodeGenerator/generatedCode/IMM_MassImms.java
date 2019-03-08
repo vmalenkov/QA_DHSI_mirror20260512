@@ -263,6 +263,12 @@ private WebElement SiteLabel;
 @SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SaveImmsButton")
 private WebElement SaveImmsButton;
 
+@SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConfirmationLabel")
+private WebElement ConfirmationLabel;
+
+@SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConfirmButton")
+private WebElement ConfirmButton;
+
 @SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmsSavedLabel")
 private WebElement ImmsSavedLabel;
 private String defaultvalue_ImmsSavedLabel = "The immunization(s) have been saved successfully. The selected client forecast information will be refreshed by the next appropriate forecaster batch job.";
@@ -4503,6 +4509,143 @@ return null;
 }
 }
 
+public void click_ConfirmationLabel(Properties properties){
+ConfirmationLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConfirmationLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ConfirmationLabel).click(ConfirmationLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConfirmationLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ConfirmationLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ConfirmationLabel(){
+return ConfirmationLabel.getText();
+}
+
+public void assertText_ConfirmationLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ConfirmationLabel.getText());
+}
+
+public boolean verifyText_ConfirmationLabel(String expectedValue){
+if(ConfirmationLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ConfirmationLabel(String attributeName, String expectedValue){
+if(ConfirmationLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ConfirmationLabel(WebDriver driver, Properties properties){
+if (getElement_ConfirmationLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_MassImms.PAGE, "ConfirmationLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ConfirmationLabel(driver, properties)==null) return null;
+}
+ConfirmationLabel.isDisplayed();
+return ConfirmationLabel;
+}
+
+public WebElement verifyEnabled_ConfirmationLabel(Properties properties) throws Exception {
+try{
+ConfirmationLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ConfirmationLabel.isEnabled()) {
+throw new Exception("ConfirmationLabel is not Enabled");
+}
+return ConfirmationLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ConfirmationLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_MassImms.PAGE, "ConfirmationLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ConfirmationLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ConfirmationLabel).perform();
+ConfirmationLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConfirmButton(Properties properties){
+ConfirmButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConfirmButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ConfirmButton).click(ConfirmButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConfirmButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ConfirmButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ConfirmButton(String attributeName, String expectedValue){
+if(ConfirmButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ConfirmButton(WebDriver driver, Properties properties){
+if (getElement_ConfirmButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_MassImms.PAGE, "ConfirmButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ConfirmButton(driver, properties)==null) return null;
+}
+ConfirmButton.isDisplayed();
+return ConfirmButton;
+}
+
+public WebElement verifyEnabled_ConfirmButton(Properties properties) throws Exception {
+try{
+ConfirmButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ConfirmButton.isEnabled()) {
+throw new Exception("ConfirmButton is not Enabled");
+}
+return ConfirmButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ConfirmButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_MassImms.PAGE, "ConfirmButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
 public void click_ImmsSavedLabel(Properties properties){
 ImmsSavedLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -5210,6 +5353,18 @@ test.pass(action + " - verified");
 }
 action = "IMM_MassImms [SaveImmsButton]";
 if (verifyPresent_SaveImmsButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_MassImms [ConfirmationLabel]";
+if (verifyPresent_ConfirmationLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_MassImms [ConfirmButton]";
+if (verifyPresent_ConfirmButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

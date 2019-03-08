@@ -742,6 +742,13 @@ public class IMM_MassImmsAction extends BaseAction{
 			  
 			  Thread.sleep(properties.waitShort);
 			  
+			  if(massImms.verifyPresent_ConfirmationLabel(driver, properties) != null)
+			  {
+				  massImms.click_ConfirmButton_JavascriptExecutor(driver, properties);
+			  }
+			  
+			  Thread.sleep(properties.waitShort);
+			  
 			  element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
 			  
 			  action = "Verify immunizations saved successfully";
