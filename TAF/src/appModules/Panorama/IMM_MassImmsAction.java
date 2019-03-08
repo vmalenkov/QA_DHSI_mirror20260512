@@ -742,9 +742,9 @@ public class IMM_MassImmsAction extends BaseAction{
 			  
 			  Thread.sleep(properties.waitShort);
 			  
-			  if(massImms.verifyPresent_ConfirmationLabel(driver, properties) != null)
+			  if(massImms.getElement_ConfirmationLabel(driver, properties) != null)
 			  {
-				  massImms.click_ConfirmButton_JavascriptExecutor(driver, properties);
+				  massImms.click_ConfirmButton(properties);
 			  }
 			  
 			  Thread.sleep(properties.waitShort);
