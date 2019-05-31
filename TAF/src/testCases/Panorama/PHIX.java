@@ -28,35 +28,6 @@ import utility.Util;
 public class PHIX extends BaseTestCase{
 	private ImmMap immMap = null;
 	
-	public PHIX(){
-		immMap = new ImmMap();
-		ExcelUtils ExcelUtils = new ExcelUtils();
-		String currentSheetName = ExcelUtils.getCurrentSheetName();
-		try {
-			
-			ExcelUtils.setExcelFile("ImmMap");
-			int mapCount = ExcelUtils.getRowCount("ImmMap");
-			Set<String> mapList = ExcelUtils.getColumnList();
-			
-			for(int i= 0;i<mapCount;i++ ){
-				for(String mapListNm:mapList){
-					immMap.addMap(mapListNm, i, ExcelUtils.getCellData(i, mapListNm).toLowerCase());
-				}
-				
-			}
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}finally{
-			try {
-				ExcelUtils.setExcelFile(currentSheetName);
-			} catch (Exception e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-		}
-		
-	}
 	public String DashboardTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = "PHIX.DashboardTest"; 
 		try {
@@ -66,7 +37,11 @@ public class PHIX extends BaseTestCase{
  		    
  		   //action = "PHIX Dashboard [Page Loaded]";
  		   appModules.PHIX.PHIXDashboardAction.verifyPageLoaded(driver, properties, test);	   
-		  
+		  /*
+ 		    Util.mapClient("22", properties, ExcelUtils);
+			Util.mapImmunizations("22", properties, ExcelUtils);
+			Client.ICONReferenceNumber = "GBHU-FWJ7R9VQ6";
+ 		   */
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		  }
@@ -84,9 +59,10 @@ public class PHIX extends BaseTestCase{
 		try {
 			result = "Pass";
 
-			Util.mapClientComplete(dataRowNumber, properties, ExcelUtils);
+			//Check if ICON workflow was done beforehand, if not map the new client
 			if(Client.ICONReferenceNumber == null || Client.ICONReferenceNumber.equalsIgnoreCase("NA")){
-				throw new Exception ("Client.ICONReferenceNumber is not provided");
+				System.out.println("ICONReferenceNumber is null, mapClientComplete() will be executed");
+				Util.mapClientComplete(dataRowNumber, properties, ExcelUtils);
 			}
 			appModules.PHIX.PHIXDashboardAction.filterClientsGrid(driver, properties, test, Client.ICONReferenceNumber);
 			
@@ -188,17 +164,41 @@ public class PHIX extends BaseTestCase{
 	public String VerifyClientInformationTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "PHIX.VerifyClientInformationTest";
+		
+		immMap = new ImmMap();
+		String currentSheetName = ExcelUtils.getCurrentSheetName();
+		try {
+			
+			ExcelUtils.setExcelFile("ImmMap");
+			int mapCount = ExcelUtils.getRowCount("ImmMap");
+			Set<String> mapList = ExcelUtils.getColumnList();
+			
+			for(int i= 0;i<mapCount;i++ ){
+				for(String mapListNm:mapList){
+					immMap.addMap(mapListNm, i, ExcelUtils.getCellData(i, mapListNm).toLowerCase());
+				}
+				
+			}
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}finally{
+			try {
+				ExcelUtils.setExcelFile(currentSheetName);
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+		
 		try {
 			// Thread.sleep(60000);
 			Boolean testPass = true;
 			result = "Pass";
 
-			Util.mapClientComplete(dataRowNumber, properties, ExcelUtils);
-			
 			appModules.PHIX.ClientInfoPageAction.verifyClientInfo(driver, properties, test);
-			
 			appModules.PHIX.ClientInfoPageAction.verifyImmInfo(driver, properties, test, immMap);
-
+			
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}

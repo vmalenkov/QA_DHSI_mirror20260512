@@ -40,33 +40,26 @@ public class IMM_RO7301Action extends BaseAction{
 			  pageObjects.Panorama.IMMPage258 iMMPage258=(pageObjects.Panorama.IMMPage258)BasePage.getWebPage(pageObjects.Panorama.IMMPage258.PAGE, driver);
 			  Util.initResultSwitch(true);
 			  try{	  
-					 try
-					  {
-					    action = "Click Immunization Standard reports folder";
-					    reports.click_ShowImmReportButton(properties);
-						test.pass(action + " - clicked");
-					  } catch(NoSuchElementException ne1)
-					  {
+				
 					   action = "Navigate to Standard Reports Page";
 					   try {
-						  iMMPage258.click_StandardReportsLink(properties);
-					     } catch (ElementNotVisibleException e1)
-					     {
-						  iMMPage258.click_ReportingAnalysisLink(properties);
-						  Thread.sleep(properties.waitShort);
-						  iMMPage258.click_StandardReportsLink(properties);
-					     } catch (NoSuchElementException e1)
-					       { 
-						    try {
-						         iMMPage.click_StandardReportsLink(properties);
-						        } catch (ElementNotVisibleException e2)
-						          {
-							       iMMPage.click_ReportingAnalysisLink(properties);
-							       Thread.sleep(properties.waitShort);
-							       iMMPage.click_StandardReportsLink(properties);
-						          }
-						  
-					         }
+							  iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
+						  } catch (ElementNotVisibleException e1)
+						  {
+							  iMMPage.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
+							  Thread.sleep(properties.waitShort);
+							  iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
+						  } catch (NoSuchElementException e1)
+						  { 
+							  try {
+							  iMMPage258.click_StandardReportsLink_JavascriptExecutor(driver, properties);
+							  } catch (ElementNotVisibleException e2)
+							  {
+								  iMMPage258.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
+								  Thread.sleep(properties.waitShort);
+								  iMMPage258.click_StandardReportsLink_JavascriptExecutor(driver, properties);
+							  }
+						  }
 					  
 					      if(Util.isAlertPresent(driver)){
 				            System.out.println(Util.isAlertPresent(driver));
@@ -92,8 +85,7 @@ public class IMM_RO7301Action extends BaseAction{
 					       }else {
 					              test.fail(action + " - not present");
 				           }
-					  } 
-					 
+				
 			  Thread.sleep(properties.waitShort);
 			  action = "Click RO7301";
 			 // ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
@@ -119,7 +111,7 @@ public class IMM_RO7301Action extends BaseAction{
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
-			  
+			    Thread.sleep(properties.waitShort);
 			  if(!queryID.equals(""))
 			  {
 			    action = "Enter Query ID";
@@ -131,13 +123,15 @@ public class IMM_RO7301Action extends BaseAction{
 			    	test.fail(action + " - not present");
 		        } 
 			  }
-			  
-			  //Thread.sleep(Properties.waitLong);
+			  reports.click_ReportFiltersLabel(properties);
+			  Thread.sleep(properties.waitLong);
 			  action = "Select results set value";
 				if(reports.verifyPresent_RO7301ForecastQueryClientList(driver, properties)!= null) {
-			    	//Thread.sleep(Properties.waitShort);
+					reports.click_ReportFiltersLabel(properties);
+			    	Thread.sleep(properties.waitShort);
 			    	reports.waitForDisabledElement(driver, reports.getElement_RO7301ForecastQueryClientLabel(driver, properties), properties);
-			    	reports.click_RO7301ForecastQueryClientLabel(properties);
+			    	//Thread.sleep(properties.waitShort);
+			    	reports.click_RO7301ForecastQueryClientLabel_JavascriptExecutor(driver, properties);
 			    	reports.waitForDisabledElement(driver, reports.getElement_RO7301ForecastQueryClientList(driver, properties), properties);
 
 			    	//Thread.sleep(Properties.waitShort);
@@ -218,20 +212,8 @@ public class IMM_RO7301Action extends BaseAction{
 			  else {
 			         test.fail(action + " - report not generated");
 		           }
-			  			  
-			  
-			  action = "Click Return to go back to reports folder";
-			    if(reports.verifyPresent_ReturnButton(driver, properties)!= null) {
-			       reports.click_ReturnButton(properties);
-				   test.pass(action + " - clicked");
-			    }else {
-			     test.fail(action + " - not present");
-		        } 
-			  
 		}catch (Exception e){
 			test.fail(action + " - failed");
-			reports.click_ReturnButton(properties);
-			//Util.isUIblocked();
 			throw e;
 		}
 	}

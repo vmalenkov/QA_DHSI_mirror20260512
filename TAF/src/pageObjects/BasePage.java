@@ -1,6 +1,7 @@
 package pageObjects;
 
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
@@ -180,6 +181,11 @@ public class BasePage {
 		
 	}
 	
+
+	public String getXPATH(WebElement elem) {
+		return elem.toString().substring(elem.toString().indexOf("xpath: ") + 7, elem.toString().length() - 1);
+	}
+	
 	public void waitForDisabledElement(WebDriver driver, WebElement elem, Properties properties) {
 
 		Wait<WebDriver> wait = new FluentWait<WebDriver>(driver)
@@ -303,6 +309,7 @@ public class BasePage {
 	public static WebElement waitForObject(WebDriver driver, Properties properties, String pageName, String objectName) {
 		WebDriverWait wait = new WebDriverWait(driver, properties.waitImplicit/1000);	
 		By by = null;
+		
 		JsonObject testObject = ObjectRepository.findObject(pageName, objectName);
 		if(testObject == null) {
 			throw new RuntimeException("Test Objects Repository doesn't have the object["+pageName+"." + objectName +"]");

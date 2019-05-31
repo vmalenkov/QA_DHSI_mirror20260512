@@ -19,9 +19,6 @@ public class DocumentsPage extends  pageObjects.BasePage {
 public static final String PAGE = "ICON.DocumentsPage";
 public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
 
-@SearchWith (inPage = DocumentsPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SaveAndProceedToReviewButton")
-private WebElement SaveAndProceedToReviewButton;
-
 @SearchWith (inPage = DocumentsPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ChooseFileButton")
 private WebElement ChooseFileButton;
 
@@ -31,65 +28,11 @@ private WebElement UploadedFilesTableWebElement;
 @SearchWith (inPage = DocumentsPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "BackToImmunizationsButton")
 private WebElement BackToImmunizationsButton;
 
-@SearchWith (inPage = DocumentsPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SaveAndProceedToSubmitterButton")
-private WebElement SaveAndProceedToSubmitterButton;
+@SearchWith (inPage = DocumentsPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SaveAndProceedToPatientButton")
+private WebElement SaveAndProceedToPatientButton;
 
-public void click_SaveAndProceedToReviewButton(Properties properties){
-SaveAndProceedToReviewButton.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_SaveAndProceedToReviewButton_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(SaveAndProceedToReviewButton).click(SaveAndProceedToReviewButton).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_SaveAndProceedToReviewButton_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", SaveAndProceedToReviewButton);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public boolean verifyAttribute_SaveAndProceedToReviewButton(String attributeName, String expectedValue){
-if(SaveAndProceedToReviewButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_SaveAndProceedToReviewButton(WebDriver driver, Properties properties){
-if (getElement_SaveAndProceedToReviewButton(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(DocumentsPage.PAGE, "SaveAndProceedToReviewButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_SaveAndProceedToReviewButton(driver, properties)==null) return null;
-}
-SaveAndProceedToReviewButton.isDisplayed();
-return SaveAndProceedToReviewButton;
-}
-
-public WebElement verifyEnabled_SaveAndProceedToReviewButton(Properties properties) throws Exception {
-try{
-SaveAndProceedToReviewButton.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!SaveAndProceedToReviewButton.isEnabled()) {
-throw new Exception("SaveAndProceedToReviewButton is not Enabled");
-}
-return SaveAndProceedToReviewButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_SaveAndProceedToReviewButton(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, DocumentsPage.PAGE, "SaveAndProceedToReviewButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
+@SearchWith (inPage = DocumentsPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ChooseFileTextBox")
+private WebElement ChooseFileTextBox;
 
 public void click_ChooseFileButton(Properties properties){
 ChooseFileButton.click();
@@ -266,71 +209,146 @@ return null;
 }
 }
 
-public void click_SaveAndProceedToSubmitterButton(Properties properties){
-SaveAndProceedToSubmitterButton.click();
+public void click_SaveAndProceedToPatientButton(Properties properties){
+SaveAndProceedToPatientButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SaveAndProceedToSubmitterButton_Actions(WebDriver driver, Properties properties){
+public void click_SaveAndProceedToPatientButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(SaveAndProceedToSubmitterButton).click(SaveAndProceedToSubmitterButton).perform();
+builder.moveToElement(SaveAndProceedToPatientButton).click(SaveAndProceedToPatientButton).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SaveAndProceedToSubmitterButton_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_SaveAndProceedToPatientButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", SaveAndProceedToSubmitterButton);
+executor.executeScript("arguments[0].click();window.focus();", SaveAndProceedToPatientButton);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_SaveAndProceedToSubmitterButton(String attributeName, String expectedValue){
-if(SaveAndProceedToSubmitterButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_SaveAndProceedToPatientButton(String attributeName, String expectedValue){
+if(SaveAndProceedToPatientButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_SaveAndProceedToSubmitterButton(WebDriver driver, Properties properties){
-if (getElement_SaveAndProceedToSubmitterButton(driver, properties) == null) {
+public WebElement verifyPresent_SaveAndProceedToPatientButton(WebDriver driver, Properties properties){
+if (getElement_SaveAndProceedToPatientButton(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(DocumentsPage.PAGE, "SaveAndProceedToSubmitterButton");
+ObjectRepository.updateRepository(DocumentsPage.PAGE, "SaveAndProceedToPatientButton");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_SaveAndProceedToSubmitterButton(driver, properties)==null) return null;
+if (getElement_SaveAndProceedToPatientButton(driver, properties)==null) return null;
 }
-SaveAndProceedToSubmitterButton.isDisplayed();
-return SaveAndProceedToSubmitterButton;
+SaveAndProceedToPatientButton.isDisplayed();
+return SaveAndProceedToPatientButton;
 }
 
-public WebElement verifyEnabled_SaveAndProceedToSubmitterButton(Properties properties) throws Exception {
+public WebElement verifyEnabled_SaveAndProceedToPatientButton(Properties properties) throws Exception {
 try{
-SaveAndProceedToSubmitterButton.isDisplayed();
+SaveAndProceedToPatientButton.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!SaveAndProceedToSubmitterButton.isEnabled()) {
-throw new Exception("SaveAndProceedToSubmitterButton is not Enabled");
+if(!SaveAndProceedToPatientButton.isEnabled()) {
+throw new Exception("SaveAndProceedToPatientButton is not Enabled");
 }
-return SaveAndProceedToSubmitterButton;
+return SaveAndProceedToPatientButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_SaveAndProceedToSubmitterButton(WebDriver driver, Properties properties){
+public WebElement getElement_SaveAndProceedToPatientButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, DocumentsPage.PAGE, "SaveAndProceedToSubmitterButton");
+return waitForObject(driver, properties, DocumentsPage.PAGE, "SaveAndProceedToPatientButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
+
+public void fill_ChooseFileTextBox(String expectedValue, long millis) throws Exception {
+ChooseFileTextBox.clear();
+if(expectedValue.trim().length()>0){
+ChooseFileTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ChooseFileTextBox(Properties properties){
+ChooseFileTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ChooseFileTextBox(Properties properties){
+ChooseFileTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ChooseFileTextBox(){
+return ChooseFileTextBox.getAttribute("value");
+}
+
+public void assertText_ChooseFileTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ChooseFileTextBox.getText());
+}
+
+public boolean verifyText_ChooseFileTextBox(String expectedValue){
+if(ChooseFileTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ChooseFileTextBox(String attributeName, String expectedValue){
+if(ChooseFileTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ChooseFileTextBox(WebDriver driver, Properties properties){
+if (getElement_ChooseFileTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(DocumentsPage.PAGE, "ChooseFileTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ChooseFileTextBox(driver, properties)==null) return null;
+}
+ChooseFileTextBox.isDisplayed();
+return ChooseFileTextBox;
+}
+
+public WebElement verifyEnabled_ChooseFileTextBox(Properties properties) throws Exception {
+try{
+ChooseFileTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ChooseFileTextBox.isEnabled()) {
+throw new Exception("ChooseFileTextBox is not Enabled");
+}
+return ChooseFileTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ChooseFileTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, DocumentsPage.PAGE, "ChooseFileTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ChooseFileTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ChooseFileTextBox).perform();
+ChooseFileTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
-action = "DocumentsPage [SaveAndProceedToReviewButton]";
-if (verifyPresent_SaveAndProceedToReviewButton(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "DocumentsPage [ChooseFileButton]";
 if (verifyPresent_ChooseFileButton(driver, properties) == null) {
 test.fail(action + " - not present");
@@ -349,8 +367,14 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "DocumentsPage [SaveAndProceedToSubmitterButton]";
-if (verifyPresent_SaveAndProceedToSubmitterButton(driver, properties) == null) {
+action = "DocumentsPage [SaveAndProceedToPatientButton]";
+if (verifyPresent_SaveAndProceedToPatientButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "DocumentsPage [ChooseFileTextBox]";
+if (verifyPresent_ChooseFileTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

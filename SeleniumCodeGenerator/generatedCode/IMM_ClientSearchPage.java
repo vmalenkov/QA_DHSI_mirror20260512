@@ -39,6 +39,12 @@ private WebElement ClientNumberTextBox;
 @SearchWith (inPage = IMM_ClientSearchPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientNumberTypeDropDown")
 private WebElement ClientNumberTypeDropDown;
 
+@SearchWith (inPage = IMM_ClientSearchPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientNumberTypeLabel")
+private WebElement ClientNumberTypeLabel;
+
+@SearchWith (inPage = IMM_ClientSearchPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientNumberTypeList")
+private WebElement ClientNumberTypeList;
+
 @SearchWith (inPage = IMM_ClientSearchPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "GenderSelectButton")
 private WebElement GenderSelectButton;
 
@@ -123,6 +129,9 @@ private WebElement ClientQuickEntryButton;
 
 @SearchWith (inPage = IMM_ClientSearchPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TotalLabel")
 private WebElement TotalLabel;
+
+@SearchWith (inPage = IMM_ClientSearchPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientImmsProfileButton")
+private WebElement ClientImmsProfileButton;
 
 public void click_SearchClientLabel(Properties properties){
 SearchClientLabel.click();
@@ -456,6 +465,144 @@ return new Select (ClientNumberTypeDropDown).getFirstSelectedOption().getText();
 
 public String getSelectedID_ClientNumberTypeDropDown(){
 return new Select (ClientNumberTypeDropDown).getFirstSelectedOption().getAttribute("value");
+}
+
+public void click_ClientNumberTypeLabel(Properties properties){
+ClientNumberTypeLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientNumberTypeLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientNumberTypeLabel).click(ClientNumberTypeLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientNumberTypeLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ClientNumberTypeLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ClientNumberTypeLabel(){
+return ClientNumberTypeLabel.getText();
+}
+
+public void assertText_ClientNumberTypeLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ClientNumberTypeLabel.getText());
+}
+
+public boolean verifyText_ClientNumberTypeLabel(String expectedValue){
+if(ClientNumberTypeLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ClientNumberTypeLabel(String attributeName, String expectedValue){
+if(ClientNumberTypeLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ClientNumberTypeLabel(WebDriver driver, Properties properties){
+if (getElement_ClientNumberTypeLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientSearchPage.PAGE, "ClientNumberTypeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientNumberTypeLabel(driver, properties)==null) return null;
+}
+ClientNumberTypeLabel.isDisplayed();
+return ClientNumberTypeLabel;
+}
+
+public WebElement verifyEnabled_ClientNumberTypeLabel(Properties properties) throws Exception {
+try{
+ClientNumberTypeLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ClientNumberTypeLabel.isEnabled()) {
+throw new Exception("ClientNumberTypeLabel is not Enabled");
+}
+return ClientNumberTypeLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientNumberTypeLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_ClientSearchPage.PAGE, "ClientNumberTypeLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ClientNumberTypeLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientNumberTypeLabel).perform();
+ClientNumberTypeLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ClientNumberTypeList(String attributeName, String expectedValue){
+if(ClientNumberTypeList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ClientNumberTypeList(WebDriver driver, Properties properties){
+if (getElement_ClientNumberTypeList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientSearchPage.PAGE, "ClientNumberTypeList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientNumberTypeList(driver, properties)==null) return null;
+}
+ClientNumberTypeList.isDisplayed();
+return ClientNumberTypeList;
+}
+
+public WebElement verifyEnabled_ClientNumberTypeList(Properties properties) throws Exception {
+try{
+ClientNumberTypeList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ClientNumberTypeList.isEnabled()) {
+throw new Exception("ClientNumberTypeList is not Enabled");
+}
+return ClientNumberTypeList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientNumberTypeList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_ClientSearchPage.PAGE, "ClientNumberTypeList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_ClientNumberTypeList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = ClientNumberTypeList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_ClientNumberTypeList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = ClientNumberTypeList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void click_GenderSelectButton(Properties properties){
@@ -2197,6 +2344,63 @@ builder.moveToElement(TotalLabel).perform();
 TotalLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void click_ClientImmsProfileButton(Properties properties){
+ClientImmsProfileButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientImmsProfileButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientImmsProfileButton).click(ClientImmsProfileButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientImmsProfileButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ClientImmsProfileButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ClientImmsProfileButton(String attributeName, String expectedValue){
+if(ClientImmsProfileButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ClientImmsProfileButton(WebDriver driver, Properties properties){
+if (getElement_ClientImmsProfileButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_ClientSearchPage.PAGE, "ClientImmsProfileButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientImmsProfileButton(driver, properties)==null) return null;
+}
+ClientImmsProfileButton.isDisplayed();
+return ClientImmsProfileButton;
+}
+
+public WebElement verifyEnabled_ClientImmsProfileButton(Properties properties) throws Exception {
+try{
+ClientImmsProfileButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ClientImmsProfileButton.isEnabled()) {
+throw new Exception("ClientImmsProfileButton is not Enabled");
+}
+return ClientImmsProfileButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientImmsProfileButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_ClientSearchPage.PAGE, "ClientImmsProfileButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -2226,6 +2430,18 @@ test.pass(action + " - verified");
 }
 action = "IMM_ClientSearchPage [ClientNumberTypeDropDown]";
 if (verifyPresent_ClientNumberTypeDropDown(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_ClientSearchPage [ClientNumberTypeLabel]";
+if (verifyPresent_ClientNumberTypeLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_ClientSearchPage [ClientNumberTypeList]";
+if (verifyPresent_ClientNumberTypeList(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -2376,6 +2592,12 @@ test.pass(action + " - verified");
 }
 action = "IMM_ClientSearchPage [TotalLabel]";
 if (verifyPresent_TotalLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_ClientSearchPage [ClientImmsProfileButton]";
+if (verifyPresent_ClientImmsProfileButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

@@ -14,9 +14,15 @@ public class Client {
 	public static String Phone = "";
 	public static HashMap <String,Address> Addresses = null; 
 	public static String ReceivedLetter;
+	public static String PostalCode;
 	public static String IsOntario;
 	public static String Format;
+	public static String HCN;
+	public static String HCNCode;
 	public static ArrayList <Immunization> Immunizations = null;
+	public static ArrayList <String> OverdueList = null;
+	public static String SCN;
+	public static String PIN;
 	public static String ICONReferenceNumber = "Client static member test - NWHU-37ZAFM265";
 	
 	public static void reset(){
@@ -28,11 +34,17 @@ public class Client {
 		Client.OIID = null;
 		Client.Email = null;
 		Client.Phone = null;
+		Client.HCN = null;
+		Client.PostalCode = null;
+		Client.SCN = null;
+		Client.PIN = null;
+		Client.HCNCode = null;
 		Client.Addresses = new HashMap<String,Address> ();
 		Client.ReceivedLetter = null;
 		Client.IsOntario = null;
 		Client.Format = null;
 		Client.Immunizations = new ArrayList<Immunization> ();
+		Client.OverdueList = new ArrayList<String>();
 		Client.ICONReferenceNumber = null; //"NWHU-37ZAFM265"; //"NWHU-3RQBQYYQC";
 	}
 }

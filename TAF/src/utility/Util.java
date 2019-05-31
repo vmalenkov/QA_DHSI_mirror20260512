@@ -56,7 +56,7 @@ public class Util {
 
 	private static ca.moh.panorama.client.Client ClientAutoGen = null;
 	private static SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyyMMdd");
-	//private static pageObjects.Panorama.IMMPage iMMPage=PageFactory.initElements(Properties.driver, pageObjects.Panorama.IMMPage.class);
+	//private static pageObjects.Panorama.IMMPage iMMPage=PageFactory.initElements(properties.driver, pageObjects.Panorama.IMMPage.class);
 	//pageObjects.Panorama.IMMPage iMMPage=(pageObjects.Panorama.IMMPage)BasePage.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
 	public static enum BrowserType {
 		// Util.mapForSwitch("IE=>0;FF=>1;CH=>2;Remote=>3",BrowserType.toUpperCase());
@@ -197,8 +197,8 @@ public class Util {
 		int clientInfoRow = Integer.parseInt(clientInfoDataPath.split(properties.paramsDelimiter)[1]) - 1;
 
 		ExcelUtils.setExcelFile(clientInfoTab);
-
 		// !RANDOM!
+		
 		Client.FirstName = ExcelUtils.getCellData(clientInfoRow, "FirstName");
 		if (Client.FirstName.equals("!RANDOM!")) {
 			Client.FirstName = ClientAutoGen.getFirstName();
@@ -226,6 +226,8 @@ public class Util {
 		}
 
 		Client.OIID = ExcelUtils.getCellData(clientInfoRow, "OIID");
+		Client.PIN = ExcelUtils.getCellData(clientInfoRow, "PIN");
+
 		Client.Email = ExcelUtils.getCellData(clientInfoRow, "Email");
 		if (Client.Email.equals("!RANDOM!")) {
 			Client.Email = (ClientAutoGen.getEmailAddress().length() == 0 ? "NA" : ClientAutoGen.getEmailAddress());
@@ -238,11 +240,15 @@ public class Util {
 			ExcelUtils.setCellData(properties.testSuite, clientInfoRow, "Phone", Client.Phone);
 		}
 
+		Client.HCN = ExcelUtils.getCellData(clientInfoRow, "HCN");
+		Client.HCNCode = ExcelUtils.getCellData(clientInfoRow, "VersionCode");
+		Client.SCN = ExcelUtils.getCellData(clientInfoRow, "SCN");
+		Client.PostalCode = ExcelUtils.getCellData(clientInfoRow, "PostalCode");
 		Client.ReceivedLetter = ExcelUtils.getCellData(clientInfoRow, "ReceivedLetter");
 		Client.IsOntario = ExcelUtils.getCellData(clientInfoRow, "IsOntario");
 		Client.Format = ExcelUtils.getCellData(clientInfoRow, "Format");
-		Client.ICONReferenceNumber = ExcelUtils.getCellData(clientInfoRow, "ICONReferenceNumber");
-
+		//Client.ICONReferenceNumber = ExcelUtils.getCellData(clientInfoRow, "ICONReferenceNumber");
+		ExcelUtils.setExcelFile(properties.environment);
 	}
 
 	public static Address mapAddresses(String dataRowNumber, Properties properties, ExcelUtils ExcelUtils) throws Exception {
@@ -324,13 +330,18 @@ public class Util {
 
 	public static int mapImmunizations(String dataRowNumber, Properties properties, ExcelUtils ExcelUtils) throws Exception {
 		int dataRowNb = Integer.parseInt(dataRowNumber) - 1;
+	
+		//Sets the Excel Sheet to Environment
 		if (!ExcelUtils.getCurrentSheetName().equalsIgnoreCase(properties.environment)) {
 			ExcelUtils.setExcelFile(properties.environment);
+
 		}
 		String clientInfoDataPath = ExcelUtils.getCellData(dataRowNb, 1);
 		if (clientInfoDataPath.equalsIgnoreCase("NA")) {
 			throw new Exception("Client Info is not provided");
 		}
+		
+		//Sets the Excel Sheet to "Client"
 		String clientInfoTab = clientInfoDataPath.split(properties.paramsDelimiter)[0];
 		int clientInfoRow = Integer.parseInt(clientInfoDataPath.split(properties.paramsDelimiter)[1]) - 1;
 		ExcelUtils.setExcelFile(clientInfoTab);
@@ -339,17 +350,23 @@ public class Util {
 		if (immunizationDataPath.equalsIgnoreCase("NA")) {
 			throw new Exception("Client Immunization is not provided");
 		}
+
 		String[] immunizations = immunizationDataPath.split(properties.datasetsDelimiter);
 		String immunizationTab = "";
 		Immunization immunization = null;
-		for (int i = 0; i < immunizations.length; i++) {
+		
+		
+		
+		int i;
+		for (i = 0; i < immunizations.length; i++) {
+			//Change to the immunization tab, checks if null
 			if (immunizations[i].split(properties.paramsDelimiter)[0].length() > 0
 					& !immunizationTab.equalsIgnoreCase(immunizations[i].split(properties.paramsDelimiter)[0])) {
 				immunizationTab = immunizations[i].split(properties.paramsDelimiter)[0];
 				ExcelUtils.setExcelFile(immunizationTab);
 			}
+			
 			int immunizationRow = Integer.parseInt(immunizations[i].split(properties.paramsDelimiter)[1]) - 1;
-
 			immunization = new Immunization();
 			immunization.Date_YYYYMMDD = ExcelUtils.getCellData(immunizationRow, "Date_YYYYMMDD");
 			immunization.DateIsEstimated_YesNo = ExcelUtils.getCellData(immunizationRow, "DateIsEstimated_YesNo");
@@ -358,7 +375,8 @@ public class Util {
 			Client.Immunizations.add(immunization);
 		}
 
-		return Client.Immunizations.size();
+		//Return the count of immunizations added
+		return immunizations.length;
 	}
 
 	public static void generateClient(Properties properties) {
@@ -478,6 +496,7 @@ public class Util {
 				profile.addExtension(firepath);
 			}
 			
+			profile.setPreference("browser.formfill.enable", "false");
 			profile.setEnableNativeEvents(true);
 			profile.setAcceptUntrustedCertificates(true);
 			profile.setPreference("browser.download.folderList", 2);
@@ -509,6 +528,7 @@ public class Util {
 		    options.addArguments("--enable-precise-memory-info");
 		    options.addArguments("--disable-popup-blocking");
 		    options.addArguments("--disable-default-apps");
+		    options.addArguments("--disable-gpu");
 		    options.addArguments("--enable-automation");
 		    options.addArguments("test-type=browser");
 		    options.addArguments("disable-infobars");

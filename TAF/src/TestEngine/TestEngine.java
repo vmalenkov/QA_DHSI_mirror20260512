@@ -177,7 +177,7 @@ public class TestEngine {
 					this.lastTC = testCase;
 					report.flush();
 					
-					Util.printLog(null,"COMPLETED - " + testCase + " ("+ currentTC + " off " + totalTCCount + ") - COMPLETED" ,5, properties);
+					Util.printLog(null,"COMPLETED - " + testCase + " ("+ currentTC + " of " + totalTCCount + ") - COMPLETED" ,5, properties);
 					
 					if(Util.isAlertPresent(driver)){
 			            System.out.println(Util.isAlertPresent(driver));
@@ -229,7 +229,7 @@ public class TestEngine {
 				e1.printStackTrace();
 			}
 			
-			Thread.sleep(properties.waitLong * 2);
+			Thread.sleep(properties.waitLong);
 			// driver.quit();
 			for (WebDriver session : this.sessionsList.values()) {
 				session.quit();

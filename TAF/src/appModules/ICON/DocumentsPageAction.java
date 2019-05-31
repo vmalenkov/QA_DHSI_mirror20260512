@@ -19,25 +19,28 @@ import com.aventstack.extentreports.ExtentTest;
 import ae.common.data.Client;
 import ae.common.data.Immunization;
 import appModules.BaseAction;
+import pageObjects.BasePage;
 import utility.Properties;
 
 public class DocumentsPageAction extends BaseAction{	
 	
-	public static void saveAndProceedToReview(WebDriver driver,Properties properties,ExtentTest test) throws Exception{
+
+	public static void saveAndProceedToPatient(WebDriver driver, Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		try{
-			  pageObjects.ICON.DocumentsPage DocumentsPage=PageFactory.initElements(driver, pageObjects.ICON.DocumentsPage.class);
+			  pageObjects.ICON.DocumentsPage DocumentsPage=(pageObjects.ICON.DocumentsPage)BasePage.getWebPage(pageObjects.ICON.DocumentsPage.PAGE, driver);
 			  
-			  action = "ICON [DocumentsPage SaveAndProceedToReview Button]";			  
-			  pageObjects.BasePage.clickButton(DocumentsPage.verifyPresent_SaveAndProceedToReviewButton(driver, properties), driver, test, properties.numberOfRetries, action, properties);
-			  
+			  action = "ICON [DocumentsPage SaveAndProceedToPatient Button]";			  
+			  DocumentsPage.click_SaveAndProceedToPatientButton(properties);
 		}catch (Exception e){
 			test.fail(action + " - failed");
 			throw e;
 		}
 	}
 	
+	/*
 	public static void saveAndProceedToSubmitter(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
+
 		String action = "";
 		try{
 			  pageObjects.ICON.DocumentsPage DocumentsPage=PageFactory.initElements(driver, pageObjects.ICON.DocumentsPage.class);
@@ -49,17 +52,18 @@ public class DocumentsPageAction extends BaseAction{
 			test.fail(action + " - failed");
 			throw e;
 		}
-	}
+	}*/
 	
-	public static void clickUploadFile(WebDriver driver,Properties properties, ExtentTest test, String filePathName) throws Exception{
+
+	public static void enterUploadFile(WebDriver driver,Properties properties,ExtentTest test, String filePath, String fileName) throws Exception{
+
 		String action = "";
 		try{
-			  pageObjects.ICON.DocumentsPage DocumentsPage=PageFactory.initElements(driver, pageObjects.ICON.DocumentsPage.class);
+			  pageObjects.ICON.DocumentsPage DocumentsPage=(pageObjects.ICON.DocumentsPage)BasePage.getWebPage(pageObjects.ICON.DocumentsPage.PAGE, driver);			  
 			  
-			  action = "ICON [DocumentsPage ChooseFile Button]";
-			  DocumentsPage.verifyPresent_ChooseFileButton(driver, properties).sendKeys("");
-			  DocumentsPage.click_ChooseFileButton_Actions(driver, properties);
-			  test.pass(action + " - clicked");
+			  action = "ICON [DocumentsPage ChooseFile]";
+			  DocumentsPage.fill_ChooseFileTextBox(filePath + fileName, 0);
+			  test.pass(action + " - entered");
 			  
 		}catch (Exception e){
 			test.fail(action + " - failed");
@@ -70,10 +74,11 @@ public class DocumentsPageAction extends BaseAction{
 	public static void verifyUploadFile(WebDriver driver,Properties properties, ExtentTest test, String fileName) throws Exception{
 		String action = "";
 		try{
-			  pageObjects.ICON.DocumentsPage DocumentsPage=PageFactory.initElements(driver, pageObjects.ICON.DocumentsPage.class);
+			  pageObjects.ICON.DocumentsPage DocumentsPage=(pageObjects.ICON.DocumentsPage)BasePage.getWebPage(pageObjects.ICON.DocumentsPage.PAGE, driver);			  
 			  
-			  action = "ICON [DocumentsPage ChooseFile Button]";
+			  action = "ICON [DocumentsPage Verify Upload]";
 			  WebElement uploadedFilesTable = DocumentsPage.verifyPresent_UploadedFilesTableWebElement(driver, properties);
+
 			  if(uploadedFilesTable == null){
 				  throw new Exception (action + " Error: cannot find uploadedFilesTable");
 			  }

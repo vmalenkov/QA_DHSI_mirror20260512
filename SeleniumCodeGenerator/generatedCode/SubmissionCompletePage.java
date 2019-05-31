@@ -31,14 +31,20 @@ private WebElement TakeQuickSurveyButton;
 @SearchWith (inPage = SubmissionCompletePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReturnHomeButton")
 private WebElement ReturnHomeButton;
 
-@SearchWith (inPage = SubmissionCompletePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ModalPersonalHealthInformationCloseButton")
-private WebElement ModalPersonalHealthInformationCloseButton;
-
 @SearchWith (inPage = SubmissionCompletePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CompletionHomeButton")
 private WebElement CompletionHomeButton;
 
-@SearchWith (inPage = SubmissionCompletePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AnonSubmitButton")
-private WebElement AnonSubmitButton;
+@SearchWith (inPage = SubmissionCompletePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ContinueGetStartedButton")
+private WebElement ContinueGetStartedButton;
+
+@SearchWith (inPage = SubmissionCompletePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PublicDeviceDownloadButton")
+private WebElement PublicDeviceDownloadButton;
+
+@SearchWith (inPage = SubmissionCompletePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PublicDeviceCancelButton")
+private WebElement PublicDeviceCancelButton;
+
+@SearchWith (inPage = SubmissionCompletePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ModalPersonalHealthInformationCloseButton")
+private WebElement ModalPersonalHealthInformationCloseButton;
 
 public void click_ReferenceNumberLabel(Properties properties){
 ReferenceNumberLabel.click();
@@ -291,63 +297,6 @@ return null;
 }
 }
 
-public void click_ModalPersonalHealthInformationCloseButton(Properties properties){
-ModalPersonalHealthInformationCloseButton.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_ModalPersonalHealthInformationCloseButton_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(ModalPersonalHealthInformationCloseButton).click(ModalPersonalHealthInformationCloseButton).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_ModalPersonalHealthInformationCloseButton_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", ModalPersonalHealthInformationCloseButton);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public boolean verifyAttribute_ModalPersonalHealthInformationCloseButton(String attributeName, String expectedValue){
-if(ModalPersonalHealthInformationCloseButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_ModalPersonalHealthInformationCloseButton(WebDriver driver, Properties properties){
-if (getElement_ModalPersonalHealthInformationCloseButton(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(SubmissionCompletePage.PAGE, "ModalPersonalHealthInformationCloseButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_ModalPersonalHealthInformationCloseButton(driver, properties)==null) return null;
-}
-ModalPersonalHealthInformationCloseButton.isDisplayed();
-return ModalPersonalHealthInformationCloseButton;
-}
-
-public WebElement verifyEnabled_ModalPersonalHealthInformationCloseButton(Properties properties) throws Exception {
-try{
-ModalPersonalHealthInformationCloseButton.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!ModalPersonalHealthInformationCloseButton.isEnabled()) {
-throw new Exception("ModalPersonalHealthInformationCloseButton is not Enabled");
-}
-return ModalPersonalHealthInformationCloseButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_ModalPersonalHealthInformationCloseButton(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, SubmissionCompletePage.PAGE, "ModalPersonalHealthInformationCloseButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
 public void click_CompletionHomeButton(Properties properties){
 CompletionHomeButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -405,58 +354,229 @@ return null;
 }
 }
 
-public void click_AnonSubmitButton(Properties properties){
-AnonSubmitButton.click();
+public void click_ContinueGetStartedButton(Properties properties){
+ContinueGetStartedButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AnonSubmitButton_Actions(WebDriver driver, Properties properties){
+public void click_ContinueGetStartedButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(AnonSubmitButton).click(AnonSubmitButton).perform();
+builder.moveToElement(ContinueGetStartedButton).click(ContinueGetStartedButton).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AnonSubmitButton_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_ContinueGetStartedButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", AnonSubmitButton);
+executor.executeScript("arguments[0].click();window.focus();", ContinueGetStartedButton);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_AnonSubmitButton(String attributeName, String expectedValue){
-if(AnonSubmitButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_ContinueGetStartedButton(String attributeName, String expectedValue){
+if(ContinueGetStartedButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_AnonSubmitButton(WebDriver driver, Properties properties){
-if (getElement_AnonSubmitButton(driver, properties) == null) {
+public WebElement verifyPresent_ContinueGetStartedButton(WebDriver driver, Properties properties){
+if (getElement_ContinueGetStartedButton(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(SubmissionCompletePage.PAGE, "AnonSubmitButton");
+ObjectRepository.updateRepository(SubmissionCompletePage.PAGE, "ContinueGetStartedButton");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_AnonSubmitButton(driver, properties)==null) return null;
+if (getElement_ContinueGetStartedButton(driver, properties)==null) return null;
 }
-AnonSubmitButton.isDisplayed();
-return AnonSubmitButton;
+ContinueGetStartedButton.isDisplayed();
+return ContinueGetStartedButton;
 }
 
-public WebElement verifyEnabled_AnonSubmitButton(Properties properties) throws Exception {
+public WebElement verifyEnabled_ContinueGetStartedButton(Properties properties) throws Exception {
 try{
-AnonSubmitButton.isDisplayed();
+ContinueGetStartedButton.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!AnonSubmitButton.isEnabled()) {
-throw new Exception("AnonSubmitButton is not Enabled");
+if(!ContinueGetStartedButton.isEnabled()) {
+throw new Exception("ContinueGetStartedButton is not Enabled");
 }
-return AnonSubmitButton;
+return ContinueGetStartedButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_AnonSubmitButton(WebDriver driver, Properties properties){
+public WebElement getElement_ContinueGetStartedButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, SubmissionCompletePage.PAGE, "AnonSubmitButton");
+return waitForObject(driver, properties, SubmissionCompletePage.PAGE, "ContinueGetStartedButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_PublicDeviceDownloadButton(Properties properties){
+PublicDeviceDownloadButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PublicDeviceDownloadButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PublicDeviceDownloadButton).click(PublicDeviceDownloadButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PublicDeviceDownloadButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", PublicDeviceDownloadButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_PublicDeviceDownloadButton(String attributeName, String expectedValue){
+if(PublicDeviceDownloadButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PublicDeviceDownloadButton(WebDriver driver, Properties properties){
+if (getElement_PublicDeviceDownloadButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SubmissionCompletePage.PAGE, "PublicDeviceDownloadButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PublicDeviceDownloadButton(driver, properties)==null) return null;
+}
+PublicDeviceDownloadButton.isDisplayed();
+return PublicDeviceDownloadButton;
+}
+
+public WebElement verifyEnabled_PublicDeviceDownloadButton(Properties properties) throws Exception {
+try{
+PublicDeviceDownloadButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PublicDeviceDownloadButton.isEnabled()) {
+throw new Exception("PublicDeviceDownloadButton is not Enabled");
+}
+return PublicDeviceDownloadButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PublicDeviceDownloadButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SubmissionCompletePage.PAGE, "PublicDeviceDownloadButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_PublicDeviceCancelButton(Properties properties){
+PublicDeviceCancelButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PublicDeviceCancelButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PublicDeviceCancelButton).click(PublicDeviceCancelButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PublicDeviceCancelButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", PublicDeviceCancelButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_PublicDeviceCancelButton(String attributeName, String expectedValue){
+if(PublicDeviceCancelButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PublicDeviceCancelButton(WebDriver driver, Properties properties){
+if (getElement_PublicDeviceCancelButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SubmissionCompletePage.PAGE, "PublicDeviceCancelButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PublicDeviceCancelButton(driver, properties)==null) return null;
+}
+PublicDeviceCancelButton.isDisplayed();
+return PublicDeviceCancelButton;
+}
+
+public WebElement verifyEnabled_PublicDeviceCancelButton(Properties properties) throws Exception {
+try{
+PublicDeviceCancelButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PublicDeviceCancelButton.isEnabled()) {
+throw new Exception("PublicDeviceCancelButton is not Enabled");
+}
+return PublicDeviceCancelButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PublicDeviceCancelButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SubmissionCompletePage.PAGE, "PublicDeviceCancelButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_ModalPersonalHealthInformationCloseButton(Properties properties){
+ModalPersonalHealthInformationCloseButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ModalPersonalHealthInformationCloseButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ModalPersonalHealthInformationCloseButton).click(ModalPersonalHealthInformationCloseButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ModalPersonalHealthInformationCloseButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ModalPersonalHealthInformationCloseButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ModalPersonalHealthInformationCloseButton(String attributeName, String expectedValue){
+if(ModalPersonalHealthInformationCloseButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ModalPersonalHealthInformationCloseButton(WebDriver driver, Properties properties){
+if (getElement_ModalPersonalHealthInformationCloseButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SubmissionCompletePage.PAGE, "ModalPersonalHealthInformationCloseButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ModalPersonalHealthInformationCloseButton(driver, properties)==null) return null;
+}
+ModalPersonalHealthInformationCloseButton.isDisplayed();
+return ModalPersonalHealthInformationCloseButton;
+}
+
+public WebElement verifyEnabled_ModalPersonalHealthInformationCloseButton(Properties properties) throws Exception {
+try{
+ModalPersonalHealthInformationCloseButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ModalPersonalHealthInformationCloseButton.isEnabled()) {
+throw new Exception("ModalPersonalHealthInformationCloseButton is not Enabled");
+}
+return ModalPersonalHealthInformationCloseButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ModalPersonalHealthInformationCloseButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SubmissionCompletePage.PAGE, "ModalPersonalHealthInformationCloseButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -488,20 +608,32 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "SubmissionCompletePage [ModalPersonalHealthInformationCloseButton]";
-if (verifyPresent_ModalPersonalHealthInformationCloseButton(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "SubmissionCompletePage [CompletionHomeButton]";
 if (verifyPresent_CompletionHomeButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "SubmissionCompletePage [AnonSubmitButton]";
-if (verifyPresent_AnonSubmitButton(driver, properties) == null) {
+action = "SubmissionCompletePage [ContinueGetStartedButton]";
+if (verifyPresent_ContinueGetStartedButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "SubmissionCompletePage [PublicDeviceDownloadButton]";
+if (verifyPresent_PublicDeviceDownloadButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "SubmissionCompletePage [PublicDeviceCancelButton]";
+if (verifyPresent_PublicDeviceCancelButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "SubmissionCompletePage [ModalPersonalHealthInformationCloseButton]";
+if (verifyPresent_ModalPersonalHealthInformationCloseButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

@@ -19,25 +19,23 @@ public class WelcomePage extends  pageObjects.BasePage {
 public static final String PAGE = "ICON.WelcomePage";
 public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
 
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SubmitImmunizationsButton")
-private WebElement SubmitImmunizationsButton;
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ViewOrSubmitImmsButton")
+private WebElement ViewOrSubmitImmsButton;
 
 @SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HeaderLabel")
 private WebElement HeaderLabel;
-private String defaultvalue_HeaderLabel = "Northwestern Health Unit";
-public String defaultvalue_HeaderLabel (){
-return defaultvalue_HeaderLabel;
-}
 
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PHUHeaderLink")
+private WebElement PHUHeaderLink;
 
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ModalMySelfButton")
-private WebElement ModalMySelfButton;
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PHUNameFooterLink")
+private WebElement PHUNameFooterLink;
 
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ModalDependentButton")
-private WebElement ModalDependentButton;
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PersonalDeviceButton")
+private WebElement PersonalDeviceButton;
 
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AcceptUsePolicyButton")
-private WebElement AcceptUsePolicyButton;
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PublicDeviceButton")
+private WebElement PublicDeviceButton;
 
 @SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PHULogoWebElement")
 private WebElement PHULogoWebElement;
@@ -48,14 +46,17 @@ private WebElement PHUNameLink;
 @SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "UseThisSiteLabel")
 private WebElement UseThisSiteLabel;
 
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OntarioImmIDPINLabel")
-private WebElement OntarioImmIDPINLabel;
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NeedImmsRecordLabel")
+private WebElement NeedImmsRecordLabel;
 
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DontHaveOntarioImmIDPINLabel")
-private WebElement DontHaveOntarioImmIDPINLabel;
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HowToUseLabel")
+private WebElement HowToUseLabel;
 
 @SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OntarioImmScheduleLabel")
 private WebElement OntarioImmScheduleLabel;
+
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OntarioImmScheduleWebElement")
+private WebElement OntarioImmScheduleWebElement;
 
 @SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LanguageSelectLink")
 private WebElement LanguageSelectLink;
@@ -66,29 +67,8 @@ private WebElement ImmunizationSchoolsPupilActLink;
 @SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ChildCareActLink")
 private WebElement ChildCareActLink;
 
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ViewYellowCardButton")
-private WebElement ViewYellowCardButton;
-
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CheckUpcomingImmButton")
-private WebElement CheckUpcomingImmButton;
-
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AuthSubmitImmButton")
-private WebElement AuthSubmitImmButton;
-
 @SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DownloadPrintableScheduleLink")
 private WebElement DownloadPrintableScheduleLink;
-
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LearnMoreLink")
-private WebElement LearnMoreLink;
-
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OntarioImmunizationIDandPINLink")
-private WebElement OntarioImmunizationIDandPINLink;
-
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ModalCloseButton")
-private WebElement ModalCloseButton;
-
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ModalLearnMoreCloseButton")
-private WebElement ModalLearnMoreCloseButton;
 
 @SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ScrollToTopButton")
 private WebElement ScrollToTopButton;
@@ -96,61 +76,58 @@ private WebElement ScrollToTopButton;
 @SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PHUPhoneLink")
 private WebElement PHUPhoneLink;
 
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DeclineUsePolicyButton")
-private WebElement DeclineUsePolicyButton;
-
-public void click_SubmitImmunizationsButton(Properties properties){
-SubmitImmunizationsButton.click();
+public void click_ViewOrSubmitImmsButton(Properties properties){
+ViewOrSubmitImmsButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SubmitImmunizationsButton_Actions(WebDriver driver, Properties properties){
+public void click_ViewOrSubmitImmsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(SubmitImmunizationsButton).click(SubmitImmunizationsButton).perform();
+builder.moveToElement(ViewOrSubmitImmsButton).click(ViewOrSubmitImmsButton).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SubmitImmunizationsButton_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_ViewOrSubmitImmsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", SubmitImmunizationsButton);
+executor.executeScript("arguments[0].click();window.focus();", ViewOrSubmitImmsButton);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_SubmitImmunizationsButton(String attributeName, String expectedValue){
-if(SubmitImmunizationsButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_ViewOrSubmitImmsButton(String attributeName, String expectedValue){
+if(ViewOrSubmitImmsButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_SubmitImmunizationsButton(WebDriver driver, Properties properties){
-if (getElement_SubmitImmunizationsButton(driver, properties) == null) {
+public WebElement verifyPresent_ViewOrSubmitImmsButton(WebDriver driver, Properties properties){
+if (getElement_ViewOrSubmitImmsButton(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "SubmitImmunizationsButton");
+ObjectRepository.updateRepository(WelcomePage.PAGE, "ViewOrSubmitImmsButton");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_SubmitImmunizationsButton(driver, properties)==null) return null;
+if (getElement_ViewOrSubmitImmsButton(driver, properties)==null) return null;
 }
-SubmitImmunizationsButton.isDisplayed();
-return SubmitImmunizationsButton;
+ViewOrSubmitImmsButton.isDisplayed();
+return ViewOrSubmitImmsButton;
 }
 
-public WebElement verifyEnabled_SubmitImmunizationsButton(Properties properties) throws Exception {
+public WebElement verifyEnabled_ViewOrSubmitImmsButton(Properties properties) throws Exception {
 try{
-SubmitImmunizationsButton.isDisplayed();
+ViewOrSubmitImmsButton.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!SubmitImmunizationsButton.isEnabled()) {
-throw new Exception("SubmitImmunizationsButton is not Enabled");
+if(!ViewOrSubmitImmsButton.isEnabled()) {
+throw new Exception("ViewOrSubmitImmsButton is not Enabled");
 }
-return SubmitImmunizationsButton;
+return ViewOrSubmitImmsButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_SubmitImmunizationsButton(WebDriver driver, Properties properties){
+public WebElement getElement_ViewOrSubmitImmsButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "SubmitImmunizationsButton");
+return waitForObject(driver, properties, WelcomePage.PAGE, "ViewOrSubmitImmsButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -236,172 +213,275 @@ HeaderLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ModalMySelfButton(Properties properties){
-ModalMySelfButton.click();
+public void click_PHUHeaderLink(Properties properties){
+PHUHeaderLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ModalMySelfButton_Actions(WebDriver driver, Properties properties){
+public void click_PHUHeaderLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(ModalMySelfButton).click(ModalMySelfButton).perform();
+builder.moveToElement(PHUHeaderLink).click(PHUHeaderLink).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ModalMySelfButton_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_PHUHeaderLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", ModalMySelfButton);
+executor.executeScript("arguments[0].click();window.focus();", PHUHeaderLink);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_ModalMySelfButton(String attributeName, String expectedValue){
-if(ModalMySelfButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public String getText_PHUHeaderLink(){
+return PHUHeaderLink.getText();
+}
+
+public void assertText_PHUHeaderLink(String expectedValue){
+Assert.assertEquals(expectedValue, PHUHeaderLink.getText());
+}
+
+public boolean verifyText_PHUHeaderLink(String expectedValue){
+if(PHUHeaderLink.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_ModalMySelfButton(WebDriver driver, Properties properties){
-if (getElement_ModalMySelfButton(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "ModalMySelfButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_ModalMySelfButton(driver, properties)==null) return null;
+public boolean verifyAttribute_PHUHeaderLink(String attributeName, String expectedValue){
+if(PHUHeaderLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
 }
-ModalMySelfButton.isDisplayed();
-return ModalMySelfButton;
 }
 
-public WebElement verifyEnabled_ModalMySelfButton(Properties properties) throws Exception {
-try{
-ModalMySelfButton.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!ModalMySelfButton.isEnabled()) {
-throw new Exception("ModalMySelfButton is not Enabled");
+public WebElement verifyPresent_PHUHeaderLink(WebDriver driver, Properties properties){
+if (getElement_PHUHeaderLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "PHUHeaderLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PHUHeaderLink(driver, properties)==null) return null;
 }
-return ModalMySelfButton;
+PHUHeaderLink.isDisplayed();
+return PHUHeaderLink;
+}
+
+public WebElement verifyEnabled_PHUHeaderLink(Properties properties) throws Exception {
+try{
+PHUHeaderLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PHUHeaderLink.isEnabled()) {
+throw new Exception("PHUHeaderLink is not Enabled");
+}
+return PHUHeaderLink;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_ModalMySelfButton(WebDriver driver, Properties properties){
+public WebElement getElement_PHUHeaderLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "ModalMySelfButton");
+return waitForObject(driver, properties, WelcomePage.PAGE, "PHUHeaderLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ModalDependentButton(Properties properties){
-ModalDependentButton.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_ModalDependentButton_Actions(WebDriver driver, Properties properties){
+public void hoverover_PHUHeaderLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(ModalDependentButton).click(ModalDependentButton).perform();
+builder.moveToElement(PHUHeaderLink).perform();
+PHUHeaderLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ModalDependentButton_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_PHUNameFooterLink(Properties properties){
+PHUNameFooterLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PHUNameFooterLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PHUNameFooterLink).click(PHUNameFooterLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PHUNameFooterLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", ModalDependentButton);
+executor.executeScript("arguments[0].click();window.focus();", PHUNameFooterLink);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_ModalDependentButton(String attributeName, String expectedValue){
-if(ModalDependentButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public String getText_PHUNameFooterLink(){
+return PHUNameFooterLink.getText();
+}
+
+public void assertText_PHUNameFooterLink(String expectedValue){
+Assert.assertEquals(expectedValue, PHUNameFooterLink.getText());
+}
+
+public boolean verifyText_PHUNameFooterLink(String expectedValue){
+if(PHUNameFooterLink.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_ModalDependentButton(WebDriver driver, Properties properties){
-if (getElement_ModalDependentButton(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "ModalDependentButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_ModalDependentButton(driver, properties)==null) return null;
+public boolean verifyAttribute_PHUNameFooterLink(String attributeName, String expectedValue){
+if(PHUNameFooterLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
 }
-ModalDependentButton.isDisplayed();
-return ModalDependentButton;
 }
 
-public WebElement verifyEnabled_ModalDependentButton(Properties properties) throws Exception {
-try{
-ModalDependentButton.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!ModalDependentButton.isEnabled()) {
-throw new Exception("ModalDependentButton is not Enabled");
+public WebElement verifyPresent_PHUNameFooterLink(WebDriver driver, Properties properties){
+if (getElement_PHUNameFooterLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "PHUNameFooterLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PHUNameFooterLink(driver, properties)==null) return null;
 }
-return ModalDependentButton;
+PHUNameFooterLink.isDisplayed();
+return PHUNameFooterLink;
+}
+
+public WebElement verifyEnabled_PHUNameFooterLink(Properties properties) throws Exception {
+try{
+PHUNameFooterLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PHUNameFooterLink.isEnabled()) {
+throw new Exception("PHUNameFooterLink is not Enabled");
+}
+return PHUNameFooterLink;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_ModalDependentButton(WebDriver driver, Properties properties){
+public WebElement getElement_PHUNameFooterLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "ModalDependentButton");
+return waitForObject(driver, properties, WelcomePage.PAGE, "PHUNameFooterLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_AcceptUsePolicyButton(Properties properties){
-AcceptUsePolicyButton.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_AcceptUsePolicyButton_Actions(WebDriver driver, Properties properties){
+public void hoverover_PHUNameFooterLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(AcceptUsePolicyButton).click(AcceptUsePolicyButton).perform();
+builder.moveToElement(PHUNameFooterLink).perform();
+PHUNameFooterLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AcceptUsePolicyButton_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_PersonalDeviceButton(Properties properties){
+PersonalDeviceButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PersonalDeviceButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PersonalDeviceButton).click(PersonalDeviceButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PersonalDeviceButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", AcceptUsePolicyButton);
+executor.executeScript("arguments[0].click();window.focus();", PersonalDeviceButton);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_AcceptUsePolicyButton(String attributeName, String expectedValue){
-if(AcceptUsePolicyButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_PersonalDeviceButton(String attributeName, String expectedValue){
+if(PersonalDeviceButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_AcceptUsePolicyButton(WebDriver driver, Properties properties){
-if (getElement_AcceptUsePolicyButton(driver, properties) == null) {
+public WebElement verifyPresent_PersonalDeviceButton(WebDriver driver, Properties properties){
+if (getElement_PersonalDeviceButton(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "AcceptUsePolicyButton");
+ObjectRepository.updateRepository(WelcomePage.PAGE, "PersonalDeviceButton");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_AcceptUsePolicyButton(driver, properties)==null) return null;
+if (getElement_PersonalDeviceButton(driver, properties)==null) return null;
 }
-AcceptUsePolicyButton.isDisplayed();
-return AcceptUsePolicyButton;
+PersonalDeviceButton.isDisplayed();
+return PersonalDeviceButton;
 }
 
-public WebElement verifyEnabled_AcceptUsePolicyButton(Properties properties) throws Exception {
+public WebElement verifyEnabled_PersonalDeviceButton(Properties properties) throws Exception {
 try{
-AcceptUsePolicyButton.isDisplayed();
+PersonalDeviceButton.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!AcceptUsePolicyButton.isEnabled()) {
-throw new Exception("AcceptUsePolicyButton is not Enabled");
+if(!PersonalDeviceButton.isEnabled()) {
+throw new Exception("PersonalDeviceButton is not Enabled");
 }
-return AcceptUsePolicyButton;
+return PersonalDeviceButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_AcceptUsePolicyButton(WebDriver driver, Properties properties){
+public WebElement getElement_PersonalDeviceButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "AcceptUsePolicyButton");
+return waitForObject(driver, properties, WelcomePage.PAGE, "PersonalDeviceButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_PublicDeviceButton(Properties properties){
+PublicDeviceButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PublicDeviceButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PublicDeviceButton).click(PublicDeviceButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PublicDeviceButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", PublicDeviceButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_PublicDeviceButton(String attributeName, String expectedValue){
+if(PublicDeviceButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PublicDeviceButton(WebDriver driver, Properties properties){
+if (getElement_PublicDeviceButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "PublicDeviceButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PublicDeviceButton(driver, properties)==null) return null;
+}
+PublicDeviceButton.isDisplayed();
+return PublicDeviceButton;
+}
+
+public WebElement verifyEnabled_PublicDeviceButton(Properties properties) throws Exception {
+try{
+PublicDeviceButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PublicDeviceButton.isEnabled()) {
+throw new Exception("PublicDeviceButton is not Enabled");
+}
+return PublicDeviceButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PublicDeviceButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "PublicDeviceButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -628,163 +708,163 @@ UseThisSiteLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OntarioImmIDPINLabel(Properties properties){
-OntarioImmIDPINLabel.click();
+public void click_NeedImmsRecordLabel(Properties properties){
+NeedImmsRecordLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OntarioImmIDPINLabel_Actions(WebDriver driver, Properties properties){
+public void click_NeedImmsRecordLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(OntarioImmIDPINLabel).click(OntarioImmIDPINLabel).perform();
+builder.moveToElement(NeedImmsRecordLabel).click(NeedImmsRecordLabel).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OntarioImmIDPINLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_NeedImmsRecordLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", OntarioImmIDPINLabel);
+executor.executeScript("arguments[0].click();window.focus();", NeedImmsRecordLabel);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_OntarioImmIDPINLabel(){
-return OntarioImmIDPINLabel.getText();
+public String getText_NeedImmsRecordLabel(){
+return NeedImmsRecordLabel.getText();
 }
 
-public void assertText_OntarioImmIDPINLabel(String expectedValue){
-Assert.assertEquals(expectedValue, OntarioImmIDPINLabel.getText());
+public void assertText_NeedImmsRecordLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NeedImmsRecordLabel.getText());
 }
 
-public boolean verifyText_OntarioImmIDPINLabel(String expectedValue){
-if(OntarioImmIDPINLabel.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyText_NeedImmsRecordLabel(String expectedValue){
+if(NeedImmsRecordLabel.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_OntarioImmIDPINLabel(String attributeName, String expectedValue){
-if(OntarioImmIDPINLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_NeedImmsRecordLabel(String attributeName, String expectedValue){
+if(NeedImmsRecordLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_OntarioImmIDPINLabel(WebDriver driver, Properties properties){
-if (getElement_OntarioImmIDPINLabel(driver, properties) == null) {
+public WebElement verifyPresent_NeedImmsRecordLabel(WebDriver driver, Properties properties){
+if (getElement_NeedImmsRecordLabel(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "OntarioImmIDPINLabel");
+ObjectRepository.updateRepository(WelcomePage.PAGE, "NeedImmsRecordLabel");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_OntarioImmIDPINLabel(driver, properties)==null) return null;
+if (getElement_NeedImmsRecordLabel(driver, properties)==null) return null;
 }
-OntarioImmIDPINLabel.isDisplayed();
-return OntarioImmIDPINLabel;
+NeedImmsRecordLabel.isDisplayed();
+return NeedImmsRecordLabel;
 }
 
-public WebElement verifyEnabled_OntarioImmIDPINLabel(Properties properties) throws Exception {
+public WebElement verifyEnabled_NeedImmsRecordLabel(Properties properties) throws Exception {
 try{
-OntarioImmIDPINLabel.isDisplayed();
+NeedImmsRecordLabel.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!OntarioImmIDPINLabel.isEnabled()) {
-throw new Exception("OntarioImmIDPINLabel is not Enabled");
+if(!NeedImmsRecordLabel.isEnabled()) {
+throw new Exception("NeedImmsRecordLabel is not Enabled");
 }
-return OntarioImmIDPINLabel;
+return NeedImmsRecordLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_OntarioImmIDPINLabel(WebDriver driver, Properties properties){
+public WebElement getElement_NeedImmsRecordLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "OntarioImmIDPINLabel");
+return waitForObject(driver, properties, WelcomePage.PAGE, "NeedImmsRecordLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_OntarioImmIDPINLabel(WebDriver driver, Properties properties){
+public void hoverover_NeedImmsRecordLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(OntarioImmIDPINLabel).perform();
-OntarioImmIDPINLabel.click();
+builder.moveToElement(NeedImmsRecordLabel).perform();
+NeedImmsRecordLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DontHaveOntarioImmIDPINLabel(Properties properties){
-DontHaveOntarioImmIDPINLabel.click();
+public void click_HowToUseLabel(Properties properties){
+HowToUseLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DontHaveOntarioImmIDPINLabel_Actions(WebDriver driver, Properties properties){
+public void click_HowToUseLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(DontHaveOntarioImmIDPINLabel).click(DontHaveOntarioImmIDPINLabel).perform();
+builder.moveToElement(HowToUseLabel).click(HowToUseLabel).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DontHaveOntarioImmIDPINLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_HowToUseLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", DontHaveOntarioImmIDPINLabel);
+executor.executeScript("arguments[0].click();window.focus();", HowToUseLabel);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_DontHaveOntarioImmIDPINLabel(){
-return DontHaveOntarioImmIDPINLabel.getText();
+public String getText_HowToUseLabel(){
+return HowToUseLabel.getText();
 }
 
-public void assertText_DontHaveOntarioImmIDPINLabel(String expectedValue){
-Assert.assertEquals(expectedValue, DontHaveOntarioImmIDPINLabel.getText());
+public void assertText_HowToUseLabel(String expectedValue){
+Assert.assertEquals(expectedValue, HowToUseLabel.getText());
 }
 
-public boolean verifyText_DontHaveOntarioImmIDPINLabel(String expectedValue){
-if(DontHaveOntarioImmIDPINLabel.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyText_HowToUseLabel(String expectedValue){
+if(HowToUseLabel.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_DontHaveOntarioImmIDPINLabel(String attributeName, String expectedValue){
-if(DontHaveOntarioImmIDPINLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_HowToUseLabel(String attributeName, String expectedValue){
+if(HowToUseLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_DontHaveOntarioImmIDPINLabel(WebDriver driver, Properties properties){
-if (getElement_DontHaveOntarioImmIDPINLabel(driver, properties) == null) {
+public WebElement verifyPresent_HowToUseLabel(WebDriver driver, Properties properties){
+if (getElement_HowToUseLabel(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "DontHaveOntarioImmIDPINLabel");
+ObjectRepository.updateRepository(WelcomePage.PAGE, "HowToUseLabel");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_DontHaveOntarioImmIDPINLabel(driver, properties)==null) return null;
+if (getElement_HowToUseLabel(driver, properties)==null) return null;
 }
-DontHaveOntarioImmIDPINLabel.isDisplayed();
-return DontHaveOntarioImmIDPINLabel;
+HowToUseLabel.isDisplayed();
+return HowToUseLabel;
 }
 
-public WebElement verifyEnabled_DontHaveOntarioImmIDPINLabel(Properties properties) throws Exception {
+public WebElement verifyEnabled_HowToUseLabel(Properties properties) throws Exception {
 try{
-DontHaveOntarioImmIDPINLabel.isDisplayed();
+HowToUseLabel.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!DontHaveOntarioImmIDPINLabel.isEnabled()) {
-throw new Exception("DontHaveOntarioImmIDPINLabel is not Enabled");
+if(!HowToUseLabel.isEnabled()) {
+throw new Exception("HowToUseLabel is not Enabled");
 }
-return DontHaveOntarioImmIDPINLabel;
+return HowToUseLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_DontHaveOntarioImmIDPINLabel(WebDriver driver, Properties properties){
+public WebElement getElement_HowToUseLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "DontHaveOntarioImmIDPINLabel");
+return waitForObject(driver, properties, WelcomePage.PAGE, "HowToUseLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_DontHaveOntarioImmIDPINLabel(WebDriver driver, Properties properties){
+public void hoverover_HowToUseLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(DontHaveOntarioImmIDPINLabel).perform();
-DontHaveOntarioImmIDPINLabel.click();
+builder.moveToElement(HowToUseLabel).perform();
+HowToUseLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -866,6 +946,67 @@ Actions builder = new Actions(driver);
 builder.moveToElement(OntarioImmScheduleLabel).perform();
 OntarioImmScheduleLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_OntarioImmScheduleWebElement(Properties properties){
+OntarioImmScheduleWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_OntarioImmScheduleWebElement(){
+return OntarioImmScheduleWebElement.getText();
+}
+
+public void assertText_OntarioImmScheduleWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, OntarioImmScheduleWebElement.getText());
+}
+
+public boolean verifyText_OntarioImmScheduleWebElement(String expectedValue){
+if(OntarioImmScheduleWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_OntarioImmScheduleWebElement(String attributeName, String expectedValue){
+if(OntarioImmScheduleWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_OntarioImmScheduleWebElement(WebDriver driver, Properties properties){
+if (getElement_OntarioImmScheduleWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "OntarioImmScheduleWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_OntarioImmScheduleWebElement(driver, properties)==null) return null;
+}
+OntarioImmScheduleWebElement.isDisplayed();
+return OntarioImmScheduleWebElement;
+}
+
+public WebElement verifyEnabled_OntarioImmScheduleWebElement(Properties properties) throws Exception {
+try{
+OntarioImmScheduleWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!OntarioImmScheduleWebElement.isEnabled()) {
+throw new Exception("OntarioImmScheduleWebElement is not Enabled");
+}
+return OntarioImmScheduleWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_OntarioImmScheduleWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "OntarioImmScheduleWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
 public void click_LanguageSelectLink(Properties properties){
@@ -1108,177 +1249,6 @@ ChildCareActLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewYellowCardButton(Properties properties){
-ViewYellowCardButton.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_ViewYellowCardButton_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(ViewYellowCardButton).click(ViewYellowCardButton).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_ViewYellowCardButton_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", ViewYellowCardButton);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public boolean verifyAttribute_ViewYellowCardButton(String attributeName, String expectedValue){
-if(ViewYellowCardButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_ViewYellowCardButton(WebDriver driver, Properties properties){
-if (getElement_ViewYellowCardButton(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "ViewYellowCardButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_ViewYellowCardButton(driver, properties)==null) return null;
-}
-ViewYellowCardButton.isDisplayed();
-return ViewYellowCardButton;
-}
-
-public WebElement verifyEnabled_ViewYellowCardButton(Properties properties) throws Exception {
-try{
-ViewYellowCardButton.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!ViewYellowCardButton.isEnabled()) {
-throw new Exception("ViewYellowCardButton is not Enabled");
-}
-return ViewYellowCardButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_ViewYellowCardButton(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "ViewYellowCardButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void click_CheckUpcomingImmButton(Properties properties){
-CheckUpcomingImmButton.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_CheckUpcomingImmButton_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(CheckUpcomingImmButton).click(CheckUpcomingImmButton).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_CheckUpcomingImmButton_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", CheckUpcomingImmButton);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public boolean verifyAttribute_CheckUpcomingImmButton(String attributeName, String expectedValue){
-if(CheckUpcomingImmButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_CheckUpcomingImmButton(WebDriver driver, Properties properties){
-if (getElement_CheckUpcomingImmButton(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "CheckUpcomingImmButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_CheckUpcomingImmButton(driver, properties)==null) return null;
-}
-CheckUpcomingImmButton.isDisplayed();
-return CheckUpcomingImmButton;
-}
-
-public WebElement verifyEnabled_CheckUpcomingImmButton(Properties properties) throws Exception {
-try{
-CheckUpcomingImmButton.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!CheckUpcomingImmButton.isEnabled()) {
-throw new Exception("CheckUpcomingImmButton is not Enabled");
-}
-return CheckUpcomingImmButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_CheckUpcomingImmButton(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "CheckUpcomingImmButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void click_AuthSubmitImmButton(Properties properties){
-AuthSubmitImmButton.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_AuthSubmitImmButton_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(AuthSubmitImmButton).click(AuthSubmitImmButton).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_AuthSubmitImmButton_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", AuthSubmitImmButton);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public boolean verifyAttribute_AuthSubmitImmButton(String attributeName, String expectedValue){
-if(AuthSubmitImmButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_AuthSubmitImmButton(WebDriver driver, Properties properties){
-if (getElement_AuthSubmitImmButton(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "AuthSubmitImmButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_AuthSubmitImmButton(driver, properties)==null) return null;
-}
-AuthSubmitImmButton.isDisplayed();
-return AuthSubmitImmButton;
-}
-
-public WebElement verifyEnabled_AuthSubmitImmButton(Properties properties) throws Exception {
-try{
-AuthSubmitImmButton.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!AuthSubmitImmButton.isEnabled()) {
-throw new Exception("AuthSubmitImmButton is not Enabled");
-}
-return AuthSubmitImmButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_AuthSubmitImmButton(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "AuthSubmitImmButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
 public void click_DownloadPrintableScheduleLink(Properties properties){
 DownloadPrintableScheduleLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -1357,280 +1327,6 @@ Actions builder = new Actions(driver);
 builder.moveToElement(DownloadPrintableScheduleLink).perform();
 DownloadPrintableScheduleLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_LearnMoreLink(Properties properties){
-LearnMoreLink.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_LearnMoreLink_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(LearnMoreLink).click(LearnMoreLink).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_LearnMoreLink_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", LearnMoreLink);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_LearnMoreLink(){
-return LearnMoreLink.getText();
-}
-
-public void assertText_LearnMoreLink(String expectedValue){
-Assert.assertEquals(expectedValue, LearnMoreLink.getText());
-}
-
-public boolean verifyText_LearnMoreLink(String expectedValue){
-if(LearnMoreLink.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_LearnMoreLink(String attributeName, String expectedValue){
-if(LearnMoreLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_LearnMoreLink(WebDriver driver, Properties properties){
-if (getElement_LearnMoreLink(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "LearnMoreLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_LearnMoreLink(driver, properties)==null) return null;
-}
-LearnMoreLink.isDisplayed();
-return LearnMoreLink;
-}
-
-public WebElement verifyEnabled_LearnMoreLink(Properties properties) throws Exception {
-try{
-LearnMoreLink.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!LearnMoreLink.isEnabled()) {
-throw new Exception("LearnMoreLink is not Enabled");
-}
-return LearnMoreLink;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_LearnMoreLink(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "LearnMoreLink");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_LearnMoreLink(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(LearnMoreLink).perform();
-LearnMoreLink.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_OntarioImmunizationIDandPINLink(Properties properties){
-OntarioImmunizationIDandPINLink.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_OntarioImmunizationIDandPINLink_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(OntarioImmunizationIDandPINLink).click(OntarioImmunizationIDandPINLink).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_OntarioImmunizationIDandPINLink_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", OntarioImmunizationIDandPINLink);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_OntarioImmunizationIDandPINLink(){
-return OntarioImmunizationIDandPINLink.getText();
-}
-
-public void assertText_OntarioImmunizationIDandPINLink(String expectedValue){
-Assert.assertEquals(expectedValue, OntarioImmunizationIDandPINLink.getText());
-}
-
-public boolean verifyText_OntarioImmunizationIDandPINLink(String expectedValue){
-if(OntarioImmunizationIDandPINLink.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_OntarioImmunizationIDandPINLink(String attributeName, String expectedValue){
-if(OntarioImmunizationIDandPINLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_OntarioImmunizationIDandPINLink(WebDriver driver, Properties properties){
-if (getElement_OntarioImmunizationIDandPINLink(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "OntarioImmunizationIDandPINLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_OntarioImmunizationIDandPINLink(driver, properties)==null) return null;
-}
-OntarioImmunizationIDandPINLink.isDisplayed();
-return OntarioImmunizationIDandPINLink;
-}
-
-public WebElement verifyEnabled_OntarioImmunizationIDandPINLink(Properties properties) throws Exception {
-try{
-OntarioImmunizationIDandPINLink.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!OntarioImmunizationIDandPINLink.isEnabled()) {
-throw new Exception("OntarioImmunizationIDandPINLink is not Enabled");
-}
-return OntarioImmunizationIDandPINLink;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_OntarioImmunizationIDandPINLink(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "OntarioImmunizationIDandPINLink");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_OntarioImmunizationIDandPINLink(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(OntarioImmunizationIDandPINLink).perform();
-OntarioImmunizationIDandPINLink.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_ModalCloseButton(Properties properties){
-ModalCloseButton.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_ModalCloseButton_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(ModalCloseButton).click(ModalCloseButton).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_ModalCloseButton_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", ModalCloseButton);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public boolean verifyAttribute_ModalCloseButton(String attributeName, String expectedValue){
-if(ModalCloseButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_ModalCloseButton(WebDriver driver, Properties properties){
-if (getElement_ModalCloseButton(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "ModalCloseButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_ModalCloseButton(driver, properties)==null) return null;
-}
-ModalCloseButton.isDisplayed();
-return ModalCloseButton;
-}
-
-public WebElement verifyEnabled_ModalCloseButton(Properties properties) throws Exception {
-try{
-ModalCloseButton.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!ModalCloseButton.isEnabled()) {
-throw new Exception("ModalCloseButton is not Enabled");
-}
-return ModalCloseButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_ModalCloseButton(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "ModalCloseButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void click_ModalLearnMoreCloseButton(Properties properties){
-ModalLearnMoreCloseButton.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_ModalLearnMoreCloseButton_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(ModalLearnMoreCloseButton).click(ModalLearnMoreCloseButton).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_ModalLearnMoreCloseButton_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", ModalLearnMoreCloseButton);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public boolean verifyAttribute_ModalLearnMoreCloseButton(String attributeName, String expectedValue){
-if(ModalLearnMoreCloseButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_ModalLearnMoreCloseButton(WebDriver driver, Properties properties){
-if (getElement_ModalLearnMoreCloseButton(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "ModalLearnMoreCloseButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_ModalLearnMoreCloseButton(driver, properties)==null) return null;
-}
-ModalLearnMoreCloseButton.isDisplayed();
-return ModalLearnMoreCloseButton;
-}
-
-public WebElement verifyEnabled_ModalLearnMoreCloseButton(Properties properties) throws Exception {
-try{
-ModalLearnMoreCloseButton.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!ModalLearnMoreCloseButton.isEnabled()) {
-throw new Exception("ModalLearnMoreCloseButton is not Enabled");
-}
-return ModalLearnMoreCloseButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_ModalLearnMoreCloseButton(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "ModalLearnMoreCloseButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
 public void click_ScrollToTopButton(Properties properties){
@@ -1769,68 +1465,11 @@ builder.moveToElement(PHUPhoneLink).perform();
 PHUPhoneLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
-
-public void click_DeclineUsePolicyButton(Properties properties){
-DeclineUsePolicyButton.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_DeclineUsePolicyButton_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(DeclineUsePolicyButton).click(DeclineUsePolicyButton).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_DeclineUsePolicyButton_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", DeclineUsePolicyButton);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public boolean verifyAttribute_DeclineUsePolicyButton(String attributeName, String expectedValue){
-if(DeclineUsePolicyButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_DeclineUsePolicyButton(WebDriver driver, Properties properties){
-if (getElement_DeclineUsePolicyButton(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "DeclineUsePolicyButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_DeclineUsePolicyButton(driver, properties)==null) return null;
-}
-DeclineUsePolicyButton.isDisplayed();
-return DeclineUsePolicyButton;
-}
-
-public WebElement verifyEnabled_DeclineUsePolicyButton(Properties properties) throws Exception {
-try{
-DeclineUsePolicyButton.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!DeclineUsePolicyButton.isEnabled()) {
-throw new Exception("DeclineUsePolicyButton is not Enabled");
-}
-return DeclineUsePolicyButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_DeclineUsePolicyButton(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "DeclineUsePolicyButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
-action = "WelcomePage [SubmitImmunizationsButton]";
-if (verifyPresent_SubmitImmunizationsButton(driver, properties) == null) {
+action = "WelcomePage [ViewOrSubmitImmsButton]";
+if (verifyPresent_ViewOrSubmitImmsButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -1841,20 +1480,26 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "WelcomePage [ModalMySelfButton]";
-if (verifyPresent_ModalMySelfButton(driver, properties) == null) {
+action = "WelcomePage [PHUHeaderLink]";
+if (verifyPresent_PHUHeaderLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "WelcomePage [ModalDependentButton]";
-if (verifyPresent_ModalDependentButton(driver, properties) == null) {
+action = "WelcomePage [PHUNameFooterLink]";
+if (verifyPresent_PHUNameFooterLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "WelcomePage [AcceptUsePolicyButton]";
-if (verifyPresent_AcceptUsePolicyButton(driver, properties) == null) {
+action = "WelcomePage [PersonalDeviceButton]";
+if (verifyPresent_PersonalDeviceButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "WelcomePage [PublicDeviceButton]";
+if (verifyPresent_PublicDeviceButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -1877,20 +1522,26 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "WelcomePage [OntarioImmIDPINLabel]";
-if (verifyPresent_OntarioImmIDPINLabel(driver, properties) == null) {
+action = "WelcomePage [NeedImmsRecordLabel]";
+if (verifyPresent_NeedImmsRecordLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "WelcomePage [DontHaveOntarioImmIDPINLabel]";
-if (verifyPresent_DontHaveOntarioImmIDPINLabel(driver, properties) == null) {
+action = "WelcomePage [HowToUseLabel]";
+if (verifyPresent_HowToUseLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "WelcomePage [OntarioImmScheduleLabel]";
 if (verifyPresent_OntarioImmScheduleLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "WelcomePage [OntarioImmScheduleWebElement]";
+if (verifyPresent_OntarioImmScheduleWebElement(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -1913,50 +1564,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "WelcomePage [ViewYellowCardButton]";
-if (verifyPresent_ViewYellowCardButton(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "WelcomePage [CheckUpcomingImmButton]";
-if (verifyPresent_CheckUpcomingImmButton(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "WelcomePage [AuthSubmitImmButton]";
-if (verifyPresent_AuthSubmitImmButton(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "WelcomePage [DownloadPrintableScheduleLink]";
 if (verifyPresent_DownloadPrintableScheduleLink(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "WelcomePage [LearnMoreLink]";
-if (verifyPresent_LearnMoreLink(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "WelcomePage [OntarioImmunizationIDandPINLink]";
-if (verifyPresent_OntarioImmunizationIDandPINLink(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "WelcomePage [ModalCloseButton]";
-if (verifyPresent_ModalCloseButton(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "WelcomePage [ModalLearnMoreCloseButton]";
-if (verifyPresent_ModalLearnMoreCloseButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -1969,12 +1578,6 @@ test.pass(action + " - verified");
 }
 action = "WelcomePage [PHUPhoneLink]";
 if (verifyPresent_PHUPhoneLink(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "WelcomePage [DeclineUsePolicyButton]";
-if (verifyPresent_DeclineUsePolicyButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

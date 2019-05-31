@@ -10,6 +10,7 @@ import java.util.Date;
 //import java.util.Iterator;
 import java.util.List;
 //import java.util.Set;
+import java.util.Locale;
 
 //import org.junit.Assert;
 //import org.openqa.selenium.Alert;
@@ -28,6 +29,7 @@ import ae.common.data.Client;
 import ae.common.data.ImmMap;
 import ae.common.data.Immunization;
 import appModules.BaseAction;
+import pageObjects.BasePage;
 import utility.Properties;
 import utility.Util;
 //import utility.Util;
@@ -38,8 +40,7 @@ public class ClientInfoPageAction extends BaseAction {
 		String action = "";
 		boolean isLoaded = false;
 		try {
-			pageObjects.PHIX.ClientInfoPage ClientInfoPage = PageFactory.initElements(driver,
-					pageObjects.PHIX.ClientInfoPage.class);
+			pageObjects.PHIX.ClientInfoPage ClientInfoPage=(pageObjects.PHIX.ClientInfoPage)BasePage.getWebPage(pageObjects.PHIX.ClientInfoPage.PAGE, driver);
 
 			action = "PHIX [ClientInfo]";
 			
@@ -75,8 +76,8 @@ public class ClientInfoPageAction extends BaseAction {
 	public static void verifyClientInfo(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
-			pageObjects.PHIX.ClientInfoPage ClientInfoPage = PageFactory.initElements(driver,
-					pageObjects.PHIX.ClientInfoPage.class);
+			pageObjects.PHIX.ClientInfoPage ClientInfoPage=(pageObjects.PHIX.ClientInfoPage)BasePage.getWebPage(pageObjects.PHIX.ClientInfoPage.PAGE, driver);
+
 
 			action = "PHIX [ClientInfo - Demographics]";
 			
@@ -130,18 +131,16 @@ public class ClientInfoPageAction extends BaseAction {
 			// DOB '20110505 vs 2016 Jan 01
 			action = "PHIX [ClientInfo - Date Of Birth]";
 
-			DateFormat formatter = new SimpleDateFormat("yyyyMMdd");
-			Date expectedDate = (Date) formatter.parse(Client.DOB_YYYYMMDD);
-			formatter = new SimpleDateFormat("yyyy MMM dd");
-			Date actualDate = (Date) formatter.parse(ClientInfoPage.getText_DateOfBirthLabel());
-			if (actualDate.compareTo(expectedDate) == 0) {
-				test.pass(action + " - Date Of Birth");
+			Date phixDate = new SimpleDateFormat("yyyy MMM dd", Locale.ENGLISH).parse(ClientInfoPage.getText_DateOfBirthLabel());
+			DateFormat iconDateFormat = new SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH);
+			
+			if (iconDateFormat.format(phixDate).equals(Client.DOB_YYYYMMDD)) {
+				test.pass(action + " - DoB matches with ICON demographics");
 			} else {
-				test.fail(action + ": expected [" + Client.DOB_YYYYMMDD + "] actual ["
-						+ ClientInfoPage.getText_DateOfBirthLabel() + "]");
+				test.fail(action + " - DoB does not match with ICON: [" + Client.DOB_YYYYMMDD + "]");
 			}
 
-			// address
+			/*// address
 			action = "PHIX [ClientInfo - Address/";
 			String actualAddress = ClientInfoPage.getText_AddressLabel().toLowerCase();
 			Util.printLog(test,"actualAddress: " + actualAddress,6, properties);
@@ -166,7 +165,8 @@ public class ClientInfoPageAction extends BaseAction {
 				test.fail(action + "ZIP]: expected [" + Client.Addresses.get("Default").ZIP + "] actual ["
 						+ actualAddress + "]");
 			}else{test.pass(action + " - ZIP");}
-
+			*/
+			
 			if (test.getStatus() != Status.FAIL) {
 				test.pass(action + " - pass");
 			}
@@ -182,54 +182,63 @@ public class ClientInfoPageAction extends BaseAction {
 	public static void verifyImmInfo(WebDriver driver, Properties properties, ExtentTest test,ImmMap immMap) throws Exception {
 		String action = "";
 		try {
-			pageObjects.PHIX.ClientInfoPage ClientInfoPage = PageFactory.initElements(driver,
-																pageObjects.PHIX.ClientInfoPage.class);
-
+			pageObjects.PHIX.ClientInfoPage ClientInfoPage=(pageObjects.PHIX.ClientInfoPage)BasePage.getWebPage(pageObjects.PHIX.ClientInfoPage.PAGE, driver);
+			
 			action = "PHIX [ClientInfo - Immunizations]";
 			WebElement immsGrid = ClientInfoPage.verifyPresent_SibmuttedImmsWebElement(driver, properties);
-			if (immsGrid == null) {
-				test.fail(action + " Error: Cannot find SibmuttedImmsGrid");
-			} else {
-				List<WebElement> immsGridRows = immsGrid.findElements(By.xpath(".//table[@role='grid']"));
 
-				if (immsGridRows.size() < Client.Immunizations.size()) {
-					test.fail(action + ": Submitted Immunizations number is less than expected");
+			if (immsGrid == null) {
+				test.fail(action + " Error: Cannot find SubmittedImmsGrid");
+			} else {
+				
+				List<WebElement> immsGridRows = immsGrid.findElements(By.xpath(".//table[contains(@class, 'tableDragable')]"));
+				if (immsGridRows.size() > Client.Immunizations.size()) {
+					test.fail(action + ": Submitted Immunizations number is greater than Client's accumulated immunizations (including submitted)");
 				} else {
 
 					String ImmunizingAgent = null;
 					String PHIXExpImmunizingAgent = null;
 					String DateAdministered = null;
-					SimpleDateFormat formatter = null;
-					Date actualDate = null;
 					Date expectedDate = null;
 					Immunization expectedImm = null;
 					boolean isExpectedImmFound = false;
-					
-					for (int i = 0; i < Client.Immunizations.size(); i++) {
+						
+					for (int i = Client.Immunizations.size() - 1; i >= (Client.Immunizations.size() - immsGridRows.size()); i--) {
+						isExpectedImmFound = false;
 						expectedImm = Client.Immunizations.get(i);
+						
+						System.out.println(Client.Immunizations.size());
+						System.out.println(i);
+						System.out.println(expectedImm.ImmunizationBrand);
 						PHIXExpImmunizingAgent = immMap.mapImmunization("ICON", "PHIX", expectedImm.ImmunizationBrand);
-						if(PHIXExpImmunizingAgent == null){
+						
+						if(PHIXExpImmunizingAgent.equals(null)){
 							test.warning(action + ": Immunization Map does not exist [" + expectedImm.ImmunizationBrand +"]");
 							break;
 						}
 						for (WebElement immRecord : immsGridRows) {
-							List<WebElement> imms = immRecord
-									.findElements(By.xpath(".//td [@class='ui-panelgrid-cell expand'][@role='gridcell']"));
+							List<WebElement> imms = immRecord.findElements(By.xpath(".//td[@class='ui-panelgrid-cell expand'][@role='gridcell']"));
 							ImmunizingAgent = imms.get(0).getText();
 							
+							System.out.println("Imms Agent:" + ImmunizingAgent);
 							DateAdministered = imms.get(1).getText();
-							
+							System.out.println("PHIXExpImmunizingAgent:" + PHIXExpImmunizingAgent);
 							if (PHIXExpImmunizingAgent.equalsIgnoreCase(ImmunizingAgent)) {
 								isExpectedImmFound = true;
 								Util.printLog(test,"Expected Immunization is found in Submitted list ["+ImmunizingAgent+"/" + PHIXExpImmunizingAgent+ "]",6,properties);
 								break;
 							}
 						}
+						
 						if (isExpectedImmFound) {
 							if(expectedImm.DateIsEstimated_YesNo.equalsIgnoreCase("Yes")){
+								
+								
 								if(DateAdministered.indexOf("E ")!=0){
 									test.fail(action + ": DateIsEstimated [Yes]");
 								}else{
+									
+									//Remove E to compare ICON's and PHIX's administered date
 									DateAdministered = DateAdministered.replace("E ", "");
 								}
 							}else{
@@ -238,22 +247,17 @@ public class ClientInfoPageAction extends BaseAction {
 								}
 							}
 							
-							formatter = new SimpleDateFormat("yyyy MMM dd");
-							actualDate = (Date) formatter.parse(DateAdministered);
+							SimpleDateFormat iconFormat = new SimpleDateFormat("yyyy-mm-dd");
+							expectedDate = iconFormat.parse(expectedImm.Date_YYYYMMDD);
+							SimpleDateFormat phixFormat = new SimpleDateFormat("yyyy MMM dd");
 							
-							//TODO: Expected is today - need to be taken from test data
-							expectedDate = (Date) formatter.parse(formatter.format(Calendar.getInstance().getTime()));
-							
-							formatter = new SimpleDateFormat("yyyyMMdd");
-							expectedDate = (Date) formatter.parse(expectedImm.Date_YYYYMMDD);
-							
-							if (actualDate.compareTo(expectedDate) != 0) {
-								test.fail(action + ": expected [" + expectedDate + "] actual [" + actualDate + "]");
+							if (phixFormat.format(expectedDate).equals(DateAdministered)) {
+								test.fail(action + ": expected [" + expectedDate + "] actual [" + DateAdministered + "]");
 							}
 							
 						} else {
 							test.fail(action + ": Expected Immunization is not found [" + expectedImm.ImmunizationBrand + "]");
-						}						
+						}			
 					}
 				}
 			}

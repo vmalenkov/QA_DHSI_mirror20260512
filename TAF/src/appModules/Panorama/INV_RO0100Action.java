@@ -24,7 +24,7 @@ public class INV_RO0100Action extends INV_ROBaseAction {
 
 			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
 			action = "Reports [RO0100 Navigate]";
-			INV_ReportsPg.click_RO0100Link(properties);
+			INV_ReportsPg.click_RO0100Link_JavascriptExecutor(driver, properties);
 			test.pass(action + " - clicked");
 						
 		} catch (Exception e) {

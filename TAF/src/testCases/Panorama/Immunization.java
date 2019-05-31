@@ -7,6 +7,7 @@ import java.awt.datatransfer.StringSelection;
 import java.awt.event.KeyEvent;
 import java.io.IOException;
 //import java.util.concurrent.TimeUnit;
+import java.util.Set;
 
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.NoAlertPresentException;
@@ -21,6 +22,8 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
+import ae.common.data.DiseaseMap;
+import ae.common.data.ImmMap;
 import appModules.BaseAction;
 import testCases.BaseTestCase;
 //import appModules.EnterPINAction;
@@ -61,7 +64,68 @@ public class Immunization extends BaseTestCase{
 	
 	}
 	
-	public String ClientQuickEntryTest(WebDriver driver,Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+	public String VerifyICONRecordsTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+		String action = "";
+		
+		DiseaseMap diseaseMap = new DiseaseMap();
+		String currentSheetName = ExcelUtils.getCurrentSheetName();
+		try {
+			
+			ExcelUtils.setExcelFile("DiseaseMap");
+			int mapCount = ExcelUtils.getRowCount("DiseaseMap");
+			Set<String> mapList = ExcelUtils.getColumnList();
+			
+			for(int i= 0;i<mapCount;i++ ){
+				for(String mapListNm:mapList){
+					diseaseMap.addMap(mapListNm, i, ExcelUtils.getCellData(i, mapListNm).toLowerCase());
+				}
+				
+			}
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}finally{
+			try {
+				ExcelUtils.setExcelFile(currentSheetName);
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+		}
+
+		try {
+ 		   //Thread.sleep(60000);
+			
+ 		   Boolean testPass = true;
+ 		   result = "Pass";
+ 		    
+ 		   action = "Search Client [Verify page]";
+ 		   appModules.Panorama.IMM_SearchClientAction.VerifyClientSearchPage(driver, properties, test);	 
+ 		   
+ 		   action = "Search Client [Search Client]";
+ 		   appModules.Panorama.IMM_SearchClientAction.SearchClientICON(driver, properties, test);
+ 		   
+ 		   action = "Client Imms Profile - [Verify Patient Demographics]";
+ 		   appModules.Panorama.IMM_ImmunizationsAction.VerifyPatientInfoICON(driver, properties, test);
+ 		   
+ 		   action = "Client Imms Profile - [Verify Imms Records]";
+		   appModules.Panorama.IMM_ImmunizationsAction.VerifyImmsRecordsICON(driver, properties, test);
+		   
+		   action = "Client Imms Profile - [Verify Overdue List]";
+		   appModules.Panorama.IMM_ImmunizationsAction.VerifyOverdueListICON(driver, properties, test, diseaseMap);
+		   
+		   if(test.getStatus() != Status.PASS){
+			  result = "Fail";
+		   }
+		   
+		}catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+   		}
+		Util.printLog(test,action + " - " + result,5, properties);
+		return result; 
+	}
+	
+	public String ClientQuickEntryTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
  		   //Thread.sleep(10000);
@@ -537,7 +601,7 @@ public class Immunization extends BaseTestCase{
  		   Boolean testPass = true;
  		   result = "Pass";
  		    		   
- 		   action = "In DeDuc RO7090 from Mass Imms worksheet Test";
+ 		   action = "In DeDuc RO7070 from Mass Imms worksheet Test";
  		   appModules.Panorama.IMM_InDeDucRO7090MassImmsAction.InDeDucRO7090Action(driver,  properties, test, ExcelUtils, dataRowNumber);
 		  
 		  if(test.getStatus() != Status.PASS){

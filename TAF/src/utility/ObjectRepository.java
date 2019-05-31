@@ -22,7 +22,7 @@ import com.google.gson.JsonParser;
 
 public class ObjectRepository {
 	
-	private static String CurrentlocatorsFile = null;	
+	public static String CurrentlocatorsFile = null;	
 	private static HashMap<String,JsonArray> objectRep = new HashMap<String,JsonArray>();
 	
 	public static JsonArray loadObjectRepository(String locatorsFile) throws Exception {
@@ -31,7 +31,7 @@ public class ObjectRepository {
             Preconditions.checkArgument(file.exists(), "Unable to locate " + locatorsFile);
     		objectRep.put(locatorsFile, new JsonParser().parse(new FileReader(file)).getAsJsonArray());
     	}        	
-    	    	
+    	
     	CurrentlocatorsFile = locatorsFile;    	
     	return objectRep.get(locatorsFile);
 	}

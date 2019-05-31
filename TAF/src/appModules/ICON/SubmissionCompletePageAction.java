@@ -9,25 +9,34 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import com.aventstack.extentreports.ExtentTest;
 
 import ae.common.data.Client;
 import ae.common.data.Immunization;
 import appModules.BaseAction;
+import pageObjects.BasePage;
+import utility.ExcelUtils;
 import utility.Properties;
 import utility.Util;
 
 public class SubmissionCompletePageAction extends BaseAction{	
 	
-	public static void extractReferenceNumber(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
+	public static void extractReferenceNumber(WebDriver driver, Properties properties, ExtentTest test, String PHUName) throws Exception{
 		String action = "";
 		try{
-			  pageObjects.ICON.SubmissionCompletePage SubmissionCompletePage=PageFactory.initElements(driver, pageObjects.ICON.SubmissionCompletePage.class);
+			  pageObjects.ICON.SubmissionCompletePage SubmissionCompletePage=(pageObjects.ICON.SubmissionCompletePage)BasePage.getWebPage(pageObjects.ICON.SubmissionCompletePage.PAGE, driver);
 			  
-			  action = "ICON [SubmissionCompletePage ReferenceNumber]";	
-			  driver.manage().timeouts().implicitlyWait(properties.waitImplicit*5, TimeUnit.MILLISECONDS);
-			  String ReferenceNumber = SubmissionCompletePage.getText_ReferenceNumberLabel();	  
-			  if(ReferenceNumber.length()> 0 ){
+			  //Possibly add a wait for the modal/blockUI to be removed?  May have issues when slow submitting new immunization
+			  WebDriverWait wait = new WebDriverWait(driver, 15);
+			  wait.until(ExpectedConditions.elementToBeClickable(SubmissionCompletePage.getElement_ReferenceNumberLabel(driver, properties)));
+			  
+
+			  action = "Submission Complete Page - [Map Reference Number]";	
+			  String ReferenceNumber = SubmissionCompletePage.getText_ReferenceNumberLabel();
+			  if(ReferenceNumber.length()> 0 && ReferenceNumber.contains(PHUName) ){
 				  Client.ICONReferenceNumber = ReferenceNumber;
 				  test.pass(action + " - " + ReferenceNumber);
 			  }else{
@@ -44,10 +53,9 @@ public class SubmissionCompletePageAction extends BaseAction{
 	
 	public static void navigateDownloadPrintableFileButton(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
-		//System.out.println("action: browseFile");
-		//System.out.println("	fileName: " + fileName);
+
 		try{
-			  pageObjects.ICON.SubmissionCompletePage SubmissionCompletePage=PageFactory.initElements(driver, pageObjects.ICON.SubmissionCompletePage.class);
+			  pageObjects.ICON.SubmissionCompletePage SubmissionCompletePage=(pageObjects.ICON.SubmissionCompletePage)BasePage.getWebPage(pageObjects.ICON.SubmissionCompletePage.PAGE, driver);
 			  
 			  action = "ICON [SubmissionCompletePage - DownloadPrintableFileButton]";	
 			  
@@ -65,19 +73,56 @@ public class SubmissionCompletePageAction extends BaseAction{
 		}
 	}
 	
-	public static void navigateTakeQuickSurveyButton(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
+
+	public static void navigateContinueButton(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+
+		try{
+			  pageObjects.ICON.SubmissionCompletePage SubmissionCompletePage=(pageObjects.ICON.SubmissionCompletePage)BasePage.getWebPage(pageObjects.ICON.SubmissionCompletePage.PAGE, driver);
+			  action = "Submission Complete Page - [Continue Button]";
+			  if (SubmissionCompletePage.verifyPresent_ContinueGetStartedButton(driver, properties) == null) {
+				  test.fail(action + " - not present");
+			  } else {
+				  test.pass(action + " - verified");
+			  }
+
+			  SubmissionCompletePage.click_ContinueGetStartedButton(properties);
+			  test.pass(action + " - clicked");
+			  
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+			  
+	}
+	
+	public static void navigateTakeQuickSurveyButton(WebDriver driver, Properties properties, ExtentTest test, String dataRowNumber, String surveyLink) throws Exception{
 		String action = "";
 		try{
-			  pageObjects.ICON.SubmissionCompletePage SubmissionCompletePage=PageFactory.initElements(driver, pageObjects.ICON.SubmissionCompletePage.class);
+
+			  pageObjects.ICON.SubmissionCompletePage SubmissionCompletePage=(pageObjects.ICON.SubmissionCompletePage)BasePage.getWebPage(pageObjects.ICON.SubmissionCompletePage.PAGE, driver);
 			  
 			  action = "ICON [SubmissionCompletePage - TakeQuickSurveyButton]";	
-			  
 			  if(SubmissionCompletePage.verifyPresent_TakeQuickSurveyButton(driver, properties)==null){
 				  new Exception(action + "Error: TakeQuickSurveyButton not found");
 			  }
-			  SubmissionCompletePage.verifyPresent_TakeQuickSurveyButton(driver, properties).sendKeys (Keys.ENTER);
 			  
+			  String currentUrl = driver.getCurrentUrl();
+			  SubmissionCompletePage.click_TakeQuickSurveyButton(null);
 			  test.pass(action + " - clicked");
+			  
+			  if (appModules.BaseAction.waitForWindow(driver,
+				  surveyLink, properties)) {
+				  test.pass(action + " - switched");
+			  } else {
+				  test.fail(action + " - not switched");
+			  }
+				
+			  appModules.BaseAction.closeSubWindow(driver);
+			  action = "ICON [Submission Complete Page]";
+				if (!appModules.BaseAction.waitForWindow(driver, currentUrl, properties)) {
+					throw new Exception(action + "Error: cannot switch to URL [" + currentUrl + "]");
+				}
 			  
 		}catch (Exception e){
 			test.fail(action + " - failed");
@@ -88,7 +133,7 @@ public class SubmissionCompletePageAction extends BaseAction{
 	public static void navigateReturnHomeButton(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		try{
-			  pageObjects.ICON.SubmissionCompletePage SubmissionCompletePage=PageFactory.initElements(driver, pageObjects.ICON.SubmissionCompletePage.class);
+			  pageObjects.ICON.SubmissionCompletePage SubmissionCompletePage=(pageObjects.ICON.SubmissionCompletePage)BasePage.getWebPage(pageObjects.ICON.SubmissionCompletePage.PAGE, driver);
 			  
 			  action = "ICON [SubmissionCompletePage - ReturnHomeButton]";	
 			  
@@ -113,8 +158,9 @@ public class SubmissionCompletePageAction extends BaseAction{
 	public static void navigateModalPersonalHealthInformationCloseButton(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		try{
-			  pageObjects.ICON.SubmissionCompletePage SubmissionCompletePage=PageFactory.initElements(driver, pageObjects.ICON.SubmissionCompletePage.class);
-			  
+			  pageObjects.ICON.SubmissionCompletePage SubmissionCompletePage=(pageObjects.ICON.SubmissionCompletePage)BasePage.getWebPage(pageObjects.ICON.SubmissionCompletePage.PAGE, driver);
+			  pageObjects.ICON.WelcomePage WelcomePage=(pageObjects.ICON.WelcomePage)BasePage.getWebPage(pageObjects.ICON.WelcomePage.PAGE, driver);
+
 			  action = "ICON [SubmissionCompletePage - ModalPersonalHealthInformationCloseButton]";	
 			  
 			  if(SubmissionCompletePage.verifyPresent_ModalPersonalHealthInformationCloseButton(driver, properties)==null){
@@ -122,12 +168,19 @@ public class SubmissionCompletePageAction extends BaseAction{
 				  Util.printLog(null,action + " - modal not found",5, properties);
 				  return;
 			  }
-			  SubmissionCompletePage.verifyPresent_ModalPersonalHealthInformationCloseButton(driver, properties).sendKeys("");
-			  Thread.sleep(500);
-			  SubmissionCompletePage.click_ModalPersonalHealthInformationCloseButton_Actions(driver, properties);
-			  Util.printLog(null,action + " - modal clicked",5, properties);
-			  Thread.sleep(500);
+
+			  SubmissionCompletePage.click_ModalPersonalHealthInformationCloseButton(properties);
 			  test.pass(action + " - clicked");
+			  
+			  WebDriverWait wait = new WebDriverWait(driver, 10);
+			  
+			  action = "WelcomePage - [GetStarted Button]";	
+			  wait.until(ExpectedConditions.numberOfElementsToBe(By.xpath(".//*[@uib-modal-window='modal-window']"), 0));
+			  if(WelcomePage.verifyPresent_ViewOrSubmitImmsButton(driver, properties)==null){
+				  test.fail(action + " - not present");
+			  } else {
+				  test.pass(action + " - verified");
+			  }
 			  
 		}catch (Exception e){
 			test.fail(action + " - failed");

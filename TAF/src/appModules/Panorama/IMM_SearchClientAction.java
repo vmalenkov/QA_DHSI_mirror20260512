@@ -13,6 +13,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
+import ae.common.data.Client;
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import pageObjects.Panorama.IMMPage;
@@ -21,8 +22,9 @@ import utility.Util;
 
 public class IMM_SearchClientAction extends BaseAction{	
 
-	
-	public static void VerifyClientSearchPage(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
+
+	public static void VerifyClientSearchPage(WebDriver driver, Properties properties, ExtentTest test) throws Exception{
+
 		String action = "";
 		boolean isPass = true;
 		
@@ -65,7 +67,8 @@ public class IMM_SearchClientAction extends BaseAction{
 			  }
 			  
 			  action = "Search Client Page [Client Number Type DropDown]";
-			  if(clientSearchPage.verifyPresent_ClientNumberTypeDropDown(driver, properties)!=null) {
+
+			  if(clientSearchPage.verifyPresent_ClientNumberTypeLabel(driver, properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
@@ -273,6 +276,72 @@ public class IMM_SearchClientAction extends BaseAction{
 			  }
 			  
 		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+
+	public static void SearchClientICON(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		boolean isPass = true;
+		WebDriverWait wait = new WebDriverWait(driver, 60);
+		try{
+			  pageObjects.Panorama.IMM_ClientSearchPage clientSearchPage1=(pageObjects.Panorama.IMM_ClientSearchPage)BasePage.getWebPage(pageObjects.Panorama.IMM_ClientSearchPage.PAGE, driver);
+			  
+			  Util.initResultSwitch(true);
+			  
+			  action = "Search Client Page [Enter Client Number]";
+			  if(clientSearchPage1.verifyPresent_ClientNumberTextBox(driver, properties)!=null) {
+				  clientSearchPage1.waitForDisabledElement(driver, clientSearchPage1.getElement_ClientNumberTextBox(driver, properties), properties);
+				  clientSearchPage1.fill_ClientNumberTextBox(Client.OIID, properties.waitShort);
+				  test.pass(action + " - entered");
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			  
+			  action = "Search Client Page [Select Client Number Type]";
+			  if(clientSearchPage1.verifyPresent_ClientNumberTypeLabel(driver, properties)!=null) {
+				  
+				  clientSearchPage1.click_ClientNumberTypeLabel(properties);
+				  clientSearchPage1.waitForDisabledElement(driver, clientSearchPage1.getElement_ClientNumberTypeList(driver, properties), properties);
+				  clientSearchPage1.select_ClientNumberTypeList("Additional ID", properties);
+				  test.pass(action + " - selected");
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			  
+			  clientSearchPage1.waitForDisabledElement(driver, clientSearchPage1.getElement_SearchButton(driver, properties), properties);
+			  action = "Search Client Page [Click Search button]";
+			  if(clientSearchPage1.verifyPresent_SearchButton(driver, properties)!=null) {
+				  clientSearchPage1.click_SearchButton(properties);
+				  test.pass(action + " - clicked");
+				  //Thread.sleep(Properties.waitLong * 4);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			  
+			  wait.until(ExpectedConditions.attributeContains(By.xpath(".//*[@id='blockUI']"), "style", "display: none"));
+			  
+			  action = "Search Client Page [Select first client from result]";
+			  if(clientSearchPage1.verifyPresent_SelectClientCheckBox(driver, properties)!=null) {
+				  clientSearchPage1.select_SelectClientCheckBox(properties);
+				  //wait.until(ExpectedConditions.attributeContains(clientSearchPage1.getElement_SelectClientCheckBox(), "class", "ui-icon-check"));
+				  test.pass(action + " - selected");
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+
+			  action = "Search Client Page [Click Client Imms Profile]";
+			  clientSearchPage1.waitForDisabledElement(driver, clientSearchPage1.getElement_ClientImmsProfileButton(driver, properties), properties);
+			  if(clientSearchPage1.verifyPresent_ClientImmsProfileButton(driver, properties)!=null) {
+				  clientSearchPage1.click_ClientImmsProfileButton(properties);
+				  test.pass(action + " - Clicked");
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			  Thread.sleep(properties.waitShort);
+			  
+	  }catch (Exception e){
 			test.fail(action + " - failed");
 			throw e;
 		}

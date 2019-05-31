@@ -40,21 +40,21 @@ public class IMM_RO10229Action extends BaseAction{
 	    try{	  
 			  action = "Navigate to Standard Reports Page";
 			  try {
-				  iMMPage258.click_StandardReportsLink(properties);
+				  iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
 			  } catch (ElementNotVisibleException e1)
 			  {
-				  iMMPage258.click_ReportingAnalysisLink(properties);
+				  iMMPage.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
 				  Thread.sleep(properties.waitShort);
-				  iMMPage258.click_StandardReportsLink(properties);
+				  iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
 			  } catch (NoSuchElementException e1)
 			  { 
 				  try {
-				  iMMPage.click_StandardReportsLink(properties);
+				  iMMPage258.click_StandardReportsLink_JavascriptExecutor(driver, properties);
 				  } catch (ElementNotVisibleException e2)
 				  {
-					  iMMPage.click_ReportingAnalysisLink(properties);
+					  iMMPage258.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
 					  Thread.sleep(properties.waitShort);
-					  iMMPage.click_StandardReportsLink(properties);
+					  iMMPage258.click_StandardReportsLink_JavascriptExecutor(driver, properties);
 				  }
 			  }
 			  
@@ -110,13 +110,6 @@ public class IMM_RO10229Action extends BaseAction{
 			  
 			  action = "Verify Excel report output radio button";
 			  if(ro10229.verifyPresent_ExcelRadioButton(driver, properties)!= null) {
-				 test.pass(action + " - verified");
-			 }else {
-			  test.fail(action + " - not present");
-		     }
-			  
-			  action = "Verify Exceldata report output radio button";
-			  if(ro10229.verifyPresent_DataRadioButton(driver, properties)!= null) {
 				 test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
@@ -220,11 +213,7 @@ public class IMM_RO10229Action extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			  }
-			  //Thread.sleep(Properties.waitShort);
-			  //((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-			  //ro10229.click_ReportFiltersLabel();
-			  
-			    //Thread.sleep(Properties.waitShort);
+			 
 			    action = "Verify Available business context text box";
 			    if(ro10229.verifyPresent_RO10229AvailableBussTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
@@ -300,19 +289,8 @@ public class IMM_RO10229Action extends BaseAction{
 			  }else{
 			      test.fail(action + " - report not generated");
 		      }
-			  
-			  action = "Click Return to go back to reports folder";
-			    if(ro10229.verifyPresent_ReturnButton(driver, properties)!= null) {
-			       ro10229.click_ReturnButton(properties);
-				   test.pass(action + " - clicked");
-			    }else {
-			     test.fail(action + " - not present");
-		        } 
-			  
 		}catch (Exception e){
 			test.fail(action + " - failed");
-			ro10229.click_ReturnButton(properties);
-			//Util.isUIblocked();
 			throw e;
 		}
 	}

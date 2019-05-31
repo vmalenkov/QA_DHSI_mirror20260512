@@ -17,7 +17,7 @@ import utility.ObjectRepository;
 public class PanoramaDashboardPage extends  pageObjects.BasePage {
 
 public static final String PAGE = "Panorama.PanoramaDashboardPage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_imm.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
 
 @SearchWith (inPage = PanoramaDashboardPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PHIXLink")
 private WebElement PHIXLink;

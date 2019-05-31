@@ -141,6 +141,33 @@ private WebElement PDFRadioButton;
 @SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ExcelDataOnlyRadioButton")
 private WebElement ExcelDataOnlyRadioButton;
 
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ForecastDiseaseNameLabel")
+private WebElement ForecastDiseaseNameLabel;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ForecastDiseaseStatusLabel")
+private WebElement ForecastDiseaseStatusLabel;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NameAndGenderLabel")
+private WebElement NameAndGenderLabel;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DOBLabel")
+private WebElement DOBLabel;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DisplayClientInfoButton")
+private WebElement DisplayClientInfoButton;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OIIDLabel")
+private WebElement OIIDLabel;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CloseClientInfoWindowButton")
+private WebElement CloseClientInfoWindowButton;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunizationDateLabel")
+private WebElement ImmunizationDateLabel;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunizationAgentLabel")
+private WebElement ImmunizationAgentLabel;
+
 public void click_ImmunizationsLabel(Properties properties){
 ImmunizationsLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -2386,6 +2413,680 @@ try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 public boolean isChecked_ExcelDataOnlyRadioButton(){
 return ExcelDataOnlyRadioButton.isSelected();
 }
+
+public void click_ForecastDiseaseNameLabel(Properties properties){
+ForecastDiseaseNameLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ForecastDiseaseNameLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ForecastDiseaseNameLabel).click(ForecastDiseaseNameLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ForecastDiseaseNameLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ForecastDiseaseNameLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ForecastDiseaseNameLabel(){
+return ForecastDiseaseNameLabel.getText();
+}
+
+public void assertText_ForecastDiseaseNameLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ForecastDiseaseNameLabel.getText());
+}
+
+public boolean verifyText_ForecastDiseaseNameLabel(String expectedValue){
+if(ForecastDiseaseNameLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ForecastDiseaseNameLabel(String attributeName, String expectedValue){
+if(ForecastDiseaseNameLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ForecastDiseaseNameLabel(WebDriver driver, Properties properties){
+if (getElement_ForecastDiseaseNameLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "ForecastDiseaseNameLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ForecastDiseaseNameLabel(driver, properties)==null) return null;
+}
+ForecastDiseaseNameLabel.isDisplayed();
+return ForecastDiseaseNameLabel;
+}
+
+public WebElement verifyEnabled_ForecastDiseaseNameLabel(Properties properties) throws Exception {
+try{
+ForecastDiseaseNameLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ForecastDiseaseNameLabel.isEnabled()) {
+throw new Exception("ForecastDiseaseNameLabel is not Enabled");
+}
+return ForecastDiseaseNameLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ForecastDiseaseNameLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "ForecastDiseaseNameLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ForecastDiseaseNameLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ForecastDiseaseNameLabel).perform();
+ForecastDiseaseNameLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ForecastDiseaseStatusLabel(Properties properties){
+ForecastDiseaseStatusLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ForecastDiseaseStatusLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ForecastDiseaseStatusLabel).click(ForecastDiseaseStatusLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ForecastDiseaseStatusLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ForecastDiseaseStatusLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ForecastDiseaseStatusLabel(){
+return ForecastDiseaseStatusLabel.getText();
+}
+
+public void assertText_ForecastDiseaseStatusLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ForecastDiseaseStatusLabel.getText());
+}
+
+public boolean verifyText_ForecastDiseaseStatusLabel(String expectedValue){
+if(ForecastDiseaseStatusLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ForecastDiseaseStatusLabel(String attributeName, String expectedValue){
+if(ForecastDiseaseStatusLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ForecastDiseaseStatusLabel(WebDriver driver, Properties properties){
+if (getElement_ForecastDiseaseStatusLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "ForecastDiseaseStatusLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ForecastDiseaseStatusLabel(driver, properties)==null) return null;
+}
+ForecastDiseaseStatusLabel.isDisplayed();
+return ForecastDiseaseStatusLabel;
+}
+
+public WebElement verifyEnabled_ForecastDiseaseStatusLabel(Properties properties) throws Exception {
+try{
+ForecastDiseaseStatusLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ForecastDiseaseStatusLabel.isEnabled()) {
+throw new Exception("ForecastDiseaseStatusLabel is not Enabled");
+}
+return ForecastDiseaseStatusLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ForecastDiseaseStatusLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "ForecastDiseaseStatusLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ForecastDiseaseStatusLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ForecastDiseaseStatusLabel).perform();
+ForecastDiseaseStatusLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NameAndGenderLabel(Properties properties){
+NameAndGenderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NameAndGenderLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NameAndGenderLabel).click(NameAndGenderLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NameAndGenderLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NameAndGenderLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NameAndGenderLabel(){
+return NameAndGenderLabel.getText();
+}
+
+public void assertText_NameAndGenderLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NameAndGenderLabel.getText());
+}
+
+public boolean verifyText_NameAndGenderLabel(String expectedValue){
+if(NameAndGenderLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NameAndGenderLabel(String attributeName, String expectedValue){
+if(NameAndGenderLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NameAndGenderLabel(WebDriver driver, Properties properties){
+if (getElement_NameAndGenderLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "NameAndGenderLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NameAndGenderLabel(driver, properties)==null) return null;
+}
+NameAndGenderLabel.isDisplayed();
+return NameAndGenderLabel;
+}
+
+public WebElement verifyEnabled_NameAndGenderLabel(Properties properties) throws Exception {
+try{
+NameAndGenderLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NameAndGenderLabel.isEnabled()) {
+throw new Exception("NameAndGenderLabel is not Enabled");
+}
+return NameAndGenderLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NameAndGenderLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "NameAndGenderLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NameAndGenderLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NameAndGenderLabel).perform();
+NameAndGenderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DOBLabel(Properties properties){
+DOBLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DOBLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(DOBLabel).click(DOBLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DOBLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", DOBLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_DOBLabel(){
+return DOBLabel.getText();
+}
+
+public void assertText_DOBLabel(String expectedValue){
+Assert.assertEquals(expectedValue, DOBLabel.getText());
+}
+
+public boolean verifyText_DOBLabel(String expectedValue){
+if(DOBLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_DOBLabel(String attributeName, String expectedValue){
+if(DOBLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_DOBLabel(WebDriver driver, Properties properties){
+if (getElement_DOBLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "DOBLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DOBLabel(driver, properties)==null) return null;
+}
+DOBLabel.isDisplayed();
+return DOBLabel;
+}
+
+public WebElement verifyEnabled_DOBLabel(Properties properties) throws Exception {
+try{
+DOBLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DOBLabel.isEnabled()) {
+throw new Exception("DOBLabel is not Enabled");
+}
+return DOBLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_DOBLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "DOBLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_DOBLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(DOBLabel).perform();
+DOBLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DisplayClientInfoButton(Properties properties){
+DisplayClientInfoButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DisplayClientInfoButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(DisplayClientInfoButton).click(DisplayClientInfoButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DisplayClientInfoButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", DisplayClientInfoButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_DisplayClientInfoButton(String attributeName, String expectedValue){
+if(DisplayClientInfoButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_DisplayClientInfoButton(WebDriver driver, Properties properties){
+if (getElement_DisplayClientInfoButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "DisplayClientInfoButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DisplayClientInfoButton(driver, properties)==null) return null;
+}
+DisplayClientInfoButton.isDisplayed();
+return DisplayClientInfoButton;
+}
+
+public WebElement verifyEnabled_DisplayClientInfoButton(Properties properties) throws Exception {
+try{
+DisplayClientInfoButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DisplayClientInfoButton.isEnabled()) {
+throw new Exception("DisplayClientInfoButton is not Enabled");
+}
+return DisplayClientInfoButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_DisplayClientInfoButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "DisplayClientInfoButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_OIIDLabel(Properties properties){
+OIIDLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_OIIDLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(OIIDLabel).click(OIIDLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_OIIDLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", OIIDLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_OIIDLabel(){
+return OIIDLabel.getText();
+}
+
+public void assertText_OIIDLabel(String expectedValue){
+Assert.assertEquals(expectedValue, OIIDLabel.getText());
+}
+
+public boolean verifyText_OIIDLabel(String expectedValue){
+if(OIIDLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_OIIDLabel(String attributeName, String expectedValue){
+if(OIIDLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_OIIDLabel(WebDriver driver, Properties properties){
+if (getElement_OIIDLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "OIIDLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_OIIDLabel(driver, properties)==null) return null;
+}
+OIIDLabel.isDisplayed();
+return OIIDLabel;
+}
+
+public WebElement verifyEnabled_OIIDLabel(Properties properties) throws Exception {
+try{
+OIIDLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!OIIDLabel.isEnabled()) {
+throw new Exception("OIIDLabel is not Enabled");
+}
+return OIIDLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_OIIDLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "OIIDLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_OIIDLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(OIIDLabel).perform();
+OIIDLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CloseClientInfoWindowButton(Properties properties){
+CloseClientInfoWindowButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CloseClientInfoWindowButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CloseClientInfoWindowButton).click(CloseClientInfoWindowButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CloseClientInfoWindowButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CloseClientInfoWindowButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CloseClientInfoWindowButton(String attributeName, String expectedValue){
+if(CloseClientInfoWindowButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CloseClientInfoWindowButton(WebDriver driver, Properties properties){
+if (getElement_CloseClientInfoWindowButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "CloseClientInfoWindowButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CloseClientInfoWindowButton(driver, properties)==null) return null;
+}
+CloseClientInfoWindowButton.isDisplayed();
+return CloseClientInfoWindowButton;
+}
+
+public WebElement verifyEnabled_CloseClientInfoWindowButton(Properties properties) throws Exception {
+try{
+CloseClientInfoWindowButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CloseClientInfoWindowButton.isEnabled()) {
+throw new Exception("CloseClientInfoWindowButton is not Enabled");
+}
+return CloseClientInfoWindowButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CloseClientInfoWindowButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "CloseClientInfoWindowButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_ImmunizationDateLabel(Properties properties){
+ImmunizationDateLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmunizationDateLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImmunizationDateLabel).click(ImmunizationDateLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmunizationDateLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ImmunizationDateLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ImmunizationDateLabel(){
+return ImmunizationDateLabel.getText();
+}
+
+public void assertText_ImmunizationDateLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ImmunizationDateLabel.getText());
+}
+
+public boolean verifyText_ImmunizationDateLabel(String expectedValue){
+if(ImmunizationDateLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ImmunizationDateLabel(String attributeName, String expectedValue){
+if(ImmunizationDateLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ImmunizationDateLabel(WebDriver driver, Properties properties){
+if (getElement_ImmunizationDateLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "ImmunizationDateLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ImmunizationDateLabel(driver, properties)==null) return null;
+}
+ImmunizationDateLabel.isDisplayed();
+return ImmunizationDateLabel;
+}
+
+public WebElement verifyEnabled_ImmunizationDateLabel(Properties properties) throws Exception {
+try{
+ImmunizationDateLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ImmunizationDateLabel.isEnabled()) {
+throw new Exception("ImmunizationDateLabel is not Enabled");
+}
+return ImmunizationDateLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ImmunizationDateLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "ImmunizationDateLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ImmunizationDateLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImmunizationDateLabel).perform();
+ImmunizationDateLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmunizationAgentLabel(Properties properties){
+ImmunizationAgentLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmunizationAgentLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImmunizationAgentLabel).click(ImmunizationAgentLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmunizationAgentLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ImmunizationAgentLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ImmunizationAgentLabel(){
+return ImmunizationAgentLabel.getText();
+}
+
+public void assertText_ImmunizationAgentLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ImmunizationAgentLabel.getText());
+}
+
+public boolean verifyText_ImmunizationAgentLabel(String expectedValue){
+if(ImmunizationAgentLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ImmunizationAgentLabel(String attributeName, String expectedValue){
+if(ImmunizationAgentLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ImmunizationAgentLabel(WebDriver driver, Properties properties){
+if (getElement_ImmunizationAgentLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "ImmunizationAgentLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ImmunizationAgentLabel(driver, properties)==null) return null;
+}
+ImmunizationAgentLabel.isDisplayed();
+return ImmunizationAgentLabel;
+}
+
+public WebElement verifyEnabled_ImmunizationAgentLabel(Properties properties) throws Exception {
+try{
+ImmunizationAgentLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ImmunizationAgentLabel.isEnabled()) {
+throw new Exception("ImmunizationAgentLabel is not Enabled");
+}
+return ImmunizationAgentLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ImmunizationAgentLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "ImmunizationAgentLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ImmunizationAgentLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImmunizationAgentLabel).perform();
+ImmunizationAgentLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -2589,6 +3290,60 @@ test.pass(action + " - verified");
 }
 action = "IMM_Immunizations [ExcelDataOnlyRadioButton]";
 if (verifyPresent_ExcelDataOnlyRadioButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ForecastDiseaseNameLabel]";
+if (verifyPresent_ForecastDiseaseNameLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ForecastDiseaseStatusLabel]";
+if (verifyPresent_ForecastDiseaseStatusLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [NameAndGenderLabel]";
+if (verifyPresent_NameAndGenderLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [DOBLabel]";
+if (verifyPresent_DOBLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [DisplayClientInfoButton]";
+if (verifyPresent_DisplayClientInfoButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [OIIDLabel]";
+if (verifyPresent_OIIDLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [CloseClientInfoWindowButton]";
+if (verifyPresent_CloseClientInfoWindowButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ImmunizationDateLabel]";
+if (verifyPresent_ImmunizationDateLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ImmunizationAgentLabel]";
+if (verifyPresent_ImmunizationAgentLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

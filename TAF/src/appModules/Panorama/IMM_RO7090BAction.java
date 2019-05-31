@@ -38,33 +38,26 @@ public class IMM_RO7090BAction extends BaseAction{
 			  pageObjects.Panorama.IMMPage258 iMMPage258=(pageObjects.Panorama.IMMPage258)BasePage.getWebPage(pageObjects.Panorama.IMMPage258.PAGE, driver);
 			  Util.initResultSwitch(true);
 			  try{	  
-					 try
-					  {
-					    action = "Click Immunization Standard reports folder";
-					    reports.click_ShowImmReportButton(properties);
-						test.pass(action + " - clicked");
-					  } catch(NoSuchElementException ne1)
-					  {
+				
 					   action = "Navigate to Standard Reports Page";
 					   try {
-						  iMMPage258.click_StandardReportsLink(properties);
-					     } catch (ElementNotVisibleException e1)
-					     {
-						  iMMPage258.click_ReportingAnalysisLink(properties);
-						  Thread.sleep(properties.waitShort);
-						  iMMPage258.click_StandardReportsLink(properties);
-					     } catch (NoSuchElementException e1)
-					       { 
-						    try {
-						         iMMPage.click_StandardReportsLink(properties);
-						        } catch (ElementNotVisibleException e2)
-						          {
-							       iMMPage.click_ReportingAnalysisLink(properties);
-							       Thread.sleep(properties.waitShort);
-							       iMMPage.click_StandardReportsLink(properties);
-						          }
-						  
-					         }
+							  iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
+						  } catch (ElementNotVisibleException e1)
+						  {
+							  iMMPage.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
+							  Thread.sleep(properties.waitShort);
+							  iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
+						  } catch (NoSuchElementException e1)
+						  { 
+							  try {
+							  iMMPage258.click_StandardReportsLink_JavascriptExecutor(driver, properties);
+							  } catch (ElementNotVisibleException e2)
+							  {
+								  iMMPage258.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
+								  Thread.sleep(properties.waitShort);
+								  iMMPage258.click_StandardReportsLink_JavascriptExecutor(driver, properties);
+							  }
+						  }
 					  
 					      if(Util.isAlertPresent(driver)){
 				            System.out.println(Util.isAlertPresent(driver));
@@ -90,8 +83,7 @@ public class IMM_RO7090BAction extends BaseAction{
 					       }else {
 					              test.fail(action + " - not present");
 				           }
-					  } 
-			 
+					
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Click RO7090B";
 			  //((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
@@ -111,7 +103,7 @@ public class IMM_RO7090BAction extends BaseAction{
 		     }
 			  
 			  action = "Verify Date Administered - From text box";
-			    if(reports.verifyPresent_DateFromTextBox(driver, properties)!= null) {
+			    if(reports.verifyPresent_RO7090BDateAdminFromTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -121,9 +113,9 @@ public class IMM_RO7090BAction extends BaseAction{
 			  if(!dateFrom.equals(""))
 			  {
 			    action = "Enter from Date";
-			    if(reports.verifyPresent_DateFromTextBox(driver, properties)!= null) {
-			    	reports.waitForDisabledElement(driver, reports.getElement_DateFromTextBox(driver, properties), properties);
-			    	reports.fill_DateFromTextBox(dateFrom, 1000);
+			    if(reports.verifyPresent_RO7090BDateAdminFromTextBox(driver, properties)!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7090BDateAdminFromTextBox(driver, properties), properties);
+			    	reports.fill_RO7090BDateAdminFromTextBox(dateFrom, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
@@ -132,7 +124,7 @@ public class IMM_RO7090BAction extends BaseAction{
 			  
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Date Administered - To text box";
-			    if(reports.verifyPresent_DateToTextBox(driver, properties)!= null) {
+			    if(reports.verifyPresent_RO7090BDateAdminToTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");
@@ -142,9 +134,9 @@ public class IMM_RO7090BAction extends BaseAction{
 			  if(!dateTo.equals(""))
 			  {
 			    action = "Enter To date";
-			    if(reports.verifyPresent_DateToTextBox(driver, properties)!= null) {
-			    	reports.waitForDisabledElement(driver, reports.getElement_DateToTextBox(driver, properties), properties);
-			    	reports.fill_DateToTextBox(dateTo, 1000);
+			    if(reports.verifyPresent_RO7090BDateAdminToTextBox(driver, properties)!= null) {
+			    	reports.waitForDisabledElement(driver, reports.getElement_RO7090BDateAdminToTextBox(driver, properties), properties);
+			    	reports.fill_RO7090BDateAdminToTextBox(dateTo, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
@@ -238,19 +230,9 @@ public class IMM_RO7090BAction extends BaseAction{
 			  else {
 			         test.fail(action + " - report not generated");
 		           }
-			  
-			  
-			  action = "Click Return to go back to reports folder";
-			    if(reports.verifyPresent_ReturnButton(driver, properties)!= null) {
-			       reports.click_ReturnButton(properties);
-				   test.pass(action + " - clicked");
-			    }else {
-			     test.fail(action + " - not present");
-		        } 
-			  
 		}catch (Exception e){
 			test.fail(action + " - failed");
-			reports.click_ReturnButton(properties);
+			//reports.click_ReturnButton(properties);
 			//Util.isUIblocked();
 			throw e;
 		}

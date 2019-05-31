@@ -11,12 +11,12 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
-
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.aventstack.extentreports.ExtentTest;
 
-
-
+import ae.common.data.Client;
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.Properties;
@@ -28,8 +28,9 @@ public class PHIXDashboardAction extends BaseAction{
 	public static void verifyPageLoaded(WebDriver driver, Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		try{
-		//	  pageObjects.PHIX.PHIXDashboardPage PHIXDashboardPage=PageFactory.initElements(driver, pageObjects.PHIX.PHIXDashboardPage.class);
+
 			  pageObjects.PHIX.PHIXDashboardPage PHIXDashboardPage=(pageObjects.PHIX.PHIXDashboardPage)BasePage.getWebPage(pageObjects.PHIX.PHIXDashboardPage.PAGE, driver);
+			  
 			  action = "PHIX [Dashboard]";			  
 			  Assert.assertTrue(PHIXDashboardPage.getText_HeaderTitleLabel().equalsIgnoreCase(PHIXDashboardPage.defaultvalue_HeaderTitleLabel()));				
 			  test.pass(action + " - loaded");			  
@@ -43,46 +44,27 @@ public class PHIXDashboardAction extends BaseAction{
 	public static void filterClientsGrid(WebDriver driver, Properties properties, ExtentTest test, String ICONReferenceNumber) throws Exception{
 		String action = "";
 		try{
-			//  pageObjects.PHIX.PHIXDashboardPage PHIXDashboardPage=PageFactory.initElements(driver, pageObjects.PHIX.PHIXDashboardPage.class);
 			  pageObjects.PHIX.PHIXDashboardPage PHIXDashboardPage=(pageObjects.PHIX.PHIXDashboardPage)BasePage.getWebPage(pageObjects.PHIX.PHIXDashboardPage.PAGE, driver);
+
 			  action = "PHIX [Dashboard - FilterSource]";	
-			  
+			  PHIXDashboardPage.clear_GridFilterSourceTextBox(properties);
 			  PHIXDashboardPage.fill_GridFilterSourceTextBox(ICONReferenceNumber + Keys.RETURN, 0);
 			  test.pass(action + " - filter entrered [" + ICONReferenceNumber + "]");
 			  
-			  WebElement clientGrid = null;
-			  List <WebElement> clientGridRows = null;
-			  boolean isFiltered = false;
-			  
-			  for(int i=0;i<properties.numberOfRetries;i++){
-				  Util.printLog(test,action + " - #" + i,6, properties);
-				  Thread.sleep(properties.waitLong);
-				  clientGrid = PHIXDashboardPage.verifyPresent_ClientGridWebElement(driver, properties);
-			
-				  if(clientGrid == null){
-					  throw new Exception(action + " Error: Cannot find ClientGrid");
-				  }
+			  WebElement clientGrid = PHIXDashboardPage.verifyPresent_ClientGridWebElement(driver, properties);
+			  WebDriverWait wait = new WebDriverWait(driver, 10);
+			  String clientRowsXPATH = PHIXDashboardPage.getXPATH(clientGrid) + "/tr";
+
+			  try {
+				  wait.until(ExpectedConditions.numberOfElementsToBe(By.xpath(clientRowsXPATH + "/td/span[contains(text(), '" + Client.ICONReferenceNumber + "')]"),1));
+				  test.pass(action + " - filtered");
 				  
-				  clientGridRows = clientGrid.findElements(By.xpath("./tr[./td[not (contains(.,'No pending clients'))]]"));
-				  
-				  //if(clientGridRows.size() != 1){
-				  //  throw new Exception(action + " Error: to many rows for ICONReferenceNumber [" + ICONReferenceNumber + "]");
-				  //}
-				  
-				  if(clientGridRows.size() == 1){
-					  System.out.println(clientGridRows.get(0).getText());
-					  isFiltered = true;
-					  break;
-				  }
+				  List<WebElement> clientRows = driver.findElements(By.xpath(clientRowsXPATH));
+				  clientRows.get(0).click();
+				  test.pass(action + " - clicked");	
+			  } catch (Exception e) {
+				  throw new RuntimeException("PHIX is unable to filter the grid data using the ICON Reference Number: [" + Client.ICONReferenceNumber + "]");
 			  }
-			  if(!isFiltered){
-			    throw new Exception(action + " Error: cannot find record for ReferenceNumber [" + ICONReferenceNumber + "]");
-			  }
-			  test.pass(action + " - filtered");	
-			  
-			  action  = "PHIX [Dashboard - Client Row]";
-			  clientGridRows.get(0).click();
-			  test.pass(action + " - clicked");	
 
 		}catch (Exception e){
 			test.fail(action + " - failed");
@@ -93,8 +75,9 @@ public class PHIXDashboardAction extends BaseAction{
 	public static void navigateFileUpload(WebDriver driver, Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		try{
-			//  pageObjects.PHIX.PHIXDashboardPage PHIXDashboardPage=PageFactory.initElements(driver, pageObjects.PHIX.PHIXDashboardPage.class);
+
 			  pageObjects.PHIX.PHIXDashboardPage PHIXDashboardPage=(pageObjects.PHIX.PHIXDashboardPage)BasePage.getWebPage(pageObjects.PHIX.PHIXDashboardPage.PAGE, driver);
+			  
 			  action = "PHIX [File Upload tab]";			  
 			  PHIXDashboardPage.click_FileUploadButton_JavascriptExecutor(driver, properties);//.click_FileUploadButton();	
 			  test.pass(action + " - navigated");			  
