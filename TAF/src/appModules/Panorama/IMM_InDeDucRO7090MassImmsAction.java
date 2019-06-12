@@ -70,7 +70,7 @@ public class IMM_InDeDucRO7090MassImmsAction extends BaseAction{
 				  action = "Select Event and click Worksheet button";
 				  if(massImms.verifyPresent_SelectEventRadioButton(driver, properties)!= null) {
 					  massImms.getElement_SelectEventRadioButton(driver, properties).click();
-					  Thread.sleep(properties.waitShort);
+					  Thread.sleep(properties.waitLong);
 					  massImms.click_WorkSheetButton_JavascriptExecutor(driver, properties);
 					  test.pass(action + " - Worksheet button clicked");
 				 }else {

@@ -117,12 +117,14 @@ public class IMM_RO7301Action extends BaseAction{
 			    action = "Enter Query ID";
 			    if(reports.verifyPresent_RO7301QueryIDTextBox(driver, properties)!= null) {
 			    	reports.waitForDisabledElement(driver, reports.getElement_RO7301QueryIDTextBox(driver, properties), properties);
+			    	Thread.sleep(properties.waitShort);
 			    	reports.fill_RO7301QueryIDTextBox(queryID, 1000);
 			    	test.pass(action + " - entered");
 			    }else {
 			    	test.fail(action + " - not present");
 		        } 
 			  }
+			  Thread.sleep(properties.waitLong);
 			  reports.click_ReportFiltersLabel(properties);
 			  Thread.sleep(properties.waitLong);
 			  action = "Select results set value";
