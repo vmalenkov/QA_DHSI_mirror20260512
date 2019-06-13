@@ -227,6 +227,42 @@ public class INV_RO0160Action extends INV_ROBaseAction{
 		}
 	}
 	
+	public static void Select_AvailableReqID(WebDriver driver, Properties properties, ExtentTest test, String ReqID) throws Exception {
+		String action = "";
+		try {
+			
+			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
+
+			action = "RO0160 Filters [Selecte ReqID]";
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0160AvailableReqIDList(driver, properties), properties);
+			if (INV_ReportFilterPg.verifyPresent_RO0160AvailableReqIDList(driver, properties) != null) {
+				if(ReqID.equalsIgnoreCase("NA")) {
+					INV_ReportFilterPg.selectbyind_RO0160AvailableReqIDList(0, properties);
+					ReqID = "0";
+				}else {
+					INV_ReportFilterPg.select_RO0160AvailableReqIDList(ReqID, properties);
+					
+				}	
+				
+				if (INV_ReportFilterPg.verifyEnabled_RO0160SelectReqIDButton(properties) != null) {
+					action = "RO0160 Filters [Add Req to Selected]";
+					INV_ReportFilterPg.click_RO0160SelectReqIDButton(properties);
+					test.pass(action + " - selected [" + ReqID + "]");
+				}else {
+					test.fail(action + " - not selected [" + ReqID + "]");
+				}
+				
+			}
+									
+		} catch (Exception e) {
+			test.fail(action + " - not clicked");
+			throw e;
+		} finally {
+			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		}
+	}	
+	
 	public static void Enter_NumberOfLabels(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
 		try {

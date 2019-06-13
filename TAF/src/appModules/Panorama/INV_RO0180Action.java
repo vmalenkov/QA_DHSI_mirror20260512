@@ -368,4 +368,40 @@ public class INV_RO0180Action extends INV_ROBaseAction{
 			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
 		}
 	}
+	
+	public static void Select_AvailableProdAltID(WebDriver driver, Properties properties, ExtentTest test, String ProdAltID) throws Exception {
+		String action = "";
+		try {
+			
+			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
+
+			action = "RO0180 Filters [Available Prod Alt ID]";
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0180AvailableProductAlternateIDList(driver, properties), properties);
+			if (INV_ReportFilterPg.verifyPresent_RO0180AvailableProductAlternateIDList(driver, properties) != null) {
+				if(ProdAltID.equalsIgnoreCase("NA")) {
+					INV_ReportFilterPg.selectbyind_RO0180AvailableProductAlternateIDList(0, properties);
+					ProdAltID = "0";
+				}else {
+					INV_ReportFilterPg.select_RO0180AvailableProductAlternateIDList(ProdAltID, properties);
+					
+				}	
+				
+				if (INV_ReportFilterPg.verifyEnabled_RO0180SelectProductAlternateIDButton(properties) != null) {
+					action = "RO0180 Filters [Add Prod Alt ID to Selected]";
+					INV_ReportFilterPg.click_RO0180SelectProductAlternateIDButton(properties);
+					test.pass(action + " - selected [" + ProdAltID + "]");
+				}else {
+					test.fail(action + " - not selected [" + ProdAltID + "]");
+				}
+				
+			}
+									
+		} catch (Exception e) {
+			test.fail(action + " - not clicked");
+			throw e;
+		} finally {
+			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		}
+	}	
 }

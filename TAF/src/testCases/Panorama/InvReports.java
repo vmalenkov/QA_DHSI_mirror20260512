@@ -602,14 +602,18 @@ public class InvReports extends BaseTestCase {
 			
 			Thread.sleep(properties.waitImplicit);
 			
-			action = "RO0150 [Select All Available DeliveryZone]";
-			appModules.Panorama.INV_RO0150Action.SelectAll_AvailableDeliveryZone(driver,  properties, test);
+			//action = "RO0150 [Select All Available DeliveryZone]";
+			//appModules.Panorama.INV_RO0150Action.SelectAll_AvailableDeliveryZone(driver,  properties, test);
+			action = "RO0150 [Select Available DeliveryZone]";
+			appModules.Panorama.INV_RO0150Action.Select_AvailableDeliveryZone(driver,  properties, test,"NA");
 			
 			Thread.sleep(properties.waitImplicit);
 			
-			action = "RO0150 [Select All Available Req ID]";
-
-			appModules.Panorama.INV_RO0150Action.SelectAll_AvailableReqID(driver, properties, test);
+			//action = "RO0150 [Select All Available Req ID]";
+			//appModules.Panorama.INV_RO0150Action.SelectAll_AvailableReqID(driver, properties, test);
+			action = "RO0150 [Select Available Req ID]";
+			appModules.Panorama.INV_RO0150Action.Select_AvailableReqID(driver, properties, test,"NA");
+			
 			Thread.sleep(properties.waitImplicit);
 			
 			if (test.getStatus() == Status.PASS) {
@@ -768,8 +772,11 @@ public class InvReports extends BaseTestCase {
 				appModules.Panorama.INV_RO0160Action.Select_ReqStatus(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 				Thread.sleep(properties.waitImplicit);
 
-				action = "RO0160 [Select All Requisition IDs]";
-				appModules.Panorama.INV_RO0160Action.SelectAll_AvailableReqID(driver,  properties, test);
+				//action = "RO0160 [Select All Requisition IDs]";
+				//appModules.Panorama.INV_RO0160Action.SelectAll_AvailableReqID(driver,  properties, test);
+				action = "RO0160 [Select Requisition IDs]";
+				appModules.Panorama.INV_RO0160Action.Select_AvailableReqID(driver,  properties, test,"NA");
+				
 				Thread.sleep(properties.waitImplicit);
 				//Thread.sleep(properties.waitLong);
 				action = "RO0160 [Enter Number of Labels]";
@@ -848,9 +855,10 @@ public class InvReports extends BaseTestCase {
 				
 				//Thread.sleep(properties.waitImplicit);
 				
-				action = "RO0180 [Select All Available Prod Alt ID]";
-				appModules.Panorama.INV_RO0180Action.SelectAll_AvailableProdAltID(driver,  properties, test);
-				
+				//action = "RO0180 [Select All Available Prod Alt ID]";
+				//appModules.Panorama.INV_RO0180Action.SelectAll_AvailableProdAltID(driver,  properties, test);
+				action = "RO0180 [Select Available Prod Alt ID]";
+				appModules.Panorama.INV_RO0180Action.Select_AvailableProdAltID(driver,  properties, test,"NA");
 				Thread.sleep(properties.waitShort);
 				
 				if (test.getStatus() == Status.PASS) {

@@ -147,7 +147,7 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 				}	
 				
 				if (INV_ReportFilterPg.verifyEnabled_RO0120SelectCIButton(properties) != null) {
-					action = "RO0290 Filters [Add HP Type to Selected]";
+					action = "RO0120 Filters [Add Catalogue Category to Selected]";
 					INV_ReportFilterPg.click_RO0120SelectCIButton(properties);
 					test.pass(action + " - selected [" + CatalogueCategory + "]");
 				}else {

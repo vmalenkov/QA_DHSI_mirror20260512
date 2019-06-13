@@ -198,6 +198,42 @@ public class INV_RO0150Action extends INV_ROBaseAction {
 			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
 		}
 	}
+	
+	public static void Select_AvailableDeliveryZone(WebDriver driver, Properties properties, ExtentTest test, String DeliveryZone) throws Exception {
+		String action = "";
+		try {
+			
+			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
+
+			action = "RO0150 Filters [Selecte DeliveryZone]";
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0150AvailableDeliveryZoneList(driver, properties), properties);
+			if (INV_ReportFilterPg.verifyPresent_RO0150AvailableDeliveryZoneList(driver, properties) != null) {
+				if(DeliveryZone.equalsIgnoreCase("NA")) {
+					INV_ReportFilterPg.selectbyind_RO0150AvailableDeliveryZoneList(0, properties);
+					DeliveryZone = "0";
+				}else {
+					INV_ReportFilterPg.select_RO0150AvailableDeliveryZoneList(DeliveryZone, properties);
+					
+				}	
+				
+				if (INV_ReportFilterPg.verifyEnabled_RO0150SelectDeliveryZoneButton(properties) != null) {
+					action = "RO0150 Filters [Add DeliveryZone to Selected]";
+					INV_ReportFilterPg.click_RO0150SelectDeliveryZoneButton(properties);
+					test.pass(action + " - selected [" + DeliveryZone + "]");
+				}else {
+					test.fail(action + " - not selected [" + DeliveryZone + "]");
+				}
+				
+			}
+									
+		} catch (Exception e) {
+			test.fail(action + " - not clicked");
+			throw e;
+		} finally {
+			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		}
+	}	
 
 	public static void SelectAll_AvailableReqID(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
@@ -218,6 +254,43 @@ public class INV_RO0150Action extends INV_ROBaseAction {
 			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
 		}
 	}
+	
+	public static void Select_AvailableReqID(WebDriver driver, Properties properties, ExtentTest test, String ReqID) throws Exception {
+		String action = "";
+		try {
+			
+			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
+
+			action = "RO0150 Filters [Selecte ReqID]";
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0150AvailableReqIDList(driver, properties), properties);
+			if (INV_ReportFilterPg.verifyPresent_RO0150AvailableReqIDList(driver, properties) != null) {
+				if(ReqID.equalsIgnoreCase("NA")) {
+					INV_ReportFilterPg.selectbyind_RO0150AvailableReqIDList(0, properties);
+					ReqID = "0";
+				}else {
+					INV_ReportFilterPg.select_RO0150AvailableReqIDList(ReqID, properties);
+					
+				}	
+				
+				if (INV_ReportFilterPg.verifyEnabled_RO0150SelectReqIDButton(properties) != null) {
+					action = "RO0150 Filters [Add ReqID to Selected]";
+					INV_ReportFilterPg.click_RO0150SelectReqIDButton(properties);
+					test.pass(action + " - selected [" + ReqID + "]");
+				}else {
+					test.fail(action + " - not selected [" + ReqID + "]");
+				}
+				
+			}
+									
+		} catch (Exception e) {
+			test.fail(action + " - not clicked");
+			throw e;
+		} finally {
+			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		}
+	}	
+	
 	public static void Select_OriginalRePrint(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
 		try {
