@@ -153,11 +153,12 @@ public class IMM_InDeDucRO7090BAction extends BaseAction{
 			    action = "Enter Service Delivery Location";
 			    if(reports.verifyPresent_RO7090BSDLTextBox(driver, properties)!= null) {
 			    	reports.clear_RO7090BSDLTextBox(properties);
-			    	//Thread.sleep(Properties.waitShort); 
+			    	Thread.sleep(properties.waitShort); 
 			    	reports.waitForDisabledElement(driver, reports.getElement_RO7090BSDLTextBox(driver, properties), properties);
 			    	reports.fill_RO7090BSDLTextBox(sdl, 1000);
-			    	//Thread.sleep(Properties.waitShort); 
-			    	reports.click_RO7090BSDLLabel(properties);
+			    	Thread.sleep(properties.waitLong); 
+			    	reports.getElement_RO7090BSDLLabel(driver, properties);
+			    	reports.click_RO7090BSDLLabel_JavascriptExecutor(driver, properties);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
