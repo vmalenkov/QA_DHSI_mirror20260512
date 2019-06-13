@@ -544,8 +544,10 @@ public class InvReports extends BaseTestCase {
 			appModules.Panorama.INV_RO0120Action.ValidateINV_ReportFilterPg(driver,  properties, test);
 
 			if (test.getStatus() == Status.PASS) {
-				action = "RO0120 [Select All Catalogue Category]";
-				appModules.Panorama.INV_RO0120Action.SelectAll_AvailableCatalogueCategory(driver,  properties, test);			
+				//action = "RO0120 [Select All Catalogue Category]";
+				//appModules.Panorama.INV_RO0120Action.SelectAll_AvailableCatalogueCategory(driver,  properties, test);
+				action = "RO0120 [Select Catalogue Category]";
+				appModules.Panorama.INV_RO0120Action.Select_AvailableCatalogueCategory(driver,  properties, test,"NA");
 				
 				//Thread.sleep(properties.waitLong);
 				action = "RO0120 [Select HPCode]";

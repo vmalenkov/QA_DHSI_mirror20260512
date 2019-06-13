@@ -127,6 +127,43 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 		}
 	}
 	
+	public static void Select_AvailableCatalogueCategory(WebDriver driver, Properties properties, ExtentTest test, String CatalogueCategory) throws Exception {
+		String action = "";
+		try {
+			
+			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
+
+			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
+			action = "RO0120 Filters [Selecte Catalogue Category]";
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120AvailableCIList(driver, properties), properties);
+			if (INV_ReportFilterPg.verifyPresent_RO0120AvailableCIList(driver, properties) != null) {
+				if(CatalogueCategory.equalsIgnoreCase("NA")) {
+					INV_ReportFilterPg.selectbyind_RO0120AvailableCIList(0, properties);
+					CatalogueCategory = "0";
+				}else {
+					INV_ReportFilterPg.select_RO0120AvailableCIList(CatalogueCategory, properties);
+					
+				}	
+				
+				if (INV_ReportFilterPg.verifyEnabled_RO0120SelectCIButton(properties) != null) {
+					action = "RO0290 Filters [Add HP Type to Selected]";
+					INV_ReportFilterPg.click_RO0120SelectCIButton(properties);
+					test.pass(action + " - selected [" + CatalogueCategory + "]");
+				}else {
+					test.fail(action + " - not selected [" + CatalogueCategory + "]");
+				}
+				
+			}
+									
+		} catch (Exception e) {
+			test.fail(action + " - not clicked");
+			throw e;
+		} finally {
+			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		}
+	}	
+	
 	public static void Select_HPCode(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
 		try {
