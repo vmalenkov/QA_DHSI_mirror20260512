@@ -125,4 +125,81 @@ public class INV_RO0290Action extends INV_ROBaseAction {
 			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
 		}
 	}
+	
+	public static void Select_AvailableHPType(WebDriver driver, Properties properties, ExtentTest test, String HPType) throws Exception {
+		String action = "";
+		try {
+			
+			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
+
+			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
+			action = "RO0290 Filters [Selecte HP Type]";
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0290AvailableHPTypesList(driver, properties), properties);
+			if (INV_ReportFilterPg.verifyPresent_RO0290AvailableHPTypesList(driver, properties) != null) {
+				if(HPType.equalsIgnoreCase("NA")) {
+					INV_ReportFilterPg.selectbyind_RO0290AvailableHPTypesList(0, properties);
+					HPType = "0";
+				}else {
+					INV_ReportFilterPg.select_RO0290AvailableHPTypesList(HPType, properties);
+					
+				}	
+				
+				if (INV_ReportFilterPg.verifyEnabled_RO0290SelectHPTypeButton(properties) != null) {
+					action = "RO0290 Filters [Add HP Type to Selected]";
+					INV_ReportFilterPg.click_RO0290SelectHPTypeButton(properties);
+					test.pass(action + " - selected [" + HPType + "]");
+				}else {
+					test.fail(action + " - not selected [" + HPType + "]");
+				}
+				
+				//test.pass(action + " - selected [" + (HPC.equalsIgnoreCase("NA")?"1":HPC) + "]");
+			}
+									
+		} catch (Exception e) {
+			test.fail(action + " - not clicked");
+			throw e;
+		} finally {
+			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		}
+	}
+	
+	public static void Select_AvailableSelectProductAlternateID(WebDriver driver, Properties properties, ExtentTest test, String ProductAlternateID) throws Exception {
+		String action = "";
+		try {
+			
+			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
+
+			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
+			action = "RO0290 Filters [Selecte ProductAlternateID]";
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0290AvailableProductAlternateIDList(driver, properties), properties);
+			if (INV_ReportFilterPg.verifyPresent_RO0290AvailableProductAlternateIDList(driver, properties) != null) {
+				if(ProductAlternateID.equalsIgnoreCase("NA")) {
+					INV_ReportFilterPg.selectbyind_RO0290AvailableProductAlternateIDList(0, properties);
+					ProductAlternateID = "0";
+				}else {
+					INV_ReportFilterPg.select_RO0290AvailableProductAlternateIDList(ProductAlternateID, properties);
+					
+				}	
+				
+				if (INV_ReportFilterPg.verifyEnabled_RO0290SelectProductAlternateIDButton(properties) != null) {
+					action = "RO0290 Filters [Add HP Type to Selected]";
+					INV_ReportFilterPg.click_RO0290SelectProductAlternateIDButton(properties);
+					test.pass(action + " - selected [" + ProductAlternateID + "]");
+				}else {
+					test.fail(action + " - not selected [" + ProductAlternateID + "]");
+				}
+				
+				//test.pass(action + " - selected [" + (HPC.equalsIgnoreCase("NA")?"1":HPC) + "]");
+			}
+									
+		} catch (Exception e) {
+			test.fail(action + " - not clicked");
+			throw e;
+		} finally {
+			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		}
+	}	
+	
 }

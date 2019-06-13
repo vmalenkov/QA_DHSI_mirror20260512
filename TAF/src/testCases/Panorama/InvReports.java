@@ -1244,8 +1244,13 @@ public class InvReports extends BaseTestCase {
 			
 			if (test.getStatus() == Status.PASS) {
 				
-				action = "RO0290 [Select All Available HP Types]";
-				appModules.Panorama.INV_RO0290Action.SelectAll_AvailableHPTypes(driver,  properties, test);
+				//action = "RO0290 [Select All Available HP Types]";
+				//appModules.Panorama.INV_RO0290Action.SelectAll_AvailableHPTypes(driver,  properties, test);
+				action = "RO0290 [Select Available HP Type]";
+				appModules.Panorama.INV_RO0290Action.Select_AvailableHPType(driver, properties, test, "NA");
+				
+				action = "RO0290 [Select Available ProductAlternateID]";
+				appModules.Panorama.INV_RO0290Action.Select_AvailableSelectProductAlternateID(driver, properties, test, "NA");
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0290 [Generate Report Now and Verify]";

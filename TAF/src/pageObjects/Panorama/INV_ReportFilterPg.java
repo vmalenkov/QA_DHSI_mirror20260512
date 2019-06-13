@@ -646,6 +646,9 @@ private WebElement RO0290AvailableHPTypesList;
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0290SelectedHPTypesList")
 private WebElement RO0290SelectedHPTypesList;
 
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0290SelectHPTypeButton")
+private WebElement RO0290SelectHPTypeButton;
+
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0290SelecteAllHPTypesButton")
 private WebElement RO0290SelecteAllHPTypesButton;
 
@@ -657,6 +660,9 @@ private WebElement RO0290SelectedProductAlternateIDList;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0290SelecteAllProductAlternateIDButton")
 private WebElement RO0290SelecteAllProductAlternateIDButton;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0290SelectProductAlternateIDButton")
+private WebElement RO0290SelectProductAlternateIDButton;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0295ReportLabel")
 private WebElement RO0295ReportLabel;
@@ -14529,6 +14535,63 @@ options.get(inputdata).click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void click_RO0290SelectHPTypeButton(Properties properties){
+RO0290SelectHPTypeButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0290SelectHPTypeButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0290SelectHPTypeButton).click(RO0290SelectHPTypeButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0290SelectHPTypeButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO0290SelectHPTypeButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0290SelectHPTypeButton(String attributeName, String expectedValue){
+if(RO0290SelectHPTypeButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0290SelectHPTypeButton(WebDriver driver, Properties properties){
+if (getElement_RO0290SelectHPTypeButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ReportFilterPg.PAGE, "RO0290SelectHPTypeButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO0290SelectHPTypeButton(driver, properties)==null) return null;
+}
+RO0290SelectHPTypeButton.isDisplayed();
+return RO0290SelectHPTypeButton;
+}
+
+public WebElement verifyEnabled_RO0290SelectHPTypeButton(Properties properties) throws Exception {
+try{
+RO0290SelectHPTypeButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO0290SelectHPTypeButton.isEnabled()) {
+throw new Exception("RO0290SelectHPTypeButton is not Enabled");
+}
+return RO0290SelectHPTypeButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0290SelectHPTypeButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ReportFilterPg.PAGE, "RO0290SelectHPTypeButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
 public void click_RO0290SelecteAllHPTypesButton(Properties properties){
 RO0290SelecteAllHPTypesButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -14754,6 +14817,63 @@ return null;
 public WebElement getElement_RO0290SelecteAllProductAlternateIDButton(WebDriver driver, Properties properties){
 try{
 return waitForObject(driver, properties, INV_ReportFilterPg.PAGE, "RO0290SelecteAllProductAlternateIDButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_RO0290SelectProductAlternateIDButton(Properties properties){
+RO0290SelectProductAlternateIDButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0290SelectProductAlternateIDButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0290SelectProductAlternateIDButton).click(RO0290SelectProductAlternateIDButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0290SelectProductAlternateIDButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO0290SelectProductAlternateIDButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0290SelectProductAlternateIDButton(String attributeName, String expectedValue){
+if(RO0290SelectProductAlternateIDButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0290SelectProductAlternateIDButton(WebDriver driver, Properties properties){
+if (getElement_RO0290SelectProductAlternateIDButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ReportFilterPg.PAGE, "RO0290SelectProductAlternateIDButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO0290SelectProductAlternateIDButton(driver, properties)==null) return null;
+}
+RO0290SelectProductAlternateIDButton.isDisplayed();
+return RO0290SelectProductAlternateIDButton;
+}
+
+public WebElement verifyEnabled_RO0290SelectProductAlternateIDButton(Properties properties) throws Exception {
+try{
+RO0290SelectProductAlternateIDButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO0290SelectProductAlternateIDButton.isEnabled()) {
+throw new Exception("RO0290SelectProductAlternateIDButton is not Enabled");
+}
+return RO0290SelectProductAlternateIDButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0290SelectProductAlternateIDButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ReportFilterPg.PAGE, "RO0290SelectProductAlternateIDButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -23271,6 +23391,12 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
+action = "INV_ReportFilterPg [RO0290SelectHPTypeButton]";
+if (verifyPresent_RO0290SelectHPTypeButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
 action = "INV_ReportFilterPg [RO0290SelecteAllHPTypesButton]";
 if (verifyPresent_RO0290SelecteAllHPTypesButton(driver, properties) == null) {
 test.fail(action + " - not present");
@@ -23279,6 +23405,12 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0290SelecteAllProductAlternateIDButton]";
 if (verifyPresent_RO0290SelecteAllProductAlternateIDButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0290SelectProductAlternateIDButton]";
+if (verifyPresent_RO0290SelectProductAlternateIDButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
