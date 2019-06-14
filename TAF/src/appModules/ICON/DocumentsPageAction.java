@@ -62,7 +62,7 @@ public class DocumentsPageAction extends BaseAction{
 			  pageObjects.ICON.DocumentsPage DocumentsPage=(pageObjects.ICON.DocumentsPage)BasePage.getWebPage(pageObjects.ICON.DocumentsPage.PAGE, driver);			  
 			  
 			  action = "ICON [DocumentsPage ChooseFile]";
-			  DocumentsPage.fill_ChooseFileTextBox(filePath + fileName, 0);
+			  DocumentsPage.fill_ChooseFileTextBox(filePath + fileName, 1000);
 			  test.pass(action + " - entered");
 			  
 		}catch (Exception e){
