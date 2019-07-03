@@ -155,6 +155,9 @@ public class ResetPIN extends BaseTestCase {
 			
 			action = "ICON [Click Reset PIN Button]";
 			appModules.ICON.ResetPINAction.clickResetPIN(driver, properties, test);
+			
+			action = "ICON [Navigate to Reset PIN URL]";
+			appModules.ICON.ResetPINAction.NavogateToSetNewPINURL(driver, properties, ExcelUtils, dataRowNumber, test);
 
 			
 			if (test.getStatus() != Status.PASS) {
@@ -167,5 +170,27 @@ public class ResetPIN extends BaseTestCase {
 		return result;
 	}
 	
+	public String VerifyNewPINTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
+			String result, String reportFolder) throws IOException {
+		String action = "ICON.ResetNewPINTest";
+		try {
+
+			result = "Pass";
+
+			action = "ICON [Validate Reset PIN Page]";
+			appModules.ICON.SetNewPINPageAction.validateSetNewPINPage(driver, properties, test);
+			
+			action = "ICON [Reset PIN Page - set new PIN]";
+			appModules.ICON.SetNewPINPageAction.SetNewPIN(driver, properties, test);
+			
+			if (test.getStatus() != Status.PASS) {
+				result = "Fail";
+			}
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+		}
+		Util.printLog(test,action + " - " + result,5, properties);
+		return result;
+	}
 	
 }

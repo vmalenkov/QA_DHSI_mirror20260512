@@ -2,6 +2,7 @@ package appModules.ICON;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -15,6 +16,7 @@ import com.aventstack.extentreports.ExtentTest;
 import ae.common.data.Client;
 import appModules.BaseAction;
 import pageObjects.BasePage;
+import utility.ExcelUtils;
 import utility.Properties;
 
 public class ResetPINAction extends BaseAction{
@@ -135,6 +137,25 @@ public class ResetPINAction extends BaseAction{
 			
 			InboxPage.click_ResetPINButton(properties);
 			test.pass(action + " - clicked");
+			
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+		
+	}
+	
+	public static void NavogateToSetNewPINURL(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentTest test) throws Exception{
+		String action = "";
+		try {
+			ArrayList<String> windowHandles = new ArrayList<String> (driver.getWindowHandles());
+            driver.switchTo().window(windowHandles.get(1));
+			String resetURL = driver.getCurrentUrl();
+			String[] temp = resetURL.split("/");
+			String evnURL = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).split("/")[2];
+			resetURL = "https://" + evnURL + temp[3] + "/" + temp[4] + "/" + temp[5];
+			driver.get(resetURL);
+			test.pass(action + " - clicked");     
 
 		} catch (Exception e) {
 			test.fail(action + " - failed");
