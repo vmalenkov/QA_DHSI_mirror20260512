@@ -218,9 +218,12 @@ public class IMM_InDeDucRO7090BAction extends BaseAction{
 			  String res = "";
 			  String param = BaseAction.buildRequest(driver, "reportLaunch:reportLaunchDialogId:dialogForm");
 			  String viewState = param.substring(param.indexOf("ViewState=")+10,param.length());
+			  String param1 = null;
 			  //System.out.println("param: " + param);
 			  //System.out.println(clientID);
-			  String param1 = "javax.faces.partial.ajax=true"
+			  if(properties.environment.contains("QA"))
+			  {
+			   param1 = "javax.faces.partial.ajax=true"
 			  		+ "&javax.faces.source=reportLaunch%3AreportLaunchDialogId%3AdialogForm%3AactionMenuGenerateBtn%3AcommandButtonId"
 			  		+ "&javax.faces.partial.execute=reportLaunch%3AreportLaunchDialogId%3AdialogForm%3AactionMenuGenerateBtn+reportLaunch%3AreportLaunchDialogId%3AdialogForm%3AparametersGroup"
 			  		+ "&javax.faces.partial.render=reportLaunch%3AreportLaunchDialogId%3AdialogForm%3AactionMenuGenerateBtn+reportLaunch%3AreportLaunchDialogId%3AdialogForm%3AparametersGroup"
@@ -229,7 +232,18 @@ public class IMM_InDeDucRO7090BAction extends BaseAction{
 			  		+ param.substring(ordinalIndexOf(param, "cancelButtonId=", 1)+15, param.lastIndexOf("target_filter=")+14)
 			  		+ buildReuest1
 			  		+ "&javax.faces.ViewState=" + viewState;
-			  
+			  } else
+			    {
+				  param1 = "javax.faces.partial.ajax=true"
+					  		+ "&javax.faces.source=reportLaunch%3AreportLaunchDialogId%3AdialogForm%3AactionMenuGenerateBtn%3AcommandButtonId"
+					  		+ "&javax.faces.partial.execute=reportLaunch%3AreportLaunchDialogId%3AdialogForm%3AactionMenuGenerateBtn+reportLaunch%3AreportLaunchDialogId%3AdialogForm%3AparametersGroup"
+					  		+ "&javax.faces.partial.render=reportLaunch%3AreportLaunchDialogId%3AdialogForm%3AactionMenuGenerateBtn+reportLaunch%3AreportLaunchDialogId%3AdialogForm%3AparametersGroup"
+					  		+ "&reportLaunch%3AreportLaunchDialogId%3AdialogForm%3AactionMenuGenerateBtn%3AcommandButtonId=reportLaunch%3AreportLaunchDialogId%3AdialogForm%3AactionMenuGenerateBtn%3AcommandButtonId"
+					  		+ param.substring(param.indexOf("EXCEL_DATA_ONLY")+15, param.indexOf("autoComplete_hinput=8600")+25)
+					  		+ param.substring(ordinalIndexOf(param, "cancelButtonId=", 1)+15, param.lastIndexOf("target_filter=")+14)
+					  		+ buildReuest1
+					  		+ "&javax.faces.ViewState=" + viewState;
+			    }
 			  param1 = param1.replaceAll("&=", "");
 			 //System.out.println("param1: " + param1);
 			
