@@ -19,6 +19,32 @@ import utility.Properties;
 import utility.Util;
 
 public class Login extends BaseTestCase{
+	public String Login_Any(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
+			String result, String reportFolder) throws IOException {
+		String action = "";
+		try {
+			// Thread.sleep(60000);
+			result = "Pass";
+			
+			switch (properties.environment) {
+			case "PROD":
+				result  = Login_PROD(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
+				break;
+			case "PPE":
+				result  = Login_PPE(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
+				break;	
+			case "DTE":
+				result  = Login_DTE(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
+				break;
+			}
+			
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+		}
+		Util.printLog(test,action + " - " + result,5,properties);
+		return result;
+
+	}
 	public String Login_PROD(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
