@@ -21,7 +21,7 @@ import utility.Util;
 public class Login extends BaseTestCase{
 	public String Login_Any(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
-		String action = "";
+		String action = "Login Any";
 		try {
 			// Thread.sleep(60000);
 			result = "Pass";
@@ -36,6 +36,9 @@ public class Login extends BaseTestCase{
 			case "DTE":
 				result  = Login_DTE(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
 				break;
+			default:
+				test.fail(action + " - ENV is not implemented [" + properties.environment +"]");
+				result = "Fail";				
 			}
 			
 		} catch (Exception e) {
