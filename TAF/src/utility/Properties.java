@@ -10,7 +10,7 @@ import ae.common.data.DataSet;
 public class Properties {
 	
 	
-	public String utilityPath = "././Common/XLS/AutomationEngineConfigurations.xls";
+	public static String utilityPath = "././Common/XLS/AutomationEngineConfigurations.xls";
 	//public static final String ObjectRepositoryINV = "./Common/locators_inv.json";
 	//public static final String ObjectRepositoryIMM = "./Common/locators_imm.json";
 	
@@ -70,7 +70,18 @@ public class Properties {
 	
 	public Properties() {
 		try {
-			readConfig();
+			Sheet sheet = Util.getXLCSheets(Properties.utilityPath, null)[0];
+			readConfig(sheet,1);
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	
+	public Properties(Sheet sheet, int configCol) {
+		try {
+			
+			readConfig(sheet, configCol);
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -133,47 +144,53 @@ public class Properties {
 		return data.get(dtName).get(dtRowNb);
 	}
 	
-	private void readConfig() throws Exception {
+	private boolean readConfig(Sheet sheet, int configCol) throws Exception {
 		
-		Sheet sheet = Util.getXLCSheets(utilityPath, null)[0];
-
-		String ExecPath = sheet.getRow(1).getCell(1).getStringCellValue();// .getCell(1,
-																			// 1).getContents();
-		testSuiteNM = sheet.getRow(2).getCell(1).getStringCellValue();// getCell(1,
+		//Sheet sheet = Util.getXLCSheets(utilityPath, null)[0];
+		
+		if (sheet.getRow(1).getCell(configCol) == null) {
+			return false;
+		}
+		
+		String ExecPath = sheet.getRow(1).getCell(configCol).getStringCellValue();// .getCell(1,
+																			// 1).getContents();		
+		testSuiteNM = sheet.getRow(2).getCell(configCol).getStringCellValue();// getCell(1,
 																					// 2).getContents();
 		testSuite = ExecPath + "TestSuites/" + testSuiteNM;
 		testScript = ExecPath + "TestCases/";
-		objectRepository = ExecPath + sheet.getRow(3).getCell(1).getStringCellValue();// .getCell(1,
+		objectRepository = ExecPath + sheet.getRow(3).getCell(configCol).getStringCellValue();// .getCell(1,
 																									// 3).getContents();
-		reportsPath = sheet.getRow(4).getCell(1).getStringCellValue();
-		paramsDelimiter = sheet.getRow(5).getCell(1).getStringCellValue();// getCell(1,
+		reportsPath = sheet.getRow(4).getCell(configCol).getStringCellValue();
+		paramsDelimiter = sheet.getRow(5).getCell(configCol).getStringCellValue();// getCell(1,
 																						// 5).getContents();
-		datasetsDelimiter = sheet.getRow(6).getCell(1).getStringCellValue();// getCell(1,
+		datasetsDelimiter = sheet.getRow(6).getCell(configCol).getStringCellValue();// getCell(1,
 																						// 6).getContents();
-		browserType = sheet.getRow(7).getCell(1).getStringCellValue();// getCell(1,
+		browserType = sheet.getRow(7).getCell(configCol).getStringCellValue();// getCell(1,
 																					// 7).getContents();
-		reportingLevel = (int) sheet.getRow(8).getCell(1).getNumericCellValue();// getCell(1,
+		reportingLevel = (int) sheet.getRow(8).getCell(configCol).getNumericCellValue();// getCell(1,
 																							// 8).getContents());
-		pageEngineRepositoryPath = sheet.getRow(9).getCell(1).getStringCellValue();// getCell(1,
+		pageEngineRepositoryPath = sheet.getRow(9).getCell(configCol).getStringCellValue();// getCell(1,
 																								// 9).getContents();
-		dateFormatShort = sheet.getRow(10).getCell(1).getStringCellValue();// getCell(1,
+		dateFormatShort = sheet.getRow(10).getCell(configCol).getStringCellValue();// getCell(1,
 																						// 10).getContents();
-		dateFormat = sheet.getRow(11).getCell(1).getStringCellValue();// getCell(1,
+		dateFormat = sheet.getRow(11).getCell(configCol).getStringCellValue();// getCell(1,
 																					// 11).getContents();
-		timeFormat = sheet.getRow(11).getCell(1).getStringCellValue();// getCell(1,
+		timeFormat = sheet.getRow(11).getCell(configCol).getStringCellValue();// getCell(1,
 																					// 11).getContents();
-		brBinaryPath = sheet.getRow(13).getCell(1).getStringCellValue();// getCell(1,
+		brBinaryPath = sheet.getRow(13).getCell(configCol).getStringCellValue();// getCell(1,
 																					// 13).getContents();
-		numberOfRetries = (int) sheet.getRow(14).getCell(1).getNumericCellValue();// getCell(1,
+		numberOfRetries = (int) sheet.getRow(14).getCell(configCol).getNumericCellValue();// getCell(1,
 																								// 14).getContents());
-		waitShort = (int) sheet.getRow(15).getCell(1).getNumericCellValue();
-		waitLong = (int) sheet.getRow(16).getCell(1).getNumericCellValue();
-		waitImplicit = (int) sheet.getRow(17).getCell(1).getNumericCellValue();
-		defaultProvince = sheet.getRow(18).getCell(1).getStringCellValue();
-		environment = sheet.getRow(19).getCell(1).getStringCellValue();
-		doClearLogs = ((int) sheet.getRow(20).getCell(1).getNumericCellValue()==1);
-		fireBugPath = sheet.getRow(21).getCell(1).getStringCellValue();
-		fireBugVersion = sheet.getRow(22).getCell(1).getStringCellValue();
-		firePathPath = sheet.getRow(23).getCell(1).getStringCellValue();
+		waitShort = (int) sheet.getRow(15).getCell(configCol).getNumericCellValue();
+		waitLong = (int) sheet.getRow(16).getCell(configCol).getNumericCellValue();
+		waitImplicit = (int) sheet.getRow(17).getCell(configCol).getNumericCellValue();
+		defaultProvince = sheet.getRow(18).getCell(configCol).getStringCellValue();
+		environment = sheet.getRow(19).getCell(configCol).getStringCellValue();
+		doClearLogs = ((int) sheet.getRow(20).getCell(configCol).getNumericCellValue()==1);
+		fireBugPath = sheet.getRow(21).getCell(configCol).getStringCellValue();
+		fireBugVersion = sheet.getRow(22).getCell(configCol).getStringCellValue();
+		firePathPath = sheet.getRow(23).getCell(configCol).getStringCellValue();
+		
+		return true;
 	}
 }

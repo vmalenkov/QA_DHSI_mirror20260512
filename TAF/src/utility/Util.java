@@ -433,7 +433,7 @@ public class Util {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-			System.out.println(Util.getTimeStamp() + " : " + log );
+			System.out.println(Util.getTimeStamp() + " : [" + properties.testSuiteNM + "] " + log );
 		}
 	}
 
