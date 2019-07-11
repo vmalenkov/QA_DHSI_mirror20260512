@@ -37,8 +37,12 @@ public class Login extends BaseTestCase{
 				result  = Login_DTE(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
 				break;
 			default:
-				test.fail(action + " - ENV is not implemented [" + properties.environment +"]");
-				result = "Fail";				
+				if(properties.environment.toUpperCase().indexOf("QA")>-1) {
+					result  = Login_DTE(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
+				}else {
+					test.fail(action + " - ENV is not implemented [" + properties.environment +"]");
+					result = "Fail";
+				}
 			}
 			
 		} catch (Exception e) {
