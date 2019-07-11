@@ -11,6 +11,8 @@ import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 
 public class ExcelUtils {
+	private String excelPath = "";
+	//private String sheetName = "";
 	private FileInputStream ExcelFile = null;
 	private XSSFSheet ExcelWSheet;
 	private XSSFWorkbook ExcelWBook;
@@ -21,10 +23,15 @@ public class ExcelUtils {
 	// This method is to set the File path and to open the Excel file
 	// Pass Excel Path and SheetName as Arguments to this method
 	public int setExcelFile(String Path, String SheetName) throws Exception {
+		int rowcount = -1;
 		try{
-			ExcelFile = new FileInputStream(Path);
-			ExcelWBook = new XSSFWorkbook(ExcelFile);
-			return setExcelFile(SheetName);
+			if (!excelPath.equalsIgnoreCase(Path)) {
+				ExcelFile = new FileInputStream(Path);
+				ExcelWBook = new XSSFWorkbook(ExcelFile);
+				excelPath = Path;
+			}
+			rowcount = setExcelSheet(SheetName);
+			return rowcount;
 		}catch (Exception e){
 			throw e;
 		}finally {
@@ -32,15 +39,17 @@ public class ExcelUtils {
 		}
 	}
 
-	public int setExcelFile(String SheetName) throws Exception {
+	public int setExcelSheet(String SheetName) throws Exception {
 		if (ExcelWBook == null)
 			throw new Exception("ExcelUtils.setExcelFile Error: Excel Book is not loaded");
-
-		ExcelWSheet = ExcelWBook.getSheet(SheetName);
-		if (ExcelWSheet == null) {
-			throw new Exception("Loaded Excel Book does not have sheet [" + SheetName + "]");
+		
+		if(!SheetName.equalsIgnoreCase(this.getCurrentSheetName())) {
+			ExcelWSheet = ExcelWBook.getSheet(SheetName);
+			if (ExcelWSheet == null) {
+				throw new Exception("Loaded Excel Book does not have sheet [" + SheetName + "]");
+			}
+			setColumnsMap();
 		}
-		setColumnsMap();
 		return ExcelWSheet.getLastRowNum() + 1;
 	}
 

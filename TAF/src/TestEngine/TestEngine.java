@@ -107,10 +107,13 @@ public class TestEngine {
 		System.out.println("Thread ID = " + Thread.currentThread().getId());
 		System.out.println("p.driver = " + properties.driver.toString());
 		ExcelUtils ExcelUtils = new ExcelUtils();
-
-		while (i < ExcelUtils.setExcelFile(properties.testSuite, "TestCases")) {
+		int totalTCCount = ExcelUtils.setExcelFile(properties.testSuite, "TestCases");
+		
+		//while (i < ExcelUtils.setExcelFile(properties.testSuite, "TestCases")) {
+		while (i < totalTCCount) {
+			ExcelUtils.setExcelSheet("TestCases");
 			Boolean dependOnFail = false;
-			int totalTCCount = ExcelUtils.getRowCount("TestCases");
+			//int totalTCCount = ExcelUtils.getRowCount("TestCases");
 			currentTC++;
 
 			isExecute = ExcelUtils.getCellData(i, 0);
@@ -120,7 +123,7 @@ public class TestEngine {
 			sessionNM = ExcelUtils.getCellData(i, 4).toLowerCase();
 			if (!testData.equalsIgnoreCase("NA")) {
 				try {
-					ExcelUtils.setExcelFile(properties.environment);
+					ExcelUtils.setExcelSheet(properties.environment);
 				} catch (Exception e) {
 					this.openReport = false;
 					throw e;

@@ -169,7 +169,7 @@ public class PHIX extends BaseTestCase{
 		String currentSheetName = ExcelUtils.getCurrentSheetName();
 		try {
 			
-			ExcelUtils.setExcelFile("ImmMap");
+			ExcelUtils.setExcelSheet("ImmMap");
 			int mapCount = ExcelUtils.getRowCount("ImmMap");
 			Set<String> mapList = ExcelUtils.getColumnList();
 			
@@ -184,7 +184,7 @@ public class PHIX extends BaseTestCase{
 			e.printStackTrace();
 		}finally{
 			try {
-				ExcelUtils.setExcelFile(currentSheetName);
+				ExcelUtils.setExcelSheet(currentSheetName);
 			} catch (Exception e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();

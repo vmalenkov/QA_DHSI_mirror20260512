@@ -167,7 +167,7 @@ public class VerifyPatient extends BaseTestCase {
 			String currentSheetName = ExcelUtils.getCurrentSheetName();
 			try {
 				
-				ExcelUtils.setExcelFile("DiseaseMap");
+				ExcelUtils.setExcelSheet("DiseaseMap");
 				int mapCount = ExcelUtils.getRowCount("DiseaseMap");
 				Set<String> mapList = ExcelUtils.getColumnList();
 				
@@ -181,7 +181,7 @@ public class VerifyPatient extends BaseTestCase {
 				e.printStackTrace();
 			}finally{
 				try {
-					ExcelUtils.setExcelFile(currentSheetName);
+					ExcelUtils.setExcelSheet(currentSheetName);
 				} catch (Exception e) {
 					// TODO Auto-generated catch block
 					e.printStackTrace();

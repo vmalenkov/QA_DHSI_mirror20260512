@@ -186,7 +186,7 @@ public class Util {
 		Client.reset();
 
 		if (!ExcelUtils.getCurrentSheetName().equalsIgnoreCase(properties.environment)) {
-			ExcelUtils.setExcelFile(properties.environment);
+			ExcelUtils.setExcelSheet(properties.environment);
 		}
 		String clientInfoDataPath = ExcelUtils.getCellData(dataRowNb, 1);
 		if (clientInfoDataPath.equalsIgnoreCase("NA")) {
@@ -196,7 +196,7 @@ public class Util {
 		String clientInfoTab = clientInfoDataPath.split(properties.paramsDelimiter)[0];
 		int clientInfoRow = Integer.parseInt(clientInfoDataPath.split(properties.paramsDelimiter)[1]) - 1;
 
-		ExcelUtils.setExcelFile(clientInfoTab);
+		ExcelUtils.setExcelSheet(clientInfoTab);
 		// !RANDOM!
 		
 		Client.FirstName = ExcelUtils.getCellData(clientInfoRow, "FirstName");
@@ -248,14 +248,14 @@ public class Util {
 		Client.IsOntario = ExcelUtils.getCellData(clientInfoRow, "IsOntario");
 		Client.Format = ExcelUtils.getCellData(clientInfoRow, "Format");
 		//Client.ICONReferenceNumber = ExcelUtils.getCellData(clientInfoRow, "ICONReferenceNumber");
-		ExcelUtils.setExcelFile(properties.environment);
+		ExcelUtils.setExcelSheet(properties.environment);
 	}
 
 	public static Address mapAddresses(String dataRowNumber, Properties properties, ExcelUtils ExcelUtils) throws Exception {
 
 		int dataRowNb = Integer.parseInt(dataRowNumber) - 1;
 		if (!ExcelUtils.getCurrentSheetName().equalsIgnoreCase(properties.environment)) {
-			ExcelUtils.setExcelFile(properties.environment);
+			ExcelUtils.setExcelSheet(properties.environment);
 		}
 		String clientInfoDataPath = ExcelUtils.getCellData(dataRowNb, 1);
 		if (clientInfoDataPath.equalsIgnoreCase("NA")) {
@@ -263,7 +263,7 @@ public class Util {
 		}
 		String clientInfoTab = clientInfoDataPath.split(properties.paramsDelimiter)[0];
 		int clientInfoRow = Integer.parseInt(clientInfoDataPath.split(properties.paramsDelimiter)[1]) - 1;
-		ExcelUtils.setExcelFile(clientInfoTab);
+		ExcelUtils.setExcelSheet(clientInfoTab);
 
 		String addressDataPath = ExcelUtils.getCellData(clientInfoRow, "Address");
 		if (addressDataPath.equalsIgnoreCase("NA")) {
@@ -275,7 +275,7 @@ public class Util {
 		for (int i = 0; i < addresses.length; i++) {
 			if (!addressTab.equalsIgnoreCase(addresses[i].split(properties.paramsDelimiter)[0])) {
 				addressTab = addresses[i].split(properties.paramsDelimiter)[0];
-				ExcelUtils.setExcelFile(addressTab);
+				ExcelUtils.setExcelSheet(addressTab);
 			}
 			int addressRow = Integer.parseInt(addresses[i].split(properties.paramsDelimiter)[1]) - 1;
 
@@ -333,7 +333,7 @@ public class Util {
 	
 		//Sets the Excel Sheet to Environment
 		if (!ExcelUtils.getCurrentSheetName().equalsIgnoreCase(properties.environment)) {
-			ExcelUtils.setExcelFile(properties.environment);
+			ExcelUtils.setExcelSheet(properties.environment);
 
 		}
 		String clientInfoDataPath = ExcelUtils.getCellData(dataRowNb, 1);
@@ -344,7 +344,7 @@ public class Util {
 		//Sets the Excel Sheet to "Client"
 		String clientInfoTab = clientInfoDataPath.split(properties.paramsDelimiter)[0];
 		int clientInfoRow = Integer.parseInt(clientInfoDataPath.split(properties.paramsDelimiter)[1]) - 1;
-		ExcelUtils.setExcelFile(clientInfoTab);
+		ExcelUtils.setExcelSheet(clientInfoTab);
 
 		String immunizationDataPath = ExcelUtils.getCellData(clientInfoRow, "Immunization");
 		if (immunizationDataPath.equalsIgnoreCase("NA")) {
@@ -363,7 +363,7 @@ public class Util {
 			if (immunizations[i].split(properties.paramsDelimiter)[0].length() > 0
 					& !immunizationTab.equalsIgnoreCase(immunizations[i].split(properties.paramsDelimiter)[0])) {
 				immunizationTab = immunizations[i].split(properties.paramsDelimiter)[0];
-				ExcelUtils.setExcelFile(immunizationTab);
+				ExcelUtils.setExcelSheet(immunizationTab);
 			}
 			
 			int immunizationRow = Integer.parseInt(immunizations[i].split(properties.paramsDelimiter)[1]) - 1;
