@@ -15,16 +15,16 @@ import utility.Util;
 
 public class INVMassReqAction extends BaseAction{	
 
-	public static void ValidatePage(WebDriver driver,ExtentTest test) throws Exception{
+	public static void ValidatePage(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		try{
-			  pageObjects.Panorama.INV_CISearchPage INV_CISearchPage=PageFactory.initElements(driver, pageObjects.Panorama.INV_CISearchPage.class);
-			  
+		//	  pageObjects.Panorama.INV_CISearchPage INV_CISearchPage=PageFactory.initElements(driver, pageObjects.Panorama.INV_CISearchPage.class);
+			  pageObjects.Panorama.INV_CISearchPage INV_CISearchPage=(pageObjects.Panorama.INV_CISearchPage)BasePage.getWebPage(pageObjects.Panorama.INV_CISearchPage.PAGE, driver);
 			  Util.initResultSwitch(true);
 			  
 			  action = "INV_CISearchPage [PageTitle]";
-			  if(INV_CISearchPage.verifyPresent_PageTitleLabel()!= null) {
+			  if(INV_CISearchPage.verifyPresent_PageTitleLabel(driver, properties)!= null) {
 				  if(INV_CISearchPage.verifyText_PageTitleLabel(INV_CISearchPage.defaultvalue_PageTitleLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -37,7 +37,7 @@ public class INVMassReqAction extends BaseAction{
 			  	
 			  
 			  action = "INV_CISearchPage [Level5RadioButton]";
-			  if(INV_CISearchPage.verifyPresent_Level5RadioButton()!=null) {
+			  if(INV_CISearchPage.verifyPresent_Level5RadioButton(driver, properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
@@ -45,28 +45,28 @@ public class INVMassReqAction extends BaseAction{
 			  
 			  
 			  action = "INV_CISearchPage [Level6RadioButton]";
-			  if(INV_CISearchPage.verifyPresent_Level6RadioButton()!=null) {
+			  if(INV_CISearchPage.verifyPresent_Level6RadioButton(driver, properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "INV_CISearchPage [CatalogueItemCodeTextBox]";
-			  if(INV_CISearchPage.verifyPresent_CatalogueItemCodeTextBox()!=null) {
+			  if(INV_CISearchPage.verifyPresent_CatalogueItemCodeTextBox(driver, properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "INV_CISearchPage [CatalogueItemCodeTextBox]";
-			  if(INV_CISearchPage.verifyPresent_ProductAlternateIdTextBox()!=null) {
+			  if(INV_CISearchPage.verifyPresent_ProductAlternateIdTextBox(driver, properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "INV_CISearchPage [CatalogueItemCodeTextBox]";
-			  if(INV_CISearchPage.verifyPresent_SubmitButton()!=null) {
+			  if(INV_CISearchPage.verifyPresent_SubmitButton(driver, properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
@@ -78,7 +78,7 @@ public class INVMassReqAction extends BaseAction{
 		}
 	}
 	
-	public static void NavigateMassReqSearch(WebDriver driver,ExtentTest test) throws Exception{
+	public static void NavigateMassReqSearch(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		try{
 			  //pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
@@ -86,7 +86,7 @@ public class INVMassReqAction extends BaseAction{
 			  
 			  
 			  action = "Inventory [Mass Requisitions Search Navigate]";
-			  INVPage.click_MassRequisitionsButton();
+			  INVPage.click_MassRequisitionsButton(properties);
 			  //Thread.sleep(Properties.waitShort);			  
 
 			  test.pass(action + " - clicked");			  
@@ -97,11 +97,11 @@ public class INVMassReqAction extends BaseAction{
 		}
 	}
 	
-	public static void SearchMassReq(WebDriver driver,ExtentTest test, String massreqid) throws Exception{
+	public static void SearchMassReq(WebDriver driver,Properties properties, ExtentTest test, String massreqid) throws Exception{
 		String action = "";
 		try{
-			  pageObjects.Panorama.INV_MassReqSearchPage INV_MassReqSearchPage=PageFactory.initElements(driver, pageObjects.Panorama.INV_MassReqSearchPage.class);
-			  
+		//	  pageObjects.Panorama.INV_MassReqSearchPage INV_MassReqSearchPage=PageFactory.initElements(driver, pageObjects.Panorama.INV_MassReqSearchPage.class);
+			  pageObjects.Panorama.INV_MassReqSearchPage INV_MassReqSearchPage=(pageObjects.Panorama.INV_MassReqSearchPage)BasePage.getWebPage(pageObjects.Panorama.INV_MassReqSearchPage.PAGE, driver);
 			  //TODO: Enter req id
 			  if(massreqid.isEmpty()) {
 				  //TODO: Enter reqid
@@ -112,7 +112,7 @@ public class INVMassReqAction extends BaseAction{
 			  }
 			  
 			  action = "Mass Requisitions Search [Search]";
-			  INV_MassReqSearchPage.click_SearchButton();
+			  INV_MassReqSearchPage.click_SearchButton(properties);
 			  //Thread.sleep(Properties.waitShort);
 			  test.pass(action + " - clicked");	
 			  
@@ -136,13 +136,13 @@ public class INVMassReqAction extends BaseAction{
 		}
 	}
 	
-	public static void NavigateMassReqMaintain(WebDriver driver,ExtentTest test) throws Exception{
+	public static void NavigateMassReqMaintain(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		try{
-			  pageObjects.Panorama.INV_MassReqSearchPage INV_MassReqSearchPage=PageFactory.initElements(driver, pageObjects.Panorama.INV_MassReqSearchPage.class);
-			  
+		//	  pageObjects.Panorama.INV_MassReqSearchPage INV_MassReqSearchPage=PageFactory.initElements(driver, pageObjects.Panorama.INV_MassReqSearchPage.class);
+			  pageObjects.Panorama.INV_MassReqSearchPage INV_MassReqSearchPage=(pageObjects.Panorama.INV_MassReqSearchPage)BasePage.getWebPage(pageObjects.Panorama.INV_MassReqSearchPage.PAGE, driver);
 			  action = "Inventory [Mass Requisitions Maintain Navigate]";
-			  INV_MassReqSearchPage.click_MassReqCreateButton();
+			  INV_MassReqSearchPage.click_MassReqCreateButton(properties);
 			  //Thread.sleep(Properties.waitShort);			  
 
 			  test.pass(action + " - clicked");			  
@@ -153,14 +153,14 @@ public class INVMassReqAction extends BaseAction{
 		}
 	}
 	
-	public static void ValidateMaintainMassRequisitionPage(WebDriver driver,ExtentTest test) throws Exception{
+	public static void ValidateMaintainMassRequisitionPage(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		try{
-			  pageObjects.Panorama.INV_MaintainMassReqPg INV_MaintainMassReqPg=PageFactory.initElements(driver, pageObjects.Panorama.INV_MaintainMassReqPg.class);
-			  
+		//	  pageObjects.Panorama.INV_MaintainMassReqPg INV_MaintainMassReqPg=PageFactory.initElements(driver, pageObjects.Panorama.INV_MaintainMassReqPg.class);
+			  pageObjects.Panorama.INV_MaintainMassReqPg INV_MaintainMassReqPg=(pageObjects.Panorama.INV_MaintainMassReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_MaintainMassReqPg.PAGE, driver);
 			  action = "INV_MaintainMassReqPg [MaintainMassRequisition Label]";
-			  if(INV_MaintainMassReqPg.verifyPresent_MaintainMassRequisitionLabel()!= null) {
+			  if(INV_MaintainMassReqPg.verifyPresent_MaintainMassRequisitionLabel(driver, properties)!= null) {
 				  if(INV_MaintainMassReqPg.verifyText_MaintainMassRequisitionLabel(INV_MaintainMassReqPg.defaultvalue_MaintainMassRequisitionLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -173,7 +173,7 @@ public class INVMassReqAction extends BaseAction{
 			  	
 			  
 			  action = "INV_MaintainMassReqPg [ReplenishmentHP TextBox]";
-			  if(INV_MaintainMassReqPg.verifyPresent_ReplenishmentHPTextBox()!=null) {
+			  if(INV_MaintainMassReqPg.verifyPresent_ReplenishmentHPTextBox(driver, properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
@@ -181,14 +181,14 @@ public class INVMassReqAction extends BaseAction{
 			  
 			  
 			  action = "INV_MaintainMassReqPg [ReplenishmentHP SearchLink]";
-			  if(INV_MaintainMassReqPg.verifyPresent_ReplenishmentHPSearchLink()!=null) {
+			  if(INV_MaintainMassReqPg.verifyPresent_ReplenishmentHPSearchLink(driver, properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "INV_MaintainMassReqPg [RequisitionUpdateTable Label]";
-			  if(INV_MaintainMassReqPg.verifyPresent_RequisitionUpdateTableLabel()!= null) {
+			  if(INV_MaintainMassReqPg.verifyPresent_RequisitionUpdateTableLabel(driver, properties)!= null) {
 				  if(INV_MaintainMassReqPg.verifyText_RequisitionUpdateTableLabel(INV_MaintainMassReqPg.defaultvalue_RequisitionUpdateTableLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -200,14 +200,14 @@ public class INVMassReqAction extends BaseAction{
 			  }
 			  
 			  action = "INV_MaintainMassReqPg [AddCatalogueItem Button]";
-			  if(INV_MaintainMassReqPg.verifyPresent_AddCatalogueItemButton()!=null) {
+			  if(INV_MaintainMassReqPg.verifyPresent_AddCatalogueItemButton(driver, properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "INV_MaintainMassReqPg [RequisitionSummaryTable Label]";
-			  if(INV_MaintainMassReqPg.verifyPresent_RequisitionSummaryTableLabel()!= null) {
+			  if(INV_MaintainMassReqPg.verifyPresent_RequisitionSummaryTableLabel(driver, properties)!= null) {
 				  if(INV_MaintainMassReqPg.verifyText_RequisitionSummaryTableLabel(INV_MaintainMassReqPg.defaultvalue_RequisitionSummaryTableLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -219,21 +219,21 @@ public class INVMassReqAction extends BaseAction{
 			  }
 			  
 			  action = "INV_MaintainMassReqPg [AddHP Button]";
-			  if(INV_MaintainMassReqPg.verifyPresent_AddHPButton()!=null) {
+			  if(INV_MaintainMassReqPg.verifyPresent_AddHPButton(driver, properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "INV_MaintainMassReqPg [ReqSave Button]";
-			  if(INV_MaintainMassReqPg.verifyPresent_ReqSaveButton()!=null) {
+			  if(INV_MaintainMassReqPg.verifyPresent_ReqSaveButton(driver, properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "INV_MaintainMassReqPg [ReqCancel Button]";
-			  if(INV_MaintainMassReqPg.verifyPresent_ReqCancelButton()!=null) {
+			  if(INV_MaintainMassReqPg.verifyPresent_ReqCancelButton(driver, properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");

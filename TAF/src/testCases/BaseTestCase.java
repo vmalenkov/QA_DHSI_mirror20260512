@@ -15,9 +15,9 @@ import utility.SqLiteUtil;
 import utility.Util;
 
 public class BaseTestCase {
-	public String reportException(String action, ExtentTest test, Exception exc, WebDriver driver, String reportFolder) {
+	public String reportException(String action, ExtentTest test, Exception exc, WebDriver driver, Properties properties, String reportFolder) {
 		String msg = action + " Error: " + exc.getClass().getName() + " - " +  exc.getMessage();
-		Util.printLog(test,msg,4);
+		Util.printLog(test,msg,4, properties);
 		takeScreenShot(action, test, driver, reportFolder);		
 		return "Fail";
 	}

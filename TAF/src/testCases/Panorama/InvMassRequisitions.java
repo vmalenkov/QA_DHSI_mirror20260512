@@ -26,7 +26,7 @@ import utility.Util;
 
 public class InvMassRequisitions extends BaseTestCase {
 
-	public String SearchTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String SearchTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -34,24 +34,24 @@ public class InvMassRequisitions extends BaseTestCase {
 			result = "Pass";
 
 			action = "Inventory Mass Requisitions Search [Navigate]";
-			appModules.Panorama.INVMassReqAction.NavigateMassReqSearch(driver, test);
+			appModules.Panorama.INVMassReqAction.NavigateMassReqSearch(driver, properties, test);
 
 			// Click Search
 			action = "Inventory Mass Requisitions Search [Search]";
-			appModules.Panorama.INVMassReqAction.SearchMassReq(driver, test, "");
+			appModules.Panorama.INVMassReqAction.SearchMassReq(driver,  properties, test, "");
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5,  properties);
 		return result;
 
 	}
 
-	public String CreateTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String CreateTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -59,19 +59,19 @@ public class InvMassRequisitions extends BaseTestCase {
 			result = "Pass";
 
 			action = "Inventory Mass Requisitions Create [Navigate]";
-			appModules.Panorama.INVMassReqAction.NavigateMassReqMaintain(driver, test);
+			appModules.Panorama.INVMassReqAction.NavigateMassReqMaintain(driver,  properties, test);
 
 			// Verify Page
 			action = "Inventory Mass Requisitions Maintain [Verify Page]";
-			appModules.Panorama.INVMassReqAction.ValidateMaintainMassRequisitionPage(driver, test);
+			appModules.Panorama.INVMassReqAction.ValidateMaintainMassRequisitionPage(driver,  properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5,  properties);
 		return result;
 
 	}

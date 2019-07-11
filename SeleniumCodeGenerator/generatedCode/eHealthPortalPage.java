@@ -57,21 +57,21 @@ private WebElement PanoramaInventory31Link;
 @SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgreeButton")
 private WebElement AgreeButton;
 
-public void click_TitleLink(){
+public void click_TitleLink(Properties properties){
 TitleLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_TitleLink_Actions(WebDriver driver){
+public void click_TitleLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(TitleLink).click(TitleLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_TitleLink_JavascriptExecutor(WebDriver driver){
+public void click_TitleLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", TitleLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_TitleLink(){
@@ -98,21 +98,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_TitleLink(){
-if (getElement_TitleLink() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "TitleLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_TitleLink()==null) return null;
+public WebElement verifyPresent_TitleLink(WebDriver driver, Properties properties){
+if (getElement_TitleLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "TitleLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_TitleLink(driver, properties)==null) return null;
 }
 TitleLink.isDisplayed();
 return TitleLink;
 }
 
-public WebElement verifyEnabled_TitleLink() throws Exception {
+public WebElement verifyEnabled_TitleLink(Properties properties) throws Exception {
 try{
 TitleLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!TitleLink.isEnabled()) {
 throw new Exception("TitleLink is not Enabled");
 }
@@ -122,36 +122,36 @@ return null;
 }
 }
 
-public WebElement getElement_TitleLink(){
+public WebElement getElement_TitleLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "TitleLink");
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "TitleLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_TitleLink(WebDriver driver){
+public void hoverover_TitleLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(TitleLink).perform();
 TitleLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LoginButton(){
+public void click_LoginButton(Properties properties){
 LoginButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LoginButton_Actions(WebDriver driver){
+public void click_LoginButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LoginButton).click(LoginButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LoginButton_JavascriptExecutor(WebDriver driver){
+public void click_LoginButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", LoginButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_LoginButton(String attributeName, String expectedValue){
@@ -162,21 +162,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_LoginButton(){
-if (getElement_LoginButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "LoginButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_LoginButton()==null) return null;
+public WebElement verifyPresent_LoginButton(WebDriver driver, Properties properties){
+if (getElement_LoginButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "LoginButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LoginButton(driver, properties)==null) return null;
 }
 LoginButton.isDisplayed();
 return LoginButton;
 }
 
-public WebElement verifyEnabled_LoginButton() throws Exception {
+public WebElement verifyEnabled_LoginButton(Properties properties) throws Exception {
 try{
 LoginButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!LoginButton.isEnabled()) {
 throw new Exception("LoginButton is not Enabled");
 }
@@ -186,9 +186,9 @@ return null;
 }
 }
 
-public WebElement getElement_LoginButton(){
+public WebElement getElement_LoginButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "LoginButton");
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "LoginButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -202,14 +202,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_LoginTextBox(){
+public  void clear_LoginTextBox(Properties properties){
 LoginTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LoginTextBox(){
+public void click_LoginTextBox(Properties properties){
 LoginTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_LoginTextBox(){
@@ -236,21 +236,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_LoginTextBox(){
-if (getElement_LoginTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "LoginTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_LoginTextBox()==null) return null;
+public WebElement verifyPresent_LoginTextBox(WebDriver driver, Properties properties){
+if (getElement_LoginTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "LoginTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LoginTextBox(driver, properties)==null) return null;
 }
 LoginTextBox.isDisplayed();
 return LoginTextBox;
 }
 
-public WebElement verifyEnabled_LoginTextBox() throws Exception {
+public WebElement verifyEnabled_LoginTextBox(Properties properties) throws Exception {
 try{
 LoginTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!LoginTextBox.isEnabled()) {
 throw new Exception("LoginTextBox is not Enabled");
 }
@@ -260,19 +260,19 @@ return null;
 }
 }
 
-public WebElement getElement_LoginTextBox(){
+public WebElement getElement_LoginTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "LoginTextBox");
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "LoginTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_LoginTextBox(WebDriver driver){
+public void hoverover_LoginTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(LoginTextBox).perform();
 LoginTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_PasswordTextBox(String expectedValue, long millis) throws Exception {
@@ -283,14 +283,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_PasswordTextBox(){
+public  void clear_PasswordTextBox(Properties properties){
 PasswordTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PasswordTextBox(){
+public void click_PasswordTextBox(Properties properties){
 PasswordTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PasswordTextBox(){
@@ -317,21 +317,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PasswordTextBox(){
-if (getElement_PasswordTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PasswordTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PasswordTextBox()==null) return null;
+public WebElement verifyPresent_PasswordTextBox(WebDriver driver, Properties properties){
+if (getElement_PasswordTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "PasswordTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PasswordTextBox(driver, properties)==null) return null;
 }
 PasswordTextBox.isDisplayed();
 return PasswordTextBox;
 }
 
-public WebElement verifyEnabled_PasswordTextBox() throws Exception {
+public WebElement verifyEnabled_PasswordTextBox(Properties properties) throws Exception {
 try{
 PasswordTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PasswordTextBox.isEnabled()) {
 throw new Exception("PasswordTextBox is not Enabled");
 }
@@ -341,36 +341,36 @@ return null;
 }
 }
 
-public WebElement getElement_PasswordTextBox(){
+public WebElement getElement_PasswordTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PasswordTextBox");
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "PasswordTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PasswordTextBox(WebDriver driver){
+public void hoverover_PasswordTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PasswordTextBox).perform();
 PasswordTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaLoginButton(){
+public void click_PanoramaLoginButton(Properties properties){
 PanoramaLoginButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaLoginButton_Actions(WebDriver driver){
+public void click_PanoramaLoginButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PanoramaLoginButton).click(PanoramaLoginButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaLoginButton_JavascriptExecutor(WebDriver driver){
+public void click_PanoramaLoginButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PanoramaLoginButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_PanoramaLoginButton(String attributeName, String expectedValue){
@@ -381,21 +381,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PanoramaLoginButton(){
-if (getElement_PanoramaLoginButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PanoramaLoginButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PanoramaLoginButton()==null) return null;
+public WebElement verifyPresent_PanoramaLoginButton(WebDriver driver, Properties properties){
+if (getElement_PanoramaLoginButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "PanoramaLoginButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PanoramaLoginButton(driver, properties)==null) return null;
 }
 PanoramaLoginButton.isDisplayed();
 return PanoramaLoginButton;
 }
 
-public WebElement verifyEnabled_PanoramaLoginButton() throws Exception {
+public WebElement verifyEnabled_PanoramaLoginButton(Properties properties) throws Exception {
 try{
 PanoramaLoginButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PanoramaLoginButton.isEnabled()) {
 throw new Exception("PanoramaLoginButton is not Enabled");
 }
@@ -405,29 +405,29 @@ return null;
 }
 }
 
-public WebElement getElement_PanoramaLoginButton(){
+public WebElement getElement_PanoramaLoginButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PanoramaLoginButton");
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "PanoramaLoginButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ApplicationMenuLink(){
+public void click_ApplicationMenuLink(Properties properties){
 ApplicationMenuLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ApplicationMenuLink_Actions(WebDriver driver){
+public void click_ApplicationMenuLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ApplicationMenuLink).click(ApplicationMenuLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ApplicationMenuLink_JavascriptExecutor(WebDriver driver){
+public void click_ApplicationMenuLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ApplicationMenuLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ApplicationMenuLink(){
@@ -454,21 +454,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ApplicationMenuLink(){
-if (getElement_ApplicationMenuLink() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ApplicationMenuLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ApplicationMenuLink()==null) return null;
+public WebElement verifyPresent_ApplicationMenuLink(WebDriver driver, Properties properties){
+if (getElement_ApplicationMenuLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "ApplicationMenuLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ApplicationMenuLink(driver, properties)==null) return null;
 }
 ApplicationMenuLink.isDisplayed();
 return ApplicationMenuLink;
 }
 
-public WebElement verifyEnabled_ApplicationMenuLink() throws Exception {
+public WebElement verifyEnabled_ApplicationMenuLink(Properties properties) throws Exception {
 try{
 ApplicationMenuLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ApplicationMenuLink.isEnabled()) {
 throw new Exception("ApplicationMenuLink is not Enabled");
 }
@@ -478,36 +478,36 @@ return null;
 }
 }
 
-public WebElement getElement_ApplicationMenuLink(){
+public WebElement getElement_ApplicationMenuLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ApplicationMenuLink");
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "ApplicationMenuLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ApplicationMenuLink(WebDriver driver){
+public void hoverover_ApplicationMenuLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ApplicationMenuLink).perform();
 ApplicationMenuLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ImmunizationsLink(){
+public void click_ImmunizationsLink(Properties properties){
 ImmunizationsLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ImmunizationsLink_Actions(WebDriver driver){
+public void click_ImmunizationsLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ImmunizationsLink).click(ImmunizationsLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ImmunizationsLink_JavascriptExecutor(WebDriver driver){
+public void click_ImmunizationsLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ImmunizationsLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ImmunizationsLink(){
@@ -534,21 +534,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ImmunizationsLink(){
-if (getElement_ImmunizationsLink() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ImmunizationsLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ImmunizationsLink()==null) return null;
+public WebElement verifyPresent_ImmunizationsLink(WebDriver driver, Properties properties){
+if (getElement_ImmunizationsLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "ImmunizationsLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ImmunizationsLink(driver, properties)==null) return null;
 }
 ImmunizationsLink.isDisplayed();
 return ImmunizationsLink;
 }
 
-public WebElement verifyEnabled_ImmunizationsLink() throws Exception {
+public WebElement verifyEnabled_ImmunizationsLink(Properties properties) throws Exception {
 try{
 ImmunizationsLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ImmunizationsLink.isEnabled()) {
 throw new Exception("ImmunizationsLink is not Enabled");
 }
@@ -558,36 +558,36 @@ return null;
 }
 }
 
-public WebElement getElement_ImmunizationsLink(){
+public WebElement getElement_ImmunizationsLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ImmunizationsLink");
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "ImmunizationsLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ImmunizationsLink(WebDriver driver){
+public void hoverover_ImmunizationsLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ImmunizationsLink).perform();
 ImmunizationsLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_InventoryLink(){
+public void click_InventoryLink(Properties properties){
 InventoryLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_InventoryLink_Actions(WebDriver driver){
+public void click_InventoryLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(InventoryLink).click(InventoryLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_InventoryLink_JavascriptExecutor(WebDriver driver){
+public void click_InventoryLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", InventoryLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_InventoryLink(){
@@ -614,21 +614,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_InventoryLink(){
-if (getElement_InventoryLink() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "InventoryLink");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_InventoryLink()==null) return null;
+public WebElement verifyPresent_InventoryLink(WebDriver driver, Properties properties){
+if (getElement_InventoryLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "InventoryLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_InventoryLink(driver, properties)==null) return null;
 }
 InventoryLink.isDisplayed();
 return InventoryLink;
 }
 
-public WebElement verifyEnabled_InventoryLink() throws Exception {
+public WebElement verifyEnabled_InventoryLink(Properties properties) throws Exception {
 try{
 InventoryLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!InventoryLink.isEnabled()) {
 throw new Exception("InventoryLink is not Enabled");
 }
@@ -638,36 +638,36 @@ return null;
 }
 }
 
-public WebElement getElement_InventoryLink(){
+public WebElement getElement_InventoryLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "InventoryLink");
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "InventoryLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_InventoryLink(WebDriver driver){
+public void hoverover_InventoryLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(InventoryLink).perform();
 InventoryLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaImmunization31Link(){
+public void click_PanoramaImmunization31Link(Properties properties){
 PanoramaImmunization31Link.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaImmunization31Link_Actions(WebDriver driver){
+public void click_PanoramaImmunization31Link_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PanoramaImmunization31Link).click(PanoramaImmunization31Link).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaImmunization31Link_JavascriptExecutor(WebDriver driver){
+public void click_PanoramaImmunization31Link_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PanoramaImmunization31Link);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PanoramaImmunization31Link(){
@@ -694,21 +694,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PanoramaImmunization31Link(){
-if (getElement_PanoramaImmunization31Link() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PanoramaImmunization31Link");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PanoramaImmunization31Link()==null) return null;
+public WebElement verifyPresent_PanoramaImmunization31Link(WebDriver driver, Properties properties){
+if (getElement_PanoramaImmunization31Link(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "PanoramaImmunization31Link");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PanoramaImmunization31Link(driver, properties)==null) return null;
 }
 PanoramaImmunization31Link.isDisplayed();
 return PanoramaImmunization31Link;
 }
 
-public WebElement verifyEnabled_PanoramaImmunization31Link() throws Exception {
+public WebElement verifyEnabled_PanoramaImmunization31Link(Properties properties) throws Exception {
 try{
 PanoramaImmunization31Link.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PanoramaImmunization31Link.isEnabled()) {
 throw new Exception("PanoramaImmunization31Link is not Enabled");
 }
@@ -718,36 +718,36 @@ return null;
 }
 }
 
-public WebElement getElement_PanoramaImmunization31Link(){
+public WebElement getElement_PanoramaImmunization31Link(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PanoramaImmunization31Link");
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "PanoramaImmunization31Link");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PanoramaImmunization31Link(WebDriver driver){
+public void hoverover_PanoramaImmunization31Link(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PanoramaImmunization31Link).perform();
 PanoramaImmunization31Link.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaInventory31Link(){
+public void click_PanoramaInventory31Link(Properties properties){
 PanoramaInventory31Link.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaInventory31Link_Actions(WebDriver driver){
+public void click_PanoramaInventory31Link_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PanoramaInventory31Link).click(PanoramaInventory31Link).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaInventory31Link_JavascriptExecutor(WebDriver driver){
+public void click_PanoramaInventory31Link_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PanoramaInventory31Link);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PanoramaInventory31Link(){
@@ -774,21 +774,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PanoramaInventory31Link(){
-if (getElement_PanoramaInventory31Link() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PanoramaInventory31Link");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PanoramaInventory31Link()==null) return null;
+public WebElement verifyPresent_PanoramaInventory31Link(WebDriver driver, Properties properties){
+if (getElement_PanoramaInventory31Link(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "PanoramaInventory31Link");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PanoramaInventory31Link(driver, properties)==null) return null;
 }
 PanoramaInventory31Link.isDisplayed();
 return PanoramaInventory31Link;
 }
 
-public WebElement verifyEnabled_PanoramaInventory31Link() throws Exception {
+public WebElement verifyEnabled_PanoramaInventory31Link(Properties properties) throws Exception {
 try{
 PanoramaInventory31Link.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PanoramaInventory31Link.isEnabled()) {
 throw new Exception("PanoramaInventory31Link is not Enabled");
 }
@@ -798,36 +798,36 @@ return null;
 }
 }
 
-public WebElement getElement_PanoramaInventory31Link(){
+public WebElement getElement_PanoramaInventory31Link(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PanoramaInventory31Link");
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "PanoramaInventory31Link");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PanoramaInventory31Link(WebDriver driver){
+public void hoverover_PanoramaInventory31Link(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PanoramaInventory31Link).perform();
 PanoramaInventory31Link.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AgreeButton(){
+public void click_AgreeButton(Properties properties){
 AgreeButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AgreeButton_Actions(WebDriver driver){
+public void click_AgreeButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AgreeButton).click(AgreeButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AgreeButton_JavascriptExecutor(WebDriver driver){
+public void click_AgreeButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AgreeButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AgreeButton(String attributeName, String expectedValue){
@@ -838,21 +838,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AgreeButton(){
-if (getElement_AgreeButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AgreeButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AgreeButton()==null) return null;
+public WebElement verifyPresent_AgreeButton(WebDriver driver, Properties properties){
+if (getElement_AgreeButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "AgreeButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AgreeButton(driver, properties)==null) return null;
 }
 AgreeButton.isDisplayed();
 return AgreeButton;
 }
 
-public WebElement verifyEnabled_AgreeButton() throws Exception {
+public WebElement verifyEnabled_AgreeButton(Properties properties) throws Exception {
 try{
 AgreeButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AgreeButton.isEnabled()) {
 throw new Exception("AgreeButton is not Enabled");
 }
@@ -862,78 +862,78 @@ return null;
 }
 }
 
-public WebElement getElement_AgreeButton(){
+public WebElement getElement_AgreeButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AgreeButton");
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "AgreeButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
-public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
 action = "eHealthPortalPage [TitleLink]";
-if (verifyPresent_TitleLink() == null) {
+if (verifyPresent_TitleLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "eHealthPortalPage [LoginButton]";
-if (verifyPresent_LoginButton() == null) {
+if (verifyPresent_LoginButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "eHealthPortalPage [LoginTextBox]";
-if (verifyPresent_LoginTextBox() == null) {
+if (verifyPresent_LoginTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "eHealthPortalPage [PasswordTextBox]";
-if (verifyPresent_PasswordTextBox() == null) {
+if (verifyPresent_PasswordTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "eHealthPortalPage [PanoramaLoginButton]";
-if (verifyPresent_PanoramaLoginButton() == null) {
+if (verifyPresent_PanoramaLoginButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "eHealthPortalPage [ApplicationMenuLink]";
-if (verifyPresent_ApplicationMenuLink() == null) {
+if (verifyPresent_ApplicationMenuLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "eHealthPortalPage [ImmunizationsLink]";
-if (verifyPresent_ImmunizationsLink() == null) {
+if (verifyPresent_ImmunizationsLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "eHealthPortalPage [InventoryLink]";
-if (verifyPresent_InventoryLink() == null) {
+if (verifyPresent_InventoryLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "eHealthPortalPage [PanoramaImmunization31Link]";
-if (verifyPresent_PanoramaImmunization31Link() == null) {
+if (verifyPresent_PanoramaImmunization31Link(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "eHealthPortalPage [PanoramaInventory31Link]";
-if (verifyPresent_PanoramaInventory31Link() == null) {
+if (verifyPresent_PanoramaInventory31Link(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "eHealthPortalPage [AgreeButton]";
-if (verifyPresent_AgreeButton() == null) {
+if (verifyPresent_AgreeButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

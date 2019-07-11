@@ -190,21 +190,21 @@ private WebElement ReportingAndAnalysis31Button;
 @SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "Reports31Button")
 private WebElement Reports31Button;
 
-public void click_MassRequisitionsButton(){
+public void click_MassRequisitionsButton(Properties properties){
 MassRequisitionsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_MassRequisitionsButton_Actions(WebDriver driver){
+public void click_MassRequisitionsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(MassRequisitionsButton).click(MassRequisitionsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_MassRequisitionsButton_JavascriptExecutor(WebDriver driver){
+public void click_MassRequisitionsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", MassRequisitionsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_MassRequisitionsButton(String attributeName, String expectedValue){
@@ -215,21 +215,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_MassRequisitionsButton(){
-if (getElement_MassRequisitionsButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "MassRequisitionsButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_MassRequisitionsButton()==null) return null;
+public WebElement verifyPresent_MassRequisitionsButton(WebDriver driver, Properties properties){
+if (getElement_MassRequisitionsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "MassRequisitionsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_MassRequisitionsButton(driver, properties)==null) return null;
 }
 MassRequisitionsButton.isDisplayed();
 return MassRequisitionsButton;
 }
 
-public WebElement verifyEnabled_MassRequisitionsButton() throws Exception {
+public WebElement verifyEnabled_MassRequisitionsButton(Properties properties) throws Exception {
 try{
 MassRequisitionsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!MassRequisitionsButton.isEnabled()) {
 throw new Exception("MassRequisitionsButton is not Enabled");
 }
@@ -239,29 +239,29 @@ return null;
 }
 }
 
-public WebElement getElement_MassRequisitionsButton(){
+public WebElement getElement_MassRequisitionsButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "MassRequisitionsButton");
+return waitForObject(driver, properties, INVPage.PAGE, "MassRequisitionsButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_NotificationsButton(){
+public void click_NotificationsButton(Properties properties){
 NotificationsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_NotificationsButton_Actions(WebDriver driver){
+public void click_NotificationsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(NotificationsButton).click(NotificationsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_NotificationsButton_JavascriptExecutor(WebDriver driver){
+public void click_NotificationsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", NotificationsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_NotificationsButton(String attributeName, String expectedValue){
@@ -272,21 +272,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_NotificationsButton(){
-if (getElement_NotificationsButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "NotificationsButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_NotificationsButton()==null) return null;
+public WebElement verifyPresent_NotificationsButton(WebDriver driver, Properties properties){
+if (getElement_NotificationsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "NotificationsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NotificationsButton(driver, properties)==null) return null;
 }
 NotificationsButton.isDisplayed();
 return NotificationsButton;
 }
 
-public WebElement verifyEnabled_NotificationsButton() throws Exception {
+public WebElement verifyEnabled_NotificationsButton(Properties properties) throws Exception {
 try{
 NotificationsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!NotificationsButton.isEnabled()) {
 throw new Exception("NotificationsButton is not Enabled");
 }
@@ -296,29 +296,29 @@ return null;
 }
 }
 
-public WebElement getElement_NotificationsButton(){
+public WebElement getElement_NotificationsButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "NotificationsButton");
+return waitForObject(driver, properties, INVPage.PAGE, "NotificationsButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_NotificationsExpButton(){
+public void click_NotificationsExpButton(Properties properties){
 NotificationsExpButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_NotificationsExpButton_Actions(WebDriver driver){
+public void click_NotificationsExpButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(NotificationsExpButton).click(NotificationsExpButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_NotificationsExpButton_JavascriptExecutor(WebDriver driver){
+public void click_NotificationsExpButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", NotificationsExpButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_NotificationsExpButton(String attributeName, String expectedValue){
@@ -329,21 +329,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_NotificationsExpButton(){
-if (getElement_NotificationsExpButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "NotificationsExpButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_NotificationsExpButton()==null) return null;
+public WebElement verifyPresent_NotificationsExpButton(WebDriver driver, Properties properties){
+if (getElement_NotificationsExpButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "NotificationsExpButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NotificationsExpButton(driver, properties)==null) return null;
 }
 NotificationsExpButton.isDisplayed();
 return NotificationsExpButton;
 }
 
-public WebElement verifyEnabled_NotificationsExpButton() throws Exception {
+public WebElement verifyEnabled_NotificationsExpButton(Properties properties) throws Exception {
 try{
 NotificationsExpButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!NotificationsExpButton.isEnabled()) {
 throw new Exception("NotificationsExpButton is not Enabled");
 }
@@ -353,29 +353,29 @@ return null;
 }
 }
 
-public WebElement getElement_NotificationsExpButton(){
+public WebElement getElement_NotificationsExpButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "NotificationsExpButton");
+return waitForObject(driver, properties, INVPage.PAGE, "NotificationsExpButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_JurisdictionNotificationsButton(){
+public void click_JurisdictionNotificationsButton(Properties properties){
 JurisdictionNotificationsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_JurisdictionNotificationsButton_Actions(WebDriver driver){
+public void click_JurisdictionNotificationsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(JurisdictionNotificationsButton).click(JurisdictionNotificationsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_JurisdictionNotificationsButton_JavascriptExecutor(WebDriver driver){
+public void click_JurisdictionNotificationsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", JurisdictionNotificationsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_JurisdictionNotificationsButton(String attributeName, String expectedValue){
@@ -386,21 +386,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_JurisdictionNotificationsButton(){
-if (getElement_JurisdictionNotificationsButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "JurisdictionNotificationsButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_JurisdictionNotificationsButton()==null) return null;
+public WebElement verifyPresent_JurisdictionNotificationsButton(WebDriver driver, Properties properties){
+if (getElement_JurisdictionNotificationsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "JurisdictionNotificationsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_JurisdictionNotificationsButton(driver, properties)==null) return null;
 }
 JurisdictionNotificationsButton.isDisplayed();
 return JurisdictionNotificationsButton;
 }
 
-public WebElement verifyEnabled_JurisdictionNotificationsButton() throws Exception {
+public WebElement verifyEnabled_JurisdictionNotificationsButton(Properties properties) throws Exception {
 try{
 JurisdictionNotificationsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!JurisdictionNotificationsButton.isEnabled()) {
 throw new Exception("JurisdictionNotificationsButton is not Enabled");
 }
@@ -410,29 +410,29 @@ return null;
 }
 }
 
-public WebElement getElement_JurisdictionNotificationsButton(){
+public WebElement getElement_JurisdictionNotificationsButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "JurisdictionNotificationsButton");
+return waitForObject(driver, properties, INVPage.PAGE, "JurisdictionNotificationsButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_SearchJNsButton(){
+public void click_SearchJNsButton(Properties properties){
 SearchJNsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchJNsButton_Actions(WebDriver driver){
+public void click_SearchJNsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SearchJNsButton).click(SearchJNsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchJNsButton_JavascriptExecutor(WebDriver driver){
+public void click_SearchJNsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SearchJNsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SearchJNsButton(String attributeName, String expectedValue){
@@ -443,21 +443,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SearchJNsButton(){
-if (getElement_SearchJNsButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SearchJNsButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SearchJNsButton()==null) return null;
+public WebElement verifyPresent_SearchJNsButton(WebDriver driver, Properties properties){
+if (getElement_SearchJNsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "SearchJNsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SearchJNsButton(driver, properties)==null) return null;
 }
 SearchJNsButton.isDisplayed();
 return SearchJNsButton;
 }
 
-public WebElement verifyEnabled_SearchJNsButton() throws Exception {
+public WebElement verifyEnabled_SearchJNsButton(Properties properties) throws Exception {
 try{
 SearchJNsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SearchJNsButton.isEnabled()) {
 throw new Exception("SearchJNsButton is not Enabled");
 }
@@ -467,29 +467,29 @@ return null;
 }
 }
 
-public WebElement getElement_SearchJNsButton(){
+public WebElement getElement_SearchJNsButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SearchJNsButton");
+return waitForObject(driver, properties, INVPage.PAGE, "SearchJNsButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ViewDraftJNsButton(){
+public void click_ViewDraftJNsButton(Properties properties){
 ViewDraftJNsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewDraftJNsButton_Actions(WebDriver driver){
+public void click_ViewDraftJNsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ViewDraftJNsButton).click(ViewDraftJNsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewDraftJNsButton_JavascriptExecutor(WebDriver driver){
+public void click_ViewDraftJNsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ViewDraftJNsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ViewDraftJNsButton(String attributeName, String expectedValue){
@@ -500,21 +500,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ViewDraftJNsButton(){
-if (getElement_ViewDraftJNsButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ViewDraftJNsButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ViewDraftJNsButton()==null) return null;
+public WebElement verifyPresent_ViewDraftJNsButton(WebDriver driver, Properties properties){
+if (getElement_ViewDraftJNsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ViewDraftJNsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ViewDraftJNsButton(driver, properties)==null) return null;
 }
 ViewDraftJNsButton.isDisplayed();
 return ViewDraftJNsButton;
 }
 
-public WebElement verifyEnabled_ViewDraftJNsButton() throws Exception {
+public WebElement verifyEnabled_ViewDraftJNsButton(Properties properties) throws Exception {
 try{
 ViewDraftJNsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ViewDraftJNsButton.isEnabled()) {
 throw new Exception("ViewDraftJNsButton is not Enabled");
 }
@@ -524,29 +524,29 @@ return null;
 }
 }
 
-public WebElement getElement_ViewDraftJNsButton(){
+public WebElement getElement_ViewDraftJNsButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ViewDraftJNsButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ViewDraftJNsButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_CreateNewJNButton(){
+public void click_CreateNewJNButton(Properties properties){
 CreateNewJNButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CreateNewJNButton_Actions(WebDriver driver){
+public void click_CreateNewJNButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CreateNewJNButton).click(CreateNewJNButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CreateNewJNButton_JavascriptExecutor(WebDriver driver){
+public void click_CreateNewJNButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", CreateNewJNButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_CreateNewJNButton(String attributeName, String expectedValue){
@@ -557,21 +557,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CreateNewJNButton(){
-if (getElement_CreateNewJNButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "CreateNewJNButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_CreateNewJNButton()==null) return null;
+public WebElement verifyPresent_CreateNewJNButton(WebDriver driver, Properties properties){
+if (getElement_CreateNewJNButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "CreateNewJNButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CreateNewJNButton(driver, properties)==null) return null;
 }
 CreateNewJNButton.isDisplayed();
 return CreateNewJNButton;
 }
 
-public WebElement verifyEnabled_CreateNewJNButton() throws Exception {
+public WebElement verifyEnabled_CreateNewJNButton(Properties properties) throws Exception {
 try{
 CreateNewJNButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!CreateNewJNButton.isEnabled()) {
 throw new Exception("CreateNewJNButton is not Enabled");
 }
@@ -581,29 +581,29 @@ return null;
 }
 }
 
-public WebElement getElement_CreateNewJNButton(){
+public WebElement getElement_CreateNewJNButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "CreateNewJNButton");
+return waitForObject(driver, properties, INVPage.PAGE, "CreateNewJNButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ViewPostedJNButton(){
+public void click_ViewPostedJNButton(Properties properties){
 ViewPostedJNButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewPostedJNButton_Actions(WebDriver driver){
+public void click_ViewPostedJNButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ViewPostedJNButton).click(ViewPostedJNButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewPostedJNButton_JavascriptExecutor(WebDriver driver){
+public void click_ViewPostedJNButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ViewPostedJNButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ViewPostedJNButton(String attributeName, String expectedValue){
@@ -614,21 +614,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ViewPostedJNButton(){
-if (getElement_ViewPostedJNButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ViewPostedJNButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ViewPostedJNButton()==null) return null;
+public WebElement verifyPresent_ViewPostedJNButton(WebDriver driver, Properties properties){
+if (getElement_ViewPostedJNButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ViewPostedJNButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ViewPostedJNButton(driver, properties)==null) return null;
 }
 ViewPostedJNButton.isDisplayed();
 return ViewPostedJNButton;
 }
 
-public WebElement verifyEnabled_ViewPostedJNButton() throws Exception {
+public WebElement verifyEnabled_ViewPostedJNButton(Properties properties) throws Exception {
 try{
 ViewPostedJNButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ViewPostedJNButton.isEnabled()) {
 throw new Exception("ViewPostedJNButton is not Enabled");
 }
@@ -638,29 +638,29 @@ return null;
 }
 }
 
-public WebElement getElement_ViewPostedJNButton(){
+public WebElement getElement_ViewPostedJNButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ViewPostedJNButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ViewPostedJNButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_WorkgroupsButton(){
+public void click_WorkgroupsButton(Properties properties){
 WorkgroupsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_WorkgroupsButton_Actions(WebDriver driver){
+public void click_WorkgroupsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(WorkgroupsButton).click(WorkgroupsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_WorkgroupsButton_JavascriptExecutor(WebDriver driver){
+public void click_WorkgroupsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", WorkgroupsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_WorkgroupsButton(String attributeName, String expectedValue){
@@ -671,21 +671,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_WorkgroupsButton(){
-if (getElement_WorkgroupsButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "WorkgroupsButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_WorkgroupsButton()==null) return null;
+public WebElement verifyPresent_WorkgroupsButton(WebDriver driver, Properties properties){
+if (getElement_WorkgroupsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "WorkgroupsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_WorkgroupsButton(driver, properties)==null) return null;
 }
 WorkgroupsButton.isDisplayed();
 return WorkgroupsButton;
 }
 
-public WebElement verifyEnabled_WorkgroupsButton() throws Exception {
+public WebElement verifyEnabled_WorkgroupsButton(Properties properties) throws Exception {
 try{
 WorkgroupsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!WorkgroupsButton.isEnabled()) {
 throw new Exception("WorkgroupsButton is not Enabled");
 }
@@ -695,29 +695,29 @@ return null;
 }
 }
 
-public WebElement getElement_WorkgroupsButton(){
+public WebElement getElement_WorkgroupsButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "WorkgroupsButton");
+return waitForObject(driver, properties, INVPage.PAGE, "WorkgroupsButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_InventoryMaintenanceButton(){
+public void click_InventoryMaintenanceButton(Properties properties){
 InventoryMaintenanceButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_InventoryMaintenanceButton_Actions(WebDriver driver){
+public void click_InventoryMaintenanceButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(InventoryMaintenanceButton).click(InventoryMaintenanceButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_InventoryMaintenanceButton_JavascriptExecutor(WebDriver driver){
+public void click_InventoryMaintenanceButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", InventoryMaintenanceButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_InventoryMaintenanceButton(String attributeName, String expectedValue){
@@ -728,21 +728,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_InventoryMaintenanceButton(){
-if (getElement_InventoryMaintenanceButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "InventoryMaintenanceButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_InventoryMaintenanceButton()==null) return null;
+public WebElement verifyPresent_InventoryMaintenanceButton(WebDriver driver, Properties properties){
+if (getElement_InventoryMaintenanceButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "InventoryMaintenanceButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_InventoryMaintenanceButton(driver, properties)==null) return null;
 }
 InventoryMaintenanceButton.isDisplayed();
 return InventoryMaintenanceButton;
 }
 
-public WebElement verifyEnabled_InventoryMaintenanceButton() throws Exception {
+public WebElement verifyEnabled_InventoryMaintenanceButton(Properties properties) throws Exception {
 try{
 InventoryMaintenanceButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!InventoryMaintenanceButton.isEnabled()) {
 throw new Exception("InventoryMaintenanceButton is not Enabled");
 }
@@ -752,29 +752,29 @@ return null;
 }
 }
 
-public WebElement getElement_InventoryMaintenanceButton(){
+public WebElement getElement_InventoryMaintenanceButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "InventoryMaintenanceButton");
+return waitForObject(driver, properties, INVPage.PAGE, "InventoryMaintenanceButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ViewInventoryButton(){
+public void click_ViewInventoryButton(Properties properties){
 ViewInventoryButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewInventoryButton_Actions(WebDriver driver){
+public void click_ViewInventoryButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ViewInventoryButton).click(ViewInventoryButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewInventoryButton_JavascriptExecutor(WebDriver driver){
+public void click_ViewInventoryButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ViewInventoryButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ViewInventoryButton(String attributeName, String expectedValue){
@@ -785,21 +785,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ViewInventoryButton(){
-if (getElement_ViewInventoryButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ViewInventoryButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ViewInventoryButton()==null) return null;
+public WebElement verifyPresent_ViewInventoryButton(WebDriver driver, Properties properties){
+if (getElement_ViewInventoryButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ViewInventoryButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ViewInventoryButton(driver, properties)==null) return null;
 }
 ViewInventoryButton.isDisplayed();
 return ViewInventoryButton;
 }
 
-public WebElement verifyEnabled_ViewInventoryButton() throws Exception {
+public WebElement verifyEnabled_ViewInventoryButton(Properties properties) throws Exception {
 try{
 ViewInventoryButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ViewInventoryButton.isEnabled()) {
 throw new Exception("ViewInventoryButton is not Enabled");
 }
@@ -809,29 +809,29 @@ return null;
 }
 }
 
-public WebElement getElement_ViewInventoryButton(){
+public WebElement getElement_ViewInventoryButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ViewInventoryButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ViewInventoryButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_MoveInventoryButton(){
+public void click_MoveInventoryButton(Properties properties){
 MoveInventoryButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_MoveInventoryButton_Actions(WebDriver driver){
+public void click_MoveInventoryButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(MoveInventoryButton).click(MoveInventoryButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_MoveInventoryButton_JavascriptExecutor(WebDriver driver){
+public void click_MoveInventoryButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", MoveInventoryButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_MoveInventoryButton(String attributeName, String expectedValue){
@@ -842,21 +842,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_MoveInventoryButton(){
-if (getElement_MoveInventoryButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "MoveInventoryButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_MoveInventoryButton()==null) return null;
+public WebElement verifyPresent_MoveInventoryButton(WebDriver driver, Properties properties){
+if (getElement_MoveInventoryButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "MoveInventoryButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_MoveInventoryButton(driver, properties)==null) return null;
 }
 MoveInventoryButton.isDisplayed();
 return MoveInventoryButton;
 }
 
-public WebElement verifyEnabled_MoveInventoryButton() throws Exception {
+public WebElement verifyEnabled_MoveInventoryButton(Properties properties) throws Exception {
 try{
 MoveInventoryButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!MoveInventoryButton.isEnabled()) {
 throw new Exception("MoveInventoryButton is not Enabled");
 }
@@ -866,29 +866,29 @@ return null;
 }
 }
 
-public WebElement getElement_MoveInventoryButton(){
+public WebElement getElement_MoveInventoryButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "MoveInventoryButton");
+return waitForObject(driver, properties, INVPage.PAGE, "MoveInventoryButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_AdjustInventoryButton(){
+public void click_AdjustInventoryButton(Properties properties){
 AdjustInventoryButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AdjustInventoryButton_Actions(WebDriver driver){
+public void click_AdjustInventoryButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AdjustInventoryButton).click(AdjustInventoryButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AdjustInventoryButton_JavascriptExecutor(WebDriver driver){
+public void click_AdjustInventoryButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AdjustInventoryButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AdjustInventoryButton(String attributeName, String expectedValue){
@@ -899,21 +899,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AdjustInventoryButton(){
-if (getElement_AdjustInventoryButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AdjustInventoryButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AdjustInventoryButton()==null) return null;
+public WebElement verifyPresent_AdjustInventoryButton(WebDriver driver, Properties properties){
+if (getElement_AdjustInventoryButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "AdjustInventoryButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AdjustInventoryButton(driver, properties)==null) return null;
 }
 AdjustInventoryButton.isDisplayed();
 return AdjustInventoryButton;
 }
 
-public WebElement verifyEnabled_AdjustInventoryButton() throws Exception {
+public WebElement verifyEnabled_AdjustInventoryButton(Properties properties) throws Exception {
 try{
 AdjustInventoryButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AdjustInventoryButton.isEnabled()) {
 throw new Exception("AdjustInventoryButton is not Enabled");
 }
@@ -923,29 +923,29 @@ return null;
 }
 }
 
-public WebElement getElement_AdjustInventoryButton(){
+public WebElement getElement_AdjustInventoryButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AdjustInventoryButton");
+return waitForObject(driver, properties, INVPage.PAGE, "AdjustInventoryButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_PhysicalInventoryButton(){
+public void click_PhysicalInventoryButton(Properties properties){
 PhysicalInventoryButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PhysicalInventoryButton_Actions(WebDriver driver){
+public void click_PhysicalInventoryButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PhysicalInventoryButton).click(PhysicalInventoryButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PhysicalInventoryButton_JavascriptExecutor(WebDriver driver){
+public void click_PhysicalInventoryButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PhysicalInventoryButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_PhysicalInventoryButton(String attributeName, String expectedValue){
@@ -956,21 +956,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PhysicalInventoryButton(){
-if (getElement_PhysicalInventoryButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PhysicalInventoryButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PhysicalInventoryButton()==null) return null;
+public WebElement verifyPresent_PhysicalInventoryButton(WebDriver driver, Properties properties){
+if (getElement_PhysicalInventoryButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "PhysicalInventoryButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PhysicalInventoryButton(driver, properties)==null) return null;
 }
 PhysicalInventoryButton.isDisplayed();
 return PhysicalInventoryButton;
 }
 
-public WebElement verifyEnabled_PhysicalInventoryButton() throws Exception {
+public WebElement verifyEnabled_PhysicalInventoryButton(Properties properties) throws Exception {
 try{
 PhysicalInventoryButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PhysicalInventoryButton.isEnabled()) {
 throw new Exception("PhysicalInventoryButton is not Enabled");
 }
@@ -980,29 +980,29 @@ return null;
 }
 }
 
-public WebElement getElement_PhysicalInventoryButton(){
+public WebElement getElement_PhysicalInventoryButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PhysicalInventoryButton");
+return waitForObject(driver, properties, INVPage.PAGE, "PhysicalInventoryButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ManageCountButton(){
+public void click_ManageCountButton(Properties properties){
 ManageCountButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ManageCountButton_Actions(WebDriver driver){
+public void click_ManageCountButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ManageCountButton).click(ManageCountButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ManageCountButton_JavascriptExecutor(WebDriver driver){
+public void click_ManageCountButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ManageCountButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ManageCountButton(String attributeName, String expectedValue){
@@ -1013,21 +1013,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ManageCountButton(){
-if (getElement_ManageCountButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ManageCountButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ManageCountButton()==null) return null;
+public WebElement verifyPresent_ManageCountButton(WebDriver driver, Properties properties){
+if (getElement_ManageCountButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ManageCountButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ManageCountButton(driver, properties)==null) return null;
 }
 ManageCountButton.isDisplayed();
 return ManageCountButton;
 }
 
-public WebElement verifyEnabled_ManageCountButton() throws Exception {
+public WebElement verifyEnabled_ManageCountButton(Properties properties) throws Exception {
 try{
 ManageCountButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ManageCountButton.isEnabled()) {
 throw new Exception("ManageCountButton is not Enabled");
 }
@@ -1037,29 +1037,29 @@ return null;
 }
 }
 
-public WebElement getElement_ManageCountButton(){
+public WebElement getElement_ManageCountButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ManageCountButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ManageCountButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_EnterRecountDataButton(){
+public void click_EnterRecountDataButton(Properties properties){
 EnterRecountDataButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_EnterRecountDataButton_Actions(WebDriver driver){
+public void click_EnterRecountDataButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(EnterRecountDataButton).click(EnterRecountDataButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_EnterRecountDataButton_JavascriptExecutor(WebDriver driver){
+public void click_EnterRecountDataButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", EnterRecountDataButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_EnterRecountDataButton(String attributeName, String expectedValue){
@@ -1070,21 +1070,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_EnterRecountDataButton(){
-if (getElement_EnterRecountDataButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "EnterRecountDataButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_EnterRecountDataButton()==null) return null;
+public WebElement verifyPresent_EnterRecountDataButton(WebDriver driver, Properties properties){
+if (getElement_EnterRecountDataButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "EnterRecountDataButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EnterRecountDataButton(driver, properties)==null) return null;
 }
 EnterRecountDataButton.isDisplayed();
 return EnterRecountDataButton;
 }
 
-public WebElement verifyEnabled_EnterRecountDataButton() throws Exception {
+public WebElement verifyEnabled_EnterRecountDataButton(Properties properties) throws Exception {
 try{
 EnterRecountDataButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!EnterRecountDataButton.isEnabled()) {
 throw new Exception("EnterRecountDataButton is not Enabled");
 }
@@ -1094,29 +1094,29 @@ return null;
 }
 }
 
-public WebElement getElement_EnterRecountDataButton(){
+public WebElement getElement_EnterRecountDataButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "EnterRecountDataButton");
+return waitForObject(driver, properties, INVPage.PAGE, "EnterRecountDataButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ProcessVarianceReportButton(){
+public void click_ProcessVarianceReportButton(Properties properties){
 ProcessVarianceReportButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProcessVarianceReportButton_Actions(WebDriver driver){
+public void click_ProcessVarianceReportButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProcessVarianceReportButton).click(ProcessVarianceReportButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProcessVarianceReportButton_JavascriptExecutor(WebDriver driver){
+public void click_ProcessVarianceReportButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProcessVarianceReportButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProcessVarianceReportButton(String attributeName, String expectedValue){
@@ -1127,21 +1127,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProcessVarianceReportButton(){
-if (getElement_ProcessVarianceReportButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ProcessVarianceReportButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ProcessVarianceReportButton()==null) return null;
+public WebElement verifyPresent_ProcessVarianceReportButton(WebDriver driver, Properties properties){
+if (getElement_ProcessVarianceReportButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ProcessVarianceReportButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProcessVarianceReportButton(driver, properties)==null) return null;
 }
 ProcessVarianceReportButton.isDisplayed();
 return ProcessVarianceReportButton;
 }
 
-public WebElement verifyEnabled_ProcessVarianceReportButton() throws Exception {
+public WebElement verifyEnabled_ProcessVarianceReportButton(Properties properties) throws Exception {
 try{
 ProcessVarianceReportButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProcessVarianceReportButton.isEnabled()) {
 throw new Exception("ProcessVarianceReportButton is not Enabled");
 }
@@ -1151,29 +1151,29 @@ return null;
 }
 }
 
-public WebElement getElement_ProcessVarianceReportButton(){
+public WebElement getElement_ProcessVarianceReportButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ProcessVarianceReportButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ProcessVarianceReportButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ManageAdverseStorageConditionsButton(){
+public void click_ManageAdverseStorageConditionsButton(Properties properties){
 ManageAdverseStorageConditionsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ManageAdverseStorageConditionsButton_Actions(WebDriver driver){
+public void click_ManageAdverseStorageConditionsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ManageAdverseStorageConditionsButton).click(ManageAdverseStorageConditionsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ManageAdverseStorageConditionsButton_JavascriptExecutor(WebDriver driver){
+public void click_ManageAdverseStorageConditionsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ManageAdverseStorageConditionsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ManageAdverseStorageConditionsButton(String attributeName, String expectedValue){
@@ -1184,21 +1184,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ManageAdverseStorageConditionsButton(){
-if (getElement_ManageAdverseStorageConditionsButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ManageAdverseStorageConditionsButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ManageAdverseStorageConditionsButton()==null) return null;
+public WebElement verifyPresent_ManageAdverseStorageConditionsButton(WebDriver driver, Properties properties){
+if (getElement_ManageAdverseStorageConditionsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ManageAdverseStorageConditionsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ManageAdverseStorageConditionsButton(driver, properties)==null) return null;
 }
 ManageAdverseStorageConditionsButton.isDisplayed();
 return ManageAdverseStorageConditionsButton;
 }
 
-public WebElement verifyEnabled_ManageAdverseStorageConditionsButton() throws Exception {
+public WebElement verifyEnabled_ManageAdverseStorageConditionsButton(Properties properties) throws Exception {
 try{
 ManageAdverseStorageConditionsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ManageAdverseStorageConditionsButton.isEnabled()) {
 throw new Exception("ManageAdverseStorageConditionsButton is not Enabled");
 }
@@ -1208,29 +1208,29 @@ return null;
 }
 }
 
-public WebElement getElement_ManageAdverseStorageConditionsButton(){
+public WebElement getElement_ManageAdverseStorageConditionsButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ManageAdverseStorageConditionsButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ManageAdverseStorageConditionsButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ViewRecallButton(){
+public void click_ViewRecallButton(Properties properties){
 ViewRecallButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewRecallButton_Actions(WebDriver driver){
+public void click_ViewRecallButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ViewRecallButton).click(ViewRecallButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ViewRecallButton_JavascriptExecutor(WebDriver driver){
+public void click_ViewRecallButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ViewRecallButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ViewRecallButton(String attributeName, String expectedValue){
@@ -1241,21 +1241,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ViewRecallButton(){
-if (getElement_ViewRecallButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ViewRecallButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ViewRecallButton()==null) return null;
+public WebElement verifyPresent_ViewRecallButton(WebDriver driver, Properties properties){
+if (getElement_ViewRecallButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ViewRecallButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ViewRecallButton(driver, properties)==null) return null;
 }
 ViewRecallButton.isDisplayed();
 return ViewRecallButton;
 }
 
-public WebElement verifyEnabled_ViewRecallButton() throws Exception {
+public WebElement verifyEnabled_ViewRecallButton(Properties properties) throws Exception {
 try{
 ViewRecallButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ViewRecallButton.isEnabled()) {
 throw new Exception("ViewRecallButton is not Enabled");
 }
@@ -1265,29 +1265,29 @@ return null;
 }
 }
 
-public WebElement getElement_ViewRecallButton(){
+public WebElement getElement_ViewRecallButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ViewRecallButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ViewRecallButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ProductRecallButton(){
+public void click_ProductRecallButton(Properties properties){
 ProductRecallButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductRecallButton_Actions(WebDriver driver){
+public void click_ProductRecallButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProductRecallButton).click(ProductRecallButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductRecallButton_JavascriptExecutor(WebDriver driver){
+public void click_ProductRecallButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProductRecallButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProductRecallButton(String attributeName, String expectedValue){
@@ -1298,21 +1298,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProductRecallButton(){
-if (getElement_ProductRecallButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ProductRecallButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ProductRecallButton()==null) return null;
+public WebElement verifyPresent_ProductRecallButton(WebDriver driver, Properties properties){
+if (getElement_ProductRecallButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ProductRecallButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProductRecallButton(driver, properties)==null) return null;
 }
 ProductRecallButton.isDisplayed();
 return ProductRecallButton;
 }
 
-public WebElement verifyEnabled_ProductRecallButton() throws Exception {
+public WebElement verifyEnabled_ProductRecallButton(Properties properties) throws Exception {
 try{
 ProductRecallButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProductRecallButton.isEnabled()) {
 throw new Exception("ProductRecallButton is not Enabled");
 }
@@ -1322,29 +1322,29 @@ return null;
 }
 }
 
-public WebElement getElement_ProductRecallButton(){
+public WebElement getElement_ProductRecallButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ProductRecallButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ProductRecallButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_InventorySetupButton(){
+public void click_InventorySetupButton(Properties properties){
 InventorySetupButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_InventorySetupButton_Actions(WebDriver driver){
+public void click_InventorySetupButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(InventorySetupButton).click(InventorySetupButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_InventorySetupButton_JavascriptExecutor(WebDriver driver){
+public void click_InventorySetupButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", InventorySetupButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_InventorySetupButton(String attributeName, String expectedValue){
@@ -1355,21 +1355,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_InventorySetupButton(){
-if (getElement_InventorySetupButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "InventorySetupButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_InventorySetupButton()==null) return null;
+public WebElement verifyPresent_InventorySetupButton(WebDriver driver, Properties properties){
+if (getElement_InventorySetupButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "InventorySetupButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_InventorySetupButton(driver, properties)==null) return null;
 }
 InventorySetupButton.isDisplayed();
 return InventorySetupButton;
 }
 
-public WebElement verifyEnabled_InventorySetupButton() throws Exception {
+public WebElement verifyEnabled_InventorySetupButton(Properties properties) throws Exception {
 try{
 InventorySetupButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!InventorySetupButton.isEnabled()) {
 throw new Exception("InventorySetupButton is not Enabled");
 }
@@ -1379,29 +1379,29 @@ return null;
 }
 }
 
-public WebElement getElement_InventorySetupButton(){
+public WebElement getElement_InventorySetupButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "InventorySetupButton");
+return waitForObject(driver, properties, INVPage.PAGE, "InventorySetupButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_CatalogueItemButton(){
+public void click_CatalogueItemButton(Properties properties){
 CatalogueItemButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CatalogueItemButton_Actions(WebDriver driver){
+public void click_CatalogueItemButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CatalogueItemButton).click(CatalogueItemButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CatalogueItemButton_JavascriptExecutor(WebDriver driver){
+public void click_CatalogueItemButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", CatalogueItemButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_CatalogueItemButton(String attributeName, String expectedValue){
@@ -1412,21 +1412,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CatalogueItemButton(){
-if (getElement_CatalogueItemButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "CatalogueItemButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_CatalogueItemButton()==null) return null;
+public WebElement verifyPresent_CatalogueItemButton(WebDriver driver, Properties properties){
+if (getElement_CatalogueItemButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "CatalogueItemButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CatalogueItemButton(driver, properties)==null) return null;
 }
 CatalogueItemButton.isDisplayed();
 return CatalogueItemButton;
 }
 
-public WebElement verifyEnabled_CatalogueItemButton() throws Exception {
+public WebElement verifyEnabled_CatalogueItemButton(Properties properties) throws Exception {
 try{
 CatalogueItemButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!CatalogueItemButton.isEnabled()) {
 throw new Exception("CatalogueItemButton is not Enabled");
 }
@@ -1436,29 +1436,29 @@ return null;
 }
 }
 
-public WebElement getElement_CatalogueItemButton(){
+public WebElement getElement_CatalogueItemButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "CatalogueItemButton");
+return waitForObject(driver, properties, INVPage.PAGE, "CatalogueItemButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_HoldingPointProfileButton(){
+public void click_HoldingPointProfileButton(Properties properties){
 HoldingPointProfileButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HoldingPointProfileButton_Actions(WebDriver driver){
+public void click_HoldingPointProfileButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HoldingPointProfileButton).click(HoldingPointProfileButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HoldingPointProfileButton_JavascriptExecutor(WebDriver driver){
+public void click_HoldingPointProfileButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", HoldingPointProfileButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_HoldingPointProfileButton(String attributeName, String expectedValue){
@@ -1469,21 +1469,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_HoldingPointProfileButton(){
-if (getElement_HoldingPointProfileButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "HoldingPointProfileButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_HoldingPointProfileButton()==null) return null;
+public WebElement verifyPresent_HoldingPointProfileButton(WebDriver driver, Properties properties){
+if (getElement_HoldingPointProfileButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "HoldingPointProfileButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HoldingPointProfileButton(driver, properties)==null) return null;
 }
 HoldingPointProfileButton.isDisplayed();
 return HoldingPointProfileButton;
 }
 
-public WebElement verifyEnabled_HoldingPointProfileButton() throws Exception {
+public WebElement verifyEnabled_HoldingPointProfileButton(Properties properties) throws Exception {
 try{
 HoldingPointProfileButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!HoldingPointProfileButton.isEnabled()) {
 throw new Exception("HoldingPointProfileButton is not Enabled");
 }
@@ -1493,29 +1493,29 @@ return null;
 }
 }
 
-public WebElement getElement_HoldingPointProfileButton(){
+public WebElement getElement_HoldingPointProfileButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "HoldingPointProfileButton");
+return waitForObject(driver, properties, INVPage.PAGE, "HoldingPointProfileButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_HoldingPointLocationButton(){
+public void click_HoldingPointLocationButton(Properties properties){
 HoldingPointLocationButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HoldingPointLocationButton_Actions(WebDriver driver){
+public void click_HoldingPointLocationButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HoldingPointLocationButton).click(HoldingPointLocationButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HoldingPointLocationButton_JavascriptExecutor(WebDriver driver){
+public void click_HoldingPointLocationButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", HoldingPointLocationButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_HoldingPointLocationButton(String attributeName, String expectedValue){
@@ -1526,21 +1526,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_HoldingPointLocationButton(){
-if (getElement_HoldingPointLocationButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "HoldingPointLocationButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_HoldingPointLocationButton()==null) return null;
+public WebElement verifyPresent_HoldingPointLocationButton(WebDriver driver, Properties properties){
+if (getElement_HoldingPointLocationButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "HoldingPointLocationButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HoldingPointLocationButton(driver, properties)==null) return null;
 }
 HoldingPointLocationButton.isDisplayed();
 return HoldingPointLocationButton;
 }
 
-public WebElement verifyEnabled_HoldingPointLocationButton() throws Exception {
+public WebElement verifyEnabled_HoldingPointLocationButton(Properties properties) throws Exception {
 try{
 HoldingPointLocationButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!HoldingPointLocationButton.isEnabled()) {
 throw new Exception("HoldingPointLocationButton is not Enabled");
 }
@@ -1550,29 +1550,29 @@ return null;
 }
 }
 
-public WebElement getElement_HoldingPointLocationButton(){
+public WebElement getElement_HoldingPointLocationButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "HoldingPointLocationButton");
+return waitForObject(driver, properties, INVPage.PAGE, "HoldingPointLocationButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ProductLotButton(){
+public void click_ProductLotButton(Properties properties){
 ProductLotButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductLotButton_Actions(WebDriver driver){
+public void click_ProductLotButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProductLotButton).click(ProductLotButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductLotButton_JavascriptExecutor(WebDriver driver){
+public void click_ProductLotButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProductLotButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProductLotButton(String attributeName, String expectedValue){
@@ -1583,21 +1583,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProductLotButton(){
-if (getElement_ProductLotButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ProductLotButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ProductLotButton()==null) return null;
+public WebElement verifyPresent_ProductLotButton(WebDriver driver, Properties properties){
+if (getElement_ProductLotButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ProductLotButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProductLotButton(driver, properties)==null) return null;
 }
 ProductLotButton.isDisplayed();
 return ProductLotButton;
 }
 
-public WebElement verifyEnabled_ProductLotButton() throws Exception {
+public WebElement verifyEnabled_ProductLotButton(Properties properties) throws Exception {
 try{
 ProductLotButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProductLotButton.isEnabled()) {
 throw new Exception("ProductLotButton is not Enabled");
 }
@@ -1607,29 +1607,29 @@ return null;
 }
 }
 
-public WebElement getElement_ProductLotButton(){
+public WebElement getElement_ProductLotButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ProductLotButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ProductLotButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ContractButton(){
+public void click_ContractButton(Properties properties){
 ContractButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ContractButton_Actions(WebDriver driver){
+public void click_ContractButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ContractButton).click(ContractButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ContractButton_JavascriptExecutor(WebDriver driver){
+public void click_ContractButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ContractButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ContractButton(String attributeName, String expectedValue){
@@ -1640,21 +1640,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ContractButton(){
-if (getElement_ContractButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ContractButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ContractButton()==null) return null;
+public WebElement verifyPresent_ContractButton(WebDriver driver, Properties properties){
+if (getElement_ContractButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ContractButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ContractButton(driver, properties)==null) return null;
 }
 ContractButton.isDisplayed();
 return ContractButton;
 }
 
-public WebElement verifyEnabled_ContractButton() throws Exception {
+public WebElement verifyEnabled_ContractButton(Properties properties) throws Exception {
 try{
 ContractButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ContractButton.isEnabled()) {
 throw new Exception("ContractButton is not Enabled");
 }
@@ -1664,29 +1664,29 @@ return null;
 }
 }
 
-public WebElement getElement_ContractButton(){
+public WebElement getElement_ContractButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ContractButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ContractButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_SupplierPurchaseRequisitionsButton(){
+public void click_SupplierPurchaseRequisitionsButton(Properties properties){
 SupplierPurchaseRequisitionsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SupplierPurchaseRequisitionsButton_Actions(WebDriver driver){
+public void click_SupplierPurchaseRequisitionsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SupplierPurchaseRequisitionsButton).click(SupplierPurchaseRequisitionsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SupplierPurchaseRequisitionsButton_JavascriptExecutor(WebDriver driver){
+public void click_SupplierPurchaseRequisitionsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SupplierPurchaseRequisitionsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SupplierPurchaseRequisitionsButton(String attributeName, String expectedValue){
@@ -1697,21 +1697,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SupplierPurchaseRequisitionsButton(){
-if (getElement_SupplierPurchaseRequisitionsButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SupplierPurchaseRequisitionsButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SupplierPurchaseRequisitionsButton()==null) return null;
+public WebElement verifyPresent_SupplierPurchaseRequisitionsButton(WebDriver driver, Properties properties){
+if (getElement_SupplierPurchaseRequisitionsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "SupplierPurchaseRequisitionsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SupplierPurchaseRequisitionsButton(driver, properties)==null) return null;
 }
 SupplierPurchaseRequisitionsButton.isDisplayed();
 return SupplierPurchaseRequisitionsButton;
 }
 
-public WebElement verifyEnabled_SupplierPurchaseRequisitionsButton() throws Exception {
+public WebElement verifyEnabled_SupplierPurchaseRequisitionsButton(Properties properties) throws Exception {
 try{
 SupplierPurchaseRequisitionsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SupplierPurchaseRequisitionsButton.isEnabled()) {
 throw new Exception("SupplierPurchaseRequisitionsButton is not Enabled");
 }
@@ -1721,29 +1721,29 @@ return null;
 }
 }
 
-public WebElement getElement_SupplierPurchaseRequisitionsButton(){
+public WebElement getElement_SupplierPurchaseRequisitionsButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SupplierPurchaseRequisitionsButton");
+return waitForObject(driver, properties, INVPage.PAGE, "SupplierPurchaseRequisitionsButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_SupplierButton(){
+public void click_SupplierButton(Properties properties){
 SupplierButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SupplierButton_Actions(WebDriver driver){
+public void click_SupplierButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SupplierButton).click(SupplierButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SupplierButton_JavascriptExecutor(WebDriver driver){
+public void click_SupplierButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SupplierButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SupplierButton(String attributeName, String expectedValue){
@@ -1754,21 +1754,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SupplierButton(){
-if (getElement_SupplierButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SupplierButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SupplierButton()==null) return null;
+public WebElement verifyPresent_SupplierButton(WebDriver driver, Properties properties){
+if (getElement_SupplierButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "SupplierButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SupplierButton(driver, properties)==null) return null;
 }
 SupplierButton.isDisplayed();
 return SupplierButton;
 }
 
-public WebElement verifyEnabled_SupplierButton() throws Exception {
+public WebElement verifyEnabled_SupplierButton(Properties properties) throws Exception {
 try{
 SupplierButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SupplierButton.isEnabled()) {
 throw new Exception("SupplierButton is not Enabled");
 }
@@ -1778,29 +1778,29 @@ return null;
 }
 }
 
-public WebElement getElement_SupplierButton(){
+public WebElement getElement_SupplierButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SupplierButton");
+return waitForObject(driver, properties, INVPage.PAGE, "SupplierButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ProgramButton(){
+public void click_ProgramButton(Properties properties){
 ProgramButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProgramButton_Actions(WebDriver driver){
+public void click_ProgramButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProgramButton).click(ProgramButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProgramButton_JavascriptExecutor(WebDriver driver){
+public void click_ProgramButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProgramButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProgramButton(String attributeName, String expectedValue){
@@ -1811,21 +1811,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProgramButton(){
-if (getElement_ProgramButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ProgramButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ProgramButton()==null) return null;
+public WebElement verifyPresent_ProgramButton(WebDriver driver, Properties properties){
+if (getElement_ProgramButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ProgramButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProgramButton(driver, properties)==null) return null;
 }
 ProgramButton.isDisplayed();
 return ProgramButton;
 }
 
-public WebElement verifyEnabled_ProgramButton() throws Exception {
+public WebElement verifyEnabled_ProgramButton(Properties properties) throws Exception {
 try{
 ProgramButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProgramButton.isEnabled()) {
 throw new Exception("ProgramButton is not Enabled");
 }
@@ -1835,29 +1835,29 @@ return null;
 }
 }
 
-public WebElement getElement_ProgramButton(){
+public WebElement getElement_ProgramButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ProgramButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ProgramButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_OrderSetButton(){
+public void click_OrderSetButton(Properties properties){
 OrderSetButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OrderSetButton_Actions(WebDriver driver){
+public void click_OrderSetButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(OrderSetButton).click(OrderSetButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OrderSetButton_JavascriptExecutor(WebDriver driver){
+public void click_OrderSetButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", OrderSetButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_OrderSetButton(String attributeName, String expectedValue){
@@ -1868,21 +1868,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_OrderSetButton(){
-if (getElement_OrderSetButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "OrderSetButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_OrderSetButton()==null) return null;
+public WebElement verifyPresent_OrderSetButton(WebDriver driver, Properties properties){
+if (getElement_OrderSetButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "OrderSetButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_OrderSetButton(driver, properties)==null) return null;
 }
 OrderSetButton.isDisplayed();
 return OrderSetButton;
 }
 
-public WebElement verifyEnabled_OrderSetButton() throws Exception {
+public WebElement verifyEnabled_OrderSetButton(Properties properties) throws Exception {
 try{
 OrderSetButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!OrderSetButton.isEnabled()) {
 throw new Exception("OrderSetButton is not Enabled");
 }
@@ -1892,29 +1892,29 @@ return null;
 }
 }
 
-public WebElement getElement_OrderSetButton(){
+public WebElement getElement_OrderSetButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "OrderSetButton");
+return waitForObject(driver, properties, INVPage.PAGE, "OrderSetButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_InventoryReplenishmentButton(){
+public void click_InventoryReplenishmentButton(Properties properties){
 InventoryReplenishmentButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_InventoryReplenishmentButton_Actions(WebDriver driver){
+public void click_InventoryReplenishmentButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(InventoryReplenishmentButton).click(InventoryReplenishmentButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_InventoryReplenishmentButton_JavascriptExecutor(WebDriver driver){
+public void click_InventoryReplenishmentButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", InventoryReplenishmentButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_InventoryReplenishmentButton(String attributeName, String expectedValue){
@@ -1925,21 +1925,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_InventoryReplenishmentButton(){
-if (getElement_InventoryReplenishmentButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "InventoryReplenishmentButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_InventoryReplenishmentButton()==null) return null;
+public WebElement verifyPresent_InventoryReplenishmentButton(WebDriver driver, Properties properties){
+if (getElement_InventoryReplenishmentButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "InventoryReplenishmentButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_InventoryReplenishmentButton(driver, properties)==null) return null;
 }
 InventoryReplenishmentButton.isDisplayed();
 return InventoryReplenishmentButton;
 }
 
-public WebElement verifyEnabled_InventoryReplenishmentButton() throws Exception {
+public WebElement verifyEnabled_InventoryReplenishmentButton(Properties properties) throws Exception {
 try{
 InventoryReplenishmentButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!InventoryReplenishmentButton.isEnabled()) {
 throw new Exception("InventoryReplenishmentButton is not Enabled");
 }
@@ -1949,29 +1949,29 @@ return null;
 }
 }
 
-public WebElement getElement_InventoryReplenishmentButton(){
+public WebElement getElement_InventoryReplenishmentButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "InventoryReplenishmentButton");
+return waitForObject(driver, properties, INVPage.PAGE, "InventoryReplenishmentButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ProductDeliveryRequestButton(){
+public void click_ProductDeliveryRequestButton(Properties properties){
 ProductDeliveryRequestButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductDeliveryRequestButton_Actions(WebDriver driver){
+public void click_ProductDeliveryRequestButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProductDeliveryRequestButton).click(ProductDeliveryRequestButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductDeliveryRequestButton_JavascriptExecutor(WebDriver driver){
+public void click_ProductDeliveryRequestButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProductDeliveryRequestButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProductDeliveryRequestButton(String attributeName, String expectedValue){
@@ -1982,21 +1982,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProductDeliveryRequestButton(){
-if (getElement_ProductDeliveryRequestButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ProductDeliveryRequestButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ProductDeliveryRequestButton()==null) return null;
+public WebElement verifyPresent_ProductDeliveryRequestButton(WebDriver driver, Properties properties){
+if (getElement_ProductDeliveryRequestButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ProductDeliveryRequestButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProductDeliveryRequestButton(driver, properties)==null) return null;
 }
 ProductDeliveryRequestButton.isDisplayed();
 return ProductDeliveryRequestButton;
 }
 
-public WebElement verifyEnabled_ProductDeliveryRequestButton() throws Exception {
+public WebElement verifyEnabled_ProductDeliveryRequestButton(Properties properties) throws Exception {
 try{
 ProductDeliveryRequestButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProductDeliveryRequestButton.isEnabled()) {
 throw new Exception("ProductDeliveryRequestButton is not Enabled");
 }
@@ -2006,29 +2006,29 @@ return null;
 }
 }
 
-public WebElement getElement_ProductDeliveryRequestButton(){
+public WebElement getElement_ProductDeliveryRequestButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ProductDeliveryRequestButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ProductDeliveryRequestButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ManagePDRsButton(){
+public void click_ManagePDRsButton(Properties properties){
 ManagePDRsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ManagePDRsButton_Actions(WebDriver driver){
+public void click_ManagePDRsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ManagePDRsButton).click(ManagePDRsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ManagePDRsButton_JavascriptExecutor(WebDriver driver){
+public void click_ManagePDRsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ManagePDRsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ManagePDRsButton(String attributeName, String expectedValue){
@@ -2039,21 +2039,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ManagePDRsButton(){
-if (getElement_ManagePDRsButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ManagePDRsButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ManagePDRsButton()==null) return null;
+public WebElement verifyPresent_ManagePDRsButton(WebDriver driver, Properties properties){
+if (getElement_ManagePDRsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ManagePDRsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ManagePDRsButton(driver, properties)==null) return null;
 }
 ManagePDRsButton.isDisplayed();
 return ManagePDRsButton;
 }
 
-public WebElement verifyEnabled_ManagePDRsButton() throws Exception {
+public WebElement verifyEnabled_ManagePDRsButton(Properties properties) throws Exception {
 try{
 ManagePDRsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ManagePDRsButton.isEnabled()) {
 throw new Exception("ManagePDRsButton is not Enabled");
 }
@@ -2063,29 +2063,29 @@ return null;
 }
 }
 
-public WebElement getElement_ManagePDRsButton(){
+public WebElement getElement_ManagePDRsButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ManagePDRsButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ManagePDRsButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ReceivePDRProductButton(){
+public void click_ReceivePDRProductButton(Properties properties){
 ReceivePDRProductButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReceivePDRProductButton_Actions(WebDriver driver){
+public void click_ReceivePDRProductButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReceivePDRProductButton).click(ReceivePDRProductButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReceivePDRProductButton_JavascriptExecutor(WebDriver driver){
+public void click_ReceivePDRProductButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ReceivePDRProductButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ReceivePDRProductButton(String attributeName, String expectedValue){
@@ -2096,21 +2096,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReceivePDRProductButton(){
-if (getElement_ReceivePDRProductButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ReceivePDRProductButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ReceivePDRProductButton()==null) return null;
+public WebElement verifyPresent_ReceivePDRProductButton(WebDriver driver, Properties properties){
+if (getElement_ReceivePDRProductButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ReceivePDRProductButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReceivePDRProductButton(driver, properties)==null) return null;
 }
 ReceivePDRProductButton.isDisplayed();
 return ReceivePDRProductButton;
 }
 
-public WebElement verifyEnabled_ReceivePDRProductButton() throws Exception {
+public WebElement verifyEnabled_ReceivePDRProductButton(Properties properties) throws Exception {
 try{
 ReceivePDRProductButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ReceivePDRProductButton.isEnabled()) {
 throw new Exception("ReceivePDRProductButton is not Enabled");
 }
@@ -2120,29 +2120,29 @@ return null;
 }
 }
 
-public WebElement getElement_ReceivePDRProductButton(){
+public WebElement getElement_ReceivePDRProductButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ReceivePDRProductButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ReceivePDRProductButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ProductRequisitionsButton(){
+public void click_ProductRequisitionsButton(Properties properties){
 ProductRequisitionsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductRequisitionsButton_Actions(WebDriver driver){
+public void click_ProductRequisitionsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProductRequisitionsButton).click(ProductRequisitionsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductRequisitionsButton_JavascriptExecutor(WebDriver driver){
+public void click_ProductRequisitionsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProductRequisitionsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProductRequisitionsButton(String attributeName, String expectedValue){
@@ -2153,21 +2153,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProductRequisitionsButton(){
-if (getElement_ProductRequisitionsButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ProductRequisitionsButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ProductRequisitionsButton()==null) return null;
+public WebElement verifyPresent_ProductRequisitionsButton(WebDriver driver, Properties properties){
+if (getElement_ProductRequisitionsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ProductRequisitionsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProductRequisitionsButton(driver, properties)==null) return null;
 }
 ProductRequisitionsButton.isDisplayed();
 return ProductRequisitionsButton;
 }
 
-public WebElement verifyEnabled_ProductRequisitionsButton() throws Exception {
+public WebElement verifyEnabled_ProductRequisitionsButton(Properties properties) throws Exception {
 try{
 ProductRequisitionsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProductRequisitionsButton.isEnabled()) {
 throw new Exception("ProductRequisitionsButton is not Enabled");
 }
@@ -2177,29 +2177,29 @@ return null;
 }
 }
 
-public WebElement getElement_ProductRequisitionsButton(){
+public WebElement getElement_ProductRequisitionsButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ProductRequisitionsButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ProductRequisitionsButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ManageRequisitionsButton(){
+public void click_ManageRequisitionsButton(Properties properties){
 ManageRequisitionsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ManageRequisitionsButton_Actions(WebDriver driver){
+public void click_ManageRequisitionsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ManageRequisitionsButton).click(ManageRequisitionsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ManageRequisitionsButton_JavascriptExecutor(WebDriver driver){
+public void click_ManageRequisitionsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ManageRequisitionsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ManageRequisitionsButton(String attributeName, String expectedValue){
@@ -2210,21 +2210,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ManageRequisitionsButton(){
-if (getElement_ManageRequisitionsButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ManageRequisitionsButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ManageRequisitionsButton()==null) return null;
+public WebElement verifyPresent_ManageRequisitionsButton(WebDriver driver, Properties properties){
+if (getElement_ManageRequisitionsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ManageRequisitionsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ManageRequisitionsButton(driver, properties)==null) return null;
 }
 ManageRequisitionsButton.isDisplayed();
 return ManageRequisitionsButton;
 }
 
-public WebElement verifyEnabled_ManageRequisitionsButton() throws Exception {
+public WebElement verifyEnabled_ManageRequisitionsButton(Properties properties) throws Exception {
 try{
 ManageRequisitionsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ManageRequisitionsButton.isEnabled()) {
 throw new Exception("ManageRequisitionsButton is not Enabled");
 }
@@ -2234,29 +2234,29 @@ return null;
 }
 }
 
-public WebElement getElement_ManageRequisitionsButton(){
+public WebElement getElement_ManageRequisitionsButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ManageRequisitionsButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ManageRequisitionsButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_AuthorizeApproveButton(){
+public void click_AuthorizeApproveButton(Properties properties){
 AuthorizeApproveButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AuthorizeApproveButton_Actions(WebDriver driver){
+public void click_AuthorizeApproveButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AuthorizeApproveButton).click(AuthorizeApproveButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AuthorizeApproveButton_JavascriptExecutor(WebDriver driver){
+public void click_AuthorizeApproveButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AuthorizeApproveButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AuthorizeApproveButton(String attributeName, String expectedValue){
@@ -2267,21 +2267,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AuthorizeApproveButton(){
-if (getElement_AuthorizeApproveButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AuthorizeApproveButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AuthorizeApproveButton()==null) return null;
+public WebElement verifyPresent_AuthorizeApproveButton(WebDriver driver, Properties properties){
+if (getElement_AuthorizeApproveButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "AuthorizeApproveButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AuthorizeApproveButton(driver, properties)==null) return null;
 }
 AuthorizeApproveButton.isDisplayed();
 return AuthorizeApproveButton;
 }
 
-public WebElement verifyEnabled_AuthorizeApproveButton() throws Exception {
+public WebElement verifyEnabled_AuthorizeApproveButton(Properties properties) throws Exception {
 try{
 AuthorizeApproveButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AuthorizeApproveButton.isEnabled()) {
 throw new Exception("AuthorizeApproveButton is not Enabled");
 }
@@ -2291,29 +2291,29 @@ return null;
 }
 }
 
-public WebElement getElement_AuthorizeApproveButton(){
+public WebElement getElement_AuthorizeApproveButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AuthorizeApproveButton");
+return waitForObject(driver, properties, INVPage.PAGE, "AuthorizeApproveButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_FullfillmentByProductButton(){
+public void click_FullfillmentByProductButton(Properties properties){
 FullfillmentByProductButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_FullfillmentByProductButton_Actions(WebDriver driver){
+public void click_FullfillmentByProductButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(FullfillmentByProductButton).click(FullfillmentByProductButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_FullfillmentByProductButton_JavascriptExecutor(WebDriver driver){
+public void click_FullfillmentByProductButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", FullfillmentByProductButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_FullfillmentByProductButton(String attributeName, String expectedValue){
@@ -2324,21 +2324,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_FullfillmentByProductButton(){
-if (getElement_FullfillmentByProductButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "FullfillmentByProductButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_FullfillmentByProductButton()==null) return null;
+public WebElement verifyPresent_FullfillmentByProductButton(WebDriver driver, Properties properties){
+if (getElement_FullfillmentByProductButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "FullfillmentByProductButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_FullfillmentByProductButton(driver, properties)==null) return null;
 }
 FullfillmentByProductButton.isDisplayed();
 return FullfillmentByProductButton;
 }
 
-public WebElement verifyEnabled_FullfillmentByProductButton() throws Exception {
+public WebElement verifyEnabled_FullfillmentByProductButton(Properties properties) throws Exception {
 try{
 FullfillmentByProductButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!FullfillmentByProductButton.isEnabled()) {
 throw new Exception("FullfillmentByProductButton is not Enabled");
 }
@@ -2348,29 +2348,29 @@ return null;
 }
 }
 
-public WebElement getElement_FullfillmentByProductButton(){
+public WebElement getElement_FullfillmentByProductButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "FullfillmentByProductButton");
+return waitForObject(driver, properties, INVPage.PAGE, "FullfillmentByProductButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_PickPackShipProductButton(){
+public void click_PickPackShipProductButton(Properties properties){
 PickPackShipProductButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PickPackShipProductButton_Actions(WebDriver driver){
+public void click_PickPackShipProductButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PickPackShipProductButton).click(PickPackShipProductButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PickPackShipProductButton_JavascriptExecutor(WebDriver driver){
+public void click_PickPackShipProductButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PickPackShipProductButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_PickPackShipProductButton(String attributeName, String expectedValue){
@@ -2381,21 +2381,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PickPackShipProductButton(){
-if (getElement_PickPackShipProductButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PickPackShipProductButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PickPackShipProductButton()==null) return null;
+public WebElement verifyPresent_PickPackShipProductButton(WebDriver driver, Properties properties){
+if (getElement_PickPackShipProductButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "PickPackShipProductButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PickPackShipProductButton(driver, properties)==null) return null;
 }
 PickPackShipProductButton.isDisplayed();
 return PickPackShipProductButton;
 }
 
-public WebElement verifyEnabled_PickPackShipProductButton() throws Exception {
+public WebElement verifyEnabled_PickPackShipProductButton(Properties properties) throws Exception {
 try{
 PickPackShipProductButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PickPackShipProductButton.isEnabled()) {
 throw new Exception("PickPackShipProductButton is not Enabled");
 }
@@ -2405,29 +2405,29 @@ return null;
 }
 }
 
-public WebElement getElement_PickPackShipProductButton(){
+public WebElement getElement_PickPackShipProductButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PickPackShipProductButton");
+return waitForObject(driver, properties, INVPage.PAGE, "PickPackShipProductButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ReceiveReqProductButton(){
+public void click_ReceiveReqProductButton(Properties properties){
 ReceiveReqProductButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReceiveReqProductButton_Actions(WebDriver driver){
+public void click_ReceiveReqProductButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReceiveReqProductButton).click(ReceiveReqProductButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReceiveReqProductButton_JavascriptExecutor(WebDriver driver){
+public void click_ReceiveReqProductButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ReceiveReqProductButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ReceiveReqProductButton(String attributeName, String expectedValue){
@@ -2438,21 +2438,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReceiveReqProductButton(){
-if (getElement_ReceiveReqProductButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ReceiveReqProductButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ReceiveReqProductButton()==null) return null;
+public WebElement verifyPresent_ReceiveReqProductButton(WebDriver driver, Properties properties){
+if (getElement_ReceiveReqProductButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ReceiveReqProductButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReceiveReqProductButton(driver, properties)==null) return null;
 }
 ReceiveReqProductButton.isDisplayed();
 return ReceiveReqProductButton;
 }
 
-public WebElement verifyEnabled_ReceiveReqProductButton() throws Exception {
+public WebElement verifyEnabled_ReceiveReqProductButton(Properties properties) throws Exception {
 try{
 ReceiveReqProductButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ReceiveReqProductButton.isEnabled()) {
 throw new Exception("ReceiveReqProductButton is not Enabled");
 }
@@ -2462,29 +2462,29 @@ return null;
 }
 }
 
-public WebElement getElement_ReceiveReqProductButton(){
+public WebElement getElement_ReceiveReqProductButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ReceiveReqProductButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ReceiveReqProductButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ProductReturnsToHPButton(){
+public void click_ProductReturnsToHPButton(Properties properties){
 ProductReturnsToHPButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductReturnsToHPButton_Actions(WebDriver driver){
+public void click_ProductReturnsToHPButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProductReturnsToHPButton).click(ProductReturnsToHPButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductReturnsToHPButton_JavascriptExecutor(WebDriver driver){
+public void click_ProductReturnsToHPButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProductReturnsToHPButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProductReturnsToHPButton(String attributeName, String expectedValue){
@@ -2495,21 +2495,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProductReturnsToHPButton(){
-if (getElement_ProductReturnsToHPButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ProductReturnsToHPButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ProductReturnsToHPButton()==null) return null;
+public WebElement verifyPresent_ProductReturnsToHPButton(WebDriver driver, Properties properties){
+if (getElement_ProductReturnsToHPButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ProductReturnsToHPButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProductReturnsToHPButton(driver, properties)==null) return null;
 }
 ProductReturnsToHPButton.isDisplayed();
 return ProductReturnsToHPButton;
 }
 
-public WebElement verifyEnabled_ProductReturnsToHPButton() throws Exception {
+public WebElement verifyEnabled_ProductReturnsToHPButton(Properties properties) throws Exception {
 try{
 ProductReturnsToHPButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProductReturnsToHPButton.isEnabled()) {
 throw new Exception("ProductReturnsToHPButton is not Enabled");
 }
@@ -2519,29 +2519,29 @@ return null;
 }
 }
 
-public WebElement getElement_ProductReturnsToHPButton(){
+public WebElement getElement_ProductReturnsToHPButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ProductReturnsToHPButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ProductReturnsToHPButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ReturnsToHPManageReturnButton(){
+public void click_ReturnsToHPManageReturnButton(Properties properties){
 ReturnsToHPManageReturnButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReturnsToHPManageReturnButton_Actions(WebDriver driver){
+public void click_ReturnsToHPManageReturnButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReturnsToHPManageReturnButton).click(ReturnsToHPManageReturnButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReturnsToHPManageReturnButton_JavascriptExecutor(WebDriver driver){
+public void click_ReturnsToHPManageReturnButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ReturnsToHPManageReturnButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ReturnsToHPManageReturnButton(String attributeName, String expectedValue){
@@ -2552,21 +2552,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReturnsToHPManageReturnButton(){
-if (getElement_ReturnsToHPManageReturnButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ReturnsToHPManageReturnButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ReturnsToHPManageReturnButton()==null) return null;
+public WebElement verifyPresent_ReturnsToHPManageReturnButton(WebDriver driver, Properties properties){
+if (getElement_ReturnsToHPManageReturnButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ReturnsToHPManageReturnButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReturnsToHPManageReturnButton(driver, properties)==null) return null;
 }
 ReturnsToHPManageReturnButton.isDisplayed();
 return ReturnsToHPManageReturnButton;
 }
 
-public WebElement verifyEnabled_ReturnsToHPManageReturnButton() throws Exception {
+public WebElement verifyEnabled_ReturnsToHPManageReturnButton(Properties properties) throws Exception {
 try{
 ReturnsToHPManageReturnButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ReturnsToHPManageReturnButton.isEnabled()) {
 throw new Exception("ReturnsToHPManageReturnButton is not Enabled");
 }
@@ -2576,29 +2576,29 @@ return null;
 }
 }
 
-public WebElement getElement_ReturnsToHPManageReturnButton(){
+public WebElement getElement_ReturnsToHPManageReturnButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ReturnsToHPManageReturnButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ReturnsToHPManageReturnButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ReturnsToHPApproveButton(){
+public void click_ReturnsToHPApproveButton(Properties properties){
 ReturnsToHPApproveButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReturnsToHPApproveButton_Actions(WebDriver driver){
+public void click_ReturnsToHPApproveButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReturnsToHPApproveButton).click(ReturnsToHPApproveButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReturnsToHPApproveButton_JavascriptExecutor(WebDriver driver){
+public void click_ReturnsToHPApproveButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ReturnsToHPApproveButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ReturnsToHPApproveButton(String attributeName, String expectedValue){
@@ -2609,21 +2609,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReturnsToHPApproveButton(){
-if (getElement_ReturnsToHPApproveButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ReturnsToHPApproveButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ReturnsToHPApproveButton()==null) return null;
+public WebElement verifyPresent_ReturnsToHPApproveButton(WebDriver driver, Properties properties){
+if (getElement_ReturnsToHPApproveButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ReturnsToHPApproveButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReturnsToHPApproveButton(driver, properties)==null) return null;
 }
 ReturnsToHPApproveButton.isDisplayed();
 return ReturnsToHPApproveButton;
 }
 
-public WebElement verifyEnabled_ReturnsToHPApproveButton() throws Exception {
+public WebElement verifyEnabled_ReturnsToHPApproveButton(Properties properties) throws Exception {
 try{
 ReturnsToHPApproveButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ReturnsToHPApproveButton.isEnabled()) {
 throw new Exception("ReturnsToHPApproveButton is not Enabled");
 }
@@ -2633,29 +2633,29 @@ return null;
 }
 }
 
-public WebElement getElement_ReturnsToHPApproveButton(){
+public WebElement getElement_ReturnsToHPApproveButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ReturnsToHPApproveButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ReturnsToHPApproveButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ReturnsToHPPickPackShipButton(){
+public void click_ReturnsToHPPickPackShipButton(Properties properties){
 ReturnsToHPPickPackShipButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReturnsToHPPickPackShipButton_Actions(WebDriver driver){
+public void click_ReturnsToHPPickPackShipButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReturnsToHPPickPackShipButton).click(ReturnsToHPPickPackShipButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReturnsToHPPickPackShipButton_JavascriptExecutor(WebDriver driver){
+public void click_ReturnsToHPPickPackShipButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ReturnsToHPPickPackShipButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ReturnsToHPPickPackShipButton(String attributeName, String expectedValue){
@@ -2666,21 +2666,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReturnsToHPPickPackShipButton(){
-if (getElement_ReturnsToHPPickPackShipButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ReturnsToHPPickPackShipButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ReturnsToHPPickPackShipButton()==null) return null;
+public WebElement verifyPresent_ReturnsToHPPickPackShipButton(WebDriver driver, Properties properties){
+if (getElement_ReturnsToHPPickPackShipButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ReturnsToHPPickPackShipButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReturnsToHPPickPackShipButton(driver, properties)==null) return null;
 }
 ReturnsToHPPickPackShipButton.isDisplayed();
 return ReturnsToHPPickPackShipButton;
 }
 
-public WebElement verifyEnabled_ReturnsToHPPickPackShipButton() throws Exception {
+public WebElement verifyEnabled_ReturnsToHPPickPackShipButton(Properties properties) throws Exception {
 try{
 ReturnsToHPPickPackShipButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ReturnsToHPPickPackShipButton.isEnabled()) {
 throw new Exception("ReturnsToHPPickPackShipButton is not Enabled");
 }
@@ -2690,29 +2690,29 @@ return null;
 }
 }
 
-public WebElement getElement_ReturnsToHPPickPackShipButton(){
+public WebElement getElement_ReturnsToHPPickPackShipButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ReturnsToHPPickPackShipButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ReturnsToHPPickPackShipButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ReturnsToHPReceiveProductButton(){
+public void click_ReturnsToHPReceiveProductButton(Properties properties){
 ReturnsToHPReceiveProductButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReturnsToHPReceiveProductButton_Actions(WebDriver driver){
+public void click_ReturnsToHPReceiveProductButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReturnsToHPReceiveProductButton).click(ReturnsToHPReceiveProductButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReturnsToHPReceiveProductButton_JavascriptExecutor(WebDriver driver){
+public void click_ReturnsToHPReceiveProductButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ReturnsToHPReceiveProductButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ReturnsToHPReceiveProductButton(String attributeName, String expectedValue){
@@ -2723,21 +2723,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReturnsToHPReceiveProductButton(){
-if (getElement_ReturnsToHPReceiveProductButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ReturnsToHPReceiveProductButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ReturnsToHPReceiveProductButton()==null) return null;
+public WebElement verifyPresent_ReturnsToHPReceiveProductButton(WebDriver driver, Properties properties){
+if (getElement_ReturnsToHPReceiveProductButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ReturnsToHPReceiveProductButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReturnsToHPReceiveProductButton(driver, properties)==null) return null;
 }
 ReturnsToHPReceiveProductButton.isDisplayed();
 return ReturnsToHPReceiveProductButton;
 }
 
-public WebElement verifyEnabled_ReturnsToHPReceiveProductButton() throws Exception {
+public WebElement verifyEnabled_ReturnsToHPReceiveProductButton(Properties properties) throws Exception {
 try{
 ReturnsToHPReceiveProductButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ReturnsToHPReceiveProductButton.isEnabled()) {
 throw new Exception("ReturnsToHPReceiveProductButton is not Enabled");
 }
@@ -2747,29 +2747,29 @@ return null;
 }
 }
 
-public WebElement getElement_ReturnsToHPReceiveProductButton(){
+public WebElement getElement_ReturnsToHPReceiveProductButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ReturnsToHPReceiveProductButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ReturnsToHPReceiveProductButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ProductReturnsToSupplierButton(){
+public void click_ProductReturnsToSupplierButton(Properties properties){
 ProductReturnsToSupplierButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductReturnsToSupplierButton_Actions(WebDriver driver){
+public void click_ProductReturnsToSupplierButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProductReturnsToSupplierButton).click(ProductReturnsToSupplierButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductReturnsToSupplierButton_JavascriptExecutor(WebDriver driver){
+public void click_ProductReturnsToSupplierButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProductReturnsToSupplierButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProductReturnsToSupplierButton(String attributeName, String expectedValue){
@@ -2780,21 +2780,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProductReturnsToSupplierButton(){
-if (getElement_ProductReturnsToSupplierButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ProductReturnsToSupplierButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ProductReturnsToSupplierButton()==null) return null;
+public WebElement verifyPresent_ProductReturnsToSupplierButton(WebDriver driver, Properties properties){
+if (getElement_ProductReturnsToSupplierButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ProductReturnsToSupplierButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProductReturnsToSupplierButton(driver, properties)==null) return null;
 }
 ProductReturnsToSupplierButton.isDisplayed();
 return ProductReturnsToSupplierButton;
 }
 
-public WebElement verifyEnabled_ProductReturnsToSupplierButton() throws Exception {
+public WebElement verifyEnabled_ProductReturnsToSupplierButton(Properties properties) throws Exception {
 try{
 ProductReturnsToSupplierButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProductReturnsToSupplierButton.isEnabled()) {
 throw new Exception("ProductReturnsToSupplierButton is not Enabled");
 }
@@ -2804,29 +2804,29 @@ return null;
 }
 }
 
-public WebElement getElement_ProductReturnsToSupplierButton(){
+public WebElement getElement_ProductReturnsToSupplierButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ProductReturnsToSupplierButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ProductReturnsToSupplierButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ProductReturnsToSupplierManageReturnButton(){
+public void click_ProductReturnsToSupplierManageReturnButton(Properties properties){
 ProductReturnsToSupplierManageReturnButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductReturnsToSupplierManageReturnButton_Actions(WebDriver driver){
+public void click_ProductReturnsToSupplierManageReturnButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProductReturnsToSupplierManageReturnButton).click(ProductReturnsToSupplierManageReturnButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductReturnsToSupplierManageReturnButton_JavascriptExecutor(WebDriver driver){
+public void click_ProductReturnsToSupplierManageReturnButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProductReturnsToSupplierManageReturnButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProductReturnsToSupplierManageReturnButton(String attributeName, String expectedValue){
@@ -2837,21 +2837,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProductReturnsToSupplierManageReturnButton(){
-if (getElement_ProductReturnsToSupplierManageReturnButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ProductReturnsToSupplierManageReturnButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ProductReturnsToSupplierManageReturnButton()==null) return null;
+public WebElement verifyPresent_ProductReturnsToSupplierManageReturnButton(WebDriver driver, Properties properties){
+if (getElement_ProductReturnsToSupplierManageReturnButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ProductReturnsToSupplierManageReturnButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProductReturnsToSupplierManageReturnButton(driver, properties)==null) return null;
 }
 ProductReturnsToSupplierManageReturnButton.isDisplayed();
 return ProductReturnsToSupplierManageReturnButton;
 }
 
-public WebElement verifyEnabled_ProductReturnsToSupplierManageReturnButton() throws Exception {
+public WebElement verifyEnabled_ProductReturnsToSupplierManageReturnButton(Properties properties) throws Exception {
 try{
 ProductReturnsToSupplierManageReturnButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProductReturnsToSupplierManageReturnButton.isEnabled()) {
 throw new Exception("ProductReturnsToSupplierManageReturnButton is not Enabled");
 }
@@ -2861,29 +2861,29 @@ return null;
 }
 }
 
-public WebElement getElement_ProductReturnsToSupplierManageReturnButton(){
+public WebElement getElement_ProductReturnsToSupplierManageReturnButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ProductReturnsToSupplierManageReturnButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ProductReturnsToSupplierManageReturnButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ProductReturnsToSupplierPickPackShipButton(){
+public void click_ProductReturnsToSupplierPickPackShipButton(Properties properties){
 ProductReturnsToSupplierPickPackShipButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductReturnsToSupplierPickPackShipButton_Actions(WebDriver driver){
+public void click_ProductReturnsToSupplierPickPackShipButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProductReturnsToSupplierPickPackShipButton).click(ProductReturnsToSupplierPickPackShipButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductReturnsToSupplierPickPackShipButton_JavascriptExecutor(WebDriver driver){
+public void click_ProductReturnsToSupplierPickPackShipButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProductReturnsToSupplierPickPackShipButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProductReturnsToSupplierPickPackShipButton(String attributeName, String expectedValue){
@@ -2894,21 +2894,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProductReturnsToSupplierPickPackShipButton(){
-if (getElement_ProductReturnsToSupplierPickPackShipButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ProductReturnsToSupplierPickPackShipButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ProductReturnsToSupplierPickPackShipButton()==null) return null;
+public WebElement verifyPresent_ProductReturnsToSupplierPickPackShipButton(WebDriver driver, Properties properties){
+if (getElement_ProductReturnsToSupplierPickPackShipButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ProductReturnsToSupplierPickPackShipButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProductReturnsToSupplierPickPackShipButton(driver, properties)==null) return null;
 }
 ProductReturnsToSupplierPickPackShipButton.isDisplayed();
 return ProductReturnsToSupplierPickPackShipButton;
 }
 
-public WebElement verifyEnabled_ProductReturnsToSupplierPickPackShipButton() throws Exception {
+public WebElement verifyEnabled_ProductReturnsToSupplierPickPackShipButton(Properties properties) throws Exception {
 try{
 ProductReturnsToSupplierPickPackShipButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProductReturnsToSupplierPickPackShipButton.isEnabled()) {
 throw new Exception("ProductReturnsToSupplierPickPackShipButton is not Enabled");
 }
@@ -2918,29 +2918,29 @@ return null;
 }
 }
 
-public WebElement getElement_ProductReturnsToSupplierPickPackShipButton(){
+public WebElement getElement_ProductReturnsToSupplierPickPackShipButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ProductReturnsToSupplierPickPackShipButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ProductReturnsToSupplierPickPackShipButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ProductReturnsFromExternalButton(){
+public void click_ProductReturnsFromExternalButton(Properties properties){
 ProductReturnsFromExternalButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductReturnsFromExternalButton_Actions(WebDriver driver){
+public void click_ProductReturnsFromExternalButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProductReturnsFromExternalButton).click(ProductReturnsFromExternalButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductReturnsFromExternalButton_JavascriptExecutor(WebDriver driver){
+public void click_ProductReturnsFromExternalButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProductReturnsFromExternalButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProductReturnsFromExternalButton(String attributeName, String expectedValue){
@@ -2951,21 +2951,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProductReturnsFromExternalButton(){
-if (getElement_ProductReturnsFromExternalButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ProductReturnsFromExternalButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ProductReturnsFromExternalButton()==null) return null;
+public WebElement verifyPresent_ProductReturnsFromExternalButton(WebDriver driver, Properties properties){
+if (getElement_ProductReturnsFromExternalButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ProductReturnsFromExternalButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProductReturnsFromExternalButton(driver, properties)==null) return null;
 }
 ProductReturnsFromExternalButton.isDisplayed();
 return ProductReturnsFromExternalButton;
 }
 
-public WebElement verifyEnabled_ProductReturnsFromExternalButton() throws Exception {
+public WebElement verifyEnabled_ProductReturnsFromExternalButton(Properties properties) throws Exception {
 try{
 ProductReturnsFromExternalButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProductReturnsFromExternalButton.isEnabled()) {
 throw new Exception("ProductReturnsFromExternalButton is not Enabled");
 }
@@ -2975,29 +2975,29 @@ return null;
 }
 }
 
-public WebElement getElement_ProductReturnsFromExternalButton(){
+public WebElement getElement_ProductReturnsFromExternalButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ProductReturnsFromExternalButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ProductReturnsFromExternalButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ProductReturnsFromExternalManageReturnButton(){
+public void click_ProductReturnsFromExternalManageReturnButton(Properties properties){
 ProductReturnsFromExternalManageReturnButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductReturnsFromExternalManageReturnButton_Actions(WebDriver driver){
+public void click_ProductReturnsFromExternalManageReturnButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProductReturnsFromExternalManageReturnButton).click(ProductReturnsFromExternalManageReturnButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductReturnsFromExternalManageReturnButton_JavascriptExecutor(WebDriver driver){
+public void click_ProductReturnsFromExternalManageReturnButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProductReturnsFromExternalManageReturnButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProductReturnsFromExternalManageReturnButton(String attributeName, String expectedValue){
@@ -3008,21 +3008,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProductReturnsFromExternalManageReturnButton(){
-if (getElement_ProductReturnsFromExternalManageReturnButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ProductReturnsFromExternalManageReturnButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ProductReturnsFromExternalManageReturnButton()==null) return null;
+public WebElement verifyPresent_ProductReturnsFromExternalManageReturnButton(WebDriver driver, Properties properties){
+if (getElement_ProductReturnsFromExternalManageReturnButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ProductReturnsFromExternalManageReturnButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProductReturnsFromExternalManageReturnButton(driver, properties)==null) return null;
 }
 ProductReturnsFromExternalManageReturnButton.isDisplayed();
 return ProductReturnsFromExternalManageReturnButton;
 }
 
-public WebElement verifyEnabled_ProductReturnsFromExternalManageReturnButton() throws Exception {
+public WebElement verifyEnabled_ProductReturnsFromExternalManageReturnButton(Properties properties) throws Exception {
 try{
 ProductReturnsFromExternalManageReturnButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProductReturnsFromExternalManageReturnButton.isEnabled()) {
 throw new Exception("ProductReturnsFromExternalManageReturnButton is not Enabled");
 }
@@ -3032,29 +3032,29 @@ return null;
 }
 }
 
-public WebElement getElement_ProductReturnsFromExternalManageReturnButton(){
+public WebElement getElement_ProductReturnsFromExternalManageReturnButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ProductReturnsFromExternalManageReturnButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ProductReturnsFromExternalManageReturnButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ProductReturnsFromExternalReceiveProductButton(){
+public void click_ProductReturnsFromExternalReceiveProductButton(Properties properties){
 ProductReturnsFromExternalReceiveProductButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductReturnsFromExternalReceiveProductButton_Actions(WebDriver driver){
+public void click_ProductReturnsFromExternalReceiveProductButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProductReturnsFromExternalReceiveProductButton).click(ProductReturnsFromExternalReceiveProductButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProductReturnsFromExternalReceiveProductButton_JavascriptExecutor(WebDriver driver){
+public void click_ProductReturnsFromExternalReceiveProductButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ProductReturnsFromExternalReceiveProductButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ProductReturnsFromExternalReceiveProductButton(String attributeName, String expectedValue){
@@ -3065,21 +3065,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProductReturnsFromExternalReceiveProductButton(){
-if (getElement_ProductReturnsFromExternalReceiveProductButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ProductReturnsFromExternalReceiveProductButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ProductReturnsFromExternalReceiveProductButton()==null) return null;
+public WebElement verifyPresent_ProductReturnsFromExternalReceiveProductButton(WebDriver driver, Properties properties){
+if (getElement_ProductReturnsFromExternalReceiveProductButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ProductReturnsFromExternalReceiveProductButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProductReturnsFromExternalReceiveProductButton(driver, properties)==null) return null;
 }
 ProductReturnsFromExternalReceiveProductButton.isDisplayed();
 return ProductReturnsFromExternalReceiveProductButton;
 }
 
-public WebElement verifyEnabled_ProductReturnsFromExternalReceiveProductButton() throws Exception {
+public WebElement verifyEnabled_ProductReturnsFromExternalReceiveProductButton(Properties properties) throws Exception {
 try{
 ProductReturnsFromExternalReceiveProductButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProductReturnsFromExternalReceiveProductButton.isEnabled()) {
 throw new Exception("ProductReturnsFromExternalReceiveProductButton is not Enabled");
 }
@@ -3089,29 +3089,29 @@ return null;
 }
 }
 
-public WebElement getElement_ProductReturnsFromExternalReceiveProductButton(){
+public WebElement getElement_ProductReturnsFromExternalReceiveProductButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ProductReturnsFromExternalReceiveProductButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ProductReturnsFromExternalReceiveProductButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ForecastProductDemandButton(){
+public void click_ForecastProductDemandButton(Properties properties){
 ForecastProductDemandButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ForecastProductDemandButton_Actions(WebDriver driver){
+public void click_ForecastProductDemandButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ForecastProductDemandButton).click(ForecastProductDemandButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ForecastProductDemandButton_JavascriptExecutor(WebDriver driver){
+public void click_ForecastProductDemandButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ForecastProductDemandButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ForecastProductDemandButton(String attributeName, String expectedValue){
@@ -3122,21 +3122,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ForecastProductDemandButton(){
-if (getElement_ForecastProductDemandButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ForecastProductDemandButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ForecastProductDemandButton()==null) return null;
+public WebElement verifyPresent_ForecastProductDemandButton(WebDriver driver, Properties properties){
+if (getElement_ForecastProductDemandButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ForecastProductDemandButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ForecastProductDemandButton(driver, properties)==null) return null;
 }
 ForecastProductDemandButton.isDisplayed();
 return ForecastProductDemandButton;
 }
 
-public WebElement verifyEnabled_ForecastProductDemandButton() throws Exception {
+public WebElement verifyEnabled_ForecastProductDemandButton(Properties properties) throws Exception {
 try{
 ForecastProductDemandButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ForecastProductDemandButton.isEnabled()) {
 throw new Exception("ForecastProductDemandButton is not Enabled");
 }
@@ -3146,29 +3146,29 @@ return null;
 }
 }
 
-public WebElement getElement_ForecastProductDemandButton(){
+public WebElement getElement_ForecastProductDemandButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ForecastProductDemandButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ForecastProductDemandButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_PlanReplenishmentButton(){
+public void click_PlanReplenishmentButton(Properties properties){
 PlanReplenishmentButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PlanReplenishmentButton_Actions(WebDriver driver){
+public void click_PlanReplenishmentButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PlanReplenishmentButton).click(PlanReplenishmentButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PlanReplenishmentButton_JavascriptExecutor(WebDriver driver){
+public void click_PlanReplenishmentButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PlanReplenishmentButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_PlanReplenishmentButton(String attributeName, String expectedValue){
@@ -3179,21 +3179,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PlanReplenishmentButton(){
-if (getElement_PlanReplenishmentButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "PlanReplenishmentButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_PlanReplenishmentButton()==null) return null;
+public WebElement verifyPresent_PlanReplenishmentButton(WebDriver driver, Properties properties){
+if (getElement_PlanReplenishmentButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "PlanReplenishmentButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PlanReplenishmentButton(driver, properties)==null) return null;
 }
 PlanReplenishmentButton.isDisplayed();
 return PlanReplenishmentButton;
 }
 
-public WebElement verifyEnabled_PlanReplenishmentButton() throws Exception {
+public WebElement verifyEnabled_PlanReplenishmentButton(Properties properties) throws Exception {
 try{
 PlanReplenishmentButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PlanReplenishmentButton.isEnabled()) {
 throw new Exception("PlanReplenishmentButton is not Enabled");
 }
@@ -3203,29 +3203,29 @@ return null;
 }
 }
 
-public WebElement getElement_PlanReplenishmentButton(){
+public WebElement getElement_PlanReplenishmentButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "PlanReplenishmentButton");
+return waitForObject(driver, properties, INVPage.PAGE, "PlanReplenishmentButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ReportingAndAnalysisButton(){
+public void click_ReportingAndAnalysisButton(Properties properties){
 ReportingAndAnalysisButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReportingAndAnalysisButton_Actions(WebDriver driver){
+public void click_ReportingAndAnalysisButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReportingAndAnalysisButton).click(ReportingAndAnalysisButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReportingAndAnalysisButton_JavascriptExecutor(WebDriver driver){
+public void click_ReportingAndAnalysisButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ReportingAndAnalysisButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ReportingAndAnalysisButton(String attributeName, String expectedValue){
@@ -3236,21 +3236,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReportingAndAnalysisButton(){
-if (getElement_ReportingAndAnalysisButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ReportingAndAnalysisButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ReportingAndAnalysisButton()==null) return null;
+public WebElement verifyPresent_ReportingAndAnalysisButton(WebDriver driver, Properties properties){
+if (getElement_ReportingAndAnalysisButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ReportingAndAnalysisButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReportingAndAnalysisButton(driver, properties)==null) return null;
 }
 ReportingAndAnalysisButton.isDisplayed();
 return ReportingAndAnalysisButton;
 }
 
-public WebElement verifyEnabled_ReportingAndAnalysisButton() throws Exception {
+public WebElement verifyEnabled_ReportingAndAnalysisButton(Properties properties) throws Exception {
 try{
 ReportingAndAnalysisButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ReportingAndAnalysisButton.isEnabled()) {
 throw new Exception("ReportingAndAnalysisButton is not Enabled");
 }
@@ -3260,29 +3260,29 @@ return null;
 }
 }
 
-public WebElement getElement_ReportingAndAnalysisButton(){
+public WebElement getElement_ReportingAndAnalysisButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ReportingAndAnalysisButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ReportingAndAnalysisButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ReportsButton(){
+public void click_ReportsButton(Properties properties){
 ReportsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReportsButton_Actions(WebDriver driver){
+public void click_ReportsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReportsButton).click(ReportsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReportsButton_JavascriptExecutor(WebDriver driver){
+public void click_ReportsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ReportsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ReportsButton(String attributeName, String expectedValue){
@@ -3293,21 +3293,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReportsButton(){
-if (getElement_ReportsButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ReportsButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ReportsButton()==null) return null;
+public WebElement verifyPresent_ReportsButton(WebDriver driver, Properties properties){
+if (getElement_ReportsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ReportsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReportsButton(driver, properties)==null) return null;
 }
 ReportsButton.isDisplayed();
 return ReportsButton;
 }
 
-public WebElement verifyEnabled_ReportsButton() throws Exception {
+public WebElement verifyEnabled_ReportsButton(Properties properties) throws Exception {
 try{
 ReportsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ReportsButton.isEnabled()) {
 throw new Exception("ReportsButton is not Enabled");
 }
@@ -3317,29 +3317,29 @@ return null;
 }
 }
 
-public WebElement getElement_ReportsButton(){
+public WebElement getElement_ReportsButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ReportsButton");
+return waitForObject(driver, properties, INVPage.PAGE, "ReportsButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ReportingAndAnalysis31Button(){
+public void click_ReportingAndAnalysis31Button(Properties properties){
 ReportingAndAnalysis31Button.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReportingAndAnalysis31Button_Actions(WebDriver driver){
+public void click_ReportingAndAnalysis31Button_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReportingAndAnalysis31Button).click(ReportingAndAnalysis31Button).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReportingAndAnalysis31Button_JavascriptExecutor(WebDriver driver){
+public void click_ReportingAndAnalysis31Button_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ReportingAndAnalysis31Button);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ReportingAndAnalysis31Button(String attributeName, String expectedValue){
@@ -3350,21 +3350,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReportingAndAnalysis31Button(){
-if (getElement_ReportingAndAnalysis31Button() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ReportingAndAnalysis31Button");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ReportingAndAnalysis31Button()==null) return null;
+public WebElement verifyPresent_ReportingAndAnalysis31Button(WebDriver driver, Properties properties){
+if (getElement_ReportingAndAnalysis31Button(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ReportingAndAnalysis31Button");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReportingAndAnalysis31Button(driver, properties)==null) return null;
 }
 ReportingAndAnalysis31Button.isDisplayed();
 return ReportingAndAnalysis31Button;
 }
 
-public WebElement verifyEnabled_ReportingAndAnalysis31Button() throws Exception {
+public WebElement verifyEnabled_ReportingAndAnalysis31Button(Properties properties) throws Exception {
 try{
 ReportingAndAnalysis31Button.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ReportingAndAnalysis31Button.isEnabled()) {
 throw new Exception("ReportingAndAnalysis31Button is not Enabled");
 }
@@ -3374,29 +3374,29 @@ return null;
 }
 }
 
-public WebElement getElement_ReportingAndAnalysis31Button(){
+public WebElement getElement_ReportingAndAnalysis31Button(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ReportingAndAnalysis31Button");
+return waitForObject(driver, properties, INVPage.PAGE, "ReportingAndAnalysis31Button");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_Reports31Button(){
+public void click_Reports31Button(Properties properties){
 Reports31Button.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_Reports31Button_Actions(WebDriver driver){
+public void click_Reports31Button_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(Reports31Button).click(Reports31Button).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_Reports31Button_JavascriptExecutor(WebDriver driver){
+public void click_Reports31Button_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", Reports31Button);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_Reports31Button(String attributeName, String expectedValue){
@@ -3407,21 +3407,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_Reports31Button(){
-if (getElement_Reports31Button() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "Reports31Button");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_Reports31Button()==null) return null;
+public WebElement verifyPresent_Reports31Button(WebDriver driver, Properties properties){
+if (getElement_Reports31Button(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "Reports31Button");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_Reports31Button(driver, properties)==null) return null;
 }
 Reports31Button.isDisplayed();
 return Reports31Button;
 }
 
-public WebElement verifyEnabled_Reports31Button() throws Exception {
+public WebElement verifyEnabled_Reports31Button(Properties properties) throws Exception {
 try{
 Reports31Button.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!Reports31Button.isEnabled()) {
 throw new Exception("Reports31Button is not Enabled");
 }
@@ -3431,354 +3431,354 @@ return null;
 }
 }
 
-public WebElement getElement_Reports31Button(){
+public WebElement getElement_Reports31Button(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "Reports31Button");
+return waitForObject(driver, properties, INVPage.PAGE, "Reports31Button");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
-public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
 action = "INVPage [MassRequisitionsButton]";
-if (verifyPresent_MassRequisitionsButton() == null) {
+if (verifyPresent_MassRequisitionsButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [NotificationsButton]";
-if (verifyPresent_NotificationsButton() == null) {
+if (verifyPresent_NotificationsButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [NotificationsExpButton]";
-if (verifyPresent_NotificationsExpButton() == null) {
+if (verifyPresent_NotificationsExpButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [JurisdictionNotificationsButton]";
-if (verifyPresent_JurisdictionNotificationsButton() == null) {
+if (verifyPresent_JurisdictionNotificationsButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [SearchJNsButton]";
-if (verifyPresent_SearchJNsButton() == null) {
+if (verifyPresent_SearchJNsButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ViewDraftJNsButton]";
-if (verifyPresent_ViewDraftJNsButton() == null) {
+if (verifyPresent_ViewDraftJNsButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [CreateNewJNButton]";
-if (verifyPresent_CreateNewJNButton() == null) {
+if (verifyPresent_CreateNewJNButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ViewPostedJNButton]";
-if (verifyPresent_ViewPostedJNButton() == null) {
+if (verifyPresent_ViewPostedJNButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [WorkgroupsButton]";
-if (verifyPresent_WorkgroupsButton() == null) {
+if (verifyPresent_WorkgroupsButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [InventoryMaintenanceButton]";
-if (verifyPresent_InventoryMaintenanceButton() == null) {
+if (verifyPresent_InventoryMaintenanceButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ViewInventoryButton]";
-if (verifyPresent_ViewInventoryButton() == null) {
+if (verifyPresent_ViewInventoryButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [MoveInventoryButton]";
-if (verifyPresent_MoveInventoryButton() == null) {
+if (verifyPresent_MoveInventoryButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [AdjustInventoryButton]";
-if (verifyPresent_AdjustInventoryButton() == null) {
+if (verifyPresent_AdjustInventoryButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [PhysicalInventoryButton]";
-if (verifyPresent_PhysicalInventoryButton() == null) {
+if (verifyPresent_PhysicalInventoryButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ManageCountButton]";
-if (verifyPresent_ManageCountButton() == null) {
+if (verifyPresent_ManageCountButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [EnterRecountDataButton]";
-if (verifyPresent_EnterRecountDataButton() == null) {
+if (verifyPresent_EnterRecountDataButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ProcessVarianceReportButton]";
-if (verifyPresent_ProcessVarianceReportButton() == null) {
+if (verifyPresent_ProcessVarianceReportButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ManageAdverseStorageConditionsButton]";
-if (verifyPresent_ManageAdverseStorageConditionsButton() == null) {
+if (verifyPresent_ManageAdverseStorageConditionsButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ViewRecallButton]";
-if (verifyPresent_ViewRecallButton() == null) {
+if (verifyPresent_ViewRecallButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ProductRecallButton]";
-if (verifyPresent_ProductRecallButton() == null) {
+if (verifyPresent_ProductRecallButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [InventorySetupButton]";
-if (verifyPresent_InventorySetupButton() == null) {
+if (verifyPresent_InventorySetupButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [CatalogueItemButton]";
-if (verifyPresent_CatalogueItemButton() == null) {
+if (verifyPresent_CatalogueItemButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [HoldingPointProfileButton]";
-if (verifyPresent_HoldingPointProfileButton() == null) {
+if (verifyPresent_HoldingPointProfileButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [HoldingPointLocationButton]";
-if (verifyPresent_HoldingPointLocationButton() == null) {
+if (verifyPresent_HoldingPointLocationButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ProductLotButton]";
-if (verifyPresent_ProductLotButton() == null) {
+if (verifyPresent_ProductLotButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ContractButton]";
-if (verifyPresent_ContractButton() == null) {
+if (verifyPresent_ContractButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [SupplierPurchaseRequisitionsButton]";
-if (verifyPresent_SupplierPurchaseRequisitionsButton() == null) {
+if (verifyPresent_SupplierPurchaseRequisitionsButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [SupplierButton]";
-if (verifyPresent_SupplierButton() == null) {
+if (verifyPresent_SupplierButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ProgramButton]";
-if (verifyPresent_ProgramButton() == null) {
+if (verifyPresent_ProgramButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [OrderSetButton]";
-if (verifyPresent_OrderSetButton() == null) {
+if (verifyPresent_OrderSetButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [InventoryReplenishmentButton]";
-if (verifyPresent_InventoryReplenishmentButton() == null) {
+if (verifyPresent_InventoryReplenishmentButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ProductDeliveryRequestButton]";
-if (verifyPresent_ProductDeliveryRequestButton() == null) {
+if (verifyPresent_ProductDeliveryRequestButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ManagePDRsButton]";
-if (verifyPresent_ManagePDRsButton() == null) {
+if (verifyPresent_ManagePDRsButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ReceivePDRProductButton]";
-if (verifyPresent_ReceivePDRProductButton() == null) {
+if (verifyPresent_ReceivePDRProductButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ProductRequisitionsButton]";
-if (verifyPresent_ProductRequisitionsButton() == null) {
+if (verifyPresent_ProductRequisitionsButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ManageRequisitionsButton]";
-if (verifyPresent_ManageRequisitionsButton() == null) {
+if (verifyPresent_ManageRequisitionsButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [AuthorizeApproveButton]";
-if (verifyPresent_AuthorizeApproveButton() == null) {
+if (verifyPresent_AuthorizeApproveButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [FullfillmentByProductButton]";
-if (verifyPresent_FullfillmentByProductButton() == null) {
+if (verifyPresent_FullfillmentByProductButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [PickPackShipProductButton]";
-if (verifyPresent_PickPackShipProductButton() == null) {
+if (verifyPresent_PickPackShipProductButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ReceiveReqProductButton]";
-if (verifyPresent_ReceiveReqProductButton() == null) {
+if (verifyPresent_ReceiveReqProductButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ProductReturnsToHPButton]";
-if (verifyPresent_ProductReturnsToHPButton() == null) {
+if (verifyPresent_ProductReturnsToHPButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ReturnsToHPManageReturnButton]";
-if (verifyPresent_ReturnsToHPManageReturnButton() == null) {
+if (verifyPresent_ReturnsToHPManageReturnButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ReturnsToHPApproveButton]";
-if (verifyPresent_ReturnsToHPApproveButton() == null) {
+if (verifyPresent_ReturnsToHPApproveButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ReturnsToHPPickPackShipButton]";
-if (verifyPresent_ReturnsToHPPickPackShipButton() == null) {
+if (verifyPresent_ReturnsToHPPickPackShipButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ReturnsToHPReceiveProductButton]";
-if (verifyPresent_ReturnsToHPReceiveProductButton() == null) {
+if (verifyPresent_ReturnsToHPReceiveProductButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ProductReturnsToSupplierButton]";
-if (verifyPresent_ProductReturnsToSupplierButton() == null) {
+if (verifyPresent_ProductReturnsToSupplierButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ProductReturnsToSupplierManageReturnButton]";
-if (verifyPresent_ProductReturnsToSupplierManageReturnButton() == null) {
+if (verifyPresent_ProductReturnsToSupplierManageReturnButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ProductReturnsToSupplierPickPackShipButton]";
-if (verifyPresent_ProductReturnsToSupplierPickPackShipButton() == null) {
+if (verifyPresent_ProductReturnsToSupplierPickPackShipButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ProductReturnsFromExternalButton]";
-if (verifyPresent_ProductReturnsFromExternalButton() == null) {
+if (verifyPresent_ProductReturnsFromExternalButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ProductReturnsFromExternalManageReturnButton]";
-if (verifyPresent_ProductReturnsFromExternalManageReturnButton() == null) {
+if (verifyPresent_ProductReturnsFromExternalManageReturnButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ProductReturnsFromExternalReceiveProductButton]";
-if (verifyPresent_ProductReturnsFromExternalReceiveProductButton() == null) {
+if (verifyPresent_ProductReturnsFromExternalReceiveProductButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ForecastProductDemandButton]";
-if (verifyPresent_ForecastProductDemandButton() == null) {
+if (verifyPresent_ForecastProductDemandButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [PlanReplenishmentButton]";
-if (verifyPresent_PlanReplenishmentButton() == null) {
+if (verifyPresent_PlanReplenishmentButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ReportingAndAnalysisButton]";
-if (verifyPresent_ReportingAndAnalysisButton() == null) {
+if (verifyPresent_ReportingAndAnalysisButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ReportsButton]";
-if (verifyPresent_ReportsButton() == null) {
+if (verifyPresent_ReportsButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [ReportingAndAnalysis31Button]";
-if (verifyPresent_ReportingAndAnalysis31Button() == null) {
+if (verifyPresent_ReportingAndAnalysis31Button(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "INVPage [Reports31Button]";
-if (verifyPresent_Reports31Button() == null) {
+if (verifyPresent_Reports31Button(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

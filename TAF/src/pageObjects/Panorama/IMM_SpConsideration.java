@@ -1,9 +1,11 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
@@ -68,21 +70,21 @@ return defaultvalue_SpConsiderationsSavedLabel;
 }
 
 
-public void click_SpConsiderationsLabel(){
+public void click_SpConsiderationsLabel(Properties properties){
 SpConsiderationsLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SpConsiderationsLabel_Actions(WebDriver driver){
+public void click_SpConsiderationsLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SpConsiderationsLabel).click(SpConsiderationsLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SpConsiderationsLabel_JavascriptExecutor(WebDriver driver){
+public void click_SpConsiderationsLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SpConsiderationsLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_SpConsiderationsLabel(){
@@ -109,21 +111,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SpConsiderationsLabel(){
-if (getElement_SpConsiderationsLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SpConsiderationsLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SpConsiderationsLabel()==null) return null;
+public WebElement verifyPresent_SpConsiderationsLabel(WebDriver driver, Properties properties){
+if (getElement_SpConsiderationsLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_SpConsideration.PAGE, "SpConsiderationsLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SpConsiderationsLabel(driver, properties)==null) return null;
 }
 SpConsiderationsLabel.isDisplayed();
 return SpConsiderationsLabel;
 }
 
-public WebElement verifyEnabled_SpConsiderationsLabel() throws Exception {
+public WebElement verifyEnabled_SpConsiderationsLabel(Properties properties) throws Exception {
 try{
 SpConsiderationsLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SpConsiderationsLabel.isEnabled()) {
 throw new Exception("SpConsiderationsLabel is not Enabled");
 }
@@ -133,36 +135,36 @@ return null;
 }
 }
 
-public WebElement getElement_SpConsiderationsLabel(){
+public WebElement getElement_SpConsiderationsLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SpConsiderationsLabel");
+return waitForObject(driver, properties, IMM_SpConsideration.PAGE, "SpConsiderationsLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_SpConsiderationsLabel(WebDriver driver){
+public void hoverover_SpConsiderationsLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SpConsiderationsLabel).perform();
 SpConsiderationsLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddButton(){
+public void click_AddButton(Properties properties){
 AddButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddButton_Actions(WebDriver driver){
+public void click_AddButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AddButton).click(AddButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddButton_JavascriptExecutor(WebDriver driver){
+public void click_AddButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AddButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AddButton(String attributeName, String expectedValue){
@@ -173,21 +175,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AddButton(){
-if (getElement_AddButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AddButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AddButton()==null) return null;
+public WebElement verifyPresent_AddButton(WebDriver driver, Properties properties){
+if (getElement_AddButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_SpConsideration.PAGE, "AddButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddButton(driver, properties)==null) return null;
 }
 AddButton.isDisplayed();
 return AddButton;
 }
 
-public WebElement verifyEnabled_AddButton() throws Exception {
+public WebElement verifyEnabled_AddButton(Properties properties) throws Exception {
 try{
 AddButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AddButton.isEnabled()) {
 throw new Exception("AddButton is not Enabled");
 }
@@ -197,29 +199,29 @@ return null;
 }
 }
 
-public WebElement getElement_AddButton(){
+public WebElement getElement_AddButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AddButton");
+return waitForObject(driver, properties, IMM_SpConsideration.PAGE, "AddButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_AddSpConsWindowLabel(){
+public void click_AddSpConsWindowLabel(Properties properties){
 AddSpConsWindowLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddSpConsWindowLabel_Actions(WebDriver driver){
+public void click_AddSpConsWindowLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AddSpConsWindowLabel).click(AddSpConsWindowLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddSpConsWindowLabel_JavascriptExecutor(WebDriver driver){
+public void click_AddSpConsWindowLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AddSpConsWindowLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_AddSpConsWindowLabel(){
@@ -246,21 +248,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AddSpConsWindowLabel(){
-if (getElement_AddSpConsWindowLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AddSpConsWindowLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AddSpConsWindowLabel()==null) return null;
+public WebElement verifyPresent_AddSpConsWindowLabel(WebDriver driver, Properties properties){
+if (getElement_AddSpConsWindowLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_SpConsideration.PAGE, "AddSpConsWindowLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddSpConsWindowLabel(driver, properties)==null) return null;
 }
 AddSpConsWindowLabel.isDisplayed();
 return AddSpConsWindowLabel;
 }
 
-public WebElement verifyEnabled_AddSpConsWindowLabel() throws Exception {
+public WebElement verifyEnabled_AddSpConsWindowLabel(Properties properties) throws Exception {
 try{
 AddSpConsWindowLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AddSpConsWindowLabel.isEnabled()) {
 throw new Exception("AddSpConsWindowLabel is not Enabled");
 }
@@ -270,36 +272,36 @@ return null;
 }
 }
 
-public WebElement getElement_AddSpConsWindowLabel(){
+public WebElement getElement_AddSpConsWindowLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AddSpConsWindowLabel");
+return waitForObject(driver, properties, IMM_SpConsideration.PAGE, "AddSpConsWindowLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_AddSpConsWindowLabel(WebDriver driver){
+public void hoverover_AddSpConsWindowLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AddSpConsWindowLabel).perform();
 AddSpConsWindowLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReasonButton(){
+public void click_ReasonButton(Properties properties){
 ReasonButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReasonButton_Actions(WebDriver driver){
+public void click_ReasonButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReasonButton).click(ReasonButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReasonButton_JavascriptExecutor(WebDriver driver){
+public void click_ReasonButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ReasonButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ReasonButton(String attributeName, String expectedValue){
@@ -310,21 +312,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReasonButton(){
-if (getElement_ReasonButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ReasonButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ReasonButton()==null) return null;
+public WebElement verifyPresent_ReasonButton(WebDriver driver, Properties properties){
+if (getElement_ReasonButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_SpConsideration.PAGE, "ReasonButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReasonButton(driver, properties)==null) return null;
 }
 ReasonButton.isDisplayed();
 return ReasonButton;
 }
 
-public WebElement verifyEnabled_ReasonButton() throws Exception {
+public WebElement verifyEnabled_ReasonButton(Properties properties) throws Exception {
 try{
 ReasonButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ReasonButton.isEnabled()) {
 throw new Exception("ReasonButton is not Enabled");
 }
@@ -334,29 +336,29 @@ return null;
 }
 }
 
-public WebElement getElement_ReasonButton(){
+public WebElement getElement_ReasonButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ReasonButton");
+return waitForObject(driver, properties, IMM_SpConsideration.PAGE, "ReasonButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ReasonLabel(){
+public void click_ReasonLabel(Properties properties){
 ReasonLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReasonLabel_Actions(WebDriver driver){
+public void click_ReasonLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReasonLabel).click(ReasonLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReasonLabel_JavascriptExecutor(WebDriver driver){
+public void click_ReasonLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ReasonLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ReasonLabel(){
@@ -383,21 +385,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReasonLabel(){
-if (getElement_ReasonLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ReasonLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ReasonLabel()==null) return null;
+public WebElement verifyPresent_ReasonLabel(WebDriver driver, Properties properties){
+if (getElement_ReasonLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_SpConsideration.PAGE, "ReasonLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReasonLabel(driver, properties)==null) return null;
 }
 ReasonLabel.isDisplayed();
 return ReasonLabel;
 }
 
-public WebElement verifyEnabled_ReasonLabel() throws Exception {
+public WebElement verifyEnabled_ReasonLabel(Properties properties) throws Exception {
 try{
 ReasonLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ReasonLabel.isEnabled()) {
 throw new Exception("ReasonLabel is not Enabled");
 }
@@ -407,36 +409,36 @@ return null;
 }
 }
 
-public WebElement getElement_ReasonLabel(){
+public WebElement getElement_ReasonLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ReasonLabel");
+return waitForObject(driver, properties, IMM_SpConsideration.PAGE, "ReasonLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ReasonLabel(WebDriver driver){
+public void hoverover_ReasonLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReasonLabel).perform();
 ReasonLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AntigenButton(){
+public void click_AntigenButton(Properties properties){
 AntigenButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AntigenButton_Actions(WebDriver driver){
+public void click_AntigenButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AntigenButton).click(AntigenButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AntigenButton_JavascriptExecutor(WebDriver driver){
+public void click_AntigenButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AntigenButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AntigenButton(String attributeName, String expectedValue){
@@ -447,21 +449,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AntigenButton(){
-if (getElement_AntigenButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AntigenButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AntigenButton()==null) return null;
+public WebElement verifyPresent_AntigenButton(WebDriver driver, Properties properties){
+if (getElement_AntigenButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_SpConsideration.PAGE, "AntigenButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AntigenButton(driver, properties)==null) return null;
 }
 AntigenButton.isDisplayed();
 return AntigenButton;
 }
 
-public WebElement verifyEnabled_AntigenButton() throws Exception {
+public WebElement verifyEnabled_AntigenButton(Properties properties) throws Exception {
 try{
 AntigenButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AntigenButton.isEnabled()) {
 throw new Exception("AntigenButton is not Enabled");
 }
@@ -471,29 +473,29 @@ return null;
 }
 }
 
-public WebElement getElement_AntigenButton(){
+public WebElement getElement_AntigenButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AntigenButton");
+return waitForObject(driver, properties, IMM_SpConsideration.PAGE, "AntigenButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_AntigenLabel(){
+public void click_AntigenLabel(Properties properties){
 AntigenLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AntigenLabel_Actions(WebDriver driver){
+public void click_AntigenLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AntigenLabel).click(AntigenLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AntigenLabel_JavascriptExecutor(WebDriver driver){
+public void click_AntigenLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AntigenLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_AntigenLabel(){
@@ -520,21 +522,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AntigenLabel(){
-if (getElement_AntigenLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AntigenLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AntigenLabel()==null) return null;
+public WebElement verifyPresent_AntigenLabel(WebDriver driver, Properties properties){
+if (getElement_AntigenLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_SpConsideration.PAGE, "AntigenLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AntigenLabel(driver, properties)==null) return null;
 }
 AntigenLabel.isDisplayed();
 return AntigenLabel;
 }
 
-public WebElement verifyEnabled_AntigenLabel() throws Exception {
+public WebElement verifyEnabled_AntigenLabel(Properties properties) throws Exception {
 try{
 AntigenLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AntigenLabel.isEnabled()) {
 throw new Exception("AntigenLabel is not Enabled");
 }
@@ -544,19 +546,19 @@ return null;
 }
 }
 
-public WebElement getElement_AntigenLabel(){
+public WebElement getElement_AntigenLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AntigenLabel");
+return waitForObject(driver, properties, IMM_SpConsideration.PAGE, "AntigenLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_AntigenLabel(WebDriver driver){
+public void hoverover_AntigenLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AntigenLabel).perform();
 AntigenLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_CommentTextBox(String expectedValue, long millis) throws Exception {
@@ -567,14 +569,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_CommentTextBox(){
+public  void clear_CommentTextBox(Properties properties){
 CommentTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CommentTextBox(){
+public void click_CommentTextBox(Properties properties){
 CommentTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_CommentTextBox(){
@@ -601,21 +603,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CommentTextBox(){
-if (getElement_CommentTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "CommentTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_CommentTextBox()==null) return null;
+public WebElement verifyPresent_CommentTextBox(WebDriver driver, Properties properties){
+if (getElement_CommentTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_SpConsideration.PAGE, "CommentTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CommentTextBox(driver, properties)==null) return null;
 }
 CommentTextBox.isDisplayed();
 return CommentTextBox;
 }
 
-public WebElement verifyEnabled_CommentTextBox() throws Exception {
+public WebElement verifyEnabled_CommentTextBox(Properties properties) throws Exception {
 try{
 CommentTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!CommentTextBox.isEnabled()) {
 throw new Exception("CommentTextBox is not Enabled");
 }
@@ -625,36 +627,36 @@ return null;
 }
 }
 
-public WebElement getElement_CommentTextBox(){
+public WebElement getElement_CommentTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "CommentTextBox");
+return waitForObject(driver, properties, IMM_SpConsideration.PAGE, "CommentTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_CommentTextBox(WebDriver driver){
+public void hoverover_CommentTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CommentTextBox).perform();
 CommentTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ApplyButton(){
+public void click_ApplyButton(Properties properties){
 ApplyButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ApplyButton_Actions(WebDriver driver){
+public void click_ApplyButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ApplyButton).click(ApplyButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ApplyButton_JavascriptExecutor(WebDriver driver){
+public void click_ApplyButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ApplyButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ApplyButton(String attributeName, String expectedValue){
@@ -665,21 +667,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ApplyButton(){
-if (getElement_ApplyButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ApplyButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ApplyButton()==null) return null;
+public WebElement verifyPresent_ApplyButton(WebDriver driver, Properties properties){
+if (getElement_ApplyButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_SpConsideration.PAGE, "ApplyButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ApplyButton(driver, properties)==null) return null;
 }
 ApplyButton.isDisplayed();
 return ApplyButton;
 }
 
-public WebElement verifyEnabled_ApplyButton() throws Exception {
+public WebElement verifyEnabled_ApplyButton(Properties properties) throws Exception {
 try{
 ApplyButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ApplyButton.isEnabled()) {
 throw new Exception("ApplyButton is not Enabled");
 }
@@ -689,9 +691,9 @@ return null;
 }
 }
 
-public WebElement getElement_ApplyButton(){
+public WebElement getElement_ApplyButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ApplyButton");
+return waitForObject(driver, properties, IMM_SpConsideration.PAGE, "ApplyButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -705,21 +707,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SelectRadioButton(){
-if (getElement_SelectRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SelectRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SelectRadioButton()==null) return null;
+public WebElement verifyPresent_SelectRadioButton(WebDriver driver, Properties properties){
+if (getElement_SelectRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_SpConsideration.PAGE, "SelectRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SelectRadioButton(driver, properties)==null) return null;
 }
 SelectRadioButton.isDisplayed();
 return SelectRadioButton;
 }
 
-public WebElement verifyEnabled_SelectRadioButton() throws Exception {
+public WebElement verifyEnabled_SelectRadioButton(Properties properties) throws Exception {
 try{
 SelectRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SelectRadioButton.isEnabled()) {
 throw new Exception("SelectRadioButton is not Enabled");
 }
@@ -729,18 +731,18 @@ return null;
 }
 }
 
-public WebElement getElement_SelectRadioButton(){
+public WebElement getElement_SelectRadioButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SelectRadioButton");
+return waitForObject(driver, properties, IMM_SpConsideration.PAGE, "SelectRadioButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_SelectRadioButton(){
+public void select_SelectRadioButton(Properties properties){
 if(!SelectRadioButton.isSelected()){
 SelectRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 }
 
@@ -748,21 +750,21 @@ public boolean isChecked_SelectRadioButton(){
 return SelectRadioButton.isSelected();
 }
 
-public void click_SaveButton(){
+public void click_SaveButton(Properties properties){
 SaveButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SaveButton_Actions(WebDriver driver){
+public void click_SaveButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SaveButton).click(SaveButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SaveButton_JavascriptExecutor(WebDriver driver){
+public void click_SaveButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SaveButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SaveButton(String attributeName, String expectedValue){
@@ -773,21 +775,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SaveButton(){
-if (getElement_SaveButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SaveButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SaveButton()==null) return null;
+public WebElement verifyPresent_SaveButton(WebDriver driver, Properties properties){
+if (getElement_SaveButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_SpConsideration.PAGE, "SaveButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SaveButton(driver, properties)==null) return null;
 }
 SaveButton.isDisplayed();
 return SaveButton;
 }
 
-public WebElement verifyEnabled_SaveButton() throws Exception {
+public WebElement verifyEnabled_SaveButton(Properties properties) throws Exception {
 try{
 SaveButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SaveButton.isEnabled()) {
 throw new Exception("SaveButton is not Enabled");
 }
@@ -797,29 +799,29 @@ return null;
 }
 }
 
-public WebElement getElement_SaveButton(){
+public WebElement getElement_SaveButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SaveButton");
+return waitForObject(driver, properties, IMM_SpConsideration.PAGE, "SaveButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_SpConsiderationsSavedLabel(){
+public void click_SpConsiderationsSavedLabel(Properties properties){
 SpConsiderationsSavedLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SpConsiderationsSavedLabel_Actions(WebDriver driver){
+public void click_SpConsiderationsSavedLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SpConsiderationsSavedLabel).click(SpConsiderationsSavedLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SpConsiderationsSavedLabel_JavascriptExecutor(WebDriver driver){
+public void click_SpConsiderationsSavedLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SpConsiderationsSavedLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_SpConsiderationsSavedLabel(){
@@ -846,21 +848,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SpConsiderationsSavedLabel(){
-if (getElement_SpConsiderationsSavedLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SpConsiderationsSavedLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SpConsiderationsSavedLabel()==null) return null;
+public WebElement verifyPresent_SpConsiderationsSavedLabel(WebDriver driver, Properties properties){
+if (getElement_SpConsiderationsSavedLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_SpConsideration.PAGE, "SpConsiderationsSavedLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SpConsiderationsSavedLabel(driver, properties)==null) return null;
 }
 SpConsiderationsSavedLabel.isDisplayed();
 return SpConsiderationsSavedLabel;
 }
 
-public WebElement verifyEnabled_SpConsiderationsSavedLabel() throws Exception {
+public WebElement verifyEnabled_SpConsiderationsSavedLabel(Properties properties) throws Exception {
 try{
 SpConsiderationsSavedLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SpConsiderationsSavedLabel.isEnabled()) {
 throw new Exception("SpConsiderationsSavedLabel is not Enabled");
 }
@@ -870,91 +872,91 @@ return null;
 }
 }
 
-public WebElement getElement_SpConsiderationsSavedLabel(){
+public WebElement getElement_SpConsiderationsSavedLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SpConsiderationsSavedLabel");
+return waitForObject(driver, properties, IMM_SpConsideration.PAGE, "SpConsiderationsSavedLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_SpConsiderationsSavedLabel(WebDriver driver){
+public void hoverover_SpConsiderationsSavedLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SpConsiderationsSavedLabel).perform();
 SpConsiderationsSavedLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
-public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
 action = "IMM_SpConsideration [SpConsiderationsLabel]";
-if (verifyPresent_SpConsiderationsLabel() == null) {
+if (verifyPresent_SpConsiderationsLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_SpConsideration [AddButton]";
-if (verifyPresent_AddButton() == null) {
+if (verifyPresent_AddButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_SpConsideration [AddSpConsWindowLabel]";
-if (verifyPresent_AddSpConsWindowLabel() == null) {
+if (verifyPresent_AddSpConsWindowLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_SpConsideration [ReasonButton]";
-if (verifyPresent_ReasonButton() == null) {
+if (verifyPresent_ReasonButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_SpConsideration [ReasonLabel]";
-if (verifyPresent_ReasonLabel() == null) {
+if (verifyPresent_ReasonLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_SpConsideration [AntigenButton]";
-if (verifyPresent_AntigenButton() == null) {
+if (verifyPresent_AntigenButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_SpConsideration [AntigenLabel]";
-if (verifyPresent_AntigenLabel() == null) {
+if (verifyPresent_AntigenLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_SpConsideration [CommentTextBox]";
-if (verifyPresent_CommentTextBox() == null) {
+if (verifyPresent_CommentTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_SpConsideration [ApplyButton]";
-if (verifyPresent_ApplyButton() == null) {
+if (verifyPresent_ApplyButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_SpConsideration [SelectRadioButton]";
-if (verifyPresent_SelectRadioButton() == null) {
+if (verifyPresent_SelectRadioButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_SpConsideration [SaveButton]";
-if (verifyPresent_SaveButton() == null) {
+if (verifyPresent_SaveButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_SpConsideration [SpConsiderationsSavedLabel]";
-if (verifyPresent_SpConsiderationsSavedLabel() == null) {
+if (verifyPresent_SpConsiderationsSavedLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

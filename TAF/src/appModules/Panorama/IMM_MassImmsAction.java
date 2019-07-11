@@ -34,7 +34,7 @@ public class IMM_MassImmsAction extends BaseAction{
 	public static String eventId = "";
 	public static String cohortId = "";
 	
-	public static void MassImms(WebDriver driver,ExtentTest test) throws Exception{
+	public static void MassImms(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		pageObjects.Panorama.IMM_MassImms massImms=(pageObjects.Panorama.IMM_MassImms)BasePage.getWebPage(pageObjects.Panorama.IMM_MassImms.PAGE, driver);
@@ -57,31 +57,31 @@ public class IMM_MassImmsAction extends BaseAction{
 				  driver.findElement(By.xpath(".//*[@id='3_1']")).click();
 			  } */
 			  try {
-				  iMMPage258.click_ImmunizationProfileLink();
+				  iMMPage258.click_ImmunizationProfileLink(properties);
 			  } catch (ElementNotVisibleException e1)
 			  {
-				  iMMPage258.click_ImmunizationsLink();
-				  Thread.sleep(Properties.waitShort);
-				  iMMPage258.click_ImmunizationProfileLink();
+				  iMMPage258.click_ImmunizationsLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage258.click_ImmunizationProfileLink(properties);
 			  } catch (NoSuchElementException e1)
 			  { 
 				  try {
-				  iMMPage.click_ImmunizationProfileLink();
+				  iMMPage.click_ImmunizationProfileLink(properties);
 				  } catch (ElementNotVisibleException e2)
 				  {
-					  iMMPage.click_ImmunizationsLink();
-					  Thread.sleep(Properties.waitShort);
-					  iMMPage.click_ImmunizationProfileLink();
+					  iMMPage.click_ImmunizationsLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage.click_ImmunizationProfileLink(properties);
 				  }
 			  }
 			  
-			  if(Util.isAlertPresent()){
-		            System.out.println(Util.isAlertPresent());
-		            Properties.driver.switchTo().alert().accept();
-		            Thread.sleep(Properties.waitLong * 2);
+			  if(Util.isAlertPresent(driver)){
+		            System.out.println(Util.isAlertPresent(driver));
+		            properties.driver.switchTo().alert().accept();
+		            Thread.sleep(properties.waitLong * 2);
 		        }
 			  
-			  if(imms.verifyPresent_ImmunizationsLabel()!= null) {
+			  if(imms.verifyPresent_ImmunizationsLabel(driver, properties)!= null) {
 				  if(imms.verifyText_ImmunizationsLabel(imms.defaultvalue_ImmunizationsLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -93,16 +93,16 @@ public class IMM_MassImmsAction extends BaseAction{
 			  }
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,300)");
 			  action = "Click Immunization forecast by Agent folder";
-			  if(imms.verifyPresent_ForecastByAgentButton()!= null) {
-				  imms.click_ForecastByAgentButton_JavascriptExecutor(driver);
+			  if(imms.verifyPresent_ForecastByAgentButton(driver, properties)!= null) {
+				  imms.click_ForecastByAgentButton_JavascriptExecutor(driver, properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Click Refresh Forecast button";
-			  if(imms.verifyPresent_RefreshForecastButton()!= null) {
-				  imms.click_RefreshForecastButton_JavascriptExecutor(driver);
+			  if(imms.verifyPresent_RefreshForecastButton(driver, properties)!= null) {
+				  imms.click_RefreshForecastButton_JavascriptExecutor(driver, properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -111,12 +111,12 @@ public class IMM_MassImmsAction extends BaseAction{
 			  action = "Navigate to Mass Immunization event Page";
 			  //For new UI use below code
 			  try {
-				  iMMPage.click_MassImmunizationEventsLink();
+				  iMMPage.click_MassImmunizationEventsLink(properties);
 			  } catch (ElementNotVisibleException e1)
 			  {
-				  iMMPage.click_ImmunizationsLink();
-				  Thread.sleep(Properties.waitShort);
-				  iMMPage.click_MassImmunizationEventsLink();
+				  iMMPage.click_ImmunizationsLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage.click_MassImmunizationEventsLink(properties);
 			  } 
 		/*	  try {
 				  iMMPage258.click_MassImmunizationEventsLink();
@@ -130,8 +130,8 @@ public class IMM_MassImmsAction extends BaseAction{
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 			  
 			  action = "Click Create Event button";
-			  if(massImms.verifyPresent_CreateButton()!= null) {
-				  massImms.click_CreateButton();
+			  if(massImms.verifyPresent_CreateButton(driver, properties)!= null) {
+				  massImms.click_CreateButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -139,7 +139,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  //Thread.sleep(Properties.waitShort);
 			  
 			  action = "Verify Mass Imms Create page displays";
-			  if(massImms.verifyPresent_CreateLabel()!= null) {
+			  if(massImms.verifyPresent_CreateLabel(driver, properties)!= null) {
 				  if(massImms.verifyText_CreateLabel(massImms.defaultvalue_CreateLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -160,7 +160,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  int value = rand.nextInt(50000);
 			 
 			  action = "Enter Event Title";
-			  if(massImms.verifyPresent_EventTitleTextBox()!= null) {
+			  if(massImms.verifyPresent_EventTitleTextBox(driver, properties)!= null) {
 				  massImms.fill_EventTitleTextBox("XXSupport" + value, 100);
 				  test.pass(action + " - entered");
 			 }else {
@@ -213,8 +213,8 @@ public class IMM_MassImmsAction extends BaseAction{
 		     }        */
 			  
 			  action = "Select Event Date";
-			  if(massImms.verifyPresent_CalendarButton()!= null) {
-				  massImms.click_CalendarButton();
+			  if(massImms.verifyPresent_CalendarButton(driver, properties)!= null) {
+				  massImms.click_CalendarButton(properties);
 				  //QA5
 				  WebElement dateWidget = driver.findElement(By.xpath(".//div[@class='calendars-month-header']/following::tbody")); 
 				  //QA6
@@ -235,18 +235,18 @@ public class IMM_MassImmsAction extends BaseAction{
 			  
 			  action = "Click Event type button";
 			  
-			  if(massImms.verifyPresent_EventTypeButton()!= null) {
-				  massImms.click_EventTypeButton();
+			  if(massImms.verifyPresent_EventTypeButton(driver, properties)!= null) {
+				  massImms.click_EventTypeButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  //Thread.sleep(Properties.waitLong);
 			  
-			  massImms.waitForDisabledElement(driver, massImms.getElement_EventTypeLabel());
+			  massImms.waitForDisabledElement(driver, massImms.getElement_EventTypeLabel(driver, properties), properties);
 			  action = "Select Event type";
-			  if(massImms.verifyPresent_EventTypeLabel()!= null) {
-				  massImms.click_EventTypeLabel();
+			  if(massImms.verifyPresent_EventTypeLabel(driver, properties)!= null) {
+				  massImms.click_EventTypeLabel(properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -254,9 +254,9 @@ public class IMM_MassImmsAction extends BaseAction{
 			  
 			  //Thread.sleep(Properties.waitLong);
 			  action = "Click Add agent button";
-			  massImms.waitForDisabledElement(driver, massImms.getElement_AddAgentButton());
-			  if(massImms.verifyPresent_AddAgentButton()!= null) {
-				  massImms.click_AddAgentButton();
+			  massImms.waitForDisabledElement(driver, massImms.getElement_AddAgentButton(driver, properties), properties);
+			  if(massImms.verifyPresent_AddAgentButton(driver, properties)!= null) {
+				  massImms.click_AddAgentButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -265,7 +265,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  //Thread.sleep(Properties.waitShort);
 			  
 			  action = "Verify Add agent window displays";
-			  if(massImms.verifyPresent_AddAgentLabel()!= null) {
+			  if(massImms.verifyPresent_AddAgentLabel(driver, properties)!= null) {
 				  if(massImms.verifyText_AddAgentLabel(massImms.defaultvalue_AddAgentLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -277,8 +277,8 @@ public class IMM_MassImmsAction extends BaseAction{
 			  }
 			  
 			  action = "Click select agent button";
-			  if(massImms.verifyPresent_AgentButton()!= null) {
-				  massImms.click_AgentButton();
+			  if(massImms.verifyPresent_AgentButton(driver, properties)!= null) {
+				  massImms.click_AgentButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -286,9 +286,9 @@ public class IMM_MassImmsAction extends BaseAction{
 			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select agent";
-			  massImms.waitForDisabledElement(driver, massImms.getElement_AgentLabel());
-			  if(massImms.verifyPresent_AgentLabel()!= null) {
-				  massImms.click_AgentLabel();
+			  massImms.waitForDisabledElement(driver, massImms.getElement_AgentLabel(driver, properties), properties);
+			  if(massImms.verifyPresent_AgentLabel(driver, properties)!= null) {
+				  massImms.click_AgentLabel(properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -298,9 +298,9 @@ public class IMM_MassImmsAction extends BaseAction{
 			  
 			  action = "Click select Lot Number button";
 			  
-			  if(massImms.verifyPresent_LotNumberButton()!= null) {
-				  massImms.waitForDisabledElement(driver, massImms.getElement_LotNumberButton());
-				  massImms.click_LotNumberButton_JavascriptExecutor(driver);
+			  if(massImms.verifyPresent_LotNumberButton(driver, properties)!= null) {
+				  massImms.waitForDisabledElement(driver, massImms.getElement_LotNumberButton(driver, properties), properties);
+				  massImms.click_LotNumberButton_JavascriptExecutor(driver, properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -308,10 +308,10 @@ public class IMM_MassImmsAction extends BaseAction{
 			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select Lot Number";
-			  massImms.waitForDisabledElement(driver, massImms.getElement_LotNumberLabel());
+			  massImms.waitForDisabledElement(driver, massImms.getElement_LotNumberLabel(driver, properties), properties);
 
-			  if(massImms.verifyPresent_LotNumberLabel()!= null) {
-				  massImms.click_LotNumberLabel_JavascriptExecutor(driver);
+			  if(massImms.verifyPresent_LotNumberLabel(driver, properties)!= null) {
+				  massImms.click_LotNumberLabel_JavascriptExecutor(driver, properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -319,9 +319,9 @@ public class IMM_MassImmsAction extends BaseAction{
 			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Click select route button";
-			  massImms.waitForDisabledElement(driver, massImms.getElement_RouteButton());
-			  if(massImms.verifyPresent_RouteButton()!= null) {
-				  massImms.click_RouteButton();
+			  massImms.waitForDisabledElement(driver, massImms.getElement_RouteButton(driver, properties), properties);
+			  if(massImms.verifyPresent_RouteButton(driver, properties)!= null) {
+				  massImms.click_RouteButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -329,9 +329,9 @@ public class IMM_MassImmsAction extends BaseAction{
 			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select route";
-			  massImms.waitForDisabledElement(driver, massImms.getElement_RouteLabel());
-			  if(massImms.verifyPresent_RouteLabel()!= null) {
-				  massImms.click_RouteLabel();
+			  massImms.waitForDisabledElement(driver, massImms.getElement_RouteLabel(driver, properties), properties);
+			  if(massImms.verifyPresent_RouteLabel(driver, properties)!= null) {
+				  massImms.click_RouteLabel(properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -339,10 +339,10 @@ public class IMM_MassImmsAction extends BaseAction{
 			  
 			  
 			  //Thread.sleep(Properties.waitLong);
-			  massImms.waitForDisabledElement(driver, massImms.getElement_ReasonButton());
+			  massImms.waitForDisabledElement(driver, massImms.getElement_ReasonButton(driver, properties), properties);
 			  action = "Click select Reason button";
-			  if(massImms.verifyPresent_ReasonButton()!= null) {
-				  massImms.click_ReasonButton();
+			  if(massImms.verifyPresent_ReasonButton(driver, properties)!= null) {
+				  massImms.click_ReasonButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -350,9 +350,9 @@ public class IMM_MassImmsAction extends BaseAction{
 			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select Reason";
-			  massImms.waitForDisabledElement(driver, massImms.getElement_ReasonLabel());
-			  if(massImms.verifyPresent_ReasonLabel()!= null) {
-				  massImms.getElement_ReasonLabel().click();
+			  massImms.waitForDisabledElement(driver, massImms.getElement_ReasonLabel(driver, properties), properties);
+			  if(massImms.verifyPresent_ReasonLabel(driver, properties)!= null) {
+				  massImms.getElement_ReasonLabel(driver, properties).click();
 				 // massImms.getElement_ReasonLabel().sendKeys(Keys.ENTER);
 				  test.pass(action + " - selected");
 			 }else {
@@ -362,31 +362,31 @@ public class IMM_MassImmsAction extends BaseAction{
 			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Click Apply agent button";
-			  massImms.waitForDisabledElement(driver, massImms.getElement_ApplyAgentButton());
-			  if(massImms.verifyPresent_ApplyAgentButton()!= null) {
-				  massImms.click_ApplyAgentButton();
+			  massImms.waitForDisabledElement(driver, massImms.getElement_ApplyAgentButton(driver, properties), properties);
+			  if(massImms.verifyPresent_ApplyAgentButton(driver, properties)!= null) {
+				  massImms.click_ApplyAgentButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Verify agent selected for event";
-			  if(massImms.verifyPresent_SelectAgentRadioButton()!= null) {
+			  if(massImms.verifyPresent_SelectAgentRadioButton(driver, properties)!= null) {
 				 test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
 		     } 
 			  
 			  action = "Click Add provider button";
-			  if(massImms.verifyPresent_AddProviderButton()!= null) {
-				  massImms.click_AddProviderButton();
+			  if(massImms.verifyPresent_AddProviderButton(driver, properties)!= null) {
+				  massImms.click_AddProviderButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Verify Add Provider window displays";
-			  if(massImms.verifyPresent_AddProviderLabel()!= null) {
+			  if(massImms.verifyPresent_AddProviderLabel(driver, properties)!= null) {
 				  if(massImms.verifyText_AddProviderLabel(massImms.defaultvalue_AddProviderLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -398,7 +398,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  }
 			  
 			  action = "Enter provider name";
-			  if(massImms.verifyPresent_ProviderTextBox()!= null) {
+			  if(massImms.verifyPresent_ProviderTextBox(driver, properties)!= null) {
 				  massImms.fill_ProviderTextBox("xxSupport", 100);
 				  //Thread.sleep(Properties.waitLong*2);
 				  test.pass(action + " - entered");
@@ -408,9 +408,9 @@ public class IMM_MassImmsAction extends BaseAction{
 			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select Provider";
-			  if(massImms.verifyPresent_ProviderLabel()!= null) {
-				  massImms.waitForDisabledElement(driver, massImms.getElement_ProviderLabel());
-				  massImms.click_ProviderLabel();
+			  if(massImms.verifyPresent_ProviderLabel(driver, properties)!= null) {
+				  massImms.waitForDisabledElement(driver, massImms.getElement_ProviderLabel(driver, properties), properties);
+				  massImms.click_ProviderLabel(properties);
 				  //Thread.sleep(Properties.waitLong);
 				  test.pass(action + " - selected");
 			 }else {
@@ -418,34 +418,34 @@ public class IMM_MassImmsAction extends BaseAction{
 		     }
 			  
 			  action = "Click Apply provider button";
-			  if(massImms.verifyPresent_ApplyProviderButton()!= null) {
-				  massImms.click_ApplyProviderButton();
+			  if(massImms.verifyPresent_ApplyProviderButton(driver, properties)!= null) {
+				  massImms.click_ApplyProviderButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Verify provider selected for event";
-			  if(massImms.verifyPresent_SelectProviderRadioButton()!= null) {
+			  if(massImms.verifyPresent_SelectProviderRadioButton(driver, properties)!= null) {
 				 test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - selected");
 		     } 
 			  
 			  action = "Click save button";
-			  if(massImms.verifyPresent_SaveButton()!= null) {
-				  massImms.click_SaveButton();
+			  if(massImms.verifyPresent_SaveButton(driver, properties)!= null) {
+				  massImms.click_SaveButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  WebDriverWait wait = new WebDriverWait(driver, 60); 
 			  WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
 			  
 			  action = "Verify event saved successfully";
-			  if(massImms.verifyPresent_EventSavedLabel()!= null) {
+			  if(massImms.verifyPresent_EventSavedLabel(driver, properties)!= null) {
 				  if(massImms.verifyText_EventSavedLabel(massImms.defaultvalue_EventSavedLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -457,8 +457,8 @@ public class IMM_MassImmsAction extends BaseAction{
 			  }
 			  
 			  action = "Click search client button";
-			  if(massImms.verifyPresent_SearchClientButton()!= null) {
-				  massImms.click_SearchClientButton();
+			  if(massImms.verifyPresent_SearchClientButton(driver, properties)!= null) {
+				  massImms.click_SearchClientButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -467,8 +467,8 @@ public class IMM_MassImmsAction extends BaseAction{
 			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Search Client Page [Enter Lastname]";
-			  if(massImms.verifyPresent_LastNameTextBox()!= null) {
-				  massImms.waitForDisabledElement(driver, massImms.getElement_LastNameTextBox());
+			  if(massImms.verifyPresent_LastNameTextBox(driver, properties)!= null) {
+				  massImms.waitForDisabledElement(driver, massImms.getElement_LastNameTextBox(driver, properties), properties);
 				  massImms.fill_LastNameTextBox(Client.LastName,100);
 				  test.pass(action + " "+ Client.LastName + " - entered");
 			  }else {
@@ -476,7 +476,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  }
 			  
 			  action = "Search Client Page [Enter Firstname]";
-			  if(massImms.verifyPresent_FirstNameTextBox()!= null) {
+			  if(massImms.verifyPresent_FirstNameTextBox(driver, properties)!= null) {
 				  massImms.fill_FirstNameTextBox(Client.FirstName,100);
 				  test.pass(action + " "+ Client.FirstName +" - entered");
 			  }else {
@@ -486,15 +486,15 @@ public class IMM_MassImmsAction extends BaseAction{
 			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select DOB radio button";
-			  if(massImms.verifyPresent_DOBRadioButton()!= null) {
+			  if(massImms.verifyPresent_DOBRadioButton(driver, properties)!= null) {
 				/* massImms.select_DOBRadioButton(); 
 				 if(!massImms.isChecked_DOBRadioButton())
 				     massImms.getElement_DOBRadioButton().click();
 				 if(!massImms.isChecked_DOBRadioButton()) */
-				   ((JavascriptExecutor) driver).executeScript("arguments[0].click();", massImms.getElement_DOBRadioButton());
+				   ((JavascriptExecutor) driver).executeScript("arguments[0].click();", massImms.getElement_DOBRadioButton(driver, properties));
 				// if(!massImms.isChecked_DOBRadioButton())
 				//	 massImms.getElement_DOBRadioButton().sendKeys(Keys.ENTER);
-				 Thread.sleep(Properties.waitShort);
+				 Thread.sleep(properties.waitShort);
 				 //massImms.select_DOBRadioButton();
 				 test.pass(action + " - selected");
 			 }else {
@@ -504,8 +504,8 @@ public class IMM_MassImmsAction extends BaseAction{
 			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Enter DOB";
-			  massImms.waitForDisabledElement(driver, massImms.getElement_DOBTextBox());
-			  if(massImms.verifyPresent_DOBTextBox()!= null) {
+			  massImms.waitForDisabledElement(driver, massImms.getElement_DOBTextBox(driver, properties), properties);
+			  if(massImms.verifyPresent_DOBTextBox(driver, properties)!= null) {
 				  massImms.fill_DOBTextBox(Client.DOB_YYYYMMDD,100);
 				  test.pass(action + " "+ Client.DOB_YYYYMMDD + " - entered");
 			  }else {
@@ -513,53 +513,53 @@ public class IMM_MassImmsAction extends BaseAction{
 			  }
 			  
 			  action = "Click search button";
-			  if(massImms.verifyPresent_SearchButton()!= null) {
-				  massImms.click_SearchButton();
+			  if(massImms.verifyPresent_SearchButton(driver, properties)!= null) {
+				  massImms.click_SearchButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  
 			  action = "Verify search client displays result";
-			  if(massImms.verifyPresent_TotalLabel()!= null) {
+			  if(massImms.verifyPresent_TotalLabel(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "Select client";
-			  if(massImms.verifyPresent_SelectClientCheckBox()!= null) {
-				 massImms.select_SelectClientCheckBox(); 
+			  if(massImms.verifyPresent_SelectClientCheckBox(driver, properties)!= null) {
+				 massImms.select_SelectClientCheckBox(properties); 
 				 test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not selected");
 		     } 
 			  
 			  action = "Click select and return button";
-			  if(massImms.verifyPresent_SelectReturnButton()!= null) {
-				  massImms.click_SelectReturnButton();
+			  if(massImms.verifyPresent_SelectReturnButton(driver, properties)!= null) {
+				  massImms.click_SelectReturnButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Click save button";
-			  if(massImms.verifyPresent_SaveButton()!= null) {
-				  massImms.waitForDisabledElement(driver, massImms.getElement_SaveButton());
-				  massImms.click_SaveButton();
+			  if(massImms.verifyPresent_SaveButton(driver, properties)!= null) {
+				  massImms.waitForDisabledElement(driver, massImms.getElement_SaveButton(driver, properties), properties);
+				  massImms.click_SaveButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  //WebDriverWait wait = new WebDriverWait(driver, 30); 
 			  element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
 			  
 			  action = "Verify event updated successfully";
-			  if(massImms.verifyPresent_EventUpdatedLabel()!= null) {
+			  if(massImms.verifyPresent_EventUpdatedLabel(driver, properties)!= null) {
 				  if(massImms.verifyText_EventUpdatedLabel(massImms.defaultvalue_EventUpdatedLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -571,7 +571,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  }
 			  
 			  action = "Copy Event ID";
-			  if(massImms.verifyPresent_EventIDLabel()!= null) {
+			  if(massImms.verifyPresent_EventIDLabel(driver, properties)!= null) {
 				  eventId = massImms.getText_EventIDLabel();
 				  test.pass(action + " " + eventId + " - copied");
 			 }else {
@@ -579,17 +579,17 @@ public class IMM_MassImmsAction extends BaseAction{
 		     }
 			  
 			  action = "Click worksheet button";
-			  if(massImms.verifyPresent_WorkSheetButton()!= null) {
-				  massImms.click_WorkSheetButton();
+			  if(massImms.verifyPresent_WorkSheetButton(driver, properties)!= null) {
+				  massImms.click_WorkSheetButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  
 			  action = "Verify event worksheet displays";
-			  if(massImms.verifyPresent_WorkSheetLabel()!= null) {
+			  if(massImms.verifyPresent_WorkSheetLabel(driver, properties)!= null) {
 				  if(massImms.verifyText_WorkSheetLabel(massImms.defaultvalue_WorkSheetLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -599,27 +599,27 @@ public class IMM_MassImmsAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  action = "Select client on worksheet";
-			  if(massImms.verifyPresent_SelectClientWorksheetCheckBox()!= null) {
-				 massImms.select_SelectClientWorksheetCheckBox(); 
+			  if(massImms.verifyPresent_SelectClientWorksheetCheckBox(driver, properties)!= null) {
+				 massImms.select_SelectClientWorksheetCheckBox(properties); 
 				 test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not selected");
 		     } 
 			  
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  
 			  action = "Click Assess and Immunize button";
-			  if(massImms.verifyPresent_AssessImmunizeButton()!= null) {
-				  massImms.click_AssessImmunizeButton();
+			  if(massImms.verifyPresent_AssessImmunizeButton(driver, properties)!= null) {
+				  massImms.click_AssessImmunizeButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     } 
 			  
 			  action = "Verify Assess and Immunize page displays";
-			  if(massImms.verifyPresent_AssessImmunizeLabel()!= null) {
+			  if(massImms.verifyPresent_AssessImmunizeLabel(driver, properties)!= null) {
 				  if(massImms.verifyText_AssessImmunizeLabel(massImms.defaultvalue_AssessImmunizeLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -631,46 +631,46 @@ public class IMM_MassImmsAction extends BaseAction{
 			  }
 			  
 			  action = "Click record consent button";
-			  if(massImms.verifyPresent_RecordConsentButton()!= null) {
-				  massImms.click_RecordConsentButton();
+			  if(massImms.verifyPresent_RecordConsentButton(driver, properties)!= null) {
+				  massImms.click_RecordConsentButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  
 			  action = "Verify record consent window displays";
-			  if(massImms.verifyPresent_RecordConsentLabel()!= null) {
+			  if(massImms.verifyPresent_RecordConsentLabel(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  
 			  action = "Select agent for consent";
-			  if(massImms.verifyPresent_SelectAgentForConsentCheckBox()!= null) {
-				 massImms.select_SelectAgentForConsentCheckBox(); 
+			  if(massImms.verifyPresent_SelectAgentForConsentCheckBox(driver, properties)!= null) {
+				 massImms.select_SelectAgentForConsentCheckBox(properties); 
 				 test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not selected");
 		     } 
 			  
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  action = "Click save consent button";
-			  if(massImms.verifyPresent_SaveConsentButton()!= null) {
-				  massImms.click_SaveConsentButton();
+			  if(massImms.verifyPresent_SaveConsentButton(driver, properties)!= null) {
+				  massImms.click_SaveConsentButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     } 
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  
 			  element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
 			  
 			  action = "Verify consent saved successfully";
-			  if(massImms.verifyPresent_ConsentSavedLabel()!= null) {
+			  if(massImms.verifyPresent_ConsentSavedLabel(driver, properties)!= null) {
 				  if(massImms.verifyText_ConsentSavedLabel(massImms.defaultvalue_ConsentSavedLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -682,17 +682,17 @@ public class IMM_MassImmsAction extends BaseAction{
 			  }
 			  
 			  action = "Click record imms button";
-			  if(massImms.verifyPresent_RecordImmsButton()!= null) {
-				  massImms.click_RecordImmsButton();
+			  if(massImms.verifyPresent_RecordImmsButton(driver, properties)!= null) {
+				  massImms.click_RecordImmsButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  
 			  action = "Verify record imms window displays";
-			  if(massImms.verifyPresent_RecordImmsLabel()!= null) {
+			  if(massImms.verifyPresent_RecordImmsLabel(driver, properties)!= null) {
 				   test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
@@ -700,73 +700,82 @@ public class IMM_MassImmsAction extends BaseAction{
 			  
 			  //((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
 			  
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  
 			  action = "Select agent for imms";
-			  if(massImms.verifyPresent_SelectAgentForImmCheckBox()!= null) {
-				 massImms.select_SelectAgentForImmCheckBox(); 
+			  if(massImms.verifyPresent_SelectAgentForImmCheckBox(driver, properties)!= null) {
+				 massImms.select_SelectAgentForImmCheckBox(properties); 
 				 test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not selected");
 		     } 
 			  
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  
 			  action = "Click site button";
-			  if(massImms.verifyPresent_SiteButton()!= null) {
-				  wait.until(ExpectedConditions.elementToBeClickable(massImms.getElement_SiteButton()));
-				  massImms.click_SiteButton();
+			  if(massImms.verifyPresent_SiteButton(driver, properties)!= null) {
+				  wait.until(ExpectedConditions.elementToBeClickable(massImms.getElement_SiteButton(driver, properties)));
+				  massImms.click_SiteButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  
 			  action = "Click site label";
-			  if(massImms.verifyPresent_SiteLabel()!= null) {
-				  massImms.click_SiteLabel();
+			  if(massImms.verifyPresent_SiteLabel(driver, properties)!= null) {
+				  massImms.click_SiteLabel(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  
 			  action = "Click save imms button";
-			  if(massImms.verifyPresent_SaveImmsButton()!= null) {
-				  massImms.click_SaveImmsButton();
+			  if(massImms.verifyPresent_SaveImmsButton(driver, properties)!= null) {
+				  massImms.click_SaveImmsButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
+			  if(massImms.getElement_ImmsSavedLabel(driver, properties) == null)
+			  {
+			    if(massImms.getElement_ConfirmationLabel(driver, properties) != null)
+			    {
+				  massImms.click_ConfirmButton(properties);
+			     }
+			   }
+			  
+			  //Thread.sleep(properties.waitShort);
 			  
 			  element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
 			  
 			  action = "Verify immunizations saved successfully";
-			  if(massImms.verifyPresent_ImmsSavedLabel()!= null) {
+			  if(massImms.verifyPresent_ImmsSavedLabel(driver, properties)!= null) {
 				  if(massImms.verifyText_ImmsSavedLabel(massImms.defaultvalue_ImmsSavedLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
-					  test.fail(action + " - Title [" + massImms.getText_ConsentSavedLabel() 
-					  				+ "] doesn't match expected [" + massImms.defaultvalue_ConsentSavedLabel() + "]");
+					  test.fail(action + " - Title [" + massImms.getText_ImmsSavedLabel() 
+					  				+ "] doesn't match expected [" + massImms.defaultvalue_ImmsSavedLabel() + "]");
 				  }
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  action = "Click return button";
-			  if(massImms.verifyPresent_ReturnButton()!= null) {
-				  massImms.click_ReturnButton();
+			  if(massImms.verifyPresent_ReturnButton(driver, properties)!= null) {
+				  massImms.click_ReturnButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  
 			  action = "Copy Cohort ID";
-			  if(massImms.verifyPresent_CohortIDLabel()!= null) {
+			  if(massImms.verifyPresent_CohortIDLabel(driver, properties)!= null) {
 				  cohortId = massImms.getText_CohortIDLabel();
 				  test.pass(action + " " + cohortId + " - copied");
 			 }else {
@@ -777,16 +786,17 @@ public class IMM_MassImmsAction extends BaseAction{
 			test.fail(action + " - failed");
 			try
 			{
-			if(massImms.verifyPresent_CloseRecordImmButton()!= null)
-				massImms.click_CloseRecordImmButton();
-			}
+			if(massImms.verifyPresent_CloseRecordImmButton(driver, properties)!= null)
+				massImms.click_CloseRecordImmButton(properties);
+			 }
 			catch(ElementNotVisibleException e1) {}
 			try
 			{
-			if(massImms.verifyPresent_CloseRecordConsentButton()!= null)
-				massImms.click_CloseRecordConsentButton();
-			}
-			catch(ElementNotVisibleException e2) {}
+			if(massImms.verifyPresent_CloseRecordConsentButton(driver, properties)!= null)
+				massImms.click_CloseRecordConsentButton(properties);
+			 }
+			catch(ElementNotVisibleException e2){}
+			massImms.click_ReturnButton(properties);
 			throw e;
 		}
 	}

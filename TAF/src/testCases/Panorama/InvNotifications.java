@@ -26,7 +26,7 @@ import utility.Util;
 
 public class InvNotifications extends BaseTestCase {
 
-	public String SearchJNsTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String SearchJNsTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -34,24 +34,24 @@ public class InvNotifications extends BaseTestCase {
 			result = "Pass";
 
 			action = "Notifications SearchJNs [Navigate]";
-			appModules.Panorama.INVNotificationsAction.NavigateSearchJNs(driver, test);
+			appModules.Panorama.INVNotificationsAction.NavigateSearchJNs(driver, properties, test);
 
 			// Verify Page
 			action = "Notifications SearchJNs [Verify Page]";
-			appModules.Panorama.INVNotificationsAction.ValidateSearchJNsPage(driver, test);
+			appModules.Panorama.INVNotificationsAction.ValidateSearchJNsPage(driver,  properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5,  properties);
 		return result;
 
 	}
 
-	public String ViewDraftJNsTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String ViewDraftJNsTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -59,24 +59,24 @@ public class InvNotifications extends BaseTestCase {
 			result = "Pass";
 
 			action = "Notifications ViewDraftJNs [Navigate]";
-			appModules.Panorama.INVNotificationsAction.NavigateViewDraftJNs(driver, test);
+			appModules.Panorama.INVNotificationsAction.NavigateViewDraftJNs(driver,  properties, test);
 
 			// Verify Page
 			action = "Notifications ViewDraftJNs [Verify Page]";
-			appModules.Panorama.INVNotificationsAction.ValidateViewDraftJNsPage(driver, test);
+			appModules.Panorama.INVNotificationsAction.ValidateViewDraftJNsPage(driver,  properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5,  properties);
 		return result;
 
 	}
 
-	public String ViewPostedJNsTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String ViewPostedJNsTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -84,24 +84,24 @@ public class InvNotifications extends BaseTestCase {
 			result = "Pass";
 
 			action = "Notifications ViewPostedJNs [Navigate]";
-			appModules.Panorama.INVNotificationsAction.NavigateViewPostedJNs(driver, test);
+			appModules.Panorama.INVNotificationsAction.NavigateViewPostedJNs(driver,  properties, test);
 
 			// Verify Page
 			action = "Notifications ViewPostedJNs [Verify Page]";
-			appModules.Panorama.INVNotificationsAction.ValidateViewPostedJNsPage(driver, test);
+			appModules.Panorama.INVNotificationsAction.ValidateViewPostedJNsPage(driver,  properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5,  properties);
 		return result;
 
 	}
 
-	public String CreateNewJNTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String CreateNewJNTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -109,19 +109,19 @@ public class InvNotifications extends BaseTestCase {
 			result = "Pass";
 
 			action = "Notifications CreateNewJN [Navigate]";
-			appModules.Panorama.INVNotificationsAction.NavigateCreateNewJN(driver, test);
+			appModules.Panorama.INVNotificationsAction.NavigateCreateNewJN(driver,  properties, test);
 
 			// Verify Page
 			action = "Notifications CreateNewJN [Verify Page]";
-			appModules.Panorama.INVNotificationsAction.ValidateCreateNewJNPage(driver, test);
+			appModules.Panorama.INVNotificationsAction.ValidateCreateNewJNPage(driver,  properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5,  properties);
 		return result;
 
 	}

@@ -26,7 +26,7 @@ import utility.Util;
 
 public class InvAdjustInventory extends BaseTestCase {
 
-	public String SearchTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String SearchTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -34,24 +34,24 @@ public class InvAdjustInventory extends BaseTestCase {
 			result = "Pass";
 
 			action = "AdjustInventory [Navigate]";
-			appModules.Panorama.INVAdjustInventoryAction.NavigateAdjustInventory(driver, test);
+			appModules.Panorama.INVAdjustInventoryAction.NavigateAdjustInventory(driver, properties, test);
 
 			// Verify Page
 			action = "Inventory Adjustments and Reconciliation [Inventory Item Search - Verify Page]";
-			appModules.Panorama.INVAdjustInventoryAction.ValidateINV_AdjsInvItmSearchPg(driver, test);
+			appModules.Panorama.INVAdjustInventoryAction.ValidateINV_AdjsInvItmSearchPg(driver,  properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 
 	}
 
-	public String AdjustInventorySubTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String AdjustInventorySubTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder, String ReconciliationType, String HPType, String CICode) throws IOException {
 		String action = "";
 		try {
@@ -59,38 +59,38 @@ public class InvAdjustInventory extends BaseTestCase {
 			result = "Pass";
 
 			action = "AdjustInventory [Navigate]";
-			appModules.Panorama.INVAdjustInventoryAction.NavigateAdjustInventory(driver, test);
+			appModules.Panorama.INVAdjustInventoryAction.NavigateAdjustInventory(driver,  properties, test);
 
 			// Verify Page
 			action = "Inventory Adjustments and Reconciliation [Inventory Item Search - Verify Page]";
-			appModules.Panorama.INVAdjustInventoryAction.ValidateINV_AdjsInvItmSearchPg(driver, test);
+			appModules.Panorama.INVAdjustInventoryAction.ValidateINV_AdjsInvItmSearchPg(driver,  properties, test);
 
 			// Select Cold Chain Adjustment type
 			action = "Inventory Adjustments and Reconciliation [Reconciliation Type - Select]";
-			appModules.Panorama.INVAdjustInventoryAction.SelectReconciliationType(driver, test, ReconciliationType);
+			appModules.Panorama.INVAdjustInventoryAction.SelectReconciliationType(driver,  properties, test, ReconciliationType);
 
 			// Search HP
 			action = "Inventory Adjustments and Reconciliation [HPSearch - Navigate]";
-			appModules.Panorama.INVAdjustInventoryAction.NavigateHPSearch(driver, test);
+			appModules.Panorama.INVAdjustInventoryAction.NavigateHPSearch(driver,  properties, test);
 			action = "HP Search [Add HP]";
-			appModules.Panorama.INVHPPAction.AddHoldingPoint(driver, test, HPType, "");
+			appModules.Panorama.INVHPPAction.AddHoldingPoint(driver,  properties, test, HPType, "");
 			action = "Inventory Adjustments and Reconciliation [ HP - Verify]";
-			appModules.Panorama.INVAdjustInventoryAction.VerifyHPTextBox(driver, test, "");
+			appModules.Panorama.INVAdjustInventoryAction.VerifyHPTextBox(driver,  properties, test, "");
 
 			if (test.getStatus() == Status.PASS) {
 				// continue
 				// TODO:Search CI
 				action = "Inventory Adjustments and Reconciliation [CISearch - Navigate]";
-				appModules.Panorama.INVAdjustInventoryAction.NavigateCISearch(driver, test);
+				appModules.Panorama.INVAdjustInventoryAction.NavigateCISearch(driver,  properties, test);
 				action = "HP Search [Add CI]";
-				appModules.Panorama.INV_CatalogueItemAction.AddCI(driver, test, CICode, "");
+				appModules.Panorama.INV_CatalogueItemAction.AddCI(driver,  properties, test, CICode, "");
 				action = "Inventory Adjustments and Reconciliation [ CI Code - Verify]";
-				appModules.Panorama.INVAdjustInventoryAction.VerifyCICodeTextBox(driver, test, "");
+				appModules.Panorama.INVAdjustInventoryAction.VerifyCICodeTextBox(driver,  properties, test, "");
 
 				if (test.getStatus() == Status.PASS) {
 					// New Adjust
 					action = "Inventory Adjustments and Reconciliation [ NewAdjust Navigate]";
-					appModules.Panorama.INVAdjustInventoryAction.NavigateNewAdjust(driver, test);
+					appModules.Panorama.INVAdjustInventoryAction.NavigateNewAdjust(driver,  properties, test);
 				}
 			}
 
@@ -98,61 +98,61 @@ public class InvAdjustInventory extends BaseTestCase {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 
 	}
 
-	public String ColdChainAdjustmentTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String ColdChainAdjustmentTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
 			result = "Pass";
 			// Thread.sleep(60000);
 
-			result = AdjustInventorySubTest(driver, dataRowNumber, report, test, result, reportFolder,
+			result = AdjustInventorySubTest(driver,  properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder,
 					"Cold Chain Adjustment",ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Inventory Adjustments and Reconciliation [Adjust Cold-Chain Quantity - Verify Page]";
-				appModules.Panorama.INVAdjustInventoryAction.ValidateINV_AdjustCldChnQtyPg(driver, test);
+				appModules.Panorama.INVAdjustInventoryAction.ValidateINV_AdjustCldChnQtyPg(driver,  properties, test);
 			}
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 
 	}
 
-	public String ValueAdjustmentTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String ValueAdjustmentTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
 			result = "Pass";
 			// Thread.sleep(60000);
-			result = AdjustInventorySubTest(driver, dataRowNumber, report, test, result, reportFolder,
+			result = AdjustInventorySubTest(driver,  properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder,
 					"Value Adjustment","", "");
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Inventory Adjustments and Reconciliation [Value Adjustment Details - Verify Page]";
-				appModules.Panorama.INVAdjustInventoryAction.ValidateINV_ValueAdjDetailsPg(driver, test);
+				appModules.Panorama.INVAdjustInventoryAction.ValidateINV_ValueAdjDetailsPg(driver,  properties, test);
 
 				if (test.getStatus() == Status.PASS) {
 					action = "Inventory Adjustments and Reconciliation [Value Adjustment Details - Fill GrossAdjustmentAmount]";
-					appModules.Panorama.INVAdjustInventoryAction.FillGrossAdjustmentAmount(driver, test, "100");
+					appModules.Panorama.INVAdjustInventoryAction.FillGrossAdjustmentAmount(driver,  properties, test, "100");
 
 					action = "Inventory Adjustments and Reconciliation [Value Adjustment Details - Navigate AdjustWeightedAverageCost]";
-					appModules.Panorama.INVAdjustInventoryAction.NavigateAdjustWeightedAverageCost(driver, test);
+					appModules.Panorama.INVAdjustInventoryAction.NavigateAdjustWeightedAverageCost(driver,  properties, test);
 
 					action = "Inventory Adjustments and Reconciliation [PostAdjustment - Verify Page]";
-					appModules.Panorama.INVAdjustInventoryAction.ValidateINV_PostAdjPage(driver, test);
+					appModules.Panorama.INVAdjustInventoryAction.ValidateINV_PostAdjPage(driver,  properties, test);
 				}
 			}
 
@@ -160,32 +160,32 @@ public class InvAdjustInventory extends BaseTestCase {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 
 	}
 
-	public String QOHAdjustmentTest(WebDriver driver, String dataRowNumber, ExtentReports report,
+	public String QOHAdjustmentTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
 			result = "Pass";
 			// Thread.sleep(60000);
-			result = AdjustInventorySubTest(driver, dataRowNumber, report, test, result, reportFolder,
+			result = AdjustInventorySubTest(driver,  properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder,
 					"Quantity On Hand Adjustment","","");
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Inventory Adjustments and Reconciliation [QOH Adjustment Details - Verify Page]";
-				appModules.Panorama.INVAdjustInventoryAction.ValidateINV_QOHAdjDetailsPg(driver, test);
+				appModules.Panorama.INVAdjustInventoryAction.ValidateINV_QOHAdjDetailsPg(driver,  properties, test);
 
 				if (test.getStatus() == Status.PASS) {
 					action = "Inventory Adjustments and Reconciliation [Add Product - Navigate]";
-					appModules.Panorama.INVAdjustInventoryAction.NavigateQOHAdjustmentsAddProduct(driver, test);
+					appModules.Panorama.INVAdjustInventoryAction.NavigateQOHAdjustmentsAddProduct(driver,  properties, test);
 
 					action = "Inventory Adjustments and Reconciliation [Add Product - Verify Page]";
-					appModules.Panorama.INVAdjustInventoryAction.ValidateINV_QOHAdjAddProductPg(driver, test);
+					appModules.Panorama.INVAdjustInventoryAction.ValidateINV_QOHAdjAddProductPg(driver,  properties, test);
 
 				}
 			}
@@ -194,9 +194,9 @@ public class InvAdjustInventory extends BaseTestCase {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5, properties);
 		return result;
 
 	}

@@ -1,51 +1,60 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
+import utility.ObjectRepository;
+
 public class INV_MoveInvExistMovePg extends  pageObjects.BasePage {
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveItemsForm:MoveInventoryItemsSectionMoveInventoryItemProductSection:ajaxCollapsableSection']/table[1]/tbody/tr/th[contains(.,'Product Inventory and Original Location')]")
+public static final String PAGE = "Panorama.INV_MoveInvExistMovePg";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+
+@SearchWith (inPage = INV_MoveInvExistMovePg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PageTitleLabel")
 private WebElement PageTitleLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveItemsForm:MoveInventoryItemsSectionMoveInventoryItemProductSection:newids3920']")
+@SearchWith (inPage = INV_MoveInvExistMovePg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HPLFromLabel")
 private WebElement HPLFromLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveItemsForm:MoveInventoryItemsSectionMoveInventoryItemProductSection:hplCodedisabledReadOnlyValue']")
+@SearchWith (inPage = INV_MoveInvExistMovePg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HPLToLink")
 private WebElement HPLToLink;
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveItemsForm:MoveInventoryItemsSectionMoveInventoryItemProductSection:moveReason']")
+@SearchWith (inPage = INV_MoveInvExistMovePg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReasonToMoveDropDown")
 private WebElement ReasonToMoveDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveItemsForm:MoveInventoryItemsSectionMoveInventoryItemProductSection:destTable:0:moveQuantityTextOutput']")
+@SearchWith (inPage = INV_MoveInvExistMovePg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "QTYToMoveLabel")
 private WebElement QTYToMoveLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveItemsForm:NavigationButtonreport_btn_id']/input")
+@SearchWith (inPage = INV_MoveInvExistMovePg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PrintButton")
 private WebElement PrintButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='moveItemsForm:MoveInventoryItem_msgs_cancel_btn0']")
+@SearchWith (inPage = INV_MoveInvExistMovePg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CancelButton")
 private WebElement CancelButton;
 
-public void click_PageTitleLabel(){
+public void click_PageTitleLabel(Properties properties){
 PageTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PageTitleLabel_Actions(WebDriver driver){
+public void click_PageTitleLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PageTitleLabel).click(PageTitleLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PageTitleLabel_JavascriptExecutor(WebDriver driver){
+public void click_PageTitleLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PageTitleLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PageTitleLabel(){
@@ -72,18 +81,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PageTitleLabel() throws Exception {
-try{
+public WebElement verifyPresent_PageTitleLabel(WebDriver driver, Properties properties){
+if (getElement_PageTitleLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_MoveInvExistMovePg.PAGE, "PageTitleLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PageTitleLabel(driver, properties)==null) return null;
+}
 PageTitleLabel.isDisplayed();
 return PageTitleLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_PageTitleLabel() throws Exception {
+public WebElement verifyEnabled_PageTitleLabel(Properties properties) throws Exception {
 try{
 PageTitleLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
 if(!PageTitleLabel.isEnabled()) {
 throw new Exception("PageTitleLabel is not Enabled");
 }
@@ -93,36 +105,36 @@ return null;
 }
 }
 
-public WebElement getElement_PageTitleLabel(){
+public WebElement getElement_PageTitleLabel(WebDriver driver, Properties properties){
 try{
-return PageTitleLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_MoveInvExistMovePg.PAGE, "PageTitleLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PageTitleLabel(WebDriver driver){
+public void hoverover_PageTitleLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PageTitleLabel).perform();
 PageTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HPLFromLabel(){
+public void click_HPLFromLabel(Properties properties){
 HPLFromLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HPLFromLabel_Actions(WebDriver driver){
+public void click_HPLFromLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HPLFromLabel).click(HPLFromLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HPLFromLabel_JavascriptExecutor(WebDriver driver){
+public void click_HPLFromLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", HPLFromLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_HPLFromLabel(){
@@ -149,18 +161,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_HPLFromLabel() throws Exception {
-try{
+public WebElement verifyPresent_HPLFromLabel(WebDriver driver, Properties properties){
+if (getElement_HPLFromLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_MoveInvExistMovePg.PAGE, "HPLFromLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HPLFromLabel(driver, properties)==null) return null;
+}
 HPLFromLabel.isDisplayed();
 return HPLFromLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_HPLFromLabel() throws Exception {
+public WebElement verifyEnabled_HPLFromLabel(Properties properties) throws Exception {
 try{
 HPLFromLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
 if(!HPLFromLabel.isEnabled()) {
 throw new Exception("HPLFromLabel is not Enabled");
 }
@@ -170,36 +185,36 @@ return null;
 }
 }
 
-public WebElement getElement_HPLFromLabel(){
+public WebElement getElement_HPLFromLabel(WebDriver driver, Properties properties){
 try{
-return HPLFromLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_MoveInvExistMovePg.PAGE, "HPLFromLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_HPLFromLabel(WebDriver driver){
+public void hoverover_HPLFromLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HPLFromLabel).perform();
 HPLFromLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HPLToLink(){
+public void click_HPLToLink(Properties properties){
 HPLToLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HPLToLink_Actions(WebDriver driver){
+public void click_HPLToLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HPLToLink).click(HPLToLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HPLToLink_JavascriptExecutor(WebDriver driver){
+public void click_HPLToLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", HPLToLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_HPLToLink(){
@@ -226,18 +241,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_HPLToLink() throws Exception {
-try{
+public WebElement verifyPresent_HPLToLink(WebDriver driver, Properties properties){
+if (getElement_HPLToLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_MoveInvExistMovePg.PAGE, "HPLToLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HPLToLink(driver, properties)==null) return null;
+}
 HPLToLink.isDisplayed();
 return HPLToLink;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_HPLToLink() throws Exception {
+public WebElement verifyEnabled_HPLToLink(Properties properties) throws Exception {
 try{
 HPLToLink.isDisplayed();
+Thread.sleep(properties.waitLong);
 if(!HPLToLink.isEnabled()) {
 throw new Exception("HPLToLink is not Enabled");
 }
@@ -247,19 +265,19 @@ return null;
 }
 }
 
-public WebElement getElement_HPLToLink(){
+public WebElement getElement_HPLToLink(WebDriver driver, Properties properties){
 try{
-return HPLToLink;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_MoveInvExistMovePg.PAGE, "HPLToLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_HPLToLink(WebDriver driver){
+public void hoverover_HPLToLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HPLToLink).perform();
 HPLToLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ReasonToMoveDropDown(String attributeName, String expectedValue){
@@ -270,18 +288,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReasonToMoveDropDown() throws Exception {
-try{
+public WebElement verifyPresent_ReasonToMoveDropDown(WebDriver driver, Properties properties){
+if (getElement_ReasonToMoveDropDown(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_MoveInvExistMovePg.PAGE, "ReasonToMoveDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReasonToMoveDropDown(driver, properties)==null) return null;
+}
 ReasonToMoveDropDown.isDisplayed();
 return ReasonToMoveDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_ReasonToMoveDropDown() throws Exception {
+public WebElement verifyEnabled_ReasonToMoveDropDown(Properties properties) throws Exception {
 try{
 ReasonToMoveDropDown.isDisplayed();
+Thread.sleep(properties.waitLong);
 if(!ReasonToMoveDropDown.isEnabled()) {
 throw new Exception("ReasonToMoveDropDown is not Enabled");
 }
@@ -291,23 +312,23 @@ return null;
 }
 }
 
-public WebElement getElement_ReasonToMoveDropDown(){
+public WebElement getElement_ReasonToMoveDropDown(WebDriver driver, Properties properties){
 try{
-return ReasonToMoveDropDown;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_MoveInvExistMovePg.PAGE, "ReasonToMoveDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_ReasonToMoveDropDown(String inputdata){
+public void select_ReasonToMoveDropDown(String inputdata, Properties properties){
 if(inputdata.trim().length()==0)return;
 new Select (ReasonToMoveDropDown).selectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void deSelect_ReasonToMoveDropDown(String inputdata){
+public void deSelect_ReasonToMoveDropDown(String inputdata, Properties properties){
 new Select (ReasonToMoveDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getSelectedText_ReasonToMoveDropDown(){
@@ -318,21 +339,21 @@ public String getSelectedID_ReasonToMoveDropDown(){
 return new Select (ReasonToMoveDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
-public void click_QTYToMoveLabel(){
+public void click_QTYToMoveLabel(Properties properties){
 QTYToMoveLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_QTYToMoveLabel_Actions(WebDriver driver){
+public void click_QTYToMoveLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(QTYToMoveLabel).click(QTYToMoveLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_QTYToMoveLabel_JavascriptExecutor(WebDriver driver){
+public void click_QTYToMoveLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", QTYToMoveLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_QTYToMoveLabel(){
@@ -359,18 +380,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_QTYToMoveLabel() throws Exception {
-try{
+public WebElement verifyPresent_QTYToMoveLabel(WebDriver driver, Properties properties){
+if (getElement_QTYToMoveLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_MoveInvExistMovePg.PAGE, "QTYToMoveLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_QTYToMoveLabel(driver, properties)==null) return null;
+}
 QTYToMoveLabel.isDisplayed();
 return QTYToMoveLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_QTYToMoveLabel() throws Exception {
+public WebElement verifyEnabled_QTYToMoveLabel(Properties properties) throws Exception {
 try{
 QTYToMoveLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
 if(!QTYToMoveLabel.isEnabled()) {
 throw new Exception("QTYToMoveLabel is not Enabled");
 }
@@ -380,36 +404,36 @@ return null;
 }
 }
 
-public WebElement getElement_QTYToMoveLabel(){
+public WebElement getElement_QTYToMoveLabel(WebDriver driver, Properties properties){
 try{
-return QTYToMoveLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_MoveInvExistMovePg.PAGE, "QTYToMoveLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_QTYToMoveLabel(WebDriver driver){
+public void hoverover_QTYToMoveLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(QTYToMoveLabel).perform();
 QTYToMoveLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PrintButton(){
+public void click_PrintButton(Properties properties){
 PrintButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PrintButton_Actions(WebDriver driver){
+public void click_PrintButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PrintButton).click(PrintButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PrintButton_JavascriptExecutor(WebDriver driver){
+public void click_PrintButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PrintButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_PrintButton(String attributeName, String expectedValue){
@@ -420,18 +444,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PrintButton() throws Exception {
-try{
+public WebElement verifyPresent_PrintButton(WebDriver driver, Properties properties){
+if (getElement_PrintButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_MoveInvExistMovePg.PAGE, "PrintButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PrintButton(driver, properties)==null) return null;
+}
 PrintButton.isDisplayed();
 return PrintButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_PrintButton() throws Exception {
+public WebElement verifyEnabled_PrintButton(Properties properties) throws Exception {
 try{
 PrintButton.isDisplayed();
+Thread.sleep(properties.waitLong);
 if(!PrintButton.isEnabled()) {
 throw new Exception("PrintButton is not Enabled");
 }
@@ -441,29 +468,29 @@ return null;
 }
 }
 
-public WebElement getElement_PrintButton(){
+public WebElement getElement_PrintButton(WebDriver driver, Properties properties){
 try{
-return PrintButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_MoveInvExistMovePg.PAGE, "PrintButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_CancelButton(){
+public void click_CancelButton(Properties properties){
 CancelButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CancelButton_Actions(WebDriver driver){
+public void click_CancelButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CancelButton).click(CancelButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CancelButton_JavascriptExecutor(WebDriver driver){
+public void click_CancelButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", CancelButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_CancelButton(String attributeName, String expectedValue){
@@ -474,18 +501,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CancelButton() throws Exception {
-try{
+public WebElement verifyPresent_CancelButton(WebDriver driver, Properties properties){
+if (getElement_CancelButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_MoveInvExistMovePg.PAGE, "CancelButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CancelButton(driver, properties)==null) return null;
+}
 CancelButton.isDisplayed();
 return CancelButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_CancelButton() throws Exception {
+public WebElement verifyEnabled_CancelButton(Properties properties) throws Exception {
 try{
 CancelButton.isDisplayed();
+Thread.sleep(properties.waitLong);
 if(!CancelButton.isEnabled()) {
 throw new Exception("CancelButton is not Enabled");
 }
@@ -495,12 +525,61 @@ return null;
 }
 }
 
-public WebElement getElement_CancelButton(){
+public WebElement getElement_CancelButton(WebDriver driver, Properties properties){
 try{
-return CancelButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_MoveInvExistMovePg.PAGE, "CancelButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
+String action = "";
+try {
+action = "INV_MoveInvExistMovePg [PageTitleLabel]";
+if (verifyPresent_PageTitleLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_MoveInvExistMovePg [HPLFromLabel]";
+if (verifyPresent_HPLFromLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_MoveInvExistMovePg [HPLToLink]";
+if (verifyPresent_HPLToLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_MoveInvExistMovePg [ReasonToMoveDropDown]";
+if (verifyPresent_ReasonToMoveDropDown(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_MoveInvExistMovePg [QTYToMoveLabel]";
+if (verifyPresent_QTYToMoveLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_MoveInvExistMovePg [PrintButton]";
+if (verifyPresent_PrintButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_MoveInvExistMovePg [CancelButton]";
+if (verifyPresent_CancelButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
 
 }

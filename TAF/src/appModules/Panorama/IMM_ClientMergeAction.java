@@ -32,7 +32,7 @@ import utility.Util;
 
 public class IMM_ClientMergeAction extends BaseAction{	
 
-	public static void ClientMerge(WebDriver driver,ExtentTest test) throws Exception{
+	public static void ClientMerge(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		String destClientID = "";
@@ -48,31 +48,31 @@ public class IMM_ClientMergeAction extends BaseAction{
 			  action = "Navigate to clientMerge Page";
 			  //iMMPage.click_ClientclientMergeLink();
 			  try {
-			       iMMPage.click_ClientMergeLink();
+			       iMMPage.click_ClientMergeLink(properties);
 			  } catch (ElementNotVisibleException e1)
 			  {
-				  iMMPage.click_ClientLink();
-				  Thread.sleep(Properties.waitShort);
-				  iMMPage.click_ClientMergeLink();
+				  iMMPage.click_ClientLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage.click_ClientMergeLink(properties);
 			  } catch (NoSuchElementException e1)
 			  { 
 				  try {
-				  iMMPage258.click_ClientMergeLink();
+				  iMMPage258.click_ClientMergeLink(properties);
 				  } catch (ElementNotVisibleException e2)
 				  {
-					  iMMPage258.click_ClientLink();
-					  Thread.sleep(Properties.waitShort);
-					  iMMPage258.click_ClientMergeLink();
+					  iMMPage258.click_ClientLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage258.click_ClientMergeLink(properties);
 				  }
 			  }
 			  
-			  if(Util.isAlertPresent()){
-		            System.out.println(Util.isAlertPresent());
-		            Properties.driver.switchTo().alert().accept();
-		            Thread.sleep(Properties.waitLong * 2);
+			  if(Util.isAlertPresent(driver)){
+		            System.out.println(Util.isAlertPresent(driver));
+		            driver.switchTo().alert().accept();
+		            Thread.sleep(properties.waitLong * 2);
 		        }
 			  
-			  if(clientMerge.verifyPresent_ClientMergeLabel()!= null) {
+			  if(clientMerge.verifyPresent_ClientMergeLabel(driver, properties)!= null) {
 				  if(clientMerge.getText_ClientMergeLabel().contains(clientMerge.defaultvalue_ClientMergeLabel()));
 				  test.pass(action + " - verified");
 			  }else {
@@ -80,10 +80,10 @@ public class IMM_ClientMergeAction extends BaseAction{
 			  }
 			  
 			  action = "Select potential match";
-			  if(clientMerge.verifyPresent_PotentialMatchLabel()!= null) {
+			  if(clientMerge.verifyPresent_PotentialMatchLabel(driver, properties)!= null) {
 				  String potentialMatches = clientMerge.getText_PotentialMatchLabel().toString();
 				  if(!potentialMatches.equals('0'))
-				  clientMerge.select_SelectMatchRadioButton();
+				  clientMerge.select_SelectMatchRadioButton(properties);
 					  test.pass(action + " - Selected");
 				}else {
 				  test.fail(action + " - not present");
@@ -91,19 +91,19 @@ public class IMM_ClientMergeAction extends BaseAction{
 			  
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Click Compare Demographics button";
-			  if(clientMerge.verifyPresent_CompareDemoButton()!= null) {
-				  clientMerge.waitForDisabledElement(driver, clientMerge.getElement_CompareDemoButton());
-				 clientMerge.click_CompareDemoButton();
+			  if(clientMerge.verifyPresent_CompareDemoButton(driver, properties)!= null) {
+				  clientMerge.waitForDisabledElement(driver, clientMerge.getElement_CompareDemoButton(driver, properties), properties);
+				 clientMerge.click_CompareDemoButton(properties);
 					  test.pass(action + " - clicked");
 				}else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  //Thread.sleep(Properties.waitLong * 2);
-			  wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_CompareDemoLabel()));
+			  wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_CompareDemoLabel(driver, properties)));
 			  
 			  action = "Verify Compare Demographics page loaded";
-			  if(clientMerge.verifyPresent_CompareDemoLabel()!= null) {
+			  if(clientMerge.verifyPresent_CompareDemoLabel(driver, properties)!= null) {
 				  if(clientMerge.getText_CompareDemoLabel().contains(clientMerge.defaultvalue_CompareDemoLabel()));
 				  test.pass(action + " - verified");
 			  }else {
@@ -111,7 +111,7 @@ public class IMM_ClientMergeAction extends BaseAction{
 			  }
 			  
 			  action = "Copy destination client ID";
-			  if(clientMerge.verifyPresent_DestClientIDLabel()!= null) {
+			  if(clientMerge.verifyPresent_DestClientIDLabel(driver, properties)!= null) {
 				  destClientID = clientMerge.getText_DestClientIDLabel();
 				  test.pass(action + " - copied " + destClientID);
 			 }else {
@@ -119,7 +119,7 @@ public class IMM_ClientMergeAction extends BaseAction{
 		     }
 			  
 			  action = "Copy merging client ID";
-			  if(clientMerge.verifyPresent_MergeClientIDLabel()!= null) {
+			  if(clientMerge.verifyPresent_MergeClientIDLabel(driver, properties)!= null) {
 				  mergeClientID = clientMerge.getText_MergeClientIDLabel();
 				  test.pass(action + " - copied " + mergeClientID);
 			 }else {
@@ -127,9 +127,9 @@ public class IMM_ClientMergeAction extends BaseAction{
 		     }
 			  
 			  action = "Select Pre-Merge report to view for destination client";
-			  if(clientMerge.verifyPresent_PreMergeReportDesDropDown()!= null) {
-				  clientMerge.select_PreMergeReportDesDropDown("RO7200-Pre-Merge Report");
-				  reportID = clientMerge.getElement_PreMergeReportDesLabel().getAttribute("value");
+			  if(clientMerge.verifyPresent_PreMergeReportDesDropDown(driver, properties)!= null) {
+				  clientMerge.select_PreMergeReportDesDropDown("RO7200-Pre-Merge Report", properties);
+				  reportID = clientMerge.getElement_PreMergeReportDesLabel(driver, properties).getAttribute("value");
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -140,9 +140,9 @@ public class IMM_ClientMergeAction extends BaseAction{
 			  String res = "";
 			  
 			  action = "Verify View Pre-Merge report button destination client";
-			  if(clientMerge.verifyPresent_ViewPreMergeReportDesButton()!= null) {
-				  wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_ViewPreMergeReportDesButton()));
-				  res = BaseAction.readReport(driver, Properties.host, request, "GET", Properties.user, Properties.psw, null, "pdf").replaceAll("[^A-Za-z0-9]+", "");
+			  if(clientMerge.verifyPresent_ViewPreMergeReportDesButton(driver, properties)!= null) {
+				  wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_ViewPreMergeReportDesButton(driver, properties)));
+				  res = BaseAction.readReport(driver, properties.host, request, "GET", properties.user, properties.psw, null, "pdf").replaceAll("[^A-Za-z0-9]+", "");
 				  //System.out.println(res);
 				  
 				  test.pass(action + " - Verified");
@@ -163,8 +163,8 @@ public class IMM_ClientMergeAction extends BaseAction{
 		      }
 			  
 			  action = "Select Pre-Merge report to view for merging client";
-			  if(clientMerge.verifyPresent_PreMergeReportMergDropDown()!= null) {
-				  clientMerge.select_PreMergeReportMergDropDown("RO7200-Pre-Merge Report");
+			  if(clientMerge.verifyPresent_PreMergeReportMergDropDown(driver, properties)!= null) {
+				  clientMerge.select_PreMergeReportMergDropDown("RO7200-Pre-Merge Report", properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -173,9 +173,9 @@ public class IMM_ClientMergeAction extends BaseAction{
 			  //request = "/ClientIndicesWeb/BinaryOutputServlet?PRE_MERGE_REPORT_ID=59546&CLIENT_ID=" + mergeClientID;
 			  request = "/ClientIndicesWeb/BinaryOutputServlet?PRE_MERGE_REPORT_ID=" + reportID + "&CLIENT_ID=" + mergeClientID;
 			  action = "Verify View Pre-Merge report button merging client";
-			  if(clientMerge.verifyPresent_ViewPreMergeReportMergButton()!= null) {
-				  wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_ViewPreMergeReportMergButton()));
-				  res = BaseAction.readReport(driver, Properties.host, request, "GET", Properties.user, Properties.psw, null, "pdf").replaceAll("[^A-Za-z0-9]+", "");
+			  if(clientMerge.verifyPresent_ViewPreMergeReportMergButton(driver, properties)!= null) {
+				  wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_ViewPreMergeReportMergButton(driver, properties)));
+				  res = BaseAction.readReport(driver, properties.host, request, "GET", properties.user, properties.psw, null, "pdf").replaceAll("[^A-Za-z0-9]+", "");
 				  test.pass(action + " - Verified");
 			 }else {
 			  test.fail(action + " - not present");
@@ -194,31 +194,31 @@ public class IMM_ClientMergeAction extends BaseAction{
 		      }
 			  
 			  action = "Enter comment";
-			  if(clientMerge.verifyPresent_CommentTextBox()!= null) {
+			  if(clientMerge.verifyPresent_CommentTextBox(driver, properties)!= null) {
 				  //WebElement element1 = driver.findElement(By.xpath(".//*[@id='pageForm_richTextEditor']"));
-				  wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_CommentTextBox()));
-				  Thread.sleep(Properties.waitShort);
-				  clientMerge.getElement_CommentTextBox().sendKeys("Test");
-				  Thread.sleep(Properties.waitShort);
+				  wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_CommentTextBox(driver, properties)));
+				  Thread.sleep(properties.waitShort);
+				  clientMerge.getElement_CommentTextBox(driver, properties).sendKeys("Test");
+				  Thread.sleep(properties.waitShort);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  
 			  action = "Click Start Merge button";
-			  if(clientMerge.verifyPresent_StartMergeButton()!= null) {
-				 clientMerge.click_StartMergeButton();
+			  if(clientMerge.verifyPresent_StartMergeButton(driver, properties)!= null) {
+				 clientMerge.click_StartMergeButton(properties);
 					  test.pass(action + " - clicked");
 				}else {
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitLong * 2);
+			  Thread.sleep(properties.waitLong * 2);
 			  
 			  action = "Verify merge started";
-			  if(clientMerge.verifyPresent_MergeStartedLabel()!= null) {
+			  if(clientMerge.verifyPresent_MergeStartedLabel(driver, properties)!= null) {
 				  if(clientMerge.getText_MergeStartedLabel().contains(clientMerge.defaultvalue_MergeStartedLabel()));
 				  test.pass(action + " - verified");
 			 }else {
@@ -226,8 +226,8 @@ public class IMM_ClientMergeAction extends BaseAction{
 		     }
 			  
 			  action = "Select Pre-Merge report to attach for destination client";
-			  if(clientMerge.verifyPresent_AttachPreMergeReportDesDropDown()!= null) {
-				  clientMerge.select_AttachPreMergeReportDesDropDown("RO7200-Pre-Merge Report");
+			  if(clientMerge.verifyPresent_AttachPreMergeReportDesDropDown(driver, properties)!= null) {
+				  clientMerge.select_AttachPreMergeReportDesDropDown("RO7200-Pre-Merge Report", properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -235,9 +235,9 @@ public class IMM_ClientMergeAction extends BaseAction{
 			  
 			  
 			  action = "Click Attach Pre-Merge report button destination client and verify report attached";
-			  if(clientMerge.verifyPresent_AttachPreMergeReportDesButton()!= null) {
-				  clientMerge.click_AttachPreMergeReportDesButton();
-				  wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_PreMergeReportAttachedDesLabel()));
+			  if(clientMerge.verifyPresent_AttachPreMergeReportDesButton(driver, properties)!= null) {
+				  clientMerge.click_AttachPreMergeReportDesButton(properties);
+				  wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_PreMergeReportAttachedDesLabel(driver, properties)));
 				  if(clientMerge.getText_PreMergeReportAttachedDesLabel().contains("successfully"))
 				  test.pass(action + " - Verified");
 				  else
@@ -249,8 +249,8 @@ public class IMM_ClientMergeAction extends BaseAction{
 			 }
 			  
 			   action = "Select Pre-Merge report to attach for merging client";
-			  if(clientMerge.verifyPresent_AttachPreMergeReportMergDropDown()!= null) {
-				  clientMerge.select_AttachPreMergeReportMergDropDown("RO7200-Pre-Merge Report");
+			  if(clientMerge.verifyPresent_AttachPreMergeReportMergDropDown(driver, properties)!= null) {
+				  clientMerge.select_AttachPreMergeReportMergDropDown("RO7200-Pre-Merge Report", properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -258,9 +258,9 @@ public class IMM_ClientMergeAction extends BaseAction{
 			  
 			 // Thread.sleep(Properties.waitShort);
 			  action = "Click Attach Pre-Merge report button merging client and verify report attached";
-			  if(clientMerge.verifyPresent_AttachPreMergeReportMergButton()!= null) {
-				  clientMerge.click_AttachPreMergeReportMergButton();
-				  wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_PreMergeReportAttachedMergLabel()));
+			  if(clientMerge.verifyPresent_AttachPreMergeReportMergButton(driver, properties)!= null) {
+				  clientMerge.click_AttachPreMergeReportMergButton(properties);
+				  wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_PreMergeReportAttachedMergLabel(driver, properties)));
 				  if(clientMerge.getText_PreMergeReportAttachedMergLabel().contains("successfully"))
 				  test.pass(action + " - Verified");
 				  else
@@ -271,42 +271,42 @@ public class IMM_ClientMergeAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			 
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  
 		  	  action = "Click Preview Merge button";
-			  if(clientMerge.verifyPresent_PreviewMergeButton()!= null) {
-				  clientMerge.click_PreviewMergeButton();
+			  if(clientMerge.verifyPresent_PreviewMergeButton(driver, properties)!= null) {
+				  clientMerge.click_PreviewMergeButton(properties);
 				  test.pass(action + " - clicked");
 			 } else {
 			   test.fail(action + " - not present");
 			 }
 			  
-			  Thread.sleep(Properties.waitLong * 2);
+			  Thread.sleep(properties.waitLong * 2);
 			  
 			  action = "Verify preview merge destination page loaded";
-			  if(clientMerge.verifyPresent_PreviewDestinationClientLabel()!= null) {
+			  if(clientMerge.verifyPresent_PreviewDestinationClientLabel(driver, properties)!= null) {
 				  if(clientMerge.getText_PreviewDestinationClientLabel().contains(clientMerge.defaultvalue_PreviewDestinationClientLabel()));
 				  test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitLong * 2);
+			  Thread.sleep(properties.waitLong * 2);
 			  
 			  action = "Click Submit Merge button";
-			  if(clientMerge.verifyPresent_SubmitMergeButton()!= null) {
-				  clientMerge.click_SubmitMergeButton();
-				  if(Util.isAlertPresent()){
-			            Properties.driver.switchTo().alert().accept();
+			  if(clientMerge.verifyPresent_SubmitMergeButton(driver, properties)!= null) {
+				  clientMerge.click_SubmitMergeButton(properties);
+				  if(Util.isAlertPresent(driver)){
+			            driver.switchTo().alert().accept();
 			      }
 				  test.pass(action + " - clicked");
 			 } else {
 			   test.fail(action + " - not present");
 			 }
 			  
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  action = "Verify merge submitted";
-			  if(clientMerge.verifyPresent_MergeSubmittedLabel()!= null) {
+			  if(clientMerge.verifyPresent_MergeSubmittedLabel(driver, properties)!= null) {
 				  if(clientMerge.getText_MergeSubmittedLabel().contains(clientMerge.defaultvalue_MergeSubmittedLabel()));
 				  test.pass(action + " - verified");
 			 }else {
@@ -314,17 +314,17 @@ public class IMM_ClientMergeAction extends BaseAction{
 		     }
 			  
 			  action = "Click Complete Merge button";
-			  if(clientMerge.verifyPresent_CompleteMergeButton()!= null) {
-				  clientMerge.click_CompleteMergeButton();
+			  if(clientMerge.verifyPresent_CompleteMergeButton(driver, properties)!= null) {
+				  clientMerge.click_CompleteMergeButton(properties);
 				  test.pass(action + " - clicked");
 			 } else {
 			   test.fail(action + " - not present");
 			 }
 			  
-			  Thread.sleep(Properties.waitLong*2);
+			  Thread.sleep(properties.waitLong*2);
 			  
 			  action = "Verify merge completed";
-			  if(clientMerge.verifyPresent_MergeCompletedLabel()!= null) {
+			  if(clientMerge.verifyPresent_MergeCompletedLabel(driver, properties)!= null) {
 				  if(clientMerge.getText_MergeCompletedLabel().contains(clientMerge.defaultvalue_MergeCompletedLabel()));
 				  test.pass(action + " - verified");
 			  }else {

@@ -25,7 +25,7 @@ import utility.Util;
 
 public class IMM_SpecialConsiderationAction extends BaseAction{	
 
-	public static void AddSpecialConsideration(WebDriver driver,ExtentTest test) throws Exception{
+	public static void AddSpecialConsideration(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		try{
@@ -36,31 +36,31 @@ public class IMM_SpecialConsiderationAction extends BaseAction{
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,300)");
 			  action = "Navigate to Special Consideration Page";
 			  try {
-			       iMMPage.click_SpecialConsiderationsLink();
+			       iMMPage.click_SpecialConsiderationsLink(properties);
 			  } catch (ElementNotVisibleException e1)
 			  {
-				  iMMPage.click_ImmunizationsLink();
-				  Thread.sleep(Properties.waitShort);
-				  iMMPage.click_SpecialConsiderationsLink();
+				  iMMPage.click_ImmunizationsLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage.click_SpecialConsiderationsLink(properties);
 			  } catch (NoSuchElementException e1)
 			  { 
 				  try {
-				  iMMPage258.click_SpecialConsiderationsLink();
+				  iMMPage258.click_SpecialConsiderationsLink(properties);
 				  } catch (ElementNotVisibleException e2)
 				  {
-					  iMMPage258.click_ImmunizationsLink();
-					  Thread.sleep(Properties.waitShort);
-					  iMMPage258.click_SpecialConsiderationsLink();
+					  iMMPage258.click_ImmunizationsLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage258.click_SpecialConsiderationsLink(properties);
 				  }
 			  }
 			  
-			  if(Util.isAlertPresent()){
-		            System.out.println(Util.isAlertPresent());
-		            Properties.driver.switchTo().alert().accept();
-		            Thread.sleep(Properties.waitLong * 2);
+			  if(Util.isAlertPresent(driver)){
+		            System.out.println(Util.isAlertPresent(driver));
+		            properties.driver.switchTo().alert().accept();
+		            Thread.sleep(properties.waitLong * 2);
 		        }
 			  
-			  if(spConsideration.verifyPresent_SpConsiderationsLabel()!= null) {
+			  if(spConsideration.verifyPresent_SpConsiderationsLabel(driver, properties)!= null) {
 				  if(spConsideration.verifyText_SpConsiderationsLabel(spConsideration.defaultvalue_SpConsiderationsLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -72,15 +72,15 @@ public class IMM_SpecialConsiderationAction extends BaseAction{
 			  }
 			  
 			  action = "Click Add Special Consideration";
-			  if(spConsideration.verifyPresent_AddButton()!= null) {
-				  	  spConsideration.click_AddButton();
+			  if(spConsideration.verifyPresent_AddButton(driver, properties)!= null) {
+				  	  spConsideration.click_AddButton(properties);
 					  test.pass(action + " - Clicked");
 				}else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "Verify Special Consideration window";
-			  if(spConsideration.verifyPresent_AddSpConsWindowLabel()!= null) {
+			  if(spConsideration.verifyPresent_AddSpConsWindowLabel(driver, properties)!= null) {
 				  if(spConsideration.verifyText_AddSpConsWindowLabel(spConsideration.defaultvalue_AddSpConsWindowLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -92,8 +92,8 @@ public class IMM_SpecialConsiderationAction extends BaseAction{
 			  }
 			  
 			  action = "Click Reason";
-			  if(spConsideration.verifyPresent_ReasonButton()!= null) {
-				  spConsideration.click_ReasonButton();
+			  if(spConsideration.verifyPresent_ReasonButton(driver, properties)!= null) {
+				  spConsideration.click_ReasonButton(properties);
 				  test.pass(action + " - Clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -101,18 +101,18 @@ public class IMM_SpecialConsiderationAction extends BaseAction{
 			  //Thread.sleep(Properties.waitShort);
 			  
 			  action = "Select Reason";
-			  if(spConsideration.verifyPresent_ReasonLabel()!= null) {
-				  spConsideration.waitForDisabledElement(driver, spConsideration.getElement_ReasonLabel());
-				  spConsideration.click_ReasonLabel();
+			  if(spConsideration.verifyPresent_ReasonLabel(driver, properties)!= null) {
+				  spConsideration.waitForDisabledElement(driver, spConsideration.getElement_ReasonLabel(driver, properties), properties);
+				  spConsideration.click_ReasonLabel(properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Click Antigen";
-			  if(spConsideration.verifyPresent_AntigenButton()!= null) {
-				  spConsideration.waitForDisabledElement(driver, spConsideration.getElement_AntigenButton());
-				  spConsideration.click_AntigenButton();
+			  if(spConsideration.verifyPresent_AntigenButton(driver, properties)!= null) {
+				  spConsideration.waitForDisabledElement(driver, spConsideration.getElement_AntigenButton(driver, properties), properties);
+				  spConsideration.click_AntigenButton(properties);
 				  test.pass(action + " - Clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -120,16 +120,16 @@ public class IMM_SpecialConsiderationAction extends BaseAction{
 			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select Antigen";
-			  if(spConsideration.verifyPresent_AntigenLabel()!= null) {
-				  spConsideration.waitForDisabledElement(driver, spConsideration.getElement_AntigenLabel());
-				  spConsideration.click_AntigenLabel();
+			  if(spConsideration.verifyPresent_AntigenLabel(driver, properties)!= null) {
+				  spConsideration.waitForDisabledElement(driver, spConsideration.getElement_AntigenLabel(driver, properties), properties);
+				  spConsideration.click_AntigenLabel(properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Enter Comment";
-			  if(spConsideration.verifyPresent_CommentTextBox()!= null) {
+			  if(spConsideration.verifyPresent_CommentTextBox(driver, properties)!= null) {
 				  spConsideration.fill_CommentTextBox("Privacy Disclaimer: Access to the System is governed and restricted by organizational privacy and protection policies. Privacy Legislation applies to all use and/or disclosure of health information.",100);
 				  test.pass(action + " - entered");
 			 }else {
@@ -137,35 +137,35 @@ public class IMM_SpecialConsiderationAction extends BaseAction{
 		     }
 			  
 			  action = "Click Apply Special Consideration";
-			  if(spConsideration.verifyPresent_ApplyButton()!= null) {
-				  spConsideration.click_ApplyButton();
+			  if(spConsideration.verifyPresent_ApplyButton(driver, properties)!= null) {
+				  spConsideration.click_ApplyButton(properties);
 				  test.pass(action + " - Clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  
 			  action = "Verify Special Consideration added";
-			  if(spConsideration.verifyPresent_SelectRadioButton()!= null) {
+			  if(spConsideration.verifyPresent_SelectRadioButton(driver, properties)!= null) {
 				  test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Click Save Special Consideration";
-			  if(spConsideration.verifyPresent_SaveButton()!= null) {
-				  spConsideration.click_SaveButton();
+			  if(spConsideration.verifyPresent_SaveButton(driver, properties)!= null) {
+				  spConsideration.click_SaveButton(properties);
 				  test.pass(action + " - Clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  
 			  WebDriverWait wait = new WebDriverWait(driver, 60); 
 			  WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
 			  
 			  action = "Verify Special Consideration saved successfully";
-			  if(spConsideration.verifyPresent_SpConsiderationsSavedLabel()!= null) {
+			  if(spConsideration.verifyPresent_SpConsiderationsSavedLabel(driver, properties)!= null) {
 				  if(spConsideration.verifyText_SpConsiderationsSavedLabel(spConsideration.defaultvalue_SpConsiderationsSavedLabel())) {
 					  test.pass(action + " - verified");
 				  }else {

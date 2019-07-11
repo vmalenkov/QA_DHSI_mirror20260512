@@ -31,7 +31,7 @@ import utility.Util;
 
 public class IMM_SubjectSummaryAction extends BaseAction{	
 
-	public static void SubjectSummary(WebDriver driver,ExtentTest test) throws Exception{
+	public static void SubjectSummary(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		try{
@@ -42,31 +42,31 @@ public class IMM_SubjectSummaryAction extends BaseAction{
 			  
 			  action = "Navigate to Subject Summary Page";
 			  try {
-				  iMMPage.click_SubjectSummaryLink();
+				  iMMPage.click_SubjectSummaryLink(properties);
 			  } catch (ElementNotVisibleException e1)
 			  {
-				  iMMPage.click_ImmunizationsLink();
-				  Thread.sleep(Properties.waitShort);
-				  iMMPage.click_SubjectSummaryLink();
+				  iMMPage.click_ImmunizationsLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage.click_SubjectSummaryLink(properties);
 			  } catch (NoSuchElementException e1)
 			  { 
 				  try {
-				  iMMPage258.click_SubjectSummaryLink();
+				  iMMPage258.click_SubjectSummaryLink(properties);
 				  } catch (ElementNotVisibleException e2)
 				  {
-					  iMMPage258.click_ImmunizationsLink();
-					  Thread.sleep(Properties.waitShort);
-					  iMMPage258.click_SubjectSummaryLink();
+					  iMMPage258.click_ImmunizationsLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage258.click_SubjectSummaryLink(properties);
 				  }
 			  }
 			  
-			  if(Util.isAlertPresent()){
-		            System.out.println(Util.isAlertPresent());
-		            Properties.driver.switchTo().alert().accept();
-		            Thread.sleep(Properties.waitLong * 2);
+			  if(Util.isAlertPresent(driver)){
+		            System.out.println(Util.isAlertPresent(driver));
+		            properties.driver.switchTo().alert().accept();
+		            Thread.sleep(properties.waitLong * 2);
 		        }
 			  			  
-			  if(subjectSummary.verifyPresent_SubjectSummaryLabel()!= null) {
+			  if(subjectSummary.verifyPresent_SubjectSummaryLabel(driver, properties)!= null) {
 				  if(subjectSummary.verifyText_SubjectSummaryLabel(subjectSummary.defaultvalue_SubjectSummaryLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -78,22 +78,22 @@ public class IMM_SubjectSummaryAction extends BaseAction{
 			  }
 			  
 			  action = "Verify immunization encounter presence";
-			  if(subjectSummary.verifyPresent_EncounterTotalLabel()!= null) {
+			  if(subjectSummary.verifyPresent_EncounterTotalLabel(driver, properties)!= null) {
 				  test.pass(action + " - verified");
 				}else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "Click encounter date";
-			  if(subjectSummary.verifyPresent_DateLink()!= null) {
-				  subjectSummary.click_DateLink();
+			  if(subjectSummary.verifyPresent_DateLink(driver, properties)!= null) {
+				  subjectSummary.click_DateLink(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Verify encounter details page displays";
-			  if(subjectSummary.verifyPresent_EncounterDetailsLabel()!= null) {
+			  if(subjectSummary.verifyPresent_EncounterDetailsLabel(driver, properties)!= null) {
 				  if(subjectSummary.verifyText_EncounterDetailsLabel(subjectSummary.defaultvalue_EncounterDetailsLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -105,7 +105,7 @@ public class IMM_SubjectSummaryAction extends BaseAction{
 			  }
 			  
 			   action = "Verify immunization link presence";
-			   if(subjectSummary.verifyPresent_ImmunizationLink()!= null) {
+			   if(subjectSummary.verifyPresent_ImmunizationLink(driver, properties)!= null) {
 				  test.pass(action + " - verified");
 				 }else {
 				  test.fail(action + " - not present");

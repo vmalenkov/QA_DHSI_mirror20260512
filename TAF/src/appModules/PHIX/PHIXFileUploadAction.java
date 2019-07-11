@@ -18,15 +18,15 @@ import utility.Properties;
 import utility.Util;
 
 public class PHIXFileUploadAction extends BaseAction{	
-	public static void browseFile(WebDriver driver,ExtentTest test, String fileName) throws Exception{
+	public static void browseFile(WebDriver driver, Properties properties, ExtentTest test, String fileName) throws Exception{
 		String action = "";
-		Util.printLog(test,"action: browseFile",6);
-		Util.printLog(test,"	fileName: " + fileName,6);
+		Util.printLog(test,"action: browseFile",6, properties);
+		Util.printLog(test,"	fileName: " + fileName,6, properties);
 		try{
 			  pageObjects.PHIX.PHIXFileUploadPage PHIXFileUploadPage=PageFactory.initElements(driver, pageObjects.PHIX.PHIXFileUploadPage.class);
 			  
 			  action = "PHIX [BrowseButton]";			  
-			  PHIXFileUploadPage.click_BrowseButton_Actions(driver);	
+			  PHIXFileUploadPage.click_BrowseButton_Actions(driver, properties);	
 			  test.pass(action + " - clicked");
 			  
 			  action = "PHIX [Browse File]";	  			  
@@ -43,7 +43,7 @@ public class PHIXFileUploadAction extends BaseAction{
 			  r.keyRelease(KeyEvent.VK_ENTER);
 			  			  
 			  // switch back
-			  if(!ifAlertPresentSwitchToIt(driver)){
+			  if(!ifAlertPresentSwitchToIt(driver, properties)){
 				  driver.switchTo().activeElement();
 				  test.pass(action + " - path set");
 			  }else{
@@ -56,10 +56,10 @@ public class PHIXFileUploadAction extends BaseAction{
 		}
 	}
 	
-	public static void validateFileSelected(WebDriver driver,ExtentTest test, String fileName) throws Exception{
+	public static void validateFileSelected(WebDriver driver, Properties properties, ExtentTest test, String fileName) throws Exception{
 		String action = "";
-		Util.printLog(test,"action: validateFileSelected",6);
-		Util.printLog(test,"	fileName: " + fileName,6);
+		Util.printLog(test,"action: validateFileSelected",6, properties);
+		Util.printLog(test,"	fileName: " + fileName,6, properties);
 		try{
 			  pageObjects.PHIX.PHIXFileUploadPage PHIXFileUploadPage=PageFactory.initElements(driver, pageObjects.PHIX.PHIXFileUploadPage.class);
 			  
@@ -76,11 +76,11 @@ public class PHIXFileUploadAction extends BaseAction{
 		}
 	}
 	
-	public static void uploadFile(WebDriver driver,ExtentTest test,String psw, String sourceType) throws Exception{
+	public static void uploadFile(WebDriver driver, Properties properties, ExtentTest test,String psw, String sourceType) throws Exception{
 		String action = "";
-		Util.printLog(test,"action: uploadFile",6);
-		Util.printLog(test,"	psw: " + psw,6);
-		Util.printLog(test,"	sourceType: " + sourceType,6);
+		Util.printLog(test,"action: uploadFile",6, properties);
+		Util.printLog(test,"	psw: " + psw,6, properties);
+		Util.printLog(test,"	sourceType: " + sourceType,6, properties);
 		try{
 			  pageObjects.PHIX.PHIXFileUploadPage PHIXFileUploadPage=PageFactory.initElements(driver, pageObjects.PHIX.PHIXFileUploadPage.class);
 
@@ -91,17 +91,17 @@ public class PHIXFileUploadAction extends BaseAction{
 			  
 			  r.keyPress(KeyEvent.VK_TAB);
 			  r.keyRelease(KeyEvent.VK_TAB);
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  
 			  action = "PHIX [Source Type]";
-			  PHIXFileUploadPage.select_SourceTypeDropDown(sourceType);
+			  PHIXFileUploadPage.select_SourceTypeDropDown(sourceType, properties);
 			  test.pass(action + " - selected");
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			 
 			  action = "PHIX [Upload Button]";
-			  PHIXFileUploadPage.click_UploadButton_Actions(driver);
+			  PHIXFileUploadPage.click_UploadButton_Actions(driver, properties);
 			  test.pass(action + " - clicked");	
-			  Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 				 
 			  action = "PHIX [UploadResults]";
 			  if(PHIXFileUploadPage.getText_UploadResultsLabel().indexOf(PHIXFileUploadPage.defaultvalue_UploadResultsLabel())>-1){

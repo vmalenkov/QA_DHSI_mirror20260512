@@ -31,7 +31,7 @@ import utility.Util;
 
 public class IMM_WarningsAction extends BaseAction{	
 
-	public static void AddWarning(WebDriver driver,ExtentTest test) throws Exception{
+	public static void AddWarning(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		try{
@@ -43,31 +43,31 @@ public class IMM_WarningsAction extends BaseAction{
 			  action = "Navigate to Warnings Page";
 			  //iMMPage.click_ClientWarningsLink();
 			  try {
-			       iMMPage.click_ClientWarningsLink();
+			       iMMPage.click_ClientWarningsLink(properties);
 			  } catch (ElementNotVisibleException e1)
 			  {
-				  iMMPage.click_ClientLink();
-				  Thread.sleep(Properties.waitShort);
-				  iMMPage.click_ClientWarningsLink();
+				  iMMPage.click_ClientLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage.click_ClientWarningsLink(properties);
 			  } catch (NoSuchElementException e1)
 			  { 
 				  try {
-				  iMMPage258.click_ClientWarningsLink();
+				  iMMPage258.click_ClientWarningsLink(properties);
 				  } catch (ElementNotVisibleException e2)
 				  {
-					  iMMPage258.click_ClientLink();
-					  Thread.sleep(Properties.waitShort);
-					  iMMPage258.click_ClientWarningsLink();
+					  iMMPage258.click_ClientLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage258.click_ClientWarningsLink(properties);
 				  }
 			  }
 			  
-			  if(Util.isAlertPresent()){
-		            System.out.println(Util.isAlertPresent());
-		            Properties.driver.switchTo().alert().accept();
-		            Thread.sleep(Properties.waitLong * 2);
+			  if(Util.isAlertPresent(driver)){
+		            System.out.println(Util.isAlertPresent(driver));
+		            properties.driver.switchTo().alert().accept();
+		            Thread.sleep(properties.waitLong * 2);
 		        }
 			  
-			  if(warnings.verifyPresent_WarningsLabel()!= null) {
+			  if(warnings.verifyPresent_WarningsLabel(driver, properties)!= null) {
 				  if(warnings.verifyText_WarningsLabel(warnings.defaultvalue_WarningsLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -79,16 +79,16 @@ public class IMM_WarningsAction extends BaseAction{
 			  }
 			  
 			  action = "Click Add button";
-			  if(warnings.verifyPresent_AddButton()!= null) {
-				  warnings.click_AddButton();
+			  if(warnings.verifyPresent_AddButton(driver, properties)!= null) {
+				  warnings.click_AddButton(properties);
 					  test.pass(action + " - Clicked");
 				}else {
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  action = "Verify Add warnings window title";
-			  if(warnings.verifyPresent_AddWarningWindowLabel()!= null) {
+			  if(warnings.verifyPresent_AddWarningWindowLabel(driver, properties)!= null) {
 				  if(warnings.verifyText_AddWarningWindowLabel(warnings.defaultvalue_AddWarningWindowLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -99,19 +99,19 @@ public class IMM_WarningsAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  action = "Enter Message";
-			  if(warnings.verifyPresent_MessageTextBox()!= null) {
+			  if(warnings.verifyPresent_MessageTextBox(driver, properties)!= null) {
 				  warnings.fill_MessageTextBox("Privacy Disclaimer: Access to the System is governed and restricted by organizational privacy and protection policies. Privacy Legislation applies to all use and/or disclosure of health information.", 100);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  action = "Click Apply button";
-			  if(warnings.verifyPresent_ApplyButton()!= null) {
-				  warnings.click_ApplyButton();
+			  if(warnings.verifyPresent_ApplyButton(driver, properties)!= null) {
+				  warnings.click_ApplyButton(properties);
 				  test.pass(action + " - Clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -119,7 +119,7 @@ public class IMM_WarningsAction extends BaseAction{
 			  
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Warning added";
-			  if(warnings.verifyPresent_SelectRadioButton()!= null) {
+			  if(warnings.verifyPresent_SelectRadioButton(driver, properties)!= null) {
 				  test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
@@ -127,19 +127,19 @@ public class IMM_WarningsAction extends BaseAction{
 			 
 			  //Thread.sleep(Properties.waitShort);
 		  	  action = "Click Save button";
-			  if(warnings.verifyPresent_SaveButton()!= null) {
-				  warnings.waitForDisabledElement(driver, warnings.getElement_SaveButton());
-				  warnings.click_SaveButton();
+			  if(warnings.verifyPresent_SaveButton(driver, properties)!= null) {
+				  warnings.waitForDisabledElement(driver, warnings.getElement_SaveButton(driver, properties), properties);
+				  warnings.click_SaveButton(properties);
 				  test.pass(action + " - clicked");
 			 } else {
 			   test.fail(action + " - not present");
 			 }
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  WebDriverWait wait = new WebDriverWait(driver, 10); 
 			  WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
 			  
 			  action = "Verify warning saved successfully";
-			  if(warnings.verifyPresent_WarningSavedLabel()!= null) {
+			  if(warnings.verifyPresent_WarningSavedLabel(driver, properties)!= null) {
 				  if(warnings.verifyText_WarningSavedLabel(warnings.defaultvalue_WarningSavedLabel())) {
 					  test.pass(action + " - verified");
 				  }else {

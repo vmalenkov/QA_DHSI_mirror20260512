@@ -31,7 +31,7 @@ import utility.Util;
 
 public class IMM_ResolvedClientMatchesAction extends BaseAction{	
 
-	public static void ResolvedClientMatches(WebDriver driver,ExtentTest test) throws Exception{
+	public static void ResolvedClientMatches(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		try{
@@ -43,31 +43,31 @@ public class IMM_ResolvedClientMatchesAction extends BaseAction{
 			  action = "Navigate to Resolved Client Matches Page";
 			  //iMMPage.click_ClientWarningsLink();
 			  try {
-			       iMMPage.click_ResolvedClientMatchesLink();
+			       iMMPage.click_ResolvedClientMatchesLink(properties);
 			  } catch (ElementNotVisibleException e1)
 			  {
-				  iMMPage.click_ClientLink();
-				  Thread.sleep(Properties.waitShort);
-				  iMMPage.click_ResolvedClientMatchesLink();
+				  iMMPage.click_ClientLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage.click_ResolvedClientMatchesLink(properties);
 			  } catch (NoSuchElementException e1)
 			  { 
 				  try {
-				  iMMPage258.click_ResolvedClientMatchesLink();
+				  iMMPage258.click_ResolvedClientMatchesLink(properties);
 				  } catch (ElementNotVisibleException e2)
 				  {
-					  iMMPage258.click_ClientLink();
-					  Thread.sleep(Properties.waitShort);
-					  iMMPage258.click_ResolvedClientMatchesLink();
+					  iMMPage258.click_ClientLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage258.click_ResolvedClientMatchesLink(properties);
 				  }
 			  }
 			  
-			  if(Util.isAlertPresent()){
-		            System.out.println(Util.isAlertPresent());
-		            Properties.driver.switchTo().alert().accept();
-		            Thread.sleep(Properties.waitLong * 2);
+			  if(Util.isAlertPresent(driver)){
+		            System.out.println(Util.isAlertPresent(driver));
+		            properties.driver.switchTo().alert().accept();
+		            Thread.sleep(properties.waitLong * 2);
 		        }
 			  
-			  if(resolvedClient.verifyPresent_ResolvedClientLabel()!= null) {
+			  if(resolvedClient.verifyPresent_ResolvedClientLabel(driver, properties)!= null) {
 				  if(resolvedClient.verifyText_ResolvedClientLabel(resolvedClient.defaultvalue_ResolvedClientLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -79,7 +79,7 @@ public class IMM_ResolvedClientMatchesAction extends BaseAction{
 			  }
 			  
 			  action = "Verify Resolved Client Matches displays merged client";
-			  if(resolvedClient.verifyPresent_ResolvedClientNameLabel()!= null){
+			  if(resolvedClient.verifyPresent_ResolvedClientNameLabel(driver, properties)!= null){
 				  if(resolvedClient.getText_ResolvedClientNameLabel().contains(Client.LastName))
 				  {
 				  test.pass(action + " - verified");

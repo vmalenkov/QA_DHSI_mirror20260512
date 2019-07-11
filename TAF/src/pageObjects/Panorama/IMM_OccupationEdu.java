@@ -1,9 +1,11 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
@@ -103,21 +105,21 @@ return defaultvalue_OccuEduSavedLabel;
 }
 
 
-public void click_OccupationEduLabel(){
+public void click_OccupationEduLabel(Properties properties){
 OccupationEduLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OccupationEduLabel_Actions(WebDriver driver){
+public void click_OccupationEduLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(OccupationEduLabel).click(OccupationEduLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OccupationEduLabel_JavascriptExecutor(WebDriver driver){
+public void click_OccupationEduLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", OccupationEduLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_OccupationEduLabel(){
@@ -144,21 +146,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_OccupationEduLabel(){
-if (getElement_OccupationEduLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "OccupationEduLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_OccupationEduLabel()==null) return null;
+public WebElement verifyPresent_OccupationEduLabel(WebDriver driver, Properties properties){
+if (getElement_OccupationEduLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "OccupationEduLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_OccupationEduLabel(driver, properties)==null) return null;
 }
 OccupationEduLabel.isDisplayed();
 return OccupationEduLabel;
 }
 
-public WebElement verifyEnabled_OccupationEduLabel() throws Exception {
+public WebElement verifyEnabled_OccupationEduLabel(Properties properties) throws Exception {
 try{
 OccupationEduLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!OccupationEduLabel.isEnabled()) {
 throw new Exception("OccupationEduLabel is not Enabled");
 }
@@ -168,36 +170,36 @@ return null;
 }
 }
 
-public WebElement getElement_OccupationEduLabel(){
+public WebElement getElement_OccupationEduLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "OccupationEduLabel");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "OccupationEduLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_OccupationEduLabel(WebDriver driver){
+public void hoverover_OccupationEduLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(OccupationEduLabel).perform();
 OccupationEduLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddEducationButton(){
+public void click_AddEducationButton(Properties properties){
 AddEducationButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddEducationButton_Actions(WebDriver driver){
+public void click_AddEducationButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AddEducationButton).click(AddEducationButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddEducationButton_JavascriptExecutor(WebDriver driver){
+public void click_AddEducationButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AddEducationButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AddEducationButton(String attributeName, String expectedValue){
@@ -208,21 +210,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AddEducationButton(){
-if (getElement_AddEducationButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AddEducationButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AddEducationButton()==null) return null;
+public WebElement verifyPresent_AddEducationButton(WebDriver driver, Properties properties){
+if (getElement_AddEducationButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "AddEducationButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddEducationButton(driver, properties)==null) return null;
 }
 AddEducationButton.isDisplayed();
 return AddEducationButton;
 }
 
-public WebElement verifyEnabled_AddEducationButton() throws Exception {
+public WebElement verifyEnabled_AddEducationButton(Properties properties) throws Exception {
 try{
 AddEducationButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AddEducationButton.isEnabled()) {
 throw new Exception("AddEducationButton is not Enabled");
 }
@@ -232,29 +234,29 @@ return null;
 }
 }
 
-public WebElement getElement_AddEducationButton(){
+public WebElement getElement_AddEducationButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AddEducationButton");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "AddEducationButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_AddEducationInfoLabel(){
+public void click_AddEducationInfoLabel(Properties properties){
 AddEducationInfoLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddEducationInfoLabel_Actions(WebDriver driver){
+public void click_AddEducationInfoLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AddEducationInfoLabel).click(AddEducationInfoLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddEducationInfoLabel_JavascriptExecutor(WebDriver driver){
+public void click_AddEducationInfoLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AddEducationInfoLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_AddEducationInfoLabel(){
@@ -281,21 +283,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AddEducationInfoLabel(){
-if (getElement_AddEducationInfoLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AddEducationInfoLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AddEducationInfoLabel()==null) return null;
+public WebElement verifyPresent_AddEducationInfoLabel(WebDriver driver, Properties properties){
+if (getElement_AddEducationInfoLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "AddEducationInfoLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddEducationInfoLabel(driver, properties)==null) return null;
 }
 AddEducationInfoLabel.isDisplayed();
 return AddEducationInfoLabel;
 }
 
-public WebElement verifyEnabled_AddEducationInfoLabel() throws Exception {
+public WebElement verifyEnabled_AddEducationInfoLabel(Properties properties) throws Exception {
 try{
 AddEducationInfoLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AddEducationInfoLabel.isEnabled()) {
 throw new Exception("AddEducationInfoLabel is not Enabled");
 }
@@ -305,19 +307,19 @@ return null;
 }
 }
 
-public WebElement getElement_AddEducationInfoLabel(){
+public WebElement getElement_AddEducationInfoLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AddEducationInfoLabel");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "AddEducationInfoLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_AddEducationInfoLabel(WebDriver driver){
+public void hoverover_AddEducationInfoLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AddEducationInfoLabel).perform();
 AddEducationInfoLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_SchoolTextBox(String expectedValue, long millis) throws Exception {
@@ -328,14 +330,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_SchoolTextBox(){
+public  void clear_SchoolTextBox(Properties properties){
 SchoolTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SchoolTextBox(){
+public void click_SchoolTextBox(Properties properties){
 SchoolTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_SchoolTextBox(){
@@ -362,21 +364,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SchoolTextBox(){
-if (getElement_SchoolTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SchoolTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SchoolTextBox()==null) return null;
+public WebElement verifyPresent_SchoolTextBox(WebDriver driver, Properties properties){
+if (getElement_SchoolTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "SchoolTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SchoolTextBox(driver, properties)==null) return null;
 }
 SchoolTextBox.isDisplayed();
 return SchoolTextBox;
 }
 
-public WebElement verifyEnabled_SchoolTextBox() throws Exception {
+public WebElement verifyEnabled_SchoolTextBox(Properties properties) throws Exception {
 try{
 SchoolTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SchoolTextBox.isEnabled()) {
 throw new Exception("SchoolTextBox is not Enabled");
 }
@@ -386,36 +388,36 @@ return null;
 }
 }
 
-public WebElement getElement_SchoolTextBox(){
+public WebElement getElement_SchoolTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SchoolTextBox");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "SchoolTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_SchoolTextBox(WebDriver driver){
+public void hoverover_SchoolTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SchoolTextBox).perform();
 SchoolTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SchoolLabel(){
+public void click_SchoolLabel(Properties properties){
 SchoolLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SchoolLabel_Actions(WebDriver driver){
+public void click_SchoolLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SchoolLabel).click(SchoolLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SchoolLabel_JavascriptExecutor(WebDriver driver){
+public void click_SchoolLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SchoolLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_SchoolLabel(){
@@ -442,21 +444,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SchoolLabel(){
-if (getElement_SchoolLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SchoolLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SchoolLabel()==null) return null;
+public WebElement verifyPresent_SchoolLabel(WebDriver driver, Properties properties){
+if (getElement_SchoolLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "SchoolLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SchoolLabel(driver, properties)==null) return null;
 }
 SchoolLabel.isDisplayed();
 return SchoolLabel;
 }
 
-public WebElement verifyEnabled_SchoolLabel() throws Exception {
+public WebElement verifyEnabled_SchoolLabel(Properties properties) throws Exception {
 try{
 SchoolLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SchoolLabel.isEnabled()) {
 throw new Exception("SchoolLabel is not Enabled");
 }
@@ -466,36 +468,36 @@ return null;
 }
 }
 
-public WebElement getElement_SchoolLabel(){
+public WebElement getElement_SchoolLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SchoolLabel");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "SchoolLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_SchoolLabel(WebDriver driver){
+public void hoverover_SchoolLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SchoolLabel).perform();
 SchoolLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SchoolYearButton(){
+public void click_SchoolYearButton(Properties properties){
 SchoolYearButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SchoolYearButton_Actions(WebDriver driver){
+public void click_SchoolYearButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SchoolYearButton).click(SchoolYearButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SchoolYearButton_JavascriptExecutor(WebDriver driver){
+public void click_SchoolYearButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SchoolYearButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SchoolYearButton(String attributeName, String expectedValue){
@@ -506,21 +508,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SchoolYearButton(){
-if (getElement_SchoolYearButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SchoolYearButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SchoolYearButton()==null) return null;
+public WebElement verifyPresent_SchoolYearButton(WebDriver driver, Properties properties){
+if (getElement_SchoolYearButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "SchoolYearButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SchoolYearButton(driver, properties)==null) return null;
 }
 SchoolYearButton.isDisplayed();
 return SchoolYearButton;
 }
 
-public WebElement verifyEnabled_SchoolYearButton() throws Exception {
+public WebElement verifyEnabled_SchoolYearButton(Properties properties) throws Exception {
 try{
 SchoolYearButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SchoolYearButton.isEnabled()) {
 throw new Exception("SchoolYearButton is not Enabled");
 }
@@ -530,29 +532,29 @@ return null;
 }
 }
 
-public WebElement getElement_SchoolYearButton(){
+public WebElement getElement_SchoolYearButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SchoolYearButton");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "SchoolYearButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_SchoolYearLabel(){
+public void click_SchoolYearLabel(Properties properties){
 SchoolYearLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SchoolYearLabel_Actions(WebDriver driver){
+public void click_SchoolYearLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SchoolYearLabel).click(SchoolYearLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SchoolYearLabel_JavascriptExecutor(WebDriver driver){
+public void click_SchoolYearLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SchoolYearLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_SchoolYearLabel(){
@@ -579,21 +581,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SchoolYearLabel(){
-if (getElement_SchoolYearLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SchoolYearLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SchoolYearLabel()==null) return null;
+public WebElement verifyPresent_SchoolYearLabel(WebDriver driver, Properties properties){
+if (getElement_SchoolYearLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "SchoolYearLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SchoolYearLabel(driver, properties)==null) return null;
 }
 SchoolYearLabel.isDisplayed();
 return SchoolYearLabel;
 }
 
-public WebElement verifyEnabled_SchoolYearLabel() throws Exception {
+public WebElement verifyEnabled_SchoolYearLabel(Properties properties) throws Exception {
 try{
 SchoolYearLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SchoolYearLabel.isEnabled()) {
 throw new Exception("SchoolYearLabel is not Enabled");
 }
@@ -603,36 +605,36 @@ return null;
 }
 }
 
-public WebElement getElement_SchoolYearLabel(){
+public WebElement getElement_SchoolYearLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SchoolYearLabel");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "SchoolYearLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_SchoolYearLabel(WebDriver driver){
+public void hoverover_SchoolYearLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SchoolYearLabel).perform();
 SchoolYearLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_GradeButton(){
+public void click_GradeButton(Properties properties){
 GradeButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_GradeButton_Actions(WebDriver driver){
+public void click_GradeButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(GradeButton).click(GradeButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_GradeButton_JavascriptExecutor(WebDriver driver){
+public void click_GradeButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", GradeButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_GradeButton(String attributeName, String expectedValue){
@@ -643,21 +645,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_GradeButton(){
-if (getElement_GradeButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "GradeButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_GradeButton()==null) return null;
+public WebElement verifyPresent_GradeButton(WebDriver driver, Properties properties){
+if (getElement_GradeButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "GradeButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_GradeButton(driver, properties)==null) return null;
 }
 GradeButton.isDisplayed();
 return GradeButton;
 }
 
-public WebElement verifyEnabled_GradeButton() throws Exception {
+public WebElement verifyEnabled_GradeButton(Properties properties) throws Exception {
 try{
 GradeButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!GradeButton.isEnabled()) {
 throw new Exception("GradeButton is not Enabled");
 }
@@ -667,29 +669,29 @@ return null;
 }
 }
 
-public WebElement getElement_GradeButton(){
+public WebElement getElement_GradeButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "GradeButton");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "GradeButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_GradeLabel(){
+public void click_GradeLabel(Properties properties){
 GradeLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_GradeLabel_Actions(WebDriver driver){
+public void click_GradeLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(GradeLabel).click(GradeLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_GradeLabel_JavascriptExecutor(WebDriver driver){
+public void click_GradeLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", GradeLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_GradeLabel(){
@@ -716,21 +718,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_GradeLabel(){
-if (getElement_GradeLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "GradeLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_GradeLabel()==null) return null;
+public WebElement verifyPresent_GradeLabel(WebDriver driver, Properties properties){
+if (getElement_GradeLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "GradeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_GradeLabel(driver, properties)==null) return null;
 }
 GradeLabel.isDisplayed();
 return GradeLabel;
 }
 
-public WebElement verifyEnabled_GradeLabel() throws Exception {
+public WebElement verifyEnabled_GradeLabel(Properties properties) throws Exception {
 try{
 GradeLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!GradeLabel.isEnabled()) {
 throw new Exception("GradeLabel is not Enabled");
 }
@@ -740,19 +742,19 @@ return null;
 }
 }
 
-public WebElement getElement_GradeLabel(){
+public WebElement getElement_GradeLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "GradeLabel");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "GradeLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_GradeLabel(WebDriver driver){
+public void hoverover_GradeLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(GradeLabel).perform();
 GradeLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_ClassTextBox(String expectedValue, long millis) throws Exception {
@@ -763,14 +765,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_ClassTextBox(){
+public  void clear_ClassTextBox(Properties properties){
 ClassTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClassTextBox(){
+public void click_ClassTextBox(Properties properties){
 ClassTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ClassTextBox(){
@@ -797,21 +799,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ClassTextBox(){
-if (getElement_ClassTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ClassTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ClassTextBox()==null) return null;
+public WebElement verifyPresent_ClassTextBox(WebDriver driver, Properties properties){
+if (getElement_ClassTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "ClassTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClassTextBox(driver, properties)==null) return null;
 }
 ClassTextBox.isDisplayed();
 return ClassTextBox;
 }
 
-public WebElement verifyEnabled_ClassTextBox() throws Exception {
+public WebElement verifyEnabled_ClassTextBox(Properties properties) throws Exception {
 try{
 ClassTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ClassTextBox.isEnabled()) {
 throw new Exception("ClassTextBox is not Enabled");
 }
@@ -821,19 +823,19 @@ return null;
 }
 }
 
-public WebElement getElement_ClassTextBox(){
+public WebElement getElement_ClassTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ClassTextBox");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "ClassTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ClassTextBox(WebDriver driver){
+public void hoverover_ClassTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ClassTextBox).perform();
 ClassTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_EffectiveFromEduTextBox(String expectedValue, long millis) throws Exception {
@@ -844,14 +846,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_EffectiveFromEduTextBox(){
+public  void clear_EffectiveFromEduTextBox(Properties properties){
 EffectiveFromEduTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_EffectiveFromEduTextBox(){
+public void click_EffectiveFromEduTextBox(Properties properties){
 EffectiveFromEduTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_EffectiveFromEduTextBox(){
@@ -878,21 +880,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_EffectiveFromEduTextBox(){
-if (getElement_EffectiveFromEduTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "EffectiveFromEduTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_EffectiveFromEduTextBox()==null) return null;
+public WebElement verifyPresent_EffectiveFromEduTextBox(WebDriver driver, Properties properties){
+if (getElement_EffectiveFromEduTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "EffectiveFromEduTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EffectiveFromEduTextBox(driver, properties)==null) return null;
 }
 EffectiveFromEduTextBox.isDisplayed();
 return EffectiveFromEduTextBox;
 }
 
-public WebElement verifyEnabled_EffectiveFromEduTextBox() throws Exception {
+public WebElement verifyEnabled_EffectiveFromEduTextBox(Properties properties) throws Exception {
 try{
 EffectiveFromEduTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!EffectiveFromEduTextBox.isEnabled()) {
 throw new Exception("EffectiveFromEduTextBox is not Enabled");
 }
@@ -902,36 +904,36 @@ return null;
 }
 }
 
-public WebElement getElement_EffectiveFromEduTextBox(){
+public WebElement getElement_EffectiveFromEduTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "EffectiveFromEduTextBox");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "EffectiveFromEduTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_EffectiveFromEduTextBox(WebDriver driver){
+public void hoverover_EffectiveFromEduTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(EffectiveFromEduTextBox).perform();
 EffectiveFromEduTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ApplyEduButton(){
+public void click_ApplyEduButton(Properties properties){
 ApplyEduButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ApplyEduButton_Actions(WebDriver driver){
+public void click_ApplyEduButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ApplyEduButton).click(ApplyEduButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ApplyEduButton_JavascriptExecutor(WebDriver driver){
+public void click_ApplyEduButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ApplyEduButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ApplyEduButton(String attributeName, String expectedValue){
@@ -942,21 +944,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ApplyEduButton(){
-if (getElement_ApplyEduButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ApplyEduButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ApplyEduButton()==null) return null;
+public WebElement verifyPresent_ApplyEduButton(WebDriver driver, Properties properties){
+if (getElement_ApplyEduButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "ApplyEduButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ApplyEduButton(driver, properties)==null) return null;
 }
 ApplyEduButton.isDisplayed();
 return ApplyEduButton;
 }
 
-public WebElement verifyEnabled_ApplyEduButton() throws Exception {
+public WebElement verifyEnabled_ApplyEduButton(Properties properties) throws Exception {
 try{
 ApplyEduButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ApplyEduButton.isEnabled()) {
 throw new Exception("ApplyEduButton is not Enabled");
 }
@@ -966,9 +968,9 @@ return null;
 }
 }
 
-public WebElement getElement_ApplyEduButton(){
+public WebElement getElement_ApplyEduButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ApplyEduButton");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "ApplyEduButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -982,21 +984,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SelectEducationRadioButton(){
-if (getElement_SelectEducationRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SelectEducationRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SelectEducationRadioButton()==null) return null;
+public WebElement verifyPresent_SelectEducationRadioButton(WebDriver driver, Properties properties){
+if (getElement_SelectEducationRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "SelectEducationRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SelectEducationRadioButton(driver, properties)==null) return null;
 }
 SelectEducationRadioButton.isDisplayed();
 return SelectEducationRadioButton;
 }
 
-public WebElement verifyEnabled_SelectEducationRadioButton() throws Exception {
+public WebElement verifyEnabled_SelectEducationRadioButton(Properties properties) throws Exception {
 try{
 SelectEducationRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SelectEducationRadioButton.isEnabled()) {
 throw new Exception("SelectEducationRadioButton is not Enabled");
 }
@@ -1006,18 +1008,18 @@ return null;
 }
 }
 
-public WebElement getElement_SelectEducationRadioButton(){
+public WebElement getElement_SelectEducationRadioButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SelectEducationRadioButton");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "SelectEducationRadioButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_SelectEducationRadioButton(){
+public void select_SelectEducationRadioButton(Properties properties){
 if(!SelectEducationRadioButton.isSelected()){
 SelectEducationRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 }
 
@@ -1025,21 +1027,21 @@ public boolean isChecked_SelectEducationRadioButton(){
 return SelectEducationRadioButton.isSelected();
 }
 
-public void click_AddOccupationButton(){
+public void click_AddOccupationButton(Properties properties){
 AddOccupationButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddOccupationButton_Actions(WebDriver driver){
+public void click_AddOccupationButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AddOccupationButton).click(AddOccupationButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddOccupationButton_JavascriptExecutor(WebDriver driver){
+public void click_AddOccupationButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AddOccupationButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AddOccupationButton(String attributeName, String expectedValue){
@@ -1050,21 +1052,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AddOccupationButton(){
-if (getElement_AddOccupationButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AddOccupationButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AddOccupationButton()==null) return null;
+public WebElement verifyPresent_AddOccupationButton(WebDriver driver, Properties properties){
+if (getElement_AddOccupationButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "AddOccupationButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOccupationButton(driver, properties)==null) return null;
 }
 AddOccupationButton.isDisplayed();
 return AddOccupationButton;
 }
 
-public WebElement verifyEnabled_AddOccupationButton() throws Exception {
+public WebElement verifyEnabled_AddOccupationButton(Properties properties) throws Exception {
 try{
 AddOccupationButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AddOccupationButton.isEnabled()) {
 throw new Exception("AddOccupationButton is not Enabled");
 }
@@ -1074,29 +1076,29 @@ return null;
 }
 }
 
-public WebElement getElement_AddOccupationButton(){
+public WebElement getElement_AddOccupationButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AddOccupationButton");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "AddOccupationButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_AddOccupationLabel(){
+public void click_AddOccupationLabel(Properties properties){
 AddOccupationLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddOccupationLabel_Actions(WebDriver driver){
+public void click_AddOccupationLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AddOccupationLabel).click(AddOccupationLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddOccupationLabel_JavascriptExecutor(WebDriver driver){
+public void click_AddOccupationLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AddOccupationLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_AddOccupationLabel(){
@@ -1123,21 +1125,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AddOccupationLabel(){
-if (getElement_AddOccupationLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "AddOccupationLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_AddOccupationLabel()==null) return null;
+public WebElement verifyPresent_AddOccupationLabel(WebDriver driver, Properties properties){
+if (getElement_AddOccupationLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "AddOccupationLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOccupationLabel(driver, properties)==null) return null;
 }
 AddOccupationLabel.isDisplayed();
 return AddOccupationLabel;
 }
 
-public WebElement verifyEnabled_AddOccupationLabel() throws Exception {
+public WebElement verifyEnabled_AddOccupationLabel(Properties properties) throws Exception {
 try{
 AddOccupationLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!AddOccupationLabel.isEnabled()) {
 throw new Exception("AddOccupationLabel is not Enabled");
 }
@@ -1147,19 +1149,19 @@ return null;
 }
 }
 
-public WebElement getElement_AddOccupationLabel(){
+public WebElement getElement_AddOccupationLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "AddOccupationLabel");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "AddOccupationLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_AddOccupationLabel(WebDriver driver){
+public void hoverover_AddOccupationLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AddOccupationLabel).perform();
 AddOccupationLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_OccupationTextBox(String expectedValue, long millis) throws Exception {
@@ -1170,14 +1172,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_OccupationTextBox(){
+public  void clear_OccupationTextBox(Properties properties){
 OccupationTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OccupationTextBox(){
+public void click_OccupationTextBox(Properties properties){
 OccupationTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_OccupationTextBox(){
@@ -1204,21 +1206,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_OccupationTextBox(){
-if (getElement_OccupationTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "OccupationTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_OccupationTextBox()==null) return null;
+public WebElement verifyPresent_OccupationTextBox(WebDriver driver, Properties properties){
+if (getElement_OccupationTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "OccupationTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_OccupationTextBox(driver, properties)==null) return null;
 }
 OccupationTextBox.isDisplayed();
 return OccupationTextBox;
 }
 
-public WebElement verifyEnabled_OccupationTextBox() throws Exception {
+public WebElement verifyEnabled_OccupationTextBox(Properties properties) throws Exception {
 try{
 OccupationTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!OccupationTextBox.isEnabled()) {
 throw new Exception("OccupationTextBox is not Enabled");
 }
@@ -1228,36 +1230,36 @@ return null;
 }
 }
 
-public WebElement getElement_OccupationTextBox(){
+public WebElement getElement_OccupationTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "OccupationTextBox");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "OccupationTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_OccupationTextBox(WebDriver driver){
+public void hoverover_OccupationTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(OccupationTextBox).perform();
 OccupationTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OccupationLabel(){
+public void click_OccupationLabel(Properties properties){
 OccupationLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OccupationLabel_Actions(WebDriver driver){
+public void click_OccupationLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(OccupationLabel).click(OccupationLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OccupationLabel_JavascriptExecutor(WebDriver driver){
+public void click_OccupationLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", OccupationLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_OccupationLabel(){
@@ -1284,21 +1286,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_OccupationLabel(){
-if (getElement_OccupationLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "OccupationLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_OccupationLabel()==null) return null;
+public WebElement verifyPresent_OccupationLabel(WebDriver driver, Properties properties){
+if (getElement_OccupationLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "OccupationLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_OccupationLabel(driver, properties)==null) return null;
 }
 OccupationLabel.isDisplayed();
 return OccupationLabel;
 }
 
-public WebElement verifyEnabled_OccupationLabel() throws Exception {
+public WebElement verifyEnabled_OccupationLabel(Properties properties) throws Exception {
 try{
 OccupationLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!OccupationLabel.isEnabled()) {
 throw new Exception("OccupationLabel is not Enabled");
 }
@@ -1308,19 +1310,19 @@ return null;
 }
 }
 
-public WebElement getElement_OccupationLabel(){
+public WebElement getElement_OccupationLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "OccupationLabel");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "OccupationLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_OccupationLabel(WebDriver driver){
+public void hoverover_OccupationLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(OccupationLabel).perform();
 OccupationLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_EffectiveFromOccuTextBox(String expectedValue, long millis) throws Exception {
@@ -1331,14 +1333,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_EffectiveFromOccuTextBox(){
+public  void clear_EffectiveFromOccuTextBox(Properties properties){
 EffectiveFromOccuTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_EffectiveFromOccuTextBox(){
+public void click_EffectiveFromOccuTextBox(Properties properties){
 EffectiveFromOccuTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_EffectiveFromOccuTextBox(){
@@ -1365,21 +1367,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_EffectiveFromOccuTextBox(){
-if (getElement_EffectiveFromOccuTextBox() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "EffectiveFromOccuTextBox");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_EffectiveFromOccuTextBox()==null) return null;
+public WebElement verifyPresent_EffectiveFromOccuTextBox(WebDriver driver, Properties properties){
+if (getElement_EffectiveFromOccuTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "EffectiveFromOccuTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EffectiveFromOccuTextBox(driver, properties)==null) return null;
 }
 EffectiveFromOccuTextBox.isDisplayed();
 return EffectiveFromOccuTextBox;
 }
 
-public WebElement verifyEnabled_EffectiveFromOccuTextBox() throws Exception {
+public WebElement verifyEnabled_EffectiveFromOccuTextBox(Properties properties) throws Exception {
 try{
 EffectiveFromOccuTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!EffectiveFromOccuTextBox.isEnabled()) {
 throw new Exception("EffectiveFromOccuTextBox is not Enabled");
 }
@@ -1389,36 +1391,36 @@ return null;
 }
 }
 
-public WebElement getElement_EffectiveFromOccuTextBox(){
+public WebElement getElement_EffectiveFromOccuTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "EffectiveFromOccuTextBox");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "EffectiveFromOccuTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_EffectiveFromOccuTextBox(WebDriver driver){
+public void hoverover_EffectiveFromOccuTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(EffectiveFromOccuTextBox).perform();
 EffectiveFromOccuTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ApplyOccuButton(){
+public void click_ApplyOccuButton(Properties properties){
 ApplyOccuButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ApplyOccuButton_Actions(WebDriver driver){
+public void click_ApplyOccuButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ApplyOccuButton).click(ApplyOccuButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ApplyOccuButton_JavascriptExecutor(WebDriver driver){
+public void click_ApplyOccuButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ApplyOccuButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ApplyOccuButton(String attributeName, String expectedValue){
@@ -1429,21 +1431,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ApplyOccuButton(){
-if (getElement_ApplyOccuButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "ApplyOccuButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_ApplyOccuButton()==null) return null;
+public WebElement verifyPresent_ApplyOccuButton(WebDriver driver, Properties properties){
+if (getElement_ApplyOccuButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "ApplyOccuButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ApplyOccuButton(driver, properties)==null) return null;
 }
 ApplyOccuButton.isDisplayed();
 return ApplyOccuButton;
 }
 
-public WebElement verifyEnabled_ApplyOccuButton() throws Exception {
+public WebElement verifyEnabled_ApplyOccuButton(Properties properties) throws Exception {
 try{
 ApplyOccuButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ApplyOccuButton.isEnabled()) {
 throw new Exception("ApplyOccuButton is not Enabled");
 }
@@ -1453,9 +1455,9 @@ return null;
 }
 }
 
-public WebElement getElement_ApplyOccuButton(){
+public WebElement getElement_ApplyOccuButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "ApplyOccuButton");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "ApplyOccuButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -1469,21 +1471,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SelectOccupationRadioButton(){
-if (getElement_SelectOccupationRadioButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SelectOccupationRadioButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SelectOccupationRadioButton()==null) return null;
+public WebElement verifyPresent_SelectOccupationRadioButton(WebDriver driver, Properties properties){
+if (getElement_SelectOccupationRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "SelectOccupationRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SelectOccupationRadioButton(driver, properties)==null) return null;
 }
 SelectOccupationRadioButton.isDisplayed();
 return SelectOccupationRadioButton;
 }
 
-public WebElement verifyEnabled_SelectOccupationRadioButton() throws Exception {
+public WebElement verifyEnabled_SelectOccupationRadioButton(Properties properties) throws Exception {
 try{
 SelectOccupationRadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SelectOccupationRadioButton.isEnabled()) {
 throw new Exception("SelectOccupationRadioButton is not Enabled");
 }
@@ -1493,18 +1495,18 @@ return null;
 }
 }
 
-public WebElement getElement_SelectOccupationRadioButton(){
+public WebElement getElement_SelectOccupationRadioButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SelectOccupationRadioButton");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "SelectOccupationRadioButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_SelectOccupationRadioButton(){
+public void select_SelectOccupationRadioButton(Properties properties){
 if(!SelectOccupationRadioButton.isSelected()){
 SelectOccupationRadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 }
 
@@ -1512,21 +1514,21 @@ public boolean isChecked_SelectOccupationRadioButton(){
 return SelectOccupationRadioButton.isSelected();
 }
 
-public void click_SaveButton(){
+public void click_SaveButton(Properties properties){
 SaveButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SaveButton_Actions(WebDriver driver){
+public void click_SaveButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SaveButton).click(SaveButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SaveButton_JavascriptExecutor(WebDriver driver){
+public void click_SaveButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SaveButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SaveButton(String attributeName, String expectedValue){
@@ -1537,21 +1539,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SaveButton(){
-if (getElement_SaveButton() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "SaveButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_SaveButton()==null) return null;
+public WebElement verifyPresent_SaveButton(WebDriver driver, Properties properties){
+if (getElement_SaveButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "SaveButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SaveButton(driver, properties)==null) return null;
 }
 SaveButton.isDisplayed();
 return SaveButton;
 }
 
-public WebElement verifyEnabled_SaveButton() throws Exception {
+public WebElement verifyEnabled_SaveButton(Properties properties) throws Exception {
 try{
 SaveButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SaveButton.isEnabled()) {
 throw new Exception("SaveButton is not Enabled");
 }
@@ -1561,29 +1563,29 @@ return null;
 }
 }
 
-public WebElement getElement_SaveButton(){
+public WebElement getElement_SaveButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "SaveButton");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "SaveButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_OccuEduSavedLabel(){
+public void click_OccuEduSavedLabel(Properties properties){
 OccuEduSavedLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OccuEduSavedLabel_Actions(WebDriver driver){
+public void click_OccuEduSavedLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(OccuEduSavedLabel).click(OccuEduSavedLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_OccuEduSavedLabel_JavascriptExecutor(WebDriver driver){
+public void click_OccuEduSavedLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", OccuEduSavedLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_OccuEduSavedLabel(){
@@ -1610,21 +1612,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_OccuEduSavedLabel(){
-if (getElement_OccuEduSavedLabel() == null) {
-if(Properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(this.PAGE, "OccuEduSavedLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(Properties.driver), this);
-if (getElement_OccuEduSavedLabel()==null) return null;
+public WebElement verifyPresent_OccuEduSavedLabel(WebDriver driver, Properties properties){
+if (getElement_OccuEduSavedLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_OccupationEdu.PAGE, "OccuEduSavedLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_OccuEduSavedLabel(driver, properties)==null) return null;
 }
 OccuEduSavedLabel.isDisplayed();
 return OccuEduSavedLabel;
 }
 
-public WebElement verifyEnabled_OccuEduSavedLabel() throws Exception {
+public WebElement verifyEnabled_OccuEduSavedLabel(Properties properties) throws Exception {
 try{
 OccuEduSavedLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!OccuEduSavedLabel.isEnabled()) {
 throw new Exception("OccuEduSavedLabel is not Enabled");
 }
@@ -1634,151 +1636,151 @@ return null;
 }
 }
 
-public WebElement getElement_OccuEduSavedLabel(){
+public WebElement getElement_OccuEduSavedLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(this.PAGE, "OccuEduSavedLabel");
+return waitForObject(driver, properties, IMM_OccupationEdu.PAGE, "OccuEduSavedLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_OccuEduSavedLabel(WebDriver driver){
+public void hoverover_OccuEduSavedLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(OccuEduSavedLabel).perform();
 OccuEduSavedLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
-public void ValidatePage(WebDriver driver, ExtentTest test) throws Exception {
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
 action = "IMM_OccupationEdu [OccupationEduLabel]";
-if (verifyPresent_OccupationEduLabel() == null) {
+if (verifyPresent_OccupationEduLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [AddEducationButton]";
-if (verifyPresent_AddEducationButton() == null) {
+if (verifyPresent_AddEducationButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [AddEducationInfoLabel]";
-if (verifyPresent_AddEducationInfoLabel() == null) {
+if (verifyPresent_AddEducationInfoLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [SchoolTextBox]";
-if (verifyPresent_SchoolTextBox() == null) {
+if (verifyPresent_SchoolTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [SchoolLabel]";
-if (verifyPresent_SchoolLabel() == null) {
+if (verifyPresent_SchoolLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [SchoolYearButton]";
-if (verifyPresent_SchoolYearButton() == null) {
+if (verifyPresent_SchoolYearButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [SchoolYearLabel]";
-if (verifyPresent_SchoolYearLabel() == null) {
+if (verifyPresent_SchoolYearLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [GradeButton]";
-if (verifyPresent_GradeButton() == null) {
+if (verifyPresent_GradeButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [GradeLabel]";
-if (verifyPresent_GradeLabel() == null) {
+if (verifyPresent_GradeLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [ClassTextBox]";
-if (verifyPresent_ClassTextBox() == null) {
+if (verifyPresent_ClassTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [EffectiveFromEduTextBox]";
-if (verifyPresent_EffectiveFromEduTextBox() == null) {
+if (verifyPresent_EffectiveFromEduTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [ApplyEduButton]";
-if (verifyPresent_ApplyEduButton() == null) {
+if (verifyPresent_ApplyEduButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [SelectEducationRadioButton]";
-if (verifyPresent_SelectEducationRadioButton() == null) {
+if (verifyPresent_SelectEducationRadioButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [AddOccupationButton]";
-if (verifyPresent_AddOccupationButton() == null) {
+if (verifyPresent_AddOccupationButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [AddOccupationLabel]";
-if (verifyPresent_AddOccupationLabel() == null) {
+if (verifyPresent_AddOccupationLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [OccupationTextBox]";
-if (verifyPresent_OccupationTextBox() == null) {
+if (verifyPresent_OccupationTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [OccupationLabel]";
-if (verifyPresent_OccupationLabel() == null) {
+if (verifyPresent_OccupationLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [EffectiveFromOccuTextBox]";
-if (verifyPresent_EffectiveFromOccuTextBox() == null) {
+if (verifyPresent_EffectiveFromOccuTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [ApplyOccuButton]";
-if (verifyPresent_ApplyOccuButton() == null) {
+if (verifyPresent_ApplyOccuButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [SelectOccupationRadioButton]";
-if (verifyPresent_SelectOccupationRadioButton() == null) {
+if (verifyPresent_SelectOccupationRadioButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [SaveButton]";
-if (verifyPresent_SaveButton() == null) {
+if (verifyPresent_SaveButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
 action = "IMM_OccupationEdu [OccuEduSavedLabel]";
-if (verifyPresent_OccuEduSavedLabel() == null) {
+if (verifyPresent_OccuEduSavedLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

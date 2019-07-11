@@ -26,31 +26,31 @@ import utility.Util;
 
 public class InvViewRecall extends BaseTestCase {
 
-	public String SearchProcessManufacturerRecallTest(WebDriver driver, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String SearchProcessManufacturerRecallTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
 			result = "Pass";
 			// Thread.sleep(60000);
 			action = "Inventory Maintenance [View Recall - Navigate]";
-			appModules.Panorama.INVViewRecallAction.NavigateViewRecall(driver, test);
+			appModules.Panorama.INVViewRecallAction.NavigateViewRecall(driver, properties, test);
 
 			action = "Search Process Manufacturer Recall [Verify Page]";
-			appModules.Panorama.INVViewRecallAction.ValidateINVSrchPrcManfRecallPg(driver, test);
+			appModules.Panorama.INVViewRecallAction.ValidateINVSrchPrcManfRecallPg(driver, properties, test);
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Search Process Manufacturer Recall [Search Recall]";
-				appModules.Panorama.INVViewRecallAction.NavigateSearch(driver, test);
+				appModules.Panorama.INVViewRecallAction.NavigateSearch(driver, properties, test);
 
-				if (appModules.Panorama.INVViewRecallAction.VerifyRecallFound(driver, test)) {
+				if (appModules.Panorama.INVViewRecallAction.VerifyRecallFound(driver, properties, test)) {
 					action = "Search Process Manufacturer Recall [Select Recall]";
-					appModules.Panorama.INVViewRecallAction.SelectResultsFistRow(driver, test);
+					appModules.Panorama.INVViewRecallAction.SelectResultsFistRow(driver, properties, test);
 					
 					action = "Search Process Manufacturer Recall [Navigate View Recall]";
-					appModules.Panorama.INVViewRecallAction.NavigateViewRecallDetails(driver, test);
+					appModules.Panorama.INVViewRecallAction.NavigateViewRecallDetails(driver, properties, test);
 	
 					action = "Process Manufacturer Recall [Verify Page]";
-					appModules.Panorama.INVViewRecallAction.ValidateINV_PrcManfRecallPg(driver, test);
+					appModules.Panorama.INVViewRecallAction.ValidateINV_PrcManfRecallPg(driver, properties, test);
 				} else {
 					test.info(action + " - cannot find Shipped Return");
 				}
@@ -60,11 +60,11 @@ public class InvViewRecall extends BaseTestCase {
 				result = "Fail";
 			}
 		} catch (Exception e) {
-			result = this.reportException(action, test, e, driver, reportFolder);
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		} finally {
-			appModules.BaseAction.acceptAlert(driver);
+			appModules.BaseAction.acceptAlert(driver,properties);
 		}
-		Util.printLog(test, action + " - " + result, 5);
+		Util.printLog(test, action + " - " + result, 5,properties);
 		return result;
 	}
 }

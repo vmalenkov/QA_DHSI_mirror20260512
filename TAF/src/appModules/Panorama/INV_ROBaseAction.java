@@ -17,7 +17,7 @@ import utility.Util;
 
 public class INV_ROBaseAction extends BaseAction {
 	protected static int DefaultListElementIndex = 1;
-	public static void ValidateINV_ReportFilterPg(WebDriver driver, ExtentTest test) throws Exception {
+	public static void ValidateINV_ReportFilterPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		// boolean isPass = true;
 		try {
@@ -25,25 +25,25 @@ public class INV_ROBaseAction extends BaseAction {
 					.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "INV_ReportFilterPg [GenerateReportNowButton]";
-			if (INV_ReportFilterPg.verifyPresent_GenerateReportNowButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_GenerateReportNowButton(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [ScheduleReportButton]";
-			if (INV_ReportFilterPg.verifyPresent_ScheduleReportButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_ScheduleReportButton(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [ResetButton]";
-			if (INV_ReportFilterPg.verifyPresent_ResetButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_ResetButton(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
 			}
 			action = "INV_ReportFilterPg [ReturnButton]";
-			if (INV_ReportFilterPg.verifyPresent_ReturnButton() == null) {
+			if (INV_ReportFilterPg.verifyPresent_ReturnButton(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
@@ -55,7 +55,7 @@ public class INV_ROBaseAction extends BaseAction {
 		}
 	}
 
-	public static void GenerateReportNow(WebDriver driver, ExtentTest test) throws Exception {
+	public static void GenerateReportNow(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg = (pageObjects.Panorama.INV_ReportFilterPg) BasePage
@@ -64,7 +64,7 @@ public class INV_ROBaseAction extends BaseAction {
 			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
 			// TimeUnit.MILLISECONDS);
 			action = "RO0010 [Select HPC By Ind]";
-			INV_ReportFilterPg.click_GenerateReportNowButton();
+			INV_ReportFilterPg.click_GenerateReportNowButton(properties);
 			test.pass(action + " - clicked");
 
 		} catch (Exception e) {
@@ -81,7 +81,7 @@ public class INV_ROBaseAction extends BaseAction {
 	// "displayreport"), "pdf").replaceAll("[^A-Za-z0-9]+", "");
 	// System.out.println(res);
 
-	public static void GenerateReportNowAndVerify(WebDriver driver, ExtentTest test, String request, String formId,
+	public static void GenerateReportNowAndVerify(WebDriver driver, Properties properties, ExtentTest test, String request, String formId,
 			String expectedValue, String reportName) throws Exception {
 		String action = "";
 		try {
@@ -92,8 +92,8 @@ public class INV_ROBaseAction extends BaseAction {
 			// "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 			// String formId = excel , pdf
 			action = "Generate Report Now [" + reportName + "]";
-			String report = BaseAction.postFormData(driver, Properties.host, request, "POST", Properties.user,
-					Properties.psw, BaseAction.buildRequest(driver, "displayreport"), formId)
+			String report = BaseAction.postFormData(driver, properties, properties.host, request, "POST", properties.user,
+					properties.psw, BaseAction.buildRequest(driver, "displayreport"), formId)
 					.replaceAll("[^A-Za-z0-9]+", "");
 			if (report.isEmpty()) {
 				test.fail(action + " - not generated");

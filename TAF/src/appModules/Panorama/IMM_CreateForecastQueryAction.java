@@ -32,7 +32,7 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 	
 	public static String forecastQueryId = "";
 
-	public static void CreateForecastQuery(WebDriver driver,ExtentTest test,String healthRegion) throws Exception{
+	public static void CreateForecastQuery(WebDriver driver,Properties properties, ExtentTest test,String healthRegion) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		
@@ -44,31 +44,31 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			  
 			  action = "Navigate to Create Forecast Query Page";
 			  try {
-				  iMMPage258.click_CreateReminderRecallLink();
+				  iMMPage258.click_CreateReminderRecallLink(properties);
 			  } catch (ElementNotVisibleException e1)
 			  {
-				  iMMPage258.click_ReportingAnalysisLink();
-				  Thread.sleep(Properties.waitShort);
-				  iMMPage258.click_CreateReminderRecallLink();
+				  iMMPage258.click_ReportingAnalysisLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage258.click_CreateReminderRecallLink(properties);
 			  } catch (NoSuchElementException e1)
 			  { 
 				  try {
-				  iMMPage.click_CreateForecastQueryLink();
+				  iMMPage.click_CreateForecastQueryLink(properties);
 				  } catch (ElementNotVisibleException e2)
 				  {
-					  iMMPage.click_ReportingAnalysisLink();
-					  Thread.sleep(Properties.waitShort);
-					  iMMPage.click_CreateForecastQueryLink();
+					  iMMPage.click_ReportingAnalysisLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage.click_CreateForecastQueryLink(properties);
 				  }
 			  }
 			  
-			  if(Util.isAlertPresent()){
-		            System.out.println(Util.isAlertPresent());
-		            Properties.driver.switchTo().alert().accept();
-		            Thread.sleep(Properties.waitLong * 2);
+			  if(Util.isAlertPresent(driver)){
+		            System.out.println(Util.isAlertPresent(driver));
+		            properties.driver.switchTo().alert().accept();
+		            Thread.sleep(properties.waitLong * 2);
 		        }
 			  
-			  if(createForecastQuery.verifyPresent_ForecastQueryLabel()!= null) {
+			  if(createForecastQuery.verifyPresent_ForecastQueryLabel(driver, properties)!= null) {
 				  if(createForecastQuery.verifyText_ForecastQueryLabel(createForecastQuery.defaultvalue_ForecastQueryLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -85,7 +85,7 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			  String[] temp = sDate.split("/");
 			 
 			  action = "Enter forecast status date";
-			  if(createForecastQuery.verifyPresent_DateTextBox()!= null) {
+			  if(createForecastQuery.verifyPresent_DateTextBox(driver, properties)!= null) {
 				  createForecastQuery.fill_DateTextBox(sDate, 100);
 				  test.pass(action + " - entered");
 			 }else {
@@ -93,7 +93,7 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 		     } 
 			  
 			  action = "Enter Health Region";
-			  if(createForecastQuery.verifyPresent_HealthRegionTextBox()!= null) {
+			  if(createForecastQuery.verifyPresent_HealthRegionTextBox(driver, properties)!= null) {
 				  createForecastQuery.fill_HealthRegionTextBox(healthRegion, 1000);
 				  test.pass(action + " - entered");
 			 }else {
@@ -102,16 +102,16 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			  
 			  //Thread.sleep(Properties.waitLong);
 			  action = "Select Health Region";
-			  if(createForecastQuery.verifyPresent_HealthRegionLabel()!= null) {
-				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_HealthRegionLabel());
-				  createForecastQuery.click_HealthRegionLabel();
+			  if(createForecastQuery.verifyPresent_HealthRegionLabel(driver, properties)!= null) {
+				  createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_HealthRegionLabel(driver, properties), properties);
+				  createForecastQuery.click_HealthRegionLabel(properties);
 				  test.pass(action + " - entered");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			 action = "Enter DOB From";
-			 if(createForecastQuery.verifyPresent_DOBFromTextBox()!= null) {
+			 if(createForecastQuery.verifyPresent_DOBFromTextBox(driver, properties)!= null) {
 				  createForecastQuery.fill_DOBFromTextBox(Client.DOB_YYYYMMDD, 100);
 				  test.pass(action + " - entered");
 			 }else {
@@ -119,7 +119,7 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 		     }
 			 
 			 action = "Enter DOB To";
-			 if(createForecastQuery.verifyPresent_DOBToTextBox()!= null) {
+			 if(createForecastQuery.verifyPresent_DOBToTextBox(driver, properties)!= null) {
 				  createForecastQuery.fill_DOBToTextBox(Client.DOB_YYYYMMDD, 100);
 				  test.pass(action + " - entered");
 			 }else {
@@ -127,10 +127,10 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 		     }
 			  
 			 ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-			 Thread.sleep(Properties.waitShort);
+			 Thread.sleep(properties.waitShort);
 			 action = "Select By Disease radio button";
-			 if(createForecastQuery.verifyPresent_ByDiseaseRadioButton()!= null) {
-				  createForecastQuery.select_ByDiseaseRadioButton();
+			 if(createForecastQuery.verifyPresent_ByDiseaseRadioButton(driver, properties)!= null) {
+				  createForecastQuery.select_ByDiseaseRadioButton(properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -138,8 +138,8 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			 
 			 //Thread.sleep(Properties.waitShort);
 			 action = "Select ISPA";
-			 if(createForecastQuery.verifyPresent_ISPALabel()!= null) {
-				  createForecastQuery.click_ISPALabel_JavascriptExecutor(driver);
+			 if(createForecastQuery.verifyPresent_ISPALabel(driver, properties)!= null) {
+				  createForecastQuery.click_ISPALabel_JavascriptExecutor(driver, properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -147,9 +147,9 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			 
 			 //Thread.sleep(Properties.waitShort);
 			 action = "Click Add All button";
-			 if(createForecastQuery.verifyPresent_AddAllButton()!= null) {
-				 createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_AddAllButton());
-				  createForecastQuery.click_AddAllButton_JavascriptExecutor(driver);
+			 if(createForecastQuery.verifyPresent_AddAllButton(driver, properties)!= null) {
+				 createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_AddAllButton(driver, properties), properties);
+				  createForecastQuery.click_AddAllButton_JavascriptExecutor(driver, properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -158,29 +158,29 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			 //Thread.sleep(Properties.waitShort);
 			 
 			 action = "Click Generate Client List button";
-			 if(createForecastQuery.verifyPresent_GenerateClientListButton()!= null) {
-				 createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_GenerateClientListButton());
-				  createForecastQuery.click_GenerateClientListButton();
+			 if(createForecastQuery.verifyPresent_GenerateClientListButton(driver, properties)!= null) {
+				 createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_GenerateClientListButton(driver, properties), properties);
+				  createForecastQuery.click_GenerateClientListButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			 
-			 Thread.sleep(Properties.waitShort);
+			 Thread.sleep(properties.waitShort);
 			 
 			 action = "Verify Client List generated";
-			 if(createForecastQuery.verifyPresent_TotalLabel()!= null) {
-				  createForecastQuery.click_GenerateClientListButton();
+			 if(createForecastQuery.verifyPresent_TotalLabel(driver, properties)!= null) {
+				  createForecastQuery.click_GenerateClientListButton(properties);
 				  test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			 
-			 Thread.sleep(Properties.waitShort);
+			 Thread.sleep(properties.waitShort);
 			 
 			 action = "Click Save Query and Client List button";
-			 if(createForecastQuery.verifyPresent_SaveQueryClientListButton()!= null) {
-				  createForecastQuery.click_SaveQueryClientListButton();
+			 if(createForecastQuery.verifyPresent_SaveQueryClientListButton(driver, properties)!= null) {
+				  createForecastQuery.click_SaveQueryClientListButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -202,7 +202,7 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			 int value = rand.nextInt(50000);
 			 
 			 action = "Enter query name";
-			 if(createForecastQuery.verifyPresent_QueryNameTextBox()!= null) {
+			 if(createForecastQuery.verifyPresent_QueryNameTextBox(driver, properties)!= null) {
 				  createForecastQuery.fill_QueryNameTextBox("XXSupport" + value, 100);
 				  test.pass(action + " - entered");
 			 }else {
@@ -210,16 +210,16 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 		     }
 			 
 			 action = "Select query type";
-			 if(createForecastQuery.verifyPresent_QueryTypeButton()!= null) {
-				  createForecastQuery.click_QueryTypeButton();
-				  createForecastQuery.click_QueryTypeLabel();
+			 if(createForecastQuery.verifyPresent_QueryTypeButton(driver, properties)!= null) {
+				  createForecastQuery.click_QueryTypeButton(properties);
+				  createForecastQuery.click_QueryTypeLabel(properties);
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			 
 			 action = "Enter client list name";
-			 if(createForecastQuery.verifyPresent_ClientListNameTextBox()!= null) {
+			 if(createForecastQuery.verifyPresent_ClientListNameTextBox(driver, properties)!= null) {
 				  createForecastQuery.fill_ClientListNameTextBox("Test" + value, 100);
 				  test.pass(action + " - entered");
 			 }else {
@@ -227,13 +227,13 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 		     }
 			 
 			 //Thread.sleep(Properties.waitShort);
-			 createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_QueryNameTextBox());
-			 createForecastQuery.click_QueryNameTextBox();
-			 Thread.sleep(Properties.waitShort);
+			 createForecastQuery.waitForDisabledElement(driver, createForecastQuery.getElement_QueryNameTextBox(driver, properties), properties);
+			 createForecastQuery.click_QueryNameTextBox(properties);
+			 Thread.sleep(properties.waitShort);
 			 
 			 action = "Click Save button";
-			 if(createForecastQuery.verifyPresent_SaveButton()!= null) {
-				  createForecastQuery.click_SaveButton();
+			 if(createForecastQuery.verifyPresent_SaveButton(driver, properties)!= null) {
+				  createForecastQuery.click_SaveButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -243,7 +243,7 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			 WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div[2]/div/div[2]/span")));
 			 
 			 action = "Verify Query and Client List saved";
-			 if(createForecastQuery.verifyPresent_ListSavedLabel()!= null) {
+			 if(createForecastQuery.verifyPresent_ListSavedLabel(driver, properties)!= null) {
 				 if(createForecastQuery.verifyText_ListSavedLabel(createForecastQuery.defaultvalue_ListSavedLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -255,7 +255,7 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 		     }
 			  
 			 action = "Get forecast query ID: ";
-			 if(createForecastQuery.verifyPresent_QueryIDLabel()!= null) {
+			 if(createForecastQuery.verifyPresent_QueryIDLabel(driver, properties)!= null) {
 				  forecastQueryId = createForecastQuery.getText_QueryIDLabel();
 				  test.pass(action + forecastQueryId + " - copied");
 			 }else {

@@ -19,98 +19,97 @@ import utility.Util;
 
 public class INVProductLotAction extends BaseAction {
 
-	public static void NavigateProductLot(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateProductLot(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 
 		String action = "";
 		try {
 			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
 			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
 			
-			driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
+			driver.manage().timeouts().implicitlyWait(properties.waitShort, TimeUnit.MILLISECONDS);
 
-			if (INVPage.verifyPresent_InventorySetupButton() != null) {
+			if (INVPage.verifyPresent_InventorySetupButton(driver, properties) != null) {
 				action = "Inventory [Inventory Setup]";
-				INVPage.click_InventorySetupButton();
+				INVPage.click_InventorySetupButton(properties);
 				test.pass(action + " - clicked");
 			}
 
 			action = "Inventory [Product Lot]";
-			INVPage.click_ProductLotButton();
+			INVPage.click_ProductLotButton(properties);
 			test.pass(action + " - clicked");
 
 		} catch (Exception e) {
 			test.fail(action + " - failed");
 			throw e;
 		} finally {
-			driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+			driver.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
 		}
 	}
 
-	public static void ValidateINV_ProductLotSearchPg(WebDriver driver, ExtentTest test) throws Exception {
+	public static void ValidateINV_ProductLotSearchPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearch = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_ProductLotSearchPg.class);
-
+		//	pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearch = PageFactory.initElements(driver,	pageObjects.Panorama.INV_ProductLotSearchPg.class);
+			pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearch=(pageObjects.Panorama.INV_ProductLotSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_ProductLotSearchPg.PAGE, driver);
 			action = "INV_ProductLotSearch [PageTitleLabel]";
-			if (INV_ProductLotSearch.verifyPresent_PageTitleLabel() != null) {
+			if (INV_ProductLotSearch.verifyPresent_PageTitleLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotSearch [CICodeSearchLink]";
-			if (INV_ProductLotSearch.verifyPresent_CICodeSearchLink() != null) {
+			if (INV_ProductLotSearch.verifyPresent_CICodeSearchLink(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotSearch [CICodeLabel]";
-			if (INV_ProductLotSearch.verifyPresent_CICodeLabel() != null) {
+			if (INV_ProductLotSearch.verifyPresent_CICodeLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotSearch [LonNumberTextBox]";
-			if (INV_ProductLotSearch.verifyPresent_LonNumberTextBox() != null) {
+			if (INV_ProductLotSearch.verifyPresent_LonNumberTextBox(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotSearch [SearchButton]";
-			if (INV_ProductLotSearch.verifyPresent_SearchButton() != null) {
+			if (INV_ProductLotSearch.verifyPresent_SearchButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotSearch [UpdateProductLotButton]";
-			if (INV_ProductLotSearch.verifyPresent_UpdateProductLotButton() != null) {
+			if (INV_ProductLotSearch.verifyPresent_UpdateProductLotButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotSearch [CreateCCSublotButton]";
-			if (INV_ProductLotSearch.verifyPresent_CreateCCSublotButton() != null) {
+			if (INV_ProductLotSearch.verifyPresent_CreateCCSublotButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotSearch [CreateNewRepackagedSublotButton]";
-			if (INV_ProductLotSearch.verifyPresent_CreateNewRepackagedSublotButton() != null) {
+			if (INV_ProductLotSearch.verifyPresent_CreateNewRepackagedSublotButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotSearch [CreateNewLotButton]";
-			if (INV_ProductLotSearch.verifyPresent_CreateNewLotButton() != null) {
+			if (INV_ProductLotSearch.verifyPresent_CreateNewLotButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
@@ -122,15 +121,14 @@ public class INVProductLotAction extends BaseAction {
 		}
 	}
 
-	public static void NavigateCatalogueSearch(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateCatalogueSearch(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_ProductLotSearchPg.class);
-
+		//	pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg = PageFactory.initElements(driver, pageObjects.Panorama.INV_ProductLotSearchPg.class);
+			pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg=(pageObjects.Panorama.INV_ProductLotSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_ProductLotSearchPg.PAGE, driver);
 			action = "Product Lot Search [Search Catalogue]";
-			INV_ProductLotSearchPg.click_CICodeSearchLink();
+			INV_ProductLotSearchPg.click_CICodeSearchLink(properties);
 			// Thread.sleep(Properties.waitShort);
 			test.pass(action + " - clicked");
 
@@ -140,13 +138,12 @@ public class INVProductLotAction extends BaseAction {
 		}
 	}
 
-	public static void VerifyCICodeLabel(WebDriver driver, ExtentTest test, String expectedValue) throws Exception {
+	public static void VerifyCICodeLabel(WebDriver driver, Properties properties, ExtentTest test, String expectedValue) throws Exception {
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_ProductLotSearchPg.class);
-
+		//	pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg = PageFactory.initElements(driver, pageObjects.Panorama.INV_ProductLotSearchPg.class);
+			pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg=(pageObjects.Panorama.INV_ProductLotSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_ProductLotSearchPg.PAGE, driver);
 			action = "Product Lot Search [CICodeLabel]";
 			String actualValue = INV_ProductLotSearchPg.getText_CICodeLabel();
 
@@ -170,15 +167,14 @@ public class INVProductLotAction extends BaseAction {
 		}
 	}
 
-	public static void NavigateSearch(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateSearch(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 
-			pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_ProductLotSearchPg.class);
-
+		//	pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg = PageFactory.initElements(driver, pageObjects.Panorama.INV_ProductLotSearchPg.class);
+			pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg=(pageObjects.Panorama.INV_ProductLotSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_ProductLotSearchPg.PAGE, driver);
 			action = "Product Lot Search [Search Button]";
-			INV_ProductLotSearchPg.click_SearchButton();
+			INV_ProductLotSearchPg.click_SearchButton(properties);
 			// Thread.sleep(Properties.waitShort);
 			test.pass(action + " - clicked");
 
@@ -188,16 +184,15 @@ public class INVProductLotAction extends BaseAction {
 		}
 	}
 
-	public static void SelectResultsFistRow(WebDriver driver, ExtentTest test) throws Exception {
+	public static void SelectResultsFistRow(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_ProductLotSearchPg.class);
-
+		//	pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg = PageFactory.initElements(driver, pageObjects.Panorama.INV_ProductLotSearchPg.class);
+			pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg=(pageObjects.Panorama.INV_ProductLotSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_ProductLotSearchPg.PAGE, driver);
 			action = "Product Lot Search [Results First Row CheckBox]";
-			INV_ProductLotSearchPg.select_LotRow1CheckBox();
+			INV_ProductLotSearchPg.select_LotRow1CheckBox(properties);
 			test.pass(action + " - selected");
 		} catch (Exception e) {
 			test.fail(action + " - failed");
@@ -206,17 +201,16 @@ public class INVProductLotAction extends BaseAction {
 
 	}
 
-	public static void NavigateUpdateProductLot(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateUpdateProductLot(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_ProductLotSearchPg.class);
-
+		//	pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg = PageFactory.initElements(driver, pageObjects.Panorama.INV_ProductLotSearchPg.class);
+			pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg=(pageObjects.Panorama.INV_ProductLotSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_ProductLotSearchPg.PAGE, driver);
 			action = "Product Lot Search [Update Product Lot Button]";
-			if(INV_ProductLotSearchPg.verifyEnabled_UpdateProductLotButton()!=null) {
-			INV_ProductLotSearchPg.click_UpdateProductLotButton();
+			if(INV_ProductLotSearchPg.verifyEnabled_UpdateProductLotButton(properties)!=null) {
+			INV_ProductLotSearchPg.click_UpdateProductLotButton(properties);
 			test.pass(action + " - clicked");
 			}
 		} catch (Exception e) {
@@ -226,16 +220,15 @@ public class INVProductLotAction extends BaseAction {
 
 	}
 
-	public static void NavigateCreateColdChainSublot(WebDriver driver, ExtentTest test) throws Exception {
+	public static void NavigateCreateColdChainSublot(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_ProductLotSearchPg.class);
-
+		//	pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg = PageFactory.initElements(driver, pageObjects.Panorama.INV_ProductLotSearchPg.class);
+			pageObjects.Panorama.INV_ProductLotSearchPg INV_ProductLotSearchPg=(pageObjects.Panorama.INV_ProductLotSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_ProductLotSearchPg.PAGE, driver);
 			action = "Product Lot Search [CreateColdChainSublot Button]";
-			INV_ProductLotSearchPg.click_CreateCCSublotButton();
+			INV_ProductLotSearchPg.click_CreateCCSublotButton(properties);
 			test.pass(action + " - clicked");
 		} catch (Exception e) {
 			test.fail(action + " - failed");
@@ -244,85 +237,84 @@ public class INVProductLotAction extends BaseAction {
 
 	}
 
-	public static void ValidateINV_ProductLotCrtEdtPg(WebDriver driver, ExtentTest test) throws Exception {
+	public static void ValidateINV_ProductLotCrtEdtPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_ProductLotCrtEdtPg INV_ProductLotCrtEdtPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_ProductLotCrtEdtPg.class);
-
+		//	pageObjects.Panorama.INV_ProductLotCrtEdtPg INV_ProductLotCrtEdtPg = PageFactory.initElements(driver, pageObjects.Panorama.INV_ProductLotCrtEdtPg.class);
+			pageObjects.Panorama.INV_ProductLotCrtEdtPg INV_ProductLotCrtEdtPg=(pageObjects.Panorama.INV_ProductLotCrtEdtPg)BasePage.getWebPage(pageObjects.Panorama.INV_ProductLotCrtEdtPg.PAGE, driver);
 			action = "INV_ProductLotCrtEdtPg [PageTitleLabel]";
-			if (INV_ProductLotCrtEdtPg.verifyPresent_PageTitleLabel() != null) {
+			if (INV_ProductLotCrtEdtPg.verifyPresent_PageTitleLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotCrtEdtPg [LotNumberTextBox]";
-			if (INV_ProductLotCrtEdtPg.verifyPresent_LotNumberTextBox() != null) {
+			if (INV_ProductLotCrtEdtPg.verifyPresent_LotNumberTextBox(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotCrtEdtPg [CurrentExpiryDateYTextBox]";
-			if (INV_ProductLotCrtEdtPg.verifyPresent_CurrentExpiryDateYTextBox() != null) {
+			if (INV_ProductLotCrtEdtPg.verifyPresent_CurrentExpiryDateYTextBox(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotCrtEdtPg [CurrentExpiryDateMTextBox]";
-			if (INV_ProductLotCrtEdtPg.verifyPresent_CurrentExpiryDateMTextBox() != null) {
+			if (INV_ProductLotCrtEdtPg.verifyPresent_CurrentExpiryDateMTextBox(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotCrtEdtPg [CurrentExpiryDateDTextBox]";
-			if (INV_ProductLotCrtEdtPg.verifyPresent_CurrentExpiryDateDTextBox() != null) {
+			if (INV_ProductLotCrtEdtPg.verifyPresent_CurrentExpiryDateDTextBox(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotCrtEdtPg [SaveButton]";
-			if (INV_ProductLotCrtEdtPg.verifyPresent_SaveButton() != null) {
+			if (INV_ProductLotCrtEdtPg.verifyPresent_SaveButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotCrtEdtPg [AttachDocumentButton]";
-			if (INV_ProductLotCrtEdtPg.verifyPresent_AttachDocumentButton() != null) {
+			if (INV_ProductLotCrtEdtPg.verifyPresent_AttachDocumentButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotCrtEdtPg [ViewHistoryButton]";
-			if (INV_ProductLotCrtEdtPg.verifyPresent_ViewHistoryButton() != null) {
+			if (INV_ProductLotCrtEdtPg.verifyPresent_ViewHistoryButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotCrtEdtPg [PrintLotDetailsButton]";
-			if (INV_ProductLotCrtEdtPg.verifyPresent_PrintLotDetailsButton() != null) {
+			if (INV_ProductLotCrtEdtPg.verifyPresent_PrintLotDetailsButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotCrtEdtPg [CancelButton]";
-			if (INV_ProductLotCrtEdtPg.verifyPresent_CancelButton() != null) {
+			if (INV_ProductLotCrtEdtPg.verifyPresent_CancelButton(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
 			}
 
 			action = "INV_ProductLotCrtEdtPg [LotTypeLabel]";
-			if (INV_ProductLotCrtEdtPg.verifyPresent_LotTypeLabel() != null) {
+			if (INV_ProductLotCrtEdtPg.verifyPresent_LotTypeLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
@@ -334,16 +326,15 @@ public class INVProductLotAction extends BaseAction {
 		}
 	}
 
-	public static void ValidateINV_ProductLotCrtEdtPg_LotType(WebDriver driver, ExtentTest test, String expected)
+	public static void ValidateINV_ProductLotCrtEdtPg_LotType(WebDriver driver, Properties properties, ExtentTest test, String expected)
 			throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-			pageObjects.Panorama.INV_ProductLotCrtEdtPg INV_ProductLotCrtEdtPg = PageFactory.initElements(driver,
-					pageObjects.Panorama.INV_ProductLotCrtEdtPg.class);
-
+		//	pageObjects.Panorama.INV_ProductLotCrtEdtPg INV_ProductLotCrtEdtPg = PageFactory.initElements(driver, pageObjects.Panorama.INV_ProductLotCrtEdtPg.class);
+			pageObjects.Panorama.INV_ProductLotCrtEdtPg INV_ProductLotCrtEdtPg=(pageObjects.Panorama.INV_ProductLotCrtEdtPg)BasePage.getWebPage(pageObjects.Panorama.INV_ProductLotCrtEdtPg.PAGE, driver);
 			action = "INV_ProductLotCrtEdtPg [LotTypeLabel]";
-			if (INV_ProductLotCrtEdtPg.verifyPresent_LotTypeLabel() != null) {
+			if (INV_ProductLotCrtEdtPg.verifyPresent_LotTypeLabel(driver, properties) != null) {
 				if (INV_ProductLotCrtEdtPg.getText_LotTypeLabel().equalsIgnoreCase(expected)) {
 					test.pass(action + " - verified");
 				} else {

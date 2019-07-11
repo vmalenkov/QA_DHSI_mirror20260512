@@ -27,7 +27,7 @@ import utility.Util;
 
 public class IMM_SearchForecastQueryAction extends BaseAction{	
 	
-	public static void SearchForecastQuery(WebDriver driver,ExtentTest test) throws Exception{
+	public static void SearchForecastQuery(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		
@@ -39,31 +39,31 @@ public class IMM_SearchForecastQueryAction extends BaseAction{
 			  
 			  action = "Navigate to Search Forecast Query Page";
 			  try {
-				  iMMPage258.click_SearchReminderRecallLink();
+				  iMMPage258.click_SearchReminderRecallLink(properties);
 			  } catch (ElementNotVisibleException e1)
 			  {
-				  iMMPage258.click_ReportingAnalysisLink();
-				  Thread.sleep(Properties.waitShort);
-				  iMMPage258.click_SearchReminderRecallLink();
+				  iMMPage258.click_ReportingAnalysisLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage258.click_SearchReminderRecallLink(properties);
 			  } catch (NoSuchElementException e1)
 			  { 
 				  try {
-				  iMMPage.click_SearchForecastQueryLink();
+				  iMMPage.click_SearchForecastQueryLink(properties);
 				  } catch (ElementNotVisibleException e2)
 				  {
-					  iMMPage.click_ReportingAnalysisLink();
-					  Thread.sleep(Properties.waitShort);
-					  iMMPage.click_SearchForecastQueryLink();
+					  iMMPage.click_ReportingAnalysisLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage.click_SearchForecastQueryLink(properties);
 				  }
 			  }
 			  
-			  if(Util.isAlertPresent()){
-		            System.out.println(Util.isAlertPresent());
-		            Properties.driver.switchTo().alert().accept();
-		            Thread.sleep(Properties.waitLong * 2);
+			  if(Util.isAlertPresent(driver)){
+		            System.out.println(Util.isAlertPresent(driver));
+		            properties.driver.switchTo().alert().accept();
+		            Thread.sleep(properties.waitLong * 2);
 		        }
 			  
-			  if(createForecastQuery.verifyPresent_SearchForecastQueryLabel()!= null) {
+			  if(createForecastQuery.verifyPresent_SearchForecastQueryLabel(driver, properties)!= null) {
 				  if(createForecastQuery.verifyText_SearchForecastQueryLabel(createForecastQuery.defaultvalue_SearchForecastQueryLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -75,7 +75,7 @@ public class IMM_SearchForecastQueryAction extends BaseAction{
 			  }
 			  
 			  action = "Enter Query ID";
-			  if(createForecastQuery.verifyPresent_QueryIDTextBox()!= null) {
+			  if(createForecastQuery.verifyPresent_QueryIDTextBox(driver, properties)!= null) {
 				  createForecastQuery.fill_QueryIDTextBox(IMM_CreateForecastQueryAction.forecastQueryId, 100);
 				  //createForecastQuery.fill_QueryIDTextBox("238821", 1000);
 				  test.pass(action + " - entered");
@@ -84,17 +84,17 @@ public class IMM_SearchForecastQueryAction extends BaseAction{
 		     } 
 			  
 			 action = "Click Search button";
-			 if(createForecastQuery.verifyPresent_SearchButton()!= null) {
-				  createForecastQuery.click_SearchButton();
+			 if(createForecastQuery.verifyPresent_SearchButton(driver, properties)!= null) {
+				  createForecastQuery.click_SearchButton(properties);
 				  test.pass(action + " - clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			 
-			 Thread.sleep(Properties.waitShort);
+			 Thread.sleep(properties.waitShort);
 			 
 			 action = "Verify search result display";
-			  if(createForecastQuery.verifyPresent_Total1Label()!= null) {
+			  if(createForecastQuery.verifyPresent_Total1Label(driver, properties)!= null) {
 				  if(createForecastQuery.verifyText_Total1Label(createForecastQuery.defaultvalue_Total1Label())) {
 					  test.pass(action + " - verified");
 				  }else {

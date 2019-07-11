@@ -21,7 +21,7 @@ import utility.Util;
 
 public class IMMAction extends BaseAction{	
 
-	public static void ValidatePage(WebDriver driver,ExtentTest test) throws Exception{
+	public static void ValidatePage(WebDriver driver,Properties properties,ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		try{
@@ -29,7 +29,7 @@ public class IMMAction extends BaseAction{
 			  Util.initResultSwitch(true);
 			  
 			  action = "IMMPage [PageTitle]";
-			  if(IMM_Page.verifyPresent_ImmunizationLabel()!= null) {
+			  if(IMM_Page.verifyPresent_ImmunizationLabel(driver,properties)!= null) {
 				  if(IMM_Page.verifyText_ImmunizationLabel(IMM_Page.defaultvalue_ImmunizationLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -42,7 +42,7 @@ public class IMMAction extends BaseAction{
 		//	  try
 		//	  {
 			  action = "IMMPage [ClientLink]";
-			  if(IMM_Page.verifyPresent_ClientLink()!=null) {
+			  if(IMM_Page.verifyPresent_ClientLink(driver,properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
@@ -55,21 +55,21 @@ public class IMMAction extends BaseAction{
 				  screen.wait("C:\\Users\\kapadiaam\\Documents\\Lightshot\\SearchClient.png", 10);
 			  }     */
 			  action = "IMMPage [CohortLink]";
-			  if(IMM_Page.verifyPresent_CohortLink()!=null) {
+			  if(IMM_Page.verifyPresent_CohortLink(driver,properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "IMMPage [ImmunizationsLink]";
-			  if(IMM_Page.verifyPresent_ImmunizationsLink()!=null) {
+			  if(IMM_Page.verifyPresent_ImmunizationsLink(driver,properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
 			  
 			  action = "IMMPage [ReportingAnalysisLink]";
-			  if(IMM_Page.verifyPresent_ReportingAnalysisLink()!=null) {
+			  if(IMM_Page.verifyPresent_ReportingAnalysisLink(driver,properties)!=null) {
 				  test.pass(action + " - verified");
 			  }else {
 				  test.fail(action + " - not present");

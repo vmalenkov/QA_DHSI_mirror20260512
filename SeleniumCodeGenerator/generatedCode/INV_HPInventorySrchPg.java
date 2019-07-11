@@ -1,72 +1,81 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
+import utility.ObjectRepository;
+
 public class INV_HPInventorySrchPg extends  pageObjects.BasePage {
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:ViewInventorySearchCriteriaSectionViewInventorySearchCriteriaSection:ajaxCollapsableSection']/table[1]/tbody/tr/th[contains(.,'Search Holding Point Inventory')]")
+public static final String PAGE = "Panorama.INV_HPInventorySrchPg";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+
+@SearchWith (inPage = INV_HPInventorySrchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PageTitleLabel")
 private WebElement PageTitleLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:ViewInventorySearchCriteriaSectionViewInventorySearchCriteriaSection:productAlternateID_cbox']")
+@SearchWith (inPage = INV_HPInventorySrchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProdAltIDTextBox")
 private WebElement ProdAltIDTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:ViewInventorySearchCriteriaSectionViewInventorySearchCriteriaSection:searchCatalogueCommandLink']")
+@SearchWith (inPage = INV_HPInventorySrchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchCIButton")
 private WebElement SearchCIButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:ViewInventorySearchCriteriaSectionViewInventorySearchCriteriaSection:HoldingPoint']")
+@SearchWith (inPage = INV_HPInventorySrchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HPTextBox")
 private WebElement HPTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:ViewInventorySearchCriteriaSectionViewInventorySearchCriteriaSection:idsnew2603']")
+@SearchWith (inPage = INV_HPInventorySrchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HPSearchLink")
 private WebElement HPSearchLink;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:ViewInventorySearchCriteriaSectionViewInventorySearchCriteriaSection:overrideHPSecurityCheckbox']")
+@SearchWith (inPage = INV_HPInventorySrchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OverrideHPSecurityCheckBox")
 private WebElement OverrideHPSecurityCheckBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:searchBtnId']")
+@SearchWith (inPage = INV_HPInventorySrchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchButton")
 private WebElement SearchButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:ViewInventorySearchResultsSectionViewInventorySearchResultsSection:resultsTable:0:selection:0']")
+@SearchWith (inPage = INV_HPInventorySrchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchResultRow1RadioButton")
 private WebElement SearchResultRow1RadioButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:ViewInventorySearchResultsSectionViewInventorySearchResultsSection:ViewProductInventory_holdingPointLocationDetails_btn_id']")
+@SearchWith (inPage = INV_HPInventorySrchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ShowHPLDetailsButton")
 private WebElement ShowHPLDetailsButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:ViewInventorySearchResultsSectionViewInventorySearchResultsSection:ViewProductInventory_productDetails_btn_id']")
+@SearchWith (inPage = INV_HPInventorySrchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ShowProductDetailsButton")
 private WebElement ShowProductDetailsButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:ViewInventorySearchResultsSectionViewInventorySearchResultsSection:ViewProductInventory_quantityInDoses_btn_id']")
+@SearchWith (inPage = INV_HPInventorySrchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ShowQTYInDosesButton")
 private WebElement ShowQTYInDosesButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:ViewInventorySearchCriteriaSectionViewInventorySearchCriteriaSection:VPI_expiryFromDate_year']")
+@SearchWith (inPage = INV_HPInventorySrchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ExpiryFromYTextBox")
 private WebElement ExpiryFromYTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:ViewInventorySearchCriteriaSectionViewInventorySearchCriteriaSection:VPI_expiryFromDate_month']")
+@SearchWith (inPage = INV_HPInventorySrchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ExpiryFromMTextBox")
 private WebElement ExpiryFromMTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:ViewInventorySearchCriteriaSectionViewInventorySearchCriteriaSection:VPI_expiryFromDate']")
+@SearchWith (inPage = INV_HPInventorySrchPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ExpiryFromDTextBox")
 private WebElement ExpiryFromDTextBox;
 
-public void click_PageTitleLabel(){
+public void click_PageTitleLabel(Properties properties){
 PageTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PageTitleLabel_Actions(WebDriver driver){
+public void click_PageTitleLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PageTitleLabel).click(PageTitleLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PageTitleLabel_JavascriptExecutor(WebDriver driver){
+public void click_PageTitleLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PageTitleLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PageTitleLabel(){
@@ -93,19 +102,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PageTitleLabel() throws Exception {
-try{
+public WebElement verifyPresent_PageTitleLabel(WebDriver driver, Properties properties){
+if (getElement_PageTitleLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_HPInventorySrchPg.PAGE, "PageTitleLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PageTitleLabel(driver, properties)==null) return null;
+}
 PageTitleLabel.isDisplayed();
 return PageTitleLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_PageTitleLabel() throws Exception {
+public WebElement verifyEnabled_PageTitleLabel(Properties properties) throws Exception {
 try{
 PageTitleLabel.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!PageTitleLabel.isEnabled()) {
 throw new Exception("PageTitleLabel is not Enabled");
 }
@@ -115,19 +126,19 @@ return null;
 }
 }
 
-public WebElement getElement_PageTitleLabel(){
+public WebElement getElement_PageTitleLabel(WebDriver driver, Properties properties){
 try{
-return PageTitleLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_HPInventorySrchPg.PAGE, "PageTitleLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PageTitleLabel(WebDriver driver){
+public void hoverover_PageTitleLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PageTitleLabel).perform();
 PageTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_ProdAltIDTextBox(String expectedValue, long millis) throws Exception {
@@ -138,14 +149,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_ProdAltIDTextBox(){
+public  void clear_ProdAltIDTextBox(Properties properties){
 ProdAltIDTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ProdAltIDTextBox(){
+public void click_ProdAltIDTextBox(Properties properties){
 ProdAltIDTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ProdAltIDTextBox(){
@@ -172,19 +183,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ProdAltIDTextBox() throws Exception {
-try{
+public WebElement verifyPresent_ProdAltIDTextBox(WebDriver driver, Properties properties){
+if (getElement_ProdAltIDTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_HPInventorySrchPg.PAGE, "ProdAltIDTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProdAltIDTextBox(driver, properties)==null) return null;
+}
 ProdAltIDTextBox.isDisplayed();
 return ProdAltIDTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_ProdAltIDTextBox() throws Exception {
+public WebElement verifyEnabled_ProdAltIDTextBox(Properties properties) throws Exception {
 try{
 ProdAltIDTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ProdAltIDTextBox.isEnabled()) {
 throw new Exception("ProdAltIDTextBox is not Enabled");
 }
@@ -194,36 +207,36 @@ return null;
 }
 }
 
-public WebElement getElement_ProdAltIDTextBox(){
+public WebElement getElement_ProdAltIDTextBox(WebDriver driver, Properties properties){
 try{
-return ProdAltIDTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_HPInventorySrchPg.PAGE, "ProdAltIDTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ProdAltIDTextBox(WebDriver driver){
+public void hoverover_ProdAltIDTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ProdAltIDTextBox).perform();
 ProdAltIDTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchCIButton(){
+public void click_SearchCIButton(Properties properties){
 SearchCIButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchCIButton_Actions(WebDriver driver){
+public void click_SearchCIButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SearchCIButton).click(SearchCIButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchCIButton_JavascriptExecutor(WebDriver driver){
+public void click_SearchCIButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SearchCIButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SearchCIButton(String attributeName, String expectedValue){
@@ -234,19 +247,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SearchCIButton() throws Exception {
-try{
+public WebElement verifyPresent_SearchCIButton(WebDriver driver, Properties properties){
+if (getElement_SearchCIButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_HPInventorySrchPg.PAGE, "SearchCIButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SearchCIButton(driver, properties)==null) return null;
+}
 SearchCIButton.isDisplayed();
 return SearchCIButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_SearchCIButton() throws Exception {
+public WebElement verifyEnabled_SearchCIButton(Properties properties) throws Exception {
 try{
 SearchCIButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SearchCIButton.isEnabled()) {
 throw new Exception("SearchCIButton is not Enabled");
 }
@@ -256,10 +271,10 @@ return null;
 }
 }
 
-public WebElement getElement_SearchCIButton(){
+public WebElement getElement_SearchCIButton(WebDriver driver, Properties properties){
 try{
-return SearchCIButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_HPInventorySrchPg.PAGE, "SearchCIButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -272,14 +287,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_HPTextBox(){
+public  void clear_HPTextBox(Properties properties){
 HPTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HPTextBox(){
+public void click_HPTextBox(Properties properties){
 HPTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_HPTextBox(){
@@ -306,19 +321,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_HPTextBox() throws Exception {
-try{
+public WebElement verifyPresent_HPTextBox(WebDriver driver, Properties properties){
+if (getElement_HPTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_HPInventorySrchPg.PAGE, "HPTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HPTextBox(driver, properties)==null) return null;
+}
 HPTextBox.isDisplayed();
 return HPTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_HPTextBox() throws Exception {
+public WebElement verifyEnabled_HPTextBox(Properties properties) throws Exception {
 try{
 HPTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!HPTextBox.isEnabled()) {
 throw new Exception("HPTextBox is not Enabled");
 }
@@ -328,36 +345,36 @@ return null;
 }
 }
 
-public WebElement getElement_HPTextBox(){
+public WebElement getElement_HPTextBox(WebDriver driver, Properties properties){
 try{
-return HPTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_HPInventorySrchPg.PAGE, "HPTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_HPTextBox(WebDriver driver){
+public void hoverover_HPTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HPTextBox).perform();
 HPTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HPSearchLink(){
+public void click_HPSearchLink(Properties properties){
 HPSearchLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HPSearchLink_Actions(WebDriver driver){
+public void click_HPSearchLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HPSearchLink).click(HPSearchLink).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HPSearchLink_JavascriptExecutor(WebDriver driver){
+public void click_HPSearchLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", HPSearchLink);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_HPSearchLink(){
@@ -384,19 +401,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_HPSearchLink() throws Exception {
-try{
+public WebElement verifyPresent_HPSearchLink(WebDriver driver, Properties properties){
+if (getElement_HPSearchLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_HPInventorySrchPg.PAGE, "HPSearchLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HPSearchLink(driver, properties)==null) return null;
+}
 HPSearchLink.isDisplayed();
 return HPSearchLink;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_HPSearchLink() throws Exception {
+public WebElement verifyEnabled_HPSearchLink(Properties properties) throws Exception {
 try{
 HPSearchLink.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!HPSearchLink.isEnabled()) {
 throw new Exception("HPSearchLink is not Enabled");
 }
@@ -406,19 +425,19 @@ return null;
 }
 }
 
-public WebElement getElement_HPSearchLink(){
+public WebElement getElement_HPSearchLink(WebDriver driver, Properties properties){
 try{
-return HPSearchLink;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_HPInventorySrchPg.PAGE, "HPSearchLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_HPSearchLink(WebDriver driver){
+public void hoverover_HPSearchLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HPSearchLink).perform();
 HPSearchLink.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_OverrideHPSecurityCheckBox(String attributeName, String expectedValue){
@@ -429,19 +448,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_OverrideHPSecurityCheckBox() throws Exception {
-try{
+public WebElement verifyPresent_OverrideHPSecurityCheckBox(WebDriver driver, Properties properties){
+if (getElement_OverrideHPSecurityCheckBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_HPInventorySrchPg.PAGE, "OverrideHPSecurityCheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_OverrideHPSecurityCheckBox(driver, properties)==null) return null;
+}
 OverrideHPSecurityCheckBox.isDisplayed();
 return OverrideHPSecurityCheckBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_OverrideHPSecurityCheckBox() throws Exception {
+public WebElement verifyEnabled_OverrideHPSecurityCheckBox(Properties properties) throws Exception {
 try{
 OverrideHPSecurityCheckBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!OverrideHPSecurityCheckBox.isEnabled()) {
 throw new Exception("OverrideHPSecurityCheckBox is not Enabled");
 }
@@ -451,25 +472,25 @@ return null;
 }
 }
 
-public WebElement getElement_OverrideHPSecurityCheckBox(){
+public WebElement getElement_OverrideHPSecurityCheckBox(WebDriver driver, Properties properties){
 try{
-return OverrideHPSecurityCheckBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_HPInventorySrchPg.PAGE, "OverrideHPSecurityCheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_OverrideHPSecurityCheckBox(){
+public void select_OverrideHPSecurityCheckBox(Properties properties){
 if(!OverrideHPSecurityCheckBox.isSelected()){
 OverrideHPSecurityCheckBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 }
 
-public void deSelect_OverrideHPSecurityCheckBox(){
+public void deSelect_OverrideHPSecurityCheckBox(Properties properties){
 if(OverrideHPSecurityCheckBox.isSelected()){
 OverrideHPSecurityCheckBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 }
 
@@ -477,21 +498,21 @@ public boolean isChecked_OverrideHPSecurityCheckBox(){
 return OverrideHPSecurityCheckBox.isSelected();
 }
 
-public void click_SearchButton(){
+public void click_SearchButton(Properties properties){
 SearchButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchButton_Actions(WebDriver driver){
+public void click_SearchButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SearchButton).click(SearchButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SearchButton_JavascriptExecutor(WebDriver driver){
+public void click_SearchButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SearchButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SearchButton(String attributeName, String expectedValue){
@@ -502,19 +523,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SearchButton() throws Exception {
-try{
+public WebElement verifyPresent_SearchButton(WebDriver driver, Properties properties){
+if (getElement_SearchButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_HPInventorySrchPg.PAGE, "SearchButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SearchButton(driver, properties)==null) return null;
+}
 SearchButton.isDisplayed();
 return SearchButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_SearchButton() throws Exception {
+public WebElement verifyEnabled_SearchButton(Properties properties) throws Exception {
 try{
 SearchButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SearchButton.isEnabled()) {
 throw new Exception("SearchButton is not Enabled");
 }
@@ -524,10 +547,10 @@ return null;
 }
 }
 
-public WebElement getElement_SearchButton(){
+public WebElement getElement_SearchButton(WebDriver driver, Properties properties){
 try{
-return SearchButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_HPInventorySrchPg.PAGE, "SearchButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -540,19 +563,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SearchResultRow1RadioButton() throws Exception {
-try{
+public WebElement verifyPresent_SearchResultRow1RadioButton(WebDriver driver, Properties properties){
+if (getElement_SearchResultRow1RadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_HPInventorySrchPg.PAGE, "SearchResultRow1RadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SearchResultRow1RadioButton(driver, properties)==null) return null;
+}
 SearchResultRow1RadioButton.isDisplayed();
 return SearchResultRow1RadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_SearchResultRow1RadioButton() throws Exception {
+public WebElement verifyEnabled_SearchResultRow1RadioButton(Properties properties) throws Exception {
 try{
 SearchResultRow1RadioButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!SearchResultRow1RadioButton.isEnabled()) {
 throw new Exception("SearchResultRow1RadioButton is not Enabled");
 }
@@ -562,18 +587,18 @@ return null;
 }
 }
 
-public WebElement getElement_SearchResultRow1RadioButton(){
+public WebElement getElement_SearchResultRow1RadioButton(WebDriver driver, Properties properties){
 try{
-return SearchResultRow1RadioButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_HPInventorySrchPg.PAGE, "SearchResultRow1RadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_SearchResultRow1RadioButton(){
+public void select_SearchResultRow1RadioButton(Properties properties){
 if(!SearchResultRow1RadioButton.isSelected()){
 SearchResultRow1RadioButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 }
 
@@ -581,21 +606,21 @@ public boolean isChecked_SearchResultRow1RadioButton(){
 return SearchResultRow1RadioButton.isSelected();
 }
 
-public void click_ShowHPLDetailsButton(){
+public void click_ShowHPLDetailsButton(Properties properties){
 ShowHPLDetailsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ShowHPLDetailsButton_Actions(WebDriver driver){
+public void click_ShowHPLDetailsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ShowHPLDetailsButton).click(ShowHPLDetailsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ShowHPLDetailsButton_JavascriptExecutor(WebDriver driver){
+public void click_ShowHPLDetailsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ShowHPLDetailsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ShowHPLDetailsButton(String attributeName, String expectedValue){
@@ -606,19 +631,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ShowHPLDetailsButton() throws Exception {
-try{
+public WebElement verifyPresent_ShowHPLDetailsButton(WebDriver driver, Properties properties){
+if (getElement_ShowHPLDetailsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_HPInventorySrchPg.PAGE, "ShowHPLDetailsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ShowHPLDetailsButton(driver, properties)==null) return null;
+}
 ShowHPLDetailsButton.isDisplayed();
 return ShowHPLDetailsButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_ShowHPLDetailsButton() throws Exception {
+public WebElement verifyEnabled_ShowHPLDetailsButton(Properties properties) throws Exception {
 try{
 ShowHPLDetailsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ShowHPLDetailsButton.isEnabled()) {
 throw new Exception("ShowHPLDetailsButton is not Enabled");
 }
@@ -628,29 +655,29 @@ return null;
 }
 }
 
-public WebElement getElement_ShowHPLDetailsButton(){
+public WebElement getElement_ShowHPLDetailsButton(WebDriver driver, Properties properties){
 try{
-return ShowHPLDetailsButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_HPInventorySrchPg.PAGE, "ShowHPLDetailsButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ShowProductDetailsButton(){
+public void click_ShowProductDetailsButton(Properties properties){
 ShowProductDetailsButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ShowProductDetailsButton_Actions(WebDriver driver){
+public void click_ShowProductDetailsButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ShowProductDetailsButton).click(ShowProductDetailsButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ShowProductDetailsButton_JavascriptExecutor(WebDriver driver){
+public void click_ShowProductDetailsButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ShowProductDetailsButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ShowProductDetailsButton(String attributeName, String expectedValue){
@@ -661,19 +688,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ShowProductDetailsButton() throws Exception {
-try{
+public WebElement verifyPresent_ShowProductDetailsButton(WebDriver driver, Properties properties){
+if (getElement_ShowProductDetailsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_HPInventorySrchPg.PAGE, "ShowProductDetailsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ShowProductDetailsButton(driver, properties)==null) return null;
+}
 ShowProductDetailsButton.isDisplayed();
 return ShowProductDetailsButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_ShowProductDetailsButton() throws Exception {
+public WebElement verifyEnabled_ShowProductDetailsButton(Properties properties) throws Exception {
 try{
 ShowProductDetailsButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ShowProductDetailsButton.isEnabled()) {
 throw new Exception("ShowProductDetailsButton is not Enabled");
 }
@@ -683,29 +712,29 @@ return null;
 }
 }
 
-public WebElement getElement_ShowProductDetailsButton(){
+public WebElement getElement_ShowProductDetailsButton(WebDriver driver, Properties properties){
 try{
-return ShowProductDetailsButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_HPInventorySrchPg.PAGE, "ShowProductDetailsButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ShowQTYInDosesButton(){
+public void click_ShowQTYInDosesButton(Properties properties){
 ShowQTYInDosesButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ShowQTYInDosesButton_Actions(WebDriver driver){
+public void click_ShowQTYInDosesButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ShowQTYInDosesButton).click(ShowQTYInDosesButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ShowQTYInDosesButton_JavascriptExecutor(WebDriver driver){
+public void click_ShowQTYInDosesButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ShowQTYInDosesButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ShowQTYInDosesButton(String attributeName, String expectedValue){
@@ -716,19 +745,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ShowQTYInDosesButton() throws Exception {
-try{
+public WebElement verifyPresent_ShowQTYInDosesButton(WebDriver driver, Properties properties){
+if (getElement_ShowQTYInDosesButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_HPInventorySrchPg.PAGE, "ShowQTYInDosesButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ShowQTYInDosesButton(driver, properties)==null) return null;
+}
 ShowQTYInDosesButton.isDisplayed();
 return ShowQTYInDosesButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_ShowQTYInDosesButton() throws Exception {
+public WebElement verifyEnabled_ShowQTYInDosesButton(Properties properties) throws Exception {
 try{
 ShowQTYInDosesButton.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ShowQTYInDosesButton.isEnabled()) {
 throw new Exception("ShowQTYInDosesButton is not Enabled");
 }
@@ -738,10 +769,10 @@ return null;
 }
 }
 
-public WebElement getElement_ShowQTYInDosesButton(){
+public WebElement getElement_ShowQTYInDosesButton(WebDriver driver, Properties properties){
 try{
-return ShowQTYInDosesButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_HPInventorySrchPg.PAGE, "ShowQTYInDosesButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -754,14 +785,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_ExpiryFromYTextBox(){
+public  void clear_ExpiryFromYTextBox(Properties properties){
 ExpiryFromYTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ExpiryFromYTextBox(){
+public void click_ExpiryFromYTextBox(Properties properties){
 ExpiryFromYTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ExpiryFromYTextBox(){
@@ -788,19 +819,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ExpiryFromYTextBox() throws Exception {
-try{
+public WebElement verifyPresent_ExpiryFromYTextBox(WebDriver driver, Properties properties){
+if (getElement_ExpiryFromYTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_HPInventorySrchPg.PAGE, "ExpiryFromYTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ExpiryFromYTextBox(driver, properties)==null) return null;
+}
 ExpiryFromYTextBox.isDisplayed();
 return ExpiryFromYTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_ExpiryFromYTextBox() throws Exception {
+public WebElement verifyEnabled_ExpiryFromYTextBox(Properties properties) throws Exception {
 try{
 ExpiryFromYTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ExpiryFromYTextBox.isEnabled()) {
 throw new Exception("ExpiryFromYTextBox is not Enabled");
 }
@@ -810,19 +843,19 @@ return null;
 }
 }
 
-public WebElement getElement_ExpiryFromYTextBox(){
+public WebElement getElement_ExpiryFromYTextBox(WebDriver driver, Properties properties){
 try{
-return ExpiryFromYTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_HPInventorySrchPg.PAGE, "ExpiryFromYTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ExpiryFromYTextBox(WebDriver driver){
+public void hoverover_ExpiryFromYTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ExpiryFromYTextBox).perform();
 ExpiryFromYTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_ExpiryFromMTextBox(String expectedValue, long millis) throws Exception {
@@ -833,14 +866,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_ExpiryFromMTextBox(){
+public  void clear_ExpiryFromMTextBox(Properties properties){
 ExpiryFromMTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ExpiryFromMTextBox(){
+public void click_ExpiryFromMTextBox(Properties properties){
 ExpiryFromMTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ExpiryFromMTextBox(){
@@ -867,19 +900,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ExpiryFromMTextBox() throws Exception {
-try{
+public WebElement verifyPresent_ExpiryFromMTextBox(WebDriver driver, Properties properties){
+if (getElement_ExpiryFromMTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_HPInventorySrchPg.PAGE, "ExpiryFromMTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ExpiryFromMTextBox(driver, properties)==null) return null;
+}
 ExpiryFromMTextBox.isDisplayed();
 return ExpiryFromMTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_ExpiryFromMTextBox() throws Exception {
+public WebElement verifyEnabled_ExpiryFromMTextBox(Properties properties) throws Exception {
 try{
 ExpiryFromMTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ExpiryFromMTextBox.isEnabled()) {
 throw new Exception("ExpiryFromMTextBox is not Enabled");
 }
@@ -889,19 +924,19 @@ return null;
 }
 }
 
-public WebElement getElement_ExpiryFromMTextBox(){
+public WebElement getElement_ExpiryFromMTextBox(WebDriver driver, Properties properties){
 try{
-return ExpiryFromMTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_HPInventorySrchPg.PAGE, "ExpiryFromMTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ExpiryFromMTextBox(WebDriver driver){
+public void hoverover_ExpiryFromMTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ExpiryFromMTextBox).perform();
 ExpiryFromMTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_ExpiryFromDTextBox(String expectedValue, long millis) throws Exception {
@@ -912,14 +947,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_ExpiryFromDTextBox(){
+public  void clear_ExpiryFromDTextBox(Properties properties){
 ExpiryFromDTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ExpiryFromDTextBox(){
+public void click_ExpiryFromDTextBox(Properties properties){
 ExpiryFromDTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ExpiryFromDTextBox(){
@@ -946,19 +981,21 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ExpiryFromDTextBox() throws Exception {
-try{
+public WebElement verifyPresent_ExpiryFromDTextBox(WebDriver driver, Properties properties){
+if (getElement_ExpiryFromDTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_HPInventorySrchPg.PAGE, "ExpiryFromDTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ExpiryFromDTextBox(driver, properties)==null) return null;
+}
 ExpiryFromDTextBox.isDisplayed();
 return ExpiryFromDTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
 }
 
-public WebElement verifyEnabled_ExpiryFromDTextBox() throws Exception {
+public WebElement verifyEnabled_ExpiryFromDTextBox(Properties properties) throws Exception {
 try{
 ExpiryFromDTextBox.isDisplayed();
-Thread.sleep(Properties.waitLong);
+Thread.sleep(properties.waitLong);
 if(!ExpiryFromDTextBox.isEnabled()) {
 throw new Exception("ExpiryFromDTextBox is not Enabled");
 }
@@ -968,19 +1005,104 @@ return null;
 }
 }
 
-public WebElement getElement_ExpiryFromDTextBox(){
+public WebElement getElement_ExpiryFromDTextBox(WebDriver driver, Properties properties){
 try{
-return ExpiryFromDTextBox;
-}catch (org.openqa.selenium.NoSuchElementException e){
+return waitForObject(driver, properties, INV_HPInventorySrchPg.PAGE, "ExpiryFromDTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ExpiryFromDTextBox(WebDriver driver){
+public void hoverover_ExpiryFromDTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ExpiryFromDTextBox).perform();
 ExpiryFromDTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
+String action = "";
+try {
+action = "INV_HPInventorySrchPg [PageTitleLabel]";
+if (verifyPresent_PageTitleLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_HPInventorySrchPg [ProdAltIDTextBox]";
+if (verifyPresent_ProdAltIDTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_HPInventorySrchPg [SearchCIButton]";
+if (verifyPresent_SearchCIButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_HPInventorySrchPg [HPTextBox]";
+if (verifyPresent_HPTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_HPInventorySrchPg [HPSearchLink]";
+if (verifyPresent_HPSearchLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_HPInventorySrchPg [OverrideHPSecurityCheckBox]";
+if (verifyPresent_OverrideHPSecurityCheckBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_HPInventorySrchPg [SearchButton]";
+if (verifyPresent_SearchButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_HPInventorySrchPg [ShowHPLDetailsButton]";
+if (verifyPresent_ShowHPLDetailsButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_HPInventorySrchPg [ShowProductDetailsButton]";
+if (verifyPresent_ShowProductDetailsButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_HPInventorySrchPg [ShowQTYInDosesButton]";
+if (verifyPresent_ShowQTYInDosesButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_HPInventorySrchPg [ExpiryFromYTextBox]";
+if (verifyPresent_ExpiryFromYTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_HPInventorySrchPg [ExpiryFromMTextBox]";
+if (verifyPresent_ExpiryFromMTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_HPInventorySrchPg [ExpiryFromDTextBox]";
+if (verifyPresent_ExpiryFromDTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
 
 }

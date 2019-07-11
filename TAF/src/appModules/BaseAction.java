@@ -104,7 +104,7 @@ public class BaseAction {
 	public static String reportFolder = "";
 	private static int attempts = 0;
 
-	public static boolean ifAlertPresentSwitchToIt(WebDriver driver) {
+	public static boolean ifAlertPresentSwitchToIt(WebDriver driver, Properties properties) {
 
 		boolean presentFlag = false;
 		try {
@@ -114,7 +114,7 @@ public class BaseAction {
 
 		} catch (NoAlertPresentException ex) {
 			// ex.printStackTrace();
-			Util.printLog(null, "No Alert Present Exception", 6);
+			Util.printLog(null, "No Alert Present Exception", 6, properties);
 		}
 		return presentFlag;
 	}
@@ -130,7 +130,7 @@ public class BaseAction {
 		}
 	}
 
-	public static boolean waitForWindow(WebDriver driver, String regex) throws Exception {
+	public static boolean waitForWindow(WebDriver driver, String regex, Properties properties) throws Exception {
 		baseWindowHandle = driver.getWindowHandle();
 
 		Set<String> windows = driver.getWindowHandles();
@@ -146,14 +146,14 @@ public class BaseAction {
 
 				if (m.find()) {
 					attempts = 0;
-					return switchToWindow(driver, regex);
+					return switchToWindow(driver, regex, properties);
 				} else {
 					// try for title
 					m = p.matcher(driver.getTitle());
 
 					if (m.find()) {
 						attempts = 0;
-						return switchToWindow(driver, regex);
+						return switchToWindow(driver, regex, properties);
 					}
 				}
 			} catch (NoSuchWindowException e) {
@@ -161,12 +161,12 @@ public class BaseAction {
 					attempts++;
 
 					try {
-						Thread.sleep(Properties.waitLong);
+						Thread.sleep(properties.waitLong);
 					} catch (Exception x) {
 						x.printStackTrace();
 					}
 
-					return waitForWindow(driver, regex);
+					return waitForWindow(driver, regex, properties);
 				} else {
 					// fail("Window with url|title: " + regex + " did not appear
 					// after " + MAX_ATTEMPTS + " tries. Exiting.");
@@ -184,13 +184,13 @@ public class BaseAction {
 		} else {
 			attempts++;
 			Util.printLog(null, "#waitForWindow() : Window doesn't exist yet. [" + regex + "] Trying again. " + attempts
-					+ "/" + MAX_ATTEMPTS, 6);
+					+ "/" + MAX_ATTEMPTS, 6, properties);
 			try {
-				Thread.sleep(Properties.waitLong);
+				Thread.sleep(properties.waitLong);
 			} catch (Exception x) {
 				x.printStackTrace();
 			}
-			return waitForWindow(driver, regex);
+			return waitForWindow(driver, regex, properties);
 		}
 	}
 
@@ -202,22 +202,22 @@ public class BaseAction {
 	 * @return
 	 * @throws Exception 
 	 */
-	public static boolean switchToWindow(WebDriver driver, String regex) throws Exception {
+	public static boolean switchToWindow(WebDriver driver, String regex, Properties properties) throws Exception {
 		Set<String> windows = driver.getWindowHandles();
 
 		for (String window : windows) {
 			driver.switchTo().window(window);
 			Util.printLog(null,
 					String.format("#switchToWindow() : title=%s ; url=%s", driver.getTitle(), driver.getCurrentUrl()),
-					6);
+					6, properties);
 
 			Pattern p = Pattern.compile(regex);
 			Matcher m = p.matcher(driver.getTitle());
 
 			if (m.find()) {
 				switchedToWindowHandle = window;
-				Thread.sleep(Properties.waitLong);
-				Properties.host = driver.getCurrentUrl().split("/")[2];
+				Thread.sleep(properties.waitLong);
+				properties.host = driver.getCurrentUrl().split("/")[2];
 				driver.manage().window().maximize();
 				return true;
 			}
@@ -226,8 +226,8 @@ public class BaseAction {
 				m = p.matcher(driver.getCurrentUrl());
 				if (m.find()) {
 					switchedToWindowHandle = window;
-					Thread.sleep(Properties.waitLong);
-					Properties.host = driver.getCurrentUrl().split("/")[2];
+					Thread.sleep(properties.waitLong);
+					properties.host = driver.getCurrentUrl().split("/")[2];
 					driver.manage().window().maximize();
 					return true;
 				}
@@ -246,31 +246,31 @@ public class BaseAction {
 		}
 	}
 
-	public static boolean closeAlert(WebDriver driver) {
+	public static boolean closeAlert(WebDriver driver, Properties properties) {
 		try {
 			Alert alert = driver.switchTo().alert();
-			Util.printLog(null, "Alert [" + alert.getText() + "]", 6);
+			Util.printLog(null, "Alert [" + alert.getText() + "]", 6, properties);
 			Robot r = new Robot();
 			r.keyPress(KeyEvent.VK_ENTER);
 			r.keyRelease(KeyEvent.VK_ENTER);
-			Thread.sleep(Properties.waitLong * 2);
+			Thread.sleep(properties.waitLong * 2);
 			return true;
 		} // try
 		catch (NoAlertPresentException | AWTException | InterruptedException Ex) {
-			Util.printLog(null, "No Alert", 6);
+			Util.printLog(null, "No Alert", 6, properties);
 		}
 		return false;
 	}
 
-	public static boolean acceptAlert(WebDriver driver) {
+	public static boolean acceptAlert(WebDriver driver, Properties properties) {
 		try {
 			Alert alert = driver.switchTo().alert();
-			Util.printLog(null, "Alert [" + alert.getText() + "]", 6);
+			Util.printLog(null, "Alert [" + alert.getText() + "]", 6, properties);
 			alert.accept();
 			return true;
 		} // try
 		catch (NoAlertPresentException Ex) {
-			Util.printLog(null, "No Alert", 6);
+			Util.printLog(null, "No Alert", 6, properties);
 		}
 		return false;
 	}
@@ -300,11 +300,11 @@ public class BaseAction {
 	}
 
 	public static void verifyPDF(String filePath, String action, ExtentTest test,
-			HashMap<String, PDFValidations> validations) throws Exception {
+			HashMap<String, PDFValidations> validations, Properties properties) throws Exception {
 
 		String pdfText = pdfToText(filePath);
 
-		Util.printLog(null, "pdf text: " + pdfText, 6);
+		Util.printLog(null, "pdf text: " + pdfText, 6, properties);
 
 		if (pdfText.length() == 0) {
 			throw new Exception(action + "Error: cannot read PDF File [" + filePath + "]");
@@ -323,7 +323,7 @@ public class BaseAction {
 					// + expectedValue + "] found");
 				} else {
 					Util.printLog(test, action + " - PDF Not Verified [" + validationtype + "] - expected value ["
-							+ expectedValue + "] not found in [" + filePath + "]", 4);
+							+ expectedValue + "] not found in [" + filePath + "]", 4, properties);
 				}
 				break;
 			case REGEX_EXISTS:
@@ -335,7 +335,7 @@ public class BaseAction {
 					// + expectedValue + "] found");
 				} else {
 					Util.printLog(test, action + " - PDF Not Verified [" + validationtype + "] - expected value ["
-							+ expectedValue + "] not found in [" + filePath + "]", 4);
+							+ expectedValue + "] not found in [" + filePath + "]", 4, properties);
 				}
 				break;
 			default:
@@ -381,11 +381,11 @@ public class BaseAction {
 	}
 
 	public static void selectFileToUpload(WebDriver driver, ExtentTest test, String filePath, String fileName,
-			String parentAction) throws Exception {
+			String parentAction,Properties properties) throws Exception {
 		String action = "";
-		Util.printLog(test, "action: selectFileToUpload", 6);
-		Util.printLog(test, "	filePath: " + filePath, 6);
-		Util.printLog(test, "	fileName: " + fileName, 6);
+		Util.printLog(test, "action: selectFileToUpload", 6, properties);
+		Util.printLog(test, "	filePath: " + filePath, 6, properties);
+		Util.printLog(test, "	fileName: " + fileName, 6, properties);
 		try {
 			action = parentAction + " [File Upload Dialog]";
 			WebDriverWait wait = new WebDriverWait(driver, 10);
@@ -401,7 +401,7 @@ public class BaseAction {
 			r.keyRelease(KeyEvent.VK_ENTER);
 
 			// switch back
-			if (!ifAlertPresentSwitchToIt(driver)) {
+			if (!ifAlertPresentSwitchToIt(driver, properties)) {
 				driver.switchTo().activeElement();
 				test.pass(action + " - uploaded");
 			} else {
@@ -702,7 +702,7 @@ public class BaseAction {
 		}
 	}
 	
-	public static String postFormData(WebDriver driver, String host, String requesturl, String requestMethod, String user,
+	public static String postFormData(WebDriver driver, Properties properties, String host, String requesturl, String requestMethod, String user,
 			String psw, String postParam, String reportFormat) throws Exception {
 		String report = "";
 
@@ -732,7 +732,7 @@ public class BaseAction {
 		String charset = "UTF-8";
 		String paramsString = "";
 		//paramsString = postParam;
-		int timeout = Properties.waitImplicit*30;
+		int timeout = properties.waitImplicit*30;
 
 		System.out.println("paramnames: " + postParam);
 
@@ -771,7 +771,7 @@ public class BaseAction {
 				PDFParser TestPDF = new PDFParser(new RandomAccessBuffer(inputStream));
 				TestPDF.parse();
 				report = new PDFTextStripper().getText(TestPDF.getPDDocument());
-				System.out.println("parse pdf:" + (Properties.reportingLevel<3 && report.length() > 99 ? report.substring(0,100) : report));
+				System.out.println("parse pdf:" + (properties.reportingLevel<3 && report.length() > 99 ? report.substring(0,100) : report));
 				SaveImagesInPdf logo = new SaveImagesInPdf();
 				logo.getImage(TestPDF.getPDDocument());
 				report = report + logo.logoPresent;
@@ -789,7 +789,7 @@ public class BaseAction {
 						response.append('\r');
 					} 
 					report = response.toString();
-					System.out.println("parse binary:" + (Properties.reportingLevel<3 && report.length() > 99 ? report.substring(0,100) : report));
+					System.out.println("parse binary:" + (properties.reportingLevel<3 && report.length() > 99 ? report.substring(0,100) : report));
 					
 				} catch (Exception ex) {
 					throw ex;
@@ -827,7 +827,7 @@ public class BaseAction {
 
 		            }
 					//report = workbook.;
-					System.out.println("parse excel:" + (Properties.reportingLevel<3 && report.length() > 99 ? report.substring(0,100) : report));
+					System.out.println("parse excel:" + (properties.reportingLevel<3 && report.length() > 99 ? report.substring(0,100) : report));
 					
 				} catch (Exception ex) {
 					throw ex;
@@ -883,11 +883,11 @@ public class BaseAction {
 	}
 	
 	public static void read_validateReport(WebDriver driver, ExtentTest test, String action,String url, LinkedHashMap<String, String> urlparammap,
-			String[] expectedvalues) throws Exception {
+			String[] expectedvalues, Properties properties) throws Exception {
 		try {
 			//action = action + " [Report]";			
-			String report = readReport(driver, Properties.host, url, "GET",
-										Properties.user, Properties.psw, urlparammap, "pdf");
+			String report = readReport(driver, properties.host, url, "GET",
+					properties.user, properties.psw, urlparammap, "pdf");
 			if (report.length() == 0) {
 				test.fail(action + " - cannot parse");
 				return;
@@ -924,5 +924,13 @@ public class BaseAction {
 			}
 		}
 		return urlparammap;
+	}
+	
+	public static int ordinalIndexOf(String str, String substr, int n) {
+	    int pos = -1;
+	    do {
+	        pos = str.indexOf(substr, pos + 1);
+	    } while (n-- > 0 && pos != -1);
+	    return pos;
 	}
 }

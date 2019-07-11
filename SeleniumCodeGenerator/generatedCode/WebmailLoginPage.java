@@ -1,0 +1,275 @@
+package pageObjects.ICON;
+import java.util.List;
+import org.junit.Assert;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
+import utility.Properties;
+import utility.ObjectRepository;
+
+public class WebmailLoginPage extends  pageObjects.BasePage {
+
+public static final String PAGE = "ICON.WebmailLoginPage";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+
+@SearchWith (inPage = WebmailLoginPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "UsernameTextBox")
+private WebElement UsernameTextBox;
+
+@SearchWith (inPage = WebmailLoginPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PasswordTextBox")
+private WebElement PasswordTextBox;
+
+@SearchWith (inPage = WebmailLoginPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SignInButton")
+private WebElement SignInButton;
+
+public void fill_UsernameTextBox(String expectedValue, long millis) throws Exception {
+UsernameTextBox.clear();
+if(expectedValue.trim().length()>0){
+UsernameTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_UsernameTextBox(Properties properties){
+UsernameTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_UsernameTextBox(Properties properties){
+UsernameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_UsernameTextBox(){
+return UsernameTextBox.getAttribute("value");
+}
+
+public void assertText_UsernameTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, UsernameTextBox.getText());
+}
+
+public boolean verifyText_UsernameTextBox(String expectedValue){
+if(UsernameTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_UsernameTextBox(String attributeName, String expectedValue){
+if(UsernameTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_UsernameTextBox(WebDriver driver, Properties properties){
+if (getElement_UsernameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WebmailLoginPage.PAGE, "UsernameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_UsernameTextBox(driver, properties)==null) return null;
+}
+UsernameTextBox.isDisplayed();
+return UsernameTextBox;
+}
+
+public WebElement verifyEnabled_UsernameTextBox(Properties properties) throws Exception {
+try{
+UsernameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!UsernameTextBox.isEnabled()) {
+throw new Exception("UsernameTextBox is not Enabled");
+}
+return UsernameTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_UsernameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WebmailLoginPage.PAGE, "UsernameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_UsernameTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(UsernameTextBox).perform();
+UsernameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_PasswordTextBox(String expectedValue, long millis) throws Exception {
+PasswordTextBox.clear();
+if(expectedValue.trim().length()>0){
+PasswordTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_PasswordTextBox(Properties properties){
+PasswordTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PasswordTextBox(Properties properties){
+PasswordTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PasswordTextBox(){
+return PasswordTextBox.getAttribute("value");
+}
+
+public void assertText_PasswordTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, PasswordTextBox.getText());
+}
+
+public boolean verifyText_PasswordTextBox(String expectedValue){
+if(PasswordTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PasswordTextBox(String attributeName, String expectedValue){
+if(PasswordTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PasswordTextBox(WebDriver driver, Properties properties){
+if (getElement_PasswordTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WebmailLoginPage.PAGE, "PasswordTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PasswordTextBox(driver, properties)==null) return null;
+}
+PasswordTextBox.isDisplayed();
+return PasswordTextBox;
+}
+
+public WebElement verifyEnabled_PasswordTextBox(Properties properties) throws Exception {
+try{
+PasswordTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PasswordTextBox.isEnabled()) {
+throw new Exception("PasswordTextBox is not Enabled");
+}
+return PasswordTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PasswordTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WebmailLoginPage.PAGE, "PasswordTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PasswordTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PasswordTextBox).perform();
+PasswordTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SignInButton(Properties properties){
+SignInButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SignInButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SignInButton).click(SignInButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SignInButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SignInButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_SignInButton(String attributeName, String expectedValue){
+if(SignInButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SignInButton(WebDriver driver, Properties properties){
+if (getElement_SignInButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WebmailLoginPage.PAGE, "SignInButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SignInButton(driver, properties)==null) return null;
+}
+SignInButton.isDisplayed();
+return SignInButton;
+}
+
+public WebElement verifyEnabled_SignInButton(Properties properties) throws Exception {
+try{
+SignInButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SignInButton.isEnabled()) {
+throw new Exception("SignInButton is not Enabled");
+}
+return SignInButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SignInButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WebmailLoginPage.PAGE, "SignInButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
+String action = "";
+try {
+action = "WebmailLoginPage [UsernameTextBox]";
+if (verifyPresent_UsernameTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "WebmailLoginPage [PasswordTextBox]";
+if (verifyPresent_PasswordTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "WebmailLoginPage [SignInButton]";
+if (verifyPresent_SignInButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
+
+}

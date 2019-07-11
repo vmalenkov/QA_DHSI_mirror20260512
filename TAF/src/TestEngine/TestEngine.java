@@ -9,12 +9,9 @@ import utility.Util;
 import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Method;
-import java.net.URL;
 import java.nio.file.Files;
 
 import org.apache.commons.io.FileUtils;
-import org.apache.poi.ss.usermodel.Sheet;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
@@ -26,87 +23,71 @@ import com.aventstack.extentreports.reporter.ExtentHtmlReporter;
 import appModules.BaseAction;
 import java.util.HashMap;
 import java.util.Hashtable;
-import java.util.concurrent.TimeUnit;
 
 public class TestEngine {
 	
 	int vrowCount;
-	// String sPath =
-	// "C:/01.MOH/02.Func/02.Automation/PHIX/framework/Common/testdata/TestData.xlsx";
 	String reportName = "";
 	String reportFolder = "";
 	ExtentHtmlReporter htmlReporter;
-	static ExtentReports report;
-	static ExtentTest test;
+	ExtentReports report;
+	ExtentTest test;
 	String result;
-	//static Hashtable<String, String> hashtable = new Hashtable<String, String>();
 	Hashtable<String, String> tcLog = new Hashtable<String, String>();
 	String lastTC;
 	boolean openReport = true;
 	HashMap<String, WebDriver> sessionsList = new HashMap<String, WebDriver>();
-	
-//	String logURL = "jdbc:sqlite:C:/01.MOH/02.Func/02.Automation/PHIX/framework/TAF/common/testdata/taf.db";
-//	int runid = 0;
-//	int runStatus = 1;
-//	String runComments = "";
-
+	Properties properties = new Properties();
+	public TestEngine() {
+		
+	}
+	public TestEngine(Properties p) {
+		this.properties = p;
+	}
 	@BeforeMethod
 	public void setUp() throws Exception {
-		//TODO: Autoit test
-		//Util.fileDialog();
-		
+
 		File dir = null;
-		readConfig();
-		//Util.generateClient();
-		if(Properties.doClearLogs){
-			Util.printLog(null,"@BeforeMethod - Logs deleted [" + SqLiteUtil.deleteRunLog(Properties.logURL,null) + "]",6);
+				
+		if(properties.doClearLogs){
+			Util.printLog(null,"@BeforeMethod - Logs deleted [" + SqLiteUtil.deleteRunLog(properties.logURL,null) + "]",6,properties);
 			
-			dir = new File(Properties.reportsPath);
+			dir = new File(properties.reportsPath);
 			for (File sub : dir.listFiles()) {
 				String supPath = sub.getCanonicalPath();
 				FileUtils.forceDelete(sub);
-				Util.printLog(null,"@BeforeMethod - Results deleted [" + supPath + "]",6);
+				Util.printLog(null,"@BeforeMethod - Results deleted [" + supPath + "]",6,properties);
 	        }
 		}
 		
-		Properties.runid = SqLiteUtil.openRun(Properties.logURL,null);	
-		reportFolder = Properties.reportsPath + Properties.testSuiteNM.substring(0, Properties.testSuiteNM.indexOf('.'))
-				+ " " + Properties.environment + " " + Util.getTimeStamp("yyyyMMdd_HHmmss");
+		properties.runid = SqLiteUtil.openRun(properties.logURL,null);	
+		reportFolder = properties.reportsPath + properties.testSuiteNM.substring(0, properties.testSuiteNM.indexOf('.'))
+				+ " " + properties.environment + " " + Util.getTimeStamp("yyyyMMdd_HHmmss");
 		dir = new File(reportFolder);
 		dir.mkdir();
 
-		File source = new File(Properties.testSuite);
-		File dest = new File(reportFolder + "/" + Properties.testSuiteNM);
+		File source = new File(properties.testSuite);
+		File dest = new File(reportFolder + "/" + properties.testSuiteNM);
 		Files.copy(source.toPath(), dest.toPath());
 		
-		Properties.testSuite = reportFolder + "/" + Properties.testSuiteNM;
+		properties.testSuite = reportFolder + "/" + properties.testSuiteNM;
 
-		reportName = reportFolder + "/" + Properties.testSuiteNM.replace(".xls", "") + " " + Properties.environment
+		reportName = reportFolder + "/" + properties.testSuiteNM.replace(".xlsx", "") + " " + properties.environment
 				+ " " + Util.getTimeStamp("yyyyMMdd_HHmmss") + ".html";
 		htmlReporter = new ExtentHtmlReporter(reportName);
-		htmlReporter.config().setDocumentTitle(Properties.testSuiteNM.replace(".xls", "") + " Test Results");
-		htmlReporter.config().setReportName(Properties.testSuiteNM.replace(".xls", " ") + Properties.environment);
+		htmlReporter.config().setDocumentTitle(properties.testSuiteNM.replace(".xlsx", "") + " Test Results");
+		htmlReporter.config().setReportName(properties.testSuiteNM.replace(".xlsx", " ") + properties.environment);
 		htmlReporter.config().setChartVisibilityOnOpen(true);
 		report = new ExtentReports();
 
-		//try {
-			//Runtime.getRuntime().exec("taskkill /F /IM iexplore.exe");
-			// Runtime.getRuntime().exec("taskkill /F /IM IEDriverServer.exe");
-
-		//} catch (IOException e) {
-		//	e.printStackTrace();
-		//}
-
-		Properties.driver = Util.initBrowser(Properties.browserType, Properties.brBinaryPath);
-		this.sessionsList.put("default", Properties.driver);
-		
 		BaseAction.reportFolder = reportFolder;
 
-		Util.printLog(null,"@BeforeMethod - COMPLETED",5);
+		Util.printLog(null,"@BeforeMethod - COMPLETED",5,properties);
 	}
 
 	@Test
 	public void executeTestCases() throws Exception {
+		
 		String isExecute = null;
 		String testCase = null;
 		String testData = null;
@@ -114,10 +95,14 @@ public class TestEngine {
 		String sessionNM = null;
 		int i = 1;
 		int currentTC = 0;
-
+		WebDriver driver = Util.initBrowser(properties.browserType, properties.brBinaryPath,properties);
+		this.sessionsList.put("default", driver);
+		properties.driver = driver;
 		report.attachReporter(htmlReporter);
-
-		while (i < ExcelUtils.setExcelFile(Properties.testSuite, "TestCases")) {
+		System.out.println("Thread ID = " + Thread.currentThread().getId());
+		System.out.println("p.driver = " + properties.driver.toString());
+		ExcelUtils ExcelUtils = new ExcelUtils();
+		while (i < ExcelUtils.setExcelFile(properties.testSuite, "TestCases")) {
 			Boolean dependOnFail = false;
 			int totalTCCount = ExcelUtils.getRowCount("TestCases");
 			currentTC++;
@@ -128,7 +113,7 @@ public class TestEngine {
 				testData = ExcelUtils.getCellData(i, 2);
 				dependOn = ExcelUtils.getCellData(i, 3);
 				sessionNM = ExcelUtils.getCellData(i, 4).toLowerCase();
-				ExcelUtils.setExcelFile(Properties.environment);
+				ExcelUtils.setExcelFile(properties.environment);
 
 			} catch (Exception e) {
 				e.printStackTrace();
@@ -146,10 +131,10 @@ public class TestEngine {
 			}
 			if (isExecute.toUpperCase().equals("YES") && !dependOnFail) {
 				if (this.sessionsList.containsKey(sessionNM)) {
-					Properties.driver = this.sessionsList.get(sessionNM);
+					driver = this.sessionsList.get(sessionNM);
 				} else {
-					Properties.driver = Util.initBrowser(Properties.browserType, Properties.brBinaryPath);
-					this.sessionsList.put(sessionNM, Properties.driver);
+					driver = Util.initBrowser(properties.browserType, properties.brBinaryPath, properties);
+					this.sessionsList.put(sessionNM, driver); 
 				}
 				
 				test = report.createTest(testCase);
@@ -161,54 +146,60 @@ public class TestEngine {
 					testObjectPath += testObjects[j] + ".";
 				}				
 				
-				Util.printLog(null,"STARTED - " + testCase + " - STARTED",5);
+				Util.printLog(null,"STARTED - " + testCase + " - STARTED",5,properties);
 				
 				try {
 					Class<?> testClass = Class
 							.forName("testCases." + testObjectPath.substring(0, testObjectPath.length() - 1));
 
 					Object oTest = testClass.newInstance();
-					Method method = testClass.getMethod(testObjects[testObjects.length - 1], WebDriver.class,
+					Method method = testClass.getMethod(testObjects[testObjects.length - 1], WebDriver.class, Properties.class, ExcelUtils.class,
 							String.class, ExtentReports.class, ExtentTest.class, String.class, String.class);
 
-					result = (String) method.invoke(oTest, Properties.driver, testData, report, test, result, reportFolder);
+					result = (String) method.invoke(oTest, driver, properties, ExcelUtils, testData, report, test, result, reportFolder);
 					
 					if(!result.equalsIgnoreCase("Pass")){
-						Properties.runStatus = 2;
-						Properties.runComments += testCase + "[" + result + "];" + System.lineSeparator();
+						properties.runStatus = 2;
+						properties.runComments += testCase + "[" + result + "];" + System.lineSeparator();
+						
+						if(Util.isAlertPresent(driver)){
+				            System.out.println(Util.isAlertPresent(driver));
+				            driver.switchTo().alert().accept();
+				            Thread.sleep(properties.waitLong * 2);
+				        }
 						
 						Method methodTakeScreenShot = testClass.getMethod("takeScreenShot", String.class, ExtentTest.class,
 																			WebDriver.class, String.class);
-						methodTakeScreenShot.invoke(oTest, testCase,test,Properties.driver, reportFolder);
+						methodTakeScreenShot.invoke(oTest, testCase, test, driver, reportFolder);
 					}
 					
 					this.tcLog.put(testCase, result);
 					this.lastTC = testCase;
 					report.flush();
 					
-					Util.printLog(null,"COMPLETED - " + testCase + " ("+ currentTC + " off " + totalTCCount + ") - COMPLETED" ,5);
+					Util.printLog(null,"COMPLETED - " + testCase + " ("+ currentTC + " of " + totalTCCount + ") - COMPLETED" ,5, properties);
 					
-					if(Util.isAlertPresent()){
-			            System.out.println(Util.isAlertPresent());
-			            Properties.driver.switchTo().alert().accept();
-			            Thread.sleep(Properties.waitLong * 2);
+					if(Util.isAlertPresent(driver)){
+			            System.out.println(Util.isAlertPresent(driver));
+			            driver.switchTo().alert().accept();
+			            Thread.sleep(properties.waitLong * 2);
 			        }
 					
-					Util.isUIblocked();
+					Util.isUIblocked(driver, properties);
 					
 				} catch (Exception e) {
 					test.error(e.getMessage());
 					report.flush();					
-					Properties.runStatus = 3;
-					Properties.runComments = testCase + " Error: " + e.getMessage();
+					properties.runStatus = 3;
+					properties.runComments = testCase + " Error: " + e.getMessage();
 					e.printStackTrace();
-					Util.printLog(null,testCase + " - COMPLETED with Exception",4);
-					if(Util.isAlertPresent()){
-			            System.out.println(Util.isAlertPresent());
-			            Properties.driver.switchTo().alert().accept();
-			            Thread.sleep(Properties.waitLong * 2);
+					Util.printLog(null,testCase + " - COMPLETED with Exception",4, properties);
+					if(Util.isAlertPresent(driver)){
+			            System.out.println(Util.isAlertPresent(driver));
+			            driver.switchTo().alert().accept();
+			            Thread.sleep(properties.waitLong * 2);
 			        }
-					Util.isUIblocked();
+					Util.isUIblocked(driver, properties);
 				}
 			} else {
 				test = report.createTest(testCase);
@@ -226,10 +217,11 @@ public class TestEngine {
 
 	@AfterMethod
 	public void tearDown() {
+		
 		try {
 			//TODO: save object repository
 			try {
-				if(Properties.reportingLevel==4) {
+				if(properties.reportingLevel==4) {
 					ObjectRepository.saveObjectRepository();
 				}
 			} catch (Exception e1) {
@@ -237,7 +229,7 @@ public class TestEngine {
 				e1.printStackTrace();
 			}
 			
-			Thread.sleep(Properties.waitLong * 2);
+			Thread.sleep(properties.waitLong);
 			// driver.quit();
 			for (WebDriver session : this.sessionsList.values()) {
 				session.quit();
@@ -258,59 +250,12 @@ public class TestEngine {
 		}
 		
 		try {
-			SqLiteUtil.closeRun(Properties.logURL, Properties.runid, Properties.runComments, Properties.runStatus);
+			SqLiteUtil.closeRun(properties.logURL, properties.runid, properties.runComments, properties.runStatus);
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		Util.printLog(null,"@AfterMethod - COMPLETED",4);
-	}
-
-	private void readConfig() throws Exception {
-		URL location = TestEngine.class.getProtectionDomain().getCodeSource().getLocation();
-		Util.printLog(null,location.getFile(),6);
-		Util.printLog(null,new File(location.getFile(), Properties.utilityPath).getAbsolutePath(),6);
-
-		Sheet sheet = Util.getXLCSheets(Properties.utilityPath, null)[0];
-
-		String ExecPath = sheet.getRow(1).getCell(1).getStringCellValue();// .getCell(1,
-																			// 1).getContents();
-		Properties.testSuiteNM = sheet.getRow(2).getCell(1).getStringCellValue();// getCell(1,
-																					// 2).getContents();
-		Properties.testSuite = ExecPath + "TestSuites/" + Properties.testSuiteNM;
-		Properties.testScript = ExecPath + "TestCases/";
-		Properties.objectRepository = ExecPath + sheet.getRow(3).getCell(1).getStringCellValue();// .getCell(1,
-																									// 3).getContents();
-		Properties.reportsPath = sheet.getRow(4).getCell(1).getStringCellValue();
-		Properties.paramsDelimiter = sheet.getRow(5).getCell(1).getStringCellValue();// getCell(1,
-																						// 5).getContents();
-		Properties.datasetsDelimiter = sheet.getRow(6).getCell(1).getStringCellValue();// getCell(1,
-																						// 6).getContents();
-		Properties.browserType = sheet.getRow(7).getCell(1).getStringCellValue();// getCell(1,
-																					// 7).getContents();
-		Properties.reportingLevel = (int) sheet.getRow(8).getCell(1).getNumericCellValue();// getCell(1,
-																							// 8).getContents());
-		Properties.pageEngineRepositoryPath = sheet.getRow(9).getCell(1).getStringCellValue();// getCell(1,
-																								// 9).getContents();
-		Properties.dateFormatShort = sheet.getRow(10).getCell(1).getStringCellValue();// getCell(1,
-																						// 10).getContents();
-		Properties.dateFormat = sheet.getRow(11).getCell(1).getStringCellValue();// getCell(1,
-																					// 11).getContents();
-		Properties.timeFormat = sheet.getRow(11).getCell(1).getStringCellValue();// getCell(1,
-																					// 11).getContents();
-		Properties.brBinaryPath = sheet.getRow(13).getCell(1).getStringCellValue();// getCell(1,
-																					// 13).getContents();
-		Properties.numberOfRetries = (int) sheet.getRow(14).getCell(1).getNumericCellValue();// getCell(1,
-																								// 14).getContents());
-		Properties.waitShort = (int) sheet.getRow(15).getCell(1).getNumericCellValue();
-		Properties.waitLong = (int) sheet.getRow(16).getCell(1).getNumericCellValue();
-		Properties.waitImplicit = (int) sheet.getRow(17).getCell(1).getNumericCellValue();
-		Properties.defaultProvince = sheet.getRow(18).getCell(1).getStringCellValue();
-		Properties.environment = sheet.getRow(19).getCell(1).getStringCellValue();
-		Properties.doClearLogs = ((int) sheet.getRow(20).getCell(1).getNumericCellValue()==1);
-		Properties.fireBugPath = sheet.getRow(21).getCell(1).getStringCellValue();
-		Properties.fireBugVersion = sheet.getRow(22).getCell(1).getStringCellValue();
-		Properties.firePathPath = sheet.getRow(23).getCell(1).getStringCellValue();
+		Util.printLog(null,"@AfterMethod - COMPLETED",4, properties);
 	}
 
 }

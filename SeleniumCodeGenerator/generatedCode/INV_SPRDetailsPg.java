@@ -1,81 +1,90 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
+import utility.ObjectRepository;
+
 public class INV_SPRDetailsPg extends  pageObjects.BasePage {
 
-@FindBy(how=How.XPATH, using=".//*[@id='form']/table[1]/tbody/tr/th[contains(.,'Supplier Purchase Requisition')]")
+public static final String PAGE = "Panorama.INV_SPRDetailsPg";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PageTitleLabel")
 private WebElement PageTitleLabel;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids1765a']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SPRTypeDropDown")
 private WebElement SPRTypeDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:supplierPurchaseRequisitionDatea_year']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SPRDateYTextBox")
 private WebElement SPRDateYTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:supplierPurchaseRequisitionDatea_month']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SPRDateMTextBox")
 private WebElement SPRDateMTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:supplierPurchaseRequisitionDatea']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SPRDateDTextBox")
 private WebElement SPRDateDTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:requiredByDatea_year']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReqByDateYTextBox")
 private WebElement ReqByDateYTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:requiredByDatea_month']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReqByDateMTextBox")
 private WebElement ReqByDateMTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:requiredByDatea']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReqByDateDTextBox")
 private WebElement ReqByDateDTextBox;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids1781a']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HPNameDropDown")
 private WebElement HPNameDropDown;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids1870']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DeleteCIButton")
 private WebElement DeleteCIButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids1872']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddCIButton")
 private WebElement AddCIButton;
 
-@FindBy(how=How.XPATH, using=".//table [@ id='form:supplierRequisitionItemTable']/tbody")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ItemsTableWebElement")
 private WebElement ItemsTableWebElement;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids1915b']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CancelSPRButton")
 private WebElement CancelSPRButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids1915c']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReadyToSubmitSPRButton")
 private WebElement ReadyToSubmitSPRButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids1915e']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SuspendSPRButton")
 private WebElement SuspendSPRButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids1918']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SaveSPRButton")
 private WebElement SaveSPRButton;
 
-@FindBy(how=How.XPATH, using=".//*[@id='form:newids1919']")
+@SearchWith (inPage = INV_SPRDetailsPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CancelButton")
 private WebElement CancelButton;
 
-public void click_PageTitleLabel(){
+public void click_PageTitleLabel(Properties properties){
 PageTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PageTitleLabel_Actions(WebDriver driver){
+public void click_PageTitleLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PageTitleLabel).click(PageTitleLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PageTitleLabel_JavascriptExecutor(WebDriver driver){
+public void click_PageTitleLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", PageTitleLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_PageTitleLabel(){
@@ -102,20 +111,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_PageTitleLabel(){
+public WebElement verifyPresent_PageTitleLabel(WebDriver driver, Properties properties){
+if (getElement_PageTitleLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "PageTitleLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PageTitleLabel(driver, properties)==null) return null;
+}
+PageTitleLabel.isDisplayed();
+return PageTitleLabel;
+}
+
+public WebElement verifyEnabled_PageTitleLabel(Properties properties) throws Exception {
 try{
 PageTitleLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PageTitleLabel.isEnabled()) {
+throw new Exception("PageTitleLabel is not Enabled");
+}
 return PageTitleLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PageTitleLabel(WebDriver driver){
+public WebElement getElement_PageTitleLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "PageTitleLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PageTitleLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(PageTitleLabel).perform();
 PageTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SPRTypeDropDown(String attributeName, String expectedValue){
@@ -126,24 +158,47 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SPRTypeDropDown(){
+public WebElement verifyPresent_SPRTypeDropDown(WebDriver driver, Properties properties){
+if (getElement_SPRTypeDropDown(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "SPRTypeDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SPRTypeDropDown(driver, properties)==null) return null;
+}
+SPRTypeDropDown.isDisplayed();
+return SPRTypeDropDown;
+}
+
+public WebElement verifyEnabled_SPRTypeDropDown(Properties properties) throws Exception {
 try{
 SPRTypeDropDown.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SPRTypeDropDown.isEnabled()) {
+throw new Exception("SPRTypeDropDown is not Enabled");
+}
 return SPRTypeDropDown;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_SPRTypeDropDown(String inputdata){
-if(inputdata.trim().length()==0)return;
-new Select (SPRTypeDropDown).selectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_SPRTypeDropDown(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "SPRTypeDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void deSelect_SPRTypeDropDown(String inputdata){
+public void select_SPRTypeDropDown(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+new Select (SPRTypeDropDown).selectByVisibleText(inputdata);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void deSelect_SPRTypeDropDown(String inputdata, Properties properties){
 new Select (SPRTypeDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getSelectedText_SPRTypeDropDown(){
@@ -162,14 +217,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_SPRDateYTextBox(){
+public  void clear_SPRDateYTextBox(Properties properties){
 SPRDateYTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SPRDateYTextBox(){
+public void click_SPRDateYTextBox(Properties properties){
 SPRDateYTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_SPRDateYTextBox(){
@@ -196,20 +251,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SPRDateYTextBox(){
+public WebElement verifyPresent_SPRDateYTextBox(WebDriver driver, Properties properties){
+if (getElement_SPRDateYTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "SPRDateYTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SPRDateYTextBox(driver, properties)==null) return null;
+}
+SPRDateYTextBox.isDisplayed();
+return SPRDateYTextBox;
+}
+
+public WebElement verifyEnabled_SPRDateYTextBox(Properties properties) throws Exception {
 try{
 SPRDateYTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SPRDateYTextBox.isEnabled()) {
+throw new Exception("SPRDateYTextBox is not Enabled");
+}
 return SPRDateYTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_SPRDateYTextBox(WebDriver driver){
+public WebElement getElement_SPRDateYTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "SPRDateYTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SPRDateYTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SPRDateYTextBox).perform();
 SPRDateYTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_SPRDateMTextBox(String expectedValue, long millis) throws Exception {
@@ -220,14 +298,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_SPRDateMTextBox(){
+public  void clear_SPRDateMTextBox(Properties properties){
 SPRDateMTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SPRDateMTextBox(){
+public void click_SPRDateMTextBox(Properties properties){
 SPRDateMTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_SPRDateMTextBox(){
@@ -254,20 +332,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SPRDateMTextBox(){
+public WebElement verifyPresent_SPRDateMTextBox(WebDriver driver, Properties properties){
+if (getElement_SPRDateMTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "SPRDateMTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SPRDateMTextBox(driver, properties)==null) return null;
+}
+SPRDateMTextBox.isDisplayed();
+return SPRDateMTextBox;
+}
+
+public WebElement verifyEnabled_SPRDateMTextBox(Properties properties) throws Exception {
 try{
 SPRDateMTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SPRDateMTextBox.isEnabled()) {
+throw new Exception("SPRDateMTextBox is not Enabled");
+}
 return SPRDateMTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_SPRDateMTextBox(WebDriver driver){
+public WebElement getElement_SPRDateMTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "SPRDateMTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SPRDateMTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SPRDateMTextBox).perform();
 SPRDateMTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_SPRDateDTextBox(String expectedValue, long millis) throws Exception {
@@ -278,14 +379,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_SPRDateDTextBox(){
+public  void clear_SPRDateDTextBox(Properties properties){
 SPRDateDTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SPRDateDTextBox(){
+public void click_SPRDateDTextBox(Properties properties){
 SPRDateDTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_SPRDateDTextBox(){
@@ -312,20 +413,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SPRDateDTextBox(){
+public WebElement verifyPresent_SPRDateDTextBox(WebDriver driver, Properties properties){
+if (getElement_SPRDateDTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "SPRDateDTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SPRDateDTextBox(driver, properties)==null) return null;
+}
+SPRDateDTextBox.isDisplayed();
+return SPRDateDTextBox;
+}
+
+public WebElement verifyEnabled_SPRDateDTextBox(Properties properties) throws Exception {
 try{
 SPRDateDTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SPRDateDTextBox.isEnabled()) {
+throw new Exception("SPRDateDTextBox is not Enabled");
+}
 return SPRDateDTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_SPRDateDTextBox(WebDriver driver){
+public WebElement getElement_SPRDateDTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "SPRDateDTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SPRDateDTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SPRDateDTextBox).perform();
 SPRDateDTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_ReqByDateYTextBox(String expectedValue, long millis) throws Exception {
@@ -336,14 +460,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_ReqByDateYTextBox(){
+public  void clear_ReqByDateYTextBox(Properties properties){
 ReqByDateYTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReqByDateYTextBox(){
+public void click_ReqByDateYTextBox(Properties properties){
 ReqByDateYTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ReqByDateYTextBox(){
@@ -370,20 +494,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReqByDateYTextBox(){
+public WebElement verifyPresent_ReqByDateYTextBox(WebDriver driver, Properties properties){
+if (getElement_ReqByDateYTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "ReqByDateYTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReqByDateYTextBox(driver, properties)==null) return null;
+}
+ReqByDateYTextBox.isDisplayed();
+return ReqByDateYTextBox;
+}
+
+public WebElement verifyEnabled_ReqByDateYTextBox(Properties properties) throws Exception {
 try{
 ReqByDateYTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ReqByDateYTextBox.isEnabled()) {
+throw new Exception("ReqByDateYTextBox is not Enabled");
+}
 return ReqByDateYTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ReqByDateYTextBox(WebDriver driver){
+public WebElement getElement_ReqByDateYTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "ReqByDateYTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ReqByDateYTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReqByDateYTextBox).perform();
 ReqByDateYTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_ReqByDateMTextBox(String expectedValue, long millis) throws Exception {
@@ -394,14 +541,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_ReqByDateMTextBox(){
+public  void clear_ReqByDateMTextBox(Properties properties){
 ReqByDateMTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReqByDateMTextBox(){
+public void click_ReqByDateMTextBox(Properties properties){
 ReqByDateMTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ReqByDateMTextBox(){
@@ -428,20 +575,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReqByDateMTextBox(){
+public WebElement verifyPresent_ReqByDateMTextBox(WebDriver driver, Properties properties){
+if (getElement_ReqByDateMTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "ReqByDateMTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReqByDateMTextBox(driver, properties)==null) return null;
+}
+ReqByDateMTextBox.isDisplayed();
+return ReqByDateMTextBox;
+}
+
+public WebElement verifyEnabled_ReqByDateMTextBox(Properties properties) throws Exception {
 try{
 ReqByDateMTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ReqByDateMTextBox.isEnabled()) {
+throw new Exception("ReqByDateMTextBox is not Enabled");
+}
 return ReqByDateMTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ReqByDateMTextBox(WebDriver driver){
+public WebElement getElement_ReqByDateMTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "ReqByDateMTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ReqByDateMTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReqByDateMTextBox).perform();
 ReqByDateMTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void fill_ReqByDateDTextBox(String expectedValue, long millis) throws Exception {
@@ -452,14 +622,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_ReqByDateDTextBox(){
+public  void clear_ReqByDateDTextBox(Properties properties){
 ReqByDateDTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReqByDateDTextBox(){
+public void click_ReqByDateDTextBox(Properties properties){
 ReqByDateDTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ReqByDateDTextBox(){
@@ -486,20 +656,43 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReqByDateDTextBox(){
+public WebElement verifyPresent_ReqByDateDTextBox(WebDriver driver, Properties properties){
+if (getElement_ReqByDateDTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "ReqByDateDTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReqByDateDTextBox(driver, properties)==null) return null;
+}
+ReqByDateDTextBox.isDisplayed();
+return ReqByDateDTextBox;
+}
+
+public WebElement verifyEnabled_ReqByDateDTextBox(Properties properties) throws Exception {
 try{
 ReqByDateDTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ReqByDateDTextBox.isEnabled()) {
+throw new Exception("ReqByDateDTextBox is not Enabled");
+}
 return ReqByDateDTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_ReqByDateDTextBox(WebDriver driver){
+public WebElement getElement_ReqByDateDTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "ReqByDateDTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ReqByDateDTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReqByDateDTextBox).perform();
 ReqByDateDTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_HPNameDropDown(String attributeName, String expectedValue){
@@ -510,24 +703,47 @@ return false;
 }
 }
 
-public WebElement verifyPresent_HPNameDropDown(){
+public WebElement verifyPresent_HPNameDropDown(WebDriver driver, Properties properties){
+if (getElement_HPNameDropDown(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "HPNameDropDown");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HPNameDropDown(driver, properties)==null) return null;
+}
+HPNameDropDown.isDisplayed();
+return HPNameDropDown;
+}
+
+public WebElement verifyEnabled_HPNameDropDown(Properties properties) throws Exception {
 try{
 HPNameDropDown.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!HPNameDropDown.isEnabled()) {
+throw new Exception("HPNameDropDown is not Enabled");
+}
 return HPNameDropDown;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_HPNameDropDown(String inputdata){
-if(inputdata.trim().length()==0)return;
-new Select (HPNameDropDown).selectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_HPNameDropDown(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "HPNameDropDown");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void deSelect_HPNameDropDown(String inputdata){
+public void select_HPNameDropDown(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+new Select (HPNameDropDown).selectByVisibleText(inputdata);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void deSelect_HPNameDropDown(String inputdata, Properties properties){
 new Select (HPNameDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getSelectedText_HPNameDropDown(){
@@ -538,21 +754,21 @@ public String getSelectedID_HPNameDropDown(){
 return new Select (HPNameDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
-public void click_DeleteCIButton(){
+public void click_DeleteCIButton(Properties properties){
 DeleteCIButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DeleteCIButton_Actions(WebDriver driver){
+public void click_DeleteCIButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(DeleteCIButton).click(DeleteCIButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_DeleteCIButton_JavascriptExecutor(WebDriver driver){
+public void click_DeleteCIButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", DeleteCIButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_DeleteCIButton(String attributeName, String expectedValue){
@@ -563,30 +779,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_DeleteCIButton(){
+public WebElement verifyPresent_DeleteCIButton(WebDriver driver, Properties properties){
+if (getElement_DeleteCIButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "DeleteCIButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DeleteCIButton(driver, properties)==null) return null;
+}
+DeleteCIButton.isDisplayed();
+return DeleteCIButton;
+}
+
+public WebElement verifyEnabled_DeleteCIButton(Properties properties) throws Exception {
 try{
 DeleteCIButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DeleteCIButton.isEnabled()) {
+throw new Exception("DeleteCIButton is not Enabled");
+}
 return DeleteCIButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_AddCIButton(){
-AddCIButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_DeleteCIButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "DeleteCIButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_AddCIButton_Actions(WebDriver driver){
+public void click_AddCIButton(Properties properties){
+AddCIButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddCIButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(AddCIButton).click(AddCIButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_AddCIButton_JavascriptExecutor(WebDriver driver){
+public void click_AddCIButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", AddCIButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_AddCIButton(String attributeName, String expectedValue){
@@ -597,18 +836,41 @@ return false;
 }
 }
 
-public WebElement verifyPresent_AddCIButton(){
+public WebElement verifyPresent_AddCIButton(WebDriver driver, Properties properties){
+if (getElement_AddCIButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "AddCIButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddCIButton(driver, properties)==null) return null;
+}
+AddCIButton.isDisplayed();
+return AddCIButton;
+}
+
+public WebElement verifyEnabled_AddCIButton(Properties properties) throws Exception {
 try{
 AddCIButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddCIButton.isEnabled()) {
+throw new Exception("AddCIButton is not Enabled");
+}
 return AddCIButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ItemsTableWebElement(){
+public WebElement getElement_AddCIButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "AddCIButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_ItemsTableWebElement(Properties properties){
 ItemsTableWebElement.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ItemsTableWebElement(){
@@ -635,30 +897,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ItemsTableWebElement(){
+public WebElement verifyPresent_ItemsTableWebElement(WebDriver driver, Properties properties){
+if (getElement_ItemsTableWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "ItemsTableWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ItemsTableWebElement(driver, properties)==null) return null;
+}
+ItemsTableWebElement.isDisplayed();
+return ItemsTableWebElement;
+}
+
+public WebElement verifyEnabled_ItemsTableWebElement(Properties properties) throws Exception {
 try{
 ItemsTableWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ItemsTableWebElement.isEnabled()) {
+throw new Exception("ItemsTableWebElement is not Enabled");
+}
 return ItemsTableWebElement;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_CancelSPRButton(){
-CancelSPRButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_ItemsTableWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "ItemsTableWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_CancelSPRButton_Actions(WebDriver driver){
+public void click_CancelSPRButton(Properties properties){
+CancelSPRButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CancelSPRButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CancelSPRButton).click(CancelSPRButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CancelSPRButton_JavascriptExecutor(WebDriver driver){
+public void click_CancelSPRButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", CancelSPRButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_CancelSPRButton(String attributeName, String expectedValue){
@@ -669,30 +954,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CancelSPRButton(){
+public WebElement verifyPresent_CancelSPRButton(WebDriver driver, Properties properties){
+if (getElement_CancelSPRButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "CancelSPRButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CancelSPRButton(driver, properties)==null) return null;
+}
+CancelSPRButton.isDisplayed();
+return CancelSPRButton;
+}
+
+public WebElement verifyEnabled_CancelSPRButton(Properties properties) throws Exception {
 try{
 CancelSPRButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CancelSPRButton.isEnabled()) {
+throw new Exception("CancelSPRButton is not Enabled");
+}
 return CancelSPRButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ReadyToSubmitSPRButton(){
-ReadyToSubmitSPRButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_CancelSPRButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "CancelSPRButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_ReadyToSubmitSPRButton_Actions(WebDriver driver){
+public void click_ReadyToSubmitSPRButton(Properties properties){
+ReadyToSubmitSPRButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReadyToSubmitSPRButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(ReadyToSubmitSPRButton).click(ReadyToSubmitSPRButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ReadyToSubmitSPRButton_JavascriptExecutor(WebDriver driver){
+public void click_ReadyToSubmitSPRButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", ReadyToSubmitSPRButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_ReadyToSubmitSPRButton(String attributeName, String expectedValue){
@@ -703,30 +1011,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ReadyToSubmitSPRButton(){
+public WebElement verifyPresent_ReadyToSubmitSPRButton(WebDriver driver, Properties properties){
+if (getElement_ReadyToSubmitSPRButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "ReadyToSubmitSPRButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReadyToSubmitSPRButton(driver, properties)==null) return null;
+}
+ReadyToSubmitSPRButton.isDisplayed();
+return ReadyToSubmitSPRButton;
+}
+
+public WebElement verifyEnabled_ReadyToSubmitSPRButton(Properties properties) throws Exception {
 try{
 ReadyToSubmitSPRButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ReadyToSubmitSPRButton.isEnabled()) {
+throw new Exception("ReadyToSubmitSPRButton is not Enabled");
+}
 return ReadyToSubmitSPRButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_SuspendSPRButton(){
-SuspendSPRButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_ReadyToSubmitSPRButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "ReadyToSubmitSPRButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_SuspendSPRButton_Actions(WebDriver driver){
+public void click_SuspendSPRButton(Properties properties){
+SuspendSPRButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SuspendSPRButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SuspendSPRButton).click(SuspendSPRButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SuspendSPRButton_JavascriptExecutor(WebDriver driver){
+public void click_SuspendSPRButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SuspendSPRButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SuspendSPRButton(String attributeName, String expectedValue){
@@ -737,30 +1068,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SuspendSPRButton(){
+public WebElement verifyPresent_SuspendSPRButton(WebDriver driver, Properties properties){
+if (getElement_SuspendSPRButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "SuspendSPRButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SuspendSPRButton(driver, properties)==null) return null;
+}
+SuspendSPRButton.isDisplayed();
+return SuspendSPRButton;
+}
+
+public WebElement verifyEnabled_SuspendSPRButton(Properties properties) throws Exception {
 try{
 SuspendSPRButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SuspendSPRButton.isEnabled()) {
+throw new Exception("SuspendSPRButton is not Enabled");
+}
 return SuspendSPRButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_SaveSPRButton(){
-SaveSPRButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_SuspendSPRButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "SuspendSPRButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_SaveSPRButton_Actions(WebDriver driver){
+public void click_SaveSPRButton(Properties properties){
+SaveSPRButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SaveSPRButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SaveSPRButton).click(SaveSPRButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SaveSPRButton_JavascriptExecutor(WebDriver driver){
+public void click_SaveSPRButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", SaveSPRButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_SaveSPRButton(String attributeName, String expectedValue){
@@ -771,30 +1125,53 @@ return false;
 }
 }
 
-public WebElement verifyPresent_SaveSPRButton(){
+public WebElement verifyPresent_SaveSPRButton(WebDriver driver, Properties properties){
+if (getElement_SaveSPRButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "SaveSPRButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SaveSPRButton(driver, properties)==null) return null;
+}
+SaveSPRButton.isDisplayed();
+return SaveSPRButton;
+}
+
+public WebElement verifyEnabled_SaveSPRButton(Properties properties) throws Exception {
 try{
 SaveSPRButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SaveSPRButton.isEnabled()) {
+throw new Exception("SaveSPRButton is not Enabled");
+}
 return SaveSPRButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_CancelButton(){
-CancelButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+public WebElement getElement_SaveSPRButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "SaveSPRButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
-public void click_CancelButton_Actions(WebDriver driver){
+public void click_CancelButton(Properties properties){
+CancelButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CancelButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(CancelButton).click(CancelButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_CancelButton_JavascriptExecutor(WebDriver driver){
+public void click_CancelButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", CancelButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_CancelButton(String attributeName, String expectedValue){
@@ -805,13 +1182,145 @@ return false;
 }
 }
 
-public WebElement verifyPresent_CancelButton(){
+public WebElement verifyPresent_CancelButton(WebDriver driver, Properties properties){
+if (getElement_CancelButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SPRDetailsPg.PAGE, "CancelButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CancelButton(driver, properties)==null) return null;
+}
+CancelButton.isDisplayed();
+return CancelButton;
+}
+
+public WebElement verifyEnabled_CancelButton(Properties properties) throws Exception {
 try{
 CancelButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CancelButton.isEnabled()) {
+throw new Exception("CancelButton is not Enabled");
+}
 return CancelButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
+
+public WebElement getElement_CancelButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_SPRDetailsPg.PAGE, "CancelButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
+String action = "";
+try {
+action = "INV_SPRDetailsPg [PageTitleLabel]";
+if (verifyPresent_PageTitleLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [SPRTypeDropDown]";
+if (verifyPresent_SPRTypeDropDown(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [SPRDateYTextBox]";
+if (verifyPresent_SPRDateYTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [SPRDateMTextBox]";
+if (verifyPresent_SPRDateMTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [SPRDateDTextBox]";
+if (verifyPresent_SPRDateDTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [ReqByDateYTextBox]";
+if (verifyPresent_ReqByDateYTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [ReqByDateMTextBox]";
+if (verifyPresent_ReqByDateMTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [ReqByDateDTextBox]";
+if (verifyPresent_ReqByDateDTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [HPNameDropDown]";
+if (verifyPresent_HPNameDropDown(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [DeleteCIButton]";
+if (verifyPresent_DeleteCIButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [AddCIButton]";
+if (verifyPresent_AddCIButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [ItemsTableWebElement]";
+if (verifyPresent_ItemsTableWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [CancelSPRButton]";
+if (verifyPresent_CancelSPRButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [ReadyToSubmitSPRButton]";
+if (verifyPresent_ReadyToSubmitSPRButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [SuspendSPRButton]";
+if (verifyPresent_SuspendSPRButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [SaveSPRButton]";
+if (verifyPresent_SaveSPRButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_SPRDetailsPg [CancelButton]";
+if (verifyPresent_CancelButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
 
 }

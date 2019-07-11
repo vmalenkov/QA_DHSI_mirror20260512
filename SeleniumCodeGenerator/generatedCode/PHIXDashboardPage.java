@@ -1,16 +1,25 @@
 package pageObjects.PHIX;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.support.FindBy;
-import org.openqa.selenium.support.How;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
+import utility.ObjectRepository;
+
 public class PHIXDashboardPage extends  pageObjects.BasePage {
 
-@FindBy(how=How.XPATH, using=".//*[@id='j_id689760804_32f45c50:headerTitle']")
+public static final String PAGE = "PHIX.PHIXDashboardPage";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+
+@SearchWith (inPage = PHIXDashboardPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HeaderTitleLabel")
 private WebElement HeaderTitleLabel;
 private String defaultvalue_HeaderTitleLabel = "Public Health Information Exchange";
 public String defaultvalue_HeaderTitleLabel (){
@@ -18,33 +27,33 @@ return defaultvalue_HeaderTitleLabel;
 }
 
 
-@FindBy(how=How.XPATH, using=".//*[@id='menu']/div[2]/a")
+@SearchWith (inPage = PHIXDashboardPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FileUploadButton")
 private WebElement FileUploadButton;
 
-@FindBy(how=How.XPATH, using=".//th[@class='ui-state-default ui-sortable-column ui-filter-column'][./span = 'Source']/input")
+@SearchWith (inPage = PHIXDashboardPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "GridFilterSourceTextBox")
 private WebElement GridFilterSourceTextBox;
 
-@FindBy(how=How.XPATH, using=".//tbody [@id='form:clients_data']")
+@SearchWith (inPage = PHIXDashboardPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientGridWebElement")
 private WebElement ClientGridWebElement;
 
-@FindBy(how=How.XPATH, using=".//thead [@id='form:clients_head']/tr")
+@SearchWith (inPage = PHIXDashboardPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientGridHeadersWebElement")
 private WebElement ClientGridHeadersWebElement;
 
-public void click_HeaderTitleLabel(){
+public void click_HeaderTitleLabel(Properties properties){
 HeaderTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HeaderTitleLabel_Actions(WebDriver driver){
+public void click_HeaderTitleLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HeaderTitleLabel).click(HeaderTitleLabel).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_HeaderTitleLabel_JavascriptExecutor(WebDriver driver){
+public void click_HeaderTitleLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", HeaderTitleLabel);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_HeaderTitleLabel(){
@@ -71,37 +80,60 @@ return false;
 }
 }
 
-public WebElement verifyPresent_HeaderTitleLabel(){
+public WebElement verifyPresent_HeaderTitleLabel(WebDriver driver, Properties properties){
+if (getElement_HeaderTitleLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(PHIXDashboardPage.PAGE, "HeaderTitleLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HeaderTitleLabel(driver, properties)==null) return null;
+}
+HeaderTitleLabel.isDisplayed();
+return HeaderTitleLabel;
+}
+
+public WebElement verifyEnabled_HeaderTitleLabel(Properties properties) throws Exception {
 try{
 HeaderTitleLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!HeaderTitleLabel.isEnabled()) {
+throw new Exception("HeaderTitleLabel is not Enabled");
+}
 return HeaderTitleLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_HeaderTitleLabel(WebDriver driver){
+public WebElement getElement_HeaderTitleLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, PHIXDashboardPage.PAGE, "HeaderTitleLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_HeaderTitleLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(HeaderTitleLabel).perform();
 HeaderTitleLabel.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_FileUploadButton(){
+public void click_FileUploadButton(Properties properties){
 FileUploadButton.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_FileUploadButton_Actions(WebDriver driver){
+public void click_FileUploadButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(FileUploadButton).click(FileUploadButton).perform();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_FileUploadButton_JavascriptExecutor(WebDriver driver){
+public void click_FileUploadButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
 executor.executeScript("arguments[0].click();window.focus();", FileUploadButton);
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public boolean verifyAttribute_FileUploadButton(String attributeName, String expectedValue){
@@ -112,11 +144,34 @@ return false;
 }
 }
 
-public WebElement verifyPresent_FileUploadButton(){
-try{
+public WebElement verifyPresent_FileUploadButton(WebDriver driver, Properties properties){
+if (getElement_FileUploadButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(PHIXDashboardPage.PAGE, "FileUploadButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_FileUploadButton(driver, properties)==null) return null;
+}
 FileUploadButton.isDisplayed();
 return FileUploadButton;
+}
+
+public WebElement verifyEnabled_FileUploadButton(Properties properties) throws Exception {
+try{
+FileUploadButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!FileUploadButton.isEnabled()) {
+throw new Exception("FileUploadButton is not Enabled");
+}
+return FileUploadButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_FileUploadButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, PHIXDashboardPage.PAGE, "FileUploadButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
@@ -129,14 +184,14 @@ if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_GridFilterSourceTextBox(){
+public  void clear_GridFilterSourceTextBox(Properties properties){
 GridFilterSourceTextBox.clear();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_GridFilterSourceTextBox(){
+public void click_GridFilterSourceTextBox(Properties properties){
 GridFilterSourceTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_GridFilterSourceTextBox(){
@@ -163,25 +218,48 @@ return false;
 }
 }
 
-public WebElement verifyPresent_GridFilterSourceTextBox(){
+public WebElement verifyPresent_GridFilterSourceTextBox(WebDriver driver, Properties properties){
+if (getElement_GridFilterSourceTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(PHIXDashboardPage.PAGE, "GridFilterSourceTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_GridFilterSourceTextBox(driver, properties)==null) return null;
+}
+GridFilterSourceTextBox.isDisplayed();
+return GridFilterSourceTextBox;
+}
+
+public WebElement verifyEnabled_GridFilterSourceTextBox(Properties properties) throws Exception {
 try{
 GridFilterSourceTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!GridFilterSourceTextBox.isEnabled()) {
+throw new Exception("GridFilterSourceTextBox is not Enabled");
+}
 return GridFilterSourceTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_GridFilterSourceTextBox(WebDriver driver){
+public WebElement getElement_GridFilterSourceTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, PHIXDashboardPage.PAGE, "GridFilterSourceTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_GridFilterSourceTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(GridFilterSourceTextBox).perform();
 GridFilterSourceTextBox.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_ClientGridWebElement(){
+public void click_ClientGridWebElement(Properties properties){
 ClientGridWebElement.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ClientGridWebElement(){
@@ -208,18 +286,41 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ClientGridWebElement(){
+public WebElement verifyPresent_ClientGridWebElement(WebDriver driver, Properties properties){
+if (getElement_ClientGridWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(PHIXDashboardPage.PAGE, "ClientGridWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientGridWebElement(driver, properties)==null) return null;
+}
+ClientGridWebElement.isDisplayed();
+return ClientGridWebElement;
+}
+
+public WebElement verifyEnabled_ClientGridWebElement(Properties properties) throws Exception {
 try{
 ClientGridWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ClientGridWebElement.isEnabled()) {
+throw new Exception("ClientGridWebElement is not Enabled");
+}
 return ClientGridWebElement;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_ClientGridHeadersWebElement(){
+public WebElement getElement_ClientGridWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, PHIXDashboardPage.PAGE, "ClientGridWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_ClientGridHeadersWebElement(Properties properties){
 ClientGridHeadersWebElement.click();
-try{Thread.sleep(Properties.waitShort);}catch(Exception e){}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public String getText_ClientGridHeadersWebElement(){
@@ -246,13 +347,73 @@ return false;
 }
 }
 
-public WebElement verifyPresent_ClientGridHeadersWebElement(){
+public WebElement verifyPresent_ClientGridHeadersWebElement(WebDriver driver, Properties properties){
+if (getElement_ClientGridHeadersWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(PHIXDashboardPage.PAGE, "ClientGridHeadersWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientGridHeadersWebElement(driver, properties)==null) return null;
+}
+ClientGridHeadersWebElement.isDisplayed();
+return ClientGridHeadersWebElement;
+}
+
+public WebElement verifyEnabled_ClientGridHeadersWebElement(Properties properties) throws Exception {
 try{
 ClientGridHeadersWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ClientGridHeadersWebElement.isEnabled()) {
+throw new Exception("ClientGridHeadersWebElement is not Enabled");
+}
 return ClientGridHeadersWebElement;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
+
+public WebElement getElement_ClientGridHeadersWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, PHIXDashboardPage.PAGE, "ClientGridHeadersWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
+String action = "";
+try {
+action = "PHIXDashboardPage [HeaderTitleLabel]";
+if (verifyPresent_HeaderTitleLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "PHIXDashboardPage [FileUploadButton]";
+if (verifyPresent_FileUploadButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "PHIXDashboardPage [GridFilterSourceTextBox]";
+if (verifyPresent_GridFilterSourceTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "PHIXDashboardPage [ClientGridWebElement]";
+if (verifyPresent_ClientGridWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "PHIXDashboardPage [ClientGridHeadersWebElement]";
+if (verifyPresent_ClientGridHeadersWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
 
 }

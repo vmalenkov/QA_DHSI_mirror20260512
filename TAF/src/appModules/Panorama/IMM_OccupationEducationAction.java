@@ -25,7 +25,7 @@ import utility.Util;
 
 public class IMM_OccupationEducationAction extends BaseAction{	
 
-	public static void AddClientOccuEdu(WebDriver driver,ExtentTest test) throws Exception{
+	public static void AddClientOccuEdu(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		try{
@@ -37,31 +37,31 @@ public class IMM_OccupationEducationAction extends BaseAction{
 			  action = "Navigate to Occupation/Education Page";
 			  
 			  try {
-				  iMMPage.click_OccupationEducationLink();
+				  iMMPage.click_OccupationEducationLink(properties);
 			  } catch (ElementNotVisibleException e1)
 			  {
-				  iMMPage.click_ClientLink();
-				  Thread.sleep(Properties.waitShort);
-				  iMMPage.click_OccupationEducationLink();
+				  iMMPage.click_ClientLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage.click_OccupationEducationLink(properties);
 			  } catch (NoSuchElementException e1)
 			  { 
 				  try {
-				  iMMPage258.click_OccupationEducationLink();
+				  iMMPage258.click_OccupationEducationLink(properties);
 				  } catch (ElementNotVisibleException e2)
 				  {
-					  iMMPage258.click_ClientLink();
-					  Thread.sleep(Properties.waitShort);
-					  iMMPage258.click_OccupationEducationLink();
+					  iMMPage258.click_ClientLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage258.click_OccupationEducationLink(properties);
 				  }
 			  }
 			  
-			  if(Util.isAlertPresent()){
-		            System.out.println(Util.isAlertPresent());
-		            Properties.driver.switchTo().alert().accept();
-		            Thread.sleep(Properties.waitLong * 2);
+			  if(Util.isAlertPresent(driver)){
+		            System.out.println(Util.isAlertPresent(driver));
+		            properties.driver.switchTo().alert().accept();
+		            Thread.sleep(properties.waitLong * 2);
 		        }
 			  //Thread.sleep(Properties.waitShort);
-			  if(occupationEducation.verifyPresent_OccupationEduLabel()!= null) {
+			  if(occupationEducation.verifyPresent_OccupationEduLabel(driver, properties)!= null) {
 				  if(occupationEducation.verifyText_OccupationEduLabel(occupationEducation.defaultvalue_OccupationEduLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -73,8 +73,8 @@ public class IMM_OccupationEducationAction extends BaseAction{
 			  }
 			  
 			  action = "Click Add Education";
-			  if(occupationEducation.verifyPresent_AddEducationButton()!= null) {
-				  occupationEducation.click_AddEducationButton();
+			  if(occupationEducation.verifyPresent_AddEducationButton(driver, properties)!= null) {
+				  occupationEducation.click_AddEducationButton(properties);
 					  test.pass(action + " - Clicked");
 				}else {
 				  test.fail(action + " - not present");
@@ -82,7 +82,7 @@ public class IMM_OccupationEducationAction extends BaseAction{
 			  
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Verify Add Education window";
-			  if(occupationEducation.verifyPresent_AddEducationInfoLabel()!= null) {
+			  if(occupationEducation.verifyPresent_AddEducationInfoLabel(driver, properties)!= null) {
 				  if(occupationEducation.verifyText_AddEducationInfoLabel(occupationEducation.defaultvalue_AddEducationInfoLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
@@ -94,11 +94,11 @@ public class IMM_OccupationEducationAction extends BaseAction{
 			  }
 			  
 			  action = "Select school";
-			  if(occupationEducation.verifyPresent_SchoolTextBox()!= null) {
+			  if(occupationEducation.verifyPresent_SchoolTextBox(driver, properties)!= null) {
 				  occupationEducation.fill_SchoolTextBox("XXSupportSecondary2 UPD - XX123456", 100);
 				  //Thread.sleep(Properties.waitShort);
-				  occupationEducation.waitForDisabledElement(driver, occupationEducation.getElement_SchoolLabel());
-				  occupationEducation.click_SchoolLabel();
+				  occupationEducation.waitForDisabledElement(driver, occupationEducation.getElement_SchoolLabel(driver, properties), properties);
+				  occupationEducation.click_SchoolLabel(properties);
 				  //Thread.sleep(Properties.waitShort);
 				  test.pass(action + " - selected");
 			 }else {
@@ -106,11 +106,11 @@ public class IMM_OccupationEducationAction extends BaseAction{
 		     }
 			  
 			  action = "Select school year";
-			  if(occupationEducation.verifyPresent_SchoolYearButton()!= null) {
-				  occupationEducation.click_SchoolYearButton();
+			  if(occupationEducation.verifyPresent_SchoolYearButton(driver, properties)!= null) {
+				  occupationEducation.click_SchoolYearButton(properties);
 				  //Thread.sleep(Properties.waitShort);
-				  occupationEducation.waitForDisabledElement(driver, occupationEducation.getElement_SchoolYearLabel());
-				  occupationEducation.click_SchoolYearLabel();
+				  occupationEducation.waitForDisabledElement(driver, occupationEducation.getElement_SchoolYearLabel(driver, properties), properties);
+				  occupationEducation.click_SchoolYearLabel(properties);
 				  //Thread.sleep(Properties.waitShort);
 				  test.pass(action + " - selected");
 			 }else {
@@ -118,11 +118,11 @@ public class IMM_OccupationEducationAction extends BaseAction{
 		     }
 			  
 			  action = "Select grade";
-			  if(occupationEducation.verifyPresent_GradeButton()!= null) {
-				  occupationEducation.click_GradeButton();
+			  if(occupationEducation.verifyPresent_GradeButton(driver, properties)!= null) {
+				  occupationEducation.click_GradeButton(properties);
 				  //Thread.sleep(Properties.waitShort);
-				  occupationEducation.waitForDisabledElement(driver, occupationEducation.getElement_GradeLabel());
-				  occupationEducation.click_GradeLabel();
+				  occupationEducation.waitForDisabledElement(driver, occupationEducation.getElement_GradeLabel(driver, properties), properties);
+				  occupationEducation.click_GradeLabel(properties);
 				 // Thread.sleep(Properties.waitShort);
 				  test.pass(action + " - selected");
 			 }else {
@@ -130,7 +130,7 @@ public class IMM_OccupationEducationAction extends BaseAction{
 		     }
 			  
 			  action = "Select Effective From";
-			  if(occupationEducation.verifyPresent_EffectiveFromEduTextBox()!= null) {
+			  if(occupationEducation.verifyPresent_EffectiveFromEduTextBox(driver, properties)!= null) {
 				  occupationEducation.fill_EffectiveFromEduTextBox(Client.DOB_YYYYMMDD, 100);
 				  test.pass(action + " - selected");
 			 }else {
@@ -138,25 +138,25 @@ public class IMM_OccupationEducationAction extends BaseAction{
 		     }
 			  
 			  action = "Click Apply education";
-			  if(occupationEducation.verifyPresent_ApplyEduButton()!= null) {
-				  occupationEducation.waitForDisabledElement(driver, occupationEducation.getElement_ApplyEduButton());
-				  occupationEducation.click_ApplyEduButton();
+			  if(occupationEducation.verifyPresent_ApplyEduButton(driver, properties)!= null) {
+				  occupationEducation.waitForDisabledElement(driver, occupationEducation.getElement_ApplyEduButton(driver, properties), properties);
+				  occupationEducation.click_ApplyEduButton(properties);
 				  test.pass(action + " - Clicked");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  action = "Verify education added";
-			  if(occupationEducation.verifyPresent_SelectEducationRadioButton()!= null) {
+			  if(occupationEducation.verifyPresent_SelectEducationRadioButton(driver, properties)!= null) {
 				  test.pass(action + " - verified");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
 			  
 			  action = "Click Save Relationships";
-			  if(occupationEducation.verifyPresent_SaveButton()!= null) {
-				  occupationEducation.click_SaveButton();
+			  if(occupationEducation.verifyPresent_SaveButton(driver, properties)!= null) {
+				  occupationEducation.click_SaveButton(properties);
 				  test.pass(action + " - Clicked");
 			 }else {
 			  test.fail(action + " - not present");
@@ -166,7 +166,7 @@ public class IMM_OccupationEducationAction extends BaseAction{
 			  WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
 			  
 			  action = "Verify education saved successfully";
-			  if(occupationEducation.verifyPresent_OccuEduSavedLabel()!= null) {
+			  if(occupationEducation.verifyPresent_OccuEduSavedLabel(driver, properties)!= null) {
 				  if(occupationEducation.verifyText_OccuEduSavedLabel(occupationEducation.defaultvalue_OccuEduSavedLabel())) {
 					  test.pass(action + " - verified");
 				  }else {
