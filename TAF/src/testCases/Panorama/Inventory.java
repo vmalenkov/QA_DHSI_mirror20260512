@@ -101,7 +101,9 @@ public class Inventory extends BaseTestCase {
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Holding Point Profile Search [Search HP]";
-				appModules.Panorama.INVHPPAction.SearchHoldingPoint(driver,  properties, test, "Public Health Unit", "");
+				appModules.Panorama.INVHPPAction.SearchHoldingPoint(driver,  properties, test,
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), 
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 
 				action = "Holding Point Profile Search [Select HP]";
 				appModules.Panorama.INVHPPAction.SelectResultsFistRow(driver,  properties, test);
@@ -141,7 +143,9 @@ public class Inventory extends BaseTestCase {
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Holding Point Profile Search [Search HP]";
-				appModules.Panorama.INVHPPAction.SearchHoldingPoint(driver,  properties, test, "Public Health Unit", "");
+				appModules.Panorama.INVHPPAction.SearchHoldingPoint(driver,  properties, test,
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), 
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 
 				action = "Holding Point Profile Search [Select All HPs]";
 				appModules.Panorama.INVHPPAction.SelectResultsAll(driver,  properties, test);
