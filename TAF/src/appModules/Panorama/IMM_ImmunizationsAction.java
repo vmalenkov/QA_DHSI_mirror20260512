@@ -26,6 +26,7 @@ import ae.common.data.DiseaseMap;
 import ae.common.data.Immunization;
 import appModules.BaseAction;
 import pageObjects.BasePage;
+import pageObjects.ICON.WelcomePage;
 import pageObjects.Panorama.IMMPage;
 import utility.Properties;
 import utility.Util;
@@ -379,6 +380,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 		String action = "";
 		boolean isPass = true;
 		try{
+			
 			 pageObjects.Panorama.IMM_Immunizations immunizations=(pageObjects.Panorama.IMM_Immunizations)BasePage.getWebPage(pageObjects.Panorama.IMM_Immunizations.PAGE, driver);
 		
 			 List<WebElement> diseaseNames = driver.findElements(By.xpath(immunizations.getXPATH(immunizations.getElement_ForecastDiseaseNameLabel(driver, properties))));
@@ -399,6 +401,19 @@ public class IMM_ImmunizationsAction extends BaseAction{
 					 
 				 }
 			 }
+		//	 driver.close();
+		//	 driver.getCurrentUrl().contains("auth/self/patient");
+		/*	 Thread.sleep(properties.waitShort);
+			   for(String winHandle : driver.getWindowHandles()){
+				   if (driver.switchTo().window(winHandle).getTitle().contains("Panorama Immunization")) {
+				       driver.close();
+				       break;
+				   } 
+				} */
+			
+		//	   driver.switchTo().window(testCases.ICON.WelcomePage.parentWindow); 
+		//	   driver.getCurrentUrl().contains("auth/self/patient");  
+			   
 		} catch (Exception e){
 			test.fail(action + " - failed");
 			throw e;

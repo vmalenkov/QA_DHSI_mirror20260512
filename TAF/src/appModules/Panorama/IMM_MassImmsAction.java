@@ -286,9 +286,17 @@ public class IMM_MassImmsAction extends BaseAction{
 			  //Thread.sleep(Properties.waitLong);
 			  
 			  action = "Select agent";
-			  massImms.waitForDisabledElement(driver, massImms.getElement_AgentLabel(driver, properties), properties);
-			  if(massImms.verifyPresent_AgentLabel(driver, properties)!= null) {
-				  massImms.click_AgentLabel(properties);
+			  massImms.waitForDisabledElement(driver, massImms.getElement_AgentList(driver, properties), properties);
+			  if(massImms.verifyPresent_AgentList(driver, properties)!= null) {
+				  //massImms.click_AgentLabel(properties);
+				    WebElement agentsList = massImms.getElement_AgentList(driver, properties);
+			    	List<WebElement> options = agentsList.findElements(By.xpath("//following::li"));
+			    	for (WebElement option : options) 
+			    	{
+			    		if (option.getText().equalsIgnoreCase("Tdap-IPV")) {
+			    			option.click();
+			    	        break;}
+			    	}
 				  test.pass(action + " - selected");
 			 }else {
 			  test.fail(action + " - not present");
@@ -741,13 +749,11 @@ public class IMM_MassImmsAction extends BaseAction{
 		     }
 			  
 			  Thread.sleep(properties.waitShort);
-			  if(massImms.getElement_ImmsSavedLabel(driver, properties) == null)
-			  {
-			    if(massImms.getElement_ConfirmationLabel(driver, properties) != null)
+			  if(massImms.getElement_ConfirmButton(driver, properties) != null)
 			    {
 				  massImms.click_ConfirmButton(properties);
 			     }
-			   }
+			   
 			  
 			  //Thread.sleep(properties.waitShort);
 			  

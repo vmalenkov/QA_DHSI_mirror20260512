@@ -593,6 +593,14 @@ private WebElement RO7070IncludeContraLabel;
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7070IncludeContraList")
 private WebElement RO7070IncludeContraList;
 
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7070FLink")
+private WebElement RO7070FLink;
+private String defaultvalue_RO7070FLink = "RO7070F-Immunization Record Yellow Card in French";
+public String defaultvalue_RO7070FLink (){
+return defaultvalue_RO7070FLink;
+}
+
+
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7090Link")
 private WebElement RO7090Link;
 private String defaultvalue_RO7090Link = "RO7090-Immunizations Administered or Wasted at Health Unit";
@@ -953,6 +961,80 @@ private WebElement CORO0001DateFromTextBox;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0001DateToTextBox")
 private WebElement CORO0001DateToTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002Link")
+private WebElement CORO0002Link;
+private String defaultvalue_CORO0002Link = "CORO0002-School Information Notice - French";
+public String defaultvalue_CORO0002Link (){
+return defaultvalue_CORO0002Link;
+}
+
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002AvailableSchoolTextBox")
+private WebElement CORO0002AvailableSchoolTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002SelectedSchoolTextBox")
+private WebElement CORO0002SelectedSchoolTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002SelectAllSchoolButton")
+private WebElement CORO0002SelectAllSchoolButton;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002SelectSchoolList")
+private WebElement CORO0002SelectSchoolList;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002SelectSchoolButton")
+private WebElement CORO0002SelectSchoolButton;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002AvailableClientListTextBox")
+private WebElement CORO0002AvailableClientListTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002SelectedClientListTextBox")
+private WebElement CORO0002SelectedClientListTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002SelectAllClientListButton")
+private WebElement CORO0002SelectAllClientListButton;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002SelectClientListList")
+private WebElement CORO0002SelectClientListList;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002SelectClientListButton")
+private WebElement CORO0002SelectClientListButton;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002DisplayHeaderFooterLabel")
+private WebElement CORO0002DisplayHeaderFooterLabel;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002DisplayHeaderFooterList")
+private WebElement CORO0002DisplayHeaderFooterList;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002StudentAddressLabel")
+private WebElement CORO0002StudentAddressLabel;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002StudentAddressList")
+private WebElement CORO0002StudentAddressList;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002InvalidStatusLabel")
+private WebElement CORO0002InvalidStatusLabel;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002InvalidStatusList")
+private WebElement CORO0002InvalidStatusList;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002ConsentBoxLabel")
+private WebElement CORO0002ConsentBoxLabel;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002ConsentBoxList")
+private WebElement CORO0002ConsentBoxList;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002IncludeOIIDLabel")
+private WebElement CORO0002IncludeOIIDLabel;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002IncludeOIIDList")
+private WebElement CORO0002IncludeOIIDList;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002DateFromTextBox")
+private WebElement CORO0002DateFromTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002DateToTextBox")
+private WebElement CORO0002DateToTextBox;
 
 public void click_StandardReportsLabel(Properties properties){
 StandardReportsLabel.click();
@@ -12490,6 +12572,86 @@ options.get(inputdata).click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void click_RO7070FLink(Properties properties){
+RO7070FLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO7070FLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO7070FLink).click(RO7070FLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO7070FLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO7070FLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO7070FLink(){
+return RO7070FLink.getText();
+}
+
+public void assertText_RO7070FLink(String expectedValue){
+Assert.assertEquals(expectedValue, RO7070FLink.getText());
+}
+
+public boolean verifyText_RO7070FLink(String expectedValue){
+if(RO7070FLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO7070FLink(String attributeName, String expectedValue){
+if(RO7070FLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO7070FLink(WebDriver driver, Properties properties){
+if (getElement_RO7070FLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO7070FLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO7070FLink(driver, properties)==null) return null;
+}
+RO7070FLink.isDisplayed();
+return RO7070FLink;
+}
+
+public WebElement verifyEnabled_RO7070FLink(Properties properties) throws Exception {
+try{
+RO7070FLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO7070FLink.isEnabled()) {
+throw new Exception("RO7070FLink is not Enabled");
+}
+return RO7070FLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO7070FLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO7070FLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO7070FLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO7070FLink).perform();
+RO7070FLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO7090Link(Properties properties){
 RO7090Link.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -19806,6 +19968,1606 @@ builder.moveToElement(CORO0001DateToTextBox).perform();
 CORO0001DateToTextBox.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void click_CORO0002Link(Properties properties){
+CORO0002Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002Link_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002Link).click(CORO0002Link).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002Link_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CORO0002Link);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CORO0002Link(){
+return CORO0002Link.getText();
+}
+
+public void assertText_CORO0002Link(String expectedValue){
+Assert.assertEquals(expectedValue, CORO0002Link.getText());
+}
+
+public boolean verifyText_CORO0002Link(String expectedValue){
+if(CORO0002Link.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CORO0002Link(String attributeName, String expectedValue){
+if(CORO0002Link.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002Link(WebDriver driver, Properties properties){
+if (getElement_CORO0002Link(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002Link");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002Link(driver, properties)==null) return null;
+}
+CORO0002Link.isDisplayed();
+return CORO0002Link;
+}
+
+public WebElement verifyEnabled_CORO0002Link(Properties properties) throws Exception {
+try{
+CORO0002Link.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002Link.isEnabled()) {
+throw new Exception("CORO0002Link is not Enabled");
+}
+return CORO0002Link;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002Link(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002Link");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CORO0002Link(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002Link).perform();
+CORO0002Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_CORO0002AvailableSchoolTextBox(String expectedValue, long millis) throws Exception {
+CORO0002AvailableSchoolTextBox.clear();
+if(expectedValue.trim().length()>0){
+CORO0002AvailableSchoolTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_CORO0002AvailableSchoolTextBox(Properties properties){
+CORO0002AvailableSchoolTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002AvailableSchoolTextBox(Properties properties){
+CORO0002AvailableSchoolTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CORO0002AvailableSchoolTextBox(){
+return CORO0002AvailableSchoolTextBox.getAttribute("value");
+}
+
+public void assertText_CORO0002AvailableSchoolTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, CORO0002AvailableSchoolTextBox.getText());
+}
+
+public boolean verifyText_CORO0002AvailableSchoolTextBox(String expectedValue){
+if(CORO0002AvailableSchoolTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CORO0002AvailableSchoolTextBox(String attributeName, String expectedValue){
+if(CORO0002AvailableSchoolTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002AvailableSchoolTextBox(WebDriver driver, Properties properties){
+if (getElement_CORO0002AvailableSchoolTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002AvailableSchoolTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002AvailableSchoolTextBox(driver, properties)==null) return null;
+}
+CORO0002AvailableSchoolTextBox.isDisplayed();
+return CORO0002AvailableSchoolTextBox;
+}
+
+public WebElement verifyEnabled_CORO0002AvailableSchoolTextBox(Properties properties) throws Exception {
+try{
+CORO0002AvailableSchoolTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002AvailableSchoolTextBox.isEnabled()) {
+throw new Exception("CORO0002AvailableSchoolTextBox is not Enabled");
+}
+return CORO0002AvailableSchoolTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002AvailableSchoolTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002AvailableSchoolTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CORO0002AvailableSchoolTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002AvailableSchoolTextBox).perform();
+CORO0002AvailableSchoolTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_CORO0002SelectedSchoolTextBox(String expectedValue, long millis) throws Exception {
+CORO0002SelectedSchoolTextBox.clear();
+if(expectedValue.trim().length()>0){
+CORO0002SelectedSchoolTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_CORO0002SelectedSchoolTextBox(Properties properties){
+CORO0002SelectedSchoolTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002SelectedSchoolTextBox(Properties properties){
+CORO0002SelectedSchoolTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CORO0002SelectedSchoolTextBox(){
+return CORO0002SelectedSchoolTextBox.getAttribute("value");
+}
+
+public void assertText_CORO0002SelectedSchoolTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, CORO0002SelectedSchoolTextBox.getText());
+}
+
+public boolean verifyText_CORO0002SelectedSchoolTextBox(String expectedValue){
+if(CORO0002SelectedSchoolTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CORO0002SelectedSchoolTextBox(String attributeName, String expectedValue){
+if(CORO0002SelectedSchoolTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002SelectedSchoolTextBox(WebDriver driver, Properties properties){
+if (getElement_CORO0002SelectedSchoolTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002SelectedSchoolTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002SelectedSchoolTextBox(driver, properties)==null) return null;
+}
+CORO0002SelectedSchoolTextBox.isDisplayed();
+return CORO0002SelectedSchoolTextBox;
+}
+
+public WebElement verifyEnabled_CORO0002SelectedSchoolTextBox(Properties properties) throws Exception {
+try{
+CORO0002SelectedSchoolTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002SelectedSchoolTextBox.isEnabled()) {
+throw new Exception("CORO0002SelectedSchoolTextBox is not Enabled");
+}
+return CORO0002SelectedSchoolTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002SelectedSchoolTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002SelectedSchoolTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CORO0002SelectedSchoolTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002SelectedSchoolTextBox).perform();
+CORO0002SelectedSchoolTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002SelectAllSchoolButton(Properties properties){
+CORO0002SelectAllSchoolButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002SelectAllSchoolButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002SelectAllSchoolButton).click(CORO0002SelectAllSchoolButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002SelectAllSchoolButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CORO0002SelectAllSchoolButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CORO0002SelectAllSchoolButton(String attributeName, String expectedValue){
+if(CORO0002SelectAllSchoolButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002SelectAllSchoolButton(WebDriver driver, Properties properties){
+if (getElement_CORO0002SelectAllSchoolButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002SelectAllSchoolButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002SelectAllSchoolButton(driver, properties)==null) return null;
+}
+CORO0002SelectAllSchoolButton.isDisplayed();
+return CORO0002SelectAllSchoolButton;
+}
+
+public WebElement verifyEnabled_CORO0002SelectAllSchoolButton(Properties properties) throws Exception {
+try{
+CORO0002SelectAllSchoolButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002SelectAllSchoolButton.isEnabled()) {
+throw new Exception("CORO0002SelectAllSchoolButton is not Enabled");
+}
+return CORO0002SelectAllSchoolButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002SelectAllSchoolButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002SelectAllSchoolButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public boolean verifyAttribute_CORO0002SelectSchoolList(String attributeName, String expectedValue){
+if(CORO0002SelectSchoolList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002SelectSchoolList(WebDriver driver, Properties properties){
+if (getElement_CORO0002SelectSchoolList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002SelectSchoolList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002SelectSchoolList(driver, properties)==null) return null;
+}
+CORO0002SelectSchoolList.isDisplayed();
+return CORO0002SelectSchoolList;
+}
+
+public WebElement verifyEnabled_CORO0002SelectSchoolList(Properties properties) throws Exception {
+try{
+CORO0002SelectSchoolList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002SelectSchoolList.isEnabled()) {
+throw new Exception("CORO0002SelectSchoolList is not Enabled");
+}
+return CORO0002SelectSchoolList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002SelectSchoolList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002SelectSchoolList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_CORO0002SelectSchoolList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = CORO0002SelectSchoolList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_CORO0002SelectSchoolList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = CORO0002SelectSchoolList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002SelectSchoolButton(Properties properties){
+CORO0002SelectSchoolButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002SelectSchoolButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002SelectSchoolButton).click(CORO0002SelectSchoolButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002SelectSchoolButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CORO0002SelectSchoolButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CORO0002SelectSchoolButton(String attributeName, String expectedValue){
+if(CORO0002SelectSchoolButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002SelectSchoolButton(WebDriver driver, Properties properties){
+if (getElement_CORO0002SelectSchoolButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002SelectSchoolButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002SelectSchoolButton(driver, properties)==null) return null;
+}
+CORO0002SelectSchoolButton.isDisplayed();
+return CORO0002SelectSchoolButton;
+}
+
+public WebElement verifyEnabled_CORO0002SelectSchoolButton(Properties properties) throws Exception {
+try{
+CORO0002SelectSchoolButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002SelectSchoolButton.isEnabled()) {
+throw new Exception("CORO0002SelectSchoolButton is not Enabled");
+}
+return CORO0002SelectSchoolButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002SelectSchoolButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002SelectSchoolButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void fill_CORO0002AvailableClientListTextBox(String expectedValue, long millis) throws Exception {
+CORO0002AvailableClientListTextBox.clear();
+if(expectedValue.trim().length()>0){
+CORO0002AvailableClientListTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_CORO0002AvailableClientListTextBox(Properties properties){
+CORO0002AvailableClientListTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002AvailableClientListTextBox(Properties properties){
+CORO0002AvailableClientListTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CORO0002AvailableClientListTextBox(){
+return CORO0002AvailableClientListTextBox.getAttribute("value");
+}
+
+public void assertText_CORO0002AvailableClientListTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, CORO0002AvailableClientListTextBox.getText());
+}
+
+public boolean verifyText_CORO0002AvailableClientListTextBox(String expectedValue){
+if(CORO0002AvailableClientListTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CORO0002AvailableClientListTextBox(String attributeName, String expectedValue){
+if(CORO0002AvailableClientListTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002AvailableClientListTextBox(WebDriver driver, Properties properties){
+if (getElement_CORO0002AvailableClientListTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002AvailableClientListTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002AvailableClientListTextBox(driver, properties)==null) return null;
+}
+CORO0002AvailableClientListTextBox.isDisplayed();
+return CORO0002AvailableClientListTextBox;
+}
+
+public WebElement verifyEnabled_CORO0002AvailableClientListTextBox(Properties properties) throws Exception {
+try{
+CORO0002AvailableClientListTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002AvailableClientListTextBox.isEnabled()) {
+throw new Exception("CORO0002AvailableClientListTextBox is not Enabled");
+}
+return CORO0002AvailableClientListTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002AvailableClientListTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002AvailableClientListTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CORO0002AvailableClientListTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002AvailableClientListTextBox).perform();
+CORO0002AvailableClientListTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_CORO0002SelectedClientListTextBox(String expectedValue, long millis) throws Exception {
+CORO0002SelectedClientListTextBox.clear();
+if(expectedValue.trim().length()>0){
+CORO0002SelectedClientListTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_CORO0002SelectedClientListTextBox(Properties properties){
+CORO0002SelectedClientListTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002SelectedClientListTextBox(Properties properties){
+CORO0002SelectedClientListTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CORO0002SelectedClientListTextBox(){
+return CORO0002SelectedClientListTextBox.getAttribute("value");
+}
+
+public void assertText_CORO0002SelectedClientListTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, CORO0002SelectedClientListTextBox.getText());
+}
+
+public boolean verifyText_CORO0002SelectedClientListTextBox(String expectedValue){
+if(CORO0002SelectedClientListTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CORO0002SelectedClientListTextBox(String attributeName, String expectedValue){
+if(CORO0002SelectedClientListTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002SelectedClientListTextBox(WebDriver driver, Properties properties){
+if (getElement_CORO0002SelectedClientListTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002SelectedClientListTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002SelectedClientListTextBox(driver, properties)==null) return null;
+}
+CORO0002SelectedClientListTextBox.isDisplayed();
+return CORO0002SelectedClientListTextBox;
+}
+
+public WebElement verifyEnabled_CORO0002SelectedClientListTextBox(Properties properties) throws Exception {
+try{
+CORO0002SelectedClientListTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002SelectedClientListTextBox.isEnabled()) {
+throw new Exception("CORO0002SelectedClientListTextBox is not Enabled");
+}
+return CORO0002SelectedClientListTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002SelectedClientListTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002SelectedClientListTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CORO0002SelectedClientListTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002SelectedClientListTextBox).perform();
+CORO0002SelectedClientListTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002SelectAllClientListButton(Properties properties){
+CORO0002SelectAllClientListButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002SelectAllClientListButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002SelectAllClientListButton).click(CORO0002SelectAllClientListButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002SelectAllClientListButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CORO0002SelectAllClientListButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CORO0002SelectAllClientListButton(String attributeName, String expectedValue){
+if(CORO0002SelectAllClientListButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002SelectAllClientListButton(WebDriver driver, Properties properties){
+if (getElement_CORO0002SelectAllClientListButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002SelectAllClientListButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002SelectAllClientListButton(driver, properties)==null) return null;
+}
+CORO0002SelectAllClientListButton.isDisplayed();
+return CORO0002SelectAllClientListButton;
+}
+
+public WebElement verifyEnabled_CORO0002SelectAllClientListButton(Properties properties) throws Exception {
+try{
+CORO0002SelectAllClientListButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002SelectAllClientListButton.isEnabled()) {
+throw new Exception("CORO0002SelectAllClientListButton is not Enabled");
+}
+return CORO0002SelectAllClientListButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002SelectAllClientListButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002SelectAllClientListButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public boolean verifyAttribute_CORO0002SelectClientListList(String attributeName, String expectedValue){
+if(CORO0002SelectClientListList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002SelectClientListList(WebDriver driver, Properties properties){
+if (getElement_CORO0002SelectClientListList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002SelectClientListList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002SelectClientListList(driver, properties)==null) return null;
+}
+CORO0002SelectClientListList.isDisplayed();
+return CORO0002SelectClientListList;
+}
+
+public WebElement verifyEnabled_CORO0002SelectClientListList(Properties properties) throws Exception {
+try{
+CORO0002SelectClientListList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002SelectClientListList.isEnabled()) {
+throw new Exception("CORO0002SelectClientListList is not Enabled");
+}
+return CORO0002SelectClientListList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002SelectClientListList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002SelectClientListList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_CORO0002SelectClientListList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = CORO0002SelectClientListList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_CORO0002SelectClientListList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = CORO0002SelectClientListList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002SelectClientListButton(Properties properties){
+CORO0002SelectClientListButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002SelectClientListButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002SelectClientListButton).click(CORO0002SelectClientListButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002SelectClientListButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CORO0002SelectClientListButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CORO0002SelectClientListButton(String attributeName, String expectedValue){
+if(CORO0002SelectClientListButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002SelectClientListButton(WebDriver driver, Properties properties){
+if (getElement_CORO0002SelectClientListButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002SelectClientListButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002SelectClientListButton(driver, properties)==null) return null;
+}
+CORO0002SelectClientListButton.isDisplayed();
+return CORO0002SelectClientListButton;
+}
+
+public WebElement verifyEnabled_CORO0002SelectClientListButton(Properties properties) throws Exception {
+try{
+CORO0002SelectClientListButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002SelectClientListButton.isEnabled()) {
+throw new Exception("CORO0002SelectClientListButton is not Enabled");
+}
+return CORO0002SelectClientListButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002SelectClientListButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002SelectClientListButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_CORO0002DisplayHeaderFooterLabel(Properties properties){
+CORO0002DisplayHeaderFooterLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002DisplayHeaderFooterLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002DisplayHeaderFooterLabel).click(CORO0002DisplayHeaderFooterLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002DisplayHeaderFooterLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CORO0002DisplayHeaderFooterLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CORO0002DisplayHeaderFooterLabel(){
+return CORO0002DisplayHeaderFooterLabel.getText();
+}
+
+public void assertText_CORO0002DisplayHeaderFooterLabel(String expectedValue){
+Assert.assertEquals(expectedValue, CORO0002DisplayHeaderFooterLabel.getText());
+}
+
+public boolean verifyText_CORO0002DisplayHeaderFooterLabel(String expectedValue){
+if(CORO0002DisplayHeaderFooterLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CORO0002DisplayHeaderFooterLabel(String attributeName, String expectedValue){
+if(CORO0002DisplayHeaderFooterLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002DisplayHeaderFooterLabel(WebDriver driver, Properties properties){
+if (getElement_CORO0002DisplayHeaderFooterLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002DisplayHeaderFooterLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002DisplayHeaderFooterLabel(driver, properties)==null) return null;
+}
+CORO0002DisplayHeaderFooterLabel.isDisplayed();
+return CORO0002DisplayHeaderFooterLabel;
+}
+
+public WebElement verifyEnabled_CORO0002DisplayHeaderFooterLabel(Properties properties) throws Exception {
+try{
+CORO0002DisplayHeaderFooterLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002DisplayHeaderFooterLabel.isEnabled()) {
+throw new Exception("CORO0002DisplayHeaderFooterLabel is not Enabled");
+}
+return CORO0002DisplayHeaderFooterLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002DisplayHeaderFooterLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002DisplayHeaderFooterLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CORO0002DisplayHeaderFooterLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002DisplayHeaderFooterLabel).perform();
+CORO0002DisplayHeaderFooterLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CORO0002DisplayHeaderFooterList(String attributeName, String expectedValue){
+if(CORO0002DisplayHeaderFooterList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002DisplayHeaderFooterList(WebDriver driver, Properties properties){
+if (getElement_CORO0002DisplayHeaderFooterList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002DisplayHeaderFooterList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002DisplayHeaderFooterList(driver, properties)==null) return null;
+}
+CORO0002DisplayHeaderFooterList.isDisplayed();
+return CORO0002DisplayHeaderFooterList;
+}
+
+public WebElement verifyEnabled_CORO0002DisplayHeaderFooterList(Properties properties) throws Exception {
+try{
+CORO0002DisplayHeaderFooterList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002DisplayHeaderFooterList.isEnabled()) {
+throw new Exception("CORO0002DisplayHeaderFooterList is not Enabled");
+}
+return CORO0002DisplayHeaderFooterList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002DisplayHeaderFooterList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002DisplayHeaderFooterList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_CORO0002DisplayHeaderFooterList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = CORO0002DisplayHeaderFooterList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_CORO0002DisplayHeaderFooterList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = CORO0002DisplayHeaderFooterList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002StudentAddressLabel(Properties properties){
+CORO0002StudentAddressLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002StudentAddressLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002StudentAddressLabel).click(CORO0002StudentAddressLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002StudentAddressLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CORO0002StudentAddressLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CORO0002StudentAddressLabel(){
+return CORO0002StudentAddressLabel.getText();
+}
+
+public void assertText_CORO0002StudentAddressLabel(String expectedValue){
+Assert.assertEquals(expectedValue, CORO0002StudentAddressLabel.getText());
+}
+
+public boolean verifyText_CORO0002StudentAddressLabel(String expectedValue){
+if(CORO0002StudentAddressLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CORO0002StudentAddressLabel(String attributeName, String expectedValue){
+if(CORO0002StudentAddressLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002StudentAddressLabel(WebDriver driver, Properties properties){
+if (getElement_CORO0002StudentAddressLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002StudentAddressLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002StudentAddressLabel(driver, properties)==null) return null;
+}
+CORO0002StudentAddressLabel.isDisplayed();
+return CORO0002StudentAddressLabel;
+}
+
+public WebElement verifyEnabled_CORO0002StudentAddressLabel(Properties properties) throws Exception {
+try{
+CORO0002StudentAddressLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002StudentAddressLabel.isEnabled()) {
+throw new Exception("CORO0002StudentAddressLabel is not Enabled");
+}
+return CORO0002StudentAddressLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002StudentAddressLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002StudentAddressLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CORO0002StudentAddressLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002StudentAddressLabel).perform();
+CORO0002StudentAddressLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CORO0002StudentAddressList(String attributeName, String expectedValue){
+if(CORO0002StudentAddressList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002StudentAddressList(WebDriver driver, Properties properties){
+if (getElement_CORO0002StudentAddressList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002StudentAddressList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002StudentAddressList(driver, properties)==null) return null;
+}
+CORO0002StudentAddressList.isDisplayed();
+return CORO0002StudentAddressList;
+}
+
+public WebElement verifyEnabled_CORO0002StudentAddressList(Properties properties) throws Exception {
+try{
+CORO0002StudentAddressList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002StudentAddressList.isEnabled()) {
+throw new Exception("CORO0002StudentAddressList is not Enabled");
+}
+return CORO0002StudentAddressList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002StudentAddressList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002StudentAddressList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_CORO0002StudentAddressList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = CORO0002StudentAddressList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_CORO0002StudentAddressList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = CORO0002StudentAddressList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002InvalidStatusLabel(Properties properties){
+CORO0002InvalidStatusLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002InvalidStatusLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002InvalidStatusLabel).click(CORO0002InvalidStatusLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002InvalidStatusLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CORO0002InvalidStatusLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CORO0002InvalidStatusLabel(){
+return CORO0002InvalidStatusLabel.getText();
+}
+
+public void assertText_CORO0002InvalidStatusLabel(String expectedValue){
+Assert.assertEquals(expectedValue, CORO0002InvalidStatusLabel.getText());
+}
+
+public boolean verifyText_CORO0002InvalidStatusLabel(String expectedValue){
+if(CORO0002InvalidStatusLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CORO0002InvalidStatusLabel(String attributeName, String expectedValue){
+if(CORO0002InvalidStatusLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002InvalidStatusLabel(WebDriver driver, Properties properties){
+if (getElement_CORO0002InvalidStatusLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002InvalidStatusLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002InvalidStatusLabel(driver, properties)==null) return null;
+}
+CORO0002InvalidStatusLabel.isDisplayed();
+return CORO0002InvalidStatusLabel;
+}
+
+public WebElement verifyEnabled_CORO0002InvalidStatusLabel(Properties properties) throws Exception {
+try{
+CORO0002InvalidStatusLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002InvalidStatusLabel.isEnabled()) {
+throw new Exception("CORO0002InvalidStatusLabel is not Enabled");
+}
+return CORO0002InvalidStatusLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002InvalidStatusLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002InvalidStatusLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CORO0002InvalidStatusLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002InvalidStatusLabel).perform();
+CORO0002InvalidStatusLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CORO0002InvalidStatusList(String attributeName, String expectedValue){
+if(CORO0002InvalidStatusList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002InvalidStatusList(WebDriver driver, Properties properties){
+if (getElement_CORO0002InvalidStatusList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002InvalidStatusList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002InvalidStatusList(driver, properties)==null) return null;
+}
+CORO0002InvalidStatusList.isDisplayed();
+return CORO0002InvalidStatusList;
+}
+
+public WebElement verifyEnabled_CORO0002InvalidStatusList(Properties properties) throws Exception {
+try{
+CORO0002InvalidStatusList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002InvalidStatusList.isEnabled()) {
+throw new Exception("CORO0002InvalidStatusList is not Enabled");
+}
+return CORO0002InvalidStatusList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002InvalidStatusList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002InvalidStatusList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_CORO0002InvalidStatusList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = CORO0002InvalidStatusList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_CORO0002InvalidStatusList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = CORO0002InvalidStatusList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002ConsentBoxLabel(Properties properties){
+CORO0002ConsentBoxLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002ConsentBoxLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002ConsentBoxLabel).click(CORO0002ConsentBoxLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002ConsentBoxLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CORO0002ConsentBoxLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CORO0002ConsentBoxLabel(){
+return CORO0002ConsentBoxLabel.getText();
+}
+
+public void assertText_CORO0002ConsentBoxLabel(String expectedValue){
+Assert.assertEquals(expectedValue, CORO0002ConsentBoxLabel.getText());
+}
+
+public boolean verifyText_CORO0002ConsentBoxLabel(String expectedValue){
+if(CORO0002ConsentBoxLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CORO0002ConsentBoxLabel(String attributeName, String expectedValue){
+if(CORO0002ConsentBoxLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002ConsentBoxLabel(WebDriver driver, Properties properties){
+if (getElement_CORO0002ConsentBoxLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002ConsentBoxLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002ConsentBoxLabel(driver, properties)==null) return null;
+}
+CORO0002ConsentBoxLabel.isDisplayed();
+return CORO0002ConsentBoxLabel;
+}
+
+public WebElement verifyEnabled_CORO0002ConsentBoxLabel(Properties properties) throws Exception {
+try{
+CORO0002ConsentBoxLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002ConsentBoxLabel.isEnabled()) {
+throw new Exception("CORO0002ConsentBoxLabel is not Enabled");
+}
+return CORO0002ConsentBoxLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002ConsentBoxLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002ConsentBoxLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CORO0002ConsentBoxLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002ConsentBoxLabel).perform();
+CORO0002ConsentBoxLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CORO0002ConsentBoxList(String attributeName, String expectedValue){
+if(CORO0002ConsentBoxList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002ConsentBoxList(WebDriver driver, Properties properties){
+if (getElement_CORO0002ConsentBoxList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002ConsentBoxList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002ConsentBoxList(driver, properties)==null) return null;
+}
+CORO0002ConsentBoxList.isDisplayed();
+return CORO0002ConsentBoxList;
+}
+
+public WebElement verifyEnabled_CORO0002ConsentBoxList(Properties properties) throws Exception {
+try{
+CORO0002ConsentBoxList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002ConsentBoxList.isEnabled()) {
+throw new Exception("CORO0002ConsentBoxList is not Enabled");
+}
+return CORO0002ConsentBoxList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002ConsentBoxList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002ConsentBoxList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_CORO0002ConsentBoxList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = CORO0002ConsentBoxList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_CORO0002ConsentBoxList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = CORO0002ConsentBoxList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002IncludeOIIDLabel(Properties properties){
+CORO0002IncludeOIIDLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002IncludeOIIDLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002IncludeOIIDLabel).click(CORO0002IncludeOIIDLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002IncludeOIIDLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CORO0002IncludeOIIDLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CORO0002IncludeOIIDLabel(){
+return CORO0002IncludeOIIDLabel.getText();
+}
+
+public void assertText_CORO0002IncludeOIIDLabel(String expectedValue){
+Assert.assertEquals(expectedValue, CORO0002IncludeOIIDLabel.getText());
+}
+
+public boolean verifyText_CORO0002IncludeOIIDLabel(String expectedValue){
+if(CORO0002IncludeOIIDLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CORO0002IncludeOIIDLabel(String attributeName, String expectedValue){
+if(CORO0002IncludeOIIDLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002IncludeOIIDLabel(WebDriver driver, Properties properties){
+if (getElement_CORO0002IncludeOIIDLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002IncludeOIIDLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002IncludeOIIDLabel(driver, properties)==null) return null;
+}
+CORO0002IncludeOIIDLabel.isDisplayed();
+return CORO0002IncludeOIIDLabel;
+}
+
+public WebElement verifyEnabled_CORO0002IncludeOIIDLabel(Properties properties) throws Exception {
+try{
+CORO0002IncludeOIIDLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002IncludeOIIDLabel.isEnabled()) {
+throw new Exception("CORO0002IncludeOIIDLabel is not Enabled");
+}
+return CORO0002IncludeOIIDLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002IncludeOIIDLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002IncludeOIIDLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CORO0002IncludeOIIDLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002IncludeOIIDLabel).perform();
+CORO0002IncludeOIIDLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CORO0002IncludeOIIDList(String attributeName, String expectedValue){
+if(CORO0002IncludeOIIDList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002IncludeOIIDList(WebDriver driver, Properties properties){
+if (getElement_CORO0002IncludeOIIDList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002IncludeOIIDList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002IncludeOIIDList(driver, properties)==null) return null;
+}
+CORO0002IncludeOIIDList.isDisplayed();
+return CORO0002IncludeOIIDList;
+}
+
+public WebElement verifyEnabled_CORO0002IncludeOIIDList(Properties properties) throws Exception {
+try{
+CORO0002IncludeOIIDList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002IncludeOIIDList.isEnabled()) {
+throw new Exception("CORO0002IncludeOIIDList is not Enabled");
+}
+return CORO0002IncludeOIIDList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002IncludeOIIDList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002IncludeOIIDList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_CORO0002IncludeOIIDList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = CORO0002IncludeOIIDList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_CORO0002IncludeOIIDList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = CORO0002IncludeOIIDList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_CORO0002DateFromTextBox(String expectedValue, long millis) throws Exception {
+CORO0002DateFromTextBox.clear();
+if(expectedValue.trim().length()>0){
+CORO0002DateFromTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_CORO0002DateFromTextBox(Properties properties){
+CORO0002DateFromTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002DateFromTextBox(Properties properties){
+CORO0002DateFromTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CORO0002DateFromTextBox(){
+return CORO0002DateFromTextBox.getAttribute("value");
+}
+
+public void assertText_CORO0002DateFromTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, CORO0002DateFromTextBox.getText());
+}
+
+public boolean verifyText_CORO0002DateFromTextBox(String expectedValue){
+if(CORO0002DateFromTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CORO0002DateFromTextBox(String attributeName, String expectedValue){
+if(CORO0002DateFromTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002DateFromTextBox(WebDriver driver, Properties properties){
+if (getElement_CORO0002DateFromTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002DateFromTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002DateFromTextBox(driver, properties)==null) return null;
+}
+CORO0002DateFromTextBox.isDisplayed();
+return CORO0002DateFromTextBox;
+}
+
+public WebElement verifyEnabled_CORO0002DateFromTextBox(Properties properties) throws Exception {
+try{
+CORO0002DateFromTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002DateFromTextBox.isEnabled()) {
+throw new Exception("CORO0002DateFromTextBox is not Enabled");
+}
+return CORO0002DateFromTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002DateFromTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002DateFromTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CORO0002DateFromTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002DateFromTextBox).perform();
+CORO0002DateFromTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_CORO0002DateToTextBox(String expectedValue, long millis) throws Exception {
+CORO0002DateToTextBox.clear();
+if(expectedValue.trim().length()>0){
+CORO0002DateToTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_CORO0002DateToTextBox(Properties properties){
+CORO0002DateToTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CORO0002DateToTextBox(Properties properties){
+CORO0002DateToTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CORO0002DateToTextBox(){
+return CORO0002DateToTextBox.getAttribute("value");
+}
+
+public void assertText_CORO0002DateToTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, CORO0002DateToTextBox.getText());
+}
+
+public boolean verifyText_CORO0002DateToTextBox(String expectedValue){
+if(CORO0002DateToTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CORO0002DateToTextBox(String attributeName, String expectedValue){
+if(CORO0002DateToTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002DateToTextBox(WebDriver driver, Properties properties){
+if (getElement_CORO0002DateToTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002DateToTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002DateToTextBox(driver, properties)==null) return null;
+}
+CORO0002DateToTextBox.isDisplayed();
+return CORO0002DateToTextBox;
+}
+
+public WebElement verifyEnabled_CORO0002DateToTextBox(Properties properties) throws Exception {
+try{
+CORO0002DateToTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002DateToTextBox.isEnabled()) {
+throw new Exception("CORO0002DateToTextBox is not Enabled");
+}
+return CORO0002DateToTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002DateToTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002DateToTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CORO0002DateToTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CORO0002DateToTextBox).perform();
+CORO0002DateToTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -20787,6 +22549,12 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
+action = "IMM_Reports [RO7070FLink]";
+if (verifyPresent_RO7070FLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
 action = "IMM_Reports [RO7090Link]";
 if (verifyPresent_RO7090Link(driver, properties) == null) {
 test.fail(action + " - not present");
@@ -21395,6 +23163,144 @@ test.pass(action + " - verified");
 }
 action = "IMM_Reports [CORO0001DateToTextBox]";
 if (verifyPresent_CORO0001DateToTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002Link]";
+if (verifyPresent_CORO0002Link(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002AvailableSchoolTextBox]";
+if (verifyPresent_CORO0002AvailableSchoolTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002SelectedSchoolTextBox]";
+if (verifyPresent_CORO0002SelectedSchoolTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002SelectAllSchoolButton]";
+if (verifyPresent_CORO0002SelectAllSchoolButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002SelectSchoolList]";
+if (verifyPresent_CORO0002SelectSchoolList(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002SelectSchoolButton]";
+if (verifyPresent_CORO0002SelectSchoolButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002AvailableClientListTextBox]";
+if (verifyPresent_CORO0002AvailableClientListTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002SelectedClientListTextBox]";
+if (verifyPresent_CORO0002SelectedClientListTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002SelectAllClientListButton]";
+if (verifyPresent_CORO0002SelectAllClientListButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002SelectClientListList]";
+if (verifyPresent_CORO0002SelectClientListList(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002SelectClientListButton]";
+if (verifyPresent_CORO0002SelectClientListButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002DisplayHeaderFooterLabel]";
+if (verifyPresent_CORO0002DisplayHeaderFooterLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002DisplayHeaderFooterList]";
+if (verifyPresent_CORO0002DisplayHeaderFooterList(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002StudentAddressLabel]";
+if (verifyPresent_CORO0002StudentAddressLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002StudentAddressList]";
+if (verifyPresent_CORO0002StudentAddressList(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002InvalidStatusLabel]";
+if (verifyPresent_CORO0002InvalidStatusLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002InvalidStatusList]";
+if (verifyPresent_CORO0002InvalidStatusList(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002ConsentBoxLabel]";
+if (verifyPresent_CORO0002ConsentBoxLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002ConsentBoxList]";
+if (verifyPresent_CORO0002ConsentBoxList(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002IncludeOIIDLabel]";
+if (verifyPresent_CORO0002IncludeOIIDLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002IncludeOIIDList]";
+if (verifyPresent_CORO0002IncludeOIIDList(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002DateFromTextBox]";
+if (verifyPresent_CORO0002DateFromTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002DateToTextBox]";
+if (verifyPresent_CORO0002DateToTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

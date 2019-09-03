@@ -407,6 +407,30 @@ public class ImmReports extends BaseTestCase{
 		return result; 
 	}
 	
+	public String RO7070F(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+		String action = ""; 
+		try {
+ 		   //Thread.sleep(10000);
+ 		   Boolean testPass = true;
+ 		   result = "Pass";
+ 		    		   
+ 		   action = "RO7070F";
+ 		   appModules.Panorama.IMM_RO7070FAction.RO7070F(driver, properties, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5)));
+		  
+		  if(test.getStatus() != Status.PASS){
+			  result = "Fail";
+		  }
+		}catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+   		}
+		Util.printLog(test,action + " - " + result,5, properties);
+		return result; 
+	}
+	
 	public String RO7090(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {
@@ -645,6 +669,34 @@ public class ImmReports extends BaseTestCase{
  		    		   
  		   action = "CORO0001";
  		   appModules.Panorama.IMM_CORO0001Action.CORO0001(driver, properties, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 7)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 8)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 9)));
+		  
+		  if(test.getStatus() != Status.PASS){
+			  result = "Fail";
+		  }
+		}catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+   		}
+		Util.printLog(test,action + " - " + result,5, properties);
+		return result; 
+	}
+	
+	public String CORO0002(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+		String action = ""; 
+		try {
+ 		   //Thread.sleep(10000);
+ 		   Boolean testPass = true;
+ 		   result = "Pass";
+ 		    		   
+ 		   action = "CORO0002";
+ 		   appModules.Panorama.IMM_CORO0002Action.CORO0002(driver, properties, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
                                                                        (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
                                                                        (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)),
                                                                        (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)),

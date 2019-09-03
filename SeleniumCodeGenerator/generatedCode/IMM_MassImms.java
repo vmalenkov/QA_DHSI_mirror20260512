@@ -96,8 +96,8 @@ return defaultvalue_AddAgentLabel;
 @SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgentButton")
 private WebElement AgentButton;
 
-@SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgentLabel")
-private WebElement AgentLabel;
+@SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgentList")
+private WebElement AgentList;
 
 @SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RouteButton")
 private WebElement RouteButton;
@@ -1551,83 +1551,61 @@ return null;
 }
 }
 
-public void click_AgentLabel(Properties properties){
-AgentLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_AgentLabel_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(AgentLabel).click(AgentLabel).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_AgentLabel_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", AgentLabel);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_AgentLabel(){
-return AgentLabel.getText();
-}
-
-public void assertText_AgentLabel(String expectedValue){
-Assert.assertEquals(expectedValue, AgentLabel.getText());
-}
-
-public boolean verifyText_AgentLabel(String expectedValue){
-if(AgentLabel.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_AgentList(String attributeName, String expectedValue){
+if(AgentList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_AgentLabel(String attributeName, String expectedValue){
-if(AgentLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_AgentLabel(WebDriver driver, Properties properties){
-if (getElement_AgentLabel(driver, properties) == null) {
+public WebElement verifyPresent_AgentList(WebDriver driver, Properties properties){
+if (getElement_AgentList(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(IMM_MassImms.PAGE, "AgentLabel");
+ObjectRepository.updateRepository(IMM_MassImms.PAGE, "AgentList");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_AgentLabel(driver, properties)==null) return null;
+if (getElement_AgentList(driver, properties)==null) return null;
 }
-AgentLabel.isDisplayed();
-return AgentLabel;
+AgentList.isDisplayed();
+return AgentList;
 }
 
-public WebElement verifyEnabled_AgentLabel(Properties properties) throws Exception {
+public WebElement verifyEnabled_AgentList(Properties properties) throws Exception {
 try{
-AgentLabel.isDisplayed();
+AgentList.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!AgentLabel.isEnabled()) {
-throw new Exception("AgentLabel is not Enabled");
+if(!AgentList.isEnabled()) {
+throw new Exception("AgentList is not Enabled");
 }
-return AgentLabel;
+return AgentList;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_AgentLabel(WebDriver driver, Properties properties){
+public WebElement getElement_AgentList(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, IMM_MassImms.PAGE, "AgentLabel");
+return waitForObject(driver, properties, IMM_MassImms.PAGE, "AgentList");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_AgentLabel(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(AgentLabel).perform();
-AgentLabel.click();
+public void select_AgentList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = AgentList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_AgentList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = AgentList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -5093,8 +5071,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "IMM_MassImms [AgentLabel]";
-if (verifyPresent_AgentLabel(driver, properties) == null) {
+action = "IMM_MassImms [AgentList]";
+if (verifyPresent_AgentList(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

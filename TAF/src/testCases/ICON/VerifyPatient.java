@@ -482,11 +482,10 @@ public class VerifyPatient extends BaseTestCase {
 				result = "Fail";
 			}
 			
+						
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, properties, reportFolder);
-		} finally {
-			// ExcelUtils.setExcelFile(Properties.testSuite, "TestCases");
-		}
+		} 
 		Util.printLog(test,action + " - " + result,5, properties);
 		return result;
 
@@ -692,6 +691,29 @@ public class VerifyPatient extends BaseTestCase {
 			}
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, properties, reportFolder);
+		}finally {
+			try {
+				Thread.sleep(properties.waitShort);
+				   for(String winHandle : driver.getWindowHandles()){
+					   if (driver.switchTo().window(winHandle).getTitle().contains("Panorama Immunization")) {
+					       driver.close();
+					       break;
+					   } 
+					}
+				   Thread.sleep(properties.waitShort);
+				   for(String winHandle : driver.getWindowHandles()){
+					   if (driver.switchTo().window(winHandle).getTitle().contains("Panorama")) {
+					       driver.close();
+					       break;
+					   } 
+					}
+				   Thread.sleep(properties.waitShort);
+				  for(String winHandle : driver.getWindowHandles()){
+					   if (driver.switchTo().window(winHandle).getTitle().contains("Immunization Connect")) {
+					       break;
+					   } 
+					}
+			}catch(Exception e1) {}
 		}
 		Util.printLog(test,action + " - " + result,5, properties);
 		return result;

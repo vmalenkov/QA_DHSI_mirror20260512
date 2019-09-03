@@ -117,10 +117,33 @@ public class Immunization extends BaseTestCase{
 		   if(test.getStatus() != Status.PASS){
 			  result = "Fail";
 		   }
+		   //Thread.sleep(properties.waitShort);
+		   //driver.close();
+		/*   Thread.sleep(properties.waitShort);
+		   for(String winHandle : driver.getWindowHandles()){
+			   if (driver.switchTo().window(winHandle).getTitle().contains("Panorama Immunization")) {
+			       driver.close();
+			       break;
+			   } 
+			}
+		/*   Thread.sleep(properties.waitShort);
+		   for(String winHandle : driver.getWindowHandles()){
+			   if (driver.switchTo().window(winHandle).getTitle().contains("Panorama")) {
+			       driver.close();
+			       break;
+			   } 
+			} */
+	/*	   Thread.sleep(properties.waitShort);
+		  for(String winHandle : driver.getWindowHandles()){
+			   if (driver.switchTo().window(winHandle).getTitle().contains("Immunization Connect")) {
+			       break;
+			   } 
+			} */
 		   
 		}catch (Exception e) {
 			result = this.reportException(action, test, e, driver, properties, reportFolder);
    		}
+		
 		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
 	}

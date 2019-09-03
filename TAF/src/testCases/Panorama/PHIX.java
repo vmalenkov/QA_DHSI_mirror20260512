@@ -202,6 +202,8 @@ public class PHIX extends BaseTestCase{
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
+			
+						
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}

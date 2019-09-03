@@ -31,6 +31,7 @@ import utility.Util;
 
 public class WelcomePage extends BaseTestCase {
 
+	public static String parentWindow = null;
 	public String NavigateWelcomePageTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		
@@ -54,6 +55,7 @@ public class WelcomePage extends BaseTestCase {
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
+			parentWindow = driver.getWindowHandle();
 			
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, properties, reportFolder);
