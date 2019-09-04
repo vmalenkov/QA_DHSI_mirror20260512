@@ -113,9 +113,16 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  action = "Select agent";
 			  if(immunizations.verifyPresent_AgentButton(driver, properties)!= null) {
 				  immunizations.click_AgentButton(properties);
-				  if(immunizations.verifyPresent_AgentLabel(driver, properties)!= null)
+				  if(immunizations.verifyPresent_AgentList(driver, properties)!= null)
 				  {
-				  immunizations.click_AgentLabel(properties);
+					  WebElement agentsList = immunizations.getElement_AgentList(driver, properties);
+				    	List<WebElement> options = agentsList.findElements(By.xpath("//following::li"));
+				    	for (WebElement option : options) 
+				    	{
+				    		if (option.getText().equalsIgnoreCase("HB")) {
+				    			option.click();
+				    	        break;}
+				    	}
 				  test.pass(action + " - selected");
 				  } else {
 					  test.fail(action + " - agent not present");

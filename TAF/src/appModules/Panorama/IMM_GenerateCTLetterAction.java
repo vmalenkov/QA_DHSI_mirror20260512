@@ -334,10 +334,15 @@ public class IMM_GenerateCTLetterAction extends BaseAction{
 			  String param2 = param1;
 			  param1 = param1.substring(param1.indexOf("RTF&"));
 			  param1 = param1.substring(4);
-			  //param1 = "javax.faces.partial.ajax=true&javax.faces.source=form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId&javax.faces.partial.execute=form%3Acomm11%3AemailPanelGroup+form%3Acomm11%3AtemplateParametersGroup&form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId=form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId&" + param1.substring(0, param1.lastIndexOf("input=No")) + "input=No&javax.faces.ViewState=" + viewSate;
+			  if(!(properties.environment).equals("QA5"))
+			  {
+			  param1 = "javax.faces.partial.ajax=true&javax.faces.source=form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId&javax.faces.partial.execute=form%3Acomm11%3AemailPanelGroup+form%3Acomm11%3AtemplateParametersGroup&form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId=form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId&" + param1.substring(0, param1.lastIndexOf("input=No")) + "input=No&javax.faces.ViewState=" + viewSate;
+			  } else
+			  {
 			  //Changed for QA5 30Aug2019
 			  param1 = "javax.faces.partial.ajax=true&javax.faces.source=form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId&javax.faces.partial.execute=form%3Acomm11%3AemailPanelGroup+form%3Acomm11%3AtemplateParametersGroup&form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId=form%3Acomm11%3ApreviewCommunicationBtn%3AcommandButtonId&" + param1.substring(0, param1.lastIndexOf("input=Last")) + "input=Last+Name&javax.faces.ViewState=" + viewSate;
-			  //System.out.println("param1:" + param1);
+			  }
+				  //System.out.println("param1:" + param1);
 			  String res = "";
 			  
 			  action = "Verify Preview report button";
