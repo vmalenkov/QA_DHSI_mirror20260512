@@ -180,7 +180,7 @@ public class TestEngine {
 						if (Util.isAlertPresent(driver)) {
 							System.out.println(Util.isAlertPresent(driver));
 							driver.switchTo().alert().accept();
-							Thread.sleep(properties.waitLong * 2);
+							Thread.sleep(properties.waitLong);
 						}
 
 						Method methodTakeScreenShot = testClass.getMethod("takeScreenShot", String.class,
@@ -214,8 +214,9 @@ public class TestEngine {
 					if (Util.isAlertPresent(driver)) {
 						System.out.println(Util.isAlertPresent(driver));
 						driver.switchTo().alert().accept();
-						Thread.sleep(properties.waitLong * 2);
+						
 					}
+					Thread.sleep(properties.waitImplicit);
 					Util.isUIblocked(driver, properties);
 				}
 			} else {

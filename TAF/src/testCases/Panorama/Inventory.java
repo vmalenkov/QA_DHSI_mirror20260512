@@ -147,10 +147,12 @@ public class Inventory extends BaseTestCase {
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), 
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 
+				Thread.sleep(properties.waitLong);
+				
 				action = "Holding Point Profile Search [Select All HPs]";
 				appModules.Panorama.INVHPPAction.SelectResultsAll(driver,  properties, test);
 
-				// Thread.sleep(Properties.waitImplicit);
+				Thread.sleep(properties.waitLong);
 
 				action = "Holding Point Profile Search [Navigate ChangeParametersForMultipleHoldingPoints]";
 				appModules.Panorama.INVHPPAction.NavigateChangeParamForMultHPs(driver,  properties, test);
@@ -159,11 +161,13 @@ public class Inventory extends BaseTestCase {
 					action = "ChangeParametersForMultipleHoldingPoints [Select All HPPs]";
 					appModules.Panorama.INVHPPAction.NavigateChangeParamForMultHPsSelectAll(driver,  properties, test);
 
-					Thread.sleep(properties.waitImplicit);
+					Thread.sleep(properties.waitLong);
 
 					action = "ChangeParametersForMultipleHoldingPoints [Verify Page]";
 					appModules.Panorama.INVHPPAction.ValidateINV_ChngParamMltHPPg(driver,  properties, test);
-
+					
+					Thread.sleep(properties.waitLong);
+					
 					action = "ChangeParametersForMultipleHoldingPoints [Verify Page]";
 					appModules.Panorama.INVHPPAction.NavigateChangeParamForMultHPsCancel(driver,  properties, test);
 				}
