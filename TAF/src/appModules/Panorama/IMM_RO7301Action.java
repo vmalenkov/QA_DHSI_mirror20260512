@@ -127,6 +127,7 @@ public class IMM_RO7301Action extends BaseAction{
 			  Thread.sleep(properties.waitLong);
 			  reports.click_ReportFiltersLabel(properties);
 			  Thread.sleep(properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  action = "Select results set value";
 				if(reports.verifyPresent_RO7301ForecastQueryClientList(driver, properties)!= null) {
 					reports.click_ReportFiltersLabel(properties);
