@@ -123,6 +123,7 @@ public class IMM_RO7070FAction extends BaseAction{
 			     
 			     action = "Verify Selected Result Set ID text box";
 				    if(reports.verifyPresent_RO7070ResultSetIDTextBox(driver, properties)!= null) {
+				       reports.clear_RO7070ResultSetIDTextBox(properties);
 					   test.pass(action + " - verified");
 				    }else {
 				     test.fail(action + " - not present");
