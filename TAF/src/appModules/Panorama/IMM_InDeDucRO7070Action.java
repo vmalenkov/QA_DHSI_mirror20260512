@@ -108,6 +108,7 @@ public class IMM_InDeDucRO7070Action extends BaseAction{
 			  
 			  action = "Verify Cohort Result Set ID text box";
 			    if(reports.verifyPresent_RO7070ResultSetIDTextBox(driver, properties)!= null) {
+			    	//reports.clear_RO7070ResultSetIDTextBox(properties);
 				   test.pass(action + " - verified");
 			    }else {
 			     test.fail(action + " - not present");

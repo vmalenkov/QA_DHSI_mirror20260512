@@ -50,7 +50,7 @@ public class PHIX extends BaseTestCase{
    		}
 		Util.printLog(test,action + " - " + result,5, properties);
 		return result; 
-	
+	    
 	}	
 	
 	public String FilterClientGridTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
@@ -189,8 +189,13 @@ public class PHIX extends BaseTestCase{
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
+			Set<String> winHandles = driver.getWindowHandles();
+			for(String handle: winHandles){
+				   driver.switchTo().window(handle);
+		           driver.manage().deleteAllCookies();
+		    }
 		}
-		
+			
 		try {
 			// Thread.sleep(60000);
 			Boolean testPass = true;

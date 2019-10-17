@@ -123,6 +123,7 @@ public class IMM_RO7070Action extends BaseAction{
 			     
 			     action = "Verify Selected Result Set ID text box";
 				    if(reports.verifyPresent_RO7070ResultSetIDTextBox(driver, properties)!= null) {
+				       reports.clear_RO7070ResultSetIDTextBox(properties);
 					   test.pass(action + " - verified");
 				    }else {
 				     test.fail(action + " - not present");
@@ -238,7 +239,7 @@ public class IMM_RO7070Action extends BaseAction{
 				  {
 					  //Provide form id in BaseAction.buildRequest method for which encoded key value paired request build is required to generate report
 					  res = BaseAction.postFormData(driver, properties, properties.host, request, "POST", properties.user, properties.psw, BaseAction.buildRequest(driver, "displayreport"), "pdf").replaceAll("[^A-Za-z0-9]+", "");
-					 //System.out.println(res);
+					// System.out.println(res);
 				  test.pass(action + " - verified");
 				  } else {
 					  test.fail(action + " - not clickable");  

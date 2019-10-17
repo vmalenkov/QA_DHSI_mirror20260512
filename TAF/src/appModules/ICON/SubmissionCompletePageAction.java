@@ -1,6 +1,7 @@
 package appModules.ICON;
 
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.By;
@@ -48,6 +49,7 @@ public class SubmissionCompletePageAction extends BaseAction{
 			throw e;
 		}finally{
 			driver.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
+			
 		}
 	}
 	
