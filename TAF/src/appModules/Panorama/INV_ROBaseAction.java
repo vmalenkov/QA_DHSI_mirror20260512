@@ -17,6 +17,7 @@ import utility.Util;
 
 public class INV_ROBaseAction extends BaseAction {
 	protected static int DefaultListElementIndex = 1;
+	
 	public static void ValidateINV_ReportFilterPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		// boolean isPass = true;
@@ -80,6 +81,12 @@ public class INV_ROBaseAction extends BaseAction {
 	// Properties.user, Properties.psw, BaseAction.buildRequest(driver,
 	// "displayreport"), "pdf").replaceAll("[^A-Za-z0-9]+", "");
 	// System.out.println(res);
+	
+	public static void GenerateReportNowAndVerify(WebDriver driver, Properties properties, ExtentTest test, String formId,
+			String expectedValue, String reportName) throws Exception {
+		GenerateReportNowAndVerify(driver, properties, test, properties.boReportRequest, formId,
+				expectedValue, reportName);
+	}
 
 	public static void GenerateReportNowAndVerify(WebDriver driver, Properties properties, ExtentTest test, String request, String formId,
 			String expectedValue, String reportName) throws Exception {

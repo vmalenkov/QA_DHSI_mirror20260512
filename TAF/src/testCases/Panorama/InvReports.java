@@ -68,9 +68,8 @@ public class InvReports extends BaseTestCase {
 
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0010 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "excel"; // , pdf
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0010");
 				}
 
@@ -117,9 +116,8 @@ public class InvReports extends BaseTestCase {
 
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0020 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0020");
 				}
 
@@ -180,9 +178,8 @@ public class InvReports extends BaseTestCase {
 
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0030 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "excel"; // , pdf, binary
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0030");
 				}
 
@@ -246,9 +243,8 @@ public class InvReports extends BaseTestCase {
 				if (test.getStatus() == Status.PASS) {
 					Thread.sleep(properties.waitLong);
 					action = "RO0040 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0040");
 				}
 
@@ -294,9 +290,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0050 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0050");
 				}
 
@@ -349,9 +344,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0060 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0060");
 				}
 
@@ -400,9 +394,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0070 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0070");
 				}
 
@@ -452,9 +445,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0090 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "excel"; // , pdf, binary, 
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver, properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0090");
 				}
 
@@ -501,9 +493,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0100 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "excel"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0100");
 				}
 			}
@@ -555,9 +546,8 @@ public class InvReports extends BaseTestCase {
 				//Thread.sleep(properties.waitLong);
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0120 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "excel"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0120");
 				}
 			}
@@ -619,9 +609,8 @@ public class InvReports extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0150 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0150");
 				}
 			}
@@ -664,9 +653,8 @@ public class InvReports extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0155 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0155");
 				}
 			}
@@ -721,9 +709,8 @@ public class InvReports extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0158 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "excel"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0158");
 				}
 			}
@@ -788,9 +775,8 @@ public class InvReports extends BaseTestCase {
 				if (test.getStatus() == Status.PASS) {
 					Thread.sleep(properties.waitImplicit);
 					action = "RO0160 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0160");
 				}
 			}
@@ -863,9 +849,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0180 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "excel"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0180");
 				}
 			}
@@ -917,9 +902,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0190 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0190");
 				}
 			}
@@ -977,9 +961,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0200 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "excel"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0200");
 				}
 			}
@@ -1039,9 +1022,8 @@ public class InvReports extends BaseTestCase {
 
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0210 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0210");
 				}
 			}
@@ -1096,9 +1078,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0219 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0219");
 				}
 			}
@@ -1161,9 +1142,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0230 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0230");
 				}
 			}
@@ -1210,9 +1190,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0260 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0260");
 				}
 			}
@@ -1264,9 +1243,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0290 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0290");
 				}
 			}
@@ -1313,9 +1291,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0295 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0295");
 				}
 			}
@@ -1369,9 +1346,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0300 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "excel"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0300");
 				}
 			}
@@ -1426,9 +1402,8 @@ public class InvReports extends BaseTestCase {
 				if (test.getStatus() == Status.PASS) {
 					Thread.sleep(properties.waitLong);
 					action = "RO0315 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "excel"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0315");
 				}
 			}
@@ -1478,9 +1453,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0350 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "excel"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0350");
 				}
 			}
@@ -1535,9 +1509,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0365 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "excel"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0365");
 				}
 			}
@@ -1586,9 +1559,8 @@ public class InvReports extends BaseTestCase {
 
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0370 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0370");
 				}
 
@@ -1638,9 +1610,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0374 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0374");
 				}
 			}
@@ -1687,9 +1658,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0380 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0380");
 				}
 			}
@@ -1748,9 +1718,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0385 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0385");
 				}
 			}
@@ -1800,9 +1769,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0387 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0387");
 				}
 			}
@@ -1855,9 +1823,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0390 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "excel"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0390");
 				}
 			}
@@ -1907,9 +1874,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0400 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0400");
 				}
 			}
@@ -1958,9 +1924,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0410 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0410");
 				}
 			}
@@ -2009,9 +1974,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0420 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0420");
 				}
 			}
@@ -2061,9 +2025,8 @@ public class InvReports extends BaseTestCase {
 
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0430 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0430");
 				}
 				
@@ -2108,9 +2071,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0440 [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO0440");
 				}
 			}
@@ -2160,9 +2122,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO9200A [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO9200A");
 				}
 			}
@@ -2215,9 +2176,8 @@ public class InvReports extends BaseTestCase {
 				
 				if (test.getStatus() == Status.PASS) {
 					action = "RO9200B [Generate Report Now and Verify]";
-					String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 					String formId = "pdf"; // , pdf, binary, excel
-					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, request, formId,
+					appModules.Panorama.INV_ROBaseAction.GenerateReportNowAndVerify(driver,  properties, test, formId,
 							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), "RO9200B");
 				}
 			}

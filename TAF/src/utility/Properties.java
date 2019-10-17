@@ -68,6 +68,8 @@ public class Properties {
 	public String fireBugVersion = "";
 	public String firePathPath = "";
 	
+	public String boReportRequest = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
+	
 	public Properties() {
 		try {
 			Sheet sheet = Util.getXLCSheets(Properties.utilityPath, null)[0];
