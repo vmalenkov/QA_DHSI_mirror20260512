@@ -45,6 +45,7 @@ public class TestRunner {
 
 			for (Thread thr : tEngines) {
 				thr.start();
+				Thread.sleep(30000);
 			}
 			
 			// Wait for all threads to finish
