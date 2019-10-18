@@ -301,6 +301,8 @@ public class BasePage {
 				wait2.until(ExpectedConditions.attributeContains(By.xpath(".//*[@id='blockUI']"), "style", "display: none"));
 			}
 			
+		}catch (org.openqa.selenium.NoSuchElementException e) {
+			System.out.println(e.getMessage());
 		} catch (Exception e) {
 			System.out.println("\nExplicit Wait has timed out while waiting for element with XPATH: [" + elemXPATHLocator + "]\n");
 		}

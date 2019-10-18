@@ -23,7 +23,6 @@ public class INVHPPAction extends BaseAction {
 
 		String action = "";
 		try {
-			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
 			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
 
 			driver.manage().timeouts().implicitlyWait(properties.waitShort, TimeUnit.MILLISECONDS);
@@ -50,67 +49,10 @@ public class INVHPPAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-			//pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
-			//		pageObjects.Panorama.INV_HPPSearchPg.class);
 			 pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg=(pageObjects.Panorama.INV_HPPSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPPSearchPg.PAGE, driver);
 			 
 			 action = "INV_HPPSearchPg [Validate Page]";
 			 INV_HPPSearchPg.ValidatePage(driver, test, properties);
-//			action = "INV_HPPSearchPg [PageTitleLabel]";
-//			if (INV_HPPSearchPg.verifyPresent_PageTitleLabel() != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
-//
-//			action = "INV_HPPSearchPg [HPTypeDropDown]";
-//			if (INV_HPPSearchPg.verifyPresent_HPTypeDropDown() != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
-//
-//			action = "INV_HPPSearchPg [HPDescriptionTextBox]";
-//			if (INV_HPPSearchPg.verifyPresent_HPDescriptionTextBox() != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
-//
-//			action = "INV_HPPSearchPg [OverrideHPSecurityCheckBox]";
-//			if (INV_HPPSearchPg.verifyPresent_OverrideHPSecurityCheckBox() != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
-//
-//			action = "INV_HPPSearchPg [SearchButton]";
-//			if (INV_HPPSearchPg.verifyPresent_SearchButton() != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
-//
-//			action = "INV_HPPSearchPg [ClearButton]";
-//			if (INV_HPPSearchPg.verifyPresent_ClearButton() != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
-//
-//			action = "INV_HPPSearchPg [SelectAllButton]";
-//			if (INV_HPPSearchPg.verifyPresent_SelectAllButton() != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
-//
-//			action = "INV_HPPSearchPg [ChangeParamForMultHPsButton]";
-//			if (INV_HPPSearchPg.verifyPresent_ChangeParamForMultHPsButton() != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
 
 		} catch (Exception e) {
 			test.fail(action + " - failed");
@@ -166,15 +108,18 @@ public class INVHPPAction extends BaseAction {
 	public static void SearchHoldingPoint(WebDriver driver, Properties properties, ExtentTest test, String HPType, String HPDesc)
 			throws Exception {
 		
-		SearchHoldingPoint(driver, properties, test, HPType, HPDesc, true);
+		if(SearchHoldingPoint(driver, properties, test, HPType, HPDesc, false) == 0) {
+			SearchHoldingPoint(driver, properties, test, HPType, HPDesc, true);
+		}
 	
 	}
 
-	public static void SearchHoldingPoint(WebDriver driver, Properties properties, ExtentTest test, String HPType, String HPDesc, boolean OverrideHPSecurity)
+	public static int SearchHoldingPoint(WebDriver driver, Properties properties, ExtentTest test, String HPType, String HPDesc, boolean OverrideHPSecurity)
 			throws Exception {
 
 		String action = "";
 		boolean isPass = true;
+		int searchResultCount = 0;
 		try {
 			//pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg = PageFactory.initElements(driver,
 			//		pageObjects.Panorama.INV_HPPSearchPg.class);
@@ -217,7 +162,14 @@ public class INVHPPAction extends BaseAction {
 			action = "HPP Search [Search Button]";
 			INV_HPPSearchPg.click_SearchButton(properties);
 			test.pass(action + " - clicked");
-
+			
+			action = "HPP Search [Found Count]";
+			WebElement hppTable = INV_HPPSearchPg.verifyPresent_SearchResultsTableBodyWebElement(driver, properties);
+			List<WebElement> hppTableRows = hppTable.findElements(By.tagName("tr"));
+			searchResultCount = hppTableRows.size();
+			test.pass(action + " - found [" + searchResultCount + "]");
+			
+			return searchResultCount;
 		} catch (Exception e) {
 			test.fail(action + " - failed");
 			throw e;
@@ -292,9 +244,9 @@ public class INVHPPAction extends BaseAction {
 			//		pageObjects.Panorama.INV_HPPSearchPg.class);
 			 pageObjects.Panorama.INV_HPPSearchPg INV_HPPSearchPg=(pageObjects.Panorama.INV_HPPSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPPSearchPg.PAGE, driver);
 
-			action = "HPP Search [ChangeParamForMultHPs Button]";
-			
-			INV_HPPSearchPg.waitForDisabledElement(driver, INV_HPPSearchPg.getElement_ChangeParamForMultHPsButton(driver, properties), properties);
+			action = "HPP Search [ChangeParamForMultHPs Button] - waitForDisabledElement";
+			INV_HPPSearchPg.waitForDisabledElement(driver, INV_HPPSearchPg.getElement_ChangeParamForMultHPsButton(driver, properties), properties);			
+			action = "HPP Search [ChangeParamForMultHPs Button] - ChangeParamForMultHPsButton";
 			INV_HPPSearchPg.click_ChangeParamForMultHPsButton(properties);
 			test.pass(action + " - clicked");
 		} catch (Exception e) {
