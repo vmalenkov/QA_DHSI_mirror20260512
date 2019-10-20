@@ -118,17 +118,20 @@ public class TestEngine {
 
 			isExecute = ExcelUtils.getCellData(i, 0);
 			testCase = ExcelUtils.getCellData(i, 1);
+			if(testCase.isEmpty()) {
+				break;
+			}
 			testData = ExcelUtils.getCellData(i, 2);
 			dependOn = ExcelUtils.getCellData(i, 3);
 			sessionNM = ExcelUtils.getCellData(i, 4).toLowerCase();
-			if (!testData.equalsIgnoreCase("NA")) {
-				try {
-					ExcelUtils.setExcelSheet(properties.environment);
-				} catch (Exception e) {
-					this.openReport = false;
-					throw e;
-				}
-			}
+//			if (!testData.equalsIgnoreCase("NA")) {
+//				try {
+//					ExcelUtils.setExcelSheet(properties.environment);
+//				} catch (Exception e) {
+//					this.openReport = false;
+//					throw e;
+//				}
+//			}
 
 			if (!dependOn.toUpperCase().equals("NA")) {
 				if (dependOn.equalsIgnoreCase("!ABOVE!"))
@@ -143,6 +146,15 @@ public class TestEngine {
 
 			}
 			if (isExecute.toUpperCase().equals("YES") && !dependOnFail) {
+				if (!testData.equalsIgnoreCase("NA")) {
+					try {
+						ExcelUtils.setExcelSheet(properties.environment);
+					} catch (Exception e) {
+						this.openReport = false;
+						throw e;
+					}
+				}
+				
 				if (this.sessionsList.containsKey(sessionNM)) {
 					driver = this.sessionsList.get(sessionNM);
 				} else {
