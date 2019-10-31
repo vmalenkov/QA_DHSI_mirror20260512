@@ -7,6 +7,7 @@ import java.util.List;
 import org.junit.Assert;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -47,6 +48,10 @@ public class PHIXDashboardAction extends BaseAction{
 			  pageObjects.PHIX.PHIXDashboardPage PHIXDashboardPage=(pageObjects.PHIX.PHIXDashboardPage)BasePage.getWebPage(pageObjects.PHIX.PHIXDashboardPage.PAGE, driver);
 
 			  action = "PHIX [Dashboard - FilterSource]";	
+			  //((JavascriptExecutor)driver).executeScript("arguments[0].setAttribute('value', '"+ICONReferenceNumber+"')",PHIXDashboardPage.getElement_GridFilterSourceTextBox(driver, properties));
+			 // driver.findElement(By.xpath("//label[contains(text(),'ID')]")).
+			  ((JavascriptExecutor)driver).executeScript("document.querySelector(\".ui-datatable-scrollable-header-box\").style.marginLeft = \"-96px\";");
+			  Thread.sleep(properties.waitShort);
 			  PHIXDashboardPage.clear_GridFilterSourceTextBox(properties);
 			  PHIXDashboardPage.fill_GridFilterSourceTextBox(ICONReferenceNumber + Keys.RETURN, 0);
 			  test.pass(action + " - filter entrered [" + ICONReferenceNumber + "]");
