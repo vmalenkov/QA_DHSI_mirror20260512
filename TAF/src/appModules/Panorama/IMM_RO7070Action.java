@@ -15,6 +15,7 @@ import java.util.Set;
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementNotVisibleException;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -100,7 +101,6 @@ public class IMM_RO7070Action extends BaseAction{
 			 }else {
 			     test.fail(action + " - not present");
 		     }
-			  
 			    action = "Verify Selected Client ID text box";
 			    if(reports.verifyPresent_RO7070ClientIDTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
@@ -123,7 +123,8 @@ public class IMM_RO7070Action extends BaseAction{
 			     
 			     action = "Verify Selected Result Set ID text box";
 				    if(reports.verifyPresent_RO7070ResultSetIDTextBox(driver, properties)!= null) {
-				       reports.clear_RO7070ResultSetIDTextBox(properties);
+				        reports.clear_RO7070ResultSetIDTextBox(properties);
+				    	reports.getElement_RO7070ResultSetIDTextBox(driver, properties).sendKeys(Keys.BACK_SPACE);
 					   test.pass(action + " - verified");
 				    }else {
 				     test.fail(action + " - not present");
@@ -233,13 +234,15 @@ public class IMM_RO7070Action extends BaseAction{
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 			  String res = "";
 			  action = "Verify Generate button";
+			 // String reqParam = BaseAction.buildRequest(driver, "displayreport");
+			 // System.out.println("reqParam:"+reqParam);
 			  if(reports.verifyPresent_GenerateReportButton(driver, properties)!= null) {
 				  WebElement generateButton = reports.getElement_GenerateReportButton(driver, properties);
 				  if(generateButton.isEnabled())
 				  {
 					  //Provide form id in BaseAction.buildRequest method for which encoded key value paired request build is required to generate report
 					  res = BaseAction.postFormData(driver, properties, properties.host, request, "POST", properties.user, properties.psw, BaseAction.buildRequest(driver, "displayreport"), "pdf").replaceAll("[^A-Za-z0-9]+", "");
-					// System.out.println(res);
+					System.out.println(res);
 				  test.pass(action + " - verified");
 				  } else {
 					  test.fail(action + " - not clickable");  

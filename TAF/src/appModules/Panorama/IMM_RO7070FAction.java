@@ -15,6 +15,7 @@ import java.util.Set;
 import org.openqa.selenium.By;
 import org.openqa.selenium.ElementNotVisibleException;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -124,6 +125,7 @@ public class IMM_RO7070FAction extends BaseAction{
 			     action = "Verify Selected Result Set ID text box";
 				    if(reports.verifyPresent_RO7070ResultSetIDTextBox(driver, properties)!= null) {
 				       reports.clear_RO7070ResultSetIDTextBox(properties);
+				       reports.getElement_RO7070ResultSetIDTextBox(driver, properties).sendKeys(Keys.BACK_SPACE);
 					   test.pass(action + " - verified");
 				    }else {
 				     test.fail(action + " - not present");
