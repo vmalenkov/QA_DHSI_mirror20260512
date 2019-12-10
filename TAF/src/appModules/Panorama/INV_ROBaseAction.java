@@ -99,14 +99,18 @@ public class INV_ROBaseAction extends BaseAction {
 			// "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 			// String formId = excel , pdf
 			action = "Generate Report Now [" + reportName + "]";
+			long unixTime = System.currentTimeMillis();
 			String report = BaseAction.postFormData(driver, properties, properties.host, request, "POST", properties.user,
 					properties.psw, BaseAction.buildRequest(driver, "displayreport"), formId)
 					.replaceAll("[^A-Za-z0-9]+", "");
+			unixTime = System.currentTimeMillis() - unixTime;
 			if (report.isEmpty()) {
-				test.fail(action + " - not generated");
+				test.fail(action + " - not generated [processing time (ms)=" + String.valueOf(unixTime) + "]");
 				return;
 			}
-			test.pass(action + " - generated");
+			test.pass(action + " - generated [processing time (ms)=" + String.valueOf(unixTime)
+							 + "; size (chars count)=" + String.valueOf(report.length()) 
+							 + "; size (bite count)=" + String.valueOf(report.getBytes().length) +"]");
 
 			if (!expectedValue.isEmpty()) {
 				action = "Verify Report [" + reportName + "]";

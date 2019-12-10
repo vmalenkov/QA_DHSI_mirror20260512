@@ -758,7 +758,11 @@ public class InvReports extends BaseTestCase {
 				action = "RO0160 [Select ReqStatus]";
 				appModules.Panorama.INV_RO0160Action.Select_ReqStatus(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 				Thread.sleep(properties.waitImplicit);
-
+				
+				
+				action = "RO0160 [Select DeliveryZones]";
+				appModules.Panorama.INV_RO0160Action.Select_AvailableDeliveryZone(driver,  properties, test,"NA");
+				
 				//action = "RO0160 [Select All Requisition IDs]";
 				//appModules.Panorama.INV_RO0160Action.SelectAll_AvailableReqID(driver,  properties, test);
 				action = "RO0160 [Select Requisition IDs]";

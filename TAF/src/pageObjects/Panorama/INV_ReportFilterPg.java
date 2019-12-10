@@ -451,6 +451,18 @@ private WebElement RO0160ReqStatusLabel;
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0160ReqStatusList")
 private WebElement RO0160ReqStatusList;
 
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0160AvailableDeliveryZoneList")
+private WebElement RO0160AvailableDeliveryZoneList;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0160SelectedDeliveryZoneList")
+private WebElement RO0160SelectedDeliveryZoneList;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0160SelecteAllDeliveryZoneButton")
+private WebElement RO0160SelecteAllDeliveryZoneButton;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0160SelectDeliveryZoneButton")
+private WebElement RO0160SelectDeliveryZoneButton;
+
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0160AvailableReqIDList")
 private WebElement RO0160AvailableReqIDList;
 
@@ -10245,6 +10257,236 @@ List<WebElement> options = RO0160ReqStatusList.findElements(By.tagName("li"));
 if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
 options.get(inputdata).click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0160AvailableDeliveryZoneList(String attributeName, String expectedValue){
+if(RO0160AvailableDeliveryZoneList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0160AvailableDeliveryZoneList(WebDriver driver, Properties properties){
+if (getElement_RO0160AvailableDeliveryZoneList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ReportFilterPg.PAGE, "RO0160AvailableDeliveryZoneList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO0160AvailableDeliveryZoneList(driver, properties)==null) return null;
+}
+RO0160AvailableDeliveryZoneList.isDisplayed();
+return RO0160AvailableDeliveryZoneList;
+}
+
+public WebElement verifyEnabled_RO0160AvailableDeliveryZoneList(Properties properties) throws Exception {
+try{
+RO0160AvailableDeliveryZoneList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO0160AvailableDeliveryZoneList.isEnabled()) {
+throw new Exception("RO0160AvailableDeliveryZoneList is not Enabled");
+}
+return RO0160AvailableDeliveryZoneList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0160AvailableDeliveryZoneList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ReportFilterPg.PAGE, "RO0160AvailableDeliveryZoneList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO0160AvailableDeliveryZoneList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO0160AvailableDeliveryZoneList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO0160AvailableDeliveryZoneList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO0160AvailableDeliveryZoneList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0160SelectedDeliveryZoneList(String attributeName, String expectedValue){
+if(RO0160SelectedDeliveryZoneList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0160SelectedDeliveryZoneList(WebDriver driver, Properties properties){
+if (getElement_RO0160SelectedDeliveryZoneList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ReportFilterPg.PAGE, "RO0160SelectedDeliveryZoneList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO0160SelectedDeliveryZoneList(driver, properties)==null) return null;
+}
+RO0160SelectedDeliveryZoneList.isDisplayed();
+return RO0160SelectedDeliveryZoneList;
+}
+
+public WebElement verifyEnabled_RO0160SelectedDeliveryZoneList(Properties properties) throws Exception {
+try{
+RO0160SelectedDeliveryZoneList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO0160SelectedDeliveryZoneList.isEnabled()) {
+throw new Exception("RO0160SelectedDeliveryZoneList is not Enabled");
+}
+return RO0160SelectedDeliveryZoneList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0160SelectedDeliveryZoneList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ReportFilterPg.PAGE, "RO0160SelectedDeliveryZoneList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO0160SelectedDeliveryZoneList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO0160SelectedDeliveryZoneList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO0160SelectedDeliveryZoneList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO0160SelectedDeliveryZoneList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0160SelecteAllDeliveryZoneButton(Properties properties){
+RO0160SelecteAllDeliveryZoneButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0160SelecteAllDeliveryZoneButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0160SelecteAllDeliveryZoneButton).click(RO0160SelecteAllDeliveryZoneButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0160SelecteAllDeliveryZoneButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO0160SelecteAllDeliveryZoneButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0160SelecteAllDeliveryZoneButton(String attributeName, String expectedValue){
+if(RO0160SelecteAllDeliveryZoneButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0160SelecteAllDeliveryZoneButton(WebDriver driver, Properties properties){
+if (getElement_RO0160SelecteAllDeliveryZoneButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ReportFilterPg.PAGE, "RO0160SelecteAllDeliveryZoneButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO0160SelecteAllDeliveryZoneButton(driver, properties)==null) return null;
+}
+RO0160SelecteAllDeliveryZoneButton.isDisplayed();
+return RO0160SelecteAllDeliveryZoneButton;
+}
+
+public WebElement verifyEnabled_RO0160SelecteAllDeliveryZoneButton(Properties properties) throws Exception {
+try{
+RO0160SelecteAllDeliveryZoneButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO0160SelecteAllDeliveryZoneButton.isEnabled()) {
+throw new Exception("RO0160SelecteAllDeliveryZoneButton is not Enabled");
+}
+return RO0160SelecteAllDeliveryZoneButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0160SelecteAllDeliveryZoneButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ReportFilterPg.PAGE, "RO0160SelecteAllDeliveryZoneButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_RO0160SelectDeliveryZoneButton(Properties properties){
+RO0160SelectDeliveryZoneButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0160SelectDeliveryZoneButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0160SelectDeliveryZoneButton).click(RO0160SelectDeliveryZoneButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0160SelectDeliveryZoneButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO0160SelectDeliveryZoneButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0160SelectDeliveryZoneButton(String attributeName, String expectedValue){
+if(RO0160SelectDeliveryZoneButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0160SelectDeliveryZoneButton(WebDriver driver, Properties properties){
+if (getElement_RO0160SelectDeliveryZoneButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ReportFilterPg.PAGE, "RO0160SelectDeliveryZoneButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO0160SelectDeliveryZoneButton(driver, properties)==null) return null;
+}
+RO0160SelectDeliveryZoneButton.isDisplayed();
+return RO0160SelectDeliveryZoneButton;
+}
+
+public WebElement verifyEnabled_RO0160SelectDeliveryZoneButton(Properties properties) throws Exception {
+try{
+RO0160SelectDeliveryZoneButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO0160SelectDeliveryZoneButton.isEnabled()) {
+throw new Exception("RO0160SelectDeliveryZoneButton is not Enabled");
+}
+return RO0160SelectDeliveryZoneButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0160SelectDeliveryZoneButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ReportFilterPg.PAGE, "RO0160SelectDeliveryZoneButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
 public boolean verifyAttribute_RO0160AvailableReqIDList(String attributeName, String expectedValue){
@@ -25061,6 +25303,18 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0160ReqStatusLabel]";
 if (verifyPresent_RO0160ReqStatusLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0160SelecteAllDeliveryZoneButton]";
+if (verifyPresent_RO0160SelecteAllDeliveryZoneButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0160SelectDeliveryZoneButton]";
+if (verifyPresent_RO0160SelectDeliveryZoneButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
