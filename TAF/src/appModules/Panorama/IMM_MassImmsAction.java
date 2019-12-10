@@ -757,8 +757,8 @@ public class IMM_MassImmsAction extends BaseAction{
 			  
 			  //Thread.sleep(properties.waitShort);
 			  
-			  element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
-			  
+			  //element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
+			  element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']")));
 			  action = "Verify immunizations saved successfully";
 			  if(massImms.verifyPresent_ImmsSavedLabel(driver, properties)!= null) {
 				  if(massImms.verifyText_ImmsSavedLabel(massImms.defaultvalue_ImmsSavedLabel())) {
