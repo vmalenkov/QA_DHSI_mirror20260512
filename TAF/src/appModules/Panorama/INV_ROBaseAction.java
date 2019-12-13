@@ -108,9 +108,9 @@ public class INV_ROBaseAction extends BaseAction {
 				test.fail(action + " - not generated [processing time (ms)=" + String.valueOf(unixTime) + "]");
 				return;
 			}
-			test.pass(action + " - generated [processing time (ms)=" + String.valueOf(unixTime)
-							 + "; size (chars count)=" + String.valueOf(report.length()) 
-							 + "; size (bite count)=" + String.valueOf(report.getBytes().length) +"]");
+			test.pass(action + " - generated [processing time =" + String.valueOf(unixTime)
+							 + " ms; size =" + String.valueOf(report.length()) 
+							 + " chars/" + String.valueOf(report.getBytes().length) +" bytes]");
 
 			if (!expectedValue.isEmpty()) {
 				action = "Verify Report [" + reportName + "]";
