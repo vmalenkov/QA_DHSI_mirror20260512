@@ -766,6 +766,7 @@ public class BaseAction {
 
 			inputStream = connection.getInputStream();
 			
+			
 			switch (reportFormat) {
 			case "pdf":
 				PDFParser TestPDF = new PDFParser(new RandomAccessBuffer(inputStream));
@@ -775,6 +776,9 @@ public class BaseAction {
 				SaveImagesInPdf logo = new SaveImagesInPdf();
 				logo.getImage(TestPDF.getPDDocument());
 				report = report + logo.logoPresent;
+				
+				
+			    
 				break;
 			case "binary":
 				BufferedReader bufferedReader = null;
@@ -831,7 +835,8 @@ public class BaseAction {
 					
 				} catch (Exception ex) {
 					throw ex;
-				} 
+				} 			
+			    
 				break;
 			case "file":
 				OutputStream out = null;

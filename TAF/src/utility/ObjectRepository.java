@@ -5,6 +5,7 @@ import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.io.File;
 import java.io.FileReader;
+import java.lang.reflect.Field;
 import java.util.HashMap;
 import java.util.Iterator;
 
@@ -128,32 +129,33 @@ public class ObjectRepository {
 	}
 	
 	public static JsonObject findObject(String pageName, String elementName) {
-		
-		if (pageName.startsWith("Panorama.IMM") || pageName.startsWith("Panorama.PanoramaDashboardPage"))
-		{
-		//CurrentlocatorsFile = "../TAF/common/locators_imm.json";
+		String locatorsFile = "";
+		/*
+		 * if (pageName.startsWith("Panorama.IMM") ||
+		 * pageName.startsWith("Panorama.PanoramaDashboardPage")) { locatorsFile =
+		 * "../TAF/common/locators_imm.json"; }else if (pageName.startsWith("ICON.")) {
+		 * locatorsFile = "../TAF/common/locators_icon.json"; }else { locatorsFile =
+		 * "../TAF/common/locators_inv.json"; }
+		 */
+
+		// TODO:
 		try {
-			loadObjectRepository("../TAF/common/locators_imm.json");
+			Class<?> testClass = Class.forName("pageObjects." + pageName);
+			Field myField = testClass.getDeclaredField("ObjectRepositoryJSON");
+			locatorsFile = (String) myField.get(null);
+		} catch (Exception e) {
+			return null;
+		}
+
+		try {
+			loadObjectRepository(locatorsFile);
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		JsonArray locatorsArray = objectRep.get(CurrentlocatorsFile);
-		JsonObject foundObject = findObject(locatorsArray, pageName, elementName) ;  
+		JsonObject foundObject = findObject(locatorsArray, pageName, elementName);
 		return foundObject;
-		} else
-		{
-			//CurrentlocatorsFile = "../TAF/common/locators_inv.json";
-			try {
-				loadObjectRepository("../TAF/common/locators_inv.json");
-			} catch (Exception e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
-			JsonArray locatorsArray = objectRep.get(CurrentlocatorsFile);
-			JsonObject foundObject = findObject(locatorsArray, pageName, elementName) ;  
-			return foundObject;
-		}
 	}
 	
 	public static JsonObject findObject(JsonArray array, String pageName, String elementName) {

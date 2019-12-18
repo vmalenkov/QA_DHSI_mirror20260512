@@ -13,7 +13,7 @@ import utility.Properties;
 
 public class TermsOfAccessAction extends BaseAction{
 	
-	public static void agreeToTermsOfAccess(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
+/*	public static void agreeToTermsOfAccess(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		try{
 			pageObjects.Panorama.TermsOfAccessPage termsOfAccessPage = (pageObjects.Panorama.TermsOfAccessPage)BasePage.getWebPage(pageObjects.Panorama.TermsOfAccessPage.PAGE, driver);
@@ -29,7 +29,7 @@ public class TermsOfAccessAction extends BaseAction{
 			test.fail(action + " - failed");
 			throw e;
 		}
-	}
+	}*/
 	
 
 	

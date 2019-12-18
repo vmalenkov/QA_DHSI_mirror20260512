@@ -17,7 +17,7 @@ import utility.ObjectRepository;
 public class ImmunizationsPage extends  pageObjects.BasePage {
 
 public static final String PAGE = "ICON.ImmunizationsPage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_icon.json";
 
 @SearchWith (inPage = ImmunizationsPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReceivedLetterNoRadioButton")
 private WebElement ReceivedLetterNoRadioButton;

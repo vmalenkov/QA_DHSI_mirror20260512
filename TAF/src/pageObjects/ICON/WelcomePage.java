@@ -17,7 +17,7 @@ import utility.ObjectRepository;
 public class WelcomePage extends  pageObjects.BasePage {
 
 public static final String PAGE = "ICON.WelcomePage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_icon.json";
 
 @SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ViewOrSubmitImmsButton")
 private WebElement ViewOrSubmitImmsButton;

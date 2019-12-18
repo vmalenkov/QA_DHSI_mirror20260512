@@ -17,7 +17,7 @@ import utility.ObjectRepository;
 public class PatientPage extends  pageObjects.BasePage {
 
 public static final String PAGE = "ICON.PatientPage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_icon.json";
 
 @SearchWith (inPage = PatientPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FirstNameLabel")
 private WebElement FirstNameLabel;

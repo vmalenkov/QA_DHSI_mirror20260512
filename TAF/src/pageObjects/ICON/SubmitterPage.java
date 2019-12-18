@@ -17,7 +17,7 @@ import utility.ObjectRepository;
 public class SubmitterPage extends  pageObjects.BasePage {
 
 public static final String PAGE = "ICON.SubmitterPage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_icon.json";
 
 @SearchWith (inPage = SubmitterPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FirstNameTextBox")
 private WebElement FirstNameTextBox;

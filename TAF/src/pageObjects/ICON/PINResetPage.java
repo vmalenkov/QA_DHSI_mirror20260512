@@ -17,7 +17,7 @@ import utility.ObjectRepository;
 public class PINResetPage extends  pageObjects.BasePage {
 
 public static final String PAGE = "ICON.PINResetPage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_icon.json";
 
 @SearchWith (inPage = PINResetPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PINResetLabel")
 private WebElement PINResetLabel;

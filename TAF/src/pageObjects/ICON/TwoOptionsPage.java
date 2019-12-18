@@ -17,7 +17,7 @@ import utility.ObjectRepository;
 public class TwoOptionsPage extends  pageObjects.BasePage {
 
 public static final String PAGE = "ICON.TwoOptionsPage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_icon.json";
 
 @SearchWith (inPage = TwoOptionsPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SubmitForMyselfButton")
 private WebElement SubmitForMyselfButton;

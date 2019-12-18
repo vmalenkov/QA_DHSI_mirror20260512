@@ -13,6 +13,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
+import javax.swing.JOptionPane;
+
 //import org.junit.Assert;
 //import org.openqa.selenium.WebDriver;
 //import org.openqa.selenium.support.PageFactory;
@@ -46,10 +48,10 @@ public class PageObjectGenerator {
 	private ArrayList <String> verifyPageBody = null;
 	
 
-	public void generatePageFromXLSX(boolean doSourceFileUpdate, String sourcePath, String targetPageName,String testDataFilePath, String objectRepositoryJSONPath)
+	public int generatePageFromXLSX(boolean doSourceFileUpdate, String sourcePath, String targetPageName,String testDataFilePath, String objectRepositoryJSONPath)
 			throws Exception {
 		// List <Page> pages = new ArrayList<Page>();
-
+		int ret = 0;
 		String pageCompleteName = "";
 	    String pageName = "";
 		String pageSubpackage = "";
@@ -63,18 +65,27 @@ public class PageObjectGenerator {
 		//}
 		// TODO: Read testData.xlsx
 		ExcelUtils.setExcelFile(testDataFilePath);
-
-		if (targetPageName.isEmpty())
-			return;
+		//TODO:
+		if (targetPageName.isEmpty()) {
+		//	return;
+			//TODO: yes = 0; no = 1
+			if( JOptionPane.showConfirmDialog(null,
+				    "Are you sure you want to regenerate all pages in " + testDataFilePath + "?",
+				    "Warning!!!",
+				    JOptionPane.YES_NO_OPTION) == 1) {
+				return -1;
+			}
+		}
 
 		for (int pageInd = 0; pageInd < ExcelUtils.getSheetsCount(); pageInd++) {
 			pageCompleteName = ExcelUtils.setSheet(pageInd);
-
-			// if(!targetPageName.isEmpty()) {
+			
+			//TODO:
+			if(!targetPageName.isEmpty()) {
 			if (!targetPageName.contains(pageCompleteName)) {
 				continue;
 			}
-			// }
+			}
 
 			pagePath = pageCompleteName.split("\\.");
 
@@ -105,6 +116,8 @@ public class PageObjectGenerator {
 				this.updateSource(CodeGenerator.pageClassPath, sourcePath + File.separator + pageSubpackage, pageName + ".java");
 			}
 		}
+		
+		return ret;
 	}
 
 	private void updateSource(String sourcePath, String destPath, String fileName) throws IOException {

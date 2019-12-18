@@ -1,5 +1,8 @@
 package appModules.Panorama;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.OutputStream;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -7,6 +10,8 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
+import org.testng.reporters.Files;
+
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
@@ -111,7 +116,21 @@ public class INV_ROBaseAction extends BaseAction {
 			test.pass(action + " - generated [processing time =" + String.valueOf(unixTime)
 							 + " ms; size =" + String.valueOf(report.length()) 
 							 + " chars/" + String.valueOf(report.getBytes().length) +" bytes]");
-
+			
+			//TODO: save report
+/*			String resultsPath = properties.testSuite.substring(0, properties.testSuite.lastIndexOf("/")-1) + reportName;
+			byte[] buffer;
+			File targetFile;
+			OutputStream outStream;
+			
+			//TODO: save report
+			resultsPath += ".pdf";				
+			buffer = new byte[inputStream.available()];
+			inputStream.read(buffer);			 
+		    targetFile = new File(resultsPath);
+		    outStream = new FileOutputStream(targetFile);
+		    outStream.write(buffer);*/
+			
 			if (!expectedValue.isEmpty()) {
 				action = "Verify Report [" + reportName + "]";
 				if (report.toLowerCase().contains(expectedValue.toLowerCase().replaceAll("[^a-z0-9]",""))) {
