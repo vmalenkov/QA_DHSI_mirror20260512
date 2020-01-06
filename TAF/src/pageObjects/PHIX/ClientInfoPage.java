@@ -17,7 +17,7 @@ import utility.ObjectRepository;
 public class ClientInfoPage extends  pageObjects.BasePage {
 
 public static final String PAGE = "PHIX.ClientInfoPage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_extentions.json";
 
 @SearchWith (inPage = ClientInfoPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FirstNameLabel")
 private WebElement FirstNameLabel;

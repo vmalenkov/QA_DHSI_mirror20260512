@@ -17,7 +17,7 @@ import utility.ObjectRepository;
 public class WelcomePage extends  pageObjects.BasePage {
 
 public static final String PAGE = "OIA.WelcomePage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_extentions.json";
 
 @SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HeaderTitleLabel")
 private WebElement HeaderTitleLabel;

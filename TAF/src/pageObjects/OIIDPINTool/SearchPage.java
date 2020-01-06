@@ -17,7 +17,7 @@ import utility.ObjectRepository;
 public class SearchPage extends  pageObjects.BasePage {
 
 public static final String PAGE = "OIIDPINTool.SearchPage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_extentions.json";
 
 @SearchWith (inPage = SearchPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HeaderTitleLabel")
 private WebElement HeaderTitleLabel;

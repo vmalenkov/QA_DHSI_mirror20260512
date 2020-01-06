@@ -17,7 +17,7 @@ import utility.ObjectRepository;
 public class FilesPage extends  pageObjects.BasePage {
 
 public static final String PAGE = "STIX.FilesPage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_extentions.json";
 
 @SearchWith (inPage = FilesPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FilesButton")
 private WebElement FilesButton;
