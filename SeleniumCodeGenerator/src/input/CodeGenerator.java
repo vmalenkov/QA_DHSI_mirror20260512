@@ -67,34 +67,15 @@ public class CodeGenerator {
 			default:
 				throw new RuntimeException("Case is not implemented [" + CodeGenerator.app + "]");
 
-			}
+			}			
 			
-/*			if(CodeGenerator.app == APP.IMM) {	
-				generatePageFromXLSXRes = pageObjectGenerator.generatePageFromXLSX(doSourceFileUpdate,sourcePath,targetPageName,CodeGenerator.testDataFilePathIMM, CodeGenerator.objectRepositoryJSONPathIMM);
-			}else if(CodeGenerator.app == APP.ICON) {	
-				generatePageFromXLSXRes = pageObjectGenerator.generatePageFromXLSX(doSourceFileUpdate,sourcePath,targetPageName,CodeGenerator.testDataFilePathICON, CodeGenerator.objectRepositoryJSONPathICON);
-			}else {
-				generatePageFromXLSXRes = pageObjectGenerator.generatePageFromXLSX(doSourceFileUpdate,sourcePath,targetPageName,CodeGenerator.testDataFilePathINV, CodeGenerator.objectRepositoryJSONPathINV);
-			}
-
-			
-			generatePageFromXLSXRes = pageObjectGenerator.generatePageFromXLSX(doSourceFileUpdate,sourcePath,targetPageName,testDataFilePath, objectRepositoryJSONPath);
-*/			
 			if(pageObjectGenerator.generatePageFromXLSX(doSourceFileUpdate,sourcePath,targetPageName,testDataFilePath, objectRepositoryJSONPath)<0) {
 				System.out.println("Process is terminated");
 				return;
 			}
 			
-			ObjectRepositoryUpdater objectRepositoryUpdater = new ObjectRepositoryUpdater();
-			
-/*			if(CodeGenerator.app == APP.IMM) {
-				objectRepositoryUpdater.run(true,CodeGenerator.testDataFilePathIMM, CodeGenerator.objectRepositoryJSONPathIMM);
-			}else if(CodeGenerator.app == APP.ICON) {
-				objectRepositoryUpdater.run(true,CodeGenerator.testDataFilePathICON, CodeGenerator.objectRepositoryJSONPathICON);
-			}else {
-				objectRepositoryUpdater.run(true,CodeGenerator.testDataFilePathINV, CodeGenerator.objectRepositoryJSONPathINV);
-			}
-*/			
+			ObjectRepositoryUpdater objectRepositoryUpdater = new ObjectRepositoryUpdater();			
+		
 			objectRepositoryUpdater.run(true,testDataFilePath, objectRepositoryJSONPath);
 			
 		} catch (IOException e) {
