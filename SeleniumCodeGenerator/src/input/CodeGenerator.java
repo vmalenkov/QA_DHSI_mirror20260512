@@ -11,8 +11,8 @@ public class CodeGenerator {
 	//change name of the page for which you want to generate code	
 	//public static String pageName = "Panorama.IMM_QuickEntryPage";
 	//Use tesDataIMM for Panorama.PanoramaDashboardPage and Panorama.TermsOfAccessPage
-	private static String targetPageName = "";//"Panorama.INV_ReportFilterPg";//"ICON.EnterPINPage"; //"Panorama.INV_ReportFilterPg";
-	private static APP app = APP.EXTENTIONS;
+	private static String targetPageName = "PEAR.PR2005Page";//"Panorama.INV_ReportFilterPg";//"ICON.EnterPINPage"; //"Panorama.INV_ReportFilterPg";
+	private static APP app = APP.PEAR;
 	
 	//Framework parameters
 	private static boolean doSourceFileUpdate = true;
@@ -23,6 +23,7 @@ public class CodeGenerator {
 	public static String testDataFilePathIMM = "./generatedCode/testDataIMM.xlsx";
 	public static String testDataFilePathICON = "./generatedCode/testDataICON.xlsx";
 	public static String testDataFilePathEXTENTIONS = "./generatedCode/testDataEXTENTIONS.xlsx";
+	public static String testDataFilePathPEAR = "./generatedCode/testDataPEAR.xlsx";
 	public static final String pageClassPath = "./generatedCode/";
 	
 	//private static boolean isImm = false;
@@ -30,7 +31,8 @@ public class CodeGenerator {
 		  IMM,
 		  ICON,
 		  INV,
-		  EXTENTIONS
+		  EXTENTIONS,
+		  PEAR
 		};
 	
 	
@@ -38,10 +40,11 @@ public class CodeGenerator {
 	public static String objectRepositoryJSONPathIMM = "../TAF/common/locators_imm.json";	
 	public static String objectRepositoryJSONPathICON = "../TAF/common/locators_icon.json";
 	public static String objectRepositoryJSONPathEXTENTIONS = "../TAF/common/locators_extentions.json";
+	public static String objectRepositoryJSONPathPEAR = "../TAF/common/locators_pear.json";
 	
 	public static void main(String[] args) {	
 		PageObjectGenerator pageObjectGenerator = new PageObjectGenerator();
-		int generatePageFromXLSXRes = 0;
+		//int generatePageFromXLSXRes = 0;
 		
 		String testDataFilePath;
 		String objectRepositoryJSONPath;
@@ -63,6 +66,10 @@ public class CodeGenerator {
 			case EXTENTIONS:
 				testDataFilePath = CodeGenerator.testDataFilePathEXTENTIONS;
 				objectRepositoryJSONPath = CodeGenerator.objectRepositoryJSONPathEXTENTIONS;
+				break;
+			case PEAR:
+				testDataFilePath = CodeGenerator.testDataFilePathPEAR;
+				objectRepositoryJSONPath = CodeGenerator.objectRepositoryJSONPathPEAR;
 				break;
 			default:
 				throw new RuntimeException("Case is not implemented [" + CodeGenerator.app + "]");

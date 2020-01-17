@@ -31,6 +31,7 @@ import input.CodeGenerator;
 //import input.CodeGenerator;
 //import pageObjects.Panorama.SecurityWebPortalPage;
 //import selenium_custom.support.pagefactory.SearchWith;
+//import pageObjects.BasePage;
 
 public class PageObjectGenerator {
 
@@ -109,7 +110,7 @@ public class PageObjectGenerator {
 			this.closePageClass(pageName);
 
 			// TODO: Build VerifyPage method str
-			buildMethodVerifyPage(pageName);
+			buildMethodVerifyPage(pageSubpackage,pageName);
 			System.out.println(verifyPageMethod);
 
 			if (doSourceFileUpdate) {
@@ -849,7 +850,7 @@ public class PageObjectGenerator {
 	private void addMemberToVerifyPage(String pageName, String memberName) {
 		verifyPageMethod += "action = \"" + pageName + " [" + memberName + "]\";";
 		verifyPageMethod += "\n";
-		verifyPageMethod += "if(" + pageName + ".verifyPresent_" + memberName + "(driver)!=null) {";
+		verifyPageMethod += "if(" + pageName + ".verifyPresent_" + memberName + "(driver,properties)!=null) {";
 		verifyPageMethod += "\n";
 		verifyPageMethod += "test.pass(action + \" - verified\");";
 		verifyPageMethod += "\n";
@@ -861,13 +862,17 @@ public class PageObjectGenerator {
 		verifyPageMethod += "\n\n";
 	}
 
-	private void buildMethodVerifyPage(String pageName) {
+	private void buildMethodVerifyPage(String pageSubpackage, String pageName) {
 		verifyPageMethod = "public static void Validate" + pageName
-				+ "(WebDriver driver,ExtentTest test) throws Exception{\n" + "String action = \"\";\n"
-				+ "boolean isPass = true;\n" + "try{\n" + "pageObjects.Panorama." + pageName + " " + pageName
-				+ " = PageFactory.initElements(driver, pageObjects.Panorama." + pageName + ".class);\n\n"
+				+ "(WebDriver driver,ExtentTest test,Properties properties) throws Exception{\n"
+				+ "String action = \"\";\n"
+				+ "boolean isPass = true;\n"
+				+ "try{\n"
+				+ "pageObjects."+pageSubpackage+"." + pageName + " " + pageName
+				//+ " = PageFactory.initElements(driver, pageObjects."+pageSubpackage+"." + pageName + ".class);\n\n"
+				+"=(pageObjects."+pageSubpackage+"." + pageName+")BasePage.getWebPage(pageObjects."+pageSubpackage+"." + pageName+".PAGE, driver);\n\n"
 				+ verifyPageMethod + "\n";
-
+//pageObjects.PEAR.WelcomePage WelcomePage=(pageObjects.PEAR.WelcomePage)BasePage.getWebPage(pageObjects.PEAR.WelcomePage.PAGE, driver);
 		verifyPageMethod += "if (test.getStatus() != Status.PASS) {\n"
 				+ "BaseAction.takeScreenShot(action, test, driver, reportFolder);\n" + "}\n" + "}catch (Exception e){\n"
 				+ "test.fail(action + \" - failed\");\n" + "throw e;\n" + "}\n" + "}";
