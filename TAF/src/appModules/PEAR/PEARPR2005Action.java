@@ -22,12 +22,14 @@ public class PEARPR2005Action extends PEARPRBaseAction{
 		boolean isPass = true;
 		try {
 			
-			String PageSource = driver.findElement(By.tagName("body")).getAttribute("innerHTML");
+			//String PageSource = driver.findElement(By.xpath(".//body//./iframe/html")).getAttribute("outerHTML");
+			String PageSource = driver.findElement(By.xpath("html/body")).getAttribute("outerHTML");
 			//System.out.println("PR2005Page PageSource:" + PageSource);
 			try (PrintWriter out = new PrintWriter("PageSource.txt")) {
 			    out.println(PageSource);
+			    //if (true) return;
 			}
-			test.info("PR2005Page PageSource:" + PageSource);
+			//test.info("PR2005Page PageSource:" + PageSource);
 			
 			pageObjects.PEAR.PR2005Page PR2005Page = (pageObjects.PEAR.PR2005Page) BasePage
 					.getWebPage(pageObjects.PEAR.PR2005Page.PAGE, driver);
@@ -79,12 +81,14 @@ public class PEARPR2005Action extends PEARPRBaseAction{
 			// TimeUnit.MILLISECONDS);
 		
 			action = "PR2005 [ImmunizingAgent List]";
-			if (PR2005Page.verifyPresent_ImmunizingAgentList(driver, properties) != null) {
+			WebElement ImmunizingAgentList = PR2005Page.verifyPresent_ImmunizingAgentList(driver, properties);
+			if (ImmunizingAgentList != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
-					PR2005Page.selectbyind_ImmunizingAgentList(DefaultListElementIndex, properties);
+					//PR2005Page.selectbyind_ImmunizingAgentList(DefaultListElementIndex, properties);
+					selectbyind_List (ImmunizingAgentList,DefaultListElementIndex, properties);
 					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
 				}else {
-					PR2005Page.select_ImmunizingAgentList(inputdata, properties);
+					select_List(ImmunizingAgentList,inputdata, properties);
 					//if (PR2005Page.verifyText_ImmunizingAgentList(inputdata)) {
 						test.pass(action + " - selected [" + inputdata + "]");
 					//}else {
@@ -106,5 +110,123 @@ public class PEARPR2005Action extends PEARPRBaseAction{
 		}
 	}
 	
+	public static void ClickNext(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.PR2005Page PR2005Page = (pageObjects.PEAR.PR2005Page) BasePage
+					.getWebPage(pageObjects.PEAR.PR2005Page.PAGE, driver);
+
+			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
+			// TimeUnit.MILLISECONDS);
+		
+			action = "PR2005 [Next Button]";
+			
+			if (PR2005Page.verifyPresent_NextButton(driver, properties) != null) {
+				PR2005Page.click_NextButton(properties);
+				test.pass(action + " - clicked");				
+			}else {
+				test.fail(action + " - missing");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			// driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,
+			// TimeUnit.MILLISECONDS);
+		}
+	}
 	
+	public static void FillAdministeredDateFrom(WebDriver driver, Properties properties, ExtentTest test, String expectedValue) throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.PR2005Page PR2005Page = (pageObjects.PEAR.PR2005Page) BasePage
+					.getWebPage(pageObjects.PEAR.PR2005Page.PAGE, driver);
+
+			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
+			// TimeUnit.MILLISECONDS);
+		
+			action = "PR2005 [AdministeredDateFrom TextBox]";
+			if (PR2005Page.verifyPresent_AdministeredDateFromTextBox(driver, properties) != null) {
+				if(!expectedValue.equalsIgnoreCase("NA")) {
+					PR2005Page.fill_AdministeredDateFromTextBox(expectedValue, properties.waitShort);
+					
+					if(PR2005Page.verifyText_AdministeredDateFromTextBox(expectedValue)) {
+						test.pass(action + " - filled [" + expectedValue + "]");
+					}else {
+						test.fail(action + " - not filled [" + expectedValue + "]");
+					}
+				}
+			}else {
+				test.fail(action + " - missing");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			// driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,
+			// TimeUnit.MILLISECONDS);
+		}
+	}
+	
+	public static void FillAdministeredDateTo(WebDriver driver, Properties properties, ExtentTest test, String expectedValue) throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.PR2005Page PR2005Page = (pageObjects.PEAR.PR2005Page) BasePage
+					.getWebPage(pageObjects.PEAR.PR2005Page.PAGE, driver);
+
+			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
+			// TimeUnit.MILLISECONDS);
+		
+			action = "PR2005 [AdministeredDateTo TextBox]";
+			if (PR2005Page.verifyPresent_AdministeredDateToTextBox(driver, properties) != null) {
+				if(!expectedValue.equalsIgnoreCase("NA")) {
+					PR2005Page.fill_AdministeredDateToTextBox(expectedValue, properties.waitShort);
+					
+					if(PR2005Page.verifyText_AdministeredDateToTextBox(expectedValue)) {
+						test.pass(action + " - filled [" + expectedValue + "]");
+					}else {
+						test.fail(action + " - not filled [" + expectedValue + "]");
+					}
+				}
+			}else {
+				test.fail(action + " - missing");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			// driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,
+			// TimeUnit.MILLISECONDS);
+		}
+	}
+	
+	public static void RunReport(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.PR2005Page PR2005Page = (pageObjects.PEAR.PR2005Page) BasePage
+					.getWebPage(pageObjects.PEAR.PR2005Page.PAGE, driver);
+
+			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
+			// TimeUnit.MILLISECONDS);
+		
+			action = "PR2005 [OK Button]";
+			
+			if (PR2005Page.verifyPresent_OKButton(driver, properties)!= null) {
+				PR2005Page.click_OKButton(properties);
+				test.pass(action + " - clicked");				
+			}else {
+				test.fail(action + " - missing");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			// driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,
+			// TimeUnit.MILLISECONDS);
+		}
+	}
 }

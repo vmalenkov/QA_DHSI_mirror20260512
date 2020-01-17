@@ -48,6 +48,7 @@ public class Reports extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				action = "NavigatePR2005";
 				appModules.PEAR.PEARWelcomePageAction.NavigatePR2005(driver, properties, test);
+				driver.switchTo().frame(0);
 			}
 			
 			if (test.getStatus() == Status.PASS) {
@@ -58,6 +59,26 @@ public class Reports extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				action = "Select ImmunizingAgent";
 				appModules.PEAR.PEARPR2005Action.SelectImmunizingAgent(driver, properties, test, "NA");
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Click Next";
+				appModules.PEAR.PEARPR2005Action.ClickNext(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Fill AdministeredDateFrom";
+				appModules.PEAR.PEARPR2005Action.FillAdministeredDateFrom(driver, properties, test, "Jan 1,2020");
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Fill AdministeredDateTo";
+				appModules.PEAR.PEARPR2005Action.FillAdministeredDateTo(driver, properties, test, "Jan 17,2020");
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Run Report";
+				appModules.PEAR.PEARPR2005Action.RunReport(driver, properties, test);
 			}
 
 			if (test.getStatus() != Status.PASS) {
