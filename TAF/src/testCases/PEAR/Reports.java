@@ -58,7 +58,7 @@ public class Reports extends BaseTestCase {
 			
 			if (test.getStatus() == Status.PASS) {
 				action = "Select ImmunizingAgent";
-				appModules.PEAR.PEARPR2005Action.SelectImmunizingAgent(driver, properties, test, "NA");
+				appModules.PEAR.PEARPR2005Action.SelectImmunizingAgent(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1,1));
 			}
 			
 			if (test.getStatus() == Status.PASS) {
@@ -68,12 +68,12 @@ public class Reports extends BaseTestCase {
 			
 			if (test.getStatus() == Status.PASS) {
 				action = "Fill AdministeredDateFrom";
-				appModules.PEAR.PEARPR2005Action.FillAdministeredDateFrom(driver, properties, test, "2020-01-01");
+				appModules.PEAR.PEARPR2005Action.FillAdministeredDateFrom(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1,2));
 			}
 			
 			if (test.getStatus() == Status.PASS) {
 				action = "Fill AdministeredDateTo";
-				appModules.PEAR.PEARPR2005Action.FillAdministeredDateTo(driver, properties, test, "2020-01-17");
+				appModules.PEAR.PEARPR2005Action.FillAdministeredDateTo(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1,3));
 			}
 			
 			if (test.getStatus() == Status.PASS) {

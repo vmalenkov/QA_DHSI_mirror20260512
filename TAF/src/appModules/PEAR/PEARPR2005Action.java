@@ -78,9 +78,13 @@ public class PEARPR2005Action extends PEARPRBaseAction{
 					//PR2005Page.selectbyind_ImmunizingAgentList(DefaultListElementIndex, properties);
 					selectbyind_List (ImmunizingAgentList,DefaultListElementIndex, properties);
 					test.pass(action + " - selected [" + DefaultListElementIndex + "]");
+				}else if(inputdata.equalsIgnoreCase("!ALL!")) {
+						PEARPR2005Action.SelectAllImmunizingAgents(driver, properties, test);
+						test.pass(action + " - selected [" + inputdata + "]");
+					
 				}else {
 					select_List(ImmunizingAgentList,inputdata, properties);
-					//if (PR2005Page.verifyText_ImmunizingAgentList(inputdata)) {
+					//if (PR2005Page.ve.verifyText_ImmunizingAgentList(inputdata)) {
 						test.pass(action + " - selected [" + inputdata + "]");
 					//}else {
 					//	test.fail(action + " - not selected [" + inputdata + "]");
