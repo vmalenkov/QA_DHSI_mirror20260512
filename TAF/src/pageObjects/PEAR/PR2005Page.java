@@ -34,11 +34,20 @@ private WebElement NextButton;
 @SearchWith (inPage = PR2005Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AdministeredDateFromTextBox")
 private WebElement AdministeredDateFromTextBox;
 
+@SearchWith (inPage = PR2005Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AdministeredDateFromHidenTextBox")
+private WebElement AdministeredDateFromHidenTextBox;
+
 @SearchWith (inPage = PR2005Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AdministeredDateToTextBox")
 private WebElement AdministeredDateToTextBox;
 
+@SearchWith (inPage = PR2005Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AdministeredDateToHidenTextBox")
+private WebElement AdministeredDateToHidenTextBox;
+
 @SearchWith (inPage = PR2005Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OKButton")
 private WebElement OKButton;
+
+@SearchWith (inPage = PR2005Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LegalFooterLabel")
+private WebElement LegalFooterLabel;
 
 public void click_TitleLabel(Properties properties){
 TitleLabel.click();
@@ -396,6 +405,87 @@ AdministeredDateFromTextBox.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void fill_AdministeredDateFromHidenTextBox(String expectedValue, long millis) throws Exception {
+AdministeredDateFromHidenTextBox.clear();
+if(expectedValue.trim().length()>0){
+AdministeredDateFromHidenTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_AdministeredDateFromHidenTextBox(Properties properties){
+AdministeredDateFromHidenTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AdministeredDateFromHidenTextBox(Properties properties){
+AdministeredDateFromHidenTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AdministeredDateFromHidenTextBox(){
+return AdministeredDateFromHidenTextBox.getAttribute("value");
+}
+
+public void assertText_AdministeredDateFromHidenTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, AdministeredDateFromHidenTextBox.getText());
+}
+
+public boolean verifyText_AdministeredDateFromHidenTextBox(String expectedValue){
+if(AdministeredDateFromHidenTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AdministeredDateFromHidenTextBox(String attributeName, String expectedValue){
+if(AdministeredDateFromHidenTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AdministeredDateFromHidenTextBox(WebDriver driver, Properties properties){
+if (getElement_AdministeredDateFromHidenTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(PR2005Page.PAGE, "AdministeredDateFromHidenTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AdministeredDateFromHidenTextBox(driver, properties)==null) return null;
+}
+AdministeredDateFromHidenTextBox.isDisplayed();
+return AdministeredDateFromHidenTextBox;
+}
+
+public WebElement verifyEnabled_AdministeredDateFromHidenTextBox(Properties properties) throws Exception {
+try{
+AdministeredDateFromHidenTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AdministeredDateFromHidenTextBox.isEnabled()) {
+throw new Exception("AdministeredDateFromHidenTextBox is not Enabled");
+}
+return AdministeredDateFromHidenTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AdministeredDateFromHidenTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, PR2005Page.PAGE, "AdministeredDateFromHidenTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AdministeredDateFromHidenTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AdministeredDateFromHidenTextBox).perform();
+AdministeredDateFromHidenTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void fill_AdministeredDateToTextBox(String expectedValue, long millis) throws Exception {
 AdministeredDateToTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -477,6 +567,87 @@ AdministeredDateToTextBox.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void fill_AdministeredDateToHidenTextBox(String expectedValue, long millis) throws Exception {
+AdministeredDateToHidenTextBox.clear();
+if(expectedValue.trim().length()>0){
+AdministeredDateToHidenTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_AdministeredDateToHidenTextBox(Properties properties){
+AdministeredDateToHidenTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AdministeredDateToHidenTextBox(Properties properties){
+AdministeredDateToHidenTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AdministeredDateToHidenTextBox(){
+return AdministeredDateToHidenTextBox.getAttribute("value");
+}
+
+public void assertText_AdministeredDateToHidenTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, AdministeredDateToHidenTextBox.getText());
+}
+
+public boolean verifyText_AdministeredDateToHidenTextBox(String expectedValue){
+if(AdministeredDateToHidenTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AdministeredDateToHidenTextBox(String attributeName, String expectedValue){
+if(AdministeredDateToHidenTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AdministeredDateToHidenTextBox(WebDriver driver, Properties properties){
+if (getElement_AdministeredDateToHidenTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(PR2005Page.PAGE, "AdministeredDateToHidenTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AdministeredDateToHidenTextBox(driver, properties)==null) return null;
+}
+AdministeredDateToHidenTextBox.isDisplayed();
+return AdministeredDateToHidenTextBox;
+}
+
+public WebElement verifyEnabled_AdministeredDateToHidenTextBox(Properties properties) throws Exception {
+try{
+AdministeredDateToHidenTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AdministeredDateToHidenTextBox.isEnabled()) {
+throw new Exception("AdministeredDateToHidenTextBox is not Enabled");
+}
+return AdministeredDateToHidenTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AdministeredDateToHidenTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, PR2005Page.PAGE, "AdministeredDateToHidenTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AdministeredDateToHidenTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AdministeredDateToHidenTextBox).perform();
+AdministeredDateToHidenTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void click_OKButton(Properties properties){
 OKButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -532,6 +703,86 @@ return waitForObject(driver, properties, PR2005Page.PAGE, "OKButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
+}
+
+public void click_LegalFooterLabel(Properties properties){
+LegalFooterLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_LegalFooterLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(LegalFooterLabel).click(LegalFooterLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_LegalFooterLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", LegalFooterLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_LegalFooterLabel(){
+return LegalFooterLabel.getText();
+}
+
+public void assertText_LegalFooterLabel(String expectedValue){
+Assert.assertEquals(expectedValue, LegalFooterLabel.getText());
+}
+
+public boolean verifyText_LegalFooterLabel(String expectedValue){
+if(LegalFooterLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_LegalFooterLabel(String attributeName, String expectedValue){
+if(LegalFooterLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_LegalFooterLabel(WebDriver driver, Properties properties){
+if (getElement_LegalFooterLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(PR2005Page.PAGE, "LegalFooterLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LegalFooterLabel(driver, properties)==null) return null;
+}
+LegalFooterLabel.isDisplayed();
+return LegalFooterLabel;
+}
+
+public WebElement verifyEnabled_LegalFooterLabel(Properties properties) throws Exception {
+try{
+LegalFooterLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!LegalFooterLabel.isEnabled()) {
+throw new Exception("LegalFooterLabel is not Enabled");
+}
+return LegalFooterLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_LegalFooterLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, PR2005Page.PAGE, "LegalFooterLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_LegalFooterLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(LegalFooterLabel).perform();
+LegalFooterLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";

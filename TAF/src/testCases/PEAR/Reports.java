@@ -52,8 +52,8 @@ public class Reports extends BaseTestCase {
 			}
 			
 			if (test.getStatus() == Status.PASS) {
-				action = "Validate PR2005Page";
-				appModules.PEAR.PEARPR2005Action.ValidatePR2005Page(driver, test, properties);
+				action = "Validate PR2005PromptsPage";
+				appModules.PEAR.PEARPR2005Action.ValidatePR2005PromptsPage(driver, test, properties);
 			}
 			
 			if (test.getStatus() == Status.PASS) {
@@ -68,18 +68,24 @@ public class Reports extends BaseTestCase {
 			
 			if (test.getStatus() == Status.PASS) {
 				action = "Fill AdministeredDateFrom";
-				appModules.PEAR.PEARPR2005Action.FillAdministeredDateFrom(driver, properties, test, "Jan 1,2020");
+				appModules.PEAR.PEARPR2005Action.FillAdministeredDateFrom(driver, properties, test, "2020-01-01");
 			}
 			
 			if (test.getStatus() == Status.PASS) {
 				action = "Fill AdministeredDateTo";
-				appModules.PEAR.PEARPR2005Action.FillAdministeredDateTo(driver, properties, test, "Jan 17,2020");
+				appModules.PEAR.PEARPR2005Action.FillAdministeredDateTo(driver, properties, test, "2020-01-17");
 			}
 			
 			if (test.getStatus() == Status.PASS) {
 				action = "Run Report";
 				appModules.PEAR.PEARPR2005Action.RunReport(driver, properties, test);
 			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate PR2005ReportOutputPage";
+				appModules.PEAR.PEARPR2005Action.ValidatePR2005ReportOutputPage(driver, test, properties);
+			}
+			
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";

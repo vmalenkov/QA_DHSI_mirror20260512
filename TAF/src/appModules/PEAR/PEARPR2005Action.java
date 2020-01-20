@@ -17,19 +17,10 @@ import utility.Util;
 public class PEARPR2005Action extends PEARPRBaseAction{	
 	
 	
-	public static void ValidatePR2005Page(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
+	public static void ValidatePR2005PromptsPage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-			
-			//String PageSource = driver.findElement(By.xpath(".//body//./iframe/html")).getAttribute("outerHTML");
-			String PageSource = driver.findElement(By.xpath("html/body")).getAttribute("outerHTML");
-			//System.out.println("PR2005Page PageSource:" + PageSource);
-			try (PrintWriter out = new PrintWriter("PageSource.txt")) {
-			    out.println(PageSource);
-			    //if (true) return;
-			}
-			//test.info("PR2005Page PageSource:" + PageSource);
 			
 			pageObjects.PEAR.PR2005Page PR2005Page = (pageObjects.PEAR.PR2005Page) BasePage
 					.getWebPage(pageObjects.PEAR.PR2005Page.PAGE, driver);
@@ -110,6 +101,33 @@ public class PEARPR2005Action extends PEARPRBaseAction{
 		}
 	}
 	
+	public static void SelectAllImmunizingAgents(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.PR2005Page PR2005Page = (pageObjects.PEAR.PR2005Page) BasePage
+					.getWebPage(pageObjects.PEAR.PR2005Page.PAGE, driver);
+
+			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
+			// TimeUnit.MILLISECONDS);
+		
+			action = "PR2005 [All ImmunizingAgents Link]";
+			
+			if (PR2005Page.verifyPresent_ImmunizingAgentSelectAllLink(driver, properties)!= null) {
+				PR2005Page.click_ImmunizingAgentSelectAllLink(properties);
+				test.pass(action + " - clicked");				
+			}else {
+				test.fail(action + " - missing");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			// driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,
+			// TimeUnit.MILLISECONDS);
+		}
+	}
+	
 	public static void ClickNext(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
@@ -151,7 +169,7 @@ public class PEARPR2005Action extends PEARPRBaseAction{
 				if(!expectedValue.equalsIgnoreCase("NA")) {
 					PR2005Page.fill_AdministeredDateFromTextBox(expectedValue, properties.waitShort);
 					
-					if(PR2005Page.verifyText_AdministeredDateFromTextBox(expectedValue)) {
+					if(PR2005Page.verifyAttribute_AdministeredDateFromHidenTextBox("value", expectedValue)) {
 						test.pass(action + " - filled [" + expectedValue + "]");
 					}else {
 						test.fail(action + " - not filled [" + expectedValue + "]");
@@ -184,7 +202,7 @@ public class PEARPR2005Action extends PEARPRBaseAction{
 				if(!expectedValue.equalsIgnoreCase("NA")) {
 					PR2005Page.fill_AdministeredDateToTextBox(expectedValue, properties.waitShort);
 					
-					if(PR2005Page.verifyText_AdministeredDateToTextBox(expectedValue)) {
+					if(PR2005Page.verifyAttribute_AdministeredDateToHidenTextBox("value", expectedValue)) {
 						test.pass(action + " - filled [" + expectedValue + "]");
 					}else {
 						test.fail(action + " - not filled [" + expectedValue + "]");
@@ -227,6 +245,30 @@ public class PEARPR2005Action extends PEARPRBaseAction{
 		} finally {
 			// driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,
 			// TimeUnit.MILLISECONDS);
+		}
+	}
+	
+	public static void ValidatePR2005ReportOutputPage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
+		String action = "";
+		boolean isPass = true;
+		try {			
+			
+			pageObjects.PEAR.PR2005Page PR2005Page = (pageObjects.PEAR.PR2005Page) BasePage
+					.getWebPage(pageObjects.PEAR.PR2005Page.PAGE, driver);
+
+			action = "PR2005Page [LegalFooter Label]";
+			if (PR2005Page.verifyPresent_LegalFooterLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}			
+
+			if (test.getStatus() != Status.PASS) {
+				BaseAction.takeScreenShot(action, test, driver, reportFolder);
+			}
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
 		}
 	}
 }
