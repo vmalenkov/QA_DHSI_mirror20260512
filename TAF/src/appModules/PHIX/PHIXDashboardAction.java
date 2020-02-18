@@ -61,7 +61,7 @@ public class PHIXDashboardAction extends BaseAction{
 			  String clientRowsXPATH = PHIXDashboardPage.getXPATH(clientGrid) + "/tr";
 
 			  try {
-				  wait.until(ExpectedConditions.numberOfElementsToBe(By.xpath(clientRowsXPATH + "/td/span[contains(text(), '" + Client.ICONReferenceNumber + "')]"),1));
+				  wait.until(ExpectedConditions.numberOfElementsToBe(By.xpath(clientRowsXPATH + "/td/span/span[contains(text(), '" + Client.ICONReferenceNumber + "')]"),1));
 				  test.pass(action + " - filtered");
 				  
 				  List<WebElement> clientRows = driver.findElements(By.xpath(clientRowsXPATH));
