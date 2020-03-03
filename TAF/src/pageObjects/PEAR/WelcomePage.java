@@ -30,20 +30,44 @@ return defaultvalue_TitleLabel;
 @SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HomeButton")
 private WebElement HomeButton;
 
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TeamcontentButton")
-private WebElement TeamcontentButton;
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TeamcontentLink")
+private WebElement TeamcontentLink;
 
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PEARButton")
-private WebElement PEARButton;
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PEARLink")
+private WebElement PEARLink;
 
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "IMMUNIZATIONButton")
-private WebElement IMMUNIZATIONButton;
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "IMMUNIZATIONLink")
+private WebElement IMMUNIZATIONLink;
 
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "StandardReportsIMMButton")
-private WebElement StandardReportsIMMButton;
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "StandardReportsIMMLink")
+private WebElement StandardReportsIMMLink;
 
-@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PR2005Button")
-private WebElement PR2005Button;
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PR2005Link")
+private WebElement PR2005Link;
+
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PR2001Link")
+private WebElement PR2001Link;
+
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PR2014Link")
+private WebElement PR2014Link;
+
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PR2011Link")
+private WebElement PR2011Link;
+
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "StandardReportsIMMLabel")
+private WebElement StandardReportsIMMLabel;
+
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "IMMUNIZATIONLabel")
+private WebElement IMMUNIZATIONLabel;
+
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PEARLabel")
+private WebElement PEARLabel;
+
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PreviousLink")
+private WebElement PreviousLink;
+
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TeamcontentSubMenuLink")
+private WebElement TeamcontentSubMenuLink;
 
 public void click_TitleLabel(Properties properties){
 TitleLabel.click();
@@ -182,289 +206,1044 @@ return null;
 }
 }
 
-public void click_TeamcontentButton(Properties properties){
-TeamcontentButton.click();
+public void click_TeamcontentLink(Properties properties){
+TeamcontentLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_TeamcontentButton_Actions(WebDriver driver, Properties properties){
+public void click_TeamcontentLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(TeamcontentButton).click(TeamcontentButton).perform();
+builder.moveToElement(TeamcontentLink).click(TeamcontentLink).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_TeamcontentButton_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_TeamcontentLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", TeamcontentButton);
+executor.executeScript("arguments[0].click();window.focus();", TeamcontentLink);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_TeamcontentButton(String attributeName, String expectedValue){
-if(TeamcontentButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public String getText_TeamcontentLink(){
+return TeamcontentLink.getText();
+}
+
+public void assertText_TeamcontentLink(String expectedValue){
+Assert.assertEquals(expectedValue, TeamcontentLink.getText());
+}
+
+public boolean verifyText_TeamcontentLink(String expectedValue){
+if(TeamcontentLink.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_TeamcontentButton(WebDriver driver, Properties properties){
-if (getElement_TeamcontentButton(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "TeamcontentButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_TeamcontentButton(driver, properties)==null) return null;
-}
-TeamcontentButton.isDisplayed();
-return TeamcontentButton;
-}
-
-public WebElement verifyEnabled_TeamcontentButton(Properties properties) throws Exception {
-try{
-TeamcontentButton.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!TeamcontentButton.isEnabled()) {
-throw new Exception("TeamcontentButton is not Enabled");
-}
-return TeamcontentButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_TeamcontentButton(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "TeamcontentButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void click_PEARButton(Properties properties){
-PEARButton.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_PEARButton_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(PEARButton).click(PEARButton).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_PEARButton_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", PEARButton);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public boolean verifyAttribute_PEARButton(String attributeName, String expectedValue){
-if(PEARButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_TeamcontentLink(String attributeName, String expectedValue){
+if(TeamcontentLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_PEARButton(WebDriver driver, Properties properties){
-if (getElement_PEARButton(driver, properties) == null) {
+public WebElement verifyPresent_TeamcontentLink(WebDriver driver, Properties properties){
+if (getElement_TeamcontentLink(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "PEARButton");
+ObjectRepository.updateRepository(WelcomePage.PAGE, "TeamcontentLink");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_PEARButton(driver, properties)==null) return null;
+if (getElement_TeamcontentLink(driver, properties)==null) return null;
 }
-PEARButton.isDisplayed();
-return PEARButton;
+TeamcontentLink.isDisplayed();
+return TeamcontentLink;
 }
 
-public WebElement verifyEnabled_PEARButton(Properties properties) throws Exception {
+public WebElement verifyEnabled_TeamcontentLink(Properties properties) throws Exception {
 try{
-PEARButton.isDisplayed();
+TeamcontentLink.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!PEARButton.isEnabled()) {
-throw new Exception("PEARButton is not Enabled");
+if(!TeamcontentLink.isEnabled()) {
+throw new Exception("TeamcontentLink is not Enabled");
 }
-return PEARButton;
+return TeamcontentLink;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_PEARButton(WebDriver driver, Properties properties){
+public WebElement getElement_TeamcontentLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "PEARButton");
+return waitForObject(driver, properties, WelcomePage.PAGE, "TeamcontentLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_IMMUNIZATIONButton(Properties properties){
-IMMUNIZATIONButton.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_IMMUNIZATIONButton_Actions(WebDriver driver, Properties properties){
+public void hoverover_TeamcontentLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(IMMUNIZATIONButton).click(IMMUNIZATIONButton).perform();
+builder.moveToElement(TeamcontentLink).perform();
+TeamcontentLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_IMMUNIZATIONButton_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_PEARLink(Properties properties){
+PEARLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PEARLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PEARLink).click(PEARLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PEARLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", IMMUNIZATIONButton);
+executor.executeScript("arguments[0].click();window.focus();", PEARLink);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_IMMUNIZATIONButton(String attributeName, String expectedValue){
-if(IMMUNIZATIONButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public String getText_PEARLink(){
+return PEARLink.getText();
+}
+
+public void assertText_PEARLink(String expectedValue){
+Assert.assertEquals(expectedValue, PEARLink.getText());
+}
+
+public boolean verifyText_PEARLink(String expectedValue){
+if(PEARLink.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_IMMUNIZATIONButton(WebDriver driver, Properties properties){
-if (getElement_IMMUNIZATIONButton(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "IMMUNIZATIONButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_IMMUNIZATIONButton(driver, properties)==null) return null;
-}
-IMMUNIZATIONButton.isDisplayed();
-return IMMUNIZATIONButton;
-}
-
-public WebElement verifyEnabled_IMMUNIZATIONButton(Properties properties) throws Exception {
-try{
-IMMUNIZATIONButton.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!IMMUNIZATIONButton.isEnabled()) {
-throw new Exception("IMMUNIZATIONButton is not Enabled");
-}
-return IMMUNIZATIONButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_IMMUNIZATIONButton(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "IMMUNIZATIONButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void click_StandardReportsIMMButton(Properties properties){
-StandardReportsIMMButton.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_StandardReportsIMMButton_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(StandardReportsIMMButton).click(StandardReportsIMMButton).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_StandardReportsIMMButton_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", StandardReportsIMMButton);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public boolean verifyAttribute_StandardReportsIMMButton(String attributeName, String expectedValue){
-if(StandardReportsIMMButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_PEARLink(String attributeName, String expectedValue){
+if(PEARLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_StandardReportsIMMButton(WebDriver driver, Properties properties){
-if (getElement_StandardReportsIMMButton(driver, properties) == null) {
+public WebElement verifyPresent_PEARLink(WebDriver driver, Properties properties){
+if (getElement_PEARLink(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "StandardReportsIMMButton");
+ObjectRepository.updateRepository(WelcomePage.PAGE, "PEARLink");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_StandardReportsIMMButton(driver, properties)==null) return null;
+if (getElement_PEARLink(driver, properties)==null) return null;
 }
-StandardReportsIMMButton.isDisplayed();
-return StandardReportsIMMButton;
+PEARLink.isDisplayed();
+return PEARLink;
 }
 
-public WebElement verifyEnabled_StandardReportsIMMButton(Properties properties) throws Exception {
+public WebElement verifyEnabled_PEARLink(Properties properties) throws Exception {
 try{
-StandardReportsIMMButton.isDisplayed();
+PEARLink.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!StandardReportsIMMButton.isEnabled()) {
-throw new Exception("StandardReportsIMMButton is not Enabled");
+if(!PEARLink.isEnabled()) {
+throw new Exception("PEARLink is not Enabled");
 }
-return StandardReportsIMMButton;
+return PEARLink;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_StandardReportsIMMButton(WebDriver driver, Properties properties){
+public WebElement getElement_PEARLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "StandardReportsIMMButton");
+return waitForObject(driver, properties, WelcomePage.PAGE, "PEARLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void click_PR2005Button(Properties properties){
-PR2005Button.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_PR2005Button_Actions(WebDriver driver, Properties properties){
+public void hoverover_PEARLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(PR2005Button).click(PR2005Button).perform();
+builder.moveToElement(PEARLink).perform();
+PEARLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PR2005Button_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_IMMUNIZATIONLink(Properties properties){
+IMMUNIZATIONLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_IMMUNIZATIONLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(IMMUNIZATIONLink).click(IMMUNIZATIONLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_IMMUNIZATIONLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", PR2005Button);
+executor.executeScript("arguments[0].click();window.focus();", IMMUNIZATIONLink);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_PR2005Button(String attributeName, String expectedValue){
-if(PR2005Button.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public String getText_IMMUNIZATIONLink(){
+return IMMUNIZATIONLink.getText();
+}
+
+public void assertText_IMMUNIZATIONLink(String expectedValue){
+Assert.assertEquals(expectedValue, IMMUNIZATIONLink.getText());
+}
+
+public boolean verifyText_IMMUNIZATIONLink(String expectedValue){
+if(IMMUNIZATIONLink.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_PR2005Button(WebDriver driver, Properties properties){
-if (getElement_PR2005Button(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(WelcomePage.PAGE, "PR2005Button");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_PR2005Button(driver, properties)==null) return null;
+public boolean verifyAttribute_IMMUNIZATIONLink(String attributeName, String expectedValue){
+if(IMMUNIZATIONLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
 }
-PR2005Button.isDisplayed();
-return PR2005Button;
 }
 
-public WebElement verifyEnabled_PR2005Button(Properties properties) throws Exception {
-try{
-PR2005Button.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!PR2005Button.isEnabled()) {
-throw new Exception("PR2005Button is not Enabled");
+public WebElement verifyPresent_IMMUNIZATIONLink(WebDriver driver, Properties properties){
+if (getElement_IMMUNIZATIONLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "IMMUNIZATIONLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_IMMUNIZATIONLink(driver, properties)==null) return null;
 }
-return PR2005Button;
+IMMUNIZATIONLink.isDisplayed();
+return IMMUNIZATIONLink;
+}
+
+public WebElement verifyEnabled_IMMUNIZATIONLink(Properties properties) throws Exception {
+try{
+IMMUNIZATIONLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!IMMUNIZATIONLink.isEnabled()) {
+throw new Exception("IMMUNIZATIONLink is not Enabled");
+}
+return IMMUNIZATIONLink;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_PR2005Button(WebDriver driver, Properties properties){
+public WebElement getElement_IMMUNIZATIONLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, WelcomePage.PAGE, "PR2005Button");
+return waitForObject(driver, properties, WelcomePage.PAGE, "IMMUNIZATIONLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
+}
+
+public void hoverover_IMMUNIZATIONLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(IMMUNIZATIONLink).perform();
+IMMUNIZATIONLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_StandardReportsIMMLink(Properties properties){
+StandardReportsIMMLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_StandardReportsIMMLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(StandardReportsIMMLink).click(StandardReportsIMMLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_StandardReportsIMMLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", StandardReportsIMMLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_StandardReportsIMMLink(){
+return StandardReportsIMMLink.getText();
+}
+
+public void assertText_StandardReportsIMMLink(String expectedValue){
+Assert.assertEquals(expectedValue, StandardReportsIMMLink.getText());
+}
+
+public boolean verifyText_StandardReportsIMMLink(String expectedValue){
+if(StandardReportsIMMLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_StandardReportsIMMLink(String attributeName, String expectedValue){
+if(StandardReportsIMMLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_StandardReportsIMMLink(WebDriver driver, Properties properties){
+if (getElement_StandardReportsIMMLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "StandardReportsIMMLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_StandardReportsIMMLink(driver, properties)==null) return null;
+}
+StandardReportsIMMLink.isDisplayed();
+return StandardReportsIMMLink;
+}
+
+public WebElement verifyEnabled_StandardReportsIMMLink(Properties properties) throws Exception {
+try{
+StandardReportsIMMLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!StandardReportsIMMLink.isEnabled()) {
+throw new Exception("StandardReportsIMMLink is not Enabled");
+}
+return StandardReportsIMMLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_StandardReportsIMMLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "StandardReportsIMMLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_StandardReportsIMMLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(StandardReportsIMMLink).perform();
+StandardReportsIMMLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PR2005Link(Properties properties){
+PR2005Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PR2005Link_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PR2005Link).click(PR2005Link).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PR2005Link_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", PR2005Link);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PR2005Link(){
+return PR2005Link.getText();
+}
+
+public void assertText_PR2005Link(String expectedValue){
+Assert.assertEquals(expectedValue, PR2005Link.getText());
+}
+
+public boolean verifyText_PR2005Link(String expectedValue){
+if(PR2005Link.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PR2005Link(String attributeName, String expectedValue){
+if(PR2005Link.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PR2005Link(WebDriver driver, Properties properties){
+if (getElement_PR2005Link(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "PR2005Link");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PR2005Link(driver, properties)==null) return null;
+}
+PR2005Link.isDisplayed();
+return PR2005Link;
+}
+
+public WebElement verifyEnabled_PR2005Link(Properties properties) throws Exception {
+try{
+PR2005Link.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PR2005Link.isEnabled()) {
+throw new Exception("PR2005Link is not Enabled");
+}
+return PR2005Link;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PR2005Link(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "PR2005Link");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PR2005Link(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PR2005Link).perform();
+PR2005Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PR2001Link(Properties properties){
+PR2001Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PR2001Link_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PR2001Link).click(PR2001Link).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PR2001Link_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", PR2001Link);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PR2001Link(){
+return PR2001Link.getText();
+}
+
+public void assertText_PR2001Link(String expectedValue){
+Assert.assertEquals(expectedValue, PR2001Link.getText());
+}
+
+public boolean verifyText_PR2001Link(String expectedValue){
+if(PR2001Link.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PR2001Link(String attributeName, String expectedValue){
+if(PR2001Link.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PR2001Link(WebDriver driver, Properties properties){
+if (getElement_PR2001Link(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "PR2001Link");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PR2001Link(driver, properties)==null) return null;
+}
+PR2001Link.isDisplayed();
+return PR2001Link;
+}
+
+public WebElement verifyEnabled_PR2001Link(Properties properties) throws Exception {
+try{
+PR2001Link.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PR2001Link.isEnabled()) {
+throw new Exception("PR2001Link is not Enabled");
+}
+return PR2001Link;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PR2001Link(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "PR2001Link");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PR2001Link(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PR2001Link).perform();
+PR2001Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PR2014Link(Properties properties){
+PR2014Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PR2014Link_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PR2014Link).click(PR2014Link).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PR2014Link_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", PR2014Link);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PR2014Link(){
+return PR2014Link.getText();
+}
+
+public void assertText_PR2014Link(String expectedValue){
+Assert.assertEquals(expectedValue, PR2014Link.getText());
+}
+
+public boolean verifyText_PR2014Link(String expectedValue){
+if(PR2014Link.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PR2014Link(String attributeName, String expectedValue){
+if(PR2014Link.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PR2014Link(WebDriver driver, Properties properties){
+if (getElement_PR2014Link(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "PR2014Link");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PR2014Link(driver, properties)==null) return null;
+}
+PR2014Link.isDisplayed();
+return PR2014Link;
+}
+
+public WebElement verifyEnabled_PR2014Link(Properties properties) throws Exception {
+try{
+PR2014Link.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PR2014Link.isEnabled()) {
+throw new Exception("PR2014Link is not Enabled");
+}
+return PR2014Link;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PR2014Link(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "PR2014Link");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PR2014Link(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PR2014Link).perform();
+PR2014Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PR2011Link(Properties properties){
+PR2011Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PR2011Link_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PR2011Link).click(PR2011Link).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PR2011Link_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", PR2011Link);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PR2011Link(){
+return PR2011Link.getText();
+}
+
+public void assertText_PR2011Link(String expectedValue){
+Assert.assertEquals(expectedValue, PR2011Link.getText());
+}
+
+public boolean verifyText_PR2011Link(String expectedValue){
+if(PR2011Link.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PR2011Link(String attributeName, String expectedValue){
+if(PR2011Link.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PR2011Link(WebDriver driver, Properties properties){
+if (getElement_PR2011Link(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "PR2011Link");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PR2011Link(driver, properties)==null) return null;
+}
+PR2011Link.isDisplayed();
+return PR2011Link;
+}
+
+public WebElement verifyEnabled_PR2011Link(Properties properties) throws Exception {
+try{
+PR2011Link.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PR2011Link.isEnabled()) {
+throw new Exception("PR2011Link is not Enabled");
+}
+return PR2011Link;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PR2011Link(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "PR2011Link");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PR2011Link(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PR2011Link).perform();
+PR2011Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_StandardReportsIMMLabel(Properties properties){
+StandardReportsIMMLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_StandardReportsIMMLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(StandardReportsIMMLabel).click(StandardReportsIMMLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_StandardReportsIMMLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", StandardReportsIMMLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_StandardReportsIMMLabel(){
+return StandardReportsIMMLabel.getText();
+}
+
+public void assertText_StandardReportsIMMLabel(String expectedValue){
+Assert.assertEquals(expectedValue, StandardReportsIMMLabel.getText());
+}
+
+public boolean verifyText_StandardReportsIMMLabel(String expectedValue){
+if(StandardReportsIMMLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_StandardReportsIMMLabel(String attributeName, String expectedValue){
+if(StandardReportsIMMLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_StandardReportsIMMLabel(WebDriver driver, Properties properties){
+if (getElement_StandardReportsIMMLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "StandardReportsIMMLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_StandardReportsIMMLabel(driver, properties)==null) return null;
+}
+StandardReportsIMMLabel.isDisplayed();
+return StandardReportsIMMLabel;
+}
+
+public WebElement verifyEnabled_StandardReportsIMMLabel(Properties properties) throws Exception {
+try{
+StandardReportsIMMLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!StandardReportsIMMLabel.isEnabled()) {
+throw new Exception("StandardReportsIMMLabel is not Enabled");
+}
+return StandardReportsIMMLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_StandardReportsIMMLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "StandardReportsIMMLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_StandardReportsIMMLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(StandardReportsIMMLabel).perform();
+StandardReportsIMMLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_IMMUNIZATIONLabel(Properties properties){
+IMMUNIZATIONLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_IMMUNIZATIONLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(IMMUNIZATIONLabel).click(IMMUNIZATIONLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_IMMUNIZATIONLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", IMMUNIZATIONLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_IMMUNIZATIONLabel(){
+return IMMUNIZATIONLabel.getText();
+}
+
+public void assertText_IMMUNIZATIONLabel(String expectedValue){
+Assert.assertEquals(expectedValue, IMMUNIZATIONLabel.getText());
+}
+
+public boolean verifyText_IMMUNIZATIONLabel(String expectedValue){
+if(IMMUNIZATIONLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_IMMUNIZATIONLabel(String attributeName, String expectedValue){
+if(IMMUNIZATIONLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_IMMUNIZATIONLabel(WebDriver driver, Properties properties){
+if (getElement_IMMUNIZATIONLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "IMMUNIZATIONLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_IMMUNIZATIONLabel(driver, properties)==null) return null;
+}
+IMMUNIZATIONLabel.isDisplayed();
+return IMMUNIZATIONLabel;
+}
+
+public WebElement verifyEnabled_IMMUNIZATIONLabel(Properties properties) throws Exception {
+try{
+IMMUNIZATIONLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!IMMUNIZATIONLabel.isEnabled()) {
+throw new Exception("IMMUNIZATIONLabel is not Enabled");
+}
+return IMMUNIZATIONLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_IMMUNIZATIONLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "IMMUNIZATIONLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_IMMUNIZATIONLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(IMMUNIZATIONLabel).perform();
+IMMUNIZATIONLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PEARLabel(Properties properties){
+PEARLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PEARLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PEARLabel).click(PEARLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PEARLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", PEARLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PEARLabel(){
+return PEARLabel.getText();
+}
+
+public void assertText_PEARLabel(String expectedValue){
+Assert.assertEquals(expectedValue, PEARLabel.getText());
+}
+
+public boolean verifyText_PEARLabel(String expectedValue){
+if(PEARLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PEARLabel(String attributeName, String expectedValue){
+if(PEARLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PEARLabel(WebDriver driver, Properties properties){
+if (getElement_PEARLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "PEARLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PEARLabel(driver, properties)==null) return null;
+}
+PEARLabel.isDisplayed();
+return PEARLabel;
+}
+
+public WebElement verifyEnabled_PEARLabel(Properties properties) throws Exception {
+try{
+PEARLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PEARLabel.isEnabled()) {
+throw new Exception("PEARLabel is not Enabled");
+}
+return PEARLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PEARLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "PEARLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PEARLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PEARLabel).perform();
+PEARLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PreviousLink(Properties properties){
+PreviousLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PreviousLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PreviousLink).click(PreviousLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PreviousLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", PreviousLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PreviousLink(){
+return PreviousLink.getText();
+}
+
+public void assertText_PreviousLink(String expectedValue){
+Assert.assertEquals(expectedValue, PreviousLink.getText());
+}
+
+public boolean verifyText_PreviousLink(String expectedValue){
+if(PreviousLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PreviousLink(String attributeName, String expectedValue){
+if(PreviousLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PreviousLink(WebDriver driver, Properties properties){
+if (getElement_PreviousLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "PreviousLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PreviousLink(driver, properties)==null) return null;
+}
+PreviousLink.isDisplayed();
+return PreviousLink;
+}
+
+public WebElement verifyEnabled_PreviousLink(Properties properties) throws Exception {
+try{
+PreviousLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PreviousLink.isEnabled()) {
+throw new Exception("PreviousLink is not Enabled");
+}
+return PreviousLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PreviousLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "PreviousLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PreviousLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PreviousLink).perform();
+PreviousLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_TeamcontentSubMenuLink(Properties properties){
+TeamcontentSubMenuLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_TeamcontentSubMenuLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(TeamcontentSubMenuLink).click(TeamcontentSubMenuLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_TeamcontentSubMenuLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", TeamcontentSubMenuLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_TeamcontentSubMenuLink(){
+return TeamcontentSubMenuLink.getText();
+}
+
+public void assertText_TeamcontentSubMenuLink(String expectedValue){
+Assert.assertEquals(expectedValue, TeamcontentSubMenuLink.getText());
+}
+
+public boolean verifyText_TeamcontentSubMenuLink(String expectedValue){
+if(TeamcontentSubMenuLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_TeamcontentSubMenuLink(String attributeName, String expectedValue){
+if(TeamcontentSubMenuLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_TeamcontentSubMenuLink(WebDriver driver, Properties properties){
+if (getElement_TeamcontentSubMenuLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "TeamcontentSubMenuLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_TeamcontentSubMenuLink(driver, properties)==null) return null;
+}
+TeamcontentSubMenuLink.isDisplayed();
+return TeamcontentSubMenuLink;
+}
+
+public WebElement verifyEnabled_TeamcontentSubMenuLink(Properties properties) throws Exception {
+try{
+TeamcontentSubMenuLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!TeamcontentSubMenuLink.isEnabled()) {
+throw new Exception("TeamcontentSubMenuLink is not Enabled");
+}
+return TeamcontentSubMenuLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_TeamcontentSubMenuLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "TeamcontentSubMenuLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_TeamcontentSubMenuLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(TeamcontentSubMenuLink).perform();
+TeamcontentSubMenuLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";

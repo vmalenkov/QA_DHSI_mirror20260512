@@ -46,8 +46,11 @@ private WebElement AdministeredDateToHidenTextBox;
 @SearchWith (inPage = PR2005Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OKButton")
 private WebElement OKButton;
 
-@SearchWith (inPage = PR2005Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LegalFooterLabel")
-private WebElement LegalFooterLabel;
+@SearchWith (inPage = PR2005Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "Report_LegalFooterLabel")
+private WebElement Report_LegalFooterLabel;
+
+@SearchWith (inPage = PR2005Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "Report_PR2006Link")
+private WebElement Report_PR2006Link;
 
 public void click_TitleLabel(Properties properties){
 TitleLabel.click();
@@ -705,83 +708,163 @@ return null;
 }
 }
 
-public void click_LegalFooterLabel(Properties properties){
-LegalFooterLabel.click();
+public void click_Report_LegalFooterLabel(Properties properties){
+Report_LegalFooterLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LegalFooterLabel_Actions(WebDriver driver, Properties properties){
+public void click_Report_LegalFooterLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(LegalFooterLabel).click(LegalFooterLabel).perform();
+builder.moveToElement(Report_LegalFooterLabel).click(Report_LegalFooterLabel).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LegalFooterLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_Report_LegalFooterLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", LegalFooterLabel);
+executor.executeScript("arguments[0].click();window.focus();", Report_LegalFooterLabel);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_LegalFooterLabel(){
-return LegalFooterLabel.getText();
+public String getText_Report_LegalFooterLabel(){
+return Report_LegalFooterLabel.getText();
 }
 
-public void assertText_LegalFooterLabel(String expectedValue){
-Assert.assertEquals(expectedValue, LegalFooterLabel.getText());
+public void assertText_Report_LegalFooterLabel(String expectedValue){
+Assert.assertEquals(expectedValue, Report_LegalFooterLabel.getText());
 }
 
-public boolean verifyText_LegalFooterLabel(String expectedValue){
-if(LegalFooterLabel.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyText_Report_LegalFooterLabel(String expectedValue){
+if(Report_LegalFooterLabel.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_LegalFooterLabel(String attributeName, String expectedValue){
-if(LegalFooterLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_Report_LegalFooterLabel(String attributeName, String expectedValue){
+if(Report_LegalFooterLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_LegalFooterLabel(WebDriver driver, Properties properties){
-if (getElement_LegalFooterLabel(driver, properties) == null) {
+public WebElement verifyPresent_Report_LegalFooterLabel(WebDriver driver, Properties properties){
+if (getElement_Report_LegalFooterLabel(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(PR2005Page.PAGE, "LegalFooterLabel");
+ObjectRepository.updateRepository(PR2005Page.PAGE, "Report_LegalFooterLabel");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_LegalFooterLabel(driver, properties)==null) return null;
+if (getElement_Report_LegalFooterLabel(driver, properties)==null) return null;
 }
-LegalFooterLabel.isDisplayed();
-return LegalFooterLabel;
+Report_LegalFooterLabel.isDisplayed();
+return Report_LegalFooterLabel;
 }
 
-public WebElement verifyEnabled_LegalFooterLabel(Properties properties) throws Exception {
+public WebElement verifyEnabled_Report_LegalFooterLabel(Properties properties) throws Exception {
 try{
-LegalFooterLabel.isDisplayed();
+Report_LegalFooterLabel.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!LegalFooterLabel.isEnabled()) {
-throw new Exception("LegalFooterLabel is not Enabled");
+if(!Report_LegalFooterLabel.isEnabled()) {
+throw new Exception("Report_LegalFooterLabel is not Enabled");
 }
-return LegalFooterLabel;
+return Report_LegalFooterLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_LegalFooterLabel(WebDriver driver, Properties properties){
+public WebElement getElement_Report_LegalFooterLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, PR2005Page.PAGE, "LegalFooterLabel");
+return waitForObject(driver, properties, PR2005Page.PAGE, "Report_LegalFooterLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_LegalFooterLabel(WebDriver driver, Properties properties){
+public void hoverover_Report_LegalFooterLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(LegalFooterLabel).perform();
-LegalFooterLabel.click();
+builder.moveToElement(Report_LegalFooterLabel).perform();
+Report_LegalFooterLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_Report_PR2006Link(Properties properties){
+Report_PR2006Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_Report_PR2006Link_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(Report_PR2006Link).click(Report_PR2006Link).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_Report_PR2006Link_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", Report_PR2006Link);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_Report_PR2006Link(){
+return Report_PR2006Link.getText();
+}
+
+public void assertText_Report_PR2006Link(String expectedValue){
+Assert.assertEquals(expectedValue, Report_PR2006Link.getText());
+}
+
+public boolean verifyText_Report_PR2006Link(String expectedValue){
+if(Report_PR2006Link.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_Report_PR2006Link(String attributeName, String expectedValue){
+if(Report_PR2006Link.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_Report_PR2006Link(WebDriver driver, Properties properties){
+if (getElement_Report_PR2006Link(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(PR2005Page.PAGE, "Report_PR2006Link");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_Report_PR2006Link(driver, properties)==null) return null;
+}
+Report_PR2006Link.isDisplayed();
+return Report_PR2006Link;
+}
+
+public WebElement verifyEnabled_Report_PR2006Link(Properties properties) throws Exception {
+try{
+Report_PR2006Link.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!Report_PR2006Link.isEnabled()) {
+throw new Exception("Report_PR2006Link is not Enabled");
+}
+return Report_PR2006Link;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_Report_PR2006Link(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, PR2005Page.PAGE, "Report_PR2006Link");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_Report_PR2006Link(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(Report_PR2006Link).perform();
+Report_PR2006Link.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {

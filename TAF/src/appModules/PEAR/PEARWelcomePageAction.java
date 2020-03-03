@@ -77,8 +77,8 @@ public class PEARWelcomePageAction extends BaseAction{
 			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
 			// TimeUnit.MILLISECONDS);
 			action = "PEAR Welcome Page [Teamcontent Button]";
-			if (WelcomePage.verifyPresent_TeamcontentButton(driver, properties) != null) {
-				WelcomePage.click_TeamcontentButton(properties);
+			if (WelcomePage.verifyPresent_TeamcontentLink(driver, properties) != null) {
+				WelcomePage.click_TeamcontentLink(properties);
 				test.pass(action + " - clicked");
 			}else {
 				test.fail(action + " - missing");
@@ -102,8 +102,8 @@ public class PEARWelcomePageAction extends BaseAction{
 			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
 			// TimeUnit.MILLISECONDS);
 			action = "PEAR Welcome Page [PEAR Button]";
-			if (WelcomePage.verifyPresent_PEARButton(driver, properties) != null) {
-				WelcomePage.click_PEARButton(properties);
+			if (WelcomePage.verifyPresent_PEARLink(driver, properties) != null) {
+				WelcomePage.click_PEARLink(properties);
 				test.pass(action + " - clicked");
 			}else {
 				test.fail(action + " - missing");
@@ -127,8 +127,8 @@ public class PEARWelcomePageAction extends BaseAction{
 			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
 			// TimeUnit.MILLISECONDS);
 			action = "PEAR Welcome Page [IMMUNIZATION Button]";
-			if (WelcomePage.verifyPresent_IMMUNIZATIONButton(driver, properties) != null) {
-				WelcomePage.click_IMMUNIZATIONButton(properties);
+			if (WelcomePage.verifyPresent_IMMUNIZATIONLink(driver, properties) != null) {
+				WelcomePage.click_IMMUNIZATIONLink(properties);
 				test.pass(action + " - clicked");
 			}else {
 				test.fail(action + " - missing");
@@ -152,8 +152,8 @@ public class PEARWelcomePageAction extends BaseAction{
 			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
 			// TimeUnit.MILLISECONDS);
 			action = "PEAR Welcome Page [StandardReportsIMM Button]";
-			if (WelcomePage.verifyPresent_StandardReportsIMMButton(driver, properties) != null) {
-				WelcomePage.click_StandardReportsIMMButton(properties);
+			if (WelcomePage.verifyPresent_StandardReportsIMMLink(driver, properties) != null) {
+				WelcomePage.click_StandardReportsIMMLink(properties);
 				test.pass(action + " - clicked");
 			}else {
 				test.fail(action + " - missing");
@@ -171,26 +171,71 @@ public class PEARWelcomePageAction extends BaseAction{
 	public static void NavigateTeamContentToStandardReportsIMM(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
+			pageObjects.PEAR.WelcomePage WelcomePage = (pageObjects.PEAR.WelcomePage) BasePage
+					.getWebPage(pageObjects.PEAR.WelcomePage.PAGE, driver);
 			
 			// TimeUnit.MILLISECONDS);
 			action = "NavigateTeamContent";
 			PEARWelcomePageAction.NavigateTeamContent(driver, properties, test);
-			
+							
 			if (test.getStatus() == Status.PASS) {
 				action = "NavigatePEAR";
 				PEARWelcomePageAction.NavigatePEAR(driver, properties, test);				
 			}	
-
+			Thread.sleep(properties.waitShort);	
 			if (test.getStatus() == Status.PASS) {
 				action = "NavigateIMMUNIZATION";
 				PEARWelcomePageAction.NavigateIMMUNIZATION(driver, properties, test);		
 			}	
-			
+			Thread.sleep(properties.waitShort);	
 			if (test.getStatus() == Status.PASS) {
 				action = "NavigateStandardReportsIMM";
 				PEARWelcomePageAction.NavigateStandardReportsIMM(driver, properties, test);				
 			}
 
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			// driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,
+			// TimeUnit.MILLISECONDS);
+		}
+	}
+	
+	public static void NavigateStandardReportsIMMToTeamContent(WebDriver driver, Properties properties, ExtentTest test)
+			throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.WelcomePage WelcomePage = (pageObjects.PEAR.WelcomePage) BasePage
+					.getWebPage(pageObjects.PEAR.WelcomePage.PAGE, driver);
+
+			// TimeUnit.MILLISECONDS);
+			action = "NavigateTeamContent";
+			PEARWelcomePageAction.NavigateTeamContent(driver, properties, test);
+
+			if (test.getStatus() == Status.PASS) {
+				if (WelcomePage.verifyPresent_StandardReportsIMMLabel(driver, properties) != null) {
+					action = "Previous Button";
+					WelcomePage.click_PreviousLink(properties);
+					test.pass(action + " - clicked");
+				}
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				if (WelcomePage.verifyPresent_IMMUNIZATIONLabel(driver, properties) != null) {
+					action = "Previous Button";
+					WelcomePage.click_PreviousLink(properties);
+					test.pass(action + " - clicked");
+				}
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				if (WelcomePage.verifyPresent_PEARLabel(driver, properties) != null) {
+					action = "Teamcontent SubMenu Link";
+					WelcomePage.click_TeamcontentSubMenuLink(properties);
+					test.pass(action + " - clicked");
+				}
+			}
 		} catch (Exception e) {
 			test.fail(action + " - failed");
 			throw e;
@@ -208,9 +253,9 @@ public class PEARWelcomePageAction extends BaseAction{
 
 			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
 			// TimeUnit.MILLISECONDS);
-			action = "PEAR Welcome Page [PR2005 Button]";
-			if (WelcomePage.verifyPresent_PR2005Button(driver, properties) != null) {
-				WelcomePage.click_PR2005Button(properties);
+			action = "PEAR Welcome Page [PR2005 Link]";
+			if (WelcomePage.verifyPresent_PR2005Link(driver, properties) != null) {
+				WelcomePage.click_PR2005Link(properties);
 				test.pass(action + " - clicked");
 			}else {
 				test.fail(action + " - missing");
@@ -222,6 +267,33 @@ public class PEARWelcomePageAction extends BaseAction{
 		} finally {
 			// driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,
 			// TimeUnit.MILLISECONDS);
+		}
+	}	
+	
+	public static void NavigatePR2001(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.WelcomePage WelcomePage = (pageObjects.PEAR.WelcomePage) BasePage
+					.getWebPage(pageObjects.PEAR.WelcomePage.PAGE, driver);
+
+			// driver.manage().timeouts().implicitlyWait(properties.waitImplicit.waitShort, TimeUnit.MILLISECONDS);
+			action = "PEAR Welcome Page [PR2001 Link]";
+			int retry = 0;
+			while (WelcomePage.verifyPresent_PR2001Link(driver, properties) == null || ++retry <= properties.numberOfRetries) {
+				Thread.sleep(properties.waitLong);
+			}
+			if (WelcomePage.verifyPresent_PR2001Link(driver, properties) != null) {
+				WelcomePage.click_PR2001Link(properties);
+				test.pass(action + " - clicked");
+			}else {
+				test.fail(action + " - missing");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			 //driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,	 TimeUnit.MILLISECONDS);
 		}
 	}	
 
