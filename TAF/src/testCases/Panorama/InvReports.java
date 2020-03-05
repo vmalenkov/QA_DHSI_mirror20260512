@@ -538,11 +538,11 @@ public class InvReports extends BaseTestCase {
 				//action = "RO0120 [Select All Catalogue Category]";
 				//appModules.Panorama.INV_RO0120Action.SelectAll_AvailableCatalogueCategory(driver,  properties, test);
 				action = "RO0120 [Select Catalogue Category]";
-				appModules.Panorama.INV_RO0120Action.Select_AvailableCatalogueCategory(driver,  properties, test,"NA");
+				appModules.Panorama.INV_RO0120Action.Select_AvailableCatalogueCategory(driver,  properties, test,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)); //Medical Supplies
 				
 				//Thread.sleep(properties.waitLong);
 				action = "RO0120 [Select HPCode]";
-				appModules.Panorama.INV_RO0120Action.Select_HPCode(driver,  properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
+				appModules.Panorama.INV_RO0120Action.Select_HPCode(driver,  properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 				//Thread.sleep(properties.waitLong);
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0120 [Generate Report Now and Verify]";
