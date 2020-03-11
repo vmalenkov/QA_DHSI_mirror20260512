@@ -69,6 +69,21 @@ private WebElement PreviousLink;
 @SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TeamcontentSubMenuLink")
 private WebElement TeamcontentSubMenuLink;
 
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "modalWaitPageWebElement")
+private WebElement modalWaitPageWebElement;
+
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PreviousReportButton")
+private WebElement PreviousReportButton;
+
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReportFrameWebElement")
+private WebElement ReportFrameWebElement;
+
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RunAsButton")
+private WebElement RunAsButton;
+
+@SearchWith (inPage = WelcomePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ResetPromptButton")
+private WebElement ResetPromptButton;
+
 public void click_TitleLabel(Properties properties){
 TitleLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -1244,6 +1259,299 @@ Actions builder = new Actions(driver);
 builder.moveToElement(TeamcontentSubMenuLink).perform();
 TeamcontentSubMenuLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_modalWaitPageWebElement(Properties properties){
+modalWaitPageWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_modalWaitPageWebElement(){
+return modalWaitPageWebElement.getText();
+}
+
+public void assertText_modalWaitPageWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, modalWaitPageWebElement.getText());
+}
+
+public boolean verifyText_modalWaitPageWebElement(String expectedValue){
+if(modalWaitPageWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_modalWaitPageWebElement(String attributeName, String expectedValue){
+if(modalWaitPageWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_modalWaitPageWebElement(WebDriver driver, Properties properties){
+if (getElement_modalWaitPageWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "modalWaitPageWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_modalWaitPageWebElement(driver, properties)==null) return null;
+}
+modalWaitPageWebElement.isDisplayed();
+return modalWaitPageWebElement;
+}
+
+public WebElement verifyEnabled_modalWaitPageWebElement(Properties properties) throws Exception {
+try{
+modalWaitPageWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!modalWaitPageWebElement.isEnabled()) {
+throw new Exception("modalWaitPageWebElement is not Enabled");
+}
+return modalWaitPageWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_modalWaitPageWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "modalWaitPageWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_PreviousReportButton(Properties properties){
+PreviousReportButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PreviousReportButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PreviousReportButton).click(PreviousReportButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PreviousReportButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", PreviousReportButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_PreviousReportButton(String attributeName, String expectedValue){
+if(PreviousReportButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PreviousReportButton(WebDriver driver, Properties properties){
+if (getElement_PreviousReportButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "PreviousReportButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PreviousReportButton(driver, properties)==null) return null;
+}
+PreviousReportButton.isDisplayed();
+return PreviousReportButton;
+}
+
+public WebElement verifyEnabled_PreviousReportButton(Properties properties) throws Exception {
+try{
+PreviousReportButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PreviousReportButton.isEnabled()) {
+throw new Exception("PreviousReportButton is not Enabled");
+}
+return PreviousReportButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PreviousReportButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "PreviousReportButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_ReportFrameWebElement(Properties properties){
+ReportFrameWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ReportFrameWebElement(){
+return ReportFrameWebElement.getText();
+}
+
+public void assertText_ReportFrameWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, ReportFrameWebElement.getText());
+}
+
+public boolean verifyText_ReportFrameWebElement(String expectedValue){
+if(ReportFrameWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ReportFrameWebElement(String attributeName, String expectedValue){
+if(ReportFrameWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ReportFrameWebElement(WebDriver driver, Properties properties){
+if (getElement_ReportFrameWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "ReportFrameWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReportFrameWebElement(driver, properties)==null) return null;
+}
+ReportFrameWebElement.isDisplayed();
+return ReportFrameWebElement;
+}
+
+public WebElement verifyEnabled_ReportFrameWebElement(Properties properties) throws Exception {
+try{
+ReportFrameWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ReportFrameWebElement.isEnabled()) {
+throw new Exception("ReportFrameWebElement is not Enabled");
+}
+return ReportFrameWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ReportFrameWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "ReportFrameWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_RunAsButton(Properties properties){
+RunAsButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RunAsButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RunAsButton).click(RunAsButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RunAsButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RunAsButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RunAsButton(String attributeName, String expectedValue){
+if(RunAsButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RunAsButton(WebDriver driver, Properties properties){
+if (getElement_RunAsButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "RunAsButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RunAsButton(driver, properties)==null) return null;
+}
+RunAsButton.isDisplayed();
+return RunAsButton;
+}
+
+public WebElement verifyEnabled_RunAsButton(Properties properties) throws Exception {
+try{
+RunAsButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RunAsButton.isEnabled()) {
+throw new Exception("RunAsButton is not Enabled");
+}
+return RunAsButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RunAsButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "RunAsButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_ResetPromptButton(Properties properties){
+ResetPromptButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ResetPromptButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ResetPromptButton).click(ResetPromptButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ResetPromptButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ResetPromptButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ResetPromptButton(String attributeName, String expectedValue){
+if(ResetPromptButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ResetPromptButton(WebDriver driver, Properties properties){
+if (getElement_ResetPromptButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WelcomePage.PAGE, "ResetPromptButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ResetPromptButton(driver, properties)==null) return null;
+}
+ResetPromptButton.isDisplayed();
+return ResetPromptButton;
+}
+
+public WebElement verifyEnabled_ResetPromptButton(Properties properties) throws Exception {
+try{
+ResetPromptButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ResetPromptButton.isEnabled()) {
+throw new Exception("ResetPromptButton is not Enabled");
+}
+return ResetPromptButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ResetPromptButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WelcomePage.PAGE, "ResetPromptButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";

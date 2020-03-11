@@ -67,11 +67,14 @@ private WebElement FinishButton;
 @SearchWith (inPage = PR2001Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "Report_LegalFooterLabel")
 private WebElement Report_LegalFooterLabel;
 
-@SearchWith (inPage = PR2001Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "Report_PR2006Link")
-private WebElement Report_PR2006Link;
+@SearchWith (inPage = PR2001Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "Report_PR2003BySchoolLink")
+private WebElement Report_PR2003BySchoolLink;
 
-@SearchWith (inPage = PR2001Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "modalWaitPageWebElement")
-private WebElement modalWaitPageWebElement;
+@SearchWith (inPage = PR2001Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "Report_PR2003ByBirthYearLink")
+private WebElement Report_PR2003ByBirthYearLink;
+
+@SearchWith (inPage = PR2001Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "Report_PR2004_PR2002Link")
+private WebElement Report_PR2004_PR2002Link;
 
 public void click_TitleLabel(Properties properties){
 TitleLabel.click();
@@ -1224,145 +1227,244 @@ Report_LegalFooterLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_Report_PR2006Link(Properties properties){
-Report_PR2006Link.click();
+public void click_Report_PR2003BySchoolLink(Properties properties){
+Report_PR2003BySchoolLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_Report_PR2006Link_Actions(WebDriver driver, Properties properties){
+public void click_Report_PR2003BySchoolLink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(Report_PR2006Link).click(Report_PR2006Link).perform();
+builder.moveToElement(Report_PR2003BySchoolLink).click(Report_PR2003BySchoolLink).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_Report_PR2006Link_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_Report_PR2003BySchoolLink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", Report_PR2006Link);
+executor.executeScript("arguments[0].click();window.focus();", Report_PR2003BySchoolLink);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_Report_PR2006Link(){
-return Report_PR2006Link.getText();
+public String getText_Report_PR2003BySchoolLink(){
+return Report_PR2003BySchoolLink.getText();
 }
 
-public void assertText_Report_PR2006Link(String expectedValue){
-Assert.assertEquals(expectedValue, Report_PR2006Link.getText());
+public void assertText_Report_PR2003BySchoolLink(String expectedValue){
+Assert.assertEquals(expectedValue, Report_PR2003BySchoolLink.getText());
 }
 
-public boolean verifyText_Report_PR2006Link(String expectedValue){
-if(Report_PR2006Link.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyText_Report_PR2003BySchoolLink(String expectedValue){
+if(Report_PR2003BySchoolLink.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_Report_PR2006Link(String attributeName, String expectedValue){
-if(Report_PR2006Link.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_Report_PR2003BySchoolLink(String attributeName, String expectedValue){
+if(Report_PR2003BySchoolLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_Report_PR2006Link(WebDriver driver, Properties properties){
-if (getElement_Report_PR2006Link(driver, properties) == null) {
+public WebElement verifyPresent_Report_PR2003BySchoolLink(WebDriver driver, Properties properties){
+if (getElement_Report_PR2003BySchoolLink(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(PR2001Page.PAGE, "Report_PR2006Link");
+ObjectRepository.updateRepository(PR2001Page.PAGE, "Report_PR2003BySchoolLink");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_Report_PR2006Link(driver, properties)==null) return null;
+if (getElement_Report_PR2003BySchoolLink(driver, properties)==null) return null;
 }
-Report_PR2006Link.isDisplayed();
-return Report_PR2006Link;
+Report_PR2003BySchoolLink.isDisplayed();
+return Report_PR2003BySchoolLink;
 }
 
-public WebElement verifyEnabled_Report_PR2006Link(Properties properties) throws Exception {
+public WebElement verifyEnabled_Report_PR2003BySchoolLink(Properties properties) throws Exception {
 try{
-Report_PR2006Link.isDisplayed();
+Report_PR2003BySchoolLink.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!Report_PR2006Link.isEnabled()) {
-throw new Exception("Report_PR2006Link is not Enabled");
+if(!Report_PR2003BySchoolLink.isEnabled()) {
+throw new Exception("Report_PR2003BySchoolLink is not Enabled");
 }
-return Report_PR2006Link;
+return Report_PR2003BySchoolLink;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_Report_PR2006Link(WebDriver driver, Properties properties){
+public WebElement getElement_Report_PR2003BySchoolLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, PR2001Page.PAGE, "Report_PR2006Link");
+return waitForObject(driver, properties, PR2001Page.PAGE, "Report_PR2003BySchoolLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_Report_PR2006Link(WebDriver driver, Properties properties){
+public void hoverover_Report_PR2003BySchoolLink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(Report_PR2006Link).perform();
-Report_PR2006Link.click();
+builder.moveToElement(Report_PR2003BySchoolLink).perform();
+Report_PR2003BySchoolLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_modalWaitPageWebElement(Properties properties){
-modalWaitPageWebElement.click();
+public void click_Report_PR2003ByBirthYearLink(Properties properties){
+Report_PR2003ByBirthYearLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_modalWaitPageWebElement(){
-return modalWaitPageWebElement.getText();
+public void click_Report_PR2003ByBirthYearLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(Report_PR2003ByBirthYearLink).click(Report_PR2003ByBirthYearLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void assertText_modalWaitPageWebElement(String expectedValue){
-Assert.assertEquals(expectedValue, modalWaitPageWebElement.getText());
+public void click_Report_PR2003ByBirthYearLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", Report_PR2003ByBirthYearLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyText_modalWaitPageWebElement(String expectedValue){
-if(modalWaitPageWebElement.getText().equalsIgnoreCase(expectedValue) ){
+public String getText_Report_PR2003ByBirthYearLink(){
+return Report_PR2003ByBirthYearLink.getText();
+}
+
+public void assertText_Report_PR2003ByBirthYearLink(String expectedValue){
+Assert.assertEquals(expectedValue, Report_PR2003ByBirthYearLink.getText());
+}
+
+public boolean verifyText_Report_PR2003ByBirthYearLink(String expectedValue){
+if(Report_PR2003ByBirthYearLink.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_modalWaitPageWebElement(String attributeName, String expectedValue){
-if(modalWaitPageWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_Report_PR2003ByBirthYearLink(String attributeName, String expectedValue){
+if(Report_PR2003ByBirthYearLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_modalWaitPageWebElement(WebDriver driver, Properties properties){
-if (getElement_modalWaitPageWebElement(driver, properties) == null) {
+public WebElement verifyPresent_Report_PR2003ByBirthYearLink(WebDriver driver, Properties properties){
+if (getElement_Report_PR2003ByBirthYearLink(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(PR2001Page.PAGE, "modalWaitPageWebElement");
+ObjectRepository.updateRepository(PR2001Page.PAGE, "Report_PR2003ByBirthYearLink");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_modalWaitPageWebElement(driver, properties)==null) return null;
+if (getElement_Report_PR2003ByBirthYearLink(driver, properties)==null) return null;
 }
-modalWaitPageWebElement.isDisplayed();
-return modalWaitPageWebElement;
+Report_PR2003ByBirthYearLink.isDisplayed();
+return Report_PR2003ByBirthYearLink;
 }
 
-public WebElement verifyEnabled_modalWaitPageWebElement(Properties properties) throws Exception {
+public WebElement verifyEnabled_Report_PR2003ByBirthYearLink(Properties properties) throws Exception {
 try{
-modalWaitPageWebElement.isDisplayed();
+Report_PR2003ByBirthYearLink.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!modalWaitPageWebElement.isEnabled()) {
-throw new Exception("modalWaitPageWebElement is not Enabled");
+if(!Report_PR2003ByBirthYearLink.isEnabled()) {
+throw new Exception("Report_PR2003ByBirthYearLink is not Enabled");
 }
-return modalWaitPageWebElement;
+return Report_PR2003ByBirthYearLink;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_modalWaitPageWebElement(WebDriver driver, Properties properties){
+public WebElement getElement_Report_PR2003ByBirthYearLink(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, PR2001Page.PAGE, "modalWaitPageWebElement");
+return waitForObject(driver, properties, PR2001Page.PAGE, "Report_PR2003ByBirthYearLink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
+}
+
+public void hoverover_Report_PR2003ByBirthYearLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(Report_PR2003ByBirthYearLink).perform();
+Report_PR2003ByBirthYearLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_Report_PR2004_PR2002Link(Properties properties){
+Report_PR2004_PR2002Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_Report_PR2004_PR2002Link_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(Report_PR2004_PR2002Link).click(Report_PR2004_PR2002Link).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_Report_PR2004_PR2002Link_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", Report_PR2004_PR2002Link);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_Report_PR2004_PR2002Link(){
+return Report_PR2004_PR2002Link.getText();
+}
+
+public void assertText_Report_PR2004_PR2002Link(String expectedValue){
+Assert.assertEquals(expectedValue, Report_PR2004_PR2002Link.getText());
+}
+
+public boolean verifyText_Report_PR2004_PR2002Link(String expectedValue){
+if(Report_PR2004_PR2002Link.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_Report_PR2004_PR2002Link(String attributeName, String expectedValue){
+if(Report_PR2004_PR2002Link.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_Report_PR2004_PR2002Link(WebDriver driver, Properties properties){
+if (getElement_Report_PR2004_PR2002Link(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(PR2001Page.PAGE, "Report_PR2004_PR2002Link");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_Report_PR2004_PR2002Link(driver, properties)==null) return null;
+}
+Report_PR2004_PR2002Link.isDisplayed();
+return Report_PR2004_PR2002Link;
+}
+
+public WebElement verifyEnabled_Report_PR2004_PR2002Link(Properties properties) throws Exception {
+try{
+Report_PR2004_PR2002Link.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!Report_PR2004_PR2002Link.isEnabled()) {
+throw new Exception("Report_PR2004_PR2002Link is not Enabled");
+}
+return Report_PR2004_PR2002Link;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_Report_PR2004_PR2002Link(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, PR2001Page.PAGE, "Report_PR2004_PR2002Link");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_Report_PR2004_PR2002Link(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(Report_PR2004_PR2002Link).perform();
+Report_PR2004_PR2002Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";

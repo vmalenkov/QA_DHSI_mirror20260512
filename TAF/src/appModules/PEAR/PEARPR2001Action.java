@@ -172,7 +172,7 @@ public class PEARPR2001Action extends PEARPRBaseAction {
 			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
 			// TimeUnit.MILLISECONDS);
 
-			action = "PR2005 [SchoolBoard SelectAll Link]";
+			action = "PR2001 [SchoolBoard SelectAll Link]";
 
 			if (PR2001Page.verifyPresent_SchoolBoardSelectAllLink(driver, properties) != null) {
 				PR2001Page.click_SchoolBoardSelectAllLink(properties);
@@ -240,7 +240,7 @@ public class PEARPR2001Action extends PEARPRBaseAction {
 			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
 			// TimeUnit.MILLISECONDS);
 
-			action = "PR2005 [Gender SelectAll Link]";
+			action = "PR2001 [Gender SelectAll Link]";
 
 			if (PR2001Page.verifyPresent_GenderSelectAllLink(driver, properties) != null) {
 				PR2001Page.click_GenderSelectAllLink(properties);
@@ -378,7 +378,7 @@ public class PEARPR2001Action extends PEARPRBaseAction {
 			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
 			// TimeUnit.MILLISECONDS);
 
-			action = "PR2005 [Disease SelectAll Link]";
+			action = "PR2001 [Disease SelectAll Link]";
 
 			if (PR2001Page.verifyPresent_DiseaseSelectAllLink(driver, properties) != null) {
 				PR2001Page.click_DiseaseSelectAllLink(properties);
@@ -446,7 +446,7 @@ public class PEARPR2001Action extends PEARPRBaseAction {
 			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
 			// TimeUnit.MILLISECONDS);
 
-			action = "PR2005 [ForecastStatus SelectAll Link]";
+			action = "PR2001 [ForecastStatus SelectAll Link]";
 
 			if (PR2001Page.verifyPresent_ForecastStatusSelectAllLink(driver, properties) != null) {
 				PR2001Page.click_ForecastStatusSelectAllLink(properties);
@@ -514,17 +514,18 @@ public class PEARPR2001Action extends PEARPRBaseAction {
 			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
 			// TimeUnit.MILLISECONDS);
 
-			action = "PR2005 [Finish Button]";
+			action = "PR2001 [Finish Button]";
 
 			if (PR2001Page.verifyPresent_FinishButton(driver, properties) != null) {
 				PR2001Page.click_FinishButton(properties);
 				test.pass(action + " - clicked");
 				
-				PR2001Page.verifyPresent_modalWaitPageWebElement(driver, properties);
-				while(PR2001Page.verifyPresent_modalWaitPageWebElement(driver, properties)!=null) {
-					Thread.sleep(properties.waitShort);
-					System.out.println("wait....");
-				}
+//				PR2001Page.verifyPresent_modalWaitPageWebElement(driver, properties);
+//				int cnt = 0;
+//				while(PR2001Page.verifyPresent_modalWaitPageWebElement(driver, properties)!=null || ++cnt<=properties.numberOfRetries) {
+//					Thread.sleep(properties.waitShort);
+//					System.out.println("wait....");
+//				}
 			} else {
 				test.fail(action + " - missing");
 			}
@@ -547,7 +548,7 @@ public class PEARPR2001Action extends PEARPRBaseAction {
 			pageObjects.PEAR.PR2001Page PR2001Page = (pageObjects.PEAR.PR2001Page) BasePage
 					.getWebPage(pageObjects.PEAR.PR2001Page.PAGE, driver);
 
-			action = "PR2005Page [LegalFooter Label]";
+			action = "PR2001Page [LegalFooter Label]";
 			if (PR2001Page.verifyPresent_Report_LegalFooterLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
@@ -563,22 +564,76 @@ public class PEARPR2001Action extends PEARPRBaseAction {
 		}
 	}
 
-	public static void NavigatePR2006(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+	public static void NavigatePR2003BySchool(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
-			pageObjects.PEAR.PR2005Page PR2005Page = (pageObjects.PEAR.PR2005Page) BasePage
-					.getWebPage(pageObjects.PEAR.PR2005Page.PAGE, driver);
+			pageObjects.PEAR.PR2001Page PR2001Page = (pageObjects.PEAR.PR2001Page) BasePage
+					.getWebPage(pageObjects.PEAR.PR2001Page.PAGE, driver);
 
 			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
 			// TimeUnit.MILLISECONDS);
 
-			action = "PR2005 [PR2005 Link]";
+			action = "PR2001 [PR2003 Link]";
 
-			if (PR2005Page.verifyPresent_Report_PR2006Link(driver, properties) != null) {
-				PR2005Page.click_Report_PR2006Link(properties);
+			if (PR2001Page.verifyPresent_Report_PR2003BySchoolLink(driver, properties) != null) {
+				PR2001Page.click_Report_PR2003BySchoolLink(properties);
 				test.pass(action + " - clicked");
 			} else {
-				test.fail(action + " - missing");
+				test.warning(action + " - missing");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			// driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,
+			// TimeUnit.MILLISECONDS);
+		}
+	}
+	
+	public static void NavigatePR2003ByBirthYear(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.PR2001Page PR2001Page = (pageObjects.PEAR.PR2001Page) BasePage
+					.getWebPage(pageObjects.PEAR.PR2001Page.PAGE, driver);
+
+			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
+			// TimeUnit.MILLISECONDS);
+
+			action = "PR2001 [PR2003 Link]";
+
+			if (PR2001Page.verifyPresent_Report_PR2003ByBirthYearLink(driver, properties) != null) {
+				PR2001Page.click_Report_PR2003ByBirthYearLink(properties);
+				test.pass(action + " - clicked");
+			} else {
+				test.warning(action + " - missing");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			// driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,
+			// TimeUnit.MILLISECONDS);
+		}
+	}
+	
+	public static void NavigateReport_PR2004_PR2002(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.PR2001Page PR2001Page = (pageObjects.PEAR.PR2001Page) BasePage
+					.getWebPage(pageObjects.PEAR.PR2001Page.PAGE, driver);
+
+			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
+			// TimeUnit.MILLISECONDS);
+
+			action = "PR2001 [PR2004 Link]";
+
+			if (PR2001Page.verifyPresent_Report_PR2004_PR2002Link(driver, properties) != null) {
+				PR2001Page.click_Report_PR2004_PR2002Link(properties);
+				test.pass(action + " - clicked");
+			} else {
+				test.warning(action + " - missing");
 			}
 
 		} catch (Exception e) {

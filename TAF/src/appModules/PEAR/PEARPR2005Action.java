@@ -285,7 +285,7 @@ public class PEARPR2005Action extends PEARPRBaseAction{
 			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
 			// TimeUnit.MILLISECONDS);
 		
-			action = "PR2005 [PR2005 Link]";
+			action = "PR2005 [PR2006 Link]";
 			
 			if (PR2005Page.verifyPresent_Report_PR2006Link(driver, properties) != null) {
 				PR2005Page.click_Report_PR2006Link(properties);
@@ -302,4 +302,33 @@ public class PEARPR2005Action extends PEARPRBaseAction{
 			// TimeUnit.MILLISECONDS);
 		}
 	}
+	
+	public static void NavigateBottomOptional(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.PR2005Page PR2005Page = (pageObjects.PEAR.PR2005Page) BasePage
+					.getWebPage(pageObjects.PEAR.PR2005Page.PAGE, driver);
+
+			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
+			// TimeUnit.MILLISECONDS);
+		
+			action = "PR2005 [Bottom Link]";
+			
+			if (PR2005Page.verifyPresent_BottomLink(driver, properties) != null) {
+				PR2005Page.click_BottomLink(properties);
+				test.pass(action + " - clicked");				
+			}else {
+				test.pass(action + " - missing; single page");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			// driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,
+			// TimeUnit.MILLISECONDS);
+		}
+	}
+	
+	
 }

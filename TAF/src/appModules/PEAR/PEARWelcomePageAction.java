@@ -1,6 +1,7 @@
 package appModules.PEAR;
 
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
@@ -175,8 +176,10 @@ public class PEARWelcomePageAction extends BaseAction{
 					.getWebPage(pageObjects.PEAR.WelcomePage.PAGE, driver);
 			
 			// TimeUnit.MILLISECONDS);
+			if(WelcomePage.verifyPresent_TeamcontentSubMenuLink(driver, properties)==null) {
 			action = "NavigateTeamContent";
 			PEARWelcomePageAction.NavigateTeamContent(driver, properties, test);
+			}
 							
 			if (test.getStatus() == Status.PASS) {
 				action = "NavigatePEAR";
@@ -280,7 +283,7 @@ public class PEARWelcomePageAction extends BaseAction{
 			action = "PEAR Welcome Page [PR2001 Link]";
 			int retry = 0;
 			while (WelcomePage.verifyPresent_PR2001Link(driver, properties) == null || ++retry <= properties.numberOfRetries) {
-				Thread.sleep(properties.waitLong);
+				Thread.sleep(properties.waitShort);
 			}
 			if (WelcomePage.verifyPresent_PR2001Link(driver, properties) != null) {
 				WelcomePage.click_PR2001Link(properties);
@@ -296,5 +299,125 @@ public class PEARWelcomePageAction extends BaseAction{
 			 //driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,	 TimeUnit.MILLISECONDS);
 		}
 	}	
+	
+	public static void ModalWait(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.WelcomePage WelcomePage = (pageObjects.PEAR.WelcomePage) BasePage
+					.getWebPage(pageObjects.PEAR.WelcomePage.PAGE, driver);
+
+			// driver.manage().timeouts().implicitlyWait(Properties.waitShort,
+			// TimeUnit.MILLISECONDS);
+			action = "PEAR Welcome Page [ModalWait]";
+			//WelcomePage.verifyPresent_modalWaitPageWebElement(driver, properties) ;
+			int cnt = 0;
+			while(WelcomePage.verifyPresent_modalWaitPageWebElement(driver, properties)!=null && ++cnt<=properties.numberOfRetries) {
+				Thread.sleep(properties.waitShort);
+				System.out.println("wait....");
+			}
+			
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			// driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,
+			// TimeUnit.MILLISECONDS);
+		}
+	}
+	
+	public static void NavigatePreviousReport(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.WelcomePage WelcomePage = (pageObjects.PEAR.WelcomePage) BasePage
+					.getWebPage(pageObjects.PEAR.WelcomePage.PAGE, driver);
+
+			// driver.manage().timeouts().implicitlyWait(properties.waitImplicit.waitShort, TimeUnit.MILLISECONDS);
+			action = "PEAR Welcome Page [PreviousReport Button]";
+			if (WelcomePage.verifyPresent_PreviousReportButton(driver, properties) != null) {
+				WelcomePage.click_PreviousReportButton(properties);
+				test.pass(action + " - clicked");
+			}else {
+				test.fail(action + " - missing");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			 //driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,	 TimeUnit.MILLISECONDS);
+		}
+	}
+	
+	public static void NavigateReportFrame(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.WelcomePage WelcomePage = (pageObjects.PEAR.WelcomePage) BasePage
+					.getWebPage(pageObjects.PEAR.WelcomePage.PAGE, driver);
+
+			// driver.manage().timeouts().implicitlyWait(properties.waitImplicit.waitShort, TimeUnit.MILLISECONDS);
+			action = "PEAR Welcome Page [Report Frame]";
+			WebElement reportFrame = WelcomePage.verifyPresent_ReportFrameWebElement(driver, properties);
+			if (reportFrame != null) {
+				driver.switchTo().frame(reportFrame);
+				test.pass(action + " - switched");
+			}else {
+				test.fail(action + " - missing");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			 //driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,	 TimeUnit.MILLISECONDS);
+		}
+	}
+	
+	public static void NavigateRunAs(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.WelcomePage WelcomePage = (pageObjects.PEAR.WelcomePage) BasePage
+					.getWebPage(pageObjects.PEAR.WelcomePage.PAGE, driver);
+
+			// driver.manage().timeouts().implicitlyWait(properties.waitImplicit.waitShort, TimeUnit.MILLISECONDS);
+			action = "PEAR Welcome Page [RunAs Button]";
+			WebElement we = WelcomePage.verifyPresent_RunAsButton(driver, properties);
+			if (we != null) {
+				we.click();
+				test.pass(action + " - clicked");
+			}else {
+				test.fail(action + " - missing");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			 //driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,	 TimeUnit.MILLISECONDS);
+		}
+	}
+	
+	public static void NavigateResetPrompt(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+			pageObjects.PEAR.WelcomePage WelcomePage = (pageObjects.PEAR.WelcomePage) BasePage
+					.getWebPage(pageObjects.PEAR.WelcomePage.PAGE, driver);
+
+			// driver.manage().timeouts().implicitlyWait(properties.waitImplicit.waitShort, TimeUnit.MILLISECONDS);
+			action = "PEAR Welcome Page [ResetPrompt Button]";
+			WebElement we = WelcomePage.verifyPresent_ResetPromptButton(driver, properties);
+			if (we != null) {
+				we.click();
+				test.pass(action + " - clicked");
+			}else {
+				test.fail(action + " - missing");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			 //driver.manage().timeouts().implicitlyWait(Properties.waitImplicit,	 TimeUnit.MILLISECONDS);
+		}
+	}
 
 }

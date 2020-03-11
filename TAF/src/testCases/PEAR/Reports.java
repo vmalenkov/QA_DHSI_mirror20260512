@@ -48,7 +48,7 @@ public class Reports extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				action = "NavigatePR2005";
 				appModules.PEAR.PEARWelcomePageAction.NavigatePR2005(driver, properties, test);
-				driver.switchTo().frame(0);
+				appModules.PEAR.PEARWelcomePageAction.NavigateReportFrame(driver, properties, test); 
 			}
 			
 			if (test.getStatus() == Status.PASS) {
@@ -87,6 +87,11 @@ public class Reports extends BaseTestCase {
 			}
 			
 			if (test.getStatus() == Status.PASS) {
+				action = "Navigate Bottom Optional";
+				appModules.PEAR.PEARPR2005Action.NavigateBottomOptional(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
 				action = "Navigate PR2006Report";
 				appModules.PEAR.PEARPR2005Action.NavigatePR2006(driver, properties, test);
 			}
@@ -96,8 +101,24 @@ public class Reports extends BaseTestCase {
 				appModules.PEAR.PEARPR2006Action.ValidatePR2006ReportOutputPage(driver, test, properties);
 			}
 			
+			if (test.getStatus() == Status.PASS) {
+				action = "Navigate PreviousReport";
+				driver.switchTo().defaultContent();//parentFrame();
+				appModules.PEAR.PEARWelcomePageAction.NavigatePreviousReport(driver, properties, test);
+//				appModules.PEAR.PEARWelcomePageAction.NavigateReportFrame(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Navigate RunAs";
+				appModules.PEAR.PEARWelcomePageAction.NavigateRunAs(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "Navigate ResetPrompt";
+				appModules.PEAR.PEARWelcomePageAction.NavigateResetPrompt(driver, properties, test);
+			}
+			
 			action = "Navigate from StandardReportsIMM to TeamContent";
-			driver.switchTo().parentFrame();
+//			driver.switchTo().defaultContent();//parentFrame();
 			appModules.PEAR.PEARWelcomePageAction.NavigateStandardReportsIMMToTeamContent(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
@@ -112,7 +133,7 @@ public class Reports extends BaseTestCase {
 
 	}
 	
-	public String PR2001Test(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
+	public String PR2001_PR2003_PR2004Test(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report,
 
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		
@@ -126,7 +147,7 @@ public class Reports extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				action = "NavigatePR2001";
 				appModules.PEAR.PEARWelcomePageAction.NavigatePR2001(driver, properties, test);
-				driver.switchTo().frame(0);
+				appModules.PEAR.PEARWelcomePageAction.NavigateReportFrame(driver, properties, test);
 			}
 			
 			if (test.getStatus() == Status.PASS) {
@@ -163,34 +184,104 @@ public class Reports extends BaseTestCase {
 				action = "Select ForecastStatus";
 				appModules.PEAR.PEARPR2001Action.SelectForecastStatus(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1,6));
 			}
-			
+			String SelectGroupBy = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1,7);
 			if (test.getStatus() == Status.PASS) {
 				action = "Select GroupBy";
-				appModules.PEAR.PEARPR2001Action.SelectGroupBy(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1,7));
+				appModules.PEAR.PEARPR2001Action.SelectGroupBy(driver, properties, test, SelectGroupBy);
 			}			
 			
 			if (test.getStatus() == Status.PASS) {
 				action = "Run Report";
 				appModules.PEAR.PEARPR2001Action.RunReport(driver, properties, test);
-			}			
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Modal Wait";
+				appModules.PEAR.PEARWelcomePageAction.ModalWait(driver, properties, test);
+			}
+			
 			if (test.getStatus() == Status.PASS) {
 				action = "Validate PR2001ReportOutputPage";
 				appModules.PEAR.PEARPR2001Action.ValidatePR2001ReportOutputPage(driver, test, properties);
 			}
 			
-//			if (test.getStatus() == Status.PASS) {
-//				action = "Navigate PR2006Report";
-//				appModules.PEAR.PEARPR2005Action.NavigatePR2006(driver, properties, test);
-//			}
-//			
-//			if (test.getStatus() == Status.PASS) {
-//				action = "Validate PR2006ReportOutputPage";
-//				appModules.PEAR.PEARPR2006Action.ValidatePR2006ReportOutputPage(driver, test, properties);
-//			}
-//			
-//			action = "Navigate from StandardReportsIMM to TeamContent";
-//			driver.switchTo().parentFrame();
-//			appModules.PEAR.PEARWelcomePageAction.NavigateStandardReportsIMMToTeamContent(driver, properties, test);
+			boolean doContinue = (test.getStatus() == Status.PASS);
+			
+			if (doContinue) {
+				action = "Navigate PR2003Report";
+				if(SelectGroupBy.equalsIgnoreCase("School")) {
+					appModules.PEAR.PEARPR2001Action.NavigatePR2003BySchool(driver, properties, test);
+				}else if (SelectGroupBy.equalsIgnoreCase("BirthYear")) {
+					appModules.PEAR.PEARPR2001Action.NavigatePR2003ByBirthYear(driver, properties, test);
+				}else {
+					test.fail("SelectGroupBy value is not implemented [" + SelectGroupBy + "]");
+				}
+				
+				if (test.getStatus() == Status.PASS) {
+					action = "Modal Wait";
+					appModules.PEAR.PEARWelcomePageAction.ModalWait(driver, properties, test);
+				}
+				
+				if (test.getStatus() == Status.PASS) {
+					action = "Validate PR2003ReportOutputPage";
+					appModules.PEAR.PEARPR2003Action.ValidatePR2003ReportOutputPage(driver, test, properties);
+				}
+				
+				if (test.getStatus() == Status.PASS) {
+					action = "Navigate PreviousReport";
+					driver.switchTo().defaultContent();//parentFrame();
+					appModules.PEAR.PEARWelcomePageAction.NavigatePreviousReport(driver, properties, test);
+					appModules.PEAR.PEARWelcomePageAction.ModalWait(driver, properties, test);
+					
+				}
+			}
+			
+
+			if (doContinue) {
+				action = "Navigate PR2004Report";
+				appModules.PEAR.PEARWelcomePageAction.NavigateReportFrame(driver, properties, test);
+				appModules.PEAR.PEARPR2001Action.NavigateReport_PR2004_PR2002(driver, properties, test);
+				
+				if (test.getStatus() == Status.PASS) {
+					action = "Modal Wait";
+					appModules.PEAR.PEARWelcomePageAction.ModalWait(driver, properties, test);
+				}
+				if (test.getStatus() == Status.PASS) {
+					action = "Validate PR2004ReportOutputPage";
+					appModules.PEAR.PEARPR2004Action.ValidatePR2004ReportOutputPage(driver, test, properties);
+				}
+				
+				if (test.getStatus() == Status.PASS) {
+					action = "Navigate PreviousReport";
+					driver.switchTo().defaultContent();//parentFrame();
+					appModules.PEAR.PEARWelcomePageAction.NavigatePreviousReport(driver, properties, test);
+					appModules.PEAR.PEARWelcomePageAction.ModalWait(driver, properties, test);
+//					appModules.PEAR.PEARWelcomePageAction.NavigateReportFrame(driver, properties, test);
+				}
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Navigate RunAs";
+				driver.switchTo().defaultContent();
+				appModules.PEAR.PEARWelcomePageAction.NavigateRunAs(driver, properties, test);
+				Thread.sleep(properties.waitLong);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "Navigate ResetPrompt";
+				appModules.PEAR.PEARWelcomePageAction.NavigateResetPrompt(driver, properties, test);
+				Thread.sleep(properties.waitLong);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate PR2001PromptsPage";
+				appModules.PEAR.PEARWelcomePageAction.ModalWait(driver, properties, test);
+				appModules.PEAR.PEARWelcomePageAction.NavigateReportFrame(driver, properties, test);
+				appModules.PEAR.PEARPR2001Action.ValidatePR2001Page(driver, test, properties);
+			}
+			
+			action = "Navigate from StandardReportsIMM to TeamContent";
+			driver.switchTo().defaultContent();//parentFrame();
+			appModules.PEAR.PEARWelcomePageAction.NavigateStandardReportsIMMToTeamContent(driver, properties, test);
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";

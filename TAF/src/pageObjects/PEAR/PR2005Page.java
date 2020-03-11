@@ -52,6 +52,9 @@ private WebElement Report_LegalFooterLabel;
 @SearchWith (inPage = PR2005Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "Report_PR2006Link")
 private WebElement Report_PR2006Link;
 
+@SearchWith (inPage = PR2005Page.PAGE, locatorsFile = ObjectRepositoryJSON, name = "BottomLink")
+private WebElement BottomLink;
+
 public void click_TitleLabel(Properties properties){
 TitleLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -865,6 +868,86 @@ public void hoverover_Report_PR2006Link(WebDriver driver, Properties properties)
 Actions builder = new Actions(driver);
 builder.moveToElement(Report_PR2006Link).perform();
 Report_PR2006Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_BottomLink(Properties properties){
+BottomLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_BottomLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(BottomLink).click(BottomLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_BottomLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", BottomLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_BottomLink(){
+return BottomLink.getText();
+}
+
+public void assertText_BottomLink(String expectedValue){
+Assert.assertEquals(expectedValue, BottomLink.getText());
+}
+
+public boolean verifyText_BottomLink(String expectedValue){
+if(BottomLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_BottomLink(String attributeName, String expectedValue){
+if(BottomLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_BottomLink(WebDriver driver, Properties properties){
+if (getElement_BottomLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(PR2005Page.PAGE, "BottomLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_BottomLink(driver, properties)==null) return null;
+}
+BottomLink.isDisplayed();
+return BottomLink;
+}
+
+public WebElement verifyEnabled_BottomLink(Properties properties) throws Exception {
+try{
+BottomLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!BottomLink.isEnabled()) {
+throw new Exception("BottomLink is not Enabled");
+}
+return BottomLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_BottomLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, PR2005Page.PAGE, "BottomLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_BottomLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(BottomLink).perform();
+BottomLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
