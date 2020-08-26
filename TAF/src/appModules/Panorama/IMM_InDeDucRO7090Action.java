@@ -90,13 +90,13 @@ public class IMM_InDeDucRO7090Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  action = "Verify Excel data only report output radio button";
+			/*  action = "Verify Excel data only report output radio button";
 			  if(immunizations.verifyPresent_ExcelDataOnlyRadioButton(driver, properties)!= null) {
 				  //immunizations.select_PDFRadioButton(properties);
 				  test.pass(action + " - present");
 			 }else {
 			  test.fail(action + " - not present");
-		     }
+		     } */
 			  
 			  action = "Verify Date Immunization Administered or Wasted - From text box";
 			    if(reports.verifyPresent_RO7090DateAdminFromTextBox(driver, properties)!= null) {

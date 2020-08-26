@@ -45,6 +45,9 @@ private WebElement ApplicationMenuLink;
 @SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunizationsLink")
 private WebElement ImmunizationsLink;
 
+@SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunizationsGDCLink")
+private WebElement ImmunizationsGDCLink;
+
 @SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventoryLink")
 private WebElement InventoryLink;
 
@@ -573,6 +576,86 @@ ImmunizationsLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void click_ImmunizationsGDCLink(Properties properties){
+ImmunizationsGDCLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmunizationsGDCLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImmunizationsGDCLink).click(ImmunizationsGDCLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmunizationsGDCLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ImmunizationsGDCLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ImmunizationsGDCLink(){
+return ImmunizationsGDCLink.getText();
+}
+
+public void assertText_ImmunizationsGDCLink(String expectedValue){
+Assert.assertEquals(expectedValue, ImmunizationsGDCLink.getText());
+}
+
+public boolean verifyText_ImmunizationsGDCLink(String expectedValue){
+if(ImmunizationsGDCLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ImmunizationsGDCLink(String attributeName, String expectedValue){
+if(ImmunizationsGDCLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ImmunizationsGDCLink(WebDriver driver, Properties properties){
+if (getElement_ImmunizationsGDCLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "ImmunizationsGDCLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ImmunizationsGDCLink(driver, properties)==null) return null;
+}
+ImmunizationsGDCLink.isDisplayed();
+return ImmunizationsGDCLink;
+}
+
+public WebElement verifyEnabled_ImmunizationsGDCLink(Properties properties) throws Exception {
+try{
+ImmunizationsGDCLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ImmunizationsGDCLink.isEnabled()) {
+throw new Exception("ImmunizationsGDCLink is not Enabled");
+}
+return ImmunizationsGDCLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ImmunizationsGDCLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "ImmunizationsGDCLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ImmunizationsGDCLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImmunizationsGDCLink).perform();
+ImmunizationsGDCLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void click_InventoryLink(Properties properties){
 InventoryLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -910,6 +993,12 @@ test.pass(action + " - verified");
 }
 action = "eHealthPortalPage [ImmunizationsLink]";
 if (verifyPresent_ImmunizationsLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "eHealthPortalPage [ImmunizationsGDCLink]";
+if (verifyPresent_ImmunizationsGDCLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

@@ -261,6 +261,7 @@ public class IMM_RO10229Action extends BaseAction{
 				  Thread.sleep(properties.waitShort);   
 			  
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
+			  //String request = "/phsdsm/SharedServiceWeb/pages/reporting/schedulereport.xhtml";
 			  String res = "";
 			  action = "Verify Generate button";
 			  if(ro10229.verifyPresent_GenerateReportButton(driver, properties)!= null) {
@@ -269,7 +270,8 @@ public class IMM_RO10229Action extends BaseAction{
 				  {
 					  //Provide form id in BaseAction.buildRequest method for which encoded key value paired request build is required to generate report
 					  res = BaseAction.postFormData(driver, properties, properties.host, request, "POST", properties.user, properties.psw, BaseAction.buildRequest(driver, "displayreport"), "pdf").replaceAll("[^A-Za-z0-9]+", "");
-					 // System.out.println(res);
+					  System.out.println(properties.host);
+					  // System.out.println(res);
 				  test.pass(action + " - verified");
 				  } else {
 					  test.fail(action + " - not clickable");  

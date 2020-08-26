@@ -143,6 +143,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
+			  Thread.sleep(properties.waitLong);
 			  format = new SimpleDateFormat("HH:mm");
 			 // ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 			  action = "Enter Time Administered";

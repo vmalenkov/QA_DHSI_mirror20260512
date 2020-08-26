@@ -29,7 +29,12 @@ public class eHealthPortalAction extends BaseAction{
 			Thread.sleep(properties.waitShort);
 			action = "LoginPage_PROD [eHealth Portal - Panorama 3.1 Link]";
 			try {
+				//PROD
 				eHealthPortalPage.findObj(driver, IdentifierType.xpath, ".//a[@alt='Panorama Immunization']", false,properties.waitShort/1000, properties).click();
+				//GDC
+				//eHealthPortalPage.hoverover_ApplicationMenuLink(driver, properties);
+				//eHealthPortalPage.click_ImmunizationsGDCLink(properties);
+				//GDC end
 				test.pass(action + " - clicked");
 			}catch(Exception e) {
 				test.info(action + " - Panorama Immunization 3.1 is not accessible");
@@ -41,6 +46,7 @@ public class eHealthPortalAction extends BaseAction{
 				//test.pass(action + " - clicked");
 				eHealthPortalPage.hoverover_ApplicationMenuLink(driver, properties);
 				eHealthPortalPage.click_ImmunizationsLink(properties);
+				
 				test.pass(action + " - clicked");
 				
 			}

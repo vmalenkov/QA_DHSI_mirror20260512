@@ -89,13 +89,13 @@ public class IMM_InDeDucRO7070Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  action = "Verify Excel data only report output radio button";
+			/*  action = "Verify Excel data only report output radio button";
 			  if(immunizations.verifyPresent_ExcelDataOnlyRadioButton(driver, properties)!= null) {
 				  //immunizations.select_PDFRadioButton(properties);
 				  test.pass(action + " - present");
 			 }else {
 			  test.fail(action + " - not present");
-		     }
+		     } */
 			  
 			  String clientID = null;
 			  action = "Verify Client ID text box";

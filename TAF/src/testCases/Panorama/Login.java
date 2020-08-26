@@ -117,7 +117,8 @@ public class Login extends BaseTestCase{
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, properties ,test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
-			//Properties.host = "www.panorama.prod.ehealthontario.ca:8005";
+			//uncommented AK 20June2020 for GDC
+			//properties.host = "www.panorama.prod.ehealthontario.ca:8005";
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}

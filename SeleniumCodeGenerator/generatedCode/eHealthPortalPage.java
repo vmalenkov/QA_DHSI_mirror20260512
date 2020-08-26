@@ -45,14 +45,17 @@ private WebElement ApplicationMenuLink;
 @SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunizationsLink")
 private WebElement ImmunizationsLink;
 
+@SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunizationsGDCLink")
+private WebElement ImmunizationsGDCLink;
+
 @SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventoryLink")
 private WebElement InventoryLink;
 
-@SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PanoramaImmunization31Link")
-private WebElement PanoramaImmunization31Link;
+@SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PanoramaImmunizationPPELink")
+private WebElement PanoramaImmunizationPPELink;
 
-@SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PanoramaInventory31Link")
-private WebElement PanoramaInventory31Link;
+@SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PanoramaInventoryPPELink")
+private WebElement PanoramaInventoryPPELink;
 
 @SearchWith (inPage = eHealthPortalPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgreeButton")
 private WebElement AgreeButton;
@@ -573,6 +576,86 @@ ImmunizationsLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void click_ImmunizationsGDCLink(Properties properties){
+ImmunizationsGDCLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmunizationsGDCLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImmunizationsGDCLink).click(ImmunizationsGDCLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmunizationsGDCLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ImmunizationsGDCLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ImmunizationsGDCLink(){
+return ImmunizationsGDCLink.getText();
+}
+
+public void assertText_ImmunizationsGDCLink(String expectedValue){
+Assert.assertEquals(expectedValue, ImmunizationsGDCLink.getText());
+}
+
+public boolean verifyText_ImmunizationsGDCLink(String expectedValue){
+if(ImmunizationsGDCLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ImmunizationsGDCLink(String attributeName, String expectedValue){
+if(ImmunizationsGDCLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ImmunizationsGDCLink(WebDriver driver, Properties properties){
+if (getElement_ImmunizationsGDCLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "ImmunizationsGDCLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ImmunizationsGDCLink(driver, properties)==null) return null;
+}
+ImmunizationsGDCLink.isDisplayed();
+return ImmunizationsGDCLink;
+}
+
+public WebElement verifyEnabled_ImmunizationsGDCLink(Properties properties) throws Exception {
+try{
+ImmunizationsGDCLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ImmunizationsGDCLink.isEnabled()) {
+throw new Exception("ImmunizationsGDCLink is not Enabled");
+}
+return ImmunizationsGDCLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ImmunizationsGDCLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "ImmunizationsGDCLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ImmunizationsGDCLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImmunizationsGDCLink).perform();
+ImmunizationsGDCLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void click_InventoryLink(Properties properties){
 InventoryLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -653,163 +736,163 @@ InventoryLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaImmunization31Link(Properties properties){
-PanoramaImmunization31Link.click();
+public void click_PanoramaImmunizationPPELink(Properties properties){
+PanoramaImmunizationPPELink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaImmunization31Link_Actions(WebDriver driver, Properties properties){
+public void click_PanoramaImmunizationPPELink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(PanoramaImmunization31Link).click(PanoramaImmunization31Link).perform();
+builder.moveToElement(PanoramaImmunizationPPELink).click(PanoramaImmunizationPPELink).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaImmunization31Link_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_PanoramaImmunizationPPELink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", PanoramaImmunization31Link);
+executor.executeScript("arguments[0].click();window.focus();", PanoramaImmunizationPPELink);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_PanoramaImmunization31Link(){
-return PanoramaImmunization31Link.getText();
+public String getText_PanoramaImmunizationPPELink(){
+return PanoramaImmunizationPPELink.getText();
 }
 
-public void assertText_PanoramaImmunization31Link(String expectedValue){
-Assert.assertEquals(expectedValue, PanoramaImmunization31Link.getText());
+public void assertText_PanoramaImmunizationPPELink(String expectedValue){
+Assert.assertEquals(expectedValue, PanoramaImmunizationPPELink.getText());
 }
 
-public boolean verifyText_PanoramaImmunization31Link(String expectedValue){
-if(PanoramaImmunization31Link.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyText_PanoramaImmunizationPPELink(String expectedValue){
+if(PanoramaImmunizationPPELink.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_PanoramaImmunization31Link(String attributeName, String expectedValue){
-if(PanoramaImmunization31Link.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_PanoramaImmunizationPPELink(String attributeName, String expectedValue){
+if(PanoramaImmunizationPPELink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_PanoramaImmunization31Link(WebDriver driver, Properties properties){
-if (getElement_PanoramaImmunization31Link(driver, properties) == null) {
+public WebElement verifyPresent_PanoramaImmunizationPPELink(WebDriver driver, Properties properties){
+if (getElement_PanoramaImmunizationPPELink(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "PanoramaImmunization31Link");
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "PanoramaImmunizationPPELink");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_PanoramaImmunization31Link(driver, properties)==null) return null;
+if (getElement_PanoramaImmunizationPPELink(driver, properties)==null) return null;
 }
-PanoramaImmunization31Link.isDisplayed();
-return PanoramaImmunization31Link;
+PanoramaImmunizationPPELink.isDisplayed();
+return PanoramaImmunizationPPELink;
 }
 
-public WebElement verifyEnabled_PanoramaImmunization31Link(Properties properties) throws Exception {
+public WebElement verifyEnabled_PanoramaImmunizationPPELink(Properties properties) throws Exception {
 try{
-PanoramaImmunization31Link.isDisplayed();
+PanoramaImmunizationPPELink.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!PanoramaImmunization31Link.isEnabled()) {
-throw new Exception("PanoramaImmunization31Link is not Enabled");
+if(!PanoramaImmunizationPPELink.isEnabled()) {
+throw new Exception("PanoramaImmunizationPPELink is not Enabled");
 }
-return PanoramaImmunization31Link;
+return PanoramaImmunizationPPELink;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_PanoramaImmunization31Link(WebDriver driver, Properties properties){
+public WebElement getElement_PanoramaImmunizationPPELink(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, eHealthPortalPage.PAGE, "PanoramaImmunization31Link");
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "PanoramaImmunizationPPELink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PanoramaImmunization31Link(WebDriver driver, Properties properties){
+public void hoverover_PanoramaImmunizationPPELink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(PanoramaImmunization31Link).perform();
-PanoramaImmunization31Link.click();
+builder.moveToElement(PanoramaImmunizationPPELink).perform();
+PanoramaImmunizationPPELink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaInventory31Link(Properties properties){
-PanoramaInventory31Link.click();
+public void click_PanoramaInventoryPPELink(Properties properties){
+PanoramaInventoryPPELink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaInventory31Link_Actions(WebDriver driver, Properties properties){
+public void click_PanoramaInventoryPPELink_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(PanoramaInventory31Link).click(PanoramaInventory31Link).perform();
+builder.moveToElement(PanoramaInventoryPPELink).click(PanoramaInventoryPPELink).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_PanoramaInventory31Link_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_PanoramaInventoryPPELink_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", PanoramaInventory31Link);
+executor.executeScript("arguments[0].click();window.focus();", PanoramaInventoryPPELink);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_PanoramaInventory31Link(){
-return PanoramaInventory31Link.getText();
+public String getText_PanoramaInventoryPPELink(){
+return PanoramaInventoryPPELink.getText();
 }
 
-public void assertText_PanoramaInventory31Link(String expectedValue){
-Assert.assertEquals(expectedValue, PanoramaInventory31Link.getText());
+public void assertText_PanoramaInventoryPPELink(String expectedValue){
+Assert.assertEquals(expectedValue, PanoramaInventoryPPELink.getText());
 }
 
-public boolean verifyText_PanoramaInventory31Link(String expectedValue){
-if(PanoramaInventory31Link.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyText_PanoramaInventoryPPELink(String expectedValue){
+if(PanoramaInventoryPPELink.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_PanoramaInventory31Link(String attributeName, String expectedValue){
-if(PanoramaInventory31Link.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_PanoramaInventoryPPELink(String attributeName, String expectedValue){
+if(PanoramaInventoryPPELink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_PanoramaInventory31Link(WebDriver driver, Properties properties){
-if (getElement_PanoramaInventory31Link(driver, properties) == null) {
+public WebElement verifyPresent_PanoramaInventoryPPELink(WebDriver driver, Properties properties){
+if (getElement_PanoramaInventoryPPELink(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "PanoramaInventory31Link");
+ObjectRepository.updateRepository(eHealthPortalPage.PAGE, "PanoramaInventoryPPELink");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_PanoramaInventory31Link(driver, properties)==null) return null;
+if (getElement_PanoramaInventoryPPELink(driver, properties)==null) return null;
 }
-PanoramaInventory31Link.isDisplayed();
-return PanoramaInventory31Link;
+PanoramaInventoryPPELink.isDisplayed();
+return PanoramaInventoryPPELink;
 }
 
-public WebElement verifyEnabled_PanoramaInventory31Link(Properties properties) throws Exception {
+public WebElement verifyEnabled_PanoramaInventoryPPELink(Properties properties) throws Exception {
 try{
-PanoramaInventory31Link.isDisplayed();
+PanoramaInventoryPPELink.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!PanoramaInventory31Link.isEnabled()) {
-throw new Exception("PanoramaInventory31Link is not Enabled");
+if(!PanoramaInventoryPPELink.isEnabled()) {
+throw new Exception("PanoramaInventoryPPELink is not Enabled");
 }
-return PanoramaInventory31Link;
+return PanoramaInventoryPPELink;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_PanoramaInventory31Link(WebDriver driver, Properties properties){
+public WebElement getElement_PanoramaInventoryPPELink(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, eHealthPortalPage.PAGE, "PanoramaInventory31Link");
+return waitForObject(driver, properties, eHealthPortalPage.PAGE, "PanoramaInventoryPPELink");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_PanoramaInventory31Link(WebDriver driver, Properties properties){
+public void hoverover_PanoramaInventoryPPELink(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(PanoramaInventory31Link).perform();
-PanoramaInventory31Link.click();
+builder.moveToElement(PanoramaInventoryPPELink).perform();
+PanoramaInventoryPPELink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -914,20 +997,26 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
+action = "eHealthPortalPage [ImmunizationsGDCLink]";
+if (verifyPresent_ImmunizationsGDCLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
 action = "eHealthPortalPage [InventoryLink]";
 if (verifyPresent_InventoryLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "eHealthPortalPage [PanoramaImmunization31Link]";
-if (verifyPresent_PanoramaImmunization31Link(driver, properties) == null) {
+action = "eHealthPortalPage [PanoramaImmunizationPPELink]";
+if (verifyPresent_PanoramaImmunizationPPELink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "eHealthPortalPage [PanoramaInventory31Link]";
-if (verifyPresent_PanoramaInventory31Link(driver, properties) == null) {
+action = "eHealthPortalPage [PanoramaInventoryPPELink]";
+if (verifyPresent_PanoramaInventoryPPELink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

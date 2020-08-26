@@ -717,15 +717,16 @@ public class BaseAction {
 
 			public boolean verify(String hostname, javax.net.ssl.SSLSession sslSession) {
 				// if (hostname.equals("10.69.18.20")) {
-				if (hostname.equals(host)) {
+				//commented for GDC
+			//	if (hostname.equals(host)) {
 					return true;
-				}
-				return false;
+			//	}
+			//	return false;
 			}
 		});
 		// https://10.69.18.20/Inventory/servlets/LabelsServlet
 		String request = "https://" + host + requesturl;
-		//String request = "https://" + "panoramadhir.ppe.ehealthontario.ca:8005" + requesturl;
+		//String request = "https://" + "www.panorama.prod.ehealthontario.ca" + requesturl;
 		HttpURLConnection connection = null;
 		OutputStreamWriter writer = null;
 		InputStream inputStream = null;
