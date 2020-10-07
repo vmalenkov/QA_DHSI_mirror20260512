@@ -134,7 +134,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  Date date = new Date();
 			  DateFormat format = new SimpleDateFormat("yyyy/MM/dd");
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
-			  //Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitLong);
 			  action = "Enter Date Administered";
 			  if(immunizations.verifyPresent_DateAdministeredTextBox(driver, properties)!= null) {
 				  immunizations.waitForDisabledElement(driver, immunizations.getElement_DateAdministeredTextBox(driver, properties), properties);

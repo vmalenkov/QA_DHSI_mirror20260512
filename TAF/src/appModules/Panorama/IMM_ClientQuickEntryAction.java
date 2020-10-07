@@ -304,7 +304,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  }
 			  //Thread.sleep(Properties.waitLong);
 			  WebDriverWait wait1 = new WebDriverWait(driver, 60); 
-			  WebElement element1 = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(".//*[@id='actionMenuSave:commandButtonId']")));
+			  WebElement element1 = wait1.until(ExpectedConditions.elementToBeClickable(By.xpath(".//*[@id='actionMenuSave:commandButtonId']")));
 			  
               String winHandleBefore = driver.getWindowHandle();
 			  
@@ -316,7 +316,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  driver.switchTo().window(winHandleBefore);
 			  //Thread.sleep(Properties.waitLong);
 			  
-			  wait.until(ExpectedConditions.visibilityOf(quickEntryPage.getElement_ClientSetInContextLabel(driver, properties)));
+			  wait1.until(ExpectedConditions.visibilityOf(quickEntryPage.getElement_ClientSetInContextLabel(driver, properties)));
 			 // wait.until(ExpectedConditions.visibilityOf(clientSearchPage2.getElement_SetInContextMessageWebElement()));
 			  action = "Client Quick Entry Page [Verify Client Saved successfully]";
 			  if(quickEntryPage.getText_ClientSetInContextLabel().contains(Client.LastName)) {
