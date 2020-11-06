@@ -10,7 +10,7 @@ import ae.common.data.DataSet;
 public class Properties {
 	
 	
-	public static String utilityPath = "././Common/XLS/AutomationEngineConfigurations.xls";
+	public static String utilityPath = "././Common/XLS/AutomationEngineConfigurations.xlsx";
 	//public static final String ObjectRepositoryINV = "./Common/locators_inv.json";
 	//public static final String ObjectRepositoryIMM = "./Common/locators_imm.json";
 	
