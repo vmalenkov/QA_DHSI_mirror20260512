@@ -1,0 +1,66 @@
+package appModules.CCM;
+
+import org.openqa.selenium.Keys;
+//import org.junit.Assert;
+import org.openqa.selenium.WebDriver;
+//import org.openqa.selenium.WebElement;
+//import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.PageFactory;
+
+import com.aventstack.extentreports.ExtentTest;
+
+import appModules.BaseAction;
+import pageObjects.BasePage;
+import pageObjects.BasePage.IdentifierType;
+import utility.Properties;
+
+//import utility.ExcelUtils;
+
+public class LoginAction extends BaseAction{
+		
+	public static void Login(WebDriver driver,Properties properties, ExtentTest test, String user, String psw) throws Exception{
+		String action = "";
+		
+		try{
+			pageObjects.CCM.Login login = (pageObjects.CCM.Login)BasePage.getWebPage(pageObjects.CCM.Login.PAGE, driver);
+			
+			action = "LoginPage";
+			EnterCredentialsAndLogin(login,new String[]{ user, psw},properties);
+			test.pass(action + " - submitted");
+			
+			action = "ACCEPTABLE USE POLICY";
+			if(login.verifyPresent_AUPLabel(driver, properties)!=null) {
+				  test.pass(action);
+				  //Thread.sleep(Properties.waitLong * 4);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			
+			action = "Click I Accept";
+			if(login.verifyPresent_IAcceptButton(driver, properties)!=null) {
+				login.click_IAcceptButton_JavascriptExecutor(driver, properties);  
+				test.pass(action);
+				  
+			  } else
+			if(login.verifyPresent_FinishButton(driver, properties)!=null) {
+				action = "Click Finish";
+				login.click_FinishButton_JavascriptExecutor(driver, properties);  
+				test.pass(action);
+				  
+			  } else {
+				  test.fail(action + " - not present");
+			  }
+		
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void EnterCredentialsAndLogin(pageObjects.CCM.Login login,String [] credentials, Properties properties) throws Exception{
+		login.fill_UserNameTextBox(credentials[0],0);
+		login.fill_PasswordTextBox(credentials[1],0);
+		login.click_LoginButton(properties);
+	}
+
+}

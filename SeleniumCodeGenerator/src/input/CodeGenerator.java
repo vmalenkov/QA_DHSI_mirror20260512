@@ -11,8 +11,8 @@ public class CodeGenerator {
 	//change name of the page for which you want to generate code	
 	//public static String pageName = "Panorama.IMM_QuickEntryPage";
 	//Use tesDataIMM for Panorama.PanoramaDashboardPage and Panorama.TermsOfAccessPage
-	private static String targetPageName = "PEAR.PR2005Page";//"Panorama.INV_ReportFilterPg";//"ICON.EnterPINPage"; //"Panorama.INV_ReportFilterPg";
-	private static APP app = APP.PEAR;
+	private static String targetPageName = "CCM.Login";//"Panorama.IMM_Reports";//"Panorama.INV_ReportFilterPg";//"ICON.EnterPINPage"; //"Panorama.INV_ReportFilterPg";
+	private static APP app = APP.CCM;
 	
 	//Framework parameters
 	private static boolean doSourceFileUpdate = true;
@@ -24,6 +24,7 @@ public class CodeGenerator {
 	public static String testDataFilePathICON = "./generatedCode/testDataICON.xlsx";
 	public static String testDataFilePathEXTENTIONS = "./generatedCode/testDataEXTENTIONS.xlsx";
 	public static String testDataFilePathPEAR = "./generatedCode/testDataPEAR.xlsx";
+	public static String testDataFilePathCCM = "./generatedCode/testDataCCM.xlsx";
 	public static final String pageClassPath = "./generatedCode/";
 	
 	//private static boolean isImm = false;
@@ -32,7 +33,8 @@ public class CodeGenerator {
 		  ICON,
 		  INV,
 		  EXTENTIONS,
-		  PEAR
+		  PEAR,
+		  CCM
 		};
 	
 	
@@ -41,6 +43,7 @@ public class CodeGenerator {
 	public static String objectRepositoryJSONPathICON = "../TAF/common/locators_icon.json";
 	public static String objectRepositoryJSONPathEXTENTIONS = "../TAF/common/locators_extentions.json";
 	public static String objectRepositoryJSONPathPEAR = "../TAF/common/locators_pear.json";
+	public static String objectRepositoryJSONPathCCM = "../TAF/common/locators_CCM.json";
 	
 	public static void main(String[] args) {	
 		PageObjectGenerator pageObjectGenerator = new PageObjectGenerator();
@@ -70,6 +73,10 @@ public class CodeGenerator {
 			case PEAR:
 				testDataFilePath = CodeGenerator.testDataFilePathPEAR;
 				objectRepositoryJSONPath = CodeGenerator.objectRepositoryJSONPathPEAR;
+				break;
+			case CCM:
+				testDataFilePath = CodeGenerator.testDataFilePathCCM;
+				objectRepositoryJSONPath = CodeGenerator.objectRepositoryJSONPathCCM;
 				break;
 			default:
 				throw new RuntimeException("Case is not implemented [" + CodeGenerator.app + "]");
