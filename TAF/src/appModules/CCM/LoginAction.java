@@ -50,6 +50,13 @@ public class LoginAction extends BaseAction{
 			  } else {
 				  test.fail(action + " - not present");
 			  }
+			action = "Verify Contact Tracing title present";
+			if(login.verifyPresent_ContactTracingLabel(driver, properties)!=null) {
+				  test.pass(action);
+				  //Thread.sleep(Properties.waitLong * 4);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
 		
 		}catch (Exception e){
 			test.fail(action + " - failed");

@@ -40,6 +40,9 @@ private WebElement IdeclineButton;
 @SearchWith (inPage = Login.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FinishButton")
 private WebElement FinishButton;
 
+@SearchWith (inPage = Login.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ContactTracingLabel")
+private WebElement ContactTracingLabel;
+
 public void fill_UserNameTextBox(String expectedValue, long millis) throws Exception {
 UserNameTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -509,6 +512,86 @@ return waitForObject(driver, properties, Login.PAGE, "FinishButton");
 return null;
 }
 }
+
+public void click_ContactTracingLabel(Properties properties){
+ContactTracingLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ContactTracingLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ContactTracingLabel).click(ContactTracingLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ContactTracingLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ContactTracingLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ContactTracingLabel(){
+return ContactTracingLabel.getText();
+}
+
+public void assertText_ContactTracingLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ContactTracingLabel.getText());
+}
+
+public boolean verifyText_ContactTracingLabel(String expectedValue){
+if(ContactTracingLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ContactTracingLabel(String attributeName, String expectedValue){
+if(ContactTracingLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ContactTracingLabel(WebDriver driver, Properties properties){
+if (getElement_ContactTracingLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Login.PAGE, "ContactTracingLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ContactTracingLabel(driver, properties)==null) return null;
+}
+ContactTracingLabel.isDisplayed();
+return ContactTracingLabel;
+}
+
+public WebElement verifyEnabled_ContactTracingLabel(Properties properties) throws Exception {
+try{
+ContactTracingLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ContactTracingLabel.isEnabled()) {
+throw new Exception("ContactTracingLabel is not Enabled");
+}
+return ContactTracingLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ContactTracingLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Login.PAGE, "ContactTracingLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ContactTracingLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ContactTracingLabel).perform();
+ContactTracingLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -550,6 +633,12 @@ test.pass(action + " - verified");
 }
 action = "Login [FinishButton]";
 if (verifyPresent_FinishButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Login [ContactTracingLabel]";
+if (verifyPresent_ContactTracingLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

@@ -1,8 +1,10 @@
 package appModules.CCM;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 //import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.PageFactory;
@@ -215,6 +217,31 @@ public class ModulesAction extends BaseAction{
 			action = "Click on Reports";
 			if(modules.verifyPresent_ReportsLabel(driver, properties)!=null) {
 				  modules.click_ReportsLabel_JavascriptExecutor(driver, properties);
+				  test.pass(action);
+				  //Thread.sleep(Properties.waitLong * 4);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void GlobalSearch(WebDriver driver,Properties properties, ExtentTest test, String searchString) throws Exception{
+		String action = "";
+		
+		try{
+			pageObjects.CCM.Modules modules = (pageObjects.CCM.Modules)BasePage.getWebPage(pageObjects.CCM.Modules.PAGE, driver);
+			verifyHomeScreenDisplay(driver, properties, test);
+			action = "Enter search text";
+			if(modules.verifyPresent_GlobalSearchTextBox(driver, properties)!=null) {
+				  modules.fill_GlobalSearchTextBox(searchString, 100);
+				  Thread.sleep(properties.waitShort);
+				  String searchResult = ".//span[@title='" + searchString + "']";
+				  WebElement searchList = driver.findElement(By.xpath(searchResult));
+				  Thread.sleep(properties.waitShort);
+				  searchList.click();
 				  test.pass(action);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {

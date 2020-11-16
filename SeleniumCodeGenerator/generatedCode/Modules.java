@@ -49,6 +49,9 @@ private WebElement PHUStageTablesLabel;
 @SearchWith (inPage = Modules.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReportsLabel")
 private WebElement ReportsLabel;
 
+@SearchWith (inPage = Modules.PAGE, locatorsFile = ObjectRepositoryJSON, name = "GlobalSearchTextBox")
+private WebElement GlobalSearchTextBox;
+
 public void click_ContactTracingLabel(Properties properties){
 ContactTracingLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -825,6 +828,87 @@ builder.moveToElement(ReportsLabel).perform();
 ReportsLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void fill_GlobalSearchTextBox(String expectedValue, long millis) throws Exception {
+GlobalSearchTextBox.clear();
+if(expectedValue.trim().length()>0){
+GlobalSearchTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_GlobalSearchTextBox(Properties properties){
+GlobalSearchTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_GlobalSearchTextBox(Properties properties){
+GlobalSearchTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_GlobalSearchTextBox(){
+return GlobalSearchTextBox.getAttribute("value");
+}
+
+public void assertText_GlobalSearchTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, GlobalSearchTextBox.getText());
+}
+
+public boolean verifyText_GlobalSearchTextBox(String expectedValue){
+if(GlobalSearchTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_GlobalSearchTextBox(String attributeName, String expectedValue){
+if(GlobalSearchTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_GlobalSearchTextBox(WebDriver driver, Properties properties){
+if (getElement_GlobalSearchTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Modules.PAGE, "GlobalSearchTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_GlobalSearchTextBox(driver, properties)==null) return null;
+}
+GlobalSearchTextBox.isDisplayed();
+return GlobalSearchTextBox;
+}
+
+public WebElement verifyEnabled_GlobalSearchTextBox(Properties properties) throws Exception {
+try{
+GlobalSearchTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!GlobalSearchTextBox.isEnabled()) {
+throw new Exception("GlobalSearchTextBox is not Enabled");
+}
+return GlobalSearchTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_GlobalSearchTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Modules.PAGE, "GlobalSearchTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_GlobalSearchTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(GlobalSearchTextBox).perform();
+GlobalSearchTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -884,6 +968,12 @@ test.pass(action + " - verified");
 }
 action = "Modules [ReportsLabel]";
 if (verifyPresent_ReportsLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Modules [GlobalSearchTextBox]";
+if (verifyPresent_GlobalSearchTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
