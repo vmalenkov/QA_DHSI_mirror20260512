@@ -21,12 +21,12 @@ import utility.Util;
 public class Login extends BaseTestCase{
 	public String Login_Any(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
-		String action = "Login Any";
+		String action = "Login";
 		try {
 			// Thread.sleep(60000);
 			result = "Pass";
-			
-			switch (properties.environment) {
+			result  = LoginAny(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
+		/*	switch (properties.environment) {
 			case "PROD":
 			case "TRAIN":
 				//result  = Login_PROD(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
@@ -41,7 +41,7 @@ public class Login extends BaseTestCase{
 					test.fail(action + " - ENV is not implemented [" + properties.environment +"]");
 					result = "Fail";
 				}
-			}
+			} */
 			
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, properties, reportFolder);
@@ -52,14 +52,14 @@ public class Login extends BaseTestCase{
 	}
 	
 	
-	public String Login_UAT(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String LoginAny(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
 			// Thread.sleep(60000);
 			result = "Pass";
 
-			action = "LoginPage_UAT";
+			action = "LoginPage";
 			// driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber)-1,
 			// 3));
 			driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));//.navigate().to

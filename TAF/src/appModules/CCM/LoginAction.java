@@ -1,5 +1,8 @@
 package appModules.CCM;
 
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+
 import org.openqa.selenium.Keys;
 //import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
@@ -27,7 +30,16 @@ public class LoginAction extends BaseAction{
 			action = "LoginPage";
 			EnterCredentialsAndLogin(login,new String[]{ user, psw},properties);
 			test.pass(action + " - submitted");
-			
+			if(properties.environment.equals("PROD"))
+			{
+			 JFrame frame = new JFrame();
+             frame.setVisible(true);
+             frame.toFront();
+             frame.setAlwaysOnTop(true);
+			 JOptionPane.showMessageDialog(frame, "Autheticate on app", "Authentication", JOptionPane.INFORMATION_MESSAGE);
+			 frame.setVisible(false);
+             frame.dispose();
+			}
 			action = "ACCEPTABLE USE POLICY";
 			if(login.verifyPresent_AUPLabel(driver, properties)!=null) {
 				  test.pass(action);

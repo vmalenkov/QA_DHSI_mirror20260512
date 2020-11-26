@@ -52,6 +52,9 @@ private WebElement ReportsLabel;
 @SearchWith (inPage = Modules.PAGE, locatorsFile = ObjectRepositoryJSON, name = "GlobalSearchTextBox")
 private WebElement GlobalSearchTextBox;
 
+@SearchWith (inPage = Modules.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchButton")
+private WebElement SearchButton;
+
 public void click_ContactTracingLabel(Properties properties){
 ContactTracingLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -909,6 +912,63 @@ builder.moveToElement(GlobalSearchTextBox).perform();
 GlobalSearchTextBox.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void click_SearchButton(Properties properties){
+SearchButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SearchButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SearchButton).click(SearchButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SearchButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SearchButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_SearchButton(String attributeName, String expectedValue){
+if(SearchButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SearchButton(WebDriver driver, Properties properties){
+if (getElement_SearchButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Modules.PAGE, "SearchButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SearchButton(driver, properties)==null) return null;
+}
+SearchButton.isDisplayed();
+return SearchButton;
+}
+
+public WebElement verifyEnabled_SearchButton(Properties properties) throws Exception {
+try{
+SearchButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SearchButton.isEnabled()) {
+throw new Exception("SearchButton is not Enabled");
+}
+return SearchButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SearchButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Modules.PAGE, "SearchButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -974,6 +1034,12 @@ test.pass(action + " - verified");
 }
 action = "Modules [GlobalSearchTextBox]";
 if (verifyPresent_GlobalSearchTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Modules [SearchButton]";
+if (verifyPresent_SearchButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

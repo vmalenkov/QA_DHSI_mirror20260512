@@ -34,7 +34,8 @@ public class Client extends BaseTestCase{
                      (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5)),
                      (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6)),
                      (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 7)),
-                     (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 8)));
+                     (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 8)),
+                     (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 9)));
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}

@@ -4,10 +4,12 @@ import java.time.LocalDate;
 import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 //import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.PageFactory;
@@ -26,7 +28,7 @@ public class ClientsActions extends BaseAction{
 	
 	private static ca.moh.panorama.client.Client ClientAutoGen = null;
 	public static void createNewClient(WebDriver driver, Properties properties, ExtentTest test, String dataRowNumber, String gender,String lastName,String firstName,String DOB,
-            String streetNb,String streetName,String city,String postalCode) {
+            String streetNb,String streetName,String city,String postalCode,String PHU) {
 		ca.moh.panorama.client.ClientGenerator clientGen = new ca.moh.panorama.client.ClientGenerator();
 		ClientAutoGen = clientGen.getClient();
 		String action = "";
@@ -39,22 +41,22 @@ public class ClientsActions extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			action = "Select client option";
-			if(Clients.verifyPresent_NewClientLabel(driver, properties)!=null) {
+				action = "Select client option";
+				if(Clients.verifyPresent_NewClientLabel(driver, properties)!=null) {
 				  Clients.click_NewClientLabel_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-			  }else {
+				}else {
 				  test.fail(action + " - not present");
-			  }
-			Thread.sleep(properties.waitShort);
-			action = "Click Next button";
-			if(Clients.verifyPresent_NextButton(driver, properties)!=null) {
+				}
+				Thread.sleep(properties.waitShort);
+				action = "Click Next button";
+				if(Clients.verifyPresent_NextButton(driver, properties)!=null) {
 				  Clients.click_NextButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-			  }else {
-				  test.fail(action + " - not present");
-			  }
-			
+				}else {
+				  test.pass(action + " - not present");
+				}
+						
 			if (gender.equals("!RANDOM!")) {
 				gender = (!ClientAutoGen.getGender().equalsIgnoreCase("M")
 							&& !ClientAutoGen.getGender().equalsIgnoreCase("F") ? "O" : ClientAutoGen.getGender());
@@ -134,13 +136,13 @@ public class ClientsActions extends BaseAction{
 				  }
 			
 			 long value = (long) Math.floor(Math.random() * 9_000_000_000L) + 1_000_000_000L;
-			 action = "Enter home phone";
+		/*	 action = "Enter home phone";
 				if(Clients.verifyPresent_HomePhoneTextBox(driver, properties)!=null) {
 					  Clients.fill_HomePhoneTextBox(String.valueOf(value),100);
 					  test.pass(action + " "+ value +" - entered");
 				  }else {
 					  test.fail(action + " - not present");
-				  }
+				  } */
 			 action = "Select Gender";
 				  if(Clients.verifyPresent_GenderList(driver, properties)!= null) {
 					  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 2);", Clients.getElement_GenderLabel(driver, properties));
@@ -161,6 +163,21 @@ public class ClientsActions extends BaseAction{
 				  }else {
 					  test.fail(action + " - not present");
 				  }
+			      if(!PHU.equals("") && !PHU.equals(null))
+			      {
+				  action = "Enter PHU";
+					if(Clients.verifyPresent_PHUTextBox(driver, properties)!=null) {
+						  Clients.fill_PHUTextBox(PHU,100);
+						  Thread.sleep(properties.waitShort);
+						  String searchResult = ".//strong[text()='" + PHU + "']";
+						  WebElement searchList = driver.findElement(By.xpath(searchResult));
+						  Thread.sleep(properties.waitShort);
+						  searchList.click();
+						  test.pass(action + " "+ PHU +" - entered");
+					  }else {
+						  test.fail(action + " - not present");
+					  }
+			      }
 			  Thread.sleep(properties.waitShort);
 			  action = "Click Save button";
 				if(Clients.verifyPresent_SaveButton(driver, properties)!=null) {
@@ -172,6 +189,7 @@ public class ClientsActions extends BaseAction{
 			  
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
+			test.fail("New client not created");
 			e.printStackTrace();
 		}
 		

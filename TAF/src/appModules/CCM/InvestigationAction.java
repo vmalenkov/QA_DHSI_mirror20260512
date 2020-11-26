@@ -1,9 +1,11 @@
 package appModules.CCM;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 //import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.interactions.Actions;
@@ -28,8 +30,12 @@ public class InvestigationAction extends BaseAction{
 			action = "Search Investigation";
 			appModules.CCM.ModulesAction.GlobalSearch(driver, properties, test, searchString);
 			Thread.sleep(properties.waitShort);
-			linkText = investigations.getText_InvestigationTitleLink();
-			if(linkText.equals(searchString))
+			String investigationLinkXPATH = ".//a[@title='" + searchString + "']";
+			  WebElement investigationTab = driver.findElement(By.xpath(investigationLinkXPATH));
+			  Thread.sleep(properties.waitShort);
+			  investigationTab.click();
+			linkText = investigationTab.getText();
+			if(linkText.contains(searchString))
 			test.pass(action + " "+searchString+" - searched");
 			else {
 				  test.fail(action + " - not present");
