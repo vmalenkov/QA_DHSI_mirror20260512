@@ -533,20 +533,8 @@ public class InvestigationAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			action = "Verify WebEmail field";
-			if(investigations.verifyPresent_WebEmailTextBox(driver, properties)!=null) {
-				  test.pass(action);
-			  }else {
-				  test.fail(action + " - not present");
-			  }
 			action = "Verify IPHIS Case ID field";
 			if(investigations.verifyPresent_IPHISCaseIDTextBox(driver, properties)!=null) {
-				  test.pass(action);
-			  }else {
-				  test.fail(action + " - not present");
-			  }
-			action = "Verify Subject field";
-			if(investigations.verifyPresent_SubjectTextBox(driver, properties)!=null) {
 				  test.pass(action);
 			  }else {
 				  test.fail(action + " - not present");
@@ -557,12 +545,25 @@ public class InvestigationAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
+			//Only for SA profile
+		/*	action = "Verify WebEmail field";
+			if(investigations.verifyPresent_WebEmailTextBox(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Subject field";
+			if(investigations.verifyPresent_SubjectTextBox(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
 			action = "Verify Description field";
 			if(investigations.verifyPresent_DescriptionTextBox(driver, properties)!=null) {
 				  test.pass(action);
 			  }else {
 				  test.fail(action + " - not present");
-			  }
+			  } */
 			action = "Verify SourceSystem field";
 			if(investigations.verifyPresent_SourceSystemTextBox(driver, properties)!=null) {
 				try {
