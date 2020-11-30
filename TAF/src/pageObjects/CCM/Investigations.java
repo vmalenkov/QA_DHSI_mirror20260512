@@ -499,6 +499,63 @@ private WebElement RelatedInvestigationsLabel;
 @SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InvestigationHistoryLabel")
 private WebElement InvestigationHistoryLabel;
 
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientDetailsLink")
+private WebElement ClientDetailsLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NameLabel")
+private WebElement NameLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewInfoAvailableWebElement")
+private WebElement NewInfoAvailableWebElement;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AliasLabel")
+private WebElement AliasLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EmailLabel")
+private WebElement EmailLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EmailTextLink")
+private WebElement EmailTextLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HomePhoneLabel")
+private WebElement HomePhoneLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DOBLabel")
+private WebElement DOBLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "MobileLabel")
+private WebElement MobileLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgeLabel")
+private WebElement AgeLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PhoneLabel")
+private WebElement PhoneLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "WorkPhoneLabel")
+private WebElement WorkPhoneLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "IsHighRiskWebElement")
+private WebElement IsHighRiskWebElement;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PreferredLanguageLabel")
+private WebElement PreferredLanguageLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "IsHealthCareWorkerWebElement")
+private WebElement IsHealthCareWorkerWebElement;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "IsinCongregateSettingWebElement")
+private WebElement IsinCongregateSettingWebElement;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HCNLabel")
+private WebElement HCNLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "VAReportedResultLabel")
+private WebElement VAReportedResultLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddressLabel")
+private WebElement AddressLabel;
+
 public void click_InvestigationTitleLink(Properties properties){
 InvestigationTitleLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -11691,6 +11748,1450 @@ builder.moveToElement(InvestigationHistoryLabel).perform();
 InvestigationHistoryLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void click_ClientDetailsLink(Properties properties){
+ClientDetailsLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientDetailsLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientDetailsLink).click(ClientDetailsLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientDetailsLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ClientDetailsLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ClientDetailsLink(){
+return ClientDetailsLink.getText();
+}
+
+public void assertText_ClientDetailsLink(String expectedValue){
+Assert.assertEquals(expectedValue, ClientDetailsLink.getText());
+}
+
+public boolean verifyText_ClientDetailsLink(String expectedValue){
+if(ClientDetailsLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ClientDetailsLink(String attributeName, String expectedValue){
+if(ClientDetailsLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ClientDetailsLink(WebDriver driver, Properties properties){
+if (getElement_ClientDetailsLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "ClientDetailsLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientDetailsLink(driver, properties)==null) return null;
+}
+ClientDetailsLink.isDisplayed();
+return ClientDetailsLink;
+}
+
+public WebElement verifyEnabled_ClientDetailsLink(Properties properties) throws Exception {
+try{
+ClientDetailsLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ClientDetailsLink.isEnabled()) {
+throw new Exception("ClientDetailsLink is not Enabled");
+}
+return ClientDetailsLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientDetailsLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "ClientDetailsLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ClientDetailsLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientDetailsLink).perform();
+ClientDetailsLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NameLabel(Properties properties){
+NameLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NameLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NameLabel).click(NameLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NameLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NameLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NameLabel(){
+return NameLabel.getText();
+}
+
+public void assertText_NameLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NameLabel.getText());
+}
+
+public boolean verifyText_NameLabel(String expectedValue){
+if(NameLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NameLabel(String attributeName, String expectedValue){
+if(NameLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NameLabel(WebDriver driver, Properties properties){
+if (getElement_NameLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NameLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NameLabel(driver, properties)==null) return null;
+}
+NameLabel.isDisplayed();
+return NameLabel;
+}
+
+public WebElement verifyEnabled_NameLabel(Properties properties) throws Exception {
+try{
+NameLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NameLabel.isEnabled()) {
+throw new Exception("NameLabel is not Enabled");
+}
+return NameLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NameLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NameLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NameLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NameLabel).perform();
+NameLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewInfoAvailableWebElement(Properties properties){
+NewInfoAvailableWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewInfoAvailableWebElement(){
+return NewInfoAvailableWebElement.getText();
+}
+
+public void assertText_NewInfoAvailableWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, NewInfoAvailableWebElement.getText());
+}
+
+public boolean verifyText_NewInfoAvailableWebElement(String expectedValue){
+if(NewInfoAvailableWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewInfoAvailableWebElement(String attributeName, String expectedValue){
+if(NewInfoAvailableWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewInfoAvailableWebElement(WebDriver driver, Properties properties){
+if (getElement_NewInfoAvailableWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewInfoAvailableWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewInfoAvailableWebElement(driver, properties)==null) return null;
+}
+NewInfoAvailableWebElement.isDisplayed();
+return NewInfoAvailableWebElement;
+}
+
+public WebElement verifyEnabled_NewInfoAvailableWebElement(Properties properties) throws Exception {
+try{
+NewInfoAvailableWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewInfoAvailableWebElement.isEnabled()) {
+throw new Exception("NewInfoAvailableWebElement is not Enabled");
+}
+return NewInfoAvailableWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewInfoAvailableWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewInfoAvailableWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_AliasLabel(Properties properties){
+AliasLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AliasLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AliasLabel).click(AliasLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AliasLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AliasLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AliasLabel(){
+return AliasLabel.getText();
+}
+
+public void assertText_AliasLabel(String expectedValue){
+Assert.assertEquals(expectedValue, AliasLabel.getText());
+}
+
+public boolean verifyText_AliasLabel(String expectedValue){
+if(AliasLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AliasLabel(String attributeName, String expectedValue){
+if(AliasLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AliasLabel(WebDriver driver, Properties properties){
+if (getElement_AliasLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "AliasLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AliasLabel(driver, properties)==null) return null;
+}
+AliasLabel.isDisplayed();
+return AliasLabel;
+}
+
+public WebElement verifyEnabled_AliasLabel(Properties properties) throws Exception {
+try{
+AliasLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AliasLabel.isEnabled()) {
+throw new Exception("AliasLabel is not Enabled");
+}
+return AliasLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AliasLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "AliasLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AliasLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AliasLabel).perform();
+AliasLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EmailLabel(Properties properties){
+EmailLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EmailLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EmailLabel).click(EmailLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EmailLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", EmailLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_EmailLabel(){
+return EmailLabel.getText();
+}
+
+public void assertText_EmailLabel(String expectedValue){
+Assert.assertEquals(expectedValue, EmailLabel.getText());
+}
+
+public boolean verifyText_EmailLabel(String expectedValue){
+if(EmailLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_EmailLabel(String attributeName, String expectedValue){
+if(EmailLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_EmailLabel(WebDriver driver, Properties properties){
+if (getElement_EmailLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "EmailLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EmailLabel(driver, properties)==null) return null;
+}
+EmailLabel.isDisplayed();
+return EmailLabel;
+}
+
+public WebElement verifyEnabled_EmailLabel(Properties properties) throws Exception {
+try{
+EmailLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!EmailLabel.isEnabled()) {
+throw new Exception("EmailLabel is not Enabled");
+}
+return EmailLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_EmailLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "EmailLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_EmailLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EmailLabel).perform();
+EmailLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EmailTextLink(Properties properties){
+EmailTextLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EmailTextLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EmailTextLink).click(EmailTextLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EmailTextLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", EmailTextLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_EmailTextLink(){
+return EmailTextLink.getText();
+}
+
+public void assertText_EmailTextLink(String expectedValue){
+Assert.assertEquals(expectedValue, EmailTextLink.getText());
+}
+
+public boolean verifyText_EmailTextLink(String expectedValue){
+if(EmailTextLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_EmailTextLink(String attributeName, String expectedValue){
+if(EmailTextLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_EmailTextLink(WebDriver driver, Properties properties){
+if (getElement_EmailTextLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "EmailTextLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EmailTextLink(driver, properties)==null) return null;
+}
+EmailTextLink.isDisplayed();
+return EmailTextLink;
+}
+
+public WebElement verifyEnabled_EmailTextLink(Properties properties) throws Exception {
+try{
+EmailTextLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!EmailTextLink.isEnabled()) {
+throw new Exception("EmailTextLink is not Enabled");
+}
+return EmailTextLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_EmailTextLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "EmailTextLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_EmailTextLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EmailTextLink).perform();
+EmailTextLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HomePhoneLabel(Properties properties){
+HomePhoneLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HomePhoneLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(HomePhoneLabel).click(HomePhoneLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HomePhoneLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", HomePhoneLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_HomePhoneLabel(){
+return HomePhoneLabel.getText();
+}
+
+public void assertText_HomePhoneLabel(String expectedValue){
+Assert.assertEquals(expectedValue, HomePhoneLabel.getText());
+}
+
+public boolean verifyText_HomePhoneLabel(String expectedValue){
+if(HomePhoneLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_HomePhoneLabel(String attributeName, String expectedValue){
+if(HomePhoneLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_HomePhoneLabel(WebDriver driver, Properties properties){
+if (getElement_HomePhoneLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "HomePhoneLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HomePhoneLabel(driver, properties)==null) return null;
+}
+HomePhoneLabel.isDisplayed();
+return HomePhoneLabel;
+}
+
+public WebElement verifyEnabled_HomePhoneLabel(Properties properties) throws Exception {
+try{
+HomePhoneLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!HomePhoneLabel.isEnabled()) {
+throw new Exception("HomePhoneLabel is not Enabled");
+}
+return HomePhoneLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HomePhoneLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "HomePhoneLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_HomePhoneLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(HomePhoneLabel).perform();
+HomePhoneLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DOBLabel(Properties properties){
+DOBLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DOBLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(DOBLabel).click(DOBLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DOBLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", DOBLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_DOBLabel(){
+return DOBLabel.getText();
+}
+
+public void assertText_DOBLabel(String expectedValue){
+Assert.assertEquals(expectedValue, DOBLabel.getText());
+}
+
+public boolean verifyText_DOBLabel(String expectedValue){
+if(DOBLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_DOBLabel(String attributeName, String expectedValue){
+if(DOBLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_DOBLabel(WebDriver driver, Properties properties){
+if (getElement_DOBLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "DOBLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DOBLabel(driver, properties)==null) return null;
+}
+DOBLabel.isDisplayed();
+return DOBLabel;
+}
+
+public WebElement verifyEnabled_DOBLabel(Properties properties) throws Exception {
+try{
+DOBLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DOBLabel.isEnabled()) {
+throw new Exception("DOBLabel is not Enabled");
+}
+return DOBLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_DOBLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "DOBLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_DOBLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(DOBLabel).perform();
+DOBLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_MobileLabel(Properties properties){
+MobileLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_MobileLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(MobileLabel).click(MobileLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_MobileLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", MobileLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_MobileLabel(){
+return MobileLabel.getText();
+}
+
+public void assertText_MobileLabel(String expectedValue){
+Assert.assertEquals(expectedValue, MobileLabel.getText());
+}
+
+public boolean verifyText_MobileLabel(String expectedValue){
+if(MobileLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_MobileLabel(String attributeName, String expectedValue){
+if(MobileLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_MobileLabel(WebDriver driver, Properties properties){
+if (getElement_MobileLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "MobileLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_MobileLabel(driver, properties)==null) return null;
+}
+MobileLabel.isDisplayed();
+return MobileLabel;
+}
+
+public WebElement verifyEnabled_MobileLabel(Properties properties) throws Exception {
+try{
+MobileLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!MobileLabel.isEnabled()) {
+throw new Exception("MobileLabel is not Enabled");
+}
+return MobileLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_MobileLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "MobileLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_MobileLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(MobileLabel).perform();
+MobileLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgeLabel(Properties properties){
+AgeLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgeLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AgeLabel).click(AgeLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgeLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AgeLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AgeLabel(){
+return AgeLabel.getText();
+}
+
+public void assertText_AgeLabel(String expectedValue){
+Assert.assertEquals(expectedValue, AgeLabel.getText());
+}
+
+public boolean verifyText_AgeLabel(String expectedValue){
+if(AgeLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AgeLabel(String attributeName, String expectedValue){
+if(AgeLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AgeLabel(WebDriver driver, Properties properties){
+if (getElement_AgeLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "AgeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AgeLabel(driver, properties)==null) return null;
+}
+AgeLabel.isDisplayed();
+return AgeLabel;
+}
+
+public WebElement verifyEnabled_AgeLabel(Properties properties) throws Exception {
+try{
+AgeLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AgeLabel.isEnabled()) {
+throw new Exception("AgeLabel is not Enabled");
+}
+return AgeLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AgeLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "AgeLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AgeLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AgeLabel).perform();
+AgeLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PhoneLabel(Properties properties){
+PhoneLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PhoneLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PhoneLabel).click(PhoneLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PhoneLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", PhoneLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PhoneLabel(){
+return PhoneLabel.getText();
+}
+
+public void assertText_PhoneLabel(String expectedValue){
+Assert.assertEquals(expectedValue, PhoneLabel.getText());
+}
+
+public boolean verifyText_PhoneLabel(String expectedValue){
+if(PhoneLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PhoneLabel(String attributeName, String expectedValue){
+if(PhoneLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PhoneLabel(WebDriver driver, Properties properties){
+if (getElement_PhoneLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "PhoneLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PhoneLabel(driver, properties)==null) return null;
+}
+PhoneLabel.isDisplayed();
+return PhoneLabel;
+}
+
+public WebElement verifyEnabled_PhoneLabel(Properties properties) throws Exception {
+try{
+PhoneLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PhoneLabel.isEnabled()) {
+throw new Exception("PhoneLabel is not Enabled");
+}
+return PhoneLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PhoneLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "PhoneLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PhoneLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PhoneLabel).perform();
+PhoneLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_WorkPhoneLabel(Properties properties){
+WorkPhoneLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_WorkPhoneLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(WorkPhoneLabel).click(WorkPhoneLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_WorkPhoneLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", WorkPhoneLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_WorkPhoneLabel(){
+return WorkPhoneLabel.getText();
+}
+
+public void assertText_WorkPhoneLabel(String expectedValue){
+Assert.assertEquals(expectedValue, WorkPhoneLabel.getText());
+}
+
+public boolean verifyText_WorkPhoneLabel(String expectedValue){
+if(WorkPhoneLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_WorkPhoneLabel(String attributeName, String expectedValue){
+if(WorkPhoneLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_WorkPhoneLabel(WebDriver driver, Properties properties){
+if (getElement_WorkPhoneLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "WorkPhoneLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_WorkPhoneLabel(driver, properties)==null) return null;
+}
+WorkPhoneLabel.isDisplayed();
+return WorkPhoneLabel;
+}
+
+public WebElement verifyEnabled_WorkPhoneLabel(Properties properties) throws Exception {
+try{
+WorkPhoneLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!WorkPhoneLabel.isEnabled()) {
+throw new Exception("WorkPhoneLabel is not Enabled");
+}
+return WorkPhoneLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_WorkPhoneLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "WorkPhoneLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_WorkPhoneLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(WorkPhoneLabel).perform();
+WorkPhoneLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_IsHighRiskWebElement(Properties properties){
+IsHighRiskWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_IsHighRiskWebElement(){
+return IsHighRiskWebElement.getText();
+}
+
+public void assertText_IsHighRiskWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, IsHighRiskWebElement.getText());
+}
+
+public boolean verifyText_IsHighRiskWebElement(String expectedValue){
+if(IsHighRiskWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_IsHighRiskWebElement(String attributeName, String expectedValue){
+if(IsHighRiskWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_IsHighRiskWebElement(WebDriver driver, Properties properties){
+if (getElement_IsHighRiskWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "IsHighRiskWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_IsHighRiskWebElement(driver, properties)==null) return null;
+}
+IsHighRiskWebElement.isDisplayed();
+return IsHighRiskWebElement;
+}
+
+public WebElement verifyEnabled_IsHighRiskWebElement(Properties properties) throws Exception {
+try{
+IsHighRiskWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!IsHighRiskWebElement.isEnabled()) {
+throw new Exception("IsHighRiskWebElement is not Enabled");
+}
+return IsHighRiskWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_IsHighRiskWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "IsHighRiskWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_PreferredLanguageLabel(Properties properties){
+PreferredLanguageLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PreferredLanguageLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PreferredLanguageLabel).click(PreferredLanguageLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PreferredLanguageLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", PreferredLanguageLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PreferredLanguageLabel(){
+return PreferredLanguageLabel.getText();
+}
+
+public void assertText_PreferredLanguageLabel(String expectedValue){
+Assert.assertEquals(expectedValue, PreferredLanguageLabel.getText());
+}
+
+public boolean verifyText_PreferredLanguageLabel(String expectedValue){
+if(PreferredLanguageLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PreferredLanguageLabel(String attributeName, String expectedValue){
+if(PreferredLanguageLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PreferredLanguageLabel(WebDriver driver, Properties properties){
+if (getElement_PreferredLanguageLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "PreferredLanguageLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PreferredLanguageLabel(driver, properties)==null) return null;
+}
+PreferredLanguageLabel.isDisplayed();
+return PreferredLanguageLabel;
+}
+
+public WebElement verifyEnabled_PreferredLanguageLabel(Properties properties) throws Exception {
+try{
+PreferredLanguageLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PreferredLanguageLabel.isEnabled()) {
+throw new Exception("PreferredLanguageLabel is not Enabled");
+}
+return PreferredLanguageLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PreferredLanguageLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "PreferredLanguageLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PreferredLanguageLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PreferredLanguageLabel).perform();
+PreferredLanguageLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_IsHealthCareWorkerWebElement(Properties properties){
+IsHealthCareWorkerWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_IsHealthCareWorkerWebElement(){
+return IsHealthCareWorkerWebElement.getText();
+}
+
+public void assertText_IsHealthCareWorkerWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, IsHealthCareWorkerWebElement.getText());
+}
+
+public boolean verifyText_IsHealthCareWorkerWebElement(String expectedValue){
+if(IsHealthCareWorkerWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_IsHealthCareWorkerWebElement(String attributeName, String expectedValue){
+if(IsHealthCareWorkerWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_IsHealthCareWorkerWebElement(WebDriver driver, Properties properties){
+if (getElement_IsHealthCareWorkerWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "IsHealthCareWorkerWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_IsHealthCareWorkerWebElement(driver, properties)==null) return null;
+}
+IsHealthCareWorkerWebElement.isDisplayed();
+return IsHealthCareWorkerWebElement;
+}
+
+public WebElement verifyEnabled_IsHealthCareWorkerWebElement(Properties properties) throws Exception {
+try{
+IsHealthCareWorkerWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!IsHealthCareWorkerWebElement.isEnabled()) {
+throw new Exception("IsHealthCareWorkerWebElement is not Enabled");
+}
+return IsHealthCareWorkerWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_IsHealthCareWorkerWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "IsHealthCareWorkerWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_IsinCongregateSettingWebElement(Properties properties){
+IsinCongregateSettingWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_IsinCongregateSettingWebElement(){
+return IsinCongregateSettingWebElement.getText();
+}
+
+public void assertText_IsinCongregateSettingWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, IsinCongregateSettingWebElement.getText());
+}
+
+public boolean verifyText_IsinCongregateSettingWebElement(String expectedValue){
+if(IsinCongregateSettingWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_IsinCongregateSettingWebElement(String attributeName, String expectedValue){
+if(IsinCongregateSettingWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_IsinCongregateSettingWebElement(WebDriver driver, Properties properties){
+if (getElement_IsinCongregateSettingWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "IsinCongregateSettingWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_IsinCongregateSettingWebElement(driver, properties)==null) return null;
+}
+IsinCongregateSettingWebElement.isDisplayed();
+return IsinCongregateSettingWebElement;
+}
+
+public WebElement verifyEnabled_IsinCongregateSettingWebElement(Properties properties) throws Exception {
+try{
+IsinCongregateSettingWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!IsinCongregateSettingWebElement.isEnabled()) {
+throw new Exception("IsinCongregateSettingWebElement is not Enabled");
+}
+return IsinCongregateSettingWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_IsinCongregateSettingWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "IsinCongregateSettingWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_HCNLabel(Properties properties){
+HCNLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HCNLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(HCNLabel).click(HCNLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HCNLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", HCNLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_HCNLabel(){
+return HCNLabel.getText();
+}
+
+public void assertText_HCNLabel(String expectedValue){
+Assert.assertEquals(expectedValue, HCNLabel.getText());
+}
+
+public boolean verifyText_HCNLabel(String expectedValue){
+if(HCNLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_HCNLabel(String attributeName, String expectedValue){
+if(HCNLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_HCNLabel(WebDriver driver, Properties properties){
+if (getElement_HCNLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "HCNLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HCNLabel(driver, properties)==null) return null;
+}
+HCNLabel.isDisplayed();
+return HCNLabel;
+}
+
+public WebElement verifyEnabled_HCNLabel(Properties properties) throws Exception {
+try{
+HCNLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!HCNLabel.isEnabled()) {
+throw new Exception("HCNLabel is not Enabled");
+}
+return HCNLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HCNLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "HCNLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_HCNLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(HCNLabel).perform();
+HCNLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_VAReportedResultLabel(Properties properties){
+VAReportedResultLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_VAReportedResultLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(VAReportedResultLabel).click(VAReportedResultLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_VAReportedResultLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", VAReportedResultLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_VAReportedResultLabel(){
+return VAReportedResultLabel.getText();
+}
+
+public void assertText_VAReportedResultLabel(String expectedValue){
+Assert.assertEquals(expectedValue, VAReportedResultLabel.getText());
+}
+
+public boolean verifyText_VAReportedResultLabel(String expectedValue){
+if(VAReportedResultLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_VAReportedResultLabel(String attributeName, String expectedValue){
+if(VAReportedResultLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_VAReportedResultLabel(WebDriver driver, Properties properties){
+if (getElement_VAReportedResultLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "VAReportedResultLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_VAReportedResultLabel(driver, properties)==null) return null;
+}
+VAReportedResultLabel.isDisplayed();
+return VAReportedResultLabel;
+}
+
+public WebElement verifyEnabled_VAReportedResultLabel(Properties properties) throws Exception {
+try{
+VAReportedResultLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!VAReportedResultLabel.isEnabled()) {
+throw new Exception("VAReportedResultLabel is not Enabled");
+}
+return VAReportedResultLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_VAReportedResultLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "VAReportedResultLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_VAReportedResultLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(VAReportedResultLabel).perform();
+VAReportedResultLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddressLabel(Properties properties){
+AddressLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddressLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AddressLabel).click(AddressLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddressLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AddressLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AddressLabel(){
+return AddressLabel.getText();
+}
+
+public void assertText_AddressLabel(String expectedValue){
+Assert.assertEquals(expectedValue, AddressLabel.getText());
+}
+
+public boolean verifyText_AddressLabel(String expectedValue){
+if(AddressLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AddressLabel(String attributeName, String expectedValue){
+if(AddressLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddressLabel(WebDriver driver, Properties properties){
+if (getElement_AddressLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "AddressLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddressLabel(driver, properties)==null) return null;
+}
+AddressLabel.isDisplayed();
+return AddressLabel;
+}
+
+public WebElement verifyEnabled_AddressLabel(Properties properties) throws Exception {
+try{
+AddressLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddressLabel.isEnabled()) {
+throw new Exception("AddressLabel is not Enabled");
+}
+return AddressLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddressLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "AddressLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AddressLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AddressLabel).perform();
+AddressLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -12650,6 +14151,120 @@ test.pass(action + " - verified");
 }
 action = "Investigations [InvestigationHistoryLabel]";
 if (verifyPresent_InvestigationHistoryLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [ClientDetailsLink]";
+if (verifyPresent_ClientDetailsLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NameLabel]";
+if (verifyPresent_NameLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewInfoAvailableWebElement]";
+if (verifyPresent_NewInfoAvailableWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [AliasLabel]";
+if (verifyPresent_AliasLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [EmailLabel]";
+if (verifyPresent_EmailLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [EmailTextLink]";
+if (verifyPresent_EmailTextLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [HomePhoneLabel]";
+if (verifyPresent_HomePhoneLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [DOBLabel]";
+if (verifyPresent_DOBLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [MobileLabel]";
+if (verifyPresent_MobileLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [AgeLabel]";
+if (verifyPresent_AgeLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [PhoneLabel]";
+if (verifyPresent_PhoneLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [WorkPhoneLabel]";
+if (verifyPresent_WorkPhoneLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [IsHighRiskWebElement]";
+if (verifyPresent_IsHighRiskWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [PreferredLanguageLabel]";
+if (verifyPresent_PreferredLanguageLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [IsHealthCareWorkerWebElement]";
+if (verifyPresent_IsHealthCareWorkerWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [IsinCongregateSettingWebElement]";
+if (verifyPresent_IsinCongregateSettingWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [HCNLabel]";
+if (verifyPresent_HCNLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [VAReportedResultLabel]";
+if (verifyPresent_VAReportedResultLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [AddressLabel]";
+if (verifyPresent_AddressLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

@@ -672,7 +672,132 @@ public class InvestigationAction extends BaseAction{
 			  }
 		}
 		catch (Exception e){
-			
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void VerifyClientDetailsFields(WebDriver driver,Properties properties, ExtentTest test, String clientName) throws Exception{
+		String action = "";
+		try{
+			pageObjects.CCM.Investigations investigations = (pageObjects.CCM.Investigations)BasePage.getWebPage(pageObjects.CCM.Investigations.PAGE, driver);
+			action = "Verify Client Details title";
+			if(investigations.verifyPresent_ClientDetailsLink(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Client Name filed";
+			if(investigations.verifyPresent_NameLabel(driver, properties)!=null) {
+				  if(clientName.equals(investigations.getText_NameLabel().trim()))
+				  {
+				  test.pass(action + "Client Name: " + investigations.getText_NameLabel());
+				  }
+				  else {
+					  test.fail(action + " - Client name does not match actual:" + investigations.getText_NameLabel());
+				  }
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify New Info Available checkbox";
+			if(investigations.verifyPresent_NewInfoAvailableWebElement(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Alias filed";
+			if(investigations.verifyPresent_AliasLabel(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Email filed";
+			if(investigations.verifyPresent_EmailLabel(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Home Phone filed";
+			if(investigations.verifyPresent_HomePhoneLabel(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify DOB filed";
+			if(investigations.verifyPresent_DOBLabel(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Mobile filed";
+			if(investigations.verifyPresent_MobileLabel(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Age filed";
+			if(investigations.verifyPresent_AgeLabel(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Phone filed";
+			if(investigations.verifyPresent_PhoneLabel(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Work Phone filed";
+			if(investigations.verifyPresent_WorkPhoneLabel(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Is High Risk? checkbox";
+			if(investigations.verifyPresent_IsHighRiskWebElement(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Preferred Language filed";
+			if(investigations.verifyPresent_PreferredLanguageLabel(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Is Health Care Worker? checkbox";
+			if(investigations.verifyPresent_IsHealthCareWorkerWebElement(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Is in Congregate Setting? checkbox";
+			if(investigations.verifyPresent_IsinCongregateSettingWebElement(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify HCN filed";
+			if(investigations.verifyPresent_HCNLabel(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify VA Reported Result filed";
+			if(investigations.verifyPresent_VAReportedResultLabel(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Address filed";
+			if(investigations.verifyPresent_AddressLabel(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			}
+		    catch (Exception e){
+			test.fail(action +" - failed");
 			throw e;
 		}
 	}

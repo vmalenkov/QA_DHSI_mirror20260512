@@ -54,4 +54,21 @@ public class Investigation extends BaseTestCase{
 		Util.printLog(test,action + " - " + result,5,properties);
 		return result;
 	}
+	public String VerifyClientDetailsFieldsOnInvestigation(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
+			String result, String reportFolder) throws IOException {
+		String action = "";
+		try {
+			// Thread.sleep(60000);
+			result = "Pass";
+			//action = "Search investigation";
+			appModules.CCM.InvestigationAction.VerifyClientDetailsFields(driver, properties, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)));
+			if (test.getStatus() != Status.PASS) {
+				result = "Fail";
+			}
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+		}
+		Util.printLog(test,action + " - " + result,5,properties);
+		return result;
+	}
 }
