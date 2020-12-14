@@ -169,7 +169,7 @@ public class ClientsActions extends BaseAction{
 					if(Clients.verifyPresent_PHUTextBox(driver, properties)!=null) {
 						  Clients.fill_PHUTextBox(PHU,100);
 						  Thread.sleep(properties.waitShort);
-						  String searchResult = ".//strong[text()='" + PHU + "']";
+						  String searchResult = ".//strong[contains(text(),'" + PHU + "')]";
 						  WebElement searchList = driver.findElement(By.xpath(searchResult));
 						  Thread.sleep(properties.waitShort);
 						  searchList.click();
@@ -195,5 +195,27 @@ public class ClientsActions extends BaseAction{
 		
 	}
 	
-	
+	public static void SearchClient(WebDriver driver,Properties properties, ExtentTest test, String searchString) throws Exception{
+		String action = "";
+		String linkText="";
+		try{
+			//pageObjects.CCM.Investigations investigations = (pageObjects.CCM.Investigations)BasePage.getWebPage(pageObjects.CCM.Investigations.PAGE, driver);
+			action = "Search Client";
+			appModules.CCM.ModulesAction.GlobalSearch(driver, properties, test, searchString);
+			Thread.sleep(properties.waitShort);
+			String clientLinkXPATH = ".//a[@title='" + searchString + "']";
+			  WebElement clientTab = driver.findElement(By.xpath(clientLinkXPATH));
+			  Thread.sleep(properties.waitShort);
+			  clientTab.click();
+			linkText = clientTab.getText();
+			if(linkText.contains(searchString))
+			test.pass(action + " "+searchString+" - searched");
+			else {
+				  test.fail(action + " - not present");
+			 }
+			}catch (Exception e){
+			test.fail(action + linkText + "is not equal to "+ searchString +" - failed");
+			throw e;
+		}
+	}
 }

@@ -556,6 +556,497 @@ private WebElement VAReportedResultLabel;
 @SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddressLabel")
 private WebElement AddressLabel;
 
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CreateNewInvestigationsLink")
+private WebElement CreateNewInvestigationsLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewInvestigationLabel")
+private WebElement NewInvestigationLabel;
+private String defaultvalue_NewInvestigationLabel = "New Investigation";
+public String defaultvalue_NewInvestigationLabel (){
+return defaultvalue_NewInvestigationLabel;
+}
+
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CaseInvestigationLabel")
+private WebElement CaseInvestigationLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ContactOutreachInvestigationLabel")
+private WebElement ContactOutreachInvestigationLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CancelButton")
+private WebElement CancelButton;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NextButton")
+private WebElement NextButton;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseLabel")
+private WebElement NewCaseLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseInvestigationOriginLink")
+private WebElement NewCaseInvestigationOriginLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseEmailLink")
+private WebElement NewCaseEmailLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCasePhoneLink")
+private WebElement NewCasePhoneLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseWebLink")
+private WebElement NewCaseWebLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseWebFlowLink")
+private WebElement NewCaseWebFlowLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseTestResultLink")
+private WebElement NewCaseTestResultLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseFaxLink")
+private WebElement NewCaseFaxLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseLabResultLink")
+private WebElement NewCaseLabResultLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseCOVIDAlertLink")
+private WebElement NewCaseCOVIDAlertLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClassificationLink")
+private WebElement NewCaseClassificationLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseConfirmedLink")
+private WebElement NewCaseConfirmedLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseIgnoreLink")
+private WebElement NewCaseIgnoreLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseProbableLink")
+private WebElement NewCaseProbableLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCasePersonUnderInvestigationLink")
+private WebElement NewCasePersonUnderInvestigationLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDoesNotMeetLink")
+private WebElement NewCaseDoesNotMeetLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDetailsLabel")
+private WebElement NewCaseDetailsLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseReportedDateTextBox")
+private WebElement NewCaseReportedDateTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseReportedDateTimeTextBox")
+private WebElement NewCaseReportedDateTimeTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseInvestigationStartDateTextBox")
+private WebElement NewCaseInvestigationStartDateTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseRiskCategoryLink")
+private WebElement NewCaseRiskCategoryLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseHighRiskLink")
+private WebElement NewCaseHighRiskLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseMediumRiskLink")
+private WebElement NewCaseMediumRiskLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseLowRiskLink")
+private WebElement NewCaseLowRiskLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseNewLabResultWebElement")
+private WebElement NewCaseNewLabResultWebElement;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseEpisodeDateWebElement")
+private WebElement NewCaseEpisodeDateWebElement;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDiseaseGroupLink")
+private WebElement NewCaseDiseaseGroupLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseRespiratoryDirectContactLink")
+private WebElement NewCaseRespiratoryDirectContactLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDiseaseLink")
+private WebElement NewCaseDiseaseLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseAetiologicAgentLink")
+private WebElement NewCaseAetiologicAgentLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseAetiologicSubtypeLink")
+private WebElement NewCaseAetiologicSubtypeLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseGroupLink")
+private WebElement NewCaseGroupLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseCommunityContactTriageLink")
+private WebElement NewCaseCommunityContactTriageLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseCommunityCaseTriageLink")
+private WebElement NewCaseCommunityCaseTriageLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseCDLUTriageLink")
+private WebElement NewCaseCDLUTriageLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseChildCareTeamTriageLink")
+private WebElement NewCaseChildCareTeamTriageLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseLongTermCareTriageLink")
+private WebElement NewCaseLongTermCareTriageLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseSchoolTeamTriageLink")
+private WebElement NewCaseSchoolTeamTriageLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseShelterTeamTriageLink")
+private WebElement NewCaseShelterTeamTriageLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseAdminQueueLink")
+private WebElement NewCaseAdminQueueLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseTeamsLink")
+private WebElement NewCaseTeamsLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseVASurveySentWebElement")
+private WebElement NewCaseVASurveySentWebElement;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseVASurveyCompletedWebElement")
+private WebElement NewCaseVASurveyCompletedWebElement;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseVASurveySentDateWebElement")
+private WebElement NewCaseVASurveySentDateWebElement;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseVASurveyCompletedDateWebElement")
+private WebElement NewCaseVASurveyCompletedDateWebElement;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseVASurveyPartiallyCompletedWebElement")
+private WebElement NewCaseVASurveyPartiallyCompletedWebElement;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseAbleToSelfIsolateWebElement")
+private WebElement NewCaseAbleToSelfIsolateWebElement;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseVASurveyPartiallyCompletedDateWebElement")
+private WebElement NewCaseVASurveyPartiallyCompletedDateWebElement;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseVATermsAcceptedWebElement")
+private WebElement NewCaseVATermsAcceptedWebElement;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseFollowUpOutcomeLink")
+private WebElement NewCaseFollowUpOutcomeLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseFollowUpCompletedLink")
+private WebElement NewCaseFollowUpCompletedLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseFollowUpPartiallycompletedLink")
+private WebElement NewCaseFollowUpPartiallycompletedLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseFollowUpReferredToLBOHLink")
+private WebElement NewCaseFollowUpReferredToLBOHLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseFollowUpCouldNotReachedLink")
+private WebElement NewCaseFollowUpCouldNotReachedLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseFollowUpRefusedInterviewLink")
+private WebElement NewCaseFollowUpRefusedInterviewLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseFollowUpDiagnosedLink")
+private WebElement NewCaseFollowUpDiagnosedLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseInterviewCompletedDateTextBox")
+private WebElement NewCaseInterviewCompletedDateTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseInterviewCompletedTimeTextBox")
+private WebElement NewCaseInterviewCompletedTimeTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseIsolationInstructionsCheckBox")
+private WebElement NewCaseIsolationInstructionsCheckBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseNoContactsCheckBox")
+private WebElement NewCaseNoContactsCheckBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseConsentsForContactsCheckBox")
+private WebElement NewCaseConsentsForContactsCheckBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseRefusalForContactsCheckBox")
+private WebElement NewCaseRefusalForContactsCheckBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDispositionLink")
+private WebElement NewCaseDispositionLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDispositionPendingLink")
+private WebElement NewCaseDispositionPendingLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDispositionIgnoreLink")
+private WebElement NewCaseDispositionIgnoreLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDispositionCompleteLink")
+private WebElement NewCaseDispositionCompleteLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDispositionLostToFollowupLink")
+private WebElement NewCaseDispositionLostToFollowupLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDispositionUntraceableLink")
+private WebElement NewCaseDispositionUntraceableLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDispositionReferredToFNIHBLink")
+private WebElement NewCaseDispositionReferredToFNIHBLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDispositionEnteredInErrorLink")
+private WebElement NewCaseDispositionEnteredInErrorLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDispositionConfirmedLink")
+private WebElement NewCaseDispositionConfirmedLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDispositionNotMeetLink")
+private WebElement NewCaseDispositionNotMeetLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDispositionDateTextBox")
+private WebElement NewCaseDispositionDateTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDispositionTimeTextBox")
+private WebElement NewCaseDispositionTimeTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseInvestigationOutbreakTextBox")
+private WebElement NewCaseInvestigationOutbreakTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseLocationTextBox")
+private WebElement NewCaseLocationTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDHUTextBox")
+private WebElement NewCaseDHUTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCasePermAddAdditionalInfoLabel")
+private WebElement NewCasePermAddAdditionalInfoLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCasePermanentStreetLabel")
+private WebElement NewCasePermanentStreetLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCasePermanentProvinceLabel")
+private WebElement NewCasePermanentProvinceLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCasePermanentCityLabel")
+private WebElement NewCasePermanentCityLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCasePermanentPostalCodeLabel")
+private WebElement NewCasePermanentPostalCodeLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCasePermanentCountryLabel")
+private WebElement NewCasePermanentCountryLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseRHUTextBox")
+private WebElement NewCaseRHUTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseCurrAddAdditionalInfoLabel")
+private WebElement NewCaseCurrAddAdditionalInfoLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseCurrentStreetLabel")
+private WebElement NewCaseCurrentStreetLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseCurrentProvinceLabel")
+private WebElement NewCaseCurrentProvinceLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseCurrentCityLabel")
+private WebElement NewCaseCurrentCityLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseCurrentPostalCodeLabel")
+private WebElement NewCaseCurrentPostalCodeLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseCurrentCountryLabel")
+private WebElement NewCaseCurrentCountryLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseHadConfirmedExposureCheckBox")
+private WebElement NewCaseHadConfirmedExposureCheckBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseTypeOfExposureLink")
+private WebElement NewCaseTypeOfExposureLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseExposureHouseholdLink")
+private WebElement NewCaseExposureHouseholdLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseExposureCloseFriendLink")
+private WebElement NewCaseExposureCloseFriendLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseExposureWorkplaceLink")
+private WebElement NewCaseExposureWorkplaceLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseExposureHealthcareSettingLink")
+private WebElement NewCaseExposureHealthcareSettingLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseExposureAirTravelLink")
+private WebElement NewCaseExposureAirTravelLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseExposureCommunityLink")
+private WebElement NewCaseExposureCommunityLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseExposureOtherLink")
+private WebElement NewCaseExposureOtherLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseExposureUnknownLink")
+private WebElement NewCaseExposureUnknownLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseEpidemiologiclinkageLink")
+private WebElement NewCaseEpidemiologiclinkageLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseEpidemiologicLinkStatusLink")
+private WebElement NewCaseEpidemiologicLinkStatusLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseEpidemiologicLinkStatusYesLink")
+private WebElement NewCaseEpidemiologicLinkStatusYesLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseEpidemiologicLinkStatusNoLink")
+private WebElement NewCaseEpidemiologicLinkStatusNoLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseRePositiveLink")
+private WebElement NewCaseRePositiveLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseRePositiveYesLink")
+private WebElement NewCaseRePositiveYesLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseRePositiveNoLink")
+private WebElement NewCaseRePositiveNoLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseRePositiveUnknownLink")
+private WebElement NewCaseRePositiveUnknownLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseRePositiveNotReportedLink")
+private WebElement NewCaseRePositiveNotReportedLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseRemotePositiveLink")
+private WebElement NewCaseRemotePositiveLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseRemotePositiveYesLink")
+private WebElement NewCaseRemotePositiveYesLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseRemotePositiveNoLink")
+private WebElement NewCaseRemotePositiveNoLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseRemotePositiveUnknownLink")
+private WebElement NewCaseRemotePositiveUnknownLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseRemotePositiveNotReportedLink")
+private WebElement NewCaseRemotePositiveNotReportedLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseFalsePositiveCheckBox")
+private WebElement NewCaseFalsePositiveCheckBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseReInfectionCheckBox")
+private WebElement NewCaseReInfectionCheckBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClosedReasonLink")
+private WebElement NewCaseClosedReasonLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClosedReasonIsolationCompletedLink")
+private WebElement NewCaseClosedReasonIsolationCompletedLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClosedReasonReferredLBoHLink")
+private WebElement NewCaseClosedReasonReferredLBoHLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClosedReasonReferredOtherProviderLink")
+private WebElement NewCaseClosedReasonReferredOtherProviderLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClosedReasonNeverReachedLink")
+private WebElement NewCaseClosedReasonNeverReachedLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClosedReasonLostFollowUpLink")
+private WebElement NewCaseClosedReasonLostFollowUpLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClosedReasonDeclinedLink")
+private WebElement NewCaseClosedReasonDeclinedLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClosedReasonDiagnosedCOVID19Link")
+private WebElement NewCaseClosedReasonDiagnosedCOVID19Link;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClosedReasonDiedLink")
+private WebElement NewCaseClosedReasonDiedLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClosedReasonOtherLink")
+private WebElement NewCaseClosedReasonOtherLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClosedReasonEnteredInErrorLink")
+private WebElement NewCaseClosedReasonEnteredInErrorLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClosedReasonDuplicateLink")
+private WebElement NewCaseClosedReasonDuplicateLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseTypeOfDeathLink")
+private WebElement NewCaseTypeOfDeathLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink")
+private WebElement NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseTypeOfDeathDOPHSWASCAUSELink")
+private WebElement NewCaseTypeOfDeathDOPHSWASCAUSELink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseTypeOfDeathDOPHSWASUNRELATEDLink")
+private WebElement NewCaseTypeOfDeathDOPHSWASUNRELATEDLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseTypeOfDeathUNKNOWNLink")
+private WebElement NewCaseTypeOfDeathUNKNOWNLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseOutcomeDateTextBox")
+private WebElement NewCaseOutcomeDateTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseDateOfDeathTextBox")
+private WebElement NewCaseDateOfDeathTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseInvestigationOwnerLabel")
+private WebElement NewCaseInvestigationOwnerLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseContactNameTextBox")
+private WebElement NewCaseContactNameTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseContactNameLink")
+private WebElement NewCaseContactNameLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseIPHISCaseIDTextBox")
+private WebElement NewCaseIPHISCaseIDTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCasePriorityLink")
+private WebElement NewCasePriorityLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCasePriorityHighLink")
+private WebElement NewCasePriorityHighLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCasePriorityMediumLink")
+private WebElement NewCasePriorityMediumLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCasePriorityLowLink")
+private WebElement NewCasePriorityLowLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCasePriorityCriticalLink")
+private WebElement NewCasePriorityCriticalLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClientNameTextBox")
+private WebElement NewCaseClientNameTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseClientNameLink")
+private WebElement NewCaseClientNameLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseSourceSystemLink")
+private WebElement NewCaseSourceSystemLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseSourceSystemContactPlusLink")
+private WebElement NewCaseSourceSystemContactPlusLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseSourceSystemIPHISLink")
+private WebElement NewCaseSourceSystemIPHISLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseSourceSystemManualLink")
+private WebElement NewCaseSourceSystemManualLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseSourceSystemOLISLink")
+private WebElement NewCaseSourceSystemOLISLink;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseAssignCheckBox")
+private WebElement NewCaseAssignCheckBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseCancelButton")
+private WebElement NewCaseCancelButton;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseSaveAndNewButton")
+private WebElement NewCaseSaveAndNewButton;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewCaseSaveButton")
+private WebElement NewCaseSaveButton;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewInvestigationTabLabel")
+private WebElement NewInvestigationTabLabel;
+
 public void click_InvestigationTitleLink(Properties properties){
 InvestigationTitleLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -13192,6 +13683,12501 @@ builder.moveToElement(AddressLabel).perform();
 AddressLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void click_CreateNewInvestigationsLink(Properties properties){
+CreateNewInvestigationsLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CreateNewInvestigationsLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CreateNewInvestigationsLink).click(CreateNewInvestigationsLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CreateNewInvestigationsLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CreateNewInvestigationsLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CreateNewInvestigationsLink(){
+return CreateNewInvestigationsLink.getText();
+}
+
+public void assertText_CreateNewInvestigationsLink(String expectedValue){
+Assert.assertEquals(expectedValue, CreateNewInvestigationsLink.getText());
+}
+
+public boolean verifyText_CreateNewInvestigationsLink(String expectedValue){
+if(CreateNewInvestigationsLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CreateNewInvestigationsLink(String attributeName, String expectedValue){
+if(CreateNewInvestigationsLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CreateNewInvestigationsLink(WebDriver driver, Properties properties){
+if (getElement_CreateNewInvestigationsLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "CreateNewInvestigationsLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CreateNewInvestigationsLink(driver, properties)==null) return null;
+}
+CreateNewInvestigationsLink.isDisplayed();
+return CreateNewInvestigationsLink;
+}
+
+public WebElement verifyEnabled_CreateNewInvestigationsLink(Properties properties) throws Exception {
+try{
+CreateNewInvestigationsLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CreateNewInvestigationsLink.isEnabled()) {
+throw new Exception("CreateNewInvestigationsLink is not Enabled");
+}
+return CreateNewInvestigationsLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CreateNewInvestigationsLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "CreateNewInvestigationsLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CreateNewInvestigationsLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CreateNewInvestigationsLink).perform();
+CreateNewInvestigationsLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewInvestigationLabel(Properties properties){
+NewInvestigationLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewInvestigationLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewInvestigationLabel).click(NewInvestigationLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewInvestigationLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewInvestigationLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewInvestigationLabel(){
+return NewInvestigationLabel.getText();
+}
+
+public void assertText_NewInvestigationLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewInvestigationLabel.getText());
+}
+
+public boolean verifyText_NewInvestigationLabel(String expectedValue){
+if(NewInvestigationLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewInvestigationLabel(String attributeName, String expectedValue){
+if(NewInvestigationLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewInvestigationLabel(WebDriver driver, Properties properties){
+if (getElement_NewInvestigationLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewInvestigationLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewInvestigationLabel(driver, properties)==null) return null;
+}
+NewInvestigationLabel.isDisplayed();
+return NewInvestigationLabel;
+}
+
+public WebElement verifyEnabled_NewInvestigationLabel(Properties properties) throws Exception {
+try{
+NewInvestigationLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewInvestigationLabel.isEnabled()) {
+throw new Exception("NewInvestigationLabel is not Enabled");
+}
+return NewInvestigationLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewInvestigationLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewInvestigationLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewInvestigationLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewInvestigationLabel).perform();
+NewInvestigationLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CaseInvestigationLabel(Properties properties){
+CaseInvestigationLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CaseInvestigationLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CaseInvestigationLabel).click(CaseInvestigationLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CaseInvestigationLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CaseInvestigationLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CaseInvestigationLabel(){
+return CaseInvestigationLabel.getText();
+}
+
+public void assertText_CaseInvestigationLabel(String expectedValue){
+Assert.assertEquals(expectedValue, CaseInvestigationLabel.getText());
+}
+
+public boolean verifyText_CaseInvestigationLabel(String expectedValue){
+if(CaseInvestigationLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CaseInvestigationLabel(String attributeName, String expectedValue){
+if(CaseInvestigationLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CaseInvestigationLabel(WebDriver driver, Properties properties){
+if (getElement_CaseInvestigationLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "CaseInvestigationLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CaseInvestigationLabel(driver, properties)==null) return null;
+}
+CaseInvestigationLabel.isDisplayed();
+return CaseInvestigationLabel;
+}
+
+public WebElement verifyEnabled_CaseInvestigationLabel(Properties properties) throws Exception {
+try{
+CaseInvestigationLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CaseInvestigationLabel.isEnabled()) {
+throw new Exception("CaseInvestigationLabel is not Enabled");
+}
+return CaseInvestigationLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CaseInvestigationLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "CaseInvestigationLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CaseInvestigationLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CaseInvestigationLabel).perform();
+CaseInvestigationLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ContactOutreachInvestigationLabel(Properties properties){
+ContactOutreachInvestigationLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ContactOutreachInvestigationLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ContactOutreachInvestigationLabel).click(ContactOutreachInvestigationLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ContactOutreachInvestigationLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ContactOutreachInvestigationLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ContactOutreachInvestigationLabel(){
+return ContactOutreachInvestigationLabel.getText();
+}
+
+public void assertText_ContactOutreachInvestigationLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ContactOutreachInvestigationLabel.getText());
+}
+
+public boolean verifyText_ContactOutreachInvestigationLabel(String expectedValue){
+if(ContactOutreachInvestigationLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ContactOutreachInvestigationLabel(String attributeName, String expectedValue){
+if(ContactOutreachInvestigationLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ContactOutreachInvestigationLabel(WebDriver driver, Properties properties){
+if (getElement_ContactOutreachInvestigationLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "ContactOutreachInvestigationLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ContactOutreachInvestigationLabel(driver, properties)==null) return null;
+}
+ContactOutreachInvestigationLabel.isDisplayed();
+return ContactOutreachInvestigationLabel;
+}
+
+public WebElement verifyEnabled_ContactOutreachInvestigationLabel(Properties properties) throws Exception {
+try{
+ContactOutreachInvestigationLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ContactOutreachInvestigationLabel.isEnabled()) {
+throw new Exception("ContactOutreachInvestigationLabel is not Enabled");
+}
+return ContactOutreachInvestigationLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ContactOutreachInvestigationLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "ContactOutreachInvestigationLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ContactOutreachInvestigationLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ContactOutreachInvestigationLabel).perform();
+ContactOutreachInvestigationLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CancelButton(Properties properties){
+CancelButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CancelButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CancelButton).click(CancelButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CancelButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CancelButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CancelButton(String attributeName, String expectedValue){
+if(CancelButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CancelButton(WebDriver driver, Properties properties){
+if (getElement_CancelButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "CancelButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CancelButton(driver, properties)==null) return null;
+}
+CancelButton.isDisplayed();
+return CancelButton;
+}
+
+public WebElement verifyEnabled_CancelButton(Properties properties) throws Exception {
+try{
+CancelButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CancelButton.isEnabled()) {
+throw new Exception("CancelButton is not Enabled");
+}
+return CancelButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CancelButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "CancelButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NextButton(Properties properties){
+NextButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NextButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NextButton).click(NextButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NextButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NextButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_NextButton(String attributeName, String expectedValue){
+if(NextButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NextButton(WebDriver driver, Properties properties){
+if (getElement_NextButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NextButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NextButton(driver, properties)==null) return null;
+}
+NextButton.isDisplayed();
+return NextButton;
+}
+
+public WebElement verifyEnabled_NextButton(Properties properties) throws Exception {
+try{
+NextButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NextButton.isEnabled()) {
+throw new Exception("NextButton is not Enabled");
+}
+return NextButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NextButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NextButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NewCaseLabel(Properties properties){
+NewCaseLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseLabel).click(NewCaseLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseLabel(){
+return NewCaseLabel.getText();
+}
+
+public void assertText_NewCaseLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseLabel.getText());
+}
+
+public boolean verifyText_NewCaseLabel(String expectedValue){
+if(NewCaseLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseLabel(String attributeName, String expectedValue){
+if(NewCaseLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseLabel(WebDriver driver, Properties properties){
+if (getElement_NewCaseLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseLabel(driver, properties)==null) return null;
+}
+NewCaseLabel.isDisplayed();
+return NewCaseLabel;
+}
+
+public WebElement verifyEnabled_NewCaseLabel(Properties properties) throws Exception {
+try{
+NewCaseLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseLabel.isEnabled()) {
+throw new Exception("NewCaseLabel is not Enabled");
+}
+return NewCaseLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseLabel).perform();
+NewCaseLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseInvestigationOriginLink(Properties properties){
+NewCaseInvestigationOriginLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseInvestigationOriginLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseInvestigationOriginLink).click(NewCaseInvestigationOriginLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseInvestigationOriginLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseInvestigationOriginLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseInvestigationOriginLink(){
+return NewCaseInvestigationOriginLink.getText();
+}
+
+public void assertText_NewCaseInvestigationOriginLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseInvestigationOriginLink.getText());
+}
+
+public boolean verifyText_NewCaseInvestigationOriginLink(String expectedValue){
+if(NewCaseInvestigationOriginLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseInvestigationOriginLink(String attributeName, String expectedValue){
+if(NewCaseInvestigationOriginLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseInvestigationOriginLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseInvestigationOriginLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseInvestigationOriginLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseInvestigationOriginLink(driver, properties)==null) return null;
+}
+NewCaseInvestigationOriginLink.isDisplayed();
+return NewCaseInvestigationOriginLink;
+}
+
+public WebElement verifyEnabled_NewCaseInvestigationOriginLink(Properties properties) throws Exception {
+try{
+NewCaseInvestigationOriginLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseInvestigationOriginLink.isEnabled()) {
+throw new Exception("NewCaseInvestigationOriginLink is not Enabled");
+}
+return NewCaseInvestigationOriginLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseInvestigationOriginLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseInvestigationOriginLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseInvestigationOriginLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseInvestigationOriginLink).perform();
+NewCaseInvestigationOriginLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEmailLink(Properties properties){
+NewCaseEmailLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEmailLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseEmailLink).click(NewCaseEmailLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEmailLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseEmailLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseEmailLink(){
+return NewCaseEmailLink.getText();
+}
+
+public void assertText_NewCaseEmailLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseEmailLink.getText());
+}
+
+public boolean verifyText_NewCaseEmailLink(String expectedValue){
+if(NewCaseEmailLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseEmailLink(String attributeName, String expectedValue){
+if(NewCaseEmailLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseEmailLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseEmailLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseEmailLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseEmailLink(driver, properties)==null) return null;
+}
+NewCaseEmailLink.isDisplayed();
+return NewCaseEmailLink;
+}
+
+public WebElement verifyEnabled_NewCaseEmailLink(Properties properties) throws Exception {
+try{
+NewCaseEmailLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseEmailLink.isEnabled()) {
+throw new Exception("NewCaseEmailLink is not Enabled");
+}
+return NewCaseEmailLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseEmailLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseEmailLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseEmailLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseEmailLink).perform();
+NewCaseEmailLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePhoneLink(Properties properties){
+NewCasePhoneLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePhoneLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePhoneLink).click(NewCasePhoneLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePhoneLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCasePhoneLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCasePhoneLink(){
+return NewCasePhoneLink.getText();
+}
+
+public void assertText_NewCasePhoneLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCasePhoneLink.getText());
+}
+
+public boolean verifyText_NewCasePhoneLink(String expectedValue){
+if(NewCasePhoneLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCasePhoneLink(String attributeName, String expectedValue){
+if(NewCasePhoneLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCasePhoneLink(WebDriver driver, Properties properties){
+if (getElement_NewCasePhoneLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCasePhoneLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCasePhoneLink(driver, properties)==null) return null;
+}
+NewCasePhoneLink.isDisplayed();
+return NewCasePhoneLink;
+}
+
+public WebElement verifyEnabled_NewCasePhoneLink(Properties properties) throws Exception {
+try{
+NewCasePhoneLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCasePhoneLink.isEnabled()) {
+throw new Exception("NewCasePhoneLink is not Enabled");
+}
+return NewCasePhoneLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCasePhoneLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCasePhoneLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCasePhoneLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePhoneLink).perform();
+NewCasePhoneLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseWebLink(Properties properties){
+NewCaseWebLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseWebLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseWebLink).click(NewCaseWebLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseWebLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseWebLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseWebLink(){
+return NewCaseWebLink.getText();
+}
+
+public void assertText_NewCaseWebLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseWebLink.getText());
+}
+
+public boolean verifyText_NewCaseWebLink(String expectedValue){
+if(NewCaseWebLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseWebLink(String attributeName, String expectedValue){
+if(NewCaseWebLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseWebLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseWebLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseWebLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseWebLink(driver, properties)==null) return null;
+}
+NewCaseWebLink.isDisplayed();
+return NewCaseWebLink;
+}
+
+public WebElement verifyEnabled_NewCaseWebLink(Properties properties) throws Exception {
+try{
+NewCaseWebLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseWebLink.isEnabled()) {
+throw new Exception("NewCaseWebLink is not Enabled");
+}
+return NewCaseWebLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseWebLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseWebLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseWebLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseWebLink).perform();
+NewCaseWebLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseWebFlowLink(Properties properties){
+NewCaseWebFlowLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseWebFlowLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseWebFlowLink).click(NewCaseWebFlowLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseWebFlowLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseWebFlowLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseWebFlowLink(){
+return NewCaseWebFlowLink.getText();
+}
+
+public void assertText_NewCaseWebFlowLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseWebFlowLink.getText());
+}
+
+public boolean verifyText_NewCaseWebFlowLink(String expectedValue){
+if(NewCaseWebFlowLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseWebFlowLink(String attributeName, String expectedValue){
+if(NewCaseWebFlowLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseWebFlowLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseWebFlowLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseWebFlowLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseWebFlowLink(driver, properties)==null) return null;
+}
+NewCaseWebFlowLink.isDisplayed();
+return NewCaseWebFlowLink;
+}
+
+public WebElement verifyEnabled_NewCaseWebFlowLink(Properties properties) throws Exception {
+try{
+NewCaseWebFlowLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseWebFlowLink.isEnabled()) {
+throw new Exception("NewCaseWebFlowLink is not Enabled");
+}
+return NewCaseWebFlowLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseWebFlowLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseWebFlowLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseWebFlowLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseWebFlowLink).perform();
+NewCaseWebFlowLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTestResultLink(Properties properties){
+NewCaseTestResultLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTestResultLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTestResultLink).click(NewCaseTestResultLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTestResultLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseTestResultLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseTestResultLink(){
+return NewCaseTestResultLink.getText();
+}
+
+public void assertText_NewCaseTestResultLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseTestResultLink.getText());
+}
+
+public boolean verifyText_NewCaseTestResultLink(String expectedValue){
+if(NewCaseTestResultLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseTestResultLink(String attributeName, String expectedValue){
+if(NewCaseTestResultLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseTestResultLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseTestResultLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseTestResultLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseTestResultLink(driver, properties)==null) return null;
+}
+NewCaseTestResultLink.isDisplayed();
+return NewCaseTestResultLink;
+}
+
+public WebElement verifyEnabled_NewCaseTestResultLink(Properties properties) throws Exception {
+try{
+NewCaseTestResultLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseTestResultLink.isEnabled()) {
+throw new Exception("NewCaseTestResultLink is not Enabled");
+}
+return NewCaseTestResultLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseTestResultLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseTestResultLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseTestResultLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTestResultLink).perform();
+NewCaseTestResultLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFaxLink(Properties properties){
+NewCaseFaxLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFaxLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFaxLink).click(NewCaseFaxLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFaxLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseFaxLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseFaxLink(){
+return NewCaseFaxLink.getText();
+}
+
+public void assertText_NewCaseFaxLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseFaxLink.getText());
+}
+
+public boolean verifyText_NewCaseFaxLink(String expectedValue){
+if(NewCaseFaxLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseFaxLink(String attributeName, String expectedValue){
+if(NewCaseFaxLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseFaxLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseFaxLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseFaxLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseFaxLink(driver, properties)==null) return null;
+}
+NewCaseFaxLink.isDisplayed();
+return NewCaseFaxLink;
+}
+
+public WebElement verifyEnabled_NewCaseFaxLink(Properties properties) throws Exception {
+try{
+NewCaseFaxLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseFaxLink.isEnabled()) {
+throw new Exception("NewCaseFaxLink is not Enabled");
+}
+return NewCaseFaxLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseFaxLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseFaxLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseFaxLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFaxLink).perform();
+NewCaseFaxLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseLabResultLink(Properties properties){
+NewCaseLabResultLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseLabResultLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseLabResultLink).click(NewCaseLabResultLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseLabResultLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseLabResultLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseLabResultLink(){
+return NewCaseLabResultLink.getText();
+}
+
+public void assertText_NewCaseLabResultLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseLabResultLink.getText());
+}
+
+public boolean verifyText_NewCaseLabResultLink(String expectedValue){
+if(NewCaseLabResultLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseLabResultLink(String attributeName, String expectedValue){
+if(NewCaseLabResultLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseLabResultLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseLabResultLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseLabResultLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseLabResultLink(driver, properties)==null) return null;
+}
+NewCaseLabResultLink.isDisplayed();
+return NewCaseLabResultLink;
+}
+
+public WebElement verifyEnabled_NewCaseLabResultLink(Properties properties) throws Exception {
+try{
+NewCaseLabResultLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseLabResultLink.isEnabled()) {
+throw new Exception("NewCaseLabResultLink is not Enabled");
+}
+return NewCaseLabResultLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseLabResultLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseLabResultLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseLabResultLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseLabResultLink).perform();
+NewCaseLabResultLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCOVIDAlertLink(Properties properties){
+NewCaseCOVIDAlertLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCOVIDAlertLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCOVIDAlertLink).click(NewCaseCOVIDAlertLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCOVIDAlertLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseCOVIDAlertLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseCOVIDAlertLink(){
+return NewCaseCOVIDAlertLink.getText();
+}
+
+public void assertText_NewCaseCOVIDAlertLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseCOVIDAlertLink.getText());
+}
+
+public boolean verifyText_NewCaseCOVIDAlertLink(String expectedValue){
+if(NewCaseCOVIDAlertLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseCOVIDAlertLink(String attributeName, String expectedValue){
+if(NewCaseCOVIDAlertLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseCOVIDAlertLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseCOVIDAlertLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseCOVIDAlertLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseCOVIDAlertLink(driver, properties)==null) return null;
+}
+NewCaseCOVIDAlertLink.isDisplayed();
+return NewCaseCOVIDAlertLink;
+}
+
+public WebElement verifyEnabled_NewCaseCOVIDAlertLink(Properties properties) throws Exception {
+try{
+NewCaseCOVIDAlertLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseCOVIDAlertLink.isEnabled()) {
+throw new Exception("NewCaseCOVIDAlertLink is not Enabled");
+}
+return NewCaseCOVIDAlertLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseCOVIDAlertLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseCOVIDAlertLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseCOVIDAlertLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCOVIDAlertLink).perform();
+NewCaseCOVIDAlertLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClassificationLink(Properties properties){
+NewCaseClassificationLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClassificationLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClassificationLink).click(NewCaseClassificationLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClassificationLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseClassificationLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClassificationLink(){
+return NewCaseClassificationLink.getText();
+}
+
+public void assertText_NewCaseClassificationLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClassificationLink.getText());
+}
+
+public boolean verifyText_NewCaseClassificationLink(String expectedValue){
+if(NewCaseClassificationLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClassificationLink(String attributeName, String expectedValue){
+if(NewCaseClassificationLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClassificationLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseClassificationLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClassificationLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClassificationLink(driver, properties)==null) return null;
+}
+NewCaseClassificationLink.isDisplayed();
+return NewCaseClassificationLink;
+}
+
+public WebElement verifyEnabled_NewCaseClassificationLink(Properties properties) throws Exception {
+try{
+NewCaseClassificationLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClassificationLink.isEnabled()) {
+throw new Exception("NewCaseClassificationLink is not Enabled");
+}
+return NewCaseClassificationLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClassificationLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClassificationLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClassificationLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClassificationLink).perform();
+NewCaseClassificationLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseConfirmedLink(Properties properties){
+NewCaseConfirmedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseConfirmedLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseConfirmedLink).click(NewCaseConfirmedLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseConfirmedLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseConfirmedLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseConfirmedLink(){
+return NewCaseConfirmedLink.getText();
+}
+
+public void assertText_NewCaseConfirmedLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseConfirmedLink.getText());
+}
+
+public boolean verifyText_NewCaseConfirmedLink(String expectedValue){
+if(NewCaseConfirmedLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseConfirmedLink(String attributeName, String expectedValue){
+if(NewCaseConfirmedLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseConfirmedLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseConfirmedLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseConfirmedLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseConfirmedLink(driver, properties)==null) return null;
+}
+NewCaseConfirmedLink.isDisplayed();
+return NewCaseConfirmedLink;
+}
+
+public WebElement verifyEnabled_NewCaseConfirmedLink(Properties properties) throws Exception {
+try{
+NewCaseConfirmedLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseConfirmedLink.isEnabled()) {
+throw new Exception("NewCaseConfirmedLink is not Enabled");
+}
+return NewCaseConfirmedLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseConfirmedLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseConfirmedLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseConfirmedLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseConfirmedLink).perform();
+NewCaseConfirmedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseIgnoreLink(Properties properties){
+NewCaseIgnoreLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseIgnoreLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseIgnoreLink).click(NewCaseIgnoreLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseIgnoreLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseIgnoreLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseIgnoreLink(){
+return NewCaseIgnoreLink.getText();
+}
+
+public void assertText_NewCaseIgnoreLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseIgnoreLink.getText());
+}
+
+public boolean verifyText_NewCaseIgnoreLink(String expectedValue){
+if(NewCaseIgnoreLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseIgnoreLink(String attributeName, String expectedValue){
+if(NewCaseIgnoreLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseIgnoreLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseIgnoreLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseIgnoreLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseIgnoreLink(driver, properties)==null) return null;
+}
+NewCaseIgnoreLink.isDisplayed();
+return NewCaseIgnoreLink;
+}
+
+public WebElement verifyEnabled_NewCaseIgnoreLink(Properties properties) throws Exception {
+try{
+NewCaseIgnoreLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseIgnoreLink.isEnabled()) {
+throw new Exception("NewCaseIgnoreLink is not Enabled");
+}
+return NewCaseIgnoreLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseIgnoreLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseIgnoreLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseIgnoreLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseIgnoreLink).perform();
+NewCaseIgnoreLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseProbableLink(Properties properties){
+NewCaseProbableLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseProbableLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseProbableLink).click(NewCaseProbableLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseProbableLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseProbableLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseProbableLink(){
+return NewCaseProbableLink.getText();
+}
+
+public void assertText_NewCaseProbableLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseProbableLink.getText());
+}
+
+public boolean verifyText_NewCaseProbableLink(String expectedValue){
+if(NewCaseProbableLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseProbableLink(String attributeName, String expectedValue){
+if(NewCaseProbableLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseProbableLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseProbableLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseProbableLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseProbableLink(driver, properties)==null) return null;
+}
+NewCaseProbableLink.isDisplayed();
+return NewCaseProbableLink;
+}
+
+public WebElement verifyEnabled_NewCaseProbableLink(Properties properties) throws Exception {
+try{
+NewCaseProbableLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseProbableLink.isEnabled()) {
+throw new Exception("NewCaseProbableLink is not Enabled");
+}
+return NewCaseProbableLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseProbableLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseProbableLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseProbableLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseProbableLink).perform();
+NewCaseProbableLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePersonUnderInvestigationLink(Properties properties){
+NewCasePersonUnderInvestigationLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePersonUnderInvestigationLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePersonUnderInvestigationLink).click(NewCasePersonUnderInvestigationLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePersonUnderInvestigationLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCasePersonUnderInvestigationLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCasePersonUnderInvestigationLink(){
+return NewCasePersonUnderInvestigationLink.getText();
+}
+
+public void assertText_NewCasePersonUnderInvestigationLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCasePersonUnderInvestigationLink.getText());
+}
+
+public boolean verifyText_NewCasePersonUnderInvestigationLink(String expectedValue){
+if(NewCasePersonUnderInvestigationLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCasePersonUnderInvestigationLink(String attributeName, String expectedValue){
+if(NewCasePersonUnderInvestigationLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCasePersonUnderInvestigationLink(WebDriver driver, Properties properties){
+if (getElement_NewCasePersonUnderInvestigationLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCasePersonUnderInvestigationLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCasePersonUnderInvestigationLink(driver, properties)==null) return null;
+}
+NewCasePersonUnderInvestigationLink.isDisplayed();
+return NewCasePersonUnderInvestigationLink;
+}
+
+public WebElement verifyEnabled_NewCasePersonUnderInvestigationLink(Properties properties) throws Exception {
+try{
+NewCasePersonUnderInvestigationLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCasePersonUnderInvestigationLink.isEnabled()) {
+throw new Exception("NewCasePersonUnderInvestigationLink is not Enabled");
+}
+return NewCasePersonUnderInvestigationLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCasePersonUnderInvestigationLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCasePersonUnderInvestigationLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCasePersonUnderInvestigationLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePersonUnderInvestigationLink).perform();
+NewCasePersonUnderInvestigationLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDoesNotMeetLink(Properties properties){
+NewCaseDoesNotMeetLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDoesNotMeetLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDoesNotMeetLink).click(NewCaseDoesNotMeetLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDoesNotMeetLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseDoesNotMeetLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDoesNotMeetLink(){
+return NewCaseDoesNotMeetLink.getText();
+}
+
+public void assertText_NewCaseDoesNotMeetLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDoesNotMeetLink.getText());
+}
+
+public boolean verifyText_NewCaseDoesNotMeetLink(String expectedValue){
+if(NewCaseDoesNotMeetLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDoesNotMeetLink(String attributeName, String expectedValue){
+if(NewCaseDoesNotMeetLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDoesNotMeetLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseDoesNotMeetLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDoesNotMeetLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDoesNotMeetLink(driver, properties)==null) return null;
+}
+NewCaseDoesNotMeetLink.isDisplayed();
+return NewCaseDoesNotMeetLink;
+}
+
+public WebElement verifyEnabled_NewCaseDoesNotMeetLink(Properties properties) throws Exception {
+try{
+NewCaseDoesNotMeetLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDoesNotMeetLink.isEnabled()) {
+throw new Exception("NewCaseDoesNotMeetLink is not Enabled");
+}
+return NewCaseDoesNotMeetLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDoesNotMeetLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDoesNotMeetLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDoesNotMeetLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDoesNotMeetLink).perform();
+NewCaseDoesNotMeetLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDetailsLabel(Properties properties){
+NewCaseDetailsLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDetailsLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDetailsLabel).click(NewCaseDetailsLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDetailsLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseDetailsLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDetailsLabel(){
+return NewCaseDetailsLabel.getText();
+}
+
+public void assertText_NewCaseDetailsLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDetailsLabel.getText());
+}
+
+public boolean verifyText_NewCaseDetailsLabel(String expectedValue){
+if(NewCaseDetailsLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDetailsLabel(String attributeName, String expectedValue){
+if(NewCaseDetailsLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDetailsLabel(WebDriver driver, Properties properties){
+if (getElement_NewCaseDetailsLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDetailsLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDetailsLabel(driver, properties)==null) return null;
+}
+NewCaseDetailsLabel.isDisplayed();
+return NewCaseDetailsLabel;
+}
+
+public WebElement verifyEnabled_NewCaseDetailsLabel(Properties properties) throws Exception {
+try{
+NewCaseDetailsLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDetailsLabel.isEnabled()) {
+throw new Exception("NewCaseDetailsLabel is not Enabled");
+}
+return NewCaseDetailsLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDetailsLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDetailsLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDetailsLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDetailsLabel).perform();
+NewCaseDetailsLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseReportedDateTextBox(String expectedValue, long millis) throws Exception {
+NewCaseReportedDateTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseReportedDateTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseReportedDateTextBox(Properties properties){
+NewCaseReportedDateTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseReportedDateTextBox(Properties properties){
+NewCaseReportedDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseReportedDateTextBox(){
+return NewCaseReportedDateTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseReportedDateTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseReportedDateTextBox.getText());
+}
+
+public boolean verifyText_NewCaseReportedDateTextBox(String expectedValue){
+if(NewCaseReportedDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseReportedDateTextBox(String attributeName, String expectedValue){
+if(NewCaseReportedDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseReportedDateTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseReportedDateTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseReportedDateTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseReportedDateTextBox(driver, properties)==null) return null;
+}
+NewCaseReportedDateTextBox.isDisplayed();
+return NewCaseReportedDateTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseReportedDateTextBox(Properties properties) throws Exception {
+try{
+NewCaseReportedDateTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseReportedDateTextBox.isEnabled()) {
+throw new Exception("NewCaseReportedDateTextBox is not Enabled");
+}
+return NewCaseReportedDateTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseReportedDateTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseReportedDateTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseReportedDateTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseReportedDateTextBox).perform();
+NewCaseReportedDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseReportedDateTimeTextBox(String expectedValue, long millis) throws Exception {
+NewCaseReportedDateTimeTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseReportedDateTimeTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseReportedDateTimeTextBox(Properties properties){
+NewCaseReportedDateTimeTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseReportedDateTimeTextBox(Properties properties){
+NewCaseReportedDateTimeTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseReportedDateTimeTextBox(){
+return NewCaseReportedDateTimeTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseReportedDateTimeTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseReportedDateTimeTextBox.getText());
+}
+
+public boolean verifyText_NewCaseReportedDateTimeTextBox(String expectedValue){
+if(NewCaseReportedDateTimeTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseReportedDateTimeTextBox(String attributeName, String expectedValue){
+if(NewCaseReportedDateTimeTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseReportedDateTimeTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseReportedDateTimeTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseReportedDateTimeTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseReportedDateTimeTextBox(driver, properties)==null) return null;
+}
+NewCaseReportedDateTimeTextBox.isDisplayed();
+return NewCaseReportedDateTimeTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseReportedDateTimeTextBox(Properties properties) throws Exception {
+try{
+NewCaseReportedDateTimeTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseReportedDateTimeTextBox.isEnabled()) {
+throw new Exception("NewCaseReportedDateTimeTextBox is not Enabled");
+}
+return NewCaseReportedDateTimeTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseReportedDateTimeTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseReportedDateTimeTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseReportedDateTimeTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseReportedDateTimeTextBox).perform();
+NewCaseReportedDateTimeTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseInvestigationStartDateTextBox(String expectedValue, long millis) throws Exception {
+NewCaseInvestigationStartDateTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseInvestigationStartDateTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseInvestigationStartDateTextBox(Properties properties){
+NewCaseInvestigationStartDateTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseInvestigationStartDateTextBox(Properties properties){
+NewCaseInvestigationStartDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseInvestigationStartDateTextBox(){
+return NewCaseInvestigationStartDateTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseInvestigationStartDateTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseInvestigationStartDateTextBox.getText());
+}
+
+public boolean verifyText_NewCaseInvestigationStartDateTextBox(String expectedValue){
+if(NewCaseInvestigationStartDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseInvestigationStartDateTextBox(String attributeName, String expectedValue){
+if(NewCaseInvestigationStartDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseInvestigationStartDateTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseInvestigationStartDateTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseInvestigationStartDateTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseInvestigationStartDateTextBox(driver, properties)==null) return null;
+}
+NewCaseInvestigationStartDateTextBox.isDisplayed();
+return NewCaseInvestigationStartDateTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseInvestigationStartDateTextBox(Properties properties) throws Exception {
+try{
+NewCaseInvestigationStartDateTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseInvestigationStartDateTextBox.isEnabled()) {
+throw new Exception("NewCaseInvestigationStartDateTextBox is not Enabled");
+}
+return NewCaseInvestigationStartDateTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseInvestigationStartDateTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseInvestigationStartDateTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseInvestigationStartDateTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseInvestigationStartDateTextBox).perform();
+NewCaseInvestigationStartDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRiskCategoryLink(Properties properties){
+NewCaseRiskCategoryLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRiskCategoryLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRiskCategoryLink).click(NewCaseRiskCategoryLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRiskCategoryLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseRiskCategoryLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseRiskCategoryLink(){
+return NewCaseRiskCategoryLink.getText();
+}
+
+public void assertText_NewCaseRiskCategoryLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseRiskCategoryLink.getText());
+}
+
+public boolean verifyText_NewCaseRiskCategoryLink(String expectedValue){
+if(NewCaseRiskCategoryLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseRiskCategoryLink(String attributeName, String expectedValue){
+if(NewCaseRiskCategoryLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseRiskCategoryLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseRiskCategoryLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseRiskCategoryLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseRiskCategoryLink(driver, properties)==null) return null;
+}
+NewCaseRiskCategoryLink.isDisplayed();
+return NewCaseRiskCategoryLink;
+}
+
+public WebElement verifyEnabled_NewCaseRiskCategoryLink(Properties properties) throws Exception {
+try{
+NewCaseRiskCategoryLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseRiskCategoryLink.isEnabled()) {
+throw new Exception("NewCaseRiskCategoryLink is not Enabled");
+}
+return NewCaseRiskCategoryLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseRiskCategoryLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseRiskCategoryLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseRiskCategoryLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRiskCategoryLink).perform();
+NewCaseRiskCategoryLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseHighRiskLink(Properties properties){
+NewCaseHighRiskLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseHighRiskLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseHighRiskLink).click(NewCaseHighRiskLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseHighRiskLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseHighRiskLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseHighRiskLink(){
+return NewCaseHighRiskLink.getText();
+}
+
+public void assertText_NewCaseHighRiskLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseHighRiskLink.getText());
+}
+
+public boolean verifyText_NewCaseHighRiskLink(String expectedValue){
+if(NewCaseHighRiskLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseHighRiskLink(String attributeName, String expectedValue){
+if(NewCaseHighRiskLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseHighRiskLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseHighRiskLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseHighRiskLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseHighRiskLink(driver, properties)==null) return null;
+}
+NewCaseHighRiskLink.isDisplayed();
+return NewCaseHighRiskLink;
+}
+
+public WebElement verifyEnabled_NewCaseHighRiskLink(Properties properties) throws Exception {
+try{
+NewCaseHighRiskLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseHighRiskLink.isEnabled()) {
+throw new Exception("NewCaseHighRiskLink is not Enabled");
+}
+return NewCaseHighRiskLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseHighRiskLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseHighRiskLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseHighRiskLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseHighRiskLink).perform();
+NewCaseHighRiskLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseMediumRiskLink(Properties properties){
+NewCaseMediumRiskLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseMediumRiskLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseMediumRiskLink).click(NewCaseMediumRiskLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseMediumRiskLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseMediumRiskLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseMediumRiskLink(){
+return NewCaseMediumRiskLink.getText();
+}
+
+public void assertText_NewCaseMediumRiskLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseMediumRiskLink.getText());
+}
+
+public boolean verifyText_NewCaseMediumRiskLink(String expectedValue){
+if(NewCaseMediumRiskLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseMediumRiskLink(String attributeName, String expectedValue){
+if(NewCaseMediumRiskLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseMediumRiskLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseMediumRiskLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseMediumRiskLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseMediumRiskLink(driver, properties)==null) return null;
+}
+NewCaseMediumRiskLink.isDisplayed();
+return NewCaseMediumRiskLink;
+}
+
+public WebElement verifyEnabled_NewCaseMediumRiskLink(Properties properties) throws Exception {
+try{
+NewCaseMediumRiskLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseMediumRiskLink.isEnabled()) {
+throw new Exception("NewCaseMediumRiskLink is not Enabled");
+}
+return NewCaseMediumRiskLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseMediumRiskLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseMediumRiskLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseMediumRiskLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseMediumRiskLink).perform();
+NewCaseMediumRiskLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseLowRiskLink(Properties properties){
+NewCaseLowRiskLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseLowRiskLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseLowRiskLink).click(NewCaseLowRiskLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseLowRiskLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseLowRiskLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseLowRiskLink(){
+return NewCaseLowRiskLink.getText();
+}
+
+public void assertText_NewCaseLowRiskLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseLowRiskLink.getText());
+}
+
+public boolean verifyText_NewCaseLowRiskLink(String expectedValue){
+if(NewCaseLowRiskLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseLowRiskLink(String attributeName, String expectedValue){
+if(NewCaseLowRiskLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseLowRiskLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseLowRiskLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseLowRiskLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseLowRiskLink(driver, properties)==null) return null;
+}
+NewCaseLowRiskLink.isDisplayed();
+return NewCaseLowRiskLink;
+}
+
+public WebElement verifyEnabled_NewCaseLowRiskLink(Properties properties) throws Exception {
+try{
+NewCaseLowRiskLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseLowRiskLink.isEnabled()) {
+throw new Exception("NewCaseLowRiskLink is not Enabled");
+}
+return NewCaseLowRiskLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseLowRiskLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseLowRiskLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseLowRiskLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseLowRiskLink).perform();
+NewCaseLowRiskLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseNewLabResultWebElement(Properties properties){
+NewCaseNewLabResultWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseNewLabResultWebElement(){
+return NewCaseNewLabResultWebElement.getText();
+}
+
+public void assertText_NewCaseNewLabResultWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseNewLabResultWebElement.getText());
+}
+
+public boolean verifyText_NewCaseNewLabResultWebElement(String expectedValue){
+if(NewCaseNewLabResultWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseNewLabResultWebElement(String attributeName, String expectedValue){
+if(NewCaseNewLabResultWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseNewLabResultWebElement(WebDriver driver, Properties properties){
+if (getElement_NewCaseNewLabResultWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseNewLabResultWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseNewLabResultWebElement(driver, properties)==null) return null;
+}
+NewCaseNewLabResultWebElement.isDisplayed();
+return NewCaseNewLabResultWebElement;
+}
+
+public WebElement verifyEnabled_NewCaseNewLabResultWebElement(Properties properties) throws Exception {
+try{
+NewCaseNewLabResultWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseNewLabResultWebElement.isEnabled()) {
+throw new Exception("NewCaseNewLabResultWebElement is not Enabled");
+}
+return NewCaseNewLabResultWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseNewLabResultWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseNewLabResultWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NewCaseEpisodeDateWebElement(Properties properties){
+NewCaseEpisodeDateWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseEpisodeDateWebElement(){
+return NewCaseEpisodeDateWebElement.getText();
+}
+
+public void assertText_NewCaseEpisodeDateWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseEpisodeDateWebElement.getText());
+}
+
+public boolean verifyText_NewCaseEpisodeDateWebElement(String expectedValue){
+if(NewCaseEpisodeDateWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseEpisodeDateWebElement(String attributeName, String expectedValue){
+if(NewCaseEpisodeDateWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseEpisodeDateWebElement(WebDriver driver, Properties properties){
+if (getElement_NewCaseEpisodeDateWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseEpisodeDateWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseEpisodeDateWebElement(driver, properties)==null) return null;
+}
+NewCaseEpisodeDateWebElement.isDisplayed();
+return NewCaseEpisodeDateWebElement;
+}
+
+public WebElement verifyEnabled_NewCaseEpisodeDateWebElement(Properties properties) throws Exception {
+try{
+NewCaseEpisodeDateWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseEpisodeDateWebElement.isEnabled()) {
+throw new Exception("NewCaseEpisodeDateWebElement is not Enabled");
+}
+return NewCaseEpisodeDateWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseEpisodeDateWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseEpisodeDateWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NewCaseDiseaseGroupLink(Properties properties){
+NewCaseDiseaseGroupLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDiseaseGroupLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDiseaseGroupLink).click(NewCaseDiseaseGroupLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDiseaseGroupLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseDiseaseGroupLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDiseaseGroupLink(){
+return NewCaseDiseaseGroupLink.getText();
+}
+
+public void assertText_NewCaseDiseaseGroupLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDiseaseGroupLink.getText());
+}
+
+public boolean verifyText_NewCaseDiseaseGroupLink(String expectedValue){
+if(NewCaseDiseaseGroupLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDiseaseGroupLink(String attributeName, String expectedValue){
+if(NewCaseDiseaseGroupLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDiseaseGroupLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseDiseaseGroupLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDiseaseGroupLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDiseaseGroupLink(driver, properties)==null) return null;
+}
+NewCaseDiseaseGroupLink.isDisplayed();
+return NewCaseDiseaseGroupLink;
+}
+
+public WebElement verifyEnabled_NewCaseDiseaseGroupLink(Properties properties) throws Exception {
+try{
+NewCaseDiseaseGroupLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDiseaseGroupLink.isEnabled()) {
+throw new Exception("NewCaseDiseaseGroupLink is not Enabled");
+}
+return NewCaseDiseaseGroupLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDiseaseGroupLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDiseaseGroupLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDiseaseGroupLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDiseaseGroupLink).perform();
+NewCaseDiseaseGroupLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRespiratoryDirectContactLink(Properties properties){
+NewCaseRespiratoryDirectContactLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRespiratoryDirectContactLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRespiratoryDirectContactLink).click(NewCaseRespiratoryDirectContactLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRespiratoryDirectContactLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseRespiratoryDirectContactLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseRespiratoryDirectContactLink(){
+return NewCaseRespiratoryDirectContactLink.getText();
+}
+
+public void assertText_NewCaseRespiratoryDirectContactLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseRespiratoryDirectContactLink.getText());
+}
+
+public boolean verifyText_NewCaseRespiratoryDirectContactLink(String expectedValue){
+if(NewCaseRespiratoryDirectContactLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseRespiratoryDirectContactLink(String attributeName, String expectedValue){
+if(NewCaseRespiratoryDirectContactLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseRespiratoryDirectContactLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseRespiratoryDirectContactLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseRespiratoryDirectContactLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseRespiratoryDirectContactLink(driver, properties)==null) return null;
+}
+NewCaseRespiratoryDirectContactLink.isDisplayed();
+return NewCaseRespiratoryDirectContactLink;
+}
+
+public WebElement verifyEnabled_NewCaseRespiratoryDirectContactLink(Properties properties) throws Exception {
+try{
+NewCaseRespiratoryDirectContactLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseRespiratoryDirectContactLink.isEnabled()) {
+throw new Exception("NewCaseRespiratoryDirectContactLink is not Enabled");
+}
+return NewCaseRespiratoryDirectContactLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseRespiratoryDirectContactLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseRespiratoryDirectContactLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseRespiratoryDirectContactLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRespiratoryDirectContactLink).perform();
+NewCaseRespiratoryDirectContactLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDiseaseLink(Properties properties){
+NewCaseDiseaseLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDiseaseLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDiseaseLink).click(NewCaseDiseaseLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDiseaseLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseDiseaseLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDiseaseLink(){
+return NewCaseDiseaseLink.getText();
+}
+
+public void assertText_NewCaseDiseaseLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDiseaseLink.getText());
+}
+
+public boolean verifyText_NewCaseDiseaseLink(String expectedValue){
+if(NewCaseDiseaseLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDiseaseLink(String attributeName, String expectedValue){
+if(NewCaseDiseaseLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDiseaseLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseDiseaseLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDiseaseLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDiseaseLink(driver, properties)==null) return null;
+}
+NewCaseDiseaseLink.isDisplayed();
+return NewCaseDiseaseLink;
+}
+
+public WebElement verifyEnabled_NewCaseDiseaseLink(Properties properties) throws Exception {
+try{
+NewCaseDiseaseLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDiseaseLink.isEnabled()) {
+throw new Exception("NewCaseDiseaseLink is not Enabled");
+}
+return NewCaseDiseaseLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDiseaseLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDiseaseLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDiseaseLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDiseaseLink).perform();
+NewCaseDiseaseLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseAetiologicAgentLink(Properties properties){
+NewCaseAetiologicAgentLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseAetiologicAgentLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseAetiologicAgentLink).click(NewCaseAetiologicAgentLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseAetiologicAgentLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseAetiologicAgentLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseAetiologicAgentLink(){
+return NewCaseAetiologicAgentLink.getText();
+}
+
+public void assertText_NewCaseAetiologicAgentLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseAetiologicAgentLink.getText());
+}
+
+public boolean verifyText_NewCaseAetiologicAgentLink(String expectedValue){
+if(NewCaseAetiologicAgentLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseAetiologicAgentLink(String attributeName, String expectedValue){
+if(NewCaseAetiologicAgentLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseAetiologicAgentLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseAetiologicAgentLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseAetiologicAgentLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseAetiologicAgentLink(driver, properties)==null) return null;
+}
+NewCaseAetiologicAgentLink.isDisplayed();
+return NewCaseAetiologicAgentLink;
+}
+
+public WebElement verifyEnabled_NewCaseAetiologicAgentLink(Properties properties) throws Exception {
+try{
+NewCaseAetiologicAgentLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseAetiologicAgentLink.isEnabled()) {
+throw new Exception("NewCaseAetiologicAgentLink is not Enabled");
+}
+return NewCaseAetiologicAgentLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseAetiologicAgentLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseAetiologicAgentLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseAetiologicAgentLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseAetiologicAgentLink).perform();
+NewCaseAetiologicAgentLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseAetiologicSubtypeLink(Properties properties){
+NewCaseAetiologicSubtypeLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseAetiologicSubtypeLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseAetiologicSubtypeLink).click(NewCaseAetiologicSubtypeLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseAetiologicSubtypeLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseAetiologicSubtypeLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseAetiologicSubtypeLink(){
+return NewCaseAetiologicSubtypeLink.getText();
+}
+
+public void assertText_NewCaseAetiologicSubtypeLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseAetiologicSubtypeLink.getText());
+}
+
+public boolean verifyText_NewCaseAetiologicSubtypeLink(String expectedValue){
+if(NewCaseAetiologicSubtypeLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseAetiologicSubtypeLink(String attributeName, String expectedValue){
+if(NewCaseAetiologicSubtypeLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseAetiologicSubtypeLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseAetiologicSubtypeLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseAetiologicSubtypeLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseAetiologicSubtypeLink(driver, properties)==null) return null;
+}
+NewCaseAetiologicSubtypeLink.isDisplayed();
+return NewCaseAetiologicSubtypeLink;
+}
+
+public WebElement verifyEnabled_NewCaseAetiologicSubtypeLink(Properties properties) throws Exception {
+try{
+NewCaseAetiologicSubtypeLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseAetiologicSubtypeLink.isEnabled()) {
+throw new Exception("NewCaseAetiologicSubtypeLink is not Enabled");
+}
+return NewCaseAetiologicSubtypeLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseAetiologicSubtypeLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseAetiologicSubtypeLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseAetiologicSubtypeLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseAetiologicSubtypeLink).perform();
+NewCaseAetiologicSubtypeLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseGroupLink(Properties properties){
+NewCaseGroupLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseGroupLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseGroupLink).click(NewCaseGroupLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseGroupLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseGroupLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseGroupLink(){
+return NewCaseGroupLink.getText();
+}
+
+public void assertText_NewCaseGroupLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseGroupLink.getText());
+}
+
+public boolean verifyText_NewCaseGroupLink(String expectedValue){
+if(NewCaseGroupLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseGroupLink(String attributeName, String expectedValue){
+if(NewCaseGroupLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseGroupLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseGroupLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseGroupLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseGroupLink(driver, properties)==null) return null;
+}
+NewCaseGroupLink.isDisplayed();
+return NewCaseGroupLink;
+}
+
+public WebElement verifyEnabled_NewCaseGroupLink(Properties properties) throws Exception {
+try{
+NewCaseGroupLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseGroupLink.isEnabled()) {
+throw new Exception("NewCaseGroupLink is not Enabled");
+}
+return NewCaseGroupLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseGroupLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseGroupLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseGroupLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseGroupLink).perform();
+NewCaseGroupLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCommunityContactTriageLink(Properties properties){
+NewCaseCommunityContactTriageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCommunityContactTriageLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCommunityContactTriageLink).click(NewCaseCommunityContactTriageLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCommunityContactTriageLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseCommunityContactTriageLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseCommunityContactTriageLink(){
+return NewCaseCommunityContactTriageLink.getText();
+}
+
+public void assertText_NewCaseCommunityContactTriageLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseCommunityContactTriageLink.getText());
+}
+
+public boolean verifyText_NewCaseCommunityContactTriageLink(String expectedValue){
+if(NewCaseCommunityContactTriageLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseCommunityContactTriageLink(String attributeName, String expectedValue){
+if(NewCaseCommunityContactTriageLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseCommunityContactTriageLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseCommunityContactTriageLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseCommunityContactTriageLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseCommunityContactTriageLink(driver, properties)==null) return null;
+}
+NewCaseCommunityContactTriageLink.isDisplayed();
+return NewCaseCommunityContactTriageLink;
+}
+
+public WebElement verifyEnabled_NewCaseCommunityContactTriageLink(Properties properties) throws Exception {
+try{
+NewCaseCommunityContactTriageLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseCommunityContactTriageLink.isEnabled()) {
+throw new Exception("NewCaseCommunityContactTriageLink is not Enabled");
+}
+return NewCaseCommunityContactTriageLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseCommunityContactTriageLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseCommunityContactTriageLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseCommunityContactTriageLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCommunityContactTriageLink).perform();
+NewCaseCommunityContactTriageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCommunityCaseTriageLink(Properties properties){
+NewCaseCommunityCaseTriageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCommunityCaseTriageLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCommunityCaseTriageLink).click(NewCaseCommunityCaseTriageLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCommunityCaseTriageLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseCommunityCaseTriageLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseCommunityCaseTriageLink(){
+return NewCaseCommunityCaseTriageLink.getText();
+}
+
+public void assertText_NewCaseCommunityCaseTriageLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseCommunityCaseTriageLink.getText());
+}
+
+public boolean verifyText_NewCaseCommunityCaseTriageLink(String expectedValue){
+if(NewCaseCommunityCaseTriageLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseCommunityCaseTriageLink(String attributeName, String expectedValue){
+if(NewCaseCommunityCaseTriageLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseCommunityCaseTriageLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseCommunityCaseTriageLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseCommunityCaseTriageLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseCommunityCaseTriageLink(driver, properties)==null) return null;
+}
+NewCaseCommunityCaseTriageLink.isDisplayed();
+return NewCaseCommunityCaseTriageLink;
+}
+
+public WebElement verifyEnabled_NewCaseCommunityCaseTriageLink(Properties properties) throws Exception {
+try{
+NewCaseCommunityCaseTriageLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseCommunityCaseTriageLink.isEnabled()) {
+throw new Exception("NewCaseCommunityCaseTriageLink is not Enabled");
+}
+return NewCaseCommunityCaseTriageLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseCommunityCaseTriageLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseCommunityCaseTriageLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseCommunityCaseTriageLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCommunityCaseTriageLink).perform();
+NewCaseCommunityCaseTriageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCDLUTriageLink(Properties properties){
+NewCaseCDLUTriageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCDLUTriageLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCDLUTriageLink).click(NewCaseCDLUTriageLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCDLUTriageLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseCDLUTriageLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseCDLUTriageLink(){
+return NewCaseCDLUTriageLink.getText();
+}
+
+public void assertText_NewCaseCDLUTriageLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseCDLUTriageLink.getText());
+}
+
+public boolean verifyText_NewCaseCDLUTriageLink(String expectedValue){
+if(NewCaseCDLUTriageLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseCDLUTriageLink(String attributeName, String expectedValue){
+if(NewCaseCDLUTriageLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseCDLUTriageLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseCDLUTriageLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseCDLUTriageLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseCDLUTriageLink(driver, properties)==null) return null;
+}
+NewCaseCDLUTriageLink.isDisplayed();
+return NewCaseCDLUTriageLink;
+}
+
+public WebElement verifyEnabled_NewCaseCDLUTriageLink(Properties properties) throws Exception {
+try{
+NewCaseCDLUTriageLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseCDLUTriageLink.isEnabled()) {
+throw new Exception("NewCaseCDLUTriageLink is not Enabled");
+}
+return NewCaseCDLUTriageLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseCDLUTriageLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseCDLUTriageLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseCDLUTriageLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCDLUTriageLink).perform();
+NewCaseCDLUTriageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseChildCareTeamTriageLink(Properties properties){
+NewCaseChildCareTeamTriageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseChildCareTeamTriageLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseChildCareTeamTriageLink).click(NewCaseChildCareTeamTriageLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseChildCareTeamTriageLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseChildCareTeamTriageLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseChildCareTeamTriageLink(){
+return NewCaseChildCareTeamTriageLink.getText();
+}
+
+public void assertText_NewCaseChildCareTeamTriageLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseChildCareTeamTriageLink.getText());
+}
+
+public boolean verifyText_NewCaseChildCareTeamTriageLink(String expectedValue){
+if(NewCaseChildCareTeamTriageLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseChildCareTeamTriageLink(String attributeName, String expectedValue){
+if(NewCaseChildCareTeamTriageLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseChildCareTeamTriageLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseChildCareTeamTriageLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseChildCareTeamTriageLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseChildCareTeamTriageLink(driver, properties)==null) return null;
+}
+NewCaseChildCareTeamTriageLink.isDisplayed();
+return NewCaseChildCareTeamTriageLink;
+}
+
+public WebElement verifyEnabled_NewCaseChildCareTeamTriageLink(Properties properties) throws Exception {
+try{
+NewCaseChildCareTeamTriageLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseChildCareTeamTriageLink.isEnabled()) {
+throw new Exception("NewCaseChildCareTeamTriageLink is not Enabled");
+}
+return NewCaseChildCareTeamTriageLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseChildCareTeamTriageLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseChildCareTeamTriageLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseChildCareTeamTriageLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseChildCareTeamTriageLink).perform();
+NewCaseChildCareTeamTriageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseLongTermCareTriageLink(Properties properties){
+NewCaseLongTermCareTriageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseLongTermCareTriageLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseLongTermCareTriageLink).click(NewCaseLongTermCareTriageLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseLongTermCareTriageLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseLongTermCareTriageLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseLongTermCareTriageLink(){
+return NewCaseLongTermCareTriageLink.getText();
+}
+
+public void assertText_NewCaseLongTermCareTriageLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseLongTermCareTriageLink.getText());
+}
+
+public boolean verifyText_NewCaseLongTermCareTriageLink(String expectedValue){
+if(NewCaseLongTermCareTriageLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseLongTermCareTriageLink(String attributeName, String expectedValue){
+if(NewCaseLongTermCareTriageLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseLongTermCareTriageLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseLongTermCareTriageLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseLongTermCareTriageLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseLongTermCareTriageLink(driver, properties)==null) return null;
+}
+NewCaseLongTermCareTriageLink.isDisplayed();
+return NewCaseLongTermCareTriageLink;
+}
+
+public WebElement verifyEnabled_NewCaseLongTermCareTriageLink(Properties properties) throws Exception {
+try{
+NewCaseLongTermCareTriageLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseLongTermCareTriageLink.isEnabled()) {
+throw new Exception("NewCaseLongTermCareTriageLink is not Enabled");
+}
+return NewCaseLongTermCareTriageLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseLongTermCareTriageLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseLongTermCareTriageLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseLongTermCareTriageLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseLongTermCareTriageLink).perform();
+NewCaseLongTermCareTriageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSchoolTeamTriageLink(Properties properties){
+NewCaseSchoolTeamTriageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSchoolTeamTriageLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseSchoolTeamTriageLink).click(NewCaseSchoolTeamTriageLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSchoolTeamTriageLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseSchoolTeamTriageLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseSchoolTeamTriageLink(){
+return NewCaseSchoolTeamTriageLink.getText();
+}
+
+public void assertText_NewCaseSchoolTeamTriageLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseSchoolTeamTriageLink.getText());
+}
+
+public boolean verifyText_NewCaseSchoolTeamTriageLink(String expectedValue){
+if(NewCaseSchoolTeamTriageLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseSchoolTeamTriageLink(String attributeName, String expectedValue){
+if(NewCaseSchoolTeamTriageLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseSchoolTeamTriageLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseSchoolTeamTriageLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseSchoolTeamTriageLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseSchoolTeamTriageLink(driver, properties)==null) return null;
+}
+NewCaseSchoolTeamTriageLink.isDisplayed();
+return NewCaseSchoolTeamTriageLink;
+}
+
+public WebElement verifyEnabled_NewCaseSchoolTeamTriageLink(Properties properties) throws Exception {
+try{
+NewCaseSchoolTeamTriageLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseSchoolTeamTriageLink.isEnabled()) {
+throw new Exception("NewCaseSchoolTeamTriageLink is not Enabled");
+}
+return NewCaseSchoolTeamTriageLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseSchoolTeamTriageLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseSchoolTeamTriageLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseSchoolTeamTriageLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseSchoolTeamTriageLink).perform();
+NewCaseSchoolTeamTriageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseShelterTeamTriageLink(Properties properties){
+NewCaseShelterTeamTriageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseShelterTeamTriageLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseShelterTeamTriageLink).click(NewCaseShelterTeamTriageLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseShelterTeamTriageLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseShelterTeamTriageLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseShelterTeamTriageLink(){
+return NewCaseShelterTeamTriageLink.getText();
+}
+
+public void assertText_NewCaseShelterTeamTriageLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseShelterTeamTriageLink.getText());
+}
+
+public boolean verifyText_NewCaseShelterTeamTriageLink(String expectedValue){
+if(NewCaseShelterTeamTriageLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseShelterTeamTriageLink(String attributeName, String expectedValue){
+if(NewCaseShelterTeamTriageLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseShelterTeamTriageLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseShelterTeamTriageLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseShelterTeamTriageLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseShelterTeamTriageLink(driver, properties)==null) return null;
+}
+NewCaseShelterTeamTriageLink.isDisplayed();
+return NewCaseShelterTeamTriageLink;
+}
+
+public WebElement verifyEnabled_NewCaseShelterTeamTriageLink(Properties properties) throws Exception {
+try{
+NewCaseShelterTeamTriageLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseShelterTeamTriageLink.isEnabled()) {
+throw new Exception("NewCaseShelterTeamTriageLink is not Enabled");
+}
+return NewCaseShelterTeamTriageLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseShelterTeamTriageLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseShelterTeamTriageLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseShelterTeamTriageLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseShelterTeamTriageLink).perform();
+NewCaseShelterTeamTriageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseAdminQueueLink(Properties properties){
+NewCaseAdminQueueLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseAdminQueueLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseAdminQueueLink).click(NewCaseAdminQueueLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseAdminQueueLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseAdminQueueLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseAdminQueueLink(){
+return NewCaseAdminQueueLink.getText();
+}
+
+public void assertText_NewCaseAdminQueueLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseAdminQueueLink.getText());
+}
+
+public boolean verifyText_NewCaseAdminQueueLink(String expectedValue){
+if(NewCaseAdminQueueLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseAdminQueueLink(String attributeName, String expectedValue){
+if(NewCaseAdminQueueLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseAdminQueueLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseAdminQueueLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseAdminQueueLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseAdminQueueLink(driver, properties)==null) return null;
+}
+NewCaseAdminQueueLink.isDisplayed();
+return NewCaseAdminQueueLink;
+}
+
+public WebElement verifyEnabled_NewCaseAdminQueueLink(Properties properties) throws Exception {
+try{
+NewCaseAdminQueueLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseAdminQueueLink.isEnabled()) {
+throw new Exception("NewCaseAdminQueueLink is not Enabled");
+}
+return NewCaseAdminQueueLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseAdminQueueLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseAdminQueueLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseAdminQueueLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseAdminQueueLink).perform();
+NewCaseAdminQueueLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTeamsLink(Properties properties){
+NewCaseTeamsLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTeamsLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTeamsLink).click(NewCaseTeamsLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTeamsLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseTeamsLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseTeamsLink(){
+return NewCaseTeamsLink.getText();
+}
+
+public void assertText_NewCaseTeamsLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseTeamsLink.getText());
+}
+
+public boolean verifyText_NewCaseTeamsLink(String expectedValue){
+if(NewCaseTeamsLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseTeamsLink(String attributeName, String expectedValue){
+if(NewCaseTeamsLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseTeamsLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseTeamsLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseTeamsLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseTeamsLink(driver, properties)==null) return null;
+}
+NewCaseTeamsLink.isDisplayed();
+return NewCaseTeamsLink;
+}
+
+public WebElement verifyEnabled_NewCaseTeamsLink(Properties properties) throws Exception {
+try{
+NewCaseTeamsLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseTeamsLink.isEnabled()) {
+throw new Exception("NewCaseTeamsLink is not Enabled");
+}
+return NewCaseTeamsLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseTeamsLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseTeamsLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseTeamsLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTeamsLink).perform();
+NewCaseTeamsLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseVASurveySentWebElement(Properties properties){
+NewCaseVASurveySentWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseVASurveySentWebElement(){
+return NewCaseVASurveySentWebElement.getText();
+}
+
+public void assertText_NewCaseVASurveySentWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseVASurveySentWebElement.getText());
+}
+
+public boolean verifyText_NewCaseVASurveySentWebElement(String expectedValue){
+if(NewCaseVASurveySentWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseVASurveySentWebElement(String attributeName, String expectedValue){
+if(NewCaseVASurveySentWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseVASurveySentWebElement(WebDriver driver, Properties properties){
+if (getElement_NewCaseVASurveySentWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseVASurveySentWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseVASurveySentWebElement(driver, properties)==null) return null;
+}
+NewCaseVASurveySentWebElement.isDisplayed();
+return NewCaseVASurveySentWebElement;
+}
+
+public WebElement verifyEnabled_NewCaseVASurveySentWebElement(Properties properties) throws Exception {
+try{
+NewCaseVASurveySentWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseVASurveySentWebElement.isEnabled()) {
+throw new Exception("NewCaseVASurveySentWebElement is not Enabled");
+}
+return NewCaseVASurveySentWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseVASurveySentWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseVASurveySentWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NewCaseVASurveyCompletedWebElement(Properties properties){
+NewCaseVASurveyCompletedWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseVASurveyCompletedWebElement(){
+return NewCaseVASurveyCompletedWebElement.getText();
+}
+
+public void assertText_NewCaseVASurveyCompletedWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseVASurveyCompletedWebElement.getText());
+}
+
+public boolean verifyText_NewCaseVASurveyCompletedWebElement(String expectedValue){
+if(NewCaseVASurveyCompletedWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseVASurveyCompletedWebElement(String attributeName, String expectedValue){
+if(NewCaseVASurveyCompletedWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseVASurveyCompletedWebElement(WebDriver driver, Properties properties){
+if (getElement_NewCaseVASurveyCompletedWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseVASurveyCompletedWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseVASurveyCompletedWebElement(driver, properties)==null) return null;
+}
+NewCaseVASurveyCompletedWebElement.isDisplayed();
+return NewCaseVASurveyCompletedWebElement;
+}
+
+public WebElement verifyEnabled_NewCaseVASurveyCompletedWebElement(Properties properties) throws Exception {
+try{
+NewCaseVASurveyCompletedWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseVASurveyCompletedWebElement.isEnabled()) {
+throw new Exception("NewCaseVASurveyCompletedWebElement is not Enabled");
+}
+return NewCaseVASurveyCompletedWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseVASurveyCompletedWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseVASurveyCompletedWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NewCaseVASurveySentDateWebElement(Properties properties){
+NewCaseVASurveySentDateWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseVASurveySentDateWebElement(){
+return NewCaseVASurveySentDateWebElement.getText();
+}
+
+public void assertText_NewCaseVASurveySentDateWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseVASurveySentDateWebElement.getText());
+}
+
+public boolean verifyText_NewCaseVASurveySentDateWebElement(String expectedValue){
+if(NewCaseVASurveySentDateWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseVASurveySentDateWebElement(String attributeName, String expectedValue){
+if(NewCaseVASurveySentDateWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseVASurveySentDateWebElement(WebDriver driver, Properties properties){
+if (getElement_NewCaseVASurveySentDateWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseVASurveySentDateWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseVASurveySentDateWebElement(driver, properties)==null) return null;
+}
+NewCaseVASurveySentDateWebElement.isDisplayed();
+return NewCaseVASurveySentDateWebElement;
+}
+
+public WebElement verifyEnabled_NewCaseVASurveySentDateWebElement(Properties properties) throws Exception {
+try{
+NewCaseVASurveySentDateWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseVASurveySentDateWebElement.isEnabled()) {
+throw new Exception("NewCaseVASurveySentDateWebElement is not Enabled");
+}
+return NewCaseVASurveySentDateWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseVASurveySentDateWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseVASurveySentDateWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NewCaseVASurveyCompletedDateWebElement(Properties properties){
+NewCaseVASurveyCompletedDateWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseVASurveyCompletedDateWebElement(){
+return NewCaseVASurveyCompletedDateWebElement.getText();
+}
+
+public void assertText_NewCaseVASurveyCompletedDateWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseVASurveyCompletedDateWebElement.getText());
+}
+
+public boolean verifyText_NewCaseVASurveyCompletedDateWebElement(String expectedValue){
+if(NewCaseVASurveyCompletedDateWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseVASurveyCompletedDateWebElement(String attributeName, String expectedValue){
+if(NewCaseVASurveyCompletedDateWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseVASurveyCompletedDateWebElement(WebDriver driver, Properties properties){
+if (getElement_NewCaseVASurveyCompletedDateWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseVASurveyCompletedDateWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseVASurveyCompletedDateWebElement(driver, properties)==null) return null;
+}
+NewCaseVASurveyCompletedDateWebElement.isDisplayed();
+return NewCaseVASurveyCompletedDateWebElement;
+}
+
+public WebElement verifyEnabled_NewCaseVASurveyCompletedDateWebElement(Properties properties) throws Exception {
+try{
+NewCaseVASurveyCompletedDateWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseVASurveyCompletedDateWebElement.isEnabled()) {
+throw new Exception("NewCaseVASurveyCompletedDateWebElement is not Enabled");
+}
+return NewCaseVASurveyCompletedDateWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseVASurveyCompletedDateWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseVASurveyCompletedDateWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NewCaseVASurveyPartiallyCompletedWebElement(Properties properties){
+NewCaseVASurveyPartiallyCompletedWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseVASurveyPartiallyCompletedWebElement(){
+return NewCaseVASurveyPartiallyCompletedWebElement.getText();
+}
+
+public void assertText_NewCaseVASurveyPartiallyCompletedWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseVASurveyPartiallyCompletedWebElement.getText());
+}
+
+public boolean verifyText_NewCaseVASurveyPartiallyCompletedWebElement(String expectedValue){
+if(NewCaseVASurveyPartiallyCompletedWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseVASurveyPartiallyCompletedWebElement(String attributeName, String expectedValue){
+if(NewCaseVASurveyPartiallyCompletedWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseVASurveyPartiallyCompletedWebElement(WebDriver driver, Properties properties){
+if (getElement_NewCaseVASurveyPartiallyCompletedWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseVASurveyPartiallyCompletedWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseVASurveyPartiallyCompletedWebElement(driver, properties)==null) return null;
+}
+NewCaseVASurveyPartiallyCompletedWebElement.isDisplayed();
+return NewCaseVASurveyPartiallyCompletedWebElement;
+}
+
+public WebElement verifyEnabled_NewCaseVASurveyPartiallyCompletedWebElement(Properties properties) throws Exception {
+try{
+NewCaseVASurveyPartiallyCompletedWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseVASurveyPartiallyCompletedWebElement.isEnabled()) {
+throw new Exception("NewCaseVASurveyPartiallyCompletedWebElement is not Enabled");
+}
+return NewCaseVASurveyPartiallyCompletedWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseVASurveyPartiallyCompletedWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseVASurveyPartiallyCompletedWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NewCaseAbleToSelfIsolateWebElement(Properties properties){
+NewCaseAbleToSelfIsolateWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseAbleToSelfIsolateWebElement(){
+return NewCaseAbleToSelfIsolateWebElement.getText();
+}
+
+public void assertText_NewCaseAbleToSelfIsolateWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseAbleToSelfIsolateWebElement.getText());
+}
+
+public boolean verifyText_NewCaseAbleToSelfIsolateWebElement(String expectedValue){
+if(NewCaseAbleToSelfIsolateWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseAbleToSelfIsolateWebElement(String attributeName, String expectedValue){
+if(NewCaseAbleToSelfIsolateWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseAbleToSelfIsolateWebElement(WebDriver driver, Properties properties){
+if (getElement_NewCaseAbleToSelfIsolateWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseAbleToSelfIsolateWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseAbleToSelfIsolateWebElement(driver, properties)==null) return null;
+}
+NewCaseAbleToSelfIsolateWebElement.isDisplayed();
+return NewCaseAbleToSelfIsolateWebElement;
+}
+
+public WebElement verifyEnabled_NewCaseAbleToSelfIsolateWebElement(Properties properties) throws Exception {
+try{
+NewCaseAbleToSelfIsolateWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseAbleToSelfIsolateWebElement.isEnabled()) {
+throw new Exception("NewCaseAbleToSelfIsolateWebElement is not Enabled");
+}
+return NewCaseAbleToSelfIsolateWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseAbleToSelfIsolateWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseAbleToSelfIsolateWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NewCaseVASurveyPartiallyCompletedDateWebElement(Properties properties){
+NewCaseVASurveyPartiallyCompletedDateWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseVASurveyPartiallyCompletedDateWebElement(){
+return NewCaseVASurveyPartiallyCompletedDateWebElement.getText();
+}
+
+public void assertText_NewCaseVASurveyPartiallyCompletedDateWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseVASurveyPartiallyCompletedDateWebElement.getText());
+}
+
+public boolean verifyText_NewCaseVASurveyPartiallyCompletedDateWebElement(String expectedValue){
+if(NewCaseVASurveyPartiallyCompletedDateWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseVASurveyPartiallyCompletedDateWebElement(String attributeName, String expectedValue){
+if(NewCaseVASurveyPartiallyCompletedDateWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseVASurveyPartiallyCompletedDateWebElement(WebDriver driver, Properties properties){
+if (getElement_NewCaseVASurveyPartiallyCompletedDateWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseVASurveyPartiallyCompletedDateWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseVASurveyPartiallyCompletedDateWebElement(driver, properties)==null) return null;
+}
+NewCaseVASurveyPartiallyCompletedDateWebElement.isDisplayed();
+return NewCaseVASurveyPartiallyCompletedDateWebElement;
+}
+
+public WebElement verifyEnabled_NewCaseVASurveyPartiallyCompletedDateWebElement(Properties properties) throws Exception {
+try{
+NewCaseVASurveyPartiallyCompletedDateWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseVASurveyPartiallyCompletedDateWebElement.isEnabled()) {
+throw new Exception("NewCaseVASurveyPartiallyCompletedDateWebElement is not Enabled");
+}
+return NewCaseVASurveyPartiallyCompletedDateWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseVASurveyPartiallyCompletedDateWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseVASurveyPartiallyCompletedDateWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NewCaseVATermsAcceptedWebElement(Properties properties){
+NewCaseVATermsAcceptedWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseVATermsAcceptedWebElement(){
+return NewCaseVATermsAcceptedWebElement.getText();
+}
+
+public void assertText_NewCaseVATermsAcceptedWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseVATermsAcceptedWebElement.getText());
+}
+
+public boolean verifyText_NewCaseVATermsAcceptedWebElement(String expectedValue){
+if(NewCaseVATermsAcceptedWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseVATermsAcceptedWebElement(String attributeName, String expectedValue){
+if(NewCaseVATermsAcceptedWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseVATermsAcceptedWebElement(WebDriver driver, Properties properties){
+if (getElement_NewCaseVATermsAcceptedWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseVATermsAcceptedWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseVATermsAcceptedWebElement(driver, properties)==null) return null;
+}
+NewCaseVATermsAcceptedWebElement.isDisplayed();
+return NewCaseVATermsAcceptedWebElement;
+}
+
+public WebElement verifyEnabled_NewCaseVATermsAcceptedWebElement(Properties properties) throws Exception {
+try{
+NewCaseVATermsAcceptedWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseVATermsAcceptedWebElement.isEnabled()) {
+throw new Exception("NewCaseVATermsAcceptedWebElement is not Enabled");
+}
+return NewCaseVATermsAcceptedWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseVATermsAcceptedWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseVATermsAcceptedWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NewCaseFollowUpOutcomeLink(Properties properties){
+NewCaseFollowUpOutcomeLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpOutcomeLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFollowUpOutcomeLink).click(NewCaseFollowUpOutcomeLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpOutcomeLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseFollowUpOutcomeLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseFollowUpOutcomeLink(){
+return NewCaseFollowUpOutcomeLink.getText();
+}
+
+public void assertText_NewCaseFollowUpOutcomeLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseFollowUpOutcomeLink.getText());
+}
+
+public boolean verifyText_NewCaseFollowUpOutcomeLink(String expectedValue){
+if(NewCaseFollowUpOutcomeLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseFollowUpOutcomeLink(String attributeName, String expectedValue){
+if(NewCaseFollowUpOutcomeLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseFollowUpOutcomeLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseFollowUpOutcomeLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseFollowUpOutcomeLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseFollowUpOutcomeLink(driver, properties)==null) return null;
+}
+NewCaseFollowUpOutcomeLink.isDisplayed();
+return NewCaseFollowUpOutcomeLink;
+}
+
+public WebElement verifyEnabled_NewCaseFollowUpOutcomeLink(Properties properties) throws Exception {
+try{
+NewCaseFollowUpOutcomeLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseFollowUpOutcomeLink.isEnabled()) {
+throw new Exception("NewCaseFollowUpOutcomeLink is not Enabled");
+}
+return NewCaseFollowUpOutcomeLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseFollowUpOutcomeLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseFollowUpOutcomeLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseFollowUpOutcomeLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFollowUpOutcomeLink).perform();
+NewCaseFollowUpOutcomeLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpCompletedLink(Properties properties){
+NewCaseFollowUpCompletedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpCompletedLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFollowUpCompletedLink).click(NewCaseFollowUpCompletedLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpCompletedLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseFollowUpCompletedLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseFollowUpCompletedLink(){
+return NewCaseFollowUpCompletedLink.getText();
+}
+
+public void assertText_NewCaseFollowUpCompletedLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseFollowUpCompletedLink.getText());
+}
+
+public boolean verifyText_NewCaseFollowUpCompletedLink(String expectedValue){
+if(NewCaseFollowUpCompletedLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseFollowUpCompletedLink(String attributeName, String expectedValue){
+if(NewCaseFollowUpCompletedLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseFollowUpCompletedLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseFollowUpCompletedLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseFollowUpCompletedLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseFollowUpCompletedLink(driver, properties)==null) return null;
+}
+NewCaseFollowUpCompletedLink.isDisplayed();
+return NewCaseFollowUpCompletedLink;
+}
+
+public WebElement verifyEnabled_NewCaseFollowUpCompletedLink(Properties properties) throws Exception {
+try{
+NewCaseFollowUpCompletedLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseFollowUpCompletedLink.isEnabled()) {
+throw new Exception("NewCaseFollowUpCompletedLink is not Enabled");
+}
+return NewCaseFollowUpCompletedLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseFollowUpCompletedLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseFollowUpCompletedLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseFollowUpCompletedLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFollowUpCompletedLink).perform();
+NewCaseFollowUpCompletedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpPartiallycompletedLink(Properties properties){
+NewCaseFollowUpPartiallycompletedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpPartiallycompletedLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFollowUpPartiallycompletedLink).click(NewCaseFollowUpPartiallycompletedLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpPartiallycompletedLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseFollowUpPartiallycompletedLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseFollowUpPartiallycompletedLink(){
+return NewCaseFollowUpPartiallycompletedLink.getText();
+}
+
+public void assertText_NewCaseFollowUpPartiallycompletedLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseFollowUpPartiallycompletedLink.getText());
+}
+
+public boolean verifyText_NewCaseFollowUpPartiallycompletedLink(String expectedValue){
+if(NewCaseFollowUpPartiallycompletedLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseFollowUpPartiallycompletedLink(String attributeName, String expectedValue){
+if(NewCaseFollowUpPartiallycompletedLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseFollowUpPartiallycompletedLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseFollowUpPartiallycompletedLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseFollowUpPartiallycompletedLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseFollowUpPartiallycompletedLink(driver, properties)==null) return null;
+}
+NewCaseFollowUpPartiallycompletedLink.isDisplayed();
+return NewCaseFollowUpPartiallycompletedLink;
+}
+
+public WebElement verifyEnabled_NewCaseFollowUpPartiallycompletedLink(Properties properties) throws Exception {
+try{
+NewCaseFollowUpPartiallycompletedLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseFollowUpPartiallycompletedLink.isEnabled()) {
+throw new Exception("NewCaseFollowUpPartiallycompletedLink is not Enabled");
+}
+return NewCaseFollowUpPartiallycompletedLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseFollowUpPartiallycompletedLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseFollowUpPartiallycompletedLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseFollowUpPartiallycompletedLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFollowUpPartiallycompletedLink).perform();
+NewCaseFollowUpPartiallycompletedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpReferredToLBOHLink(Properties properties){
+NewCaseFollowUpReferredToLBOHLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpReferredToLBOHLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFollowUpReferredToLBOHLink).click(NewCaseFollowUpReferredToLBOHLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpReferredToLBOHLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseFollowUpReferredToLBOHLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseFollowUpReferredToLBOHLink(){
+return NewCaseFollowUpReferredToLBOHLink.getText();
+}
+
+public void assertText_NewCaseFollowUpReferredToLBOHLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseFollowUpReferredToLBOHLink.getText());
+}
+
+public boolean verifyText_NewCaseFollowUpReferredToLBOHLink(String expectedValue){
+if(NewCaseFollowUpReferredToLBOHLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseFollowUpReferredToLBOHLink(String attributeName, String expectedValue){
+if(NewCaseFollowUpReferredToLBOHLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseFollowUpReferredToLBOHLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseFollowUpReferredToLBOHLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseFollowUpReferredToLBOHLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseFollowUpReferredToLBOHLink(driver, properties)==null) return null;
+}
+NewCaseFollowUpReferredToLBOHLink.isDisplayed();
+return NewCaseFollowUpReferredToLBOHLink;
+}
+
+public WebElement verifyEnabled_NewCaseFollowUpReferredToLBOHLink(Properties properties) throws Exception {
+try{
+NewCaseFollowUpReferredToLBOHLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseFollowUpReferredToLBOHLink.isEnabled()) {
+throw new Exception("NewCaseFollowUpReferredToLBOHLink is not Enabled");
+}
+return NewCaseFollowUpReferredToLBOHLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseFollowUpReferredToLBOHLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseFollowUpReferredToLBOHLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseFollowUpReferredToLBOHLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFollowUpReferredToLBOHLink).perform();
+NewCaseFollowUpReferredToLBOHLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpCouldNotReachedLink(Properties properties){
+NewCaseFollowUpCouldNotReachedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpCouldNotReachedLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFollowUpCouldNotReachedLink).click(NewCaseFollowUpCouldNotReachedLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpCouldNotReachedLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseFollowUpCouldNotReachedLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseFollowUpCouldNotReachedLink(){
+return NewCaseFollowUpCouldNotReachedLink.getText();
+}
+
+public void assertText_NewCaseFollowUpCouldNotReachedLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseFollowUpCouldNotReachedLink.getText());
+}
+
+public boolean verifyText_NewCaseFollowUpCouldNotReachedLink(String expectedValue){
+if(NewCaseFollowUpCouldNotReachedLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseFollowUpCouldNotReachedLink(String attributeName, String expectedValue){
+if(NewCaseFollowUpCouldNotReachedLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseFollowUpCouldNotReachedLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseFollowUpCouldNotReachedLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseFollowUpCouldNotReachedLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseFollowUpCouldNotReachedLink(driver, properties)==null) return null;
+}
+NewCaseFollowUpCouldNotReachedLink.isDisplayed();
+return NewCaseFollowUpCouldNotReachedLink;
+}
+
+public WebElement verifyEnabled_NewCaseFollowUpCouldNotReachedLink(Properties properties) throws Exception {
+try{
+NewCaseFollowUpCouldNotReachedLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseFollowUpCouldNotReachedLink.isEnabled()) {
+throw new Exception("NewCaseFollowUpCouldNotReachedLink is not Enabled");
+}
+return NewCaseFollowUpCouldNotReachedLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseFollowUpCouldNotReachedLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseFollowUpCouldNotReachedLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseFollowUpCouldNotReachedLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFollowUpCouldNotReachedLink).perform();
+NewCaseFollowUpCouldNotReachedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpRefusedInterviewLink(Properties properties){
+NewCaseFollowUpRefusedInterviewLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpRefusedInterviewLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFollowUpRefusedInterviewLink).click(NewCaseFollowUpRefusedInterviewLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpRefusedInterviewLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseFollowUpRefusedInterviewLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseFollowUpRefusedInterviewLink(){
+return NewCaseFollowUpRefusedInterviewLink.getText();
+}
+
+public void assertText_NewCaseFollowUpRefusedInterviewLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseFollowUpRefusedInterviewLink.getText());
+}
+
+public boolean verifyText_NewCaseFollowUpRefusedInterviewLink(String expectedValue){
+if(NewCaseFollowUpRefusedInterviewLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseFollowUpRefusedInterviewLink(String attributeName, String expectedValue){
+if(NewCaseFollowUpRefusedInterviewLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseFollowUpRefusedInterviewLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseFollowUpRefusedInterviewLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseFollowUpRefusedInterviewLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseFollowUpRefusedInterviewLink(driver, properties)==null) return null;
+}
+NewCaseFollowUpRefusedInterviewLink.isDisplayed();
+return NewCaseFollowUpRefusedInterviewLink;
+}
+
+public WebElement verifyEnabled_NewCaseFollowUpRefusedInterviewLink(Properties properties) throws Exception {
+try{
+NewCaseFollowUpRefusedInterviewLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseFollowUpRefusedInterviewLink.isEnabled()) {
+throw new Exception("NewCaseFollowUpRefusedInterviewLink is not Enabled");
+}
+return NewCaseFollowUpRefusedInterviewLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseFollowUpRefusedInterviewLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseFollowUpRefusedInterviewLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseFollowUpRefusedInterviewLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFollowUpRefusedInterviewLink).perform();
+NewCaseFollowUpRefusedInterviewLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpDiagnosedLink(Properties properties){
+NewCaseFollowUpDiagnosedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpDiagnosedLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFollowUpDiagnosedLink).click(NewCaseFollowUpDiagnosedLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseFollowUpDiagnosedLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseFollowUpDiagnosedLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseFollowUpDiagnosedLink(){
+return NewCaseFollowUpDiagnosedLink.getText();
+}
+
+public void assertText_NewCaseFollowUpDiagnosedLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseFollowUpDiagnosedLink.getText());
+}
+
+public boolean verifyText_NewCaseFollowUpDiagnosedLink(String expectedValue){
+if(NewCaseFollowUpDiagnosedLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseFollowUpDiagnosedLink(String attributeName, String expectedValue){
+if(NewCaseFollowUpDiagnosedLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseFollowUpDiagnosedLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseFollowUpDiagnosedLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseFollowUpDiagnosedLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseFollowUpDiagnosedLink(driver, properties)==null) return null;
+}
+NewCaseFollowUpDiagnosedLink.isDisplayed();
+return NewCaseFollowUpDiagnosedLink;
+}
+
+public WebElement verifyEnabled_NewCaseFollowUpDiagnosedLink(Properties properties) throws Exception {
+try{
+NewCaseFollowUpDiagnosedLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseFollowUpDiagnosedLink.isEnabled()) {
+throw new Exception("NewCaseFollowUpDiagnosedLink is not Enabled");
+}
+return NewCaseFollowUpDiagnosedLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseFollowUpDiagnosedLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseFollowUpDiagnosedLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseFollowUpDiagnosedLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseFollowUpDiagnosedLink).perform();
+NewCaseFollowUpDiagnosedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseInterviewCompletedDateTextBox(String expectedValue, long millis) throws Exception {
+NewCaseInterviewCompletedDateTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseInterviewCompletedDateTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseInterviewCompletedDateTextBox(Properties properties){
+NewCaseInterviewCompletedDateTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseInterviewCompletedDateTextBox(Properties properties){
+NewCaseInterviewCompletedDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseInterviewCompletedDateTextBox(){
+return NewCaseInterviewCompletedDateTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseInterviewCompletedDateTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseInterviewCompletedDateTextBox.getText());
+}
+
+public boolean verifyText_NewCaseInterviewCompletedDateTextBox(String expectedValue){
+if(NewCaseInterviewCompletedDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseInterviewCompletedDateTextBox(String attributeName, String expectedValue){
+if(NewCaseInterviewCompletedDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseInterviewCompletedDateTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseInterviewCompletedDateTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseInterviewCompletedDateTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseInterviewCompletedDateTextBox(driver, properties)==null) return null;
+}
+NewCaseInterviewCompletedDateTextBox.isDisplayed();
+return NewCaseInterviewCompletedDateTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseInterviewCompletedDateTextBox(Properties properties) throws Exception {
+try{
+NewCaseInterviewCompletedDateTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseInterviewCompletedDateTextBox.isEnabled()) {
+throw new Exception("NewCaseInterviewCompletedDateTextBox is not Enabled");
+}
+return NewCaseInterviewCompletedDateTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseInterviewCompletedDateTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseInterviewCompletedDateTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseInterviewCompletedDateTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseInterviewCompletedDateTextBox).perform();
+NewCaseInterviewCompletedDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseInterviewCompletedTimeTextBox(String expectedValue, long millis) throws Exception {
+NewCaseInterviewCompletedTimeTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseInterviewCompletedTimeTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseInterviewCompletedTimeTextBox(Properties properties){
+NewCaseInterviewCompletedTimeTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseInterviewCompletedTimeTextBox(Properties properties){
+NewCaseInterviewCompletedTimeTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseInterviewCompletedTimeTextBox(){
+return NewCaseInterviewCompletedTimeTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseInterviewCompletedTimeTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseInterviewCompletedTimeTextBox.getText());
+}
+
+public boolean verifyText_NewCaseInterviewCompletedTimeTextBox(String expectedValue){
+if(NewCaseInterviewCompletedTimeTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseInterviewCompletedTimeTextBox(String attributeName, String expectedValue){
+if(NewCaseInterviewCompletedTimeTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseInterviewCompletedTimeTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseInterviewCompletedTimeTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseInterviewCompletedTimeTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseInterviewCompletedTimeTextBox(driver, properties)==null) return null;
+}
+NewCaseInterviewCompletedTimeTextBox.isDisplayed();
+return NewCaseInterviewCompletedTimeTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseInterviewCompletedTimeTextBox(Properties properties) throws Exception {
+try{
+NewCaseInterviewCompletedTimeTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseInterviewCompletedTimeTextBox.isEnabled()) {
+throw new Exception("NewCaseInterviewCompletedTimeTextBox is not Enabled");
+}
+return NewCaseInterviewCompletedTimeTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseInterviewCompletedTimeTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseInterviewCompletedTimeTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseInterviewCompletedTimeTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseInterviewCompletedTimeTextBox).perform();
+NewCaseInterviewCompletedTimeTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_NewCaseIsolationInstructionsCheckBox(String attributeName, String expectedValue){
+if(NewCaseIsolationInstructionsCheckBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseIsolationInstructionsCheckBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseIsolationInstructionsCheckBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseIsolationInstructionsCheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseIsolationInstructionsCheckBox(driver, properties)==null) return null;
+}
+NewCaseIsolationInstructionsCheckBox.isDisplayed();
+return NewCaseIsolationInstructionsCheckBox;
+}
+
+public WebElement verifyEnabled_NewCaseIsolationInstructionsCheckBox(Properties properties) throws Exception {
+try{
+NewCaseIsolationInstructionsCheckBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseIsolationInstructionsCheckBox.isEnabled()) {
+throw new Exception("NewCaseIsolationInstructionsCheckBox is not Enabled");
+}
+return NewCaseIsolationInstructionsCheckBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseIsolationInstructionsCheckBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseIsolationInstructionsCheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_NewCaseIsolationInstructionsCheckBox(Properties properties){
+if(!NewCaseIsolationInstructionsCheckBox.isSelected()){
+NewCaseIsolationInstructionsCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public void deSelect_NewCaseIsolationInstructionsCheckBox(Properties properties){
+if(NewCaseIsolationInstructionsCheckBox.isSelected()){
+NewCaseIsolationInstructionsCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_NewCaseIsolationInstructionsCheckBox(){
+return NewCaseIsolationInstructionsCheckBox.isSelected();
+}
+
+public boolean verifyAttribute_NewCaseNoContactsCheckBox(String attributeName, String expectedValue){
+if(NewCaseNoContactsCheckBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseNoContactsCheckBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseNoContactsCheckBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseNoContactsCheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseNoContactsCheckBox(driver, properties)==null) return null;
+}
+NewCaseNoContactsCheckBox.isDisplayed();
+return NewCaseNoContactsCheckBox;
+}
+
+public WebElement verifyEnabled_NewCaseNoContactsCheckBox(Properties properties) throws Exception {
+try{
+NewCaseNoContactsCheckBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseNoContactsCheckBox.isEnabled()) {
+throw new Exception("NewCaseNoContactsCheckBox is not Enabled");
+}
+return NewCaseNoContactsCheckBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseNoContactsCheckBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseNoContactsCheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_NewCaseNoContactsCheckBox(Properties properties){
+if(!NewCaseNoContactsCheckBox.isSelected()){
+NewCaseNoContactsCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public void deSelect_NewCaseNoContactsCheckBox(Properties properties){
+if(NewCaseNoContactsCheckBox.isSelected()){
+NewCaseNoContactsCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_NewCaseNoContactsCheckBox(){
+return NewCaseNoContactsCheckBox.isSelected();
+}
+
+public boolean verifyAttribute_NewCaseConsentsForContactsCheckBox(String attributeName, String expectedValue){
+if(NewCaseConsentsForContactsCheckBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseConsentsForContactsCheckBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseConsentsForContactsCheckBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseConsentsForContactsCheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseConsentsForContactsCheckBox(driver, properties)==null) return null;
+}
+NewCaseConsentsForContactsCheckBox.isDisplayed();
+return NewCaseConsentsForContactsCheckBox;
+}
+
+public WebElement verifyEnabled_NewCaseConsentsForContactsCheckBox(Properties properties) throws Exception {
+try{
+NewCaseConsentsForContactsCheckBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseConsentsForContactsCheckBox.isEnabled()) {
+throw new Exception("NewCaseConsentsForContactsCheckBox is not Enabled");
+}
+return NewCaseConsentsForContactsCheckBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseConsentsForContactsCheckBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseConsentsForContactsCheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_NewCaseConsentsForContactsCheckBox(Properties properties){
+if(!NewCaseConsentsForContactsCheckBox.isSelected()){
+NewCaseConsentsForContactsCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public void deSelect_NewCaseConsentsForContactsCheckBox(Properties properties){
+if(NewCaseConsentsForContactsCheckBox.isSelected()){
+NewCaseConsentsForContactsCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_NewCaseConsentsForContactsCheckBox(){
+return NewCaseConsentsForContactsCheckBox.isSelected();
+}
+
+public boolean verifyAttribute_NewCaseRefusalForContactsCheckBox(String attributeName, String expectedValue){
+if(NewCaseRefusalForContactsCheckBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseRefusalForContactsCheckBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseRefusalForContactsCheckBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseRefusalForContactsCheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseRefusalForContactsCheckBox(driver, properties)==null) return null;
+}
+NewCaseRefusalForContactsCheckBox.isDisplayed();
+return NewCaseRefusalForContactsCheckBox;
+}
+
+public WebElement verifyEnabled_NewCaseRefusalForContactsCheckBox(Properties properties) throws Exception {
+try{
+NewCaseRefusalForContactsCheckBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseRefusalForContactsCheckBox.isEnabled()) {
+throw new Exception("NewCaseRefusalForContactsCheckBox is not Enabled");
+}
+return NewCaseRefusalForContactsCheckBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseRefusalForContactsCheckBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseRefusalForContactsCheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_NewCaseRefusalForContactsCheckBox(Properties properties){
+if(!NewCaseRefusalForContactsCheckBox.isSelected()){
+NewCaseRefusalForContactsCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public void deSelect_NewCaseRefusalForContactsCheckBox(Properties properties){
+if(NewCaseRefusalForContactsCheckBox.isSelected()){
+NewCaseRefusalForContactsCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_NewCaseRefusalForContactsCheckBox(){
+return NewCaseRefusalForContactsCheckBox.isSelected();
+}
+
+public void click_NewCaseDispositionLink(Properties properties){
+NewCaseDispositionLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionLink).click(NewCaseDispositionLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseDispositionLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDispositionLink(){
+return NewCaseDispositionLink.getText();
+}
+
+public void assertText_NewCaseDispositionLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDispositionLink.getText());
+}
+
+public boolean verifyText_NewCaseDispositionLink(String expectedValue){
+if(NewCaseDispositionLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDispositionLink(String attributeName, String expectedValue){
+if(NewCaseDispositionLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDispositionLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseDispositionLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDispositionLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDispositionLink(driver, properties)==null) return null;
+}
+NewCaseDispositionLink.isDisplayed();
+return NewCaseDispositionLink;
+}
+
+public WebElement verifyEnabled_NewCaseDispositionLink(Properties properties) throws Exception {
+try{
+NewCaseDispositionLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDispositionLink.isEnabled()) {
+throw new Exception("NewCaseDispositionLink is not Enabled");
+}
+return NewCaseDispositionLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDispositionLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDispositionLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDispositionLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionLink).perform();
+NewCaseDispositionLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionPendingLink(Properties properties){
+NewCaseDispositionPendingLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionPendingLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionPendingLink).click(NewCaseDispositionPendingLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionPendingLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseDispositionPendingLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDispositionPendingLink(){
+return NewCaseDispositionPendingLink.getText();
+}
+
+public void assertText_NewCaseDispositionPendingLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDispositionPendingLink.getText());
+}
+
+public boolean verifyText_NewCaseDispositionPendingLink(String expectedValue){
+if(NewCaseDispositionPendingLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDispositionPendingLink(String attributeName, String expectedValue){
+if(NewCaseDispositionPendingLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDispositionPendingLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseDispositionPendingLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDispositionPendingLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDispositionPendingLink(driver, properties)==null) return null;
+}
+NewCaseDispositionPendingLink.isDisplayed();
+return NewCaseDispositionPendingLink;
+}
+
+public WebElement verifyEnabled_NewCaseDispositionPendingLink(Properties properties) throws Exception {
+try{
+NewCaseDispositionPendingLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDispositionPendingLink.isEnabled()) {
+throw new Exception("NewCaseDispositionPendingLink is not Enabled");
+}
+return NewCaseDispositionPendingLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDispositionPendingLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDispositionPendingLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDispositionPendingLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionPendingLink).perform();
+NewCaseDispositionPendingLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionIgnoreLink(Properties properties){
+NewCaseDispositionIgnoreLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionIgnoreLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionIgnoreLink).click(NewCaseDispositionIgnoreLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionIgnoreLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseDispositionIgnoreLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDispositionIgnoreLink(){
+return NewCaseDispositionIgnoreLink.getText();
+}
+
+public void assertText_NewCaseDispositionIgnoreLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDispositionIgnoreLink.getText());
+}
+
+public boolean verifyText_NewCaseDispositionIgnoreLink(String expectedValue){
+if(NewCaseDispositionIgnoreLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDispositionIgnoreLink(String attributeName, String expectedValue){
+if(NewCaseDispositionIgnoreLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDispositionIgnoreLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseDispositionIgnoreLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDispositionIgnoreLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDispositionIgnoreLink(driver, properties)==null) return null;
+}
+NewCaseDispositionIgnoreLink.isDisplayed();
+return NewCaseDispositionIgnoreLink;
+}
+
+public WebElement verifyEnabled_NewCaseDispositionIgnoreLink(Properties properties) throws Exception {
+try{
+NewCaseDispositionIgnoreLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDispositionIgnoreLink.isEnabled()) {
+throw new Exception("NewCaseDispositionIgnoreLink is not Enabled");
+}
+return NewCaseDispositionIgnoreLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDispositionIgnoreLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDispositionIgnoreLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDispositionIgnoreLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionIgnoreLink).perform();
+NewCaseDispositionIgnoreLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionCompleteLink(Properties properties){
+NewCaseDispositionCompleteLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionCompleteLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionCompleteLink).click(NewCaseDispositionCompleteLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionCompleteLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseDispositionCompleteLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDispositionCompleteLink(){
+return NewCaseDispositionCompleteLink.getText();
+}
+
+public void assertText_NewCaseDispositionCompleteLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDispositionCompleteLink.getText());
+}
+
+public boolean verifyText_NewCaseDispositionCompleteLink(String expectedValue){
+if(NewCaseDispositionCompleteLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDispositionCompleteLink(String attributeName, String expectedValue){
+if(NewCaseDispositionCompleteLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDispositionCompleteLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseDispositionCompleteLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDispositionCompleteLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDispositionCompleteLink(driver, properties)==null) return null;
+}
+NewCaseDispositionCompleteLink.isDisplayed();
+return NewCaseDispositionCompleteLink;
+}
+
+public WebElement verifyEnabled_NewCaseDispositionCompleteLink(Properties properties) throws Exception {
+try{
+NewCaseDispositionCompleteLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDispositionCompleteLink.isEnabled()) {
+throw new Exception("NewCaseDispositionCompleteLink is not Enabled");
+}
+return NewCaseDispositionCompleteLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDispositionCompleteLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDispositionCompleteLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDispositionCompleteLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionCompleteLink).perform();
+NewCaseDispositionCompleteLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionLostToFollowupLink(Properties properties){
+NewCaseDispositionLostToFollowupLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionLostToFollowupLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionLostToFollowupLink).click(NewCaseDispositionLostToFollowupLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionLostToFollowupLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseDispositionLostToFollowupLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDispositionLostToFollowupLink(){
+return NewCaseDispositionLostToFollowupLink.getText();
+}
+
+public void assertText_NewCaseDispositionLostToFollowupLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDispositionLostToFollowupLink.getText());
+}
+
+public boolean verifyText_NewCaseDispositionLostToFollowupLink(String expectedValue){
+if(NewCaseDispositionLostToFollowupLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDispositionLostToFollowupLink(String attributeName, String expectedValue){
+if(NewCaseDispositionLostToFollowupLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDispositionLostToFollowupLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseDispositionLostToFollowupLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDispositionLostToFollowupLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDispositionLostToFollowupLink(driver, properties)==null) return null;
+}
+NewCaseDispositionLostToFollowupLink.isDisplayed();
+return NewCaseDispositionLostToFollowupLink;
+}
+
+public WebElement verifyEnabled_NewCaseDispositionLostToFollowupLink(Properties properties) throws Exception {
+try{
+NewCaseDispositionLostToFollowupLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDispositionLostToFollowupLink.isEnabled()) {
+throw new Exception("NewCaseDispositionLostToFollowupLink is not Enabled");
+}
+return NewCaseDispositionLostToFollowupLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDispositionLostToFollowupLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDispositionLostToFollowupLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDispositionLostToFollowupLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionLostToFollowupLink).perform();
+NewCaseDispositionLostToFollowupLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionUntraceableLink(Properties properties){
+NewCaseDispositionUntraceableLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionUntraceableLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionUntraceableLink).click(NewCaseDispositionUntraceableLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionUntraceableLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseDispositionUntraceableLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDispositionUntraceableLink(){
+return NewCaseDispositionUntraceableLink.getText();
+}
+
+public void assertText_NewCaseDispositionUntraceableLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDispositionUntraceableLink.getText());
+}
+
+public boolean verifyText_NewCaseDispositionUntraceableLink(String expectedValue){
+if(NewCaseDispositionUntraceableLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDispositionUntraceableLink(String attributeName, String expectedValue){
+if(NewCaseDispositionUntraceableLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDispositionUntraceableLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseDispositionUntraceableLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDispositionUntraceableLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDispositionUntraceableLink(driver, properties)==null) return null;
+}
+NewCaseDispositionUntraceableLink.isDisplayed();
+return NewCaseDispositionUntraceableLink;
+}
+
+public WebElement verifyEnabled_NewCaseDispositionUntraceableLink(Properties properties) throws Exception {
+try{
+NewCaseDispositionUntraceableLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDispositionUntraceableLink.isEnabled()) {
+throw new Exception("NewCaseDispositionUntraceableLink is not Enabled");
+}
+return NewCaseDispositionUntraceableLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDispositionUntraceableLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDispositionUntraceableLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDispositionUntraceableLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionUntraceableLink).perform();
+NewCaseDispositionUntraceableLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionReferredToFNIHBLink(Properties properties){
+NewCaseDispositionReferredToFNIHBLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionReferredToFNIHBLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionReferredToFNIHBLink).click(NewCaseDispositionReferredToFNIHBLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionReferredToFNIHBLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseDispositionReferredToFNIHBLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDispositionReferredToFNIHBLink(){
+return NewCaseDispositionReferredToFNIHBLink.getText();
+}
+
+public void assertText_NewCaseDispositionReferredToFNIHBLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDispositionReferredToFNIHBLink.getText());
+}
+
+public boolean verifyText_NewCaseDispositionReferredToFNIHBLink(String expectedValue){
+if(NewCaseDispositionReferredToFNIHBLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDispositionReferredToFNIHBLink(String attributeName, String expectedValue){
+if(NewCaseDispositionReferredToFNIHBLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDispositionReferredToFNIHBLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseDispositionReferredToFNIHBLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDispositionReferredToFNIHBLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDispositionReferredToFNIHBLink(driver, properties)==null) return null;
+}
+NewCaseDispositionReferredToFNIHBLink.isDisplayed();
+return NewCaseDispositionReferredToFNIHBLink;
+}
+
+public WebElement verifyEnabled_NewCaseDispositionReferredToFNIHBLink(Properties properties) throws Exception {
+try{
+NewCaseDispositionReferredToFNIHBLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDispositionReferredToFNIHBLink.isEnabled()) {
+throw new Exception("NewCaseDispositionReferredToFNIHBLink is not Enabled");
+}
+return NewCaseDispositionReferredToFNIHBLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDispositionReferredToFNIHBLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDispositionReferredToFNIHBLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDispositionReferredToFNIHBLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionReferredToFNIHBLink).perform();
+NewCaseDispositionReferredToFNIHBLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionEnteredInErrorLink(Properties properties){
+NewCaseDispositionEnteredInErrorLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionEnteredInErrorLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionEnteredInErrorLink).click(NewCaseDispositionEnteredInErrorLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionEnteredInErrorLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseDispositionEnteredInErrorLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDispositionEnteredInErrorLink(){
+return NewCaseDispositionEnteredInErrorLink.getText();
+}
+
+public void assertText_NewCaseDispositionEnteredInErrorLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDispositionEnteredInErrorLink.getText());
+}
+
+public boolean verifyText_NewCaseDispositionEnteredInErrorLink(String expectedValue){
+if(NewCaseDispositionEnteredInErrorLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDispositionEnteredInErrorLink(String attributeName, String expectedValue){
+if(NewCaseDispositionEnteredInErrorLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDispositionEnteredInErrorLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseDispositionEnteredInErrorLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDispositionEnteredInErrorLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDispositionEnteredInErrorLink(driver, properties)==null) return null;
+}
+NewCaseDispositionEnteredInErrorLink.isDisplayed();
+return NewCaseDispositionEnteredInErrorLink;
+}
+
+public WebElement verifyEnabled_NewCaseDispositionEnteredInErrorLink(Properties properties) throws Exception {
+try{
+NewCaseDispositionEnteredInErrorLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDispositionEnteredInErrorLink.isEnabled()) {
+throw new Exception("NewCaseDispositionEnteredInErrorLink is not Enabled");
+}
+return NewCaseDispositionEnteredInErrorLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDispositionEnteredInErrorLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDispositionEnteredInErrorLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDispositionEnteredInErrorLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionEnteredInErrorLink).perform();
+NewCaseDispositionEnteredInErrorLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionConfirmedLink(Properties properties){
+NewCaseDispositionConfirmedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionConfirmedLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionConfirmedLink).click(NewCaseDispositionConfirmedLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionConfirmedLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseDispositionConfirmedLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDispositionConfirmedLink(){
+return NewCaseDispositionConfirmedLink.getText();
+}
+
+public void assertText_NewCaseDispositionConfirmedLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDispositionConfirmedLink.getText());
+}
+
+public boolean verifyText_NewCaseDispositionConfirmedLink(String expectedValue){
+if(NewCaseDispositionConfirmedLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDispositionConfirmedLink(String attributeName, String expectedValue){
+if(NewCaseDispositionConfirmedLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDispositionConfirmedLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseDispositionConfirmedLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDispositionConfirmedLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDispositionConfirmedLink(driver, properties)==null) return null;
+}
+NewCaseDispositionConfirmedLink.isDisplayed();
+return NewCaseDispositionConfirmedLink;
+}
+
+public WebElement verifyEnabled_NewCaseDispositionConfirmedLink(Properties properties) throws Exception {
+try{
+NewCaseDispositionConfirmedLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDispositionConfirmedLink.isEnabled()) {
+throw new Exception("NewCaseDispositionConfirmedLink is not Enabled");
+}
+return NewCaseDispositionConfirmedLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDispositionConfirmedLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDispositionConfirmedLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDispositionConfirmedLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionConfirmedLink).perform();
+NewCaseDispositionConfirmedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionNotMeetLink(Properties properties){
+NewCaseDispositionNotMeetLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionNotMeetLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionNotMeetLink).click(NewCaseDispositionNotMeetLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionNotMeetLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseDispositionNotMeetLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDispositionNotMeetLink(){
+return NewCaseDispositionNotMeetLink.getText();
+}
+
+public void assertText_NewCaseDispositionNotMeetLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDispositionNotMeetLink.getText());
+}
+
+public boolean verifyText_NewCaseDispositionNotMeetLink(String expectedValue){
+if(NewCaseDispositionNotMeetLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDispositionNotMeetLink(String attributeName, String expectedValue){
+if(NewCaseDispositionNotMeetLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDispositionNotMeetLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseDispositionNotMeetLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDispositionNotMeetLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDispositionNotMeetLink(driver, properties)==null) return null;
+}
+NewCaseDispositionNotMeetLink.isDisplayed();
+return NewCaseDispositionNotMeetLink;
+}
+
+public WebElement verifyEnabled_NewCaseDispositionNotMeetLink(Properties properties) throws Exception {
+try{
+NewCaseDispositionNotMeetLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDispositionNotMeetLink.isEnabled()) {
+throw new Exception("NewCaseDispositionNotMeetLink is not Enabled");
+}
+return NewCaseDispositionNotMeetLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDispositionNotMeetLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDispositionNotMeetLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDispositionNotMeetLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionNotMeetLink).perform();
+NewCaseDispositionNotMeetLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseDispositionDateTextBox(String expectedValue, long millis) throws Exception {
+NewCaseDispositionDateTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseDispositionDateTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseDispositionDateTextBox(Properties properties){
+NewCaseDispositionDateTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionDateTextBox(Properties properties){
+NewCaseDispositionDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDispositionDateTextBox(){
+return NewCaseDispositionDateTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseDispositionDateTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDispositionDateTextBox.getText());
+}
+
+public boolean verifyText_NewCaseDispositionDateTextBox(String expectedValue){
+if(NewCaseDispositionDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDispositionDateTextBox(String attributeName, String expectedValue){
+if(NewCaseDispositionDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDispositionDateTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseDispositionDateTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDispositionDateTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDispositionDateTextBox(driver, properties)==null) return null;
+}
+NewCaseDispositionDateTextBox.isDisplayed();
+return NewCaseDispositionDateTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseDispositionDateTextBox(Properties properties) throws Exception {
+try{
+NewCaseDispositionDateTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDispositionDateTextBox.isEnabled()) {
+throw new Exception("NewCaseDispositionDateTextBox is not Enabled");
+}
+return NewCaseDispositionDateTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDispositionDateTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDispositionDateTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDispositionDateTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionDateTextBox).perform();
+NewCaseDispositionDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseDispositionTimeTextBox(String expectedValue, long millis) throws Exception {
+NewCaseDispositionTimeTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseDispositionTimeTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseDispositionTimeTextBox(Properties properties){
+NewCaseDispositionTimeTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDispositionTimeTextBox(Properties properties){
+NewCaseDispositionTimeTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDispositionTimeTextBox(){
+return NewCaseDispositionTimeTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseDispositionTimeTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDispositionTimeTextBox.getText());
+}
+
+public boolean verifyText_NewCaseDispositionTimeTextBox(String expectedValue){
+if(NewCaseDispositionTimeTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDispositionTimeTextBox(String attributeName, String expectedValue){
+if(NewCaseDispositionTimeTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDispositionTimeTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseDispositionTimeTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDispositionTimeTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDispositionTimeTextBox(driver, properties)==null) return null;
+}
+NewCaseDispositionTimeTextBox.isDisplayed();
+return NewCaseDispositionTimeTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseDispositionTimeTextBox(Properties properties) throws Exception {
+try{
+NewCaseDispositionTimeTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDispositionTimeTextBox.isEnabled()) {
+throw new Exception("NewCaseDispositionTimeTextBox is not Enabled");
+}
+return NewCaseDispositionTimeTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDispositionTimeTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDispositionTimeTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDispositionTimeTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDispositionTimeTextBox).perform();
+NewCaseDispositionTimeTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseInvestigationOutbreakTextBox(String expectedValue, long millis) throws Exception {
+NewCaseInvestigationOutbreakTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseInvestigationOutbreakTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseInvestigationOutbreakTextBox(Properties properties){
+NewCaseInvestigationOutbreakTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseInvestigationOutbreakTextBox(Properties properties){
+NewCaseInvestigationOutbreakTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseInvestigationOutbreakTextBox(){
+return NewCaseInvestigationOutbreakTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseInvestigationOutbreakTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseInvestigationOutbreakTextBox.getText());
+}
+
+public boolean verifyText_NewCaseInvestigationOutbreakTextBox(String expectedValue){
+if(NewCaseInvestigationOutbreakTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseInvestigationOutbreakTextBox(String attributeName, String expectedValue){
+if(NewCaseInvestigationOutbreakTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseInvestigationOutbreakTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseInvestigationOutbreakTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseInvestigationOutbreakTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseInvestigationOutbreakTextBox(driver, properties)==null) return null;
+}
+NewCaseInvestigationOutbreakTextBox.isDisplayed();
+return NewCaseInvestigationOutbreakTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseInvestigationOutbreakTextBox(Properties properties) throws Exception {
+try{
+NewCaseInvestigationOutbreakTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseInvestigationOutbreakTextBox.isEnabled()) {
+throw new Exception("NewCaseInvestigationOutbreakTextBox is not Enabled");
+}
+return NewCaseInvestigationOutbreakTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseInvestigationOutbreakTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseInvestigationOutbreakTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseInvestigationOutbreakTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseInvestigationOutbreakTextBox).perform();
+NewCaseInvestigationOutbreakTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseLocationTextBox(String expectedValue, long millis) throws Exception {
+NewCaseLocationTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseLocationTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseLocationTextBox(Properties properties){
+NewCaseLocationTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseLocationTextBox(Properties properties){
+NewCaseLocationTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseLocationTextBox(){
+return NewCaseLocationTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseLocationTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseLocationTextBox.getText());
+}
+
+public boolean verifyText_NewCaseLocationTextBox(String expectedValue){
+if(NewCaseLocationTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseLocationTextBox(String attributeName, String expectedValue){
+if(NewCaseLocationTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseLocationTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseLocationTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseLocationTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseLocationTextBox(driver, properties)==null) return null;
+}
+NewCaseLocationTextBox.isDisplayed();
+return NewCaseLocationTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseLocationTextBox(Properties properties) throws Exception {
+try{
+NewCaseLocationTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseLocationTextBox.isEnabled()) {
+throw new Exception("NewCaseLocationTextBox is not Enabled");
+}
+return NewCaseLocationTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseLocationTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseLocationTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseLocationTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseLocationTextBox).perform();
+NewCaseLocationTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseDHUTextBox(String expectedValue, long millis) throws Exception {
+NewCaseDHUTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseDHUTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseDHUTextBox(Properties properties){
+NewCaseDHUTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDHUTextBox(Properties properties){
+NewCaseDHUTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDHUTextBox(){
+return NewCaseDHUTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseDHUTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDHUTextBox.getText());
+}
+
+public boolean verifyText_NewCaseDHUTextBox(String expectedValue){
+if(NewCaseDHUTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDHUTextBox(String attributeName, String expectedValue){
+if(NewCaseDHUTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDHUTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseDHUTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDHUTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDHUTextBox(driver, properties)==null) return null;
+}
+NewCaseDHUTextBox.isDisplayed();
+return NewCaseDHUTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseDHUTextBox(Properties properties) throws Exception {
+try{
+NewCaseDHUTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDHUTextBox.isEnabled()) {
+throw new Exception("NewCaseDHUTextBox is not Enabled");
+}
+return NewCaseDHUTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDHUTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDHUTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDHUTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDHUTextBox).perform();
+NewCaseDHUTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermAddAdditionalInfoLabel(Properties properties){
+NewCasePermAddAdditionalInfoLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermAddAdditionalInfoLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePermAddAdditionalInfoLabel).click(NewCasePermAddAdditionalInfoLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermAddAdditionalInfoLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCasePermAddAdditionalInfoLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCasePermAddAdditionalInfoLabel(){
+return NewCasePermAddAdditionalInfoLabel.getText();
+}
+
+public void assertText_NewCasePermAddAdditionalInfoLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCasePermAddAdditionalInfoLabel.getText());
+}
+
+public boolean verifyText_NewCasePermAddAdditionalInfoLabel(String expectedValue){
+if(NewCasePermAddAdditionalInfoLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCasePermAddAdditionalInfoLabel(String attributeName, String expectedValue){
+if(NewCasePermAddAdditionalInfoLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCasePermAddAdditionalInfoLabel(WebDriver driver, Properties properties){
+if (getElement_NewCasePermAddAdditionalInfoLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCasePermAddAdditionalInfoLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCasePermAddAdditionalInfoLabel(driver, properties)==null) return null;
+}
+NewCasePermAddAdditionalInfoLabel.isDisplayed();
+return NewCasePermAddAdditionalInfoLabel;
+}
+
+public WebElement verifyEnabled_NewCasePermAddAdditionalInfoLabel(Properties properties) throws Exception {
+try{
+NewCasePermAddAdditionalInfoLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCasePermAddAdditionalInfoLabel.isEnabled()) {
+throw new Exception("NewCasePermAddAdditionalInfoLabel is not Enabled");
+}
+return NewCasePermAddAdditionalInfoLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCasePermAddAdditionalInfoLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCasePermAddAdditionalInfoLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCasePermAddAdditionalInfoLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePermAddAdditionalInfoLabel).perform();
+NewCasePermAddAdditionalInfoLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentStreetLabel(Properties properties){
+NewCasePermanentStreetLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentStreetLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePermanentStreetLabel).click(NewCasePermanentStreetLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentStreetLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCasePermanentStreetLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCasePermanentStreetLabel(){
+return NewCasePermanentStreetLabel.getText();
+}
+
+public void assertText_NewCasePermanentStreetLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCasePermanentStreetLabel.getText());
+}
+
+public boolean verifyText_NewCasePermanentStreetLabel(String expectedValue){
+if(NewCasePermanentStreetLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCasePermanentStreetLabel(String attributeName, String expectedValue){
+if(NewCasePermanentStreetLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCasePermanentStreetLabel(WebDriver driver, Properties properties){
+if (getElement_NewCasePermanentStreetLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCasePermanentStreetLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCasePermanentStreetLabel(driver, properties)==null) return null;
+}
+NewCasePermanentStreetLabel.isDisplayed();
+return NewCasePermanentStreetLabel;
+}
+
+public WebElement verifyEnabled_NewCasePermanentStreetLabel(Properties properties) throws Exception {
+try{
+NewCasePermanentStreetLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCasePermanentStreetLabel.isEnabled()) {
+throw new Exception("NewCasePermanentStreetLabel is not Enabled");
+}
+return NewCasePermanentStreetLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCasePermanentStreetLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCasePermanentStreetLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCasePermanentStreetLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePermanentStreetLabel).perform();
+NewCasePermanentStreetLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentProvinceLabel(Properties properties){
+NewCasePermanentProvinceLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentProvinceLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePermanentProvinceLabel).click(NewCasePermanentProvinceLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentProvinceLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCasePermanentProvinceLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCasePermanentProvinceLabel(){
+return NewCasePermanentProvinceLabel.getText();
+}
+
+public void assertText_NewCasePermanentProvinceLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCasePermanentProvinceLabel.getText());
+}
+
+public boolean verifyText_NewCasePermanentProvinceLabel(String expectedValue){
+if(NewCasePermanentProvinceLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCasePermanentProvinceLabel(String attributeName, String expectedValue){
+if(NewCasePermanentProvinceLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCasePermanentProvinceLabel(WebDriver driver, Properties properties){
+if (getElement_NewCasePermanentProvinceLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCasePermanentProvinceLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCasePermanentProvinceLabel(driver, properties)==null) return null;
+}
+NewCasePermanentProvinceLabel.isDisplayed();
+return NewCasePermanentProvinceLabel;
+}
+
+public WebElement verifyEnabled_NewCasePermanentProvinceLabel(Properties properties) throws Exception {
+try{
+NewCasePermanentProvinceLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCasePermanentProvinceLabel.isEnabled()) {
+throw new Exception("NewCasePermanentProvinceLabel is not Enabled");
+}
+return NewCasePermanentProvinceLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCasePermanentProvinceLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCasePermanentProvinceLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCasePermanentProvinceLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePermanentProvinceLabel).perform();
+NewCasePermanentProvinceLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentCityLabel(Properties properties){
+NewCasePermanentCityLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentCityLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePermanentCityLabel).click(NewCasePermanentCityLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentCityLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCasePermanentCityLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCasePermanentCityLabel(){
+return NewCasePermanentCityLabel.getText();
+}
+
+public void assertText_NewCasePermanentCityLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCasePermanentCityLabel.getText());
+}
+
+public boolean verifyText_NewCasePermanentCityLabel(String expectedValue){
+if(NewCasePermanentCityLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCasePermanentCityLabel(String attributeName, String expectedValue){
+if(NewCasePermanentCityLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCasePermanentCityLabel(WebDriver driver, Properties properties){
+if (getElement_NewCasePermanentCityLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCasePermanentCityLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCasePermanentCityLabel(driver, properties)==null) return null;
+}
+NewCasePermanentCityLabel.isDisplayed();
+return NewCasePermanentCityLabel;
+}
+
+public WebElement verifyEnabled_NewCasePermanentCityLabel(Properties properties) throws Exception {
+try{
+NewCasePermanentCityLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCasePermanentCityLabel.isEnabled()) {
+throw new Exception("NewCasePermanentCityLabel is not Enabled");
+}
+return NewCasePermanentCityLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCasePermanentCityLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCasePermanentCityLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCasePermanentCityLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePermanentCityLabel).perform();
+NewCasePermanentCityLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentPostalCodeLabel(Properties properties){
+NewCasePermanentPostalCodeLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentPostalCodeLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePermanentPostalCodeLabel).click(NewCasePermanentPostalCodeLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentPostalCodeLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCasePermanentPostalCodeLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCasePermanentPostalCodeLabel(){
+return NewCasePermanentPostalCodeLabel.getText();
+}
+
+public void assertText_NewCasePermanentPostalCodeLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCasePermanentPostalCodeLabel.getText());
+}
+
+public boolean verifyText_NewCasePermanentPostalCodeLabel(String expectedValue){
+if(NewCasePermanentPostalCodeLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCasePermanentPostalCodeLabel(String attributeName, String expectedValue){
+if(NewCasePermanentPostalCodeLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCasePermanentPostalCodeLabel(WebDriver driver, Properties properties){
+if (getElement_NewCasePermanentPostalCodeLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCasePermanentPostalCodeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCasePermanentPostalCodeLabel(driver, properties)==null) return null;
+}
+NewCasePermanentPostalCodeLabel.isDisplayed();
+return NewCasePermanentPostalCodeLabel;
+}
+
+public WebElement verifyEnabled_NewCasePermanentPostalCodeLabel(Properties properties) throws Exception {
+try{
+NewCasePermanentPostalCodeLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCasePermanentPostalCodeLabel.isEnabled()) {
+throw new Exception("NewCasePermanentPostalCodeLabel is not Enabled");
+}
+return NewCasePermanentPostalCodeLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCasePermanentPostalCodeLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCasePermanentPostalCodeLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCasePermanentPostalCodeLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePermanentPostalCodeLabel).perform();
+NewCasePermanentPostalCodeLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentCountryLabel(Properties properties){
+NewCasePermanentCountryLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentCountryLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePermanentCountryLabel).click(NewCasePermanentCountryLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePermanentCountryLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCasePermanentCountryLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCasePermanentCountryLabel(){
+return NewCasePermanentCountryLabel.getText();
+}
+
+public void assertText_NewCasePermanentCountryLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCasePermanentCountryLabel.getText());
+}
+
+public boolean verifyText_NewCasePermanentCountryLabel(String expectedValue){
+if(NewCasePermanentCountryLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCasePermanentCountryLabel(String attributeName, String expectedValue){
+if(NewCasePermanentCountryLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCasePermanentCountryLabel(WebDriver driver, Properties properties){
+if (getElement_NewCasePermanentCountryLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCasePermanentCountryLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCasePermanentCountryLabel(driver, properties)==null) return null;
+}
+NewCasePermanentCountryLabel.isDisplayed();
+return NewCasePermanentCountryLabel;
+}
+
+public WebElement verifyEnabled_NewCasePermanentCountryLabel(Properties properties) throws Exception {
+try{
+NewCasePermanentCountryLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCasePermanentCountryLabel.isEnabled()) {
+throw new Exception("NewCasePermanentCountryLabel is not Enabled");
+}
+return NewCasePermanentCountryLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCasePermanentCountryLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCasePermanentCountryLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCasePermanentCountryLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePermanentCountryLabel).perform();
+NewCasePermanentCountryLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseRHUTextBox(String expectedValue, long millis) throws Exception {
+NewCaseRHUTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseRHUTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseRHUTextBox(Properties properties){
+NewCaseRHUTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRHUTextBox(Properties properties){
+NewCaseRHUTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseRHUTextBox(){
+return NewCaseRHUTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseRHUTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseRHUTextBox.getText());
+}
+
+public boolean verifyText_NewCaseRHUTextBox(String expectedValue){
+if(NewCaseRHUTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseRHUTextBox(String attributeName, String expectedValue){
+if(NewCaseRHUTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseRHUTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseRHUTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseRHUTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseRHUTextBox(driver, properties)==null) return null;
+}
+NewCaseRHUTextBox.isDisplayed();
+return NewCaseRHUTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseRHUTextBox(Properties properties) throws Exception {
+try{
+NewCaseRHUTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseRHUTextBox.isEnabled()) {
+throw new Exception("NewCaseRHUTextBox is not Enabled");
+}
+return NewCaseRHUTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseRHUTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseRHUTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseRHUTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRHUTextBox).perform();
+NewCaseRHUTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrAddAdditionalInfoLabel(Properties properties){
+NewCaseCurrAddAdditionalInfoLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrAddAdditionalInfoLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCurrAddAdditionalInfoLabel).click(NewCaseCurrAddAdditionalInfoLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrAddAdditionalInfoLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseCurrAddAdditionalInfoLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseCurrAddAdditionalInfoLabel(){
+return NewCaseCurrAddAdditionalInfoLabel.getText();
+}
+
+public void assertText_NewCaseCurrAddAdditionalInfoLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseCurrAddAdditionalInfoLabel.getText());
+}
+
+public boolean verifyText_NewCaseCurrAddAdditionalInfoLabel(String expectedValue){
+if(NewCaseCurrAddAdditionalInfoLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseCurrAddAdditionalInfoLabel(String attributeName, String expectedValue){
+if(NewCaseCurrAddAdditionalInfoLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseCurrAddAdditionalInfoLabel(WebDriver driver, Properties properties){
+if (getElement_NewCaseCurrAddAdditionalInfoLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseCurrAddAdditionalInfoLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseCurrAddAdditionalInfoLabel(driver, properties)==null) return null;
+}
+NewCaseCurrAddAdditionalInfoLabel.isDisplayed();
+return NewCaseCurrAddAdditionalInfoLabel;
+}
+
+public WebElement verifyEnabled_NewCaseCurrAddAdditionalInfoLabel(Properties properties) throws Exception {
+try{
+NewCaseCurrAddAdditionalInfoLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseCurrAddAdditionalInfoLabel.isEnabled()) {
+throw new Exception("NewCaseCurrAddAdditionalInfoLabel is not Enabled");
+}
+return NewCaseCurrAddAdditionalInfoLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseCurrAddAdditionalInfoLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseCurrAddAdditionalInfoLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseCurrAddAdditionalInfoLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCurrAddAdditionalInfoLabel).perform();
+NewCaseCurrAddAdditionalInfoLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentStreetLabel(Properties properties){
+NewCaseCurrentStreetLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentStreetLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCurrentStreetLabel).click(NewCaseCurrentStreetLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentStreetLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseCurrentStreetLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseCurrentStreetLabel(){
+return NewCaseCurrentStreetLabel.getText();
+}
+
+public void assertText_NewCaseCurrentStreetLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseCurrentStreetLabel.getText());
+}
+
+public boolean verifyText_NewCaseCurrentStreetLabel(String expectedValue){
+if(NewCaseCurrentStreetLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseCurrentStreetLabel(String attributeName, String expectedValue){
+if(NewCaseCurrentStreetLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseCurrentStreetLabel(WebDriver driver, Properties properties){
+if (getElement_NewCaseCurrentStreetLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseCurrentStreetLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseCurrentStreetLabel(driver, properties)==null) return null;
+}
+NewCaseCurrentStreetLabel.isDisplayed();
+return NewCaseCurrentStreetLabel;
+}
+
+public WebElement verifyEnabled_NewCaseCurrentStreetLabel(Properties properties) throws Exception {
+try{
+NewCaseCurrentStreetLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseCurrentStreetLabel.isEnabled()) {
+throw new Exception("NewCaseCurrentStreetLabel is not Enabled");
+}
+return NewCaseCurrentStreetLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseCurrentStreetLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseCurrentStreetLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseCurrentStreetLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCurrentStreetLabel).perform();
+NewCaseCurrentStreetLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentProvinceLabel(Properties properties){
+NewCaseCurrentProvinceLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentProvinceLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCurrentProvinceLabel).click(NewCaseCurrentProvinceLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentProvinceLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseCurrentProvinceLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseCurrentProvinceLabel(){
+return NewCaseCurrentProvinceLabel.getText();
+}
+
+public void assertText_NewCaseCurrentProvinceLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseCurrentProvinceLabel.getText());
+}
+
+public boolean verifyText_NewCaseCurrentProvinceLabel(String expectedValue){
+if(NewCaseCurrentProvinceLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseCurrentProvinceLabel(String attributeName, String expectedValue){
+if(NewCaseCurrentProvinceLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseCurrentProvinceLabel(WebDriver driver, Properties properties){
+if (getElement_NewCaseCurrentProvinceLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseCurrentProvinceLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseCurrentProvinceLabel(driver, properties)==null) return null;
+}
+NewCaseCurrentProvinceLabel.isDisplayed();
+return NewCaseCurrentProvinceLabel;
+}
+
+public WebElement verifyEnabled_NewCaseCurrentProvinceLabel(Properties properties) throws Exception {
+try{
+NewCaseCurrentProvinceLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseCurrentProvinceLabel.isEnabled()) {
+throw new Exception("NewCaseCurrentProvinceLabel is not Enabled");
+}
+return NewCaseCurrentProvinceLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseCurrentProvinceLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseCurrentProvinceLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseCurrentProvinceLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCurrentProvinceLabel).perform();
+NewCaseCurrentProvinceLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentCityLabel(Properties properties){
+NewCaseCurrentCityLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentCityLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCurrentCityLabel).click(NewCaseCurrentCityLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentCityLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseCurrentCityLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseCurrentCityLabel(){
+return NewCaseCurrentCityLabel.getText();
+}
+
+public void assertText_NewCaseCurrentCityLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseCurrentCityLabel.getText());
+}
+
+public boolean verifyText_NewCaseCurrentCityLabel(String expectedValue){
+if(NewCaseCurrentCityLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseCurrentCityLabel(String attributeName, String expectedValue){
+if(NewCaseCurrentCityLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseCurrentCityLabel(WebDriver driver, Properties properties){
+if (getElement_NewCaseCurrentCityLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseCurrentCityLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseCurrentCityLabel(driver, properties)==null) return null;
+}
+NewCaseCurrentCityLabel.isDisplayed();
+return NewCaseCurrentCityLabel;
+}
+
+public WebElement verifyEnabled_NewCaseCurrentCityLabel(Properties properties) throws Exception {
+try{
+NewCaseCurrentCityLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseCurrentCityLabel.isEnabled()) {
+throw new Exception("NewCaseCurrentCityLabel is not Enabled");
+}
+return NewCaseCurrentCityLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseCurrentCityLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseCurrentCityLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseCurrentCityLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCurrentCityLabel).perform();
+NewCaseCurrentCityLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentPostalCodeLabel(Properties properties){
+NewCaseCurrentPostalCodeLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentPostalCodeLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCurrentPostalCodeLabel).click(NewCaseCurrentPostalCodeLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentPostalCodeLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseCurrentPostalCodeLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseCurrentPostalCodeLabel(){
+return NewCaseCurrentPostalCodeLabel.getText();
+}
+
+public void assertText_NewCaseCurrentPostalCodeLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseCurrentPostalCodeLabel.getText());
+}
+
+public boolean verifyText_NewCaseCurrentPostalCodeLabel(String expectedValue){
+if(NewCaseCurrentPostalCodeLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseCurrentPostalCodeLabel(String attributeName, String expectedValue){
+if(NewCaseCurrentPostalCodeLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseCurrentPostalCodeLabel(WebDriver driver, Properties properties){
+if (getElement_NewCaseCurrentPostalCodeLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseCurrentPostalCodeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseCurrentPostalCodeLabel(driver, properties)==null) return null;
+}
+NewCaseCurrentPostalCodeLabel.isDisplayed();
+return NewCaseCurrentPostalCodeLabel;
+}
+
+public WebElement verifyEnabled_NewCaseCurrentPostalCodeLabel(Properties properties) throws Exception {
+try{
+NewCaseCurrentPostalCodeLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseCurrentPostalCodeLabel.isEnabled()) {
+throw new Exception("NewCaseCurrentPostalCodeLabel is not Enabled");
+}
+return NewCaseCurrentPostalCodeLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseCurrentPostalCodeLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseCurrentPostalCodeLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseCurrentPostalCodeLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCurrentPostalCodeLabel).perform();
+NewCaseCurrentPostalCodeLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentCountryLabel(Properties properties){
+NewCaseCurrentCountryLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentCountryLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCurrentCountryLabel).click(NewCaseCurrentCountryLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCurrentCountryLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseCurrentCountryLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseCurrentCountryLabel(){
+return NewCaseCurrentCountryLabel.getText();
+}
+
+public void assertText_NewCaseCurrentCountryLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseCurrentCountryLabel.getText());
+}
+
+public boolean verifyText_NewCaseCurrentCountryLabel(String expectedValue){
+if(NewCaseCurrentCountryLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseCurrentCountryLabel(String attributeName, String expectedValue){
+if(NewCaseCurrentCountryLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseCurrentCountryLabel(WebDriver driver, Properties properties){
+if (getElement_NewCaseCurrentCountryLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseCurrentCountryLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseCurrentCountryLabel(driver, properties)==null) return null;
+}
+NewCaseCurrentCountryLabel.isDisplayed();
+return NewCaseCurrentCountryLabel;
+}
+
+public WebElement verifyEnabled_NewCaseCurrentCountryLabel(Properties properties) throws Exception {
+try{
+NewCaseCurrentCountryLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseCurrentCountryLabel.isEnabled()) {
+throw new Exception("NewCaseCurrentCountryLabel is not Enabled");
+}
+return NewCaseCurrentCountryLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseCurrentCountryLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseCurrentCountryLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseCurrentCountryLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCurrentCountryLabel).perform();
+NewCaseCurrentCountryLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_NewCaseHadConfirmedExposureCheckBox(String attributeName, String expectedValue){
+if(NewCaseHadConfirmedExposureCheckBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseHadConfirmedExposureCheckBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseHadConfirmedExposureCheckBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseHadConfirmedExposureCheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseHadConfirmedExposureCheckBox(driver, properties)==null) return null;
+}
+NewCaseHadConfirmedExposureCheckBox.isDisplayed();
+return NewCaseHadConfirmedExposureCheckBox;
+}
+
+public WebElement verifyEnabled_NewCaseHadConfirmedExposureCheckBox(Properties properties) throws Exception {
+try{
+NewCaseHadConfirmedExposureCheckBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseHadConfirmedExposureCheckBox.isEnabled()) {
+throw new Exception("NewCaseHadConfirmedExposureCheckBox is not Enabled");
+}
+return NewCaseHadConfirmedExposureCheckBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseHadConfirmedExposureCheckBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseHadConfirmedExposureCheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_NewCaseHadConfirmedExposureCheckBox(Properties properties){
+if(!NewCaseHadConfirmedExposureCheckBox.isSelected()){
+NewCaseHadConfirmedExposureCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public void deSelect_NewCaseHadConfirmedExposureCheckBox(Properties properties){
+if(NewCaseHadConfirmedExposureCheckBox.isSelected()){
+NewCaseHadConfirmedExposureCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_NewCaseHadConfirmedExposureCheckBox(){
+return NewCaseHadConfirmedExposureCheckBox.isSelected();
+}
+
+public void click_NewCaseTypeOfExposureLink(Properties properties){
+NewCaseTypeOfExposureLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfExposureLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTypeOfExposureLink).click(NewCaseTypeOfExposureLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfExposureLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseTypeOfExposureLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseTypeOfExposureLink(){
+return NewCaseTypeOfExposureLink.getText();
+}
+
+public void assertText_NewCaseTypeOfExposureLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseTypeOfExposureLink.getText());
+}
+
+public boolean verifyText_NewCaseTypeOfExposureLink(String expectedValue){
+if(NewCaseTypeOfExposureLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseTypeOfExposureLink(String attributeName, String expectedValue){
+if(NewCaseTypeOfExposureLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseTypeOfExposureLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseTypeOfExposureLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseTypeOfExposureLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseTypeOfExposureLink(driver, properties)==null) return null;
+}
+NewCaseTypeOfExposureLink.isDisplayed();
+return NewCaseTypeOfExposureLink;
+}
+
+public WebElement verifyEnabled_NewCaseTypeOfExposureLink(Properties properties) throws Exception {
+try{
+NewCaseTypeOfExposureLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseTypeOfExposureLink.isEnabled()) {
+throw new Exception("NewCaseTypeOfExposureLink is not Enabled");
+}
+return NewCaseTypeOfExposureLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseTypeOfExposureLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseTypeOfExposureLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseTypeOfExposureLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTypeOfExposureLink).perform();
+NewCaseTypeOfExposureLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureHouseholdLink(Properties properties){
+NewCaseExposureHouseholdLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureHouseholdLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureHouseholdLink).click(NewCaseExposureHouseholdLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureHouseholdLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseExposureHouseholdLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseExposureHouseholdLink(){
+return NewCaseExposureHouseholdLink.getText();
+}
+
+public void assertText_NewCaseExposureHouseholdLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseExposureHouseholdLink.getText());
+}
+
+public boolean verifyText_NewCaseExposureHouseholdLink(String expectedValue){
+if(NewCaseExposureHouseholdLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseExposureHouseholdLink(String attributeName, String expectedValue){
+if(NewCaseExposureHouseholdLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseExposureHouseholdLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseExposureHouseholdLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseExposureHouseholdLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseExposureHouseholdLink(driver, properties)==null) return null;
+}
+NewCaseExposureHouseholdLink.isDisplayed();
+return NewCaseExposureHouseholdLink;
+}
+
+public WebElement verifyEnabled_NewCaseExposureHouseholdLink(Properties properties) throws Exception {
+try{
+NewCaseExposureHouseholdLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseExposureHouseholdLink.isEnabled()) {
+throw new Exception("NewCaseExposureHouseholdLink is not Enabled");
+}
+return NewCaseExposureHouseholdLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseExposureHouseholdLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseExposureHouseholdLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseExposureHouseholdLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureHouseholdLink).perform();
+NewCaseExposureHouseholdLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureCloseFriendLink(Properties properties){
+NewCaseExposureCloseFriendLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureCloseFriendLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureCloseFriendLink).click(NewCaseExposureCloseFriendLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureCloseFriendLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseExposureCloseFriendLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseExposureCloseFriendLink(){
+return NewCaseExposureCloseFriendLink.getText();
+}
+
+public void assertText_NewCaseExposureCloseFriendLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseExposureCloseFriendLink.getText());
+}
+
+public boolean verifyText_NewCaseExposureCloseFriendLink(String expectedValue){
+if(NewCaseExposureCloseFriendLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseExposureCloseFriendLink(String attributeName, String expectedValue){
+if(NewCaseExposureCloseFriendLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseExposureCloseFriendLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseExposureCloseFriendLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseExposureCloseFriendLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseExposureCloseFriendLink(driver, properties)==null) return null;
+}
+NewCaseExposureCloseFriendLink.isDisplayed();
+return NewCaseExposureCloseFriendLink;
+}
+
+public WebElement verifyEnabled_NewCaseExposureCloseFriendLink(Properties properties) throws Exception {
+try{
+NewCaseExposureCloseFriendLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseExposureCloseFriendLink.isEnabled()) {
+throw new Exception("NewCaseExposureCloseFriendLink is not Enabled");
+}
+return NewCaseExposureCloseFriendLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseExposureCloseFriendLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseExposureCloseFriendLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseExposureCloseFriendLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureCloseFriendLink).perform();
+NewCaseExposureCloseFriendLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureWorkplaceLink(Properties properties){
+NewCaseExposureWorkplaceLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureWorkplaceLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureWorkplaceLink).click(NewCaseExposureWorkplaceLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureWorkplaceLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseExposureWorkplaceLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseExposureWorkplaceLink(){
+return NewCaseExposureWorkplaceLink.getText();
+}
+
+public void assertText_NewCaseExposureWorkplaceLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseExposureWorkplaceLink.getText());
+}
+
+public boolean verifyText_NewCaseExposureWorkplaceLink(String expectedValue){
+if(NewCaseExposureWorkplaceLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseExposureWorkplaceLink(String attributeName, String expectedValue){
+if(NewCaseExposureWorkplaceLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseExposureWorkplaceLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseExposureWorkplaceLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseExposureWorkplaceLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseExposureWorkplaceLink(driver, properties)==null) return null;
+}
+NewCaseExposureWorkplaceLink.isDisplayed();
+return NewCaseExposureWorkplaceLink;
+}
+
+public WebElement verifyEnabled_NewCaseExposureWorkplaceLink(Properties properties) throws Exception {
+try{
+NewCaseExposureWorkplaceLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseExposureWorkplaceLink.isEnabled()) {
+throw new Exception("NewCaseExposureWorkplaceLink is not Enabled");
+}
+return NewCaseExposureWorkplaceLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseExposureWorkplaceLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseExposureWorkplaceLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseExposureWorkplaceLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureWorkplaceLink).perform();
+NewCaseExposureWorkplaceLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureHealthcareSettingLink(Properties properties){
+NewCaseExposureHealthcareSettingLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureHealthcareSettingLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureHealthcareSettingLink).click(NewCaseExposureHealthcareSettingLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureHealthcareSettingLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseExposureHealthcareSettingLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseExposureHealthcareSettingLink(){
+return NewCaseExposureHealthcareSettingLink.getText();
+}
+
+public void assertText_NewCaseExposureHealthcareSettingLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseExposureHealthcareSettingLink.getText());
+}
+
+public boolean verifyText_NewCaseExposureHealthcareSettingLink(String expectedValue){
+if(NewCaseExposureHealthcareSettingLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseExposureHealthcareSettingLink(String attributeName, String expectedValue){
+if(NewCaseExposureHealthcareSettingLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseExposureHealthcareSettingLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseExposureHealthcareSettingLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseExposureHealthcareSettingLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseExposureHealthcareSettingLink(driver, properties)==null) return null;
+}
+NewCaseExposureHealthcareSettingLink.isDisplayed();
+return NewCaseExposureHealthcareSettingLink;
+}
+
+public WebElement verifyEnabled_NewCaseExposureHealthcareSettingLink(Properties properties) throws Exception {
+try{
+NewCaseExposureHealthcareSettingLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseExposureHealthcareSettingLink.isEnabled()) {
+throw new Exception("NewCaseExposureHealthcareSettingLink is not Enabled");
+}
+return NewCaseExposureHealthcareSettingLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseExposureHealthcareSettingLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseExposureHealthcareSettingLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseExposureHealthcareSettingLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureHealthcareSettingLink).perform();
+NewCaseExposureHealthcareSettingLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureAirTravelLink(Properties properties){
+NewCaseExposureAirTravelLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureAirTravelLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureAirTravelLink).click(NewCaseExposureAirTravelLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureAirTravelLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseExposureAirTravelLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseExposureAirTravelLink(){
+return NewCaseExposureAirTravelLink.getText();
+}
+
+public void assertText_NewCaseExposureAirTravelLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseExposureAirTravelLink.getText());
+}
+
+public boolean verifyText_NewCaseExposureAirTravelLink(String expectedValue){
+if(NewCaseExposureAirTravelLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseExposureAirTravelLink(String attributeName, String expectedValue){
+if(NewCaseExposureAirTravelLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseExposureAirTravelLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseExposureAirTravelLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseExposureAirTravelLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseExposureAirTravelLink(driver, properties)==null) return null;
+}
+NewCaseExposureAirTravelLink.isDisplayed();
+return NewCaseExposureAirTravelLink;
+}
+
+public WebElement verifyEnabled_NewCaseExposureAirTravelLink(Properties properties) throws Exception {
+try{
+NewCaseExposureAirTravelLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseExposureAirTravelLink.isEnabled()) {
+throw new Exception("NewCaseExposureAirTravelLink is not Enabled");
+}
+return NewCaseExposureAirTravelLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseExposureAirTravelLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseExposureAirTravelLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseExposureAirTravelLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureAirTravelLink).perform();
+NewCaseExposureAirTravelLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureCommunityLink(Properties properties){
+NewCaseExposureCommunityLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureCommunityLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureCommunityLink).click(NewCaseExposureCommunityLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureCommunityLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseExposureCommunityLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseExposureCommunityLink(){
+return NewCaseExposureCommunityLink.getText();
+}
+
+public void assertText_NewCaseExposureCommunityLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseExposureCommunityLink.getText());
+}
+
+public boolean verifyText_NewCaseExposureCommunityLink(String expectedValue){
+if(NewCaseExposureCommunityLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseExposureCommunityLink(String attributeName, String expectedValue){
+if(NewCaseExposureCommunityLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseExposureCommunityLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseExposureCommunityLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseExposureCommunityLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseExposureCommunityLink(driver, properties)==null) return null;
+}
+NewCaseExposureCommunityLink.isDisplayed();
+return NewCaseExposureCommunityLink;
+}
+
+public WebElement verifyEnabled_NewCaseExposureCommunityLink(Properties properties) throws Exception {
+try{
+NewCaseExposureCommunityLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseExposureCommunityLink.isEnabled()) {
+throw new Exception("NewCaseExposureCommunityLink is not Enabled");
+}
+return NewCaseExposureCommunityLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseExposureCommunityLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseExposureCommunityLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseExposureCommunityLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureCommunityLink).perform();
+NewCaseExposureCommunityLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureOtherLink(Properties properties){
+NewCaseExposureOtherLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureOtherLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureOtherLink).click(NewCaseExposureOtherLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureOtherLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseExposureOtherLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseExposureOtherLink(){
+return NewCaseExposureOtherLink.getText();
+}
+
+public void assertText_NewCaseExposureOtherLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseExposureOtherLink.getText());
+}
+
+public boolean verifyText_NewCaseExposureOtherLink(String expectedValue){
+if(NewCaseExposureOtherLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseExposureOtherLink(String attributeName, String expectedValue){
+if(NewCaseExposureOtherLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseExposureOtherLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseExposureOtherLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseExposureOtherLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseExposureOtherLink(driver, properties)==null) return null;
+}
+NewCaseExposureOtherLink.isDisplayed();
+return NewCaseExposureOtherLink;
+}
+
+public WebElement verifyEnabled_NewCaseExposureOtherLink(Properties properties) throws Exception {
+try{
+NewCaseExposureOtherLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseExposureOtherLink.isEnabled()) {
+throw new Exception("NewCaseExposureOtherLink is not Enabled");
+}
+return NewCaseExposureOtherLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseExposureOtherLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseExposureOtherLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseExposureOtherLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureOtherLink).perform();
+NewCaseExposureOtherLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureUnknownLink(Properties properties){
+NewCaseExposureUnknownLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureUnknownLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureUnknownLink).click(NewCaseExposureUnknownLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseExposureUnknownLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseExposureUnknownLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseExposureUnknownLink(){
+return NewCaseExposureUnknownLink.getText();
+}
+
+public void assertText_NewCaseExposureUnknownLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseExposureUnknownLink.getText());
+}
+
+public boolean verifyText_NewCaseExposureUnknownLink(String expectedValue){
+if(NewCaseExposureUnknownLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseExposureUnknownLink(String attributeName, String expectedValue){
+if(NewCaseExposureUnknownLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseExposureUnknownLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseExposureUnknownLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseExposureUnknownLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseExposureUnknownLink(driver, properties)==null) return null;
+}
+NewCaseExposureUnknownLink.isDisplayed();
+return NewCaseExposureUnknownLink;
+}
+
+public WebElement verifyEnabled_NewCaseExposureUnknownLink(Properties properties) throws Exception {
+try{
+NewCaseExposureUnknownLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseExposureUnknownLink.isEnabled()) {
+throw new Exception("NewCaseExposureUnknownLink is not Enabled");
+}
+return NewCaseExposureUnknownLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseExposureUnknownLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseExposureUnknownLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseExposureUnknownLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseExposureUnknownLink).perform();
+NewCaseExposureUnknownLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEpidemiologiclinkageLink(Properties properties){
+NewCaseEpidemiologiclinkageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEpidemiologiclinkageLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseEpidemiologiclinkageLink).click(NewCaseEpidemiologiclinkageLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEpidemiologiclinkageLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseEpidemiologiclinkageLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseEpidemiologiclinkageLink(){
+return NewCaseEpidemiologiclinkageLink.getText();
+}
+
+public void assertText_NewCaseEpidemiologiclinkageLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseEpidemiologiclinkageLink.getText());
+}
+
+public boolean verifyText_NewCaseEpidemiologiclinkageLink(String expectedValue){
+if(NewCaseEpidemiologiclinkageLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseEpidemiologiclinkageLink(String attributeName, String expectedValue){
+if(NewCaseEpidemiologiclinkageLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseEpidemiologiclinkageLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseEpidemiologiclinkageLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseEpidemiologiclinkageLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseEpidemiologiclinkageLink(driver, properties)==null) return null;
+}
+NewCaseEpidemiologiclinkageLink.isDisplayed();
+return NewCaseEpidemiologiclinkageLink;
+}
+
+public WebElement verifyEnabled_NewCaseEpidemiologiclinkageLink(Properties properties) throws Exception {
+try{
+NewCaseEpidemiologiclinkageLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseEpidemiologiclinkageLink.isEnabled()) {
+throw new Exception("NewCaseEpidemiologiclinkageLink is not Enabled");
+}
+return NewCaseEpidemiologiclinkageLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseEpidemiologiclinkageLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseEpidemiologiclinkageLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseEpidemiologiclinkageLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseEpidemiologiclinkageLink).perform();
+NewCaseEpidemiologiclinkageLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEpidemiologicLinkStatusLink(Properties properties){
+NewCaseEpidemiologicLinkStatusLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEpidemiologicLinkStatusLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseEpidemiologicLinkStatusLink).click(NewCaseEpidemiologicLinkStatusLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEpidemiologicLinkStatusLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseEpidemiologicLinkStatusLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseEpidemiologicLinkStatusLink(){
+return NewCaseEpidemiologicLinkStatusLink.getText();
+}
+
+public void assertText_NewCaseEpidemiologicLinkStatusLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseEpidemiologicLinkStatusLink.getText());
+}
+
+public boolean verifyText_NewCaseEpidemiologicLinkStatusLink(String expectedValue){
+if(NewCaseEpidemiologicLinkStatusLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseEpidemiologicLinkStatusLink(String attributeName, String expectedValue){
+if(NewCaseEpidemiologicLinkStatusLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseEpidemiologicLinkStatusLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseEpidemiologicLinkStatusLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseEpidemiologicLinkStatusLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseEpidemiologicLinkStatusLink(driver, properties)==null) return null;
+}
+NewCaseEpidemiologicLinkStatusLink.isDisplayed();
+return NewCaseEpidemiologicLinkStatusLink;
+}
+
+public WebElement verifyEnabled_NewCaseEpidemiologicLinkStatusLink(Properties properties) throws Exception {
+try{
+NewCaseEpidemiologicLinkStatusLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseEpidemiologicLinkStatusLink.isEnabled()) {
+throw new Exception("NewCaseEpidemiologicLinkStatusLink is not Enabled");
+}
+return NewCaseEpidemiologicLinkStatusLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseEpidemiologicLinkStatusLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseEpidemiologicLinkStatusLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseEpidemiologicLinkStatusLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseEpidemiologicLinkStatusLink).perform();
+NewCaseEpidemiologicLinkStatusLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEpidemiologicLinkStatusYesLink(Properties properties){
+NewCaseEpidemiologicLinkStatusYesLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEpidemiologicLinkStatusYesLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseEpidemiologicLinkStatusYesLink).click(NewCaseEpidemiologicLinkStatusYesLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEpidemiologicLinkStatusYesLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseEpidemiologicLinkStatusYesLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseEpidemiologicLinkStatusYesLink(){
+return NewCaseEpidemiologicLinkStatusYesLink.getText();
+}
+
+public void assertText_NewCaseEpidemiologicLinkStatusYesLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseEpidemiologicLinkStatusYesLink.getText());
+}
+
+public boolean verifyText_NewCaseEpidemiologicLinkStatusYesLink(String expectedValue){
+if(NewCaseEpidemiologicLinkStatusYesLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseEpidemiologicLinkStatusYesLink(String attributeName, String expectedValue){
+if(NewCaseEpidemiologicLinkStatusYesLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseEpidemiologicLinkStatusYesLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseEpidemiologicLinkStatusYesLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseEpidemiologicLinkStatusYesLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseEpidemiologicLinkStatusYesLink(driver, properties)==null) return null;
+}
+NewCaseEpidemiologicLinkStatusYesLink.isDisplayed();
+return NewCaseEpidemiologicLinkStatusYesLink;
+}
+
+public WebElement verifyEnabled_NewCaseEpidemiologicLinkStatusYesLink(Properties properties) throws Exception {
+try{
+NewCaseEpidemiologicLinkStatusYesLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseEpidemiologicLinkStatusYesLink.isEnabled()) {
+throw new Exception("NewCaseEpidemiologicLinkStatusYesLink is not Enabled");
+}
+return NewCaseEpidemiologicLinkStatusYesLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseEpidemiologicLinkStatusYesLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseEpidemiologicLinkStatusYesLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseEpidemiologicLinkStatusYesLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseEpidemiologicLinkStatusYesLink).perform();
+NewCaseEpidemiologicLinkStatusYesLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEpidemiologicLinkStatusNoLink(Properties properties){
+NewCaseEpidemiologicLinkStatusNoLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEpidemiologicLinkStatusNoLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseEpidemiologicLinkStatusNoLink).click(NewCaseEpidemiologicLinkStatusNoLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseEpidemiologicLinkStatusNoLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseEpidemiologicLinkStatusNoLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseEpidemiologicLinkStatusNoLink(){
+return NewCaseEpidemiologicLinkStatusNoLink.getText();
+}
+
+public void assertText_NewCaseEpidemiologicLinkStatusNoLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseEpidemiologicLinkStatusNoLink.getText());
+}
+
+public boolean verifyText_NewCaseEpidemiologicLinkStatusNoLink(String expectedValue){
+if(NewCaseEpidemiologicLinkStatusNoLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseEpidemiologicLinkStatusNoLink(String attributeName, String expectedValue){
+if(NewCaseEpidemiologicLinkStatusNoLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseEpidemiologicLinkStatusNoLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseEpidemiologicLinkStatusNoLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseEpidemiologicLinkStatusNoLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseEpidemiologicLinkStatusNoLink(driver, properties)==null) return null;
+}
+NewCaseEpidemiologicLinkStatusNoLink.isDisplayed();
+return NewCaseEpidemiologicLinkStatusNoLink;
+}
+
+public WebElement verifyEnabled_NewCaseEpidemiologicLinkStatusNoLink(Properties properties) throws Exception {
+try{
+NewCaseEpidemiologicLinkStatusNoLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseEpidemiologicLinkStatusNoLink.isEnabled()) {
+throw new Exception("NewCaseEpidemiologicLinkStatusNoLink is not Enabled");
+}
+return NewCaseEpidemiologicLinkStatusNoLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseEpidemiologicLinkStatusNoLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseEpidemiologicLinkStatusNoLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseEpidemiologicLinkStatusNoLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseEpidemiologicLinkStatusNoLink).perform();
+NewCaseEpidemiologicLinkStatusNoLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveLink(Properties properties){
+NewCaseRePositiveLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRePositiveLink).click(NewCaseRePositiveLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseRePositiveLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseRePositiveLink(){
+return NewCaseRePositiveLink.getText();
+}
+
+public void assertText_NewCaseRePositiveLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseRePositiveLink.getText());
+}
+
+public boolean verifyText_NewCaseRePositiveLink(String expectedValue){
+if(NewCaseRePositiveLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseRePositiveLink(String attributeName, String expectedValue){
+if(NewCaseRePositiveLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseRePositiveLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseRePositiveLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseRePositiveLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseRePositiveLink(driver, properties)==null) return null;
+}
+NewCaseRePositiveLink.isDisplayed();
+return NewCaseRePositiveLink;
+}
+
+public WebElement verifyEnabled_NewCaseRePositiveLink(Properties properties) throws Exception {
+try{
+NewCaseRePositiveLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseRePositiveLink.isEnabled()) {
+throw new Exception("NewCaseRePositiveLink is not Enabled");
+}
+return NewCaseRePositiveLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseRePositiveLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseRePositiveLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseRePositiveLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRePositiveLink).perform();
+NewCaseRePositiveLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveYesLink(Properties properties){
+NewCaseRePositiveYesLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveYesLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRePositiveYesLink).click(NewCaseRePositiveYesLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveYesLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseRePositiveYesLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseRePositiveYesLink(){
+return NewCaseRePositiveYesLink.getText();
+}
+
+public void assertText_NewCaseRePositiveYesLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseRePositiveYesLink.getText());
+}
+
+public boolean verifyText_NewCaseRePositiveYesLink(String expectedValue){
+if(NewCaseRePositiveYesLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseRePositiveYesLink(String attributeName, String expectedValue){
+if(NewCaseRePositiveYesLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseRePositiveYesLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseRePositiveYesLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseRePositiveYesLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseRePositiveYesLink(driver, properties)==null) return null;
+}
+NewCaseRePositiveYesLink.isDisplayed();
+return NewCaseRePositiveYesLink;
+}
+
+public WebElement verifyEnabled_NewCaseRePositiveYesLink(Properties properties) throws Exception {
+try{
+NewCaseRePositiveYesLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseRePositiveYesLink.isEnabled()) {
+throw new Exception("NewCaseRePositiveYesLink is not Enabled");
+}
+return NewCaseRePositiveYesLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseRePositiveYesLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseRePositiveYesLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseRePositiveYesLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRePositiveYesLink).perform();
+NewCaseRePositiveYesLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveNoLink(Properties properties){
+NewCaseRePositiveNoLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveNoLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRePositiveNoLink).click(NewCaseRePositiveNoLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveNoLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseRePositiveNoLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseRePositiveNoLink(){
+return NewCaseRePositiveNoLink.getText();
+}
+
+public void assertText_NewCaseRePositiveNoLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseRePositiveNoLink.getText());
+}
+
+public boolean verifyText_NewCaseRePositiveNoLink(String expectedValue){
+if(NewCaseRePositiveNoLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseRePositiveNoLink(String attributeName, String expectedValue){
+if(NewCaseRePositiveNoLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseRePositiveNoLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseRePositiveNoLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseRePositiveNoLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseRePositiveNoLink(driver, properties)==null) return null;
+}
+NewCaseRePositiveNoLink.isDisplayed();
+return NewCaseRePositiveNoLink;
+}
+
+public WebElement verifyEnabled_NewCaseRePositiveNoLink(Properties properties) throws Exception {
+try{
+NewCaseRePositiveNoLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseRePositiveNoLink.isEnabled()) {
+throw new Exception("NewCaseRePositiveNoLink is not Enabled");
+}
+return NewCaseRePositiveNoLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseRePositiveNoLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseRePositiveNoLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseRePositiveNoLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRePositiveNoLink).perform();
+NewCaseRePositiveNoLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveUnknownLink(Properties properties){
+NewCaseRePositiveUnknownLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveUnknownLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRePositiveUnknownLink).click(NewCaseRePositiveUnknownLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveUnknownLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseRePositiveUnknownLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseRePositiveUnknownLink(){
+return NewCaseRePositiveUnknownLink.getText();
+}
+
+public void assertText_NewCaseRePositiveUnknownLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseRePositiveUnknownLink.getText());
+}
+
+public boolean verifyText_NewCaseRePositiveUnknownLink(String expectedValue){
+if(NewCaseRePositiveUnknownLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseRePositiveUnknownLink(String attributeName, String expectedValue){
+if(NewCaseRePositiveUnknownLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseRePositiveUnknownLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseRePositiveUnknownLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseRePositiveUnknownLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseRePositiveUnknownLink(driver, properties)==null) return null;
+}
+NewCaseRePositiveUnknownLink.isDisplayed();
+return NewCaseRePositiveUnknownLink;
+}
+
+public WebElement verifyEnabled_NewCaseRePositiveUnknownLink(Properties properties) throws Exception {
+try{
+NewCaseRePositiveUnknownLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseRePositiveUnknownLink.isEnabled()) {
+throw new Exception("NewCaseRePositiveUnknownLink is not Enabled");
+}
+return NewCaseRePositiveUnknownLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseRePositiveUnknownLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseRePositiveUnknownLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseRePositiveUnknownLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRePositiveUnknownLink).perform();
+NewCaseRePositiveUnknownLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveNotReportedLink(Properties properties){
+NewCaseRePositiveNotReportedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveNotReportedLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRePositiveNotReportedLink).click(NewCaseRePositiveNotReportedLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRePositiveNotReportedLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseRePositiveNotReportedLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseRePositiveNotReportedLink(){
+return NewCaseRePositiveNotReportedLink.getText();
+}
+
+public void assertText_NewCaseRePositiveNotReportedLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseRePositiveNotReportedLink.getText());
+}
+
+public boolean verifyText_NewCaseRePositiveNotReportedLink(String expectedValue){
+if(NewCaseRePositiveNotReportedLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseRePositiveNotReportedLink(String attributeName, String expectedValue){
+if(NewCaseRePositiveNotReportedLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseRePositiveNotReportedLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseRePositiveNotReportedLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseRePositiveNotReportedLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseRePositiveNotReportedLink(driver, properties)==null) return null;
+}
+NewCaseRePositiveNotReportedLink.isDisplayed();
+return NewCaseRePositiveNotReportedLink;
+}
+
+public WebElement verifyEnabled_NewCaseRePositiveNotReportedLink(Properties properties) throws Exception {
+try{
+NewCaseRePositiveNotReportedLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseRePositiveNotReportedLink.isEnabled()) {
+throw new Exception("NewCaseRePositiveNotReportedLink is not Enabled");
+}
+return NewCaseRePositiveNotReportedLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseRePositiveNotReportedLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseRePositiveNotReportedLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseRePositiveNotReportedLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRePositiveNotReportedLink).perform();
+NewCaseRePositiveNotReportedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveLink(Properties properties){
+NewCaseRemotePositiveLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRemotePositiveLink).click(NewCaseRemotePositiveLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseRemotePositiveLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseRemotePositiveLink(){
+return NewCaseRemotePositiveLink.getText();
+}
+
+public void assertText_NewCaseRemotePositiveLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseRemotePositiveLink.getText());
+}
+
+public boolean verifyText_NewCaseRemotePositiveLink(String expectedValue){
+if(NewCaseRemotePositiveLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseRemotePositiveLink(String attributeName, String expectedValue){
+if(NewCaseRemotePositiveLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseRemotePositiveLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseRemotePositiveLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseRemotePositiveLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseRemotePositiveLink(driver, properties)==null) return null;
+}
+NewCaseRemotePositiveLink.isDisplayed();
+return NewCaseRemotePositiveLink;
+}
+
+public WebElement verifyEnabled_NewCaseRemotePositiveLink(Properties properties) throws Exception {
+try{
+NewCaseRemotePositiveLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseRemotePositiveLink.isEnabled()) {
+throw new Exception("NewCaseRemotePositiveLink is not Enabled");
+}
+return NewCaseRemotePositiveLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseRemotePositiveLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseRemotePositiveLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseRemotePositiveLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRemotePositiveLink).perform();
+NewCaseRemotePositiveLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveYesLink(Properties properties){
+NewCaseRemotePositiveYesLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveYesLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRemotePositiveYesLink).click(NewCaseRemotePositiveYesLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveYesLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseRemotePositiveYesLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseRemotePositiveYesLink(){
+return NewCaseRemotePositiveYesLink.getText();
+}
+
+public void assertText_NewCaseRemotePositiveYesLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseRemotePositiveYesLink.getText());
+}
+
+public boolean verifyText_NewCaseRemotePositiveYesLink(String expectedValue){
+if(NewCaseRemotePositiveYesLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseRemotePositiveYesLink(String attributeName, String expectedValue){
+if(NewCaseRemotePositiveYesLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseRemotePositiveYesLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseRemotePositiveYesLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseRemotePositiveYesLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseRemotePositiveYesLink(driver, properties)==null) return null;
+}
+NewCaseRemotePositiveYesLink.isDisplayed();
+return NewCaseRemotePositiveYesLink;
+}
+
+public WebElement verifyEnabled_NewCaseRemotePositiveYesLink(Properties properties) throws Exception {
+try{
+NewCaseRemotePositiveYesLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseRemotePositiveYesLink.isEnabled()) {
+throw new Exception("NewCaseRemotePositiveYesLink is not Enabled");
+}
+return NewCaseRemotePositiveYesLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseRemotePositiveYesLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseRemotePositiveYesLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseRemotePositiveYesLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRemotePositiveYesLink).perform();
+NewCaseRemotePositiveYesLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveNoLink(Properties properties){
+NewCaseRemotePositiveNoLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveNoLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRemotePositiveNoLink).click(NewCaseRemotePositiveNoLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveNoLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseRemotePositiveNoLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseRemotePositiveNoLink(){
+return NewCaseRemotePositiveNoLink.getText();
+}
+
+public void assertText_NewCaseRemotePositiveNoLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseRemotePositiveNoLink.getText());
+}
+
+public boolean verifyText_NewCaseRemotePositiveNoLink(String expectedValue){
+if(NewCaseRemotePositiveNoLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseRemotePositiveNoLink(String attributeName, String expectedValue){
+if(NewCaseRemotePositiveNoLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseRemotePositiveNoLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseRemotePositiveNoLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseRemotePositiveNoLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseRemotePositiveNoLink(driver, properties)==null) return null;
+}
+NewCaseRemotePositiveNoLink.isDisplayed();
+return NewCaseRemotePositiveNoLink;
+}
+
+public WebElement verifyEnabled_NewCaseRemotePositiveNoLink(Properties properties) throws Exception {
+try{
+NewCaseRemotePositiveNoLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseRemotePositiveNoLink.isEnabled()) {
+throw new Exception("NewCaseRemotePositiveNoLink is not Enabled");
+}
+return NewCaseRemotePositiveNoLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseRemotePositiveNoLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseRemotePositiveNoLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseRemotePositiveNoLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRemotePositiveNoLink).perform();
+NewCaseRemotePositiveNoLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveUnknownLink(Properties properties){
+NewCaseRemotePositiveUnknownLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveUnknownLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRemotePositiveUnknownLink).click(NewCaseRemotePositiveUnknownLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveUnknownLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseRemotePositiveUnknownLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseRemotePositiveUnknownLink(){
+return NewCaseRemotePositiveUnknownLink.getText();
+}
+
+public void assertText_NewCaseRemotePositiveUnknownLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseRemotePositiveUnknownLink.getText());
+}
+
+public boolean verifyText_NewCaseRemotePositiveUnknownLink(String expectedValue){
+if(NewCaseRemotePositiveUnknownLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseRemotePositiveUnknownLink(String attributeName, String expectedValue){
+if(NewCaseRemotePositiveUnknownLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseRemotePositiveUnknownLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseRemotePositiveUnknownLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseRemotePositiveUnknownLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseRemotePositiveUnknownLink(driver, properties)==null) return null;
+}
+NewCaseRemotePositiveUnknownLink.isDisplayed();
+return NewCaseRemotePositiveUnknownLink;
+}
+
+public WebElement verifyEnabled_NewCaseRemotePositiveUnknownLink(Properties properties) throws Exception {
+try{
+NewCaseRemotePositiveUnknownLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseRemotePositiveUnknownLink.isEnabled()) {
+throw new Exception("NewCaseRemotePositiveUnknownLink is not Enabled");
+}
+return NewCaseRemotePositiveUnknownLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseRemotePositiveUnknownLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseRemotePositiveUnknownLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseRemotePositiveUnknownLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRemotePositiveUnknownLink).perform();
+NewCaseRemotePositiveUnknownLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveNotReportedLink(Properties properties){
+NewCaseRemotePositiveNotReportedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveNotReportedLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRemotePositiveNotReportedLink).click(NewCaseRemotePositiveNotReportedLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseRemotePositiveNotReportedLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseRemotePositiveNotReportedLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseRemotePositiveNotReportedLink(){
+return NewCaseRemotePositiveNotReportedLink.getText();
+}
+
+public void assertText_NewCaseRemotePositiveNotReportedLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseRemotePositiveNotReportedLink.getText());
+}
+
+public boolean verifyText_NewCaseRemotePositiveNotReportedLink(String expectedValue){
+if(NewCaseRemotePositiveNotReportedLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseRemotePositiveNotReportedLink(String attributeName, String expectedValue){
+if(NewCaseRemotePositiveNotReportedLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseRemotePositiveNotReportedLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseRemotePositiveNotReportedLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseRemotePositiveNotReportedLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseRemotePositiveNotReportedLink(driver, properties)==null) return null;
+}
+NewCaseRemotePositiveNotReportedLink.isDisplayed();
+return NewCaseRemotePositiveNotReportedLink;
+}
+
+public WebElement verifyEnabled_NewCaseRemotePositiveNotReportedLink(Properties properties) throws Exception {
+try{
+NewCaseRemotePositiveNotReportedLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseRemotePositiveNotReportedLink.isEnabled()) {
+throw new Exception("NewCaseRemotePositiveNotReportedLink is not Enabled");
+}
+return NewCaseRemotePositiveNotReportedLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseRemotePositiveNotReportedLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseRemotePositiveNotReportedLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseRemotePositiveNotReportedLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseRemotePositiveNotReportedLink).perform();
+NewCaseRemotePositiveNotReportedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_NewCaseFalsePositiveCheckBox(String attributeName, String expectedValue){
+if(NewCaseFalsePositiveCheckBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseFalsePositiveCheckBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseFalsePositiveCheckBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseFalsePositiveCheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseFalsePositiveCheckBox(driver, properties)==null) return null;
+}
+NewCaseFalsePositiveCheckBox.isDisplayed();
+return NewCaseFalsePositiveCheckBox;
+}
+
+public WebElement verifyEnabled_NewCaseFalsePositiveCheckBox(Properties properties) throws Exception {
+try{
+NewCaseFalsePositiveCheckBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseFalsePositiveCheckBox.isEnabled()) {
+throw new Exception("NewCaseFalsePositiveCheckBox is not Enabled");
+}
+return NewCaseFalsePositiveCheckBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseFalsePositiveCheckBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseFalsePositiveCheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_NewCaseFalsePositiveCheckBox(Properties properties){
+if(!NewCaseFalsePositiveCheckBox.isSelected()){
+NewCaseFalsePositiveCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public void deSelect_NewCaseFalsePositiveCheckBox(Properties properties){
+if(NewCaseFalsePositiveCheckBox.isSelected()){
+NewCaseFalsePositiveCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_NewCaseFalsePositiveCheckBox(){
+return NewCaseFalsePositiveCheckBox.isSelected();
+}
+
+public boolean verifyAttribute_NewCaseReInfectionCheckBox(String attributeName, String expectedValue){
+if(NewCaseReInfectionCheckBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseReInfectionCheckBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseReInfectionCheckBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseReInfectionCheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseReInfectionCheckBox(driver, properties)==null) return null;
+}
+NewCaseReInfectionCheckBox.isDisplayed();
+return NewCaseReInfectionCheckBox;
+}
+
+public WebElement verifyEnabled_NewCaseReInfectionCheckBox(Properties properties) throws Exception {
+try{
+NewCaseReInfectionCheckBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseReInfectionCheckBox.isEnabled()) {
+throw new Exception("NewCaseReInfectionCheckBox is not Enabled");
+}
+return NewCaseReInfectionCheckBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseReInfectionCheckBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseReInfectionCheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_NewCaseReInfectionCheckBox(Properties properties){
+if(!NewCaseReInfectionCheckBox.isSelected()){
+NewCaseReInfectionCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public void deSelect_NewCaseReInfectionCheckBox(Properties properties){
+if(NewCaseReInfectionCheckBox.isSelected()){
+NewCaseReInfectionCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_NewCaseReInfectionCheckBox(){
+return NewCaseReInfectionCheckBox.isSelected();
+}
+
+public void click_NewCaseClosedReasonLink(Properties properties){
+NewCaseClosedReasonLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonLink).click(NewCaseClosedReasonLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseClosedReasonLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClosedReasonLink(){
+return NewCaseClosedReasonLink.getText();
+}
+
+public void assertText_NewCaseClosedReasonLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClosedReasonLink.getText());
+}
+
+public boolean verifyText_NewCaseClosedReasonLink(String expectedValue){
+if(NewCaseClosedReasonLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClosedReasonLink(String attributeName, String expectedValue){
+if(NewCaseClosedReasonLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClosedReasonLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseClosedReasonLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClosedReasonLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClosedReasonLink(driver, properties)==null) return null;
+}
+NewCaseClosedReasonLink.isDisplayed();
+return NewCaseClosedReasonLink;
+}
+
+public WebElement verifyEnabled_NewCaseClosedReasonLink(Properties properties) throws Exception {
+try{
+NewCaseClosedReasonLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClosedReasonLink.isEnabled()) {
+throw new Exception("NewCaseClosedReasonLink is not Enabled");
+}
+return NewCaseClosedReasonLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClosedReasonLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClosedReasonLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClosedReasonLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonLink).perform();
+NewCaseClosedReasonLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonIsolationCompletedLink(Properties properties){
+NewCaseClosedReasonIsolationCompletedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonIsolationCompletedLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonIsolationCompletedLink).click(NewCaseClosedReasonIsolationCompletedLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonIsolationCompletedLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseClosedReasonIsolationCompletedLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClosedReasonIsolationCompletedLink(){
+return NewCaseClosedReasonIsolationCompletedLink.getText();
+}
+
+public void assertText_NewCaseClosedReasonIsolationCompletedLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClosedReasonIsolationCompletedLink.getText());
+}
+
+public boolean verifyText_NewCaseClosedReasonIsolationCompletedLink(String expectedValue){
+if(NewCaseClosedReasonIsolationCompletedLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClosedReasonIsolationCompletedLink(String attributeName, String expectedValue){
+if(NewCaseClosedReasonIsolationCompletedLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClosedReasonIsolationCompletedLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseClosedReasonIsolationCompletedLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClosedReasonIsolationCompletedLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClosedReasonIsolationCompletedLink(driver, properties)==null) return null;
+}
+NewCaseClosedReasonIsolationCompletedLink.isDisplayed();
+return NewCaseClosedReasonIsolationCompletedLink;
+}
+
+public WebElement verifyEnabled_NewCaseClosedReasonIsolationCompletedLink(Properties properties) throws Exception {
+try{
+NewCaseClosedReasonIsolationCompletedLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClosedReasonIsolationCompletedLink.isEnabled()) {
+throw new Exception("NewCaseClosedReasonIsolationCompletedLink is not Enabled");
+}
+return NewCaseClosedReasonIsolationCompletedLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClosedReasonIsolationCompletedLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClosedReasonIsolationCompletedLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClosedReasonIsolationCompletedLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonIsolationCompletedLink).perform();
+NewCaseClosedReasonIsolationCompletedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonReferredLBoHLink(Properties properties){
+NewCaseClosedReasonReferredLBoHLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonReferredLBoHLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonReferredLBoHLink).click(NewCaseClosedReasonReferredLBoHLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonReferredLBoHLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseClosedReasonReferredLBoHLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClosedReasonReferredLBoHLink(){
+return NewCaseClosedReasonReferredLBoHLink.getText();
+}
+
+public void assertText_NewCaseClosedReasonReferredLBoHLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClosedReasonReferredLBoHLink.getText());
+}
+
+public boolean verifyText_NewCaseClosedReasonReferredLBoHLink(String expectedValue){
+if(NewCaseClosedReasonReferredLBoHLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClosedReasonReferredLBoHLink(String attributeName, String expectedValue){
+if(NewCaseClosedReasonReferredLBoHLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClosedReasonReferredLBoHLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseClosedReasonReferredLBoHLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClosedReasonReferredLBoHLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClosedReasonReferredLBoHLink(driver, properties)==null) return null;
+}
+NewCaseClosedReasonReferredLBoHLink.isDisplayed();
+return NewCaseClosedReasonReferredLBoHLink;
+}
+
+public WebElement verifyEnabled_NewCaseClosedReasonReferredLBoHLink(Properties properties) throws Exception {
+try{
+NewCaseClosedReasonReferredLBoHLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClosedReasonReferredLBoHLink.isEnabled()) {
+throw new Exception("NewCaseClosedReasonReferredLBoHLink is not Enabled");
+}
+return NewCaseClosedReasonReferredLBoHLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClosedReasonReferredLBoHLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClosedReasonReferredLBoHLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClosedReasonReferredLBoHLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonReferredLBoHLink).perform();
+NewCaseClosedReasonReferredLBoHLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonReferredOtherProviderLink(Properties properties){
+NewCaseClosedReasonReferredOtherProviderLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonReferredOtherProviderLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonReferredOtherProviderLink).click(NewCaseClosedReasonReferredOtherProviderLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonReferredOtherProviderLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseClosedReasonReferredOtherProviderLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClosedReasonReferredOtherProviderLink(){
+return NewCaseClosedReasonReferredOtherProviderLink.getText();
+}
+
+public void assertText_NewCaseClosedReasonReferredOtherProviderLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClosedReasonReferredOtherProviderLink.getText());
+}
+
+public boolean verifyText_NewCaseClosedReasonReferredOtherProviderLink(String expectedValue){
+if(NewCaseClosedReasonReferredOtherProviderLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClosedReasonReferredOtherProviderLink(String attributeName, String expectedValue){
+if(NewCaseClosedReasonReferredOtherProviderLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClosedReasonReferredOtherProviderLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseClosedReasonReferredOtherProviderLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClosedReasonReferredOtherProviderLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClosedReasonReferredOtherProviderLink(driver, properties)==null) return null;
+}
+NewCaseClosedReasonReferredOtherProviderLink.isDisplayed();
+return NewCaseClosedReasonReferredOtherProviderLink;
+}
+
+public WebElement verifyEnabled_NewCaseClosedReasonReferredOtherProviderLink(Properties properties) throws Exception {
+try{
+NewCaseClosedReasonReferredOtherProviderLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClosedReasonReferredOtherProviderLink.isEnabled()) {
+throw new Exception("NewCaseClosedReasonReferredOtherProviderLink is not Enabled");
+}
+return NewCaseClosedReasonReferredOtherProviderLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClosedReasonReferredOtherProviderLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClosedReasonReferredOtherProviderLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClosedReasonReferredOtherProviderLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonReferredOtherProviderLink).perform();
+NewCaseClosedReasonReferredOtherProviderLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonNeverReachedLink(Properties properties){
+NewCaseClosedReasonNeverReachedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonNeverReachedLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonNeverReachedLink).click(NewCaseClosedReasonNeverReachedLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonNeverReachedLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseClosedReasonNeverReachedLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClosedReasonNeverReachedLink(){
+return NewCaseClosedReasonNeverReachedLink.getText();
+}
+
+public void assertText_NewCaseClosedReasonNeverReachedLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClosedReasonNeverReachedLink.getText());
+}
+
+public boolean verifyText_NewCaseClosedReasonNeverReachedLink(String expectedValue){
+if(NewCaseClosedReasonNeverReachedLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClosedReasonNeverReachedLink(String attributeName, String expectedValue){
+if(NewCaseClosedReasonNeverReachedLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClosedReasonNeverReachedLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseClosedReasonNeverReachedLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClosedReasonNeverReachedLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClosedReasonNeverReachedLink(driver, properties)==null) return null;
+}
+NewCaseClosedReasonNeverReachedLink.isDisplayed();
+return NewCaseClosedReasonNeverReachedLink;
+}
+
+public WebElement verifyEnabled_NewCaseClosedReasonNeverReachedLink(Properties properties) throws Exception {
+try{
+NewCaseClosedReasonNeverReachedLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClosedReasonNeverReachedLink.isEnabled()) {
+throw new Exception("NewCaseClosedReasonNeverReachedLink is not Enabled");
+}
+return NewCaseClosedReasonNeverReachedLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClosedReasonNeverReachedLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClosedReasonNeverReachedLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClosedReasonNeverReachedLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonNeverReachedLink).perform();
+NewCaseClosedReasonNeverReachedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonLostFollowUpLink(Properties properties){
+NewCaseClosedReasonLostFollowUpLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonLostFollowUpLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonLostFollowUpLink).click(NewCaseClosedReasonLostFollowUpLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonLostFollowUpLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseClosedReasonLostFollowUpLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClosedReasonLostFollowUpLink(){
+return NewCaseClosedReasonLostFollowUpLink.getText();
+}
+
+public void assertText_NewCaseClosedReasonLostFollowUpLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClosedReasonLostFollowUpLink.getText());
+}
+
+public boolean verifyText_NewCaseClosedReasonLostFollowUpLink(String expectedValue){
+if(NewCaseClosedReasonLostFollowUpLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClosedReasonLostFollowUpLink(String attributeName, String expectedValue){
+if(NewCaseClosedReasonLostFollowUpLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClosedReasonLostFollowUpLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseClosedReasonLostFollowUpLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClosedReasonLostFollowUpLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClosedReasonLostFollowUpLink(driver, properties)==null) return null;
+}
+NewCaseClosedReasonLostFollowUpLink.isDisplayed();
+return NewCaseClosedReasonLostFollowUpLink;
+}
+
+public WebElement verifyEnabled_NewCaseClosedReasonLostFollowUpLink(Properties properties) throws Exception {
+try{
+NewCaseClosedReasonLostFollowUpLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClosedReasonLostFollowUpLink.isEnabled()) {
+throw new Exception("NewCaseClosedReasonLostFollowUpLink is not Enabled");
+}
+return NewCaseClosedReasonLostFollowUpLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClosedReasonLostFollowUpLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClosedReasonLostFollowUpLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClosedReasonLostFollowUpLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonLostFollowUpLink).perform();
+NewCaseClosedReasonLostFollowUpLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonDeclinedLink(Properties properties){
+NewCaseClosedReasonDeclinedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonDeclinedLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonDeclinedLink).click(NewCaseClosedReasonDeclinedLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonDeclinedLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseClosedReasonDeclinedLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClosedReasonDeclinedLink(){
+return NewCaseClosedReasonDeclinedLink.getText();
+}
+
+public void assertText_NewCaseClosedReasonDeclinedLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClosedReasonDeclinedLink.getText());
+}
+
+public boolean verifyText_NewCaseClosedReasonDeclinedLink(String expectedValue){
+if(NewCaseClosedReasonDeclinedLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClosedReasonDeclinedLink(String attributeName, String expectedValue){
+if(NewCaseClosedReasonDeclinedLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClosedReasonDeclinedLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseClosedReasonDeclinedLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClosedReasonDeclinedLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClosedReasonDeclinedLink(driver, properties)==null) return null;
+}
+NewCaseClosedReasonDeclinedLink.isDisplayed();
+return NewCaseClosedReasonDeclinedLink;
+}
+
+public WebElement verifyEnabled_NewCaseClosedReasonDeclinedLink(Properties properties) throws Exception {
+try{
+NewCaseClosedReasonDeclinedLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClosedReasonDeclinedLink.isEnabled()) {
+throw new Exception("NewCaseClosedReasonDeclinedLink is not Enabled");
+}
+return NewCaseClosedReasonDeclinedLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClosedReasonDeclinedLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClosedReasonDeclinedLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClosedReasonDeclinedLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonDeclinedLink).perform();
+NewCaseClosedReasonDeclinedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonDiagnosedCOVID19Link(Properties properties){
+NewCaseClosedReasonDiagnosedCOVID19Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonDiagnosedCOVID19Link_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonDiagnosedCOVID19Link).click(NewCaseClosedReasonDiagnosedCOVID19Link).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonDiagnosedCOVID19Link_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseClosedReasonDiagnosedCOVID19Link);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClosedReasonDiagnosedCOVID19Link(){
+return NewCaseClosedReasonDiagnosedCOVID19Link.getText();
+}
+
+public void assertText_NewCaseClosedReasonDiagnosedCOVID19Link(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClosedReasonDiagnosedCOVID19Link.getText());
+}
+
+public boolean verifyText_NewCaseClosedReasonDiagnosedCOVID19Link(String expectedValue){
+if(NewCaseClosedReasonDiagnosedCOVID19Link.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClosedReasonDiagnosedCOVID19Link(String attributeName, String expectedValue){
+if(NewCaseClosedReasonDiagnosedCOVID19Link.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClosedReasonDiagnosedCOVID19Link(WebDriver driver, Properties properties){
+if (getElement_NewCaseClosedReasonDiagnosedCOVID19Link(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClosedReasonDiagnosedCOVID19Link");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClosedReasonDiagnosedCOVID19Link(driver, properties)==null) return null;
+}
+NewCaseClosedReasonDiagnosedCOVID19Link.isDisplayed();
+return NewCaseClosedReasonDiagnosedCOVID19Link;
+}
+
+public WebElement verifyEnabled_NewCaseClosedReasonDiagnosedCOVID19Link(Properties properties) throws Exception {
+try{
+NewCaseClosedReasonDiagnosedCOVID19Link.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClosedReasonDiagnosedCOVID19Link.isEnabled()) {
+throw new Exception("NewCaseClosedReasonDiagnosedCOVID19Link is not Enabled");
+}
+return NewCaseClosedReasonDiagnosedCOVID19Link;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClosedReasonDiagnosedCOVID19Link(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClosedReasonDiagnosedCOVID19Link");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClosedReasonDiagnosedCOVID19Link(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonDiagnosedCOVID19Link).perform();
+NewCaseClosedReasonDiagnosedCOVID19Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonDiedLink(Properties properties){
+NewCaseClosedReasonDiedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonDiedLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonDiedLink).click(NewCaseClosedReasonDiedLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonDiedLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseClosedReasonDiedLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClosedReasonDiedLink(){
+return NewCaseClosedReasonDiedLink.getText();
+}
+
+public void assertText_NewCaseClosedReasonDiedLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClosedReasonDiedLink.getText());
+}
+
+public boolean verifyText_NewCaseClosedReasonDiedLink(String expectedValue){
+if(NewCaseClosedReasonDiedLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClosedReasonDiedLink(String attributeName, String expectedValue){
+if(NewCaseClosedReasonDiedLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClosedReasonDiedLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseClosedReasonDiedLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClosedReasonDiedLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClosedReasonDiedLink(driver, properties)==null) return null;
+}
+NewCaseClosedReasonDiedLink.isDisplayed();
+return NewCaseClosedReasonDiedLink;
+}
+
+public WebElement verifyEnabled_NewCaseClosedReasonDiedLink(Properties properties) throws Exception {
+try{
+NewCaseClosedReasonDiedLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClosedReasonDiedLink.isEnabled()) {
+throw new Exception("NewCaseClosedReasonDiedLink is not Enabled");
+}
+return NewCaseClosedReasonDiedLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClosedReasonDiedLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClosedReasonDiedLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClosedReasonDiedLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonDiedLink).perform();
+NewCaseClosedReasonDiedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonOtherLink(Properties properties){
+NewCaseClosedReasonOtherLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonOtherLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonOtherLink).click(NewCaseClosedReasonOtherLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonOtherLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseClosedReasonOtherLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClosedReasonOtherLink(){
+return NewCaseClosedReasonOtherLink.getText();
+}
+
+public void assertText_NewCaseClosedReasonOtherLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClosedReasonOtherLink.getText());
+}
+
+public boolean verifyText_NewCaseClosedReasonOtherLink(String expectedValue){
+if(NewCaseClosedReasonOtherLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClosedReasonOtherLink(String attributeName, String expectedValue){
+if(NewCaseClosedReasonOtherLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClosedReasonOtherLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseClosedReasonOtherLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClosedReasonOtherLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClosedReasonOtherLink(driver, properties)==null) return null;
+}
+NewCaseClosedReasonOtherLink.isDisplayed();
+return NewCaseClosedReasonOtherLink;
+}
+
+public WebElement verifyEnabled_NewCaseClosedReasonOtherLink(Properties properties) throws Exception {
+try{
+NewCaseClosedReasonOtherLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClosedReasonOtherLink.isEnabled()) {
+throw new Exception("NewCaseClosedReasonOtherLink is not Enabled");
+}
+return NewCaseClosedReasonOtherLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClosedReasonOtherLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClosedReasonOtherLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClosedReasonOtherLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonOtherLink).perform();
+NewCaseClosedReasonOtherLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonEnteredInErrorLink(Properties properties){
+NewCaseClosedReasonEnteredInErrorLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonEnteredInErrorLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonEnteredInErrorLink).click(NewCaseClosedReasonEnteredInErrorLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonEnteredInErrorLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseClosedReasonEnteredInErrorLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClosedReasonEnteredInErrorLink(){
+return NewCaseClosedReasonEnteredInErrorLink.getText();
+}
+
+public void assertText_NewCaseClosedReasonEnteredInErrorLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClosedReasonEnteredInErrorLink.getText());
+}
+
+public boolean verifyText_NewCaseClosedReasonEnteredInErrorLink(String expectedValue){
+if(NewCaseClosedReasonEnteredInErrorLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClosedReasonEnteredInErrorLink(String attributeName, String expectedValue){
+if(NewCaseClosedReasonEnteredInErrorLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClosedReasonEnteredInErrorLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseClosedReasonEnteredInErrorLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClosedReasonEnteredInErrorLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClosedReasonEnteredInErrorLink(driver, properties)==null) return null;
+}
+NewCaseClosedReasonEnteredInErrorLink.isDisplayed();
+return NewCaseClosedReasonEnteredInErrorLink;
+}
+
+public WebElement verifyEnabled_NewCaseClosedReasonEnteredInErrorLink(Properties properties) throws Exception {
+try{
+NewCaseClosedReasonEnteredInErrorLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClosedReasonEnteredInErrorLink.isEnabled()) {
+throw new Exception("NewCaseClosedReasonEnteredInErrorLink is not Enabled");
+}
+return NewCaseClosedReasonEnteredInErrorLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClosedReasonEnteredInErrorLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClosedReasonEnteredInErrorLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClosedReasonEnteredInErrorLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonEnteredInErrorLink).perform();
+NewCaseClosedReasonEnteredInErrorLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonDuplicateLink(Properties properties){
+NewCaseClosedReasonDuplicateLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonDuplicateLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonDuplicateLink).click(NewCaseClosedReasonDuplicateLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClosedReasonDuplicateLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseClosedReasonDuplicateLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClosedReasonDuplicateLink(){
+return NewCaseClosedReasonDuplicateLink.getText();
+}
+
+public void assertText_NewCaseClosedReasonDuplicateLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClosedReasonDuplicateLink.getText());
+}
+
+public boolean verifyText_NewCaseClosedReasonDuplicateLink(String expectedValue){
+if(NewCaseClosedReasonDuplicateLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClosedReasonDuplicateLink(String attributeName, String expectedValue){
+if(NewCaseClosedReasonDuplicateLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClosedReasonDuplicateLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseClosedReasonDuplicateLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClosedReasonDuplicateLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClosedReasonDuplicateLink(driver, properties)==null) return null;
+}
+NewCaseClosedReasonDuplicateLink.isDisplayed();
+return NewCaseClosedReasonDuplicateLink;
+}
+
+public WebElement verifyEnabled_NewCaseClosedReasonDuplicateLink(Properties properties) throws Exception {
+try{
+NewCaseClosedReasonDuplicateLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClosedReasonDuplicateLink.isEnabled()) {
+throw new Exception("NewCaseClosedReasonDuplicateLink is not Enabled");
+}
+return NewCaseClosedReasonDuplicateLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClosedReasonDuplicateLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClosedReasonDuplicateLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClosedReasonDuplicateLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClosedReasonDuplicateLink).perform();
+NewCaseClosedReasonDuplicateLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathLink(Properties properties){
+NewCaseTypeOfDeathLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTypeOfDeathLink).click(NewCaseTypeOfDeathLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseTypeOfDeathLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseTypeOfDeathLink(){
+return NewCaseTypeOfDeathLink.getText();
+}
+
+public void assertText_NewCaseTypeOfDeathLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseTypeOfDeathLink.getText());
+}
+
+public boolean verifyText_NewCaseTypeOfDeathLink(String expectedValue){
+if(NewCaseTypeOfDeathLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseTypeOfDeathLink(String attributeName, String expectedValue){
+if(NewCaseTypeOfDeathLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseTypeOfDeathLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseTypeOfDeathLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseTypeOfDeathLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseTypeOfDeathLink(driver, properties)==null) return null;
+}
+NewCaseTypeOfDeathLink.isDisplayed();
+return NewCaseTypeOfDeathLink;
+}
+
+public WebElement verifyEnabled_NewCaseTypeOfDeathLink(Properties properties) throws Exception {
+try{
+NewCaseTypeOfDeathLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseTypeOfDeathLink.isEnabled()) {
+throw new Exception("NewCaseTypeOfDeathLink is not Enabled");
+}
+return NewCaseTypeOfDeathLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseTypeOfDeathLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseTypeOfDeathLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseTypeOfDeathLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTypeOfDeathLink).perform();
+NewCaseTypeOfDeathLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink(Properties properties){
+NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink).click(NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink(){
+return NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink.getText();
+}
+
+public void assertText_NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink.getText());
+}
+
+public boolean verifyText_NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink(String expectedValue){
+if(NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink(String attributeName, String expectedValue){
+if(NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink(driver, properties)==null) return null;
+}
+NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink.isDisplayed();
+return NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink;
+}
+
+public WebElement verifyEnabled_NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink(Properties properties) throws Exception {
+try{
+NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink.isEnabled()) {
+throw new Exception("NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink is not Enabled");
+}
+return NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink).perform();
+NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathDOPHSWASCAUSELink(Properties properties){
+NewCaseTypeOfDeathDOPHSWASCAUSELink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathDOPHSWASCAUSELink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTypeOfDeathDOPHSWASCAUSELink).click(NewCaseTypeOfDeathDOPHSWASCAUSELink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathDOPHSWASCAUSELink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseTypeOfDeathDOPHSWASCAUSELink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseTypeOfDeathDOPHSWASCAUSELink(){
+return NewCaseTypeOfDeathDOPHSWASCAUSELink.getText();
+}
+
+public void assertText_NewCaseTypeOfDeathDOPHSWASCAUSELink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseTypeOfDeathDOPHSWASCAUSELink.getText());
+}
+
+public boolean verifyText_NewCaseTypeOfDeathDOPHSWASCAUSELink(String expectedValue){
+if(NewCaseTypeOfDeathDOPHSWASCAUSELink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseTypeOfDeathDOPHSWASCAUSELink(String attributeName, String expectedValue){
+if(NewCaseTypeOfDeathDOPHSWASCAUSELink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseTypeOfDeathDOPHSWASCAUSELink(WebDriver driver, Properties properties){
+if (getElement_NewCaseTypeOfDeathDOPHSWASCAUSELink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseTypeOfDeathDOPHSWASCAUSELink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseTypeOfDeathDOPHSWASCAUSELink(driver, properties)==null) return null;
+}
+NewCaseTypeOfDeathDOPHSWASCAUSELink.isDisplayed();
+return NewCaseTypeOfDeathDOPHSWASCAUSELink;
+}
+
+public WebElement verifyEnabled_NewCaseTypeOfDeathDOPHSWASCAUSELink(Properties properties) throws Exception {
+try{
+NewCaseTypeOfDeathDOPHSWASCAUSELink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseTypeOfDeathDOPHSWASCAUSELink.isEnabled()) {
+throw new Exception("NewCaseTypeOfDeathDOPHSWASCAUSELink is not Enabled");
+}
+return NewCaseTypeOfDeathDOPHSWASCAUSELink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseTypeOfDeathDOPHSWASCAUSELink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseTypeOfDeathDOPHSWASCAUSELink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseTypeOfDeathDOPHSWASCAUSELink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTypeOfDeathDOPHSWASCAUSELink).perform();
+NewCaseTypeOfDeathDOPHSWASCAUSELink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathDOPHSWASUNRELATEDLink(Properties properties){
+NewCaseTypeOfDeathDOPHSWASUNRELATEDLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathDOPHSWASUNRELATEDLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTypeOfDeathDOPHSWASUNRELATEDLink).click(NewCaseTypeOfDeathDOPHSWASUNRELATEDLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathDOPHSWASUNRELATEDLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseTypeOfDeathDOPHSWASUNRELATEDLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseTypeOfDeathDOPHSWASUNRELATEDLink(){
+return NewCaseTypeOfDeathDOPHSWASUNRELATEDLink.getText();
+}
+
+public void assertText_NewCaseTypeOfDeathDOPHSWASUNRELATEDLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseTypeOfDeathDOPHSWASUNRELATEDLink.getText());
+}
+
+public boolean verifyText_NewCaseTypeOfDeathDOPHSWASUNRELATEDLink(String expectedValue){
+if(NewCaseTypeOfDeathDOPHSWASUNRELATEDLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseTypeOfDeathDOPHSWASUNRELATEDLink(String attributeName, String expectedValue){
+if(NewCaseTypeOfDeathDOPHSWASUNRELATEDLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseTypeOfDeathDOPHSWASUNRELATEDLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseTypeOfDeathDOPHSWASUNRELATEDLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseTypeOfDeathDOPHSWASUNRELATEDLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseTypeOfDeathDOPHSWASUNRELATEDLink(driver, properties)==null) return null;
+}
+NewCaseTypeOfDeathDOPHSWASUNRELATEDLink.isDisplayed();
+return NewCaseTypeOfDeathDOPHSWASUNRELATEDLink;
+}
+
+public WebElement verifyEnabled_NewCaseTypeOfDeathDOPHSWASUNRELATEDLink(Properties properties) throws Exception {
+try{
+NewCaseTypeOfDeathDOPHSWASUNRELATEDLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseTypeOfDeathDOPHSWASUNRELATEDLink.isEnabled()) {
+throw new Exception("NewCaseTypeOfDeathDOPHSWASUNRELATEDLink is not Enabled");
+}
+return NewCaseTypeOfDeathDOPHSWASUNRELATEDLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseTypeOfDeathDOPHSWASUNRELATEDLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseTypeOfDeathDOPHSWASUNRELATEDLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseTypeOfDeathDOPHSWASUNRELATEDLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTypeOfDeathDOPHSWASUNRELATEDLink).perform();
+NewCaseTypeOfDeathDOPHSWASUNRELATEDLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathUNKNOWNLink(Properties properties){
+NewCaseTypeOfDeathUNKNOWNLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathUNKNOWNLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTypeOfDeathUNKNOWNLink).click(NewCaseTypeOfDeathUNKNOWNLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseTypeOfDeathUNKNOWNLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseTypeOfDeathUNKNOWNLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseTypeOfDeathUNKNOWNLink(){
+return NewCaseTypeOfDeathUNKNOWNLink.getText();
+}
+
+public void assertText_NewCaseTypeOfDeathUNKNOWNLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseTypeOfDeathUNKNOWNLink.getText());
+}
+
+public boolean verifyText_NewCaseTypeOfDeathUNKNOWNLink(String expectedValue){
+if(NewCaseTypeOfDeathUNKNOWNLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseTypeOfDeathUNKNOWNLink(String attributeName, String expectedValue){
+if(NewCaseTypeOfDeathUNKNOWNLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseTypeOfDeathUNKNOWNLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseTypeOfDeathUNKNOWNLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseTypeOfDeathUNKNOWNLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseTypeOfDeathUNKNOWNLink(driver, properties)==null) return null;
+}
+NewCaseTypeOfDeathUNKNOWNLink.isDisplayed();
+return NewCaseTypeOfDeathUNKNOWNLink;
+}
+
+public WebElement verifyEnabled_NewCaseTypeOfDeathUNKNOWNLink(Properties properties) throws Exception {
+try{
+NewCaseTypeOfDeathUNKNOWNLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseTypeOfDeathUNKNOWNLink.isEnabled()) {
+throw new Exception("NewCaseTypeOfDeathUNKNOWNLink is not Enabled");
+}
+return NewCaseTypeOfDeathUNKNOWNLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseTypeOfDeathUNKNOWNLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseTypeOfDeathUNKNOWNLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseTypeOfDeathUNKNOWNLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseTypeOfDeathUNKNOWNLink).perform();
+NewCaseTypeOfDeathUNKNOWNLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseOutcomeDateTextBox(String expectedValue, long millis) throws Exception {
+NewCaseOutcomeDateTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseOutcomeDateTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseOutcomeDateTextBox(Properties properties){
+NewCaseOutcomeDateTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseOutcomeDateTextBox(Properties properties){
+NewCaseOutcomeDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseOutcomeDateTextBox(){
+return NewCaseOutcomeDateTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseOutcomeDateTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseOutcomeDateTextBox.getText());
+}
+
+public boolean verifyText_NewCaseOutcomeDateTextBox(String expectedValue){
+if(NewCaseOutcomeDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseOutcomeDateTextBox(String attributeName, String expectedValue){
+if(NewCaseOutcomeDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseOutcomeDateTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseOutcomeDateTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseOutcomeDateTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseOutcomeDateTextBox(driver, properties)==null) return null;
+}
+NewCaseOutcomeDateTextBox.isDisplayed();
+return NewCaseOutcomeDateTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseOutcomeDateTextBox(Properties properties) throws Exception {
+try{
+NewCaseOutcomeDateTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseOutcomeDateTextBox.isEnabled()) {
+throw new Exception("NewCaseOutcomeDateTextBox is not Enabled");
+}
+return NewCaseOutcomeDateTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseOutcomeDateTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseOutcomeDateTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseOutcomeDateTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseOutcomeDateTextBox).perform();
+NewCaseOutcomeDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseDateOfDeathTextBox(String expectedValue, long millis) throws Exception {
+NewCaseDateOfDeathTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseDateOfDeathTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseDateOfDeathTextBox(Properties properties){
+NewCaseDateOfDeathTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseDateOfDeathTextBox(Properties properties){
+NewCaseDateOfDeathTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseDateOfDeathTextBox(){
+return NewCaseDateOfDeathTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseDateOfDeathTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseDateOfDeathTextBox.getText());
+}
+
+public boolean verifyText_NewCaseDateOfDeathTextBox(String expectedValue){
+if(NewCaseDateOfDeathTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseDateOfDeathTextBox(String attributeName, String expectedValue){
+if(NewCaseDateOfDeathTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseDateOfDeathTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseDateOfDeathTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseDateOfDeathTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseDateOfDeathTextBox(driver, properties)==null) return null;
+}
+NewCaseDateOfDeathTextBox.isDisplayed();
+return NewCaseDateOfDeathTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseDateOfDeathTextBox(Properties properties) throws Exception {
+try{
+NewCaseDateOfDeathTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseDateOfDeathTextBox.isEnabled()) {
+throw new Exception("NewCaseDateOfDeathTextBox is not Enabled");
+}
+return NewCaseDateOfDeathTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseDateOfDeathTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseDateOfDeathTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseDateOfDeathTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseDateOfDeathTextBox).perform();
+NewCaseDateOfDeathTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseInvestigationOwnerLabel(Properties properties){
+NewCaseInvestigationOwnerLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseInvestigationOwnerLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseInvestigationOwnerLabel).click(NewCaseInvestigationOwnerLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseInvestigationOwnerLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseInvestigationOwnerLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseInvestigationOwnerLabel(){
+return NewCaseInvestigationOwnerLabel.getText();
+}
+
+public void assertText_NewCaseInvestigationOwnerLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseInvestigationOwnerLabel.getText());
+}
+
+public boolean verifyText_NewCaseInvestigationOwnerLabel(String expectedValue){
+if(NewCaseInvestigationOwnerLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseInvestigationOwnerLabel(String attributeName, String expectedValue){
+if(NewCaseInvestigationOwnerLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseInvestigationOwnerLabel(WebDriver driver, Properties properties){
+if (getElement_NewCaseInvestigationOwnerLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseInvestigationOwnerLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseInvestigationOwnerLabel(driver, properties)==null) return null;
+}
+NewCaseInvestigationOwnerLabel.isDisplayed();
+return NewCaseInvestigationOwnerLabel;
+}
+
+public WebElement verifyEnabled_NewCaseInvestigationOwnerLabel(Properties properties) throws Exception {
+try{
+NewCaseInvestigationOwnerLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseInvestigationOwnerLabel.isEnabled()) {
+throw new Exception("NewCaseInvestigationOwnerLabel is not Enabled");
+}
+return NewCaseInvestigationOwnerLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseInvestigationOwnerLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseInvestigationOwnerLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseInvestigationOwnerLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseInvestigationOwnerLabel).perform();
+NewCaseInvestigationOwnerLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseContactNameTextBox(String expectedValue, long millis) throws Exception {
+NewCaseContactNameTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseContactNameTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseContactNameTextBox(Properties properties){
+NewCaseContactNameTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseContactNameTextBox(Properties properties){
+NewCaseContactNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseContactNameTextBox(){
+return NewCaseContactNameTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseContactNameTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseContactNameTextBox.getText());
+}
+
+public boolean verifyText_NewCaseContactNameTextBox(String expectedValue){
+if(NewCaseContactNameTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseContactNameTextBox(String attributeName, String expectedValue){
+if(NewCaseContactNameTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseContactNameTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseContactNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseContactNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseContactNameTextBox(driver, properties)==null) return null;
+}
+NewCaseContactNameTextBox.isDisplayed();
+return NewCaseContactNameTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseContactNameTextBox(Properties properties) throws Exception {
+try{
+NewCaseContactNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseContactNameTextBox.isEnabled()) {
+throw new Exception("NewCaseContactNameTextBox is not Enabled");
+}
+return NewCaseContactNameTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseContactNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseContactNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseContactNameTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseContactNameTextBox).perform();
+NewCaseContactNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseContactNameLink(Properties properties){
+NewCaseContactNameLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseContactNameLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseContactNameLink).click(NewCaseContactNameLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseContactNameLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseContactNameLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseContactNameLink(){
+return NewCaseContactNameLink.getText();
+}
+
+public void assertText_NewCaseContactNameLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseContactNameLink.getText());
+}
+
+public boolean verifyText_NewCaseContactNameLink(String expectedValue){
+if(NewCaseContactNameLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseContactNameLink(String attributeName, String expectedValue){
+if(NewCaseContactNameLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseContactNameLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseContactNameLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseContactNameLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseContactNameLink(driver, properties)==null) return null;
+}
+NewCaseContactNameLink.isDisplayed();
+return NewCaseContactNameLink;
+}
+
+public WebElement verifyEnabled_NewCaseContactNameLink(Properties properties) throws Exception {
+try{
+NewCaseContactNameLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseContactNameLink.isEnabled()) {
+throw new Exception("NewCaseContactNameLink is not Enabled");
+}
+return NewCaseContactNameLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseContactNameLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseContactNameLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseContactNameLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseContactNameLink).perform();
+NewCaseContactNameLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseIPHISCaseIDTextBox(String expectedValue, long millis) throws Exception {
+NewCaseIPHISCaseIDTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseIPHISCaseIDTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseIPHISCaseIDTextBox(Properties properties){
+NewCaseIPHISCaseIDTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseIPHISCaseIDTextBox(Properties properties){
+NewCaseIPHISCaseIDTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseIPHISCaseIDTextBox(){
+return NewCaseIPHISCaseIDTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseIPHISCaseIDTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseIPHISCaseIDTextBox.getText());
+}
+
+public boolean verifyText_NewCaseIPHISCaseIDTextBox(String expectedValue){
+if(NewCaseIPHISCaseIDTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseIPHISCaseIDTextBox(String attributeName, String expectedValue){
+if(NewCaseIPHISCaseIDTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseIPHISCaseIDTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseIPHISCaseIDTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseIPHISCaseIDTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseIPHISCaseIDTextBox(driver, properties)==null) return null;
+}
+NewCaseIPHISCaseIDTextBox.isDisplayed();
+return NewCaseIPHISCaseIDTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseIPHISCaseIDTextBox(Properties properties) throws Exception {
+try{
+NewCaseIPHISCaseIDTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseIPHISCaseIDTextBox.isEnabled()) {
+throw new Exception("NewCaseIPHISCaseIDTextBox is not Enabled");
+}
+return NewCaseIPHISCaseIDTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseIPHISCaseIDTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseIPHISCaseIDTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseIPHISCaseIDTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseIPHISCaseIDTextBox).perform();
+NewCaseIPHISCaseIDTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityLink(Properties properties){
+NewCasePriorityLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePriorityLink).click(NewCasePriorityLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCasePriorityLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCasePriorityLink(){
+return NewCasePriorityLink.getText();
+}
+
+public void assertText_NewCasePriorityLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCasePriorityLink.getText());
+}
+
+public boolean verifyText_NewCasePriorityLink(String expectedValue){
+if(NewCasePriorityLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCasePriorityLink(String attributeName, String expectedValue){
+if(NewCasePriorityLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCasePriorityLink(WebDriver driver, Properties properties){
+if (getElement_NewCasePriorityLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCasePriorityLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCasePriorityLink(driver, properties)==null) return null;
+}
+NewCasePriorityLink.isDisplayed();
+return NewCasePriorityLink;
+}
+
+public WebElement verifyEnabled_NewCasePriorityLink(Properties properties) throws Exception {
+try{
+NewCasePriorityLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCasePriorityLink.isEnabled()) {
+throw new Exception("NewCasePriorityLink is not Enabled");
+}
+return NewCasePriorityLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCasePriorityLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCasePriorityLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCasePriorityLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePriorityLink).perform();
+NewCasePriorityLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityHighLink(Properties properties){
+NewCasePriorityHighLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityHighLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePriorityHighLink).click(NewCasePriorityHighLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityHighLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCasePriorityHighLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCasePriorityHighLink(){
+return NewCasePriorityHighLink.getText();
+}
+
+public void assertText_NewCasePriorityHighLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCasePriorityHighLink.getText());
+}
+
+public boolean verifyText_NewCasePriorityHighLink(String expectedValue){
+if(NewCasePriorityHighLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCasePriorityHighLink(String attributeName, String expectedValue){
+if(NewCasePriorityHighLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCasePriorityHighLink(WebDriver driver, Properties properties){
+if (getElement_NewCasePriorityHighLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCasePriorityHighLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCasePriorityHighLink(driver, properties)==null) return null;
+}
+NewCasePriorityHighLink.isDisplayed();
+return NewCasePriorityHighLink;
+}
+
+public WebElement verifyEnabled_NewCasePriorityHighLink(Properties properties) throws Exception {
+try{
+NewCasePriorityHighLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCasePriorityHighLink.isEnabled()) {
+throw new Exception("NewCasePriorityHighLink is not Enabled");
+}
+return NewCasePriorityHighLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCasePriorityHighLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCasePriorityHighLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCasePriorityHighLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePriorityHighLink).perform();
+NewCasePriorityHighLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityMediumLink(Properties properties){
+NewCasePriorityMediumLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityMediumLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePriorityMediumLink).click(NewCasePriorityMediumLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityMediumLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCasePriorityMediumLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCasePriorityMediumLink(){
+return NewCasePriorityMediumLink.getText();
+}
+
+public void assertText_NewCasePriorityMediumLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCasePriorityMediumLink.getText());
+}
+
+public boolean verifyText_NewCasePriorityMediumLink(String expectedValue){
+if(NewCasePriorityMediumLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCasePriorityMediumLink(String attributeName, String expectedValue){
+if(NewCasePriorityMediumLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCasePriorityMediumLink(WebDriver driver, Properties properties){
+if (getElement_NewCasePriorityMediumLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCasePriorityMediumLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCasePriorityMediumLink(driver, properties)==null) return null;
+}
+NewCasePriorityMediumLink.isDisplayed();
+return NewCasePriorityMediumLink;
+}
+
+public WebElement verifyEnabled_NewCasePriorityMediumLink(Properties properties) throws Exception {
+try{
+NewCasePriorityMediumLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCasePriorityMediumLink.isEnabled()) {
+throw new Exception("NewCasePriorityMediumLink is not Enabled");
+}
+return NewCasePriorityMediumLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCasePriorityMediumLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCasePriorityMediumLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCasePriorityMediumLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePriorityMediumLink).perform();
+NewCasePriorityMediumLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityLowLink(Properties properties){
+NewCasePriorityLowLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityLowLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePriorityLowLink).click(NewCasePriorityLowLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityLowLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCasePriorityLowLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCasePriorityLowLink(){
+return NewCasePriorityLowLink.getText();
+}
+
+public void assertText_NewCasePriorityLowLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCasePriorityLowLink.getText());
+}
+
+public boolean verifyText_NewCasePriorityLowLink(String expectedValue){
+if(NewCasePriorityLowLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCasePriorityLowLink(String attributeName, String expectedValue){
+if(NewCasePriorityLowLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCasePriorityLowLink(WebDriver driver, Properties properties){
+if (getElement_NewCasePriorityLowLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCasePriorityLowLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCasePriorityLowLink(driver, properties)==null) return null;
+}
+NewCasePriorityLowLink.isDisplayed();
+return NewCasePriorityLowLink;
+}
+
+public WebElement verifyEnabled_NewCasePriorityLowLink(Properties properties) throws Exception {
+try{
+NewCasePriorityLowLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCasePriorityLowLink.isEnabled()) {
+throw new Exception("NewCasePriorityLowLink is not Enabled");
+}
+return NewCasePriorityLowLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCasePriorityLowLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCasePriorityLowLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCasePriorityLowLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePriorityLowLink).perform();
+NewCasePriorityLowLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityCriticalLink(Properties properties){
+NewCasePriorityCriticalLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityCriticalLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePriorityCriticalLink).click(NewCasePriorityCriticalLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCasePriorityCriticalLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCasePriorityCriticalLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCasePriorityCriticalLink(){
+return NewCasePriorityCriticalLink.getText();
+}
+
+public void assertText_NewCasePriorityCriticalLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCasePriorityCriticalLink.getText());
+}
+
+public boolean verifyText_NewCasePriorityCriticalLink(String expectedValue){
+if(NewCasePriorityCriticalLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCasePriorityCriticalLink(String attributeName, String expectedValue){
+if(NewCasePriorityCriticalLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCasePriorityCriticalLink(WebDriver driver, Properties properties){
+if (getElement_NewCasePriorityCriticalLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCasePriorityCriticalLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCasePriorityCriticalLink(driver, properties)==null) return null;
+}
+NewCasePriorityCriticalLink.isDisplayed();
+return NewCasePriorityCriticalLink;
+}
+
+public WebElement verifyEnabled_NewCasePriorityCriticalLink(Properties properties) throws Exception {
+try{
+NewCasePriorityCriticalLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCasePriorityCriticalLink.isEnabled()) {
+throw new Exception("NewCasePriorityCriticalLink is not Enabled");
+}
+return NewCasePriorityCriticalLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCasePriorityCriticalLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCasePriorityCriticalLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCasePriorityCriticalLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCasePriorityCriticalLink).perform();
+NewCasePriorityCriticalLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_NewCaseClientNameTextBox(String expectedValue, long millis) throws Exception {
+NewCaseClientNameTextBox.clear();
+if(expectedValue.trim().length()>0){
+NewCaseClientNameTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_NewCaseClientNameTextBox(Properties properties){
+NewCaseClientNameTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClientNameTextBox(Properties properties){
+NewCaseClientNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClientNameTextBox(){
+return NewCaseClientNameTextBox.getAttribute("value");
+}
+
+public void assertText_NewCaseClientNameTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClientNameTextBox.getText());
+}
+
+public boolean verifyText_NewCaseClientNameTextBox(String expectedValue){
+if(NewCaseClientNameTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClientNameTextBox(String attributeName, String expectedValue){
+if(NewCaseClientNameTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClientNameTextBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseClientNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClientNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClientNameTextBox(driver, properties)==null) return null;
+}
+NewCaseClientNameTextBox.isDisplayed();
+return NewCaseClientNameTextBox;
+}
+
+public WebElement verifyEnabled_NewCaseClientNameTextBox(Properties properties) throws Exception {
+try{
+NewCaseClientNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClientNameTextBox.isEnabled()) {
+throw new Exception("NewCaseClientNameTextBox is not Enabled");
+}
+return NewCaseClientNameTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClientNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClientNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClientNameTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClientNameTextBox).perform();
+NewCaseClientNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClientNameLink(Properties properties){
+NewCaseClientNameLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClientNameLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClientNameLink).click(NewCaseClientNameLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseClientNameLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseClientNameLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseClientNameLink(){
+return NewCaseClientNameLink.getText();
+}
+
+public void assertText_NewCaseClientNameLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseClientNameLink.getText());
+}
+
+public boolean verifyText_NewCaseClientNameLink(String expectedValue){
+if(NewCaseClientNameLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseClientNameLink(String attributeName, String expectedValue){
+if(NewCaseClientNameLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseClientNameLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseClientNameLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseClientNameLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseClientNameLink(driver, properties)==null) return null;
+}
+NewCaseClientNameLink.isDisplayed();
+return NewCaseClientNameLink;
+}
+
+public WebElement verifyEnabled_NewCaseClientNameLink(Properties properties) throws Exception {
+try{
+NewCaseClientNameLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseClientNameLink.isEnabled()) {
+throw new Exception("NewCaseClientNameLink is not Enabled");
+}
+return NewCaseClientNameLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseClientNameLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseClientNameLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseClientNameLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseClientNameLink).perform();
+NewCaseClientNameLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemLink(Properties properties){
+NewCaseSourceSystemLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseSourceSystemLink).click(NewCaseSourceSystemLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseSourceSystemLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseSourceSystemLink(){
+return NewCaseSourceSystemLink.getText();
+}
+
+public void assertText_NewCaseSourceSystemLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseSourceSystemLink.getText());
+}
+
+public boolean verifyText_NewCaseSourceSystemLink(String expectedValue){
+if(NewCaseSourceSystemLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseSourceSystemLink(String attributeName, String expectedValue){
+if(NewCaseSourceSystemLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseSourceSystemLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseSourceSystemLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseSourceSystemLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseSourceSystemLink(driver, properties)==null) return null;
+}
+NewCaseSourceSystemLink.isDisplayed();
+return NewCaseSourceSystemLink;
+}
+
+public WebElement verifyEnabled_NewCaseSourceSystemLink(Properties properties) throws Exception {
+try{
+NewCaseSourceSystemLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseSourceSystemLink.isEnabled()) {
+throw new Exception("NewCaseSourceSystemLink is not Enabled");
+}
+return NewCaseSourceSystemLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseSourceSystemLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseSourceSystemLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseSourceSystemLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseSourceSystemLink).perform();
+NewCaseSourceSystemLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemContactPlusLink(Properties properties){
+NewCaseSourceSystemContactPlusLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemContactPlusLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseSourceSystemContactPlusLink).click(NewCaseSourceSystemContactPlusLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemContactPlusLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseSourceSystemContactPlusLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseSourceSystemContactPlusLink(){
+return NewCaseSourceSystemContactPlusLink.getText();
+}
+
+public void assertText_NewCaseSourceSystemContactPlusLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseSourceSystemContactPlusLink.getText());
+}
+
+public boolean verifyText_NewCaseSourceSystemContactPlusLink(String expectedValue){
+if(NewCaseSourceSystemContactPlusLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseSourceSystemContactPlusLink(String attributeName, String expectedValue){
+if(NewCaseSourceSystemContactPlusLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseSourceSystemContactPlusLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseSourceSystemContactPlusLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseSourceSystemContactPlusLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseSourceSystemContactPlusLink(driver, properties)==null) return null;
+}
+NewCaseSourceSystemContactPlusLink.isDisplayed();
+return NewCaseSourceSystemContactPlusLink;
+}
+
+public WebElement verifyEnabled_NewCaseSourceSystemContactPlusLink(Properties properties) throws Exception {
+try{
+NewCaseSourceSystemContactPlusLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseSourceSystemContactPlusLink.isEnabled()) {
+throw new Exception("NewCaseSourceSystemContactPlusLink is not Enabled");
+}
+return NewCaseSourceSystemContactPlusLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseSourceSystemContactPlusLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseSourceSystemContactPlusLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseSourceSystemContactPlusLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseSourceSystemContactPlusLink).perform();
+NewCaseSourceSystemContactPlusLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemIPHISLink(Properties properties){
+NewCaseSourceSystemIPHISLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemIPHISLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseSourceSystemIPHISLink).click(NewCaseSourceSystemIPHISLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemIPHISLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseSourceSystemIPHISLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseSourceSystemIPHISLink(){
+return NewCaseSourceSystemIPHISLink.getText();
+}
+
+public void assertText_NewCaseSourceSystemIPHISLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseSourceSystemIPHISLink.getText());
+}
+
+public boolean verifyText_NewCaseSourceSystemIPHISLink(String expectedValue){
+if(NewCaseSourceSystemIPHISLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseSourceSystemIPHISLink(String attributeName, String expectedValue){
+if(NewCaseSourceSystemIPHISLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseSourceSystemIPHISLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseSourceSystemIPHISLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseSourceSystemIPHISLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseSourceSystemIPHISLink(driver, properties)==null) return null;
+}
+NewCaseSourceSystemIPHISLink.isDisplayed();
+return NewCaseSourceSystemIPHISLink;
+}
+
+public WebElement verifyEnabled_NewCaseSourceSystemIPHISLink(Properties properties) throws Exception {
+try{
+NewCaseSourceSystemIPHISLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseSourceSystemIPHISLink.isEnabled()) {
+throw new Exception("NewCaseSourceSystemIPHISLink is not Enabled");
+}
+return NewCaseSourceSystemIPHISLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseSourceSystemIPHISLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseSourceSystemIPHISLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseSourceSystemIPHISLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseSourceSystemIPHISLink).perform();
+NewCaseSourceSystemIPHISLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemManualLink(Properties properties){
+NewCaseSourceSystemManualLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemManualLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseSourceSystemManualLink).click(NewCaseSourceSystemManualLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemManualLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseSourceSystemManualLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseSourceSystemManualLink(){
+return NewCaseSourceSystemManualLink.getText();
+}
+
+public void assertText_NewCaseSourceSystemManualLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseSourceSystemManualLink.getText());
+}
+
+public boolean verifyText_NewCaseSourceSystemManualLink(String expectedValue){
+if(NewCaseSourceSystemManualLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseSourceSystemManualLink(String attributeName, String expectedValue){
+if(NewCaseSourceSystemManualLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseSourceSystemManualLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseSourceSystemManualLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseSourceSystemManualLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseSourceSystemManualLink(driver, properties)==null) return null;
+}
+NewCaseSourceSystemManualLink.isDisplayed();
+return NewCaseSourceSystemManualLink;
+}
+
+public WebElement verifyEnabled_NewCaseSourceSystemManualLink(Properties properties) throws Exception {
+try{
+NewCaseSourceSystemManualLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseSourceSystemManualLink.isEnabled()) {
+throw new Exception("NewCaseSourceSystemManualLink is not Enabled");
+}
+return NewCaseSourceSystemManualLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseSourceSystemManualLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseSourceSystemManualLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseSourceSystemManualLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseSourceSystemManualLink).perform();
+NewCaseSourceSystemManualLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemOLISLink(Properties properties){
+NewCaseSourceSystemOLISLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemOLISLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseSourceSystemOLISLink).click(NewCaseSourceSystemOLISLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSourceSystemOLISLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseSourceSystemOLISLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewCaseSourceSystemOLISLink(){
+return NewCaseSourceSystemOLISLink.getText();
+}
+
+public void assertText_NewCaseSourceSystemOLISLink(String expectedValue){
+Assert.assertEquals(expectedValue, NewCaseSourceSystemOLISLink.getText());
+}
+
+public boolean verifyText_NewCaseSourceSystemOLISLink(String expectedValue){
+if(NewCaseSourceSystemOLISLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewCaseSourceSystemOLISLink(String attributeName, String expectedValue){
+if(NewCaseSourceSystemOLISLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseSourceSystemOLISLink(WebDriver driver, Properties properties){
+if (getElement_NewCaseSourceSystemOLISLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseSourceSystemOLISLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseSourceSystemOLISLink(driver, properties)==null) return null;
+}
+NewCaseSourceSystemOLISLink.isDisplayed();
+return NewCaseSourceSystemOLISLink;
+}
+
+public WebElement verifyEnabled_NewCaseSourceSystemOLISLink(Properties properties) throws Exception {
+try{
+NewCaseSourceSystemOLISLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseSourceSystemOLISLink.isEnabled()) {
+throw new Exception("NewCaseSourceSystemOLISLink is not Enabled");
+}
+return NewCaseSourceSystemOLISLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseSourceSystemOLISLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseSourceSystemOLISLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewCaseSourceSystemOLISLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseSourceSystemOLISLink).perform();
+NewCaseSourceSystemOLISLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_NewCaseAssignCheckBox(String attributeName, String expectedValue){
+if(NewCaseAssignCheckBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseAssignCheckBox(WebDriver driver, Properties properties){
+if (getElement_NewCaseAssignCheckBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseAssignCheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseAssignCheckBox(driver, properties)==null) return null;
+}
+NewCaseAssignCheckBox.isDisplayed();
+return NewCaseAssignCheckBox;
+}
+
+public WebElement verifyEnabled_NewCaseAssignCheckBox(Properties properties) throws Exception {
+try{
+NewCaseAssignCheckBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseAssignCheckBox.isEnabled()) {
+throw new Exception("NewCaseAssignCheckBox is not Enabled");
+}
+return NewCaseAssignCheckBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseAssignCheckBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseAssignCheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_NewCaseAssignCheckBox(Properties properties){
+if(!NewCaseAssignCheckBox.isSelected()){
+NewCaseAssignCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public void deSelect_NewCaseAssignCheckBox(Properties properties){
+if(NewCaseAssignCheckBox.isSelected()){
+NewCaseAssignCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_NewCaseAssignCheckBox(){
+return NewCaseAssignCheckBox.isSelected();
+}
+
+public void click_NewCaseCancelButton(Properties properties){
+NewCaseCancelButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCancelButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseCancelButton).click(NewCaseCancelButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseCancelButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseCancelButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_NewCaseCancelButton(String attributeName, String expectedValue){
+if(NewCaseCancelButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseCancelButton(WebDriver driver, Properties properties){
+if (getElement_NewCaseCancelButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseCancelButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseCancelButton(driver, properties)==null) return null;
+}
+NewCaseCancelButton.isDisplayed();
+return NewCaseCancelButton;
+}
+
+public WebElement verifyEnabled_NewCaseCancelButton(Properties properties) throws Exception {
+try{
+NewCaseCancelButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseCancelButton.isEnabled()) {
+throw new Exception("NewCaseCancelButton is not Enabled");
+}
+return NewCaseCancelButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseCancelButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseCancelButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NewCaseSaveAndNewButton(Properties properties){
+NewCaseSaveAndNewButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSaveAndNewButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseSaveAndNewButton).click(NewCaseSaveAndNewButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSaveAndNewButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseSaveAndNewButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_NewCaseSaveAndNewButton(String attributeName, String expectedValue){
+if(NewCaseSaveAndNewButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseSaveAndNewButton(WebDriver driver, Properties properties){
+if (getElement_NewCaseSaveAndNewButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseSaveAndNewButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseSaveAndNewButton(driver, properties)==null) return null;
+}
+NewCaseSaveAndNewButton.isDisplayed();
+return NewCaseSaveAndNewButton;
+}
+
+public WebElement verifyEnabled_NewCaseSaveAndNewButton(Properties properties) throws Exception {
+try{
+NewCaseSaveAndNewButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseSaveAndNewButton.isEnabled()) {
+throw new Exception("NewCaseSaveAndNewButton is not Enabled");
+}
+return NewCaseSaveAndNewButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseSaveAndNewButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseSaveAndNewButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NewCaseSaveButton(Properties properties){
+NewCaseSaveButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSaveButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewCaseSaveButton).click(NewCaseSaveButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewCaseSaveButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewCaseSaveButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_NewCaseSaveButton(String attributeName, String expectedValue){
+if(NewCaseSaveButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewCaseSaveButton(WebDriver driver, Properties properties){
+if (getElement_NewCaseSaveButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewCaseSaveButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewCaseSaveButton(driver, properties)==null) return null;
+}
+NewCaseSaveButton.isDisplayed();
+return NewCaseSaveButton;
+}
+
+public WebElement verifyEnabled_NewCaseSaveButton(Properties properties) throws Exception {
+try{
+NewCaseSaveButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewCaseSaveButton.isEnabled()) {
+throw new Exception("NewCaseSaveButton is not Enabled");
+}
+return NewCaseSaveButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewCaseSaveButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewCaseSaveButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_NewInvestigationTabLabel(Properties properties){
+NewInvestigationTabLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewInvestigationTabLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewInvestigationTabLabel).click(NewInvestigationTabLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewInvestigationTabLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewInvestigationTabLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewInvestigationTabLabel(){
+return NewInvestigationTabLabel.getText();
+}
+
+public void assertText_NewInvestigationTabLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewInvestigationTabLabel.getText());
+}
+
+public boolean verifyText_NewInvestigationTabLabel(String expectedValue){
+if(NewInvestigationTabLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewInvestigationTabLabel(String attributeName, String expectedValue){
+if(NewInvestigationTabLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewInvestigationTabLabel(WebDriver driver, Properties properties){
+if (getElement_NewInvestigationTabLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "NewInvestigationTabLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewInvestigationTabLabel(driver, properties)==null) return null;
+}
+NewInvestigationTabLabel.isDisplayed();
+return NewInvestigationTabLabel;
+}
+
+public WebElement verifyEnabled_NewInvestigationTabLabel(Properties properties) throws Exception {
+try{
+NewInvestigationTabLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewInvestigationTabLabel.isEnabled()) {
+throw new Exception("NewInvestigationTabLabel is not Enabled");
+}
+return NewInvestigationTabLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewInvestigationTabLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "NewInvestigationTabLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewInvestigationTabLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewInvestigationTabLabel).perform();
+NewInvestigationTabLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -14265,6 +27251,978 @@ test.pass(action + " - verified");
 }
 action = "Investigations [AddressLabel]";
 if (verifyPresent_AddressLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [CreateNewInvestigationsLink]";
+if (verifyPresent_CreateNewInvestigationsLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewInvestigationLabel]";
+if (verifyPresent_NewInvestigationLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [CaseInvestigationLabel]";
+if (verifyPresent_CaseInvestigationLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [ContactOutreachInvestigationLabel]";
+if (verifyPresent_ContactOutreachInvestigationLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [CancelButton]";
+if (verifyPresent_CancelButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NextButton]";
+if (verifyPresent_NextButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseLabel]";
+if (verifyPresent_NewCaseLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseInvestigationOriginLink]";
+if (verifyPresent_NewCaseInvestigationOriginLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseEmailLink]";
+if (verifyPresent_NewCaseEmailLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCasePhoneLink]";
+if (verifyPresent_NewCasePhoneLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseWebLink]";
+if (verifyPresent_NewCaseWebLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseWebFlowLink]";
+if (verifyPresent_NewCaseWebFlowLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseTestResultLink]";
+if (verifyPresent_NewCaseTestResultLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseFaxLink]";
+if (verifyPresent_NewCaseFaxLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseLabResultLink]";
+if (verifyPresent_NewCaseLabResultLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseCOVIDAlertLink]";
+if (verifyPresent_NewCaseCOVIDAlertLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClassificationLink]";
+if (verifyPresent_NewCaseClassificationLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseConfirmedLink]";
+if (verifyPresent_NewCaseConfirmedLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseIgnoreLink]";
+if (verifyPresent_NewCaseIgnoreLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseProbableLink]";
+if (verifyPresent_NewCaseProbableLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCasePersonUnderInvestigationLink]";
+if (verifyPresent_NewCasePersonUnderInvestigationLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDoesNotMeetLink]";
+if (verifyPresent_NewCaseDoesNotMeetLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDetailsLabel]";
+if (verifyPresent_NewCaseDetailsLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseReportedDateTextBox]";
+if (verifyPresent_NewCaseReportedDateTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseReportedDateTimeTextBox]";
+if (verifyPresent_NewCaseReportedDateTimeTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseInvestigationStartDateTextBox]";
+if (verifyPresent_NewCaseInvestigationStartDateTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseRiskCategoryLink]";
+if (verifyPresent_NewCaseRiskCategoryLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseHighRiskLink]";
+if (verifyPresent_NewCaseHighRiskLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseMediumRiskLink]";
+if (verifyPresent_NewCaseMediumRiskLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseLowRiskLink]";
+if (verifyPresent_NewCaseLowRiskLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseNewLabResultWebElement]";
+if (verifyPresent_NewCaseNewLabResultWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseEpisodeDateWebElement]";
+if (verifyPresent_NewCaseEpisodeDateWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDiseaseGroupLink]";
+if (verifyPresent_NewCaseDiseaseGroupLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseRespiratoryDirectContactLink]";
+if (verifyPresent_NewCaseRespiratoryDirectContactLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDiseaseLink]";
+if (verifyPresent_NewCaseDiseaseLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseAetiologicAgentLink]";
+if (verifyPresent_NewCaseAetiologicAgentLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseAetiologicSubtypeLink]";
+if (verifyPresent_NewCaseAetiologicSubtypeLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseGroupLink]";
+if (verifyPresent_NewCaseGroupLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseCommunityContactTriageLink]";
+if (verifyPresent_NewCaseCommunityContactTriageLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseCommunityCaseTriageLink]";
+if (verifyPresent_NewCaseCommunityCaseTriageLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseCDLUTriageLink]";
+if (verifyPresent_NewCaseCDLUTriageLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseChildCareTeamTriageLink]";
+if (verifyPresent_NewCaseChildCareTeamTriageLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseLongTermCareTriageLink]";
+if (verifyPresent_NewCaseLongTermCareTriageLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseSchoolTeamTriageLink]";
+if (verifyPresent_NewCaseSchoolTeamTriageLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseShelterTeamTriageLink]";
+if (verifyPresent_NewCaseShelterTeamTriageLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseAdminQueueLink]";
+if (verifyPresent_NewCaseAdminQueueLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseTeamsLink]";
+if (verifyPresent_NewCaseTeamsLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseVASurveySentWebElement]";
+if (verifyPresent_NewCaseVASurveySentWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseVASurveyCompletedWebElement]";
+if (verifyPresent_NewCaseVASurveyCompletedWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseVASurveySentDateWebElement]";
+if (verifyPresent_NewCaseVASurveySentDateWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseVASurveyCompletedDateWebElement]";
+if (verifyPresent_NewCaseVASurveyCompletedDateWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseVASurveyPartiallyCompletedWebElement]";
+if (verifyPresent_NewCaseVASurveyPartiallyCompletedWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseAbleToSelfIsolateWebElement]";
+if (verifyPresent_NewCaseAbleToSelfIsolateWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseVASurveyPartiallyCompletedDateWebElement]";
+if (verifyPresent_NewCaseVASurveyPartiallyCompletedDateWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseVATermsAcceptedWebElement]";
+if (verifyPresent_NewCaseVATermsAcceptedWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseFollowUpOutcomeLink]";
+if (verifyPresent_NewCaseFollowUpOutcomeLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseFollowUpCompletedLink]";
+if (verifyPresent_NewCaseFollowUpCompletedLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseFollowUpPartiallycompletedLink]";
+if (verifyPresent_NewCaseFollowUpPartiallycompletedLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseFollowUpReferredToLBOHLink]";
+if (verifyPresent_NewCaseFollowUpReferredToLBOHLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseFollowUpCouldNotReachedLink]";
+if (verifyPresent_NewCaseFollowUpCouldNotReachedLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseFollowUpRefusedInterviewLink]";
+if (verifyPresent_NewCaseFollowUpRefusedInterviewLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseFollowUpDiagnosedLink]";
+if (verifyPresent_NewCaseFollowUpDiagnosedLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseInterviewCompletedDateTextBox]";
+if (verifyPresent_NewCaseInterviewCompletedDateTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseInterviewCompletedTimeTextBox]";
+if (verifyPresent_NewCaseInterviewCompletedTimeTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseIsolationInstructionsCheckBox]";
+if (verifyPresent_NewCaseIsolationInstructionsCheckBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseNoContactsCheckBox]";
+if (verifyPresent_NewCaseNoContactsCheckBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseConsentsForContactsCheckBox]";
+if (verifyPresent_NewCaseConsentsForContactsCheckBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseRefusalForContactsCheckBox]";
+if (verifyPresent_NewCaseRefusalForContactsCheckBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDispositionLink]";
+if (verifyPresent_NewCaseDispositionLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDispositionPendingLink]";
+if (verifyPresent_NewCaseDispositionPendingLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDispositionIgnoreLink]";
+if (verifyPresent_NewCaseDispositionIgnoreLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDispositionCompleteLink]";
+if (verifyPresent_NewCaseDispositionCompleteLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDispositionLostToFollowupLink]";
+if (verifyPresent_NewCaseDispositionLostToFollowupLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDispositionUntraceableLink]";
+if (verifyPresent_NewCaseDispositionUntraceableLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDispositionReferredToFNIHBLink]";
+if (verifyPresent_NewCaseDispositionReferredToFNIHBLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDispositionEnteredInErrorLink]";
+if (verifyPresent_NewCaseDispositionEnteredInErrorLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDispositionConfirmedLink]";
+if (verifyPresent_NewCaseDispositionConfirmedLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDispositionNotMeetLink]";
+if (verifyPresent_NewCaseDispositionNotMeetLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDispositionDateTextBox]";
+if (verifyPresent_NewCaseDispositionDateTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDispositionTimeTextBox]";
+if (verifyPresent_NewCaseDispositionTimeTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseInvestigationOutbreakTextBox]";
+if (verifyPresent_NewCaseInvestigationOutbreakTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseLocationTextBox]";
+if (verifyPresent_NewCaseLocationTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDHUTextBox]";
+if (verifyPresent_NewCaseDHUTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCasePermAddAdditionalInfoLabel]";
+if (verifyPresent_NewCasePermAddAdditionalInfoLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCasePermanentStreetLabel]";
+if (verifyPresent_NewCasePermanentStreetLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCasePermanentProvinceLabel]";
+if (verifyPresent_NewCasePermanentProvinceLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCasePermanentCityLabel]";
+if (verifyPresent_NewCasePermanentCityLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCasePermanentPostalCodeLabel]";
+if (verifyPresent_NewCasePermanentPostalCodeLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCasePermanentCountryLabel]";
+if (verifyPresent_NewCasePermanentCountryLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseRHUTextBox]";
+if (verifyPresent_NewCaseRHUTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseCurrAddAdditionalInfoLabel]";
+if (verifyPresent_NewCaseCurrAddAdditionalInfoLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseCurrentStreetLabel]";
+if (verifyPresent_NewCaseCurrentStreetLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseCurrentProvinceLabel]";
+if (verifyPresent_NewCaseCurrentProvinceLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseCurrentCityLabel]";
+if (verifyPresent_NewCaseCurrentCityLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseCurrentPostalCodeLabel]";
+if (verifyPresent_NewCaseCurrentPostalCodeLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseCurrentCountryLabel]";
+if (verifyPresent_NewCaseCurrentCountryLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseHadConfirmedExposureCheckBox]";
+if (verifyPresent_NewCaseHadConfirmedExposureCheckBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseTypeOfExposureLink]";
+if (verifyPresent_NewCaseTypeOfExposureLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseExposureHouseholdLink]";
+if (verifyPresent_NewCaseExposureHouseholdLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseExposureCloseFriendLink]";
+if (verifyPresent_NewCaseExposureCloseFriendLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseExposureWorkplaceLink]";
+if (verifyPresent_NewCaseExposureWorkplaceLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseExposureHealthcareSettingLink]";
+if (verifyPresent_NewCaseExposureHealthcareSettingLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseExposureAirTravelLink]";
+if (verifyPresent_NewCaseExposureAirTravelLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseExposureCommunityLink]";
+if (verifyPresent_NewCaseExposureCommunityLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseExposureOtherLink]";
+if (verifyPresent_NewCaseExposureOtherLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseExposureUnknownLink]";
+if (verifyPresent_NewCaseExposureUnknownLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseEpidemiologiclinkageLink]";
+if (verifyPresent_NewCaseEpidemiologiclinkageLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseEpidemiologicLinkStatusLink]";
+if (verifyPresent_NewCaseEpidemiologicLinkStatusLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseEpidemiologicLinkStatusYesLink]";
+if (verifyPresent_NewCaseEpidemiologicLinkStatusYesLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseEpidemiologicLinkStatusNoLink]";
+if (verifyPresent_NewCaseEpidemiologicLinkStatusNoLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseRePositiveLink]";
+if (verifyPresent_NewCaseRePositiveLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseRePositiveYesLink]";
+if (verifyPresent_NewCaseRePositiveYesLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseRePositiveNoLink]";
+if (verifyPresent_NewCaseRePositiveNoLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseRePositiveUnknownLink]";
+if (verifyPresent_NewCaseRePositiveUnknownLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseRePositiveNotReportedLink]";
+if (verifyPresent_NewCaseRePositiveNotReportedLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseRemotePositiveLink]";
+if (verifyPresent_NewCaseRemotePositiveLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseRemotePositiveYesLink]";
+if (verifyPresent_NewCaseRemotePositiveYesLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseRemotePositiveNoLink]";
+if (verifyPresent_NewCaseRemotePositiveNoLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseRemotePositiveUnknownLink]";
+if (verifyPresent_NewCaseRemotePositiveUnknownLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseRemotePositiveNotReportedLink]";
+if (verifyPresent_NewCaseRemotePositiveNotReportedLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseFalsePositiveCheckBox]";
+if (verifyPresent_NewCaseFalsePositiveCheckBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseReInfectionCheckBox]";
+if (verifyPresent_NewCaseReInfectionCheckBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClosedReasonLink]";
+if (verifyPresent_NewCaseClosedReasonLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClosedReasonIsolationCompletedLink]";
+if (verifyPresent_NewCaseClosedReasonIsolationCompletedLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClosedReasonReferredLBoHLink]";
+if (verifyPresent_NewCaseClosedReasonReferredLBoHLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClosedReasonReferredOtherProviderLink]";
+if (verifyPresent_NewCaseClosedReasonReferredOtherProviderLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClosedReasonNeverReachedLink]";
+if (verifyPresent_NewCaseClosedReasonNeverReachedLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClosedReasonLostFollowUpLink]";
+if (verifyPresent_NewCaseClosedReasonLostFollowUpLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClosedReasonDeclinedLink]";
+if (verifyPresent_NewCaseClosedReasonDeclinedLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClosedReasonDiagnosedCOVID19Link]";
+if (verifyPresent_NewCaseClosedReasonDiagnosedCOVID19Link(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClosedReasonDiedLink]";
+if (verifyPresent_NewCaseClosedReasonDiedLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClosedReasonOtherLink]";
+if (verifyPresent_NewCaseClosedReasonOtherLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClosedReasonEnteredInErrorLink]";
+if (verifyPresent_NewCaseClosedReasonEnteredInErrorLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClosedReasonDuplicateLink]";
+if (verifyPresent_NewCaseClosedReasonDuplicateLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseTypeOfDeathLink]";
+if (verifyPresent_NewCaseTypeOfDeathLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink]";
+if (verifyPresent_NewCaseTypeOfDeathDOPHSCONTRIBUTEDLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseTypeOfDeathDOPHSWASCAUSELink]";
+if (verifyPresent_NewCaseTypeOfDeathDOPHSWASCAUSELink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseTypeOfDeathDOPHSWASUNRELATEDLink]";
+if (verifyPresent_NewCaseTypeOfDeathDOPHSWASUNRELATEDLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseTypeOfDeathUNKNOWNLink]";
+if (verifyPresent_NewCaseTypeOfDeathUNKNOWNLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseOutcomeDateTextBox]";
+if (verifyPresent_NewCaseOutcomeDateTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseDateOfDeathTextBox]";
+if (verifyPresent_NewCaseDateOfDeathTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseInvestigationOwnerLabel]";
+if (verifyPresent_NewCaseInvestigationOwnerLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseContactNameTextBox]";
+if (verifyPresent_NewCaseContactNameTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseContactNameLink]";
+if (verifyPresent_NewCaseContactNameLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseIPHISCaseIDTextBox]";
+if (verifyPresent_NewCaseIPHISCaseIDTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCasePriorityLink]";
+if (verifyPresent_NewCasePriorityLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCasePriorityHighLink]";
+if (verifyPresent_NewCasePriorityHighLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCasePriorityMediumLink]";
+if (verifyPresent_NewCasePriorityMediumLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCasePriorityLowLink]";
+if (verifyPresent_NewCasePriorityLowLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCasePriorityCriticalLink]";
+if (verifyPresent_NewCasePriorityCriticalLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClientNameTextBox]";
+if (verifyPresent_NewCaseClientNameTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseClientNameLink]";
+if (verifyPresent_NewCaseClientNameLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseSourceSystemLink]";
+if (verifyPresent_NewCaseSourceSystemLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseSourceSystemContactPlusLink]";
+if (verifyPresent_NewCaseSourceSystemContactPlusLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseSourceSystemIPHISLink]";
+if (verifyPresent_NewCaseSourceSystemIPHISLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseSourceSystemManualLink]";
+if (verifyPresent_NewCaseSourceSystemManualLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseSourceSystemOLISLink]";
+if (verifyPresent_NewCaseSourceSystemOLISLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseAssignCheckBox]";
+if (verifyPresent_NewCaseAssignCheckBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseCancelButton]";
+if (verifyPresent_NewCaseCancelButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseSaveAndNewButton]";
+if (verifyPresent_NewCaseSaveAndNewButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewCaseSaveButton]";
+if (verifyPresent_NewCaseSaveButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [NewInvestigationTabLabel]";
+if (verifyPresent_NewInvestigationTabLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

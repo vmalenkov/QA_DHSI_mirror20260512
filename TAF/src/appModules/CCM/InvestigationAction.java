@@ -1,5 +1,6 @@
 package appModules.CCM;
 
+import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
@@ -17,6 +18,10 @@ import appModules.BaseAction;
 import pageObjects.BasePage;
 import pageObjects.BasePage.IdentifierType;
 import utility.Properties;
+import utility.Util;
+
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
 
 //import utility.ExcelUtils;
 
@@ -799,6 +804,154 @@ public class InvestigationAction extends BaseAction{
 			}
 		    catch (Exception e){
 			test.fail(action +" - failed");
+			throw e;
+		}
+	}
+	
+	public static void CreateCaseInvestigation(WebDriver driver,Properties properties, ExtentTest test, String reportedDate, String startDate, String DHU, String RHU) throws Exception{
+		String action = "";
+		String linkText="";
+		try{
+			  Actions actions = new Actions(driver);
+			  pageObjects.CCM.Investigations investigations = (pageObjects.CCM.Investigations)BasePage.getWebPage(pageObjects.CCM.Investigations.PAGE, driver);
+			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
+			  Thread.sleep(properties.waitShort);
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_CreateNewInvestigationsLink(driver, properties));
+			  action = "Click create New Investigation";
+			  if(investigations.verifyPresent_CreateNewInvestigationsLink(driver, properties)!=null) {
+				  investigations.click_CreateNewInvestigationsLink_JavascriptExecutor(driver, properties);
+				  Thread.sleep(properties.waitShort);
+				  if(investigations.getText_NewInvestigationLabel().equals("New Investigation")) {
+				  test.pass(action);
+				  }else {
+					  test.fail("Create New case window not present");
+				  }
+			     }else {
+				  test.fail(action + " - not present");
+			     }
+			  Thread.sleep(properties.waitShort);
+			  action = "Select Case Investigation and click Next";
+			  if(investigations.verifyPresent_CaseInvestigationLabel(driver, properties)!=null) {
+				  investigations.click_CaseInvestigationLabel_JavascriptExecutor(driver, properties);
+				  investigations.click_NextButton_JavascriptExecutor(driver, properties);
+				  test.pass(action);
+			     }else {
+				  test.fail(action + " - not present");
+			     }
+			  Thread.sleep(properties.waitShort*8);
+			  action = "Select Classification";
+			  if(investigations.verifyPresent_NewCaseClassificationLink(driver, properties)!=null) {
+				  investigations.click_NewCaseClassificationLink(properties);
+				  Thread.sleep(properties.waitShort*6);
+				  investigations.click_NewCaseConfirmedLink(properties);
+				  test.pass(action);
+			     }else {
+				  test.fail(action + " - not present");
+			     }
+			  Thread.sleep(properties.waitShort);
+			  if(!reportedDate.equals("") && !reportedDate.equals(null))
+			  { 
+				  Calendar calendar = Calendar.getInstance();
+				  SimpleDateFormat format1 = new SimpleDateFormat("yyyy-MM-dd");
+				  if(reportedDate.contains("!CURRENTDATE!")) {
+					  if(reportedDate.contains("-")) {
+						  String[] temp = reportedDate.split("-");
+						  int lessDays = Integer.parseInt(temp[1]);
+						  calendar.add(Calendar.DATE, -lessDays);
+						  reportedDate = format1.format(calendar.getTime());
+					  } else
+					    {
+						  reportedDate = format1.format(calendar.getTime());
+					    }
+					}
+			    action = "Enter Reported Date";
+			    if(investigations.verifyPresent_NewCaseReportedDateTextBox(driver, properties)!=null) {
+			      investigations.click_NewCaseReportedDateTextBox(properties);
+			      Thread.sleep(properties.waitShort);
+				  ((JavascriptExecutor)driver).executeScript("arguments[0].value='" + reportedDate + "';", investigations.getElement_NewCaseReportedDateTextBox(driver, properties));
+				  test.pass(action);
+			     }else {
+				  test.fail(action + " - not present");
+			     }
+			  }
+			  Thread.sleep(properties.waitShort);
+			  if(!startDate.equals("") && !startDate.equals(null))
+			  {
+				  Calendar calendar = Calendar.getInstance();
+				  SimpleDateFormat format1 = new SimpleDateFormat("yyyy-MM-dd");
+				  if(startDate.contains("!CURRENTDATE!")) {
+					  if(startDate.contains("-")) {
+						  String[] temp = startDate.split("-");
+						  int lessDays = Integer.parseInt(temp[1]);
+						  calendar.add(Calendar.DATE, -lessDays);
+						  startDate = format1.format(calendar.getTime());
+					  } else
+					    {
+						  startDate = format1.format(calendar.getTime());
+					    }
+					}
+			    action = "Enter Investigation Start Date";
+			    if(investigations.verifyPresent_NewCaseInvestigationStartDateTextBox(driver, properties)!=null) {
+				  investigations.click_NewCaseInvestigationStartDateTextBox(properties);
+				  ((JavascriptExecutor)driver).executeScript("arguments[0].value='" + startDate + "';", investigations.getElement_NewCaseInvestigationStartDateTextBox(driver, properties));
+				  test.pass(action);
+			     }else {
+				  test.fail(action + " - not present");
+			     }
+			  }
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_NewCaseDHUTextBox(driver, properties));
+			  if(!DHU.equals("") && !DHU.equals(null))
+		      {
+			  action = "Enter DHU";
+				if(investigations.verifyPresent_NewCaseDHUTextBox(driver, properties)!=null) {
+					  Thread.sleep(properties.waitShort);
+					  investigations.click_NewCaseDHUTextBox(properties);
+					  Thread.sleep(properties.waitShort);
+					  ((JavascriptExecutor)driver).executeScript("arguments[0].value='" + DHU + "';", investigations.getElement_NewCaseDHUTextBox(driver, properties));
+					  Thread.sleep(properties.waitShort*3);
+					  String searchResultDHU = ".//div[contains(@title, '" + DHU + "')]";
+					  WebElement searchListDHU = driver.findElement(By.xpath(searchResultDHU));
+					  Thread.sleep(properties.waitShort*2);
+					  ((JavascriptExecutor)driver).executeScript("arguments[0].click();", searchListDHU);
+					  //searchList.click();
+					  test.pass(action + " "+ DHU +" - entered");
+				  }else {
+					  test.fail(action + " - not present");
+				  }
+		      }
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_NewCaseRHUTextBox(driver, properties));
+			  if(!RHU.equals("") && !RHU.equals(null))
+		      {
+			  action = "Enter RHU";
+				if(investigations.verifyPresent_NewCaseRHUTextBox(driver, properties)!=null) {
+					  Thread.sleep(properties.waitShort);
+					  investigations.click_NewCaseRHUTextBox(properties);
+					  Thread.sleep(properties.waitShort);
+					  ((JavascriptExecutor)driver).executeScript("arguments[0].value='" + RHU + "';", investigations.getElement_NewCaseRHUTextBox(driver, properties));
+					  Thread.sleep(properties.waitShort*3);
+					  String searchResultRHU = ".//span[text()='Investigation Health Unit (RHU)']/following::li[not(contains(@class,'lookup__item  default invisible'))]//div[contains(@title,'" + RHU + "')]";
+					  WebElement searchListRHU = driver.findElement(By.xpath(searchResultRHU));
+					  Thread.sleep(properties.waitShort*4);
+					  searchListRHU.click();
+					  test.pass(action + " "+ RHU +" - entered");
+				  }else {
+					  test.fail(action + " - not present");
+				  }
+		      }
+			  action = "Save Case Investigation";
+			    if(investigations.verifyPresent_NewCaseSaveButton(driver, properties)!=null) {
+				  investigations.click_NewCaseSaveButton(properties);
+				  Thread.sleep(properties.waitShort*6);
+				  if(!investigations.getText_NewInvestigationTabLabel().equals(null) && !investigations.getText_NewInvestigationTabLabel().equals("")) {
+				  test.pass(action + "-" + investigations.getText_NewInvestigationTabLabel());
+				  } else {
+					  test.fail(action + " - not saved");
+				  }
+			     }else {
+				  test.fail(action + " - not present");
+			     }
+			}catch (Exception e){
+			test.fail(action + " - failed");
 			throw e;
 		}
 	}
