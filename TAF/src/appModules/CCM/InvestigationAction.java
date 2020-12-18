@@ -2,6 +2,7 @@ package appModules.CCM;
 
 import java.util.List;
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementNotVisibleException;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 //import org.junit.Assert;
@@ -11,6 +12,8 @@ import org.openqa.selenium.interactions.Actions;
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.aventstack.extentreports.ExtentTest;
 
@@ -34,10 +37,10 @@ public class InvestigationAction extends BaseAction{
 			pageObjects.CCM.Investigations investigations = (pageObjects.CCM.Investigations)BasePage.getWebPage(pageObjects.CCM.Investigations.PAGE, driver);
 			action = "Search Investigation";
 			appModules.CCM.ModulesAction.GlobalSearch(driver, properties, test, searchString);
-			Thread.sleep(properties.waitShort);
+			Thread.sleep(properties.waitShort*2);
 			String investigationLinkXPATH = ".//a[@title='" + searchString + "']";
 			  WebElement investigationTab = driver.findElement(By.xpath(investigationLinkXPATH));
-			  Thread.sleep(properties.waitShort);
+			  Thread.sleep(properties.waitShort*2);
 			  investigationTab.click();
 			linkText = investigationTab.getText();
 			if(linkText.contains(searchString))
@@ -54,8 +57,9 @@ public class InvestigationAction extends BaseAction{
 	public static void VerifyInvestigationPageFields(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		try{
+			WebDriverWait wait = new WebDriverWait(driver, 60);
 			Actions actions = new Actions(driver);
-			
+			Thread.sleep(properties.waitShort*2);
 			pageObjects.CCM.Investigations investigations = (pageObjects.CCM.Investigations)BasePage.getWebPage(pageObjects.CCM.Investigations.PAGE, driver);
 			action = "Verify Status label";
 			if(investigations.verifyPresent_StatusLabel(driver, properties)!=null) {
@@ -69,7 +73,12 @@ public class InvestigationAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
+			actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
+			  Thread.sleep(properties.waitShort*5);
+			  //WebElement statusLabel = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//p[@title='Status']")));
+			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_StatusLabel(driver, properties));
 			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_DetailsLabel(driver, properties));
+			//((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_InvestigationOriginTextBox(driver, properties));
 			action = "Verify Details label";
 			if(investigations.verifyPresent_DetailsLabel(driver, properties)!=null) {
 				  test.pass(action);
@@ -231,6 +240,24 @@ public class InvestigationAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
+			action = "Verify VA Monitoring Enrollment field";
+			if(investigations.verifyPresent_VAMonitoringEnrollmentTextBox(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Monitoring Frequency field";
+			if(investigations.verifyPresent_MonitoringFrequencyTextBox(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Last VA Monitoring form Sent field";
+			if(investigations.verifyPresent_VAMonitoringFormSentDateTextBox(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
 			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_FollowUpLabel(driver, properties));
 			action = "Verify Follow-Up Outcome field";
 			if(investigations.verifyPresent_FollowUpOutcomeTextBox(driver, properties)!=null) {
@@ -240,6 +267,42 @@ public class InvestigationAction extends BaseAction{
 			  }
 			action = "Verify Interview Completed Date field";
 			if(investigations.verifyPresent_InterviewCompletedDateTextBox(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Consent to Email field";
+			if(investigations.verifyPresent_ConsentToEmailTextBox(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Consent To SMS field";
+			if(investigations.verifyPresent_ConsentToSMSTextBox(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Consent to Email Date field";
+			if(investigations.verifyPresent_ConsentToEmailDateTextBox(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Consent To SMS Date field";
+			if(investigations.verifyPresent_ConsentToSMSDateTextBox(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Consent to Email Origin field";
+			if(investigations.verifyPresent_ConsentToEmailOriginTextBox(driver, properties)!=null) {
+				  test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			action = "Verify Consent to SMS Origin field";
+			if(investigations.verifyPresent_ConsentToSMSOriginTextBox(driver, properties)!=null) {
 				  test.pass(action);
 			  }else {
 				  test.fail(action + " - not present");
@@ -633,7 +696,7 @@ public class InvestigationAction extends BaseAction{
 			  }
 			//((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_OpenActivitiesLabel(driver, properties));
 			actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
-			Thread.sleep(properties.waitShort);
+			Thread.sleep(properties.waitShort*2);
 			action = "Verify Open Activities field";
 			if(investigations.verifyPresent_OpenActivitiesLabel(driver, properties)!=null) {
 				  test.pass(action);
@@ -641,7 +704,7 @@ public class InvestigationAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
-			Thread.sleep(properties.waitShort);
+			Thread.sleep(properties.waitShort*2);
 			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_ActivityHistoryLabel(driver, properties));
 			action = "Verify Activity History field";
 			if(investigations.verifyPresent_ActivityHistoryLabel(driver, properties)!=null) {
@@ -650,7 +713,7 @@ public class InvestigationAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
-			Thread.sleep(properties.waitShort);
+			Thread.sleep(properties.waitShort*2);
 			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_AttachmentsLabel(driver, properties));
 			action = "Verify Attachments field";
 			if(investigations.verifyPresent_AttachmentsLabel(driver, properties)!=null) {
@@ -658,17 +721,17 @@ public class InvestigationAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
-			Thread.sleep(properties.waitShort);
+		/*	actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
+			Thread.sleep(properties.waitShort*6);
 			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_RelatedInvestigationsLabel(driver, properties));
 			action = "Verify Related Investigations field";
 			if(investigations.verifyPresent_RelatedInvestigationsLabel(driver, properties)!=null) {
 				  test.pass(action);
 			  }else {
 				  test.fail(action + " - not present");
-			  }
+			  } */
 			actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
-			Thread.sleep(properties.waitShort);
+			Thread.sleep(properties.waitShort*2);
 			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_InvestigationHistoryLabel(driver, properties));
 			action = "Verify Investigation History field";
 			if(investigations.verifyPresent_InvestigationHistoryLabel(driver, properties)!=null) {
@@ -759,6 +822,7 @@ public class InvestigationAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
+			Thread.sleep(properties.waitShort*2);
 			action = "Verify Is High Risk? checkbox";
 			if(investigations.verifyPresent_IsHighRiskWebElement(driver, properties)!=null) {
 				  test.pass(action);
@@ -789,12 +853,12 @@ public class InvestigationAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			action = "Verify VA Reported Result filed";
+		/*	action = "Verify VA Reported Result filed";
 			if(investigations.verifyPresent_VAReportedResultLabel(driver, properties)!=null) {
 				  test.pass(action);
 			  }else {
 				  test.fail(action + " - not present");
-			  }
+			  } */
 			action = "Verify Address filed";
 			if(investigations.verifyPresent_AddressLabel(driver, properties)!=null) {
 				  test.pass(action);
@@ -812,6 +876,7 @@ public class InvestigationAction extends BaseAction{
 		String action = "";
 		String linkText="";
 		try{
+			  WebDriverWait wait = new WebDriverWait(driver, 60); 
 			  Actions actions = new Actions(driver);
 			  pageObjects.CCM.Investigations investigations = (pageObjects.CCM.Investigations)BasePage.getWebPage(pageObjects.CCM.Investigations.PAGE, driver);
 			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
@@ -820,7 +885,7 @@ public class InvestigationAction extends BaseAction{
 			  action = "Click create New Investigation";
 			  if(investigations.verifyPresent_CreateNewInvestigationsLink(driver, properties)!=null) {
 				  investigations.click_CreateNewInvestigationsLink_JavascriptExecutor(driver, properties);
-				  Thread.sleep(properties.waitShort);
+				  Thread.sleep(properties.waitShort*3);
 				  if(investigations.getText_NewInvestigationLabel().equals("New Investigation")) {
 				  test.pass(action);
 				  }else {
@@ -829,26 +894,46 @@ public class InvestigationAction extends BaseAction{
 			     }else {
 				  test.fail(action + " - not present");
 			     }
-			  Thread.sleep(properties.waitShort);
+			  Thread.sleep(properties.waitShort*5);
+			  investigations.click_NewInvestigationLabel(properties);
+			  //WebElement caseInvestigationLabel = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//span[contains(text(),'Case Investigation')]")));
+			  try {
 			  action = "Select Case Investigation and click Next";
 			  if(investigations.verifyPresent_CaseInvestigationLabel(driver, properties)!=null) {
+				  Thread.sleep(properties.waitShort*5);
 				  investigations.click_CaseInvestigationLabel_JavascriptExecutor(driver, properties);
+				  Thread.sleep(properties.waitShort*5);
 				  investigations.click_NextButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
 			     }else {
 				  test.fail(action + " - not present");
 			     }
+			  }catch(ElementNotVisibleException env1){
+				  investigations.click_CaseInvestigationLabel_JavascriptExecutor(driver, properties);
+				  investigations.click_NextButton_JavascriptExecutor(driver, properties);
+			  }
 			  Thread.sleep(properties.waitShort*8);
+			  //investigations.click_NewCaseInvestigationOriginLink(properties);
+			  //investigations.getElement_NewCaseInvestigationOriginLink(driver, properties);
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].blur();", investigations.getElement_NewCaseInvestigationOriginLink(driver, properties));
+			  Thread.sleep(properties.waitShort);
+			  investigations.click_NewCaseDetailsLabel_JavascriptExecutor(driver, properties);
+			  investigations.click_NewCaseDetailsLabel(properties);
+			  //WebDriverWait wait = new WebDriverWait(driver, 60); 
+			  WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[text()='Classification']/following::div")));
+			  
 			  action = "Select Classification";
 			  if(investigations.verifyPresent_NewCaseClassificationLink(driver, properties)!=null) {
+				  investigations.click_NewCaseDetailsLabel(properties);
+				  Thread.sleep(properties.waitShort);
 				  investigations.click_NewCaseClassificationLink(properties);
-				  Thread.sleep(properties.waitShort*6);
+				  Thread.sleep(properties.waitShort*3);
 				  investigations.click_NewCaseConfirmedLink(properties);
 				  test.pass(action);
 			     }else {
 				  test.fail(action + " - not present");
 			     }
-			  Thread.sleep(properties.waitShort);
+			  Thread.sleep(properties.waitShort*3);
 			  if(!reportedDate.equals("") && !reportedDate.equals(null))
 			  { 
 				  Calendar calendar = Calendar.getInstance();
@@ -869,7 +954,7 @@ public class InvestigationAction extends BaseAction{
 			      investigations.click_NewCaseReportedDateTextBox(properties);
 			      Thread.sleep(properties.waitShort);
 				  ((JavascriptExecutor)driver).executeScript("arguments[0].value='" + reportedDate + "';", investigations.getElement_NewCaseReportedDateTextBox(driver, properties));
-				  test.pass(action);
+				  test.pass(action + "-" + reportedDate);
 			     }else {
 				  test.fail(action + " - not present");
 			     }
@@ -894,7 +979,7 @@ public class InvestigationAction extends BaseAction{
 			    if(investigations.verifyPresent_NewCaseInvestigationStartDateTextBox(driver, properties)!=null) {
 				  investigations.click_NewCaseInvestigationStartDateTextBox(properties);
 				  ((JavascriptExecutor)driver).executeScript("arguments[0].value='" + startDate + "';", investigations.getElement_NewCaseInvestigationStartDateTextBox(driver, properties));
-				  test.pass(action);
+				  test.pass(action + "-" + startDate);
 			     }else {
 				  test.fail(action + " - not present");
 			     }

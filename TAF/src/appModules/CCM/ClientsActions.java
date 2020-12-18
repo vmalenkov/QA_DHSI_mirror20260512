@@ -41,6 +41,7 @@ public class ClientsActions extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
+			   Thread.sleep(properties.waitShort*2);
 				action = "Select client option";
 				if(Clients.verifyPresent_NewClientLabel(driver, properties)!=null) {
 				  Clients.click_NewClientLabel_JavascriptExecutor(driver, properties);
@@ -56,6 +57,7 @@ public class ClientsActions extends BaseAction{
 				}else {
 				  test.pass(action + " - not present");
 				}
+				Thread.sleep(properties.waitShort*2);
 						
 			if (gender.equals("!RANDOM!")) {
 				gender = (!ClientAutoGen.getGender().equalsIgnoreCase("M")
@@ -115,14 +117,15 @@ public class ClientsActions extends BaseAction{
 			  
 			  action = "Enter first name";
 				if(Clients.verifyPresent_FirstNameTextBox(driver, properties)!=null) {
-					  Clients.fill_FirstNameTextBox(firstName,100);
+					  Clients.fill_FirstNameTextBox(firstName,1000);
 					  test.pass(action + " "+ firstName +" - entered");
 				  }else {
 					  test.fail(action + " - not present");
-				  }  
+				  } 
+			  Thread.sleep(properties.waitShort*2);
 			  action = "Enter last name";
 				if(Clients.verifyPresent_LastNameTextBox(driver, properties)!=null) {
-					  Clients.fill_LastNameTextBox(lastName,100);
+					  Clients.fill_LastNameTextBox(lastName,1000);
 					  test.pass(action + " "+ lastName +" - entered");
 				  }else {
 					  test.fail(action + " - not present");

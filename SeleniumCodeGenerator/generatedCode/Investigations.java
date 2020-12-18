@@ -163,6 +163,24 @@ private WebElement VASurveyPartiallyCompletedDateTextBox;
 @SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AbleToSelfIsolateTextBox")
 private WebElement AbleToSelfIsolateTextBox;
 
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "VAMonitoringEnrollmentTextBox")
+private WebElement VAMonitoringEnrollmentTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EditVAMonitoringEnrollmentButton")
+private WebElement EditVAMonitoringEnrollmentButton;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "MonitoringFrequencyTextBox")
+private WebElement MonitoringFrequencyTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EditMonitoringFrequencyButton")
+private WebElement EditMonitoringFrequencyButton;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "VAMonitoringFormSentDateTextBox")
+private WebElement VAMonitoringFormSentDateTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EditVAMonitoringFormSentButton")
+private WebElement EditVAMonitoringFormSentButton;
+
 @SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FollowUpLabel")
 private WebElement FollowUpLabel;
 
@@ -177,6 +195,42 @@ private WebElement InterviewCompletedDateTextBox;
 
 @SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EditInterviewCompletedDateButton")
 private WebElement EditInterviewCompletedDateButton;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConsentToEmailTextBox")
+private WebElement ConsentToEmailTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EditConsentToEmailButton")
+private WebElement EditConsentToEmailButton;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConsentToSMSTextBox")
+private WebElement ConsentToSMSTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EditConsentToSMSButton")
+private WebElement EditConsentToSMSButton;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConsentToEmailDateTextBox")
+private WebElement ConsentToEmailDateTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EditConsentToEmailDateButton")
+private WebElement EditConsentToEmailDateButton;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConsentToSMSDateTextBox")
+private WebElement ConsentToSMSDateTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EditConsentToSMSDateButton")
+private WebElement EditConsentToSMSDateButton;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConsentToEmailOriginTextBox")
+private WebElement ConsentToEmailOriginTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EditConsentToEmailOriginButton")
+private WebElement EditConsentToEmailOriginButton;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConsentToSMSOriginTextBox")
+private WebElement ConsentToSMSOriginTextBox;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EditConsentToSMSOriginButton")
+private WebElement EditConsentToSMSOriginButton;
 
 @SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProvidedIsolationInstructionsCheckBox")
 private WebElement ProvidedIsolationInstructionsCheckBox;
@@ -465,6 +519,9 @@ private WebElement EditSourceSystemButton;
 
 @SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "VANotesLabel")
 private WebElement VANotesLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "MonitoringEventsLabel")
+private WebElement MonitoringEventsLabel;
 
 @SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClinicalNotesLabel")
 private WebElement ClinicalNotesLabel;
@@ -4358,6 +4415,420 @@ AbleToSelfIsolateTextBox.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void fill_VAMonitoringEnrollmentTextBox(String expectedValue, long millis) throws Exception {
+VAMonitoringEnrollmentTextBox.clear();
+if(expectedValue.trim().length()>0){
+VAMonitoringEnrollmentTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_VAMonitoringEnrollmentTextBox(Properties properties){
+VAMonitoringEnrollmentTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_VAMonitoringEnrollmentTextBox(Properties properties){
+VAMonitoringEnrollmentTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_VAMonitoringEnrollmentTextBox(){
+return VAMonitoringEnrollmentTextBox.getAttribute("value");
+}
+
+public void assertText_VAMonitoringEnrollmentTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, VAMonitoringEnrollmentTextBox.getText());
+}
+
+public boolean verifyText_VAMonitoringEnrollmentTextBox(String expectedValue){
+if(VAMonitoringEnrollmentTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_VAMonitoringEnrollmentTextBox(String attributeName, String expectedValue){
+if(VAMonitoringEnrollmentTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_VAMonitoringEnrollmentTextBox(WebDriver driver, Properties properties){
+if (getElement_VAMonitoringEnrollmentTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "VAMonitoringEnrollmentTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_VAMonitoringEnrollmentTextBox(driver, properties)==null) return null;
+}
+VAMonitoringEnrollmentTextBox.isDisplayed();
+return VAMonitoringEnrollmentTextBox;
+}
+
+public WebElement verifyEnabled_VAMonitoringEnrollmentTextBox(Properties properties) throws Exception {
+try{
+VAMonitoringEnrollmentTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!VAMonitoringEnrollmentTextBox.isEnabled()) {
+throw new Exception("VAMonitoringEnrollmentTextBox is not Enabled");
+}
+return VAMonitoringEnrollmentTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_VAMonitoringEnrollmentTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "VAMonitoringEnrollmentTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_VAMonitoringEnrollmentTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(VAMonitoringEnrollmentTextBox).perform();
+VAMonitoringEnrollmentTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditVAMonitoringEnrollmentButton(Properties properties){
+EditVAMonitoringEnrollmentButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditVAMonitoringEnrollmentButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EditVAMonitoringEnrollmentButton).click(EditVAMonitoringEnrollmentButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditVAMonitoringEnrollmentButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", EditVAMonitoringEnrollmentButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_EditVAMonitoringEnrollmentButton(String attributeName, String expectedValue){
+if(EditVAMonitoringEnrollmentButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_EditVAMonitoringEnrollmentButton(WebDriver driver, Properties properties){
+if (getElement_EditVAMonitoringEnrollmentButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "EditVAMonitoringEnrollmentButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EditVAMonitoringEnrollmentButton(driver, properties)==null) return null;
+}
+EditVAMonitoringEnrollmentButton.isDisplayed();
+return EditVAMonitoringEnrollmentButton;
+}
+
+public WebElement verifyEnabled_EditVAMonitoringEnrollmentButton(Properties properties) throws Exception {
+try{
+EditVAMonitoringEnrollmentButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!EditVAMonitoringEnrollmentButton.isEnabled()) {
+throw new Exception("EditVAMonitoringEnrollmentButton is not Enabled");
+}
+return EditVAMonitoringEnrollmentButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_EditVAMonitoringEnrollmentButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "EditVAMonitoringEnrollmentButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void fill_MonitoringFrequencyTextBox(String expectedValue, long millis) throws Exception {
+MonitoringFrequencyTextBox.clear();
+if(expectedValue.trim().length()>0){
+MonitoringFrequencyTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_MonitoringFrequencyTextBox(Properties properties){
+MonitoringFrequencyTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_MonitoringFrequencyTextBox(Properties properties){
+MonitoringFrequencyTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_MonitoringFrequencyTextBox(){
+return MonitoringFrequencyTextBox.getAttribute("value");
+}
+
+public void assertText_MonitoringFrequencyTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, MonitoringFrequencyTextBox.getText());
+}
+
+public boolean verifyText_MonitoringFrequencyTextBox(String expectedValue){
+if(MonitoringFrequencyTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_MonitoringFrequencyTextBox(String attributeName, String expectedValue){
+if(MonitoringFrequencyTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_MonitoringFrequencyTextBox(WebDriver driver, Properties properties){
+if (getElement_MonitoringFrequencyTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "MonitoringFrequencyTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_MonitoringFrequencyTextBox(driver, properties)==null) return null;
+}
+MonitoringFrequencyTextBox.isDisplayed();
+return MonitoringFrequencyTextBox;
+}
+
+public WebElement verifyEnabled_MonitoringFrequencyTextBox(Properties properties) throws Exception {
+try{
+MonitoringFrequencyTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!MonitoringFrequencyTextBox.isEnabled()) {
+throw new Exception("MonitoringFrequencyTextBox is not Enabled");
+}
+return MonitoringFrequencyTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_MonitoringFrequencyTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "MonitoringFrequencyTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_MonitoringFrequencyTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(MonitoringFrequencyTextBox).perform();
+MonitoringFrequencyTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditMonitoringFrequencyButton(Properties properties){
+EditMonitoringFrequencyButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditMonitoringFrequencyButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EditMonitoringFrequencyButton).click(EditMonitoringFrequencyButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditMonitoringFrequencyButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", EditMonitoringFrequencyButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_EditMonitoringFrequencyButton(String attributeName, String expectedValue){
+if(EditMonitoringFrequencyButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_EditMonitoringFrequencyButton(WebDriver driver, Properties properties){
+if (getElement_EditMonitoringFrequencyButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "EditMonitoringFrequencyButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EditMonitoringFrequencyButton(driver, properties)==null) return null;
+}
+EditMonitoringFrequencyButton.isDisplayed();
+return EditMonitoringFrequencyButton;
+}
+
+public WebElement verifyEnabled_EditMonitoringFrequencyButton(Properties properties) throws Exception {
+try{
+EditMonitoringFrequencyButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!EditMonitoringFrequencyButton.isEnabled()) {
+throw new Exception("EditMonitoringFrequencyButton is not Enabled");
+}
+return EditMonitoringFrequencyButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_EditMonitoringFrequencyButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "EditMonitoringFrequencyButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void fill_VAMonitoringFormSentDateTextBox(String expectedValue, long millis) throws Exception {
+VAMonitoringFormSentDateTextBox.clear();
+if(expectedValue.trim().length()>0){
+VAMonitoringFormSentDateTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_VAMonitoringFormSentDateTextBox(Properties properties){
+VAMonitoringFormSentDateTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_VAMonitoringFormSentDateTextBox(Properties properties){
+VAMonitoringFormSentDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_VAMonitoringFormSentDateTextBox(){
+return VAMonitoringFormSentDateTextBox.getAttribute("value");
+}
+
+public void assertText_VAMonitoringFormSentDateTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, VAMonitoringFormSentDateTextBox.getText());
+}
+
+public boolean verifyText_VAMonitoringFormSentDateTextBox(String expectedValue){
+if(VAMonitoringFormSentDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_VAMonitoringFormSentDateTextBox(String attributeName, String expectedValue){
+if(VAMonitoringFormSentDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_VAMonitoringFormSentDateTextBox(WebDriver driver, Properties properties){
+if (getElement_VAMonitoringFormSentDateTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "VAMonitoringFormSentDateTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_VAMonitoringFormSentDateTextBox(driver, properties)==null) return null;
+}
+VAMonitoringFormSentDateTextBox.isDisplayed();
+return VAMonitoringFormSentDateTextBox;
+}
+
+public WebElement verifyEnabled_VAMonitoringFormSentDateTextBox(Properties properties) throws Exception {
+try{
+VAMonitoringFormSentDateTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!VAMonitoringFormSentDateTextBox.isEnabled()) {
+throw new Exception("VAMonitoringFormSentDateTextBox is not Enabled");
+}
+return VAMonitoringFormSentDateTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_VAMonitoringFormSentDateTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "VAMonitoringFormSentDateTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_VAMonitoringFormSentDateTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(VAMonitoringFormSentDateTextBox).perform();
+VAMonitoringFormSentDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditVAMonitoringFormSentButton(Properties properties){
+EditVAMonitoringFormSentButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditVAMonitoringFormSentButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EditVAMonitoringFormSentButton).click(EditVAMonitoringFormSentButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditVAMonitoringFormSentButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", EditVAMonitoringFormSentButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_EditVAMonitoringFormSentButton(String attributeName, String expectedValue){
+if(EditVAMonitoringFormSentButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_EditVAMonitoringFormSentButton(WebDriver driver, Properties properties){
+if (getElement_EditVAMonitoringFormSentButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "EditVAMonitoringFormSentButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EditVAMonitoringFormSentButton(driver, properties)==null) return null;
+}
+EditVAMonitoringFormSentButton.isDisplayed();
+return EditVAMonitoringFormSentButton;
+}
+
+public WebElement verifyEnabled_EditVAMonitoringFormSentButton(Properties properties) throws Exception {
+try{
+EditVAMonitoringFormSentButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!EditVAMonitoringFormSentButton.isEnabled()) {
+throw new Exception("EditVAMonitoringFormSentButton is not Enabled");
+}
+return EditVAMonitoringFormSentButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_EditVAMonitoringFormSentButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "EditVAMonitoringFormSentButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
 public void click_FollowUpLabel(Properties properties){
 FollowUpLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -4709,6 +5180,834 @@ return null;
 public WebElement getElement_EditInterviewCompletedDateButton(WebDriver driver, Properties properties){
 try{
 return waitForObject(driver, properties, Investigations.PAGE, "EditInterviewCompletedDateButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void fill_ConsentToEmailTextBox(String expectedValue, long millis) throws Exception {
+ConsentToEmailTextBox.clear();
+if(expectedValue.trim().length()>0){
+ConsentToEmailTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ConsentToEmailTextBox(Properties properties){
+ConsentToEmailTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConsentToEmailTextBox(Properties properties){
+ConsentToEmailTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ConsentToEmailTextBox(){
+return ConsentToEmailTextBox.getAttribute("value");
+}
+
+public void assertText_ConsentToEmailTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ConsentToEmailTextBox.getText());
+}
+
+public boolean verifyText_ConsentToEmailTextBox(String expectedValue){
+if(ConsentToEmailTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ConsentToEmailTextBox(String attributeName, String expectedValue){
+if(ConsentToEmailTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ConsentToEmailTextBox(WebDriver driver, Properties properties){
+if (getElement_ConsentToEmailTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "ConsentToEmailTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ConsentToEmailTextBox(driver, properties)==null) return null;
+}
+ConsentToEmailTextBox.isDisplayed();
+return ConsentToEmailTextBox;
+}
+
+public WebElement verifyEnabled_ConsentToEmailTextBox(Properties properties) throws Exception {
+try{
+ConsentToEmailTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ConsentToEmailTextBox.isEnabled()) {
+throw new Exception("ConsentToEmailTextBox is not Enabled");
+}
+return ConsentToEmailTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ConsentToEmailTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "ConsentToEmailTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ConsentToEmailTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ConsentToEmailTextBox).perform();
+ConsentToEmailTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToEmailButton(Properties properties){
+EditConsentToEmailButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToEmailButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EditConsentToEmailButton).click(EditConsentToEmailButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToEmailButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", EditConsentToEmailButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_EditConsentToEmailButton(String attributeName, String expectedValue){
+if(EditConsentToEmailButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_EditConsentToEmailButton(WebDriver driver, Properties properties){
+if (getElement_EditConsentToEmailButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "EditConsentToEmailButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EditConsentToEmailButton(driver, properties)==null) return null;
+}
+EditConsentToEmailButton.isDisplayed();
+return EditConsentToEmailButton;
+}
+
+public WebElement verifyEnabled_EditConsentToEmailButton(Properties properties) throws Exception {
+try{
+EditConsentToEmailButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!EditConsentToEmailButton.isEnabled()) {
+throw new Exception("EditConsentToEmailButton is not Enabled");
+}
+return EditConsentToEmailButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_EditConsentToEmailButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "EditConsentToEmailButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void fill_ConsentToSMSTextBox(String expectedValue, long millis) throws Exception {
+ConsentToSMSTextBox.clear();
+if(expectedValue.trim().length()>0){
+ConsentToSMSTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ConsentToSMSTextBox(Properties properties){
+ConsentToSMSTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConsentToSMSTextBox(Properties properties){
+ConsentToSMSTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ConsentToSMSTextBox(){
+return ConsentToSMSTextBox.getAttribute("value");
+}
+
+public void assertText_ConsentToSMSTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ConsentToSMSTextBox.getText());
+}
+
+public boolean verifyText_ConsentToSMSTextBox(String expectedValue){
+if(ConsentToSMSTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ConsentToSMSTextBox(String attributeName, String expectedValue){
+if(ConsentToSMSTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ConsentToSMSTextBox(WebDriver driver, Properties properties){
+if (getElement_ConsentToSMSTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "ConsentToSMSTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ConsentToSMSTextBox(driver, properties)==null) return null;
+}
+ConsentToSMSTextBox.isDisplayed();
+return ConsentToSMSTextBox;
+}
+
+public WebElement verifyEnabled_ConsentToSMSTextBox(Properties properties) throws Exception {
+try{
+ConsentToSMSTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ConsentToSMSTextBox.isEnabled()) {
+throw new Exception("ConsentToSMSTextBox is not Enabled");
+}
+return ConsentToSMSTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ConsentToSMSTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "ConsentToSMSTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ConsentToSMSTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ConsentToSMSTextBox).perform();
+ConsentToSMSTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToSMSButton(Properties properties){
+EditConsentToSMSButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToSMSButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EditConsentToSMSButton).click(EditConsentToSMSButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToSMSButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", EditConsentToSMSButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_EditConsentToSMSButton(String attributeName, String expectedValue){
+if(EditConsentToSMSButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_EditConsentToSMSButton(WebDriver driver, Properties properties){
+if (getElement_EditConsentToSMSButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "EditConsentToSMSButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EditConsentToSMSButton(driver, properties)==null) return null;
+}
+EditConsentToSMSButton.isDisplayed();
+return EditConsentToSMSButton;
+}
+
+public WebElement verifyEnabled_EditConsentToSMSButton(Properties properties) throws Exception {
+try{
+EditConsentToSMSButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!EditConsentToSMSButton.isEnabled()) {
+throw new Exception("EditConsentToSMSButton is not Enabled");
+}
+return EditConsentToSMSButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_EditConsentToSMSButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "EditConsentToSMSButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void fill_ConsentToEmailDateTextBox(String expectedValue, long millis) throws Exception {
+ConsentToEmailDateTextBox.clear();
+if(expectedValue.trim().length()>0){
+ConsentToEmailDateTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ConsentToEmailDateTextBox(Properties properties){
+ConsentToEmailDateTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConsentToEmailDateTextBox(Properties properties){
+ConsentToEmailDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ConsentToEmailDateTextBox(){
+return ConsentToEmailDateTextBox.getAttribute("value");
+}
+
+public void assertText_ConsentToEmailDateTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ConsentToEmailDateTextBox.getText());
+}
+
+public boolean verifyText_ConsentToEmailDateTextBox(String expectedValue){
+if(ConsentToEmailDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ConsentToEmailDateTextBox(String attributeName, String expectedValue){
+if(ConsentToEmailDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ConsentToEmailDateTextBox(WebDriver driver, Properties properties){
+if (getElement_ConsentToEmailDateTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "ConsentToEmailDateTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ConsentToEmailDateTextBox(driver, properties)==null) return null;
+}
+ConsentToEmailDateTextBox.isDisplayed();
+return ConsentToEmailDateTextBox;
+}
+
+public WebElement verifyEnabled_ConsentToEmailDateTextBox(Properties properties) throws Exception {
+try{
+ConsentToEmailDateTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ConsentToEmailDateTextBox.isEnabled()) {
+throw new Exception("ConsentToEmailDateTextBox is not Enabled");
+}
+return ConsentToEmailDateTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ConsentToEmailDateTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "ConsentToEmailDateTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ConsentToEmailDateTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ConsentToEmailDateTextBox).perform();
+ConsentToEmailDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToEmailDateButton(Properties properties){
+EditConsentToEmailDateButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToEmailDateButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EditConsentToEmailDateButton).click(EditConsentToEmailDateButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToEmailDateButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", EditConsentToEmailDateButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_EditConsentToEmailDateButton(String attributeName, String expectedValue){
+if(EditConsentToEmailDateButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_EditConsentToEmailDateButton(WebDriver driver, Properties properties){
+if (getElement_EditConsentToEmailDateButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "EditConsentToEmailDateButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EditConsentToEmailDateButton(driver, properties)==null) return null;
+}
+EditConsentToEmailDateButton.isDisplayed();
+return EditConsentToEmailDateButton;
+}
+
+public WebElement verifyEnabled_EditConsentToEmailDateButton(Properties properties) throws Exception {
+try{
+EditConsentToEmailDateButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!EditConsentToEmailDateButton.isEnabled()) {
+throw new Exception("EditConsentToEmailDateButton is not Enabled");
+}
+return EditConsentToEmailDateButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_EditConsentToEmailDateButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "EditConsentToEmailDateButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void fill_ConsentToSMSDateTextBox(String expectedValue, long millis) throws Exception {
+ConsentToSMSDateTextBox.clear();
+if(expectedValue.trim().length()>0){
+ConsentToSMSDateTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ConsentToSMSDateTextBox(Properties properties){
+ConsentToSMSDateTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConsentToSMSDateTextBox(Properties properties){
+ConsentToSMSDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ConsentToSMSDateTextBox(){
+return ConsentToSMSDateTextBox.getAttribute("value");
+}
+
+public void assertText_ConsentToSMSDateTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ConsentToSMSDateTextBox.getText());
+}
+
+public boolean verifyText_ConsentToSMSDateTextBox(String expectedValue){
+if(ConsentToSMSDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ConsentToSMSDateTextBox(String attributeName, String expectedValue){
+if(ConsentToSMSDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ConsentToSMSDateTextBox(WebDriver driver, Properties properties){
+if (getElement_ConsentToSMSDateTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "ConsentToSMSDateTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ConsentToSMSDateTextBox(driver, properties)==null) return null;
+}
+ConsentToSMSDateTextBox.isDisplayed();
+return ConsentToSMSDateTextBox;
+}
+
+public WebElement verifyEnabled_ConsentToSMSDateTextBox(Properties properties) throws Exception {
+try{
+ConsentToSMSDateTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ConsentToSMSDateTextBox.isEnabled()) {
+throw new Exception("ConsentToSMSDateTextBox is not Enabled");
+}
+return ConsentToSMSDateTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ConsentToSMSDateTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "ConsentToSMSDateTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ConsentToSMSDateTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ConsentToSMSDateTextBox).perform();
+ConsentToSMSDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToSMSDateButton(Properties properties){
+EditConsentToSMSDateButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToSMSDateButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EditConsentToSMSDateButton).click(EditConsentToSMSDateButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToSMSDateButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", EditConsentToSMSDateButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_EditConsentToSMSDateButton(String attributeName, String expectedValue){
+if(EditConsentToSMSDateButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_EditConsentToSMSDateButton(WebDriver driver, Properties properties){
+if (getElement_EditConsentToSMSDateButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "EditConsentToSMSDateButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EditConsentToSMSDateButton(driver, properties)==null) return null;
+}
+EditConsentToSMSDateButton.isDisplayed();
+return EditConsentToSMSDateButton;
+}
+
+public WebElement verifyEnabled_EditConsentToSMSDateButton(Properties properties) throws Exception {
+try{
+EditConsentToSMSDateButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!EditConsentToSMSDateButton.isEnabled()) {
+throw new Exception("EditConsentToSMSDateButton is not Enabled");
+}
+return EditConsentToSMSDateButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_EditConsentToSMSDateButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "EditConsentToSMSDateButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void fill_ConsentToEmailOriginTextBox(String expectedValue, long millis) throws Exception {
+ConsentToEmailOriginTextBox.clear();
+if(expectedValue.trim().length()>0){
+ConsentToEmailOriginTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ConsentToEmailOriginTextBox(Properties properties){
+ConsentToEmailOriginTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConsentToEmailOriginTextBox(Properties properties){
+ConsentToEmailOriginTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ConsentToEmailOriginTextBox(){
+return ConsentToEmailOriginTextBox.getAttribute("value");
+}
+
+public void assertText_ConsentToEmailOriginTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ConsentToEmailOriginTextBox.getText());
+}
+
+public boolean verifyText_ConsentToEmailOriginTextBox(String expectedValue){
+if(ConsentToEmailOriginTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ConsentToEmailOriginTextBox(String attributeName, String expectedValue){
+if(ConsentToEmailOriginTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ConsentToEmailOriginTextBox(WebDriver driver, Properties properties){
+if (getElement_ConsentToEmailOriginTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "ConsentToEmailOriginTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ConsentToEmailOriginTextBox(driver, properties)==null) return null;
+}
+ConsentToEmailOriginTextBox.isDisplayed();
+return ConsentToEmailOriginTextBox;
+}
+
+public WebElement verifyEnabled_ConsentToEmailOriginTextBox(Properties properties) throws Exception {
+try{
+ConsentToEmailOriginTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ConsentToEmailOriginTextBox.isEnabled()) {
+throw new Exception("ConsentToEmailOriginTextBox is not Enabled");
+}
+return ConsentToEmailOriginTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ConsentToEmailOriginTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "ConsentToEmailOriginTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ConsentToEmailOriginTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ConsentToEmailOriginTextBox).perform();
+ConsentToEmailOriginTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToEmailOriginButton(Properties properties){
+EditConsentToEmailOriginButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToEmailOriginButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EditConsentToEmailOriginButton).click(EditConsentToEmailOriginButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToEmailOriginButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", EditConsentToEmailOriginButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_EditConsentToEmailOriginButton(String attributeName, String expectedValue){
+if(EditConsentToEmailOriginButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_EditConsentToEmailOriginButton(WebDriver driver, Properties properties){
+if (getElement_EditConsentToEmailOriginButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "EditConsentToEmailOriginButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EditConsentToEmailOriginButton(driver, properties)==null) return null;
+}
+EditConsentToEmailOriginButton.isDisplayed();
+return EditConsentToEmailOriginButton;
+}
+
+public WebElement verifyEnabled_EditConsentToEmailOriginButton(Properties properties) throws Exception {
+try{
+EditConsentToEmailOriginButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!EditConsentToEmailOriginButton.isEnabled()) {
+throw new Exception("EditConsentToEmailOriginButton is not Enabled");
+}
+return EditConsentToEmailOriginButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_EditConsentToEmailOriginButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "EditConsentToEmailOriginButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void fill_ConsentToSMSOriginTextBox(String expectedValue, long millis) throws Exception {
+ConsentToSMSOriginTextBox.clear();
+if(expectedValue.trim().length()>0){
+ConsentToSMSOriginTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ConsentToSMSOriginTextBox(Properties properties){
+ConsentToSMSOriginTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConsentToSMSOriginTextBox(Properties properties){
+ConsentToSMSOriginTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ConsentToSMSOriginTextBox(){
+return ConsentToSMSOriginTextBox.getAttribute("value");
+}
+
+public void assertText_ConsentToSMSOriginTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ConsentToSMSOriginTextBox.getText());
+}
+
+public boolean verifyText_ConsentToSMSOriginTextBox(String expectedValue){
+if(ConsentToSMSOriginTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ConsentToSMSOriginTextBox(String attributeName, String expectedValue){
+if(ConsentToSMSOriginTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ConsentToSMSOriginTextBox(WebDriver driver, Properties properties){
+if (getElement_ConsentToSMSOriginTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "ConsentToSMSOriginTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ConsentToSMSOriginTextBox(driver, properties)==null) return null;
+}
+ConsentToSMSOriginTextBox.isDisplayed();
+return ConsentToSMSOriginTextBox;
+}
+
+public WebElement verifyEnabled_ConsentToSMSOriginTextBox(Properties properties) throws Exception {
+try{
+ConsentToSMSOriginTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ConsentToSMSOriginTextBox.isEnabled()) {
+throw new Exception("ConsentToSMSOriginTextBox is not Enabled");
+}
+return ConsentToSMSOriginTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ConsentToSMSOriginTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "ConsentToSMSOriginTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ConsentToSMSOriginTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ConsentToSMSOriginTextBox).perform();
+ConsentToSMSOriginTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToSMSOriginButton(Properties properties){
+EditConsentToSMSOriginButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToSMSOriginButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EditConsentToSMSOriginButton).click(EditConsentToSMSOriginButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EditConsentToSMSOriginButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", EditConsentToSMSOriginButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_EditConsentToSMSOriginButton(String attributeName, String expectedValue){
+if(EditConsentToSMSOriginButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_EditConsentToSMSOriginButton(WebDriver driver, Properties properties){
+if (getElement_EditConsentToSMSOriginButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "EditConsentToSMSOriginButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EditConsentToSMSOriginButton(driver, properties)==null) return null;
+}
+EditConsentToSMSOriginButton.isDisplayed();
+return EditConsentToSMSOriginButton;
+}
+
+public WebElement verifyEnabled_EditConsentToSMSOriginButton(Properties properties) throws Exception {
+try{
+EditConsentToSMSOriginButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!EditConsentToSMSOriginButton.isEnabled()) {
+throw new Exception("EditConsentToSMSOriginButton is not Enabled");
+}
+return EditConsentToSMSOriginButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_EditConsentToSMSOriginButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "EditConsentToSMSOriginButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -11357,6 +12656,86 @@ public void hoverover_VANotesLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(VANotesLabel).perform();
 VANotesLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_MonitoringEventsLabel(Properties properties){
+MonitoringEventsLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_MonitoringEventsLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(MonitoringEventsLabel).click(MonitoringEventsLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_MonitoringEventsLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", MonitoringEventsLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_MonitoringEventsLabel(){
+return MonitoringEventsLabel.getText();
+}
+
+public void assertText_MonitoringEventsLabel(String expectedValue){
+Assert.assertEquals(expectedValue, MonitoringEventsLabel.getText());
+}
+
+public boolean verifyText_MonitoringEventsLabel(String expectedValue){
+if(MonitoringEventsLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_MonitoringEventsLabel(String attributeName, String expectedValue){
+if(MonitoringEventsLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_MonitoringEventsLabel(WebDriver driver, Properties properties){
+if (getElement_MonitoringEventsLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "MonitoringEventsLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_MonitoringEventsLabel(driver, properties)==null) return null;
+}
+MonitoringEventsLabel.isDisplayed();
+return MonitoringEventsLabel;
+}
+
+public WebElement verifyEnabled_MonitoringEventsLabel(Properties properties) throws Exception {
+try{
+MonitoringEventsLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!MonitoringEventsLabel.isEnabled()) {
+throw new Exception("MonitoringEventsLabel is not Enabled");
+}
+return MonitoringEventsLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_MonitoringEventsLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "MonitoringEventsLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_MonitoringEventsLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(MonitoringEventsLabel).perform();
+MonitoringEventsLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -26469,6 +27848,42 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
+action = "Investigations [VAMonitoringEnrollmentTextBox]";
+if (verifyPresent_VAMonitoringEnrollmentTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [EditVAMonitoringEnrollmentButton]";
+if (verifyPresent_EditVAMonitoringEnrollmentButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [MonitoringFrequencyTextBox]";
+if (verifyPresent_MonitoringFrequencyTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [EditMonitoringFrequencyButton]";
+if (verifyPresent_EditMonitoringFrequencyButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [VAMonitoringFormSentDateTextBox]";
+if (verifyPresent_VAMonitoringFormSentDateTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [EditVAMonitoringFormSentButton]";
+if (verifyPresent_EditVAMonitoringFormSentButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
 action = "Investigations [FollowUpLabel]";
 if (verifyPresent_FollowUpLabel(driver, properties) == null) {
 test.fail(action + " - not present");
@@ -26495,6 +27910,78 @@ test.pass(action + " - verified");
 }
 action = "Investigations [EditInterviewCompletedDateButton]";
 if (verifyPresent_EditInterviewCompletedDateButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [ConsentToEmailTextBox]";
+if (verifyPresent_ConsentToEmailTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [EditConsentToEmailButton]";
+if (verifyPresent_EditConsentToEmailButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [ConsentToSMSTextBox]";
+if (verifyPresent_ConsentToSMSTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [EditConsentToSMSButton]";
+if (verifyPresent_EditConsentToSMSButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [ConsentToEmailDateTextBox]";
+if (verifyPresent_ConsentToEmailDateTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [EditConsentToEmailDateButton]";
+if (verifyPresent_EditConsentToEmailDateButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [ConsentToSMSDateTextBox]";
+if (verifyPresent_ConsentToSMSDateTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [EditConsentToSMSDateButton]";
+if (verifyPresent_EditConsentToSMSDateButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [ConsentToEmailOriginTextBox]";
+if (verifyPresent_ConsentToEmailOriginTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [EditConsentToEmailOriginButton]";
+if (verifyPresent_EditConsentToEmailOriginButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [ConsentToSMSOriginTextBox]";
+if (verifyPresent_ConsentToSMSOriginTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [EditConsentToSMSOriginButton]";
+if (verifyPresent_EditConsentToSMSOriginButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -27071,6 +28558,12 @@ test.pass(action + " - verified");
 }
 action = "Investigations [VANotesLabel]";
 if (verifyPresent_VANotesLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [MonitoringEventsLabel]";
+if (verifyPresent_MonitoringEventsLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

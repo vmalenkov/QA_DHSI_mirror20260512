@@ -90,7 +90,9 @@ public class ModulesAction extends BaseAction{
 			clickModulesButton(driver, properties, test);
 			action = "Click on Clients";
 			if(modules.verifyPresent_ClientsLabel(driver, properties)!=null) {
-				  modules.click_ClientsLabel(properties);
+				  //modules.click_ClientsLabel(properties);
+				  modules.click_ClientsLabel_JavascriptExecutor(driver, properties);
+				  Thread.sleep(properties.waitShort*2);
 				  test.pass(action);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
