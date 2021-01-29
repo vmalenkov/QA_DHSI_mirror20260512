@@ -17,6 +17,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.aventstack.extentreports.ExtentTest;
 
+import ae.common.data.Client;
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import pageObjects.BasePage.IdentifierType;
@@ -29,7 +30,7 @@ import java.util.Calendar;
 //import utility.ExcelUtils;
 
 public class InvestigationAction extends BaseAction{
-		
+	public static String investigationNumber="";	
 	public static void SearchInvestigation(WebDriver driver,Properties properties, ExtentTest test, String searchString) throws Exception{
 		String action = "";
 		String linkText="";
@@ -43,8 +44,10 @@ public class InvestigationAction extends BaseAction{
 			  Thread.sleep(properties.waitShort*2);
 			  investigationTab.click();
 			linkText = investigationTab.getText();
-			if(linkText.contains(searchString))
+			if(linkText.contains(searchString)) {
 			test.pass(action + " "+searchString+" - searched");
+			investigationNumber=searchString;
+			}
 			else {
 				  test.fail(action + " - not present");
 			 }
@@ -57,6 +60,11 @@ public class InvestigationAction extends BaseAction{
 	public static void VerifyInvestigationPageFields(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
 		try{
+			String investigationTab = "//a[@title='" + investigationNumber + "']";
+			WebElement element = driver.findElement(By.xpath(investigationTab + "//following::section[@class='tabContent active']//following::a[@title='Outreach Underway']"));
+			Thread.sleep(properties.waitShort*3);
+			((JavascriptExecutor)driver).executeScript("arguments[0].click();", element);
+			//element.click();
 			WebDriverWait wait = new WebDriverWait(driver, 60);
 			Actions actions = new Actions(driver);
 			Thread.sleep(properties.waitShort*2);
@@ -77,7 +85,7 @@ public class InvestigationAction extends BaseAction{
 			  Thread.sleep(properties.waitShort*5);
 			  //WebElement statusLabel = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//p[@title='Status']")));
 			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_StatusLabel(driver, properties));
-			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_DetailsLabel(driver, properties));
+			//((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_DetailsLabel(driver, properties));
 			//((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_InvestigationOriginTextBox(driver, properties));
 			action = "Verify Details label";
 			if(investigations.verifyPresent_DetailsLabel(driver, properties)!=null) {
@@ -173,12 +181,13 @@ public class InvestigationAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
+			/*
 			action = "Verify Subtype field";
 			if(investigations.verifyPresent_SubtypeTextBox(driver, properties)!=null) {
 				  test.pass(action);
 			  }else {
 				  test.fail(action + " - not present");
-			  }
+			  } */
 			action = "Verify Group field";
 			if(investigations.verifyPresent_GroupTextBox(driver, properties)!=null) {
 				  test.pass(action);
@@ -186,7 +195,7 @@ public class InvestigationAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			action = "Verify Teams field";
-			if(investigations.verifyPresent_TeamsTextBox(driver, properties)!=null) {
+			if(investigations.verifyPresent_TeamTextBox(driver, properties)!=null) {
 				  test.pass(action);
 			  }else {
 				  test.fail(action + " - not present");
@@ -749,6 +758,10 @@ public class InvestigationAction extends BaseAction{
 	public static void VerifyClientDetailsFields(WebDriver driver,Properties properties, ExtentTest test, String clientName) throws Exception{
 		String action = "";
 		try{
+			String investigationTab = "//a[@title='" + investigationNumber + "']";
+			WebElement element = driver.findElement(By.xpath(investigationTab + "//following::a[@title='Outreach Underway']"));
+			Thread.sleep(properties.waitShort*3);
+			((JavascriptExecutor)driver).executeScript("arguments[0].click();", element);
 			pageObjects.CCM.Investigations investigations = (pageObjects.CCM.Investigations)BasePage.getWebPage(pageObjects.CCM.Investigations.PAGE, driver);
 			action = "Verify Client Details title";
 			if(investigations.verifyPresent_ClientDetailsLink(driver, properties)!=null) {
@@ -875,6 +888,7 @@ public class InvestigationAction extends BaseAction{
 	public static void CreateCaseInvestigation(WebDriver driver,Properties properties, ExtentTest test, String reportedDate, String startDate, String DHU, String RHU) throws Exception{
 		String action = "";
 		String linkText="";
+		
 		try{
 			  WebDriverWait wait = new WebDriverWait(driver, 60); 
 			  Actions actions = new Actions(driver);
@@ -882,6 +896,7 @@ public class InvestigationAction extends BaseAction{
 			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
 			  Thread.sleep(properties.waitShort);
 			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_CreateNewInvestigationsLink(driver, properties));
+			  Thread.sleep(properties.waitShort*5);
 			  action = "Click create New Investigation";
 			  if(investigations.verifyPresent_CreateNewInvestigationsLink(driver, properties)!=null) {
 				  investigations.click_CreateNewInvestigationsLink_JavascriptExecutor(driver, properties);
@@ -894,40 +909,34 @@ public class InvestigationAction extends BaseAction{
 			     }else {
 				  test.fail(action + " - not present");
 			     }
-			  Thread.sleep(properties.waitShort*5);
-			  investigations.click_NewInvestigationLabel(properties);
+			  Thread.sleep(properties.waitShort*6);
+			  //investigations.click_NewInvestigationLabel(properties);
 			  //WebElement caseInvestigationLabel = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//span[contains(text(),'Case Investigation')]")));
 			  try {
 			  action = "Select Case Investigation and click Next";
 			  if(investigations.verifyPresent_CaseInvestigationLabel(driver, properties)!=null) {
-				  Thread.sleep(properties.waitShort*5);
+				  //Thread.sleep(properties.waitShort*5);
 				  investigations.click_CaseInvestigationLabel_JavascriptExecutor(driver, properties);
-				  Thread.sleep(properties.waitShort*5);
-				  investigations.click_NextButton_JavascriptExecutor(driver, properties);
+				  //Thread.sleep(properties.waitShort*5);
+				  investigations.click_NextButton(properties);
 				  test.pass(action);
 			     }else {
 				  test.fail(action + " - not present");
 			     }
 			  }catch(ElementNotVisibleException env1){
-				  investigations.click_CaseInvestigationLabel_JavascriptExecutor(driver, properties);
-				  investigations.click_NextButton_JavascriptExecutor(driver, properties);
+				  //investigations.click_CaseInvestigationLabel_JavascriptExecutor(driver, properties);
+				  //investigations.click_NextButton_JavascriptExecutor(driver, properties);
 			  }
-			  Thread.sleep(properties.waitShort*8);
-			  //investigations.click_NewCaseInvestigationOriginLink(properties);
-			  //investigations.getElement_NewCaseInvestigationOriginLink(driver, properties);
-			  ((JavascriptExecutor)driver).executeScript("arguments[0].blur();", investigations.getElement_NewCaseInvestigationOriginLink(driver, properties));
-			  Thread.sleep(properties.waitShort);
-			  investigations.click_NewCaseDetailsLabel_JavascriptExecutor(driver, properties);
-			  investigations.click_NewCaseDetailsLabel(properties);
-			  //WebDriverWait wait = new WebDriverWait(driver, 60); 
-			  WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[text()='Classification']/following::div")));
-			  
+			  Thread.sleep(properties.waitShort*6);
+			  //((JavascriptExecutor)driver).executeScript("arguments[0].blur();", investigations.getElement_NewCaseInvestigationOriginLink(driver, properties));
+			  //Thread.sleep(properties.waitShort*2);
+			  //investigations.click_NewCaseDetailsLabel_JavascriptExecutor(driver, properties);
 			  action = "Select Classification";
 			  if(investigations.verifyPresent_NewCaseClassificationLink(driver, properties)!=null) {
-				  investigations.click_NewCaseDetailsLabel(properties);
-				  Thread.sleep(properties.waitShort);
+				  //investigations.click_NewCaseDetailsLabel(properties);
+				  //Thread.sleep(properties.waitShort);
 				  investigations.click_NewCaseClassificationLink(properties);
-				  Thread.sleep(properties.waitShort*3);
+				  Thread.sleep(properties.waitShort*2);
 				  investigations.click_NewCaseConfirmedLink(properties);
 				  test.pass(action);
 			     }else {
@@ -951,9 +960,13 @@ public class InvestigationAction extends BaseAction{
 					}
 			    action = "Enter Reported Date";
 			    if(investigations.verifyPresent_NewCaseReportedDateTextBox(driver, properties)!=null) {
-			      investigations.click_NewCaseReportedDateTextBox(properties);
-			      Thread.sleep(properties.waitShort);
+			      //investigations.click_NewCaseReportedDateTextBox(properties);
+			      Thread.sleep(properties.waitShort*2);
 				  ((JavascriptExecutor)driver).executeScript("arguments[0].value='" + reportedDate + "';", investigations.getElement_NewCaseReportedDateTextBox(driver, properties));
+			      //investigations.fill_NewCaseReportedDateTextBox("", 2000);
+			      //investigations.getElement_NewCaseReportedDateTextBox(driver, properties).sendKeys(reportedDate);
+			      Thread.sleep(properties.waitShort*2);
+				  //investigations.getElement_NewCaseReportedDateTextBox(driver, properties).sendKeys(Keys.ENTER);
 				  test.pass(action + "-" + reportedDate);
 			     }else {
 				  test.fail(action + " - not present");
@@ -977,8 +990,12 @@ public class InvestigationAction extends BaseAction{
 					}
 			    action = "Enter Investigation Start Date";
 			    if(investigations.verifyPresent_NewCaseInvestigationStartDateTextBox(driver, properties)!=null) {
-				  investigations.click_NewCaseInvestigationStartDateTextBox(properties);
+				  //investigations.click_NewCaseInvestigationStartDateTextBox(properties);
+			      //investigations.getElement_NewCaseInvestigationStartDateTextBox(driver, properties).sendKeys(Keys.ENTER);
+			      Thread.sleep(properties.waitShort*2);
 				  ((JavascriptExecutor)driver).executeScript("arguments[0].value='" + startDate + "';", investigations.getElement_NewCaseInvestigationStartDateTextBox(driver, properties));
+				  Thread.sleep(properties.waitShort*2);
+				  investigations.getElement_NewCaseInvestigationStartDateTextBox(driver, properties).sendKeys(Keys.ENTER);
 				  test.pass(action + "-" + startDate);
 			     }else {
 				  test.fail(action + " - not present");
@@ -1027,8 +1044,12 @@ public class InvestigationAction extends BaseAction{
 			    if(investigations.verifyPresent_NewCaseSaveButton(driver, properties)!=null) {
 				  investigations.click_NewCaseSaveButton(properties);
 				  Thread.sleep(properties.waitShort*6);
-				  if(!investigations.getText_NewInvestigationTabLabel().equals(null) && !investigations.getText_NewInvestigationTabLabel().equals("")) {
-				  test.pass(action + "-" + investigations.getText_NewInvestigationTabLabel());
+				  String investigationTab = "//div[@aria-label='Subtabs for " + Client.FirstName + " " + Client.LastName + "']//li[3]/a/span[2]";
+				  investigationNumber = driver.findElement(By.xpath(investigationTab)).getText();
+				  //driver.findElement(By.xpath(investigationTab)).click();
+				  if(!investigationNumber.equals(null) && !investigationNumber.equals("")) {
+				  test.pass(action + "-" + investigationNumber);
+				  
 				  } else {
 					  test.fail(action + " - not saved");
 				  }
@@ -1036,6 +1057,58 @@ public class InvestigationAction extends BaseAction{
 				  test.fail(action + " - not present");
 			     }
 			}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void ValidateEpisodeDateLogic(WebDriver driver,Properties properties, ExtentTest test, String episodeDateType, String episodeDate) throws Exception{
+		String action = "";
+		
+		try{
+			pageObjects.CCM.Investigations investigations = (pageObjects.CCM.Investigations)BasePage.getWebPage(pageObjects.CCM.Investigations.PAGE, driver);
+			String investigationTab = "//div[@aria-label='Subtabs for " + Client.FirstName + " " + Client.LastName + "']";
+			  WebElement element = driver.findElement(By.xpath(investigationTab + "//following::a[@title='Outreach Underway']"));
+			 // WebElement element = driver.findElement(By.xpath(investigationTab + "//following::p/span[contains(text(),'Status')]"));
+			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", element);
+			Thread.sleep(properties.waitShort);
+			((JavascriptExecutor)driver).executeScript("arguments[0].click();", element);
+			WebElement episodDateTypeElement = driver.findElement(By.xpath(investigationTab + "//following::span[text()='Episode Date Type']/following::lightning-formatted-text[1]")); 
+			System.out.println(episodDateTypeElement.getText());
+			action = "Validate Episode Date Type";
+			if(episodDateTypeElement.getText()!=null) {
+				  if(episodDateTypeElement.getText().equals(episodeDateType))
+				  test.pass(action + "-" + episodeDateType);
+				  else
+					  test.fail("Episode Date Type does not match expected value: actual="+ episodDateTypeElement.getText() + " expected=" + episodeDateType);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			  Calendar calendar = Calendar.getInstance();
+			  SimpleDateFormat format1 = new SimpleDateFormat("yyyy-MM-dd");
+			  if(episodeDate.contains("!CURRENTDATE!")) {
+				  if(episodeDate.contains("-")) {
+					  String[] temp = episodeDate.split("-");
+					  int lessDays = Integer.parseInt(temp[1]);
+					  calendar.add(Calendar.DATE, -lessDays);
+					  episodeDate = format1.format(calendar.getTime());
+				  } else
+				    {
+					  episodeDate = format1.format(calendar.getTime());
+				    }
+				}
+			  WebElement episodDateElement = driver.findElement(By.xpath(investigationTab + "//following::span[text()='Episode Date']/following::lightning-formatted-text[1]"));
+			  System.out.println(episodDateElement.getText());
+			  action = "Validate Episode Date";
+			  if(episodDateElement.getText()!=null) {
+				  if(episodDateElement.getText().contains(episodeDate))
+				  test.pass(action + "-" + episodeDate);
+				  else
+					  test.fail("Episode Date does not match expected value: actual="+ episodDateElement.getText() + " expected=" + episodeDate);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+		}catch (Exception e){
 			test.fail(action + " - failed");
 			throw e;
 		}

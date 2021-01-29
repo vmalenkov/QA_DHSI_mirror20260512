@@ -117,7 +117,12 @@ public class ClientsActions extends BaseAction{
 			  
 			  action = "Enter first name";
 				if(Clients.verifyPresent_FirstNameTextBox(driver, properties)!=null) {
-					  Clients.fill_FirstNameTextBox(firstName,1000);
+					  //Clients.click_FirstNameTextBox(properties);
+					  Clients.fill_FirstNameTextBox("",2000);
+					  //Clients.getElement_FirstNameTextBox(driver, properties).sendKeys(firstName);
+					  ((JavascriptExecutor)driver).executeScript("arguments[0].value='" + firstName + "';", Clients.getElement_FirstNameTextBox(driver, properties));
+					  Thread.sleep(properties.waitShort*2);
+					  Clients.getElement_FirstNameTextBox(driver, properties).sendKeys(Keys.ENTER);
 					  test.pass(action + " "+ firstName +" - entered");
 				  }else {
 					  test.fail(action + " - not present");
@@ -125,7 +130,7 @@ public class ClientsActions extends BaseAction{
 			  Thread.sleep(properties.waitShort*2);
 			  action = "Enter last name";
 				if(Clients.verifyPresent_LastNameTextBox(driver, properties)!=null) {
-					  Clients.fill_LastNameTextBox(lastName,1000);
+					  Clients.fill_LastNameTextBox(lastName,2000);
 					  test.pass(action + " "+ lastName +" - entered");
 				  }else {
 					  test.fail(action + " - not present");
@@ -202,7 +207,8 @@ public class ClientsActions extends BaseAction{
 		String action = "";
 		String linkText="";
 		try{
-			//pageObjects.CCM.Investigations investigations = (pageObjects.CCM.Investigations)BasePage.getWebPage(pageObjects.CCM.Investigations.PAGE, driver);
+			pageObjects.CCM.Modules modules = (pageObjects.CCM.Modules)BasePage.getWebPage(pageObjects.CCM.Modules.PAGE, driver);
+			//((JavascriptExecutor)driver).executeScript("arguments[0].blur();", modules.getElement_SearchButton(driver, properties));
 			action = "Search Client";
 			appModules.CCM.ModulesAction.GlobalSearch(driver, properties, test, searchString);
 			Thread.sleep(properties.waitShort);

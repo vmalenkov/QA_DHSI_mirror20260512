@@ -55,6 +55,9 @@ private WebElement GlobalSearchTextBox;
 @SearchWith (inPage = Modules.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchButton")
 private WebElement SearchButton;
 
+@SearchWith (inPage = Modules.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CloseButton")
+private WebElement CloseButton;
+
 public void click_ContactTracingLabel(Properties properties){
 ContactTracingLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -969,6 +972,63 @@ return waitForObject(driver, properties, Modules.PAGE, "SearchButton");
 return null;
 }
 }
+
+public void click_CloseButton(Properties properties){
+CloseButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CloseButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CloseButton).click(CloseButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CloseButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CloseButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CloseButton(String attributeName, String expectedValue){
+if(CloseButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CloseButton(WebDriver driver, Properties properties){
+if (getElement_CloseButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Modules.PAGE, "CloseButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CloseButton(driver, properties)==null) return null;
+}
+CloseButton.isDisplayed();
+return CloseButton;
+}
+
+public WebElement verifyEnabled_CloseButton(Properties properties) throws Exception {
+try{
+CloseButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CloseButton.isEnabled()) {
+throw new Exception("CloseButton is not Enabled");
+}
+return CloseButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CloseButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Modules.PAGE, "CloseButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -1040,6 +1100,12 @@ test.pass(action + " - verified");
 }
 action = "Modules [SearchButton]";
 if (verifyPresent_SearchButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Modules [CloseButton]";
+if (verifyPresent_CloseButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

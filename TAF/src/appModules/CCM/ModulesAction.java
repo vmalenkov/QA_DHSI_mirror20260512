@@ -1,5 +1,7 @@
 package appModules.CCM;
 
+import java.util.List;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
 //import org.junit.Assert;
@@ -251,6 +253,23 @@ public class ModulesAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void closeAllTabs(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
+		String action = "";
+		try{
+			pageObjects.CCM.Modules modules = (pageObjects.CCM.Modules)BasePage.getWebPage(pageObjects.CCM.Modules.PAGE, driver);
+			action = "Close all tabs";
+			String closeButton = ".//div[@data-aura-class='oneConsoleTabContainer']//button[contains(@title,'Close')]";
+			List<WebElement> closeButtons = driver.findElements(By.xpath(closeButton));
+			for(int i=0; i<closeButtons.size()-1; i++) {
+				modules.click_CloseButton(properties);
+				Thread.sleep(properties.waitShort*2);
+			}
 		}catch (Exception e){
 			test.fail(action + " - failed");
 			throw e;

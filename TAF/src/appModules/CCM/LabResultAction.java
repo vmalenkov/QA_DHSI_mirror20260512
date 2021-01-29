@@ -14,6 +14,7 @@ import org.openqa.selenium.support.PageFactory;
 
 import com.aventstack.extentreports.ExtentTest;
 
+import ae.common.data.Client;
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import pageObjects.BasePage.IdentifierType;
@@ -31,63 +32,54 @@ public class LabResultAction extends BaseAction{
 		String action = "";
 		try{
 			  Actions actions = new Actions(driver);
-			  pageObjects.CCM.Investigations investigations = (pageObjects.CCM.Investigations)BasePage.getWebPage(pageObjects.CCM.Investigations.PAGE, driver);
+			  String clientTab = "//div[@aria-label='Subtabs for " + Client.FirstName + " " + Client.LastName + "']";
+			  WebElement element = driver.findElement(By.xpath(clientTab + "//following::a[@title='Outreach Underway']"));
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", element);
+			  Thread.sleep(properties.waitShort);
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].click();", element);
+			  pageObjects.CCM.Investigations investigations1 = (pageObjects.CCM.Investigations)BasePage.getWebPage(pageObjects.CCM.Investigations.PAGE, driver);
 			  pageObjects.CCM.LabResults labResult = (pageObjects.CCM.LabResults)BasePage.getWebPage(pageObjects.CCM.LabResults.PAGE, driver);
-			  try {
-				    long lastHeight = (long) ((JavascriptExecutor)driver).executeScript("return document.body.scrollHeight");
-
-				    while (true) {
-				        //((JavascriptExecutor) driver).executeScript("window.scrollTo(0, document.body.scrollHeight);");
-				    	actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
-				    	Thread.sleep(2000);
-
-				        long newHeight = (long) ((JavascriptExecutor) driver).executeScript("return document.body.scrollHeight");
-				        if (newHeight == lastHeight) {
-				            break;
-				        }
-				        lastHeight = newHeight;
-				    }
-				} catch (InterruptedException e) {
-				    e.printStackTrace();
-				}
 			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
 			  Thread.sleep(properties.waitShort);
-			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_DetailsLabel(driver, properties));
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations1.getElement_DetailsLabel(driver, properties));
 			  Thread.sleep(properties.waitShort);
-			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_VirtualAssistantLabel(driver, properties));
-			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations1.getElement_VirtualAssistantLabel(driver, properties));
+			  //actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
 			  Thread.sleep(properties.waitShort);
-			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_FollowUpLabel(driver, properties));
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations1.getElement_FollowUpLabel(driver, properties));
 			  Thread.sleep(properties.waitShort);
-			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_PermanentAddressLabel(driver, properties));
-			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations1.getElement_PermanentAddressLabel(driver, properties));
+			  //actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
 			  Thread.sleep(properties.waitShort);
-			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_CurrentAddressLabel(driver, properties));
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations1.getElement_CurrentAddressLabel(driver, properties));
 			  Thread.sleep(properties.waitShort);
-			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_EpidemiologicalInfoLabel(driver, properties));
-			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations1.getElement_EpidemiologicalInfoLabel(driver, properties));
+			  //actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
 			  Thread.sleep(properties.waitShort);
-			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_InvestigationClosureLabel(driver, properties));
-			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations1.getElement_InvestigationClosureLabel(driver, properties));
+			  //actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
 			  Thread.sleep(properties.waitShort);
-			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
+			  //actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
 			  Thread.sleep(properties.waitShort);
-			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_SourceSystemTextBox(driver, properties));
-			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
+			  //((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations1.getElement_SourceSystemTextBox(driver, properties));
+			  //actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
 			  Thread.sleep(properties.waitShort*3);
-			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
-			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_MonitoringEventsLabel(driver, properties));
-			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
-			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_VANotesLabel(driver, properties));
-			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
+			  //actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations1.getElement_MonitoringEventsLabel(driver, properties));
+			  //actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations1.getElement_VANotesLabel(driver, properties));
+			  //actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
 			  Thread.sleep(properties.waitShort*3);
-			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_ClinicalNotesLabel(driver, properties));
-			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations1.getElement_ClinicalNotesLabel(driver, properties));
+			  //actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
 			  Thread.sleep(properties.waitShort*3);
-			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations.getElement_LabResultsLabel(driver, properties));
+			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", investigations1.getElement_LabResultsLabel(driver, properties));
+			  WebElement newLabResultButton = driver.findElement(By.xpath(clientTab + "//following::span[text()='Lab Results']/following::a[1]"));
+			  
 			  action = "Click create New Lab Result";
-			  if(investigations.verifyPresent_LabResultsLabel(driver, properties)!=null) {
-				  labResult.click_NewButton_JavascriptExecutor(driver, properties);
+			  if(labResult.verifyPresent_NewButton(driver, properties)!=null) {
+				  //labResult.click_NewButton_JavascriptExecutor(driver, properties);
+				  ((JavascriptExecutor)driver).executeScript("arguments[0].click();", newLabResultButton);
 				  Thread.sleep(properties.waitShort*5);
 				  if(labResult.getText_NewLabResultsLabel().equals("New Lab Results")) {
 				  test.pass(action);
@@ -107,8 +99,7 @@ public class LabResultAction extends BaseAction{
 					  WebElement searchLabName = driver.findElement(By.xpath(reportingLabNameElement));
 					  Thread.sleep(properties.waitShort*2);
 					  ((JavascriptExecutor)driver).executeScript("arguments[0].click();", searchLabName);
-					  //searchList.click();
-				     test.pass(action);
+					  test.pass(action);
 				   }else {
 					  test.fail(action + " - failed");
 				     }
@@ -116,6 +107,15 @@ public class LabResultAction extends BaseAction{
 				  test.fail(action + " - not present");
 			     }
 			  Thread.sleep(properties.waitShort);
+		/*	  action = "Enter Test Name";
+			  if(labResult.verifyPresent_TestNameTextBox(driver, properties)!=null) {
+				  labResult.click_TestNameTextBox(properties);
+				  ((JavascriptExecutor)driver).executeScript("arguments[0].value='XXSupportTest';", labResult.getElement_TestNameTextBox(driver, properties));
+				  //labResult.fill_TestNameTextBox("XXSupportTest", 2000); 
+			     }else {
+				  test.fail(action + " - not present");
+			     } 
+			  Thread.sleep(properties.waitShort);    */
 			  action = "Select Test Code";
 			  if(labResult.verifyPresent_TestCodeLabel(driver, properties)!=null) {
 				  if(!testCode.equals("") && !testCode.equals(null)) {
@@ -125,8 +125,7 @@ public class LabResultAction extends BaseAction{
 					  WebElement searchTestCode = driver.findElement(By.xpath(testCodeElement));
 					  Thread.sleep(properties.waitShort*2);
 					  ((JavascriptExecutor)driver).executeScript("arguments[0].click();", searchTestCode);
-					  //searchList.click();
-				     test.pass(action);
+					  test.pass(action);
 				   }else {
 					  test.fail(action + " - failed");
 				     }
@@ -143,8 +142,7 @@ public class LabResultAction extends BaseAction{
 					  WebElement searchInterpretationValue = driver.findElement(By.xpath(interpretationValueElement));
 					  Thread.sleep(properties.waitShort*2);
 					  ((JavascriptExecutor)driver).executeScript("arguments[0].click();", searchInterpretationValue);
-					  //searchList.click();
-				     test.pass(action);
+					  test.pass(action);
 				   }else {
 					  test.fail(action + " - failed");
 				     }
@@ -173,8 +171,18 @@ public class LabResultAction extends BaseAction{
 			    action = "Enter Collection Date";
 			    if(labResult.verifyPresent_CollectionDateTextBox(driver, properties)!=null) {
 			    	labResult.click_CollectionDateTextBox(properties);
+			        //Thread.sleep(properties.waitShort);
+				    //((JavascriptExecutor)driver).executeScript("arguments[0].value='" + collectionDate + "';", labResult.getElement_CollectionDateTextBox(driver, properties));
+			        labResult.fill_CollectionDateTextBox("", 2000);
+			        labResult.getElement_CollectionDateTextBox(driver, properties).sendKeys(collectionDate);
+			        labResult.getElement_CollectionDateTextBox(driver, properties).sendKeys(Keys.ENTER);
 			        Thread.sleep(properties.waitShort);
-				    ((JavascriptExecutor)driver).executeScript("arguments[0].value='" + collectionDate + "';", labResult.getElement_CollectionDateTextBox(driver, properties));
+			        if(labResult.getText_CollectionDateTextBox().equals("") || labResult.getText_CollectionDateTextBox().equals(null)) {
+			        	labResult.getElement_CollectionDateTextBox(driver, properties).sendKeys(collectionDate);
+				        labResult.getElement_CollectionDateTextBox(driver, properties).sendKeys(Keys.ENTER);
+			        }
+			        labResult.fill_CollectionDateTimeTextBox("12:00 AM", 1000);
+			        labResult.getElement_CollectionDateTimeTextBox(driver, properties).sendKeys(Keys.ENTER);
 				    test.pass(action + "-" + collectionDate);
 			     }else {
 				  test.fail(action + " - not present");
@@ -182,8 +190,8 @@ public class LabResultAction extends BaseAction{
 			  }
 			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();
 			  Thread.sleep(properties.waitShort*2);
-			  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", labResult.getElement_ReportedDateTextBox(driver, properties));
-			  Thread.sleep(properties.waitShort*2);
+	   /*		  ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", labResult.getElement_ReportedDateTextBox(driver, properties));
+			  //actions.sendKeys(Keys.ENTER).perform();
 			  Thread.sleep(properties.waitShort);
 			  if(!reportedDate.equals("") && !reportedDate.equals(null))
 			  {
@@ -204,27 +212,38 @@ public class LabResultAction extends BaseAction{
 			    if(labResult.verifyPresent_ReportedDateTextBox(driver, properties)!=null) {
 			    	labResult.click_ReportedDateTextBox(properties);
 			    	Thread.sleep(properties.waitShort);
-				    ((JavascriptExecutor)driver).executeScript("arguments[0].value='" + reportedDate + "';", labResult.getElement_ReportedDateTextBox(driver, properties));
-				    test.pass(action + "-" + reportedDate);
+				    //((JavascriptExecutor)driver).executeScript("arguments[0].value='" + reportedDate + "';", labResult.getElement_ReportedDateTextBox(driver, properties));
+				    //((JavascriptExecutor)driver).executeScript("arguments[0].sendKeys(Keys.ENTER);", labResult.getElement_ReportedDateTextBox(driver, properties));
+			    	labResult.fill_ReportedDateTextBox(reportedDate, 2000);
+			    	labResult.getElement_ReportedDateTextBox(driver, properties).sendKeys(reportedDate);
+				    labResult.getElement_ReportedDateTextBox(driver, properties).sendKeys(Keys.ENTER);
+			    	labResult.fill_ReportedDateTimeTextBox("12:00 AM", 1000);
+			    	labResult.getElement_ReportedDateTimeTextBox(driver, properties).sendKeys(Keys.ENTER);
+			    	test.pass(action + "-" + reportedDate);
 			     }else {
 				  test.fail(action + " - not present");
 			     }
-			  }
+			  } */
 			 
 			  action = "Save Lab Result";
 			    if(labResult.verifyPresent_SaveButton(driver, properties)!=null) {
 			    	labResult.click_SaveButton(properties);
 				  Thread.sleep(properties.waitShort*6);
-				  if(!labResult.getText_NewLabResultValueLabel().equals(null) && !labResult.getText_NewLabResultValueLabel().equals("")) {
-				  test.pass(action + "-" + labResult.getText_NewLabResultValueLabel());
-				  Thread.sleep(properties.waitShort*6);
-				  driver.findElement(By.xpath(".//button[@title='Close "+ labResult.getText_NewLabResultValueLabel() +"']")).click();
+				  //System.out.println("Lab result element:" + labResult.getXPATH(labResult.getElement_NewLabResultValueLabel(driver, properties)));
+				  WebElement labResultTitle = driver.findElement(By.xpath(clientTab + "/following::section[@class='tabContent active oneConsoleTab']" + labResult.getXPATH(labResult.getElement_NewLabResultValueLabel(driver, properties))));
+				  //((JavascriptExecutor)driver).executeScript("arguments[0].Click();", element);
+				  
+				  if(!labResultTitle.getText().equals(null) && !labResultTitle.getText().equals("")) {
+				  test.pass(action + "-" + labResultTitle.getText());
+				  Thread.sleep(properties.waitShort*2);
+				  driver.findElement(By.xpath(".//button[@title='Close "+ labResultTitle.getText() +"']")).click();
 				  } else {
 					  test.fail(action + " - not saved");
 				  }
 			     }else {
 				  test.fail(action + " - not present");
 			     }
+			    
 			}catch (Exception e){
 			test.fail(action + " - failed");
 			throw e;

@@ -4,6 +4,7 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
 //import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 //import org.openqa.selenium.WebElement;
@@ -26,7 +27,6 @@ public class LoginAction extends BaseAction{
 		
 		try{
 			pageObjects.CCM.Login login = (pageObjects.CCM.Login)BasePage.getWebPage(pageObjects.CCM.Login.PAGE, driver);
-			
 			action = "LoginPage";
 			EnterCredentialsAndLogin(login,new String[]{ user, psw},properties);
 			test.pass(action + " - submitted");
@@ -62,14 +62,20 @@ public class LoginAction extends BaseAction{
 			  } else {
 				  test.fail(action + " - not present");
 			  }
+			Thread.sleep(properties.waitShort * 5);
 			action = "Verify Contact Tracing title present";
 			if(login.verifyPresent_ContactTracingLabel(driver, properties)!=null) {
 				  test.pass(action);
+				  
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-		
+			try {
+			     ModulesAction.closeAllTabs(driver, properties, test);
+			}catch (NoSuchElementException e){
+				
+			}
 		}catch (Exception e){
 			test.fail(action + " - failed");
 			throw e;

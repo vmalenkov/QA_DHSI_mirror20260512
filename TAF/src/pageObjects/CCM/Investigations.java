@@ -121,11 +121,11 @@ private WebElement GroupTextBox;
 @SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EditGroupButton")
 private WebElement EditGroupButton;
 
-@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TeamsTextBox")
-private WebElement TeamsTextBox;
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TeamTextBox")
+private WebElement TeamTextBox;
 
-@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EditTeamsButton")
-private WebElement EditTeamsButton;
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EditTeamButton")
+private WebElement EditTeamButton;
 
 @SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "VirtualAssistantLabel")
 private WebElement VirtualAssistantLabel;
@@ -626,6 +626,9 @@ return defaultvalue_NewInvestigationLabel;
 
 @SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CaseInvestigationLabel")
 private WebElement CaseInvestigationLabel;
+
+@SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AEFIInvestigationLabel")
+private WebElement AEFIInvestigationLabel;
 
 @SearchWith (inPage = Investigations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ContactOutreachInvestigationLabel")
 private WebElement ContactOutreachInvestigationLabel;
@@ -3471,139 +3474,139 @@ return null;
 }
 }
 
-public void fill_TeamsTextBox(String expectedValue, long millis) throws Exception {
-TeamsTextBox.clear();
+public void fill_TeamTextBox(String expectedValue, long millis) throws Exception {
+TeamTextBox.clear();
 if(expectedValue.trim().length()>0){
-TeamsTextBox.sendKeys(expectedValue);
+TeamTextBox.sendKeys(expectedValue);
 if(millis >0) {Thread.sleep(millis);}
 }
 }
 
-public  void clear_TeamsTextBox(Properties properties){
-TeamsTextBox.clear();
+public  void clear_TeamTextBox(Properties properties){
+TeamTextBox.clear();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_TeamsTextBox(Properties properties){
-TeamsTextBox.click();
+public void click_TeamTextBox(Properties properties){
+TeamTextBox.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_TeamsTextBox(){
-return TeamsTextBox.getAttribute("value");
+public String getText_TeamTextBox(){
+return TeamTextBox.getAttribute("value");
 }
 
-public void assertText_TeamsTextBox(String expectedValue){
-Assert.assertEquals(expectedValue, TeamsTextBox.getText());
+public void assertText_TeamTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, TeamTextBox.getText());
 }
 
-public boolean verifyText_TeamsTextBox(String expectedValue){
-if(TeamsTextBox.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyText_TeamTextBox(String expectedValue){
+if(TeamTextBox.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_TeamsTextBox(String attributeName, String expectedValue){
-if(TeamsTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_TeamTextBox(String attributeName, String expectedValue){
+if(TeamTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_TeamsTextBox(WebDriver driver, Properties properties){
-if (getElement_TeamsTextBox(driver, properties) == null) {
+public WebElement verifyPresent_TeamTextBox(WebDriver driver, Properties properties){
+if (getElement_TeamTextBox(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(Investigations.PAGE, "TeamsTextBox");
+ObjectRepository.updateRepository(Investigations.PAGE, "TeamTextBox");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_TeamsTextBox(driver, properties)==null) return null;
+if (getElement_TeamTextBox(driver, properties)==null) return null;
 }
-TeamsTextBox.isDisplayed();
-return TeamsTextBox;
+TeamTextBox.isDisplayed();
+return TeamTextBox;
 }
 
-public WebElement verifyEnabled_TeamsTextBox(Properties properties) throws Exception {
+public WebElement verifyEnabled_TeamTextBox(Properties properties) throws Exception {
 try{
-TeamsTextBox.isDisplayed();
+TeamTextBox.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!TeamsTextBox.isEnabled()) {
-throw new Exception("TeamsTextBox is not Enabled");
+if(!TeamTextBox.isEnabled()) {
+throw new Exception("TeamTextBox is not Enabled");
 }
-return TeamsTextBox;
+return TeamTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_TeamsTextBox(WebDriver driver, Properties properties){
+public WebElement getElement_TeamTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, Investigations.PAGE, "TeamsTextBox");
+return waitForObject(driver, properties, Investigations.PAGE, "TeamTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_TeamsTextBox(WebDriver driver, Properties properties){
+public void hoverover_TeamTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(TeamsTextBox).perform();
-TeamsTextBox.click();
+builder.moveToElement(TeamTextBox).perform();
+TeamTextBox.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_EditTeamsButton(Properties properties){
-EditTeamsButton.click();
+public void click_EditTeamButton(Properties properties){
+EditTeamButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_EditTeamsButton_Actions(WebDriver driver, Properties properties){
+public void click_EditTeamButton_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(EditTeamsButton).click(EditTeamsButton).perform();
+builder.moveToElement(EditTeamButton).click(EditTeamButton).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_EditTeamsButton_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_EditTeamButton_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", EditTeamsButton);
+executor.executeScript("arguments[0].click();window.focus();", EditTeamButton);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_EditTeamsButton(String attributeName, String expectedValue){
-if(EditTeamsButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_EditTeamButton(String attributeName, String expectedValue){
+if(EditTeamButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_EditTeamsButton(WebDriver driver, Properties properties){
-if (getElement_EditTeamsButton(driver, properties) == null) {
+public WebElement verifyPresent_EditTeamButton(WebDriver driver, Properties properties){
+if (getElement_EditTeamButton(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(Investigations.PAGE, "EditTeamsButton");
+ObjectRepository.updateRepository(Investigations.PAGE, "EditTeamButton");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_EditTeamsButton(driver, properties)==null) return null;
+if (getElement_EditTeamButton(driver, properties)==null) return null;
 }
-EditTeamsButton.isDisplayed();
-return EditTeamsButton;
+EditTeamButton.isDisplayed();
+return EditTeamButton;
 }
 
-public WebElement verifyEnabled_EditTeamsButton(Properties properties) throws Exception {
+public WebElement verifyEnabled_EditTeamButton(Properties properties) throws Exception {
 try{
-EditTeamsButton.isDisplayed();
+EditTeamButton.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!EditTeamsButton.isEnabled()) {
-throw new Exception("EditTeamsButton is not Enabled");
+if(!EditTeamButton.isEnabled()) {
+throw new Exception("EditTeamButton is not Enabled");
 }
-return EditTeamsButton;
+return EditTeamButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_EditTeamsButton(WebDriver driver, Properties properties){
+public WebElement getElement_EditTeamButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, Investigations.PAGE, "EditTeamsButton");
+return waitForObject(driver, properties, Investigations.PAGE, "EditTeamButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -15300,6 +15303,86 @@ public void hoverover_CaseInvestigationLabel(WebDriver driver, Properties proper
 Actions builder = new Actions(driver);
 builder.moveToElement(CaseInvestigationLabel).perform();
 CaseInvestigationLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AEFIInvestigationLabel(Properties properties){
+AEFIInvestigationLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AEFIInvestigationLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AEFIInvestigationLabel).click(AEFIInvestigationLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AEFIInvestigationLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AEFIInvestigationLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AEFIInvestigationLabel(){
+return AEFIInvestigationLabel.getText();
+}
+
+public void assertText_AEFIInvestigationLabel(String expectedValue){
+Assert.assertEquals(expectedValue, AEFIInvestigationLabel.getText());
+}
+
+public boolean verifyText_AEFIInvestigationLabel(String expectedValue){
+if(AEFIInvestigationLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AEFIInvestigationLabel(String attributeName, String expectedValue){
+if(AEFIInvestigationLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AEFIInvestigationLabel(WebDriver driver, Properties properties){
+if (getElement_AEFIInvestigationLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Investigations.PAGE, "AEFIInvestigationLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AEFIInvestigationLabel(driver, properties)==null) return null;
+}
+AEFIInvestigationLabel.isDisplayed();
+return AEFIInvestigationLabel;
+}
+
+public WebElement verifyEnabled_AEFIInvestigationLabel(Properties properties) throws Exception {
+try{
+AEFIInvestigationLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AEFIInvestigationLabel.isEnabled()) {
+throw new Exception("AEFIInvestigationLabel is not Enabled");
+}
+return AEFIInvestigationLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AEFIInvestigationLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Investigations.PAGE, "AEFIInvestigationLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AEFIInvestigationLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AEFIInvestigationLabel).perform();
+AEFIInvestigationLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -27764,14 +27847,14 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "Investigations [TeamsTextBox]";
-if (verifyPresent_TeamsTextBox(driver, properties) == null) {
+action = "Investigations [TeamTextBox]";
+if (verifyPresent_TeamTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "Investigations [EditTeamsButton]";
-if (verifyPresent_EditTeamsButton(driver, properties) == null) {
+action = "Investigations [EditTeamButton]";
+if (verifyPresent_EditTeamButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -28762,6 +28845,12 @@ test.pass(action + " - verified");
 }
 action = "Investigations [CaseInvestigationLabel]";
 if (verifyPresent_CaseInvestigationLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Investigations [AEFIInvestigationLabel]";
+if (verifyPresent_AEFIInvestigationLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
