@@ -78,8 +78,9 @@ public class eHealthPortalAction extends BaseAction{
 			
 			action = "LoginPage_PPE [eHealth Portal - Panorama Immunization Link]";
 			//eHealthPortalPage.wait_PanoramaLink(driver);
-			//eHealthPortalPage.click_PanoramaLink();  AK
-			eHealthPortalPage.hoverover_ApplicationMenuLink(driver, properties);
+			//eHealthPortalPage.click_PanoramaLink(); //AK
+			//eHealthPortalPage.hoverover_ApplicationMenuLink(driver, properties);
+			//Thread.sleep(properties.waitShort*2);
 			eHealthPortalPage.click_PanoramaImmunizationPPELink(properties);
 			test.pass(action + " - clicked");
 		  

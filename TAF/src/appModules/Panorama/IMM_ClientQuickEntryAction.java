@@ -186,7 +186,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  action = "Search Client Page [Click Client Quick Entry button]";
 			  if(clientSearchPage2.verifyPresent_ClientQuickEntryButton(driver, properties)!=null) {
 				  clientSearchPage2.waitForDisabledElement(driver, clientSearchPage2.getElement_ClientQuickEntryButton(driver, properties), properties);
-				  clientSearchPage2.click_ClientQuickEntryButton(properties);
+				  clientSearchPage2.click_ClientQuickEntryButton_JavascriptExecutor(driver, properties);
 				  test.pass(action + " - clicked");
 				  Thread.sleep(properties.waitLong);
 			  }else {
@@ -600,7 +600,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 
                      action = "Search Client Page [Click Client Quick Entry button]";
                      if(clientSearchPage.verifyPresent_ClientQuickEntryButton(driver, properties)!=null) {
-                        clientSearchPage.click_ClientQuickEntryButton(properties);
+                        clientSearchPage.click_ClientQuickEntryButton_JavascriptExecutor(driver, properties);
                         test.pass(action + " - clicked");
                         Thread.sleep(properties.waitLong * 2);
                      }else {
