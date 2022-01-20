@@ -1,0 +1,1285 @@
+package pageObjects.CPP;
+import java.util.List;
+import org.junit.Assert;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
+import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
+import selenium_custom.support.pagefactory.SearchWith;
+import com.aventstack.extentreports.ExtentTest;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.PageFactory;
+import utility.Properties;
+import utility.ObjectRepository;
+
+public class VABProxyInfo extends  pageObjects.BasePage {
+
+public static final String PAGE = "CPP.VABProxyInfo";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_CPP.json";
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "YesRadioButton")
+private WebElement YesRadioButton;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NoRadioButton")
+private WebElement NoRadioButton;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProxyNameTextBox")
+private WebElement ProxyNameTextBox;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProxyPhoneTextBox")
+private WebElement ProxyPhoneTextBox;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RelationshipLabel")
+private WebElement RelationshipLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ParentLabel")
+private WebElement ParentLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SpouseLabel")
+private WebElement SpouseLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ChildLabel")
+private WebElement ChildLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FriendLabel")
+private WebElement FriendLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "GrandparentLabel")
+private WebElement GrandparentLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RoommateLabel")
+private WebElement RoommateLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "POALabel")
+private WebElement POALabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SDMLabel")
+private WebElement SDMLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OtherLabel")
+private WebElement OtherLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ContinueButton")
+private WebElement ContinueButton;
+
+public boolean verifyAttribute_YesRadioButton(String attributeName, String expectedValue){
+if(YesRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_YesRadioButton(WebDriver driver, Properties properties){
+if (getElement_YesRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "YesRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_YesRadioButton(driver, properties)==null) return null;
+}
+YesRadioButton.isDisplayed();
+return YesRadioButton;
+}
+
+public WebElement verifyEnabled_YesRadioButton(Properties properties) throws Exception {
+try{
+YesRadioButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!YesRadioButton.isEnabled()) {
+throw new Exception("YesRadioButton is not Enabled");
+}
+return YesRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_YesRadioButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "YesRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_YesRadioButton(Properties properties){
+if(!YesRadioButton.isSelected()){
+YesRadioButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_YesRadioButton(){
+return YesRadioButton.isSelected();
+}
+
+public boolean verifyAttribute_NoRadioButton(String attributeName, String expectedValue){
+if(NoRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NoRadioButton(WebDriver driver, Properties properties){
+if (getElement_NoRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "NoRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NoRadioButton(driver, properties)==null) return null;
+}
+NoRadioButton.isDisplayed();
+return NoRadioButton;
+}
+
+public WebElement verifyEnabled_NoRadioButton(Properties properties) throws Exception {
+try{
+NoRadioButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NoRadioButton.isEnabled()) {
+throw new Exception("NoRadioButton is not Enabled");
+}
+return NoRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NoRadioButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "NoRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_NoRadioButton(Properties properties){
+if(!NoRadioButton.isSelected()){
+NoRadioButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_NoRadioButton(){
+return NoRadioButton.isSelected();
+}
+
+public void fill_ProxyNameTextBox(String expectedValue, long millis) throws Exception {
+ProxyNameTextBox.clear();
+if(expectedValue.trim().length()>0){
+ProxyNameTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ProxyNameTextBox(Properties properties){
+ProxyNameTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ProxyNameTextBox(Properties properties){
+ProxyNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ProxyNameTextBox(){
+return ProxyNameTextBox.getAttribute("value");
+}
+
+public void assertText_ProxyNameTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ProxyNameTextBox.getText());
+}
+
+public boolean verifyText_ProxyNameTextBox(String expectedValue){
+if(ProxyNameTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ProxyNameTextBox(String attributeName, String expectedValue){
+if(ProxyNameTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ProxyNameTextBox(WebDriver driver, Properties properties){
+if (getElement_ProxyNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "ProxyNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProxyNameTextBox(driver, properties)==null) return null;
+}
+ProxyNameTextBox.isDisplayed();
+return ProxyNameTextBox;
+}
+
+public WebElement verifyEnabled_ProxyNameTextBox(Properties properties) throws Exception {
+try{
+ProxyNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ProxyNameTextBox.isEnabled()) {
+throw new Exception("ProxyNameTextBox is not Enabled");
+}
+return ProxyNameTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ProxyNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "ProxyNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ProxyNameTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ProxyNameTextBox).perform();
+ProxyNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_ProxyPhoneTextBox(String expectedValue, long millis) throws Exception {
+ProxyPhoneTextBox.clear();
+if(expectedValue.trim().length()>0){
+ProxyPhoneTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ProxyPhoneTextBox(Properties properties){
+ProxyPhoneTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ProxyPhoneTextBox(Properties properties){
+ProxyPhoneTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ProxyPhoneTextBox(){
+return ProxyPhoneTextBox.getAttribute("value");
+}
+
+public void assertText_ProxyPhoneTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ProxyPhoneTextBox.getText());
+}
+
+public boolean verifyText_ProxyPhoneTextBox(String expectedValue){
+if(ProxyPhoneTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ProxyPhoneTextBox(String attributeName, String expectedValue){
+if(ProxyPhoneTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ProxyPhoneTextBox(WebDriver driver, Properties properties){
+if (getElement_ProxyPhoneTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "ProxyPhoneTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProxyPhoneTextBox(driver, properties)==null) return null;
+}
+ProxyPhoneTextBox.isDisplayed();
+return ProxyPhoneTextBox;
+}
+
+public WebElement verifyEnabled_ProxyPhoneTextBox(Properties properties) throws Exception {
+try{
+ProxyPhoneTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ProxyPhoneTextBox.isEnabled()) {
+throw new Exception("ProxyPhoneTextBox is not Enabled");
+}
+return ProxyPhoneTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ProxyPhoneTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "ProxyPhoneTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ProxyPhoneTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ProxyPhoneTextBox).perform();
+ProxyPhoneTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RelationshipLabel(Properties properties){
+RelationshipLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RelationshipLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RelationshipLabel).click(RelationshipLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RelationshipLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RelationshipLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RelationshipLabel(){
+return RelationshipLabel.getText();
+}
+
+public void assertText_RelationshipLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RelationshipLabel.getText());
+}
+
+public boolean verifyText_RelationshipLabel(String expectedValue){
+if(RelationshipLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RelationshipLabel(String attributeName, String expectedValue){
+if(RelationshipLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RelationshipLabel(WebDriver driver, Properties properties){
+if (getElement_RelationshipLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "RelationshipLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RelationshipLabel(driver, properties)==null) return null;
+}
+RelationshipLabel.isDisplayed();
+return RelationshipLabel;
+}
+
+public WebElement verifyEnabled_RelationshipLabel(Properties properties) throws Exception {
+try{
+RelationshipLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RelationshipLabel.isEnabled()) {
+throw new Exception("RelationshipLabel is not Enabled");
+}
+return RelationshipLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RelationshipLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "RelationshipLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RelationshipLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RelationshipLabel).perform();
+RelationshipLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ParentLabel(Properties properties){
+ParentLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ParentLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ParentLabel).click(ParentLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ParentLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ParentLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ParentLabel(){
+return ParentLabel.getText();
+}
+
+public void assertText_ParentLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ParentLabel.getText());
+}
+
+public boolean verifyText_ParentLabel(String expectedValue){
+if(ParentLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ParentLabel(String attributeName, String expectedValue){
+if(ParentLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ParentLabel(WebDriver driver, Properties properties){
+if (getElement_ParentLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "ParentLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ParentLabel(driver, properties)==null) return null;
+}
+ParentLabel.isDisplayed();
+return ParentLabel;
+}
+
+public WebElement verifyEnabled_ParentLabel(Properties properties) throws Exception {
+try{
+ParentLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ParentLabel.isEnabled()) {
+throw new Exception("ParentLabel is not Enabled");
+}
+return ParentLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ParentLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "ParentLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ParentLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ParentLabel).perform();
+ParentLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SpouseLabel(Properties properties){
+SpouseLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SpouseLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SpouseLabel).click(SpouseLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SpouseLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SpouseLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_SpouseLabel(){
+return SpouseLabel.getText();
+}
+
+public void assertText_SpouseLabel(String expectedValue){
+Assert.assertEquals(expectedValue, SpouseLabel.getText());
+}
+
+public boolean verifyText_SpouseLabel(String expectedValue){
+if(SpouseLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_SpouseLabel(String attributeName, String expectedValue){
+if(SpouseLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SpouseLabel(WebDriver driver, Properties properties){
+if (getElement_SpouseLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "SpouseLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SpouseLabel(driver, properties)==null) return null;
+}
+SpouseLabel.isDisplayed();
+return SpouseLabel;
+}
+
+public WebElement verifyEnabled_SpouseLabel(Properties properties) throws Exception {
+try{
+SpouseLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SpouseLabel.isEnabled()) {
+throw new Exception("SpouseLabel is not Enabled");
+}
+return SpouseLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SpouseLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "SpouseLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SpouseLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SpouseLabel).perform();
+SpouseLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ChildLabel(Properties properties){
+ChildLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ChildLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ChildLabel).click(ChildLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ChildLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ChildLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ChildLabel(){
+return ChildLabel.getText();
+}
+
+public void assertText_ChildLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ChildLabel.getText());
+}
+
+public boolean verifyText_ChildLabel(String expectedValue){
+if(ChildLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ChildLabel(String attributeName, String expectedValue){
+if(ChildLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ChildLabel(WebDriver driver, Properties properties){
+if (getElement_ChildLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "ChildLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ChildLabel(driver, properties)==null) return null;
+}
+ChildLabel.isDisplayed();
+return ChildLabel;
+}
+
+public WebElement verifyEnabled_ChildLabel(Properties properties) throws Exception {
+try{
+ChildLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ChildLabel.isEnabled()) {
+throw new Exception("ChildLabel is not Enabled");
+}
+return ChildLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ChildLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "ChildLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ChildLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ChildLabel).perform();
+ChildLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FriendLabel(Properties properties){
+FriendLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FriendLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FriendLabel).click(FriendLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FriendLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", FriendLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_FriendLabel(){
+return FriendLabel.getText();
+}
+
+public void assertText_FriendLabel(String expectedValue){
+Assert.assertEquals(expectedValue, FriendLabel.getText());
+}
+
+public boolean verifyText_FriendLabel(String expectedValue){
+if(FriendLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_FriendLabel(String attributeName, String expectedValue){
+if(FriendLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_FriendLabel(WebDriver driver, Properties properties){
+if (getElement_FriendLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "FriendLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_FriendLabel(driver, properties)==null) return null;
+}
+FriendLabel.isDisplayed();
+return FriendLabel;
+}
+
+public WebElement verifyEnabled_FriendLabel(Properties properties) throws Exception {
+try{
+FriendLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!FriendLabel.isEnabled()) {
+throw new Exception("FriendLabel is not Enabled");
+}
+return FriendLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_FriendLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "FriendLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_FriendLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FriendLabel).perform();
+FriendLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_GrandparentLabel(Properties properties){
+GrandparentLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_GrandparentLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(GrandparentLabel).click(GrandparentLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_GrandparentLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", GrandparentLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_GrandparentLabel(){
+return GrandparentLabel.getText();
+}
+
+public void assertText_GrandparentLabel(String expectedValue){
+Assert.assertEquals(expectedValue, GrandparentLabel.getText());
+}
+
+public boolean verifyText_GrandparentLabel(String expectedValue){
+if(GrandparentLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_GrandparentLabel(String attributeName, String expectedValue){
+if(GrandparentLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_GrandparentLabel(WebDriver driver, Properties properties){
+if (getElement_GrandparentLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "GrandparentLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_GrandparentLabel(driver, properties)==null) return null;
+}
+GrandparentLabel.isDisplayed();
+return GrandparentLabel;
+}
+
+public WebElement verifyEnabled_GrandparentLabel(Properties properties) throws Exception {
+try{
+GrandparentLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!GrandparentLabel.isEnabled()) {
+throw new Exception("GrandparentLabel is not Enabled");
+}
+return GrandparentLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_GrandparentLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "GrandparentLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_GrandparentLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(GrandparentLabel).perform();
+GrandparentLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RoommateLabel(Properties properties){
+RoommateLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RoommateLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RoommateLabel).click(RoommateLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RoommateLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RoommateLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RoommateLabel(){
+return RoommateLabel.getText();
+}
+
+public void assertText_RoommateLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RoommateLabel.getText());
+}
+
+public boolean verifyText_RoommateLabel(String expectedValue){
+if(RoommateLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RoommateLabel(String attributeName, String expectedValue){
+if(RoommateLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RoommateLabel(WebDriver driver, Properties properties){
+if (getElement_RoommateLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "RoommateLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RoommateLabel(driver, properties)==null) return null;
+}
+RoommateLabel.isDisplayed();
+return RoommateLabel;
+}
+
+public WebElement verifyEnabled_RoommateLabel(Properties properties) throws Exception {
+try{
+RoommateLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RoommateLabel.isEnabled()) {
+throw new Exception("RoommateLabel is not Enabled");
+}
+return RoommateLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RoommateLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "RoommateLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RoommateLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RoommateLabel).perform();
+RoommateLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_POALabel(Properties properties){
+POALabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_POALabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(POALabel).click(POALabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_POALabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", POALabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_POALabel(){
+return POALabel.getText();
+}
+
+public void assertText_POALabel(String expectedValue){
+Assert.assertEquals(expectedValue, POALabel.getText());
+}
+
+public boolean verifyText_POALabel(String expectedValue){
+if(POALabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_POALabel(String attributeName, String expectedValue){
+if(POALabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_POALabel(WebDriver driver, Properties properties){
+if (getElement_POALabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "POALabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_POALabel(driver, properties)==null) return null;
+}
+POALabel.isDisplayed();
+return POALabel;
+}
+
+public WebElement verifyEnabled_POALabel(Properties properties) throws Exception {
+try{
+POALabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!POALabel.isEnabled()) {
+throw new Exception("POALabel is not Enabled");
+}
+return POALabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_POALabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "POALabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_POALabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(POALabel).perform();
+POALabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SDMLabel(Properties properties){
+SDMLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SDMLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SDMLabel).click(SDMLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SDMLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SDMLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_SDMLabel(){
+return SDMLabel.getText();
+}
+
+public void assertText_SDMLabel(String expectedValue){
+Assert.assertEquals(expectedValue, SDMLabel.getText());
+}
+
+public boolean verifyText_SDMLabel(String expectedValue){
+if(SDMLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_SDMLabel(String attributeName, String expectedValue){
+if(SDMLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SDMLabel(WebDriver driver, Properties properties){
+if (getElement_SDMLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "SDMLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SDMLabel(driver, properties)==null) return null;
+}
+SDMLabel.isDisplayed();
+return SDMLabel;
+}
+
+public WebElement verifyEnabled_SDMLabel(Properties properties) throws Exception {
+try{
+SDMLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SDMLabel.isEnabled()) {
+throw new Exception("SDMLabel is not Enabled");
+}
+return SDMLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SDMLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "SDMLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SDMLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SDMLabel).perform();
+SDMLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_OtherLabel(Properties properties){
+OtherLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_OtherLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(OtherLabel).click(OtherLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_OtherLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", OtherLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_OtherLabel(){
+return OtherLabel.getText();
+}
+
+public void assertText_OtherLabel(String expectedValue){
+Assert.assertEquals(expectedValue, OtherLabel.getText());
+}
+
+public boolean verifyText_OtherLabel(String expectedValue){
+if(OtherLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_OtherLabel(String attributeName, String expectedValue){
+if(OtherLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_OtherLabel(WebDriver driver, Properties properties){
+if (getElement_OtherLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "OtherLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_OtherLabel(driver, properties)==null) return null;
+}
+OtherLabel.isDisplayed();
+return OtherLabel;
+}
+
+public WebElement verifyEnabled_OtherLabel(Properties properties) throws Exception {
+try{
+OtherLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!OtherLabel.isEnabled()) {
+throw new Exception("OtherLabel is not Enabled");
+}
+return OtherLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_OtherLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "OtherLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_OtherLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(OtherLabel).perform();
+OtherLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ContinueButton(Properties properties){
+ContinueButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ContinueButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ContinueButton).click(ContinueButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ContinueButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ContinueButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ContinueButton(String attributeName, String expectedValue){
+if(ContinueButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ContinueButton(WebDriver driver, Properties properties){
+if (getElement_ContinueButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "ContinueButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ContinueButton(driver, properties)==null) return null;
+}
+ContinueButton.isDisplayed();
+return ContinueButton;
+}
+
+public WebElement verifyEnabled_ContinueButton(Properties properties) throws Exception {
+try{
+ContinueButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ContinueButton.isEnabled()) {
+throw new Exception("ContinueButton is not Enabled");
+}
+return ContinueButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ContinueButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "ContinueButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
+String action = "";
+try {
+action = "VABProxyInfo [YesRadioButton]";
+if (verifyPresent_YesRadioButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [NoRadioButton]";
+if (verifyPresent_NoRadioButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [ProxyNameTextBox]";
+if (verifyPresent_ProxyNameTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [ProxyPhoneTextBox]";
+if (verifyPresent_ProxyPhoneTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [RelationshipLabel]";
+if (verifyPresent_RelationshipLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [ParentLabel]";
+if (verifyPresent_ParentLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [SpouseLabel]";
+if (verifyPresent_SpouseLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [ChildLabel]";
+if (verifyPresent_ChildLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [FriendLabel]";
+if (verifyPresent_FriendLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [GrandparentLabel]";
+if (verifyPresent_GrandparentLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [RoommateLabel]";
+if (verifyPresent_RoommateLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [POALabel]";
+if (verifyPresent_POALabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [SDMLabel]";
+if (verifyPresent_SDMLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [OtherLabel]";
+if (verifyPresent_OtherLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [ContinueButton]";
+if (verifyPresent_ContinueButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+} catch (Exception e) {
+test.fail(action + " - failed");
+throw e;
+}}
+
+}

@@ -1,0 +1,87 @@
+package appModules.CPP;
+
+import java.util.concurrent.TimeUnit;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.FluentWait;
+
+import com.aventstack.extentreports.ExtentTest;
+import appModules.BaseAction;
+import pageObjects.BasePage;
+import utility.Properties;
+
+//import utility.ExcelUtils;
+
+public class CPPDownloadCertificatePageActions extends BaseAction{
+	public static String lastVaccineDate = "";
+	public static void verifyDownloadCertificatePage(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		pageObjects.CPP.DownloadCertificate downloadCertificate = (pageObjects.CPP.DownloadCertificate)BasePage.getWebPage(pageObjects.CPP.DownloadCertificate.PAGE, driver);
+		
+		try {
+			action = "Verify Download Certificate page loaded";
+			if(downloadCertificate.verifyPresent_TitleLabel(driver, properties)!=null) {
+				 if(downloadCertificate.verifyText_TitleLabel(downloadCertificate.defaultvalue_TitleLabel())) {
+					 test.pass(action + " - verified");
+				  }else {
+					  test.fail(action + " - Title [" + downloadCertificate.getText_TitleLabel() 
+					  				+ "] doesn't match expected [" + downloadCertificate.defaultvalue_TitleLabel() + "]");
+				  }
+				  //test.pass(action);
+				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(Properties.waitLong * 4);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+	}
+
+	public static void getLastVaccineDate(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		lastVaccineDate = "";
+		pageObjects.CPP.DownloadCertificate downloadCertificate = (pageObjects.CPP.DownloadCertificate)BasePage.getWebPage(pageObjects.CPP.DownloadCertificate.PAGE, driver);
+		
+		try {
+			action = "Get last vaccine date";
+			if(downloadCertificate.verifyPresent_LastVaccineDateLabel(driver, properties)!=null) {
+				  lastVaccineDate = downloadCertificate.getText_LastVaccineDateLabel();
+				  test.pass(action);
+				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(Properties.waitLong * 4);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	
+	public static void backToMenu(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		pageObjects.CPP.DownloadCertificate downloadCertificate = (pageObjects.CPP.DownloadCertificate)BasePage.getWebPage(pageObjects.CPP.DownloadCertificate.PAGE, driver);
+		
+		try {
+			action = "Click back to menu button";
+			if(downloadCertificate.verifyPresent_BackToMenuButton(driver, properties)!=null) {
+				downloadCertificate.click_BackToMenuButton_JavascriptExecutor(driver, properties);
+				  test.pass(action);
+				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(Properties.waitLong * 4);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+		
+}
