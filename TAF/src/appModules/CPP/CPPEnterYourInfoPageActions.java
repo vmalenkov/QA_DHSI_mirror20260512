@@ -12,6 +12,7 @@ import com.aventstack.extentreports.ExtentTest;
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.Properties;
+import utility.Util;
 
 //import utility.ExcelUtils;
 
@@ -23,15 +24,8 @@ public class CPPEnterYourInfoPageActions extends BaseAction{
 		pageObjects.CPP.EnterInfo enterInfo = (pageObjects.CPP.EnterInfo)BasePage.getWebPage(pageObjects.CPP.EnterInfo.PAGE, driver);
 		
 		try {
-			//Declare and initialise a fluent wait
-			FluentWait<WebDriver> wait = new FluentWait<WebDriver>(driver);
-			//Specify the timout of the wait
-			wait.withTimeout(60000, TimeUnit.MILLISECONDS);
-			//Sepcify polling time
-			wait.pollingEvery(2000, TimeUnit.MILLISECONDS);
-			//Specify what exceptions to ignore
-			wait.ignoring(NoSuchElementException.class);
-			wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//h1[@id='identity_page_title']")));
+			//Util.fluentWait(driver, timeOutinMilliSec, pollingInMiliSec, xPathString);
+			Util.fluentWait(driver, 60000, 2000, "//h1[@id='identity_page_title']");
 			action = "Verify Enter your information page loaded";
 			if(enterInfo.verifyPresent_TitleLabel(driver, properties)!=null) {
 				 if(enterInfo.verifyText_TitleLabel(enterInfo.defaultvalue_TitleLabel())) {
@@ -41,7 +35,7 @@ public class CPPEnterYourInfoPageActions extends BaseAction{
 					  				+ "] doesn't match expected [" + enterInfo.defaultvalue_TitleLabel() + "]");
 				  }
 				  //test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -127,7 +121,7 @@ public class CPPEnterYourInfoPageActions extends BaseAction{
 			if(enterInfo.verifyPresent_ContinueButton(driver, properties)!=null) {
 				enterInfo.click_ContinueButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");

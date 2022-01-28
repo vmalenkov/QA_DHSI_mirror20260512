@@ -26,7 +26,7 @@ public class CPPSecondDosePageActions extends BaseAction{
 					  				+ "] doesn't match expected [" + secondDose.defaultvalue_TitleLabel() + "]");
 				  }
 				  //test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else if(rebooking.verifyPresent_TitleLabel(driver, properties)!=null) {
 					//reBook = true;
@@ -47,7 +47,7 @@ public class CPPSecondDosePageActions extends BaseAction{
 			if(secondDose.verifyPresent_BackToMenuButton(driver, properties)!=null) {
 				secondDose.click_BackToMenuButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitLong);
+				  //Thread.sleep(properties.waitLong);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -67,7 +67,7 @@ public class CPPSecondDosePageActions extends BaseAction{
 			if(secondDose.verifyPresent_SecondDoseAppointmentButton(driver, properties)!=null) {
 				secondDose.click_SecondDoseAppointmentButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitLong);
+				  //Thread.sleep(properties.waitLong);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");

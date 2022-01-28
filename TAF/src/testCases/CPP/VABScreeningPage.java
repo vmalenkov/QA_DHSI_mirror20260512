@@ -30,8 +30,7 @@ public class VABScreeningPage extends BaseTestCase{
 					(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
                     (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)),
                     (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)),
-                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5)),
-                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6)));
+                    (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5)));
 			if(test.getStatus() != Status.PASS){
 				  result = "Fail";
 			  }

@@ -23,7 +23,7 @@ import com.aventstack.extentreports.reporter.ExtentHtmlReporter;
 import appModules.BaseAction;
 import java.util.HashMap;
 import java.util.Hashtable;
-
+import java.lang.reflect.InvocationTargetException;
 
 public class TestEngine {
 
@@ -263,15 +263,16 @@ public class TestEngine {
 
 			Thread.sleep(properties.waitLong);
 			// driver.quit();
+			
 			for (WebDriver session : this.sessionsList.values()) {
 				session.quit();
-			}
-
+			  }
+			
 			if (openReport) {
 				// "C:\\Program Files\\Internet Explorer\\iexplore.exe "
 				try {
 					Runtime.getRuntime()
-							.exec(new String[] { "C:/Program Files (x86)/Google/Chrome/Application/chrome.exe",
+							.exec(new String[] { "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
 									(new File(reportName)).getCanonicalPath() });
 				} catch (IOException e) {
 					e.printStackTrace();

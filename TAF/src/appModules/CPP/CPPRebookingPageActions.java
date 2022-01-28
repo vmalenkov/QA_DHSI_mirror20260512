@@ -31,7 +31,7 @@ public class CPPRebookingPageActions extends BaseAction{
 					  				+ "] doesn't match expected [" + rebooking.defaultvalue_TitleLabel() + "]");
 				  }
 				  //test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -50,7 +50,7 @@ public class CPPRebookingPageActions extends BaseAction{
 			if(rebooking.verifyPresent_CancelAppointmentLink(driver, properties)!=null) {
 				rebooking.click_CancelAppointmentLink_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitLong);
+				  //Thread.sleep(properties.waitLong);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -70,7 +70,7 @@ public class CPPRebookingPageActions extends BaseAction{
 			if(rebooking.verifyPresent_ChangeAppointmentButton(driver, properties)!=null) {
 				rebooking.click_ChangeAppointmentButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitLong);
+				  //Thread.sleep(properties.waitLong);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");

@@ -87,7 +87,7 @@ public class CPPContactInfoPageActions extends BaseAction{
 			if(contactInfo.verifyPresent_BookAppointmentButton(driver, properties)!=null) {
 				contactInfo.click_BookAppointmentButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitLong);
+				  //Thread.sleep(properties.waitLong);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");

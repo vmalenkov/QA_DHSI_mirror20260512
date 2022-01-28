@@ -17,28 +17,43 @@ public class CPPBoosterDosePageActions extends BaseAction{
 		pageObjects.CPP.Rebooking rebooking = (pageObjects.CPP.Rebooking)BasePage.getWebPage(pageObjects.CPP.Rebooking.PAGE, driver);
 		try {
 			if(boosterDose.verifyPresent_TitleLabel(driver, properties)!=null) {
-			     action = "Verify Second Dose page loaded";
+			     
 				 if(boosterDose.verifyText_TitleLabel(boosterDose.defaultvalue_TitleLabel())) {
+					 action = "Verify Booster Dose page loaded";
 					  try {
-							 boosterDose.click_BookingBoosterYesLabel(properties);
+							 boosterDose.click_BookingBoosterYesLabel_JavascriptExecutor(driver, properties);
 						 } catch(Exception e) {}
+					 //test.pass(action + " - verified");
 					 selectBoosterDoseGroup(driver, properties, test, group, immunocompromisedGroup);
-					 test.pass(action + " - verified");
+					 Thread.sleep(properties.waitShort);
+					 if(boosterDose.getText_NotEligibleForBoosterLabel().contains(boosterDose.defaultvalue_NotEligibleForBoosterLabel())) {
+						 action = "Client is not eligible for booster";
+						 //test.pass(action);
+					 } else {
 					 if(rebooking.verifyPresent_TitleLabel(driver, properties)!=null) {
 							//reBook = true;
 							CPPRebookingPageActions.rebooking(driver, properties, test);
 							CPPRebookingPageActions.changeAppointment(driver, properties, test);
-						} else {
+						} 
+					 else {
 							clickBookBoosterDose(driver, properties, test);
 						}
-				  }else {
+				  }
+				 }
+				 else {
 					  test.fail(action + " - Title [" + boosterDose.getText_TitleLabel() 
 					  				+ "] doesn't match expected [" + boosterDose.defaultvalue_TitleLabel() + "]");
 				  }
-				  //test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				 test.pass(action);
+				 // Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }
+			 else if(rebooking.verifyPresent_FullyVaccinatedLabel(driver, properties)!=null) {
+				if(rebooking.getText_FullyVaccinatedLabel().contains(rebooking.defaultvalue_FullyVaccinatedLabel()))
+					 test.pass("Client is fully vaccinated");
+				else
+					test.fail(action);
+			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -53,7 +68,7 @@ public class CPPBoosterDosePageActions extends BaseAction{
 			if(secondDose.verifyPresent_BackToMenuButton(driver, properties)!=null) {
 				secondDose.click_BackToMenuButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitLong);
+				  //Thread.sleep(properties.waitLong);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -73,7 +88,7 @@ public class CPPBoosterDosePageActions extends BaseAction{
 			if(boosterDose.verifyPresent_BookAppointmentButton(driver, properties)!=null) {
 				boosterDose.click_BookAppointmentButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitLong);
+				 // Thread.sleep(properties.waitLong);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -95,24 +110,18 @@ public class CPPBoosterDosePageActions extends BaseAction{
 					  test.pass(action);
 					  //Thread.sleep(properties.waitLong);
 					  //Thread.sleep(Properties.waitLong * 4);
-				  }else {
-					  test.fail(action + " - not present");
 				  }
 				if(boosterDose.verifyPresent_LongTermResidentsLabel(driver, properties)!=null && group.toUpperCase().equals("LONGTERMRESIDENT")) {
 					boosterDose.click_LongTermResidentsLabel(properties);
 					  test.pass(action);
 					  //Thread.sleep(properties.waitLong);
 					  //Thread.sleep(Properties.waitLong * 4);
-				  }else {
-					  test.fail(action + " - not present");
 				  }
 				if(boosterDose.verifyPresent_FirstNationsLabel(driver, properties)!=null && group.toUpperCase().equals("FIRSTNATIONS")) {
 					boosterDose.click_FirstNationsLabel(properties);
 					  test.pass(action);
 					 // Thread.sleep(properties.waitLong);
 					  //Thread.sleep(Properties.waitLong * 4);
-				  }else {
-					  test.fail(action + " - not present");
 				  }
 				if(boosterDose.verifyPresent_ImmunocompromisedLabel(driver, properties)!=null && group.toUpperCase().equals("IMMUNOCOMPROMISED")) {
 					boosterDose.click_ImmunocompromisedLabel(properties);
@@ -127,18 +136,18 @@ public class CPPBoosterDosePageActions extends BaseAction{
 					 test.pass(action);
 					 // Thread.sleep(properties.waitLong);
 					  //Thread.sleep(Properties.waitLong * 4);
-				  }else {
-					  test.fail(action + " - not present");
 				  }
 				if(boosterDose.verifyPresent_AnotherGroupLabel(driver, properties)!=null && group.toUpperCase().equals("ANOTHERGROUP")) {
 					boosterDose.click_AnotherGroupLabel_JavascriptExecutor(driver, properties);
 					  test.pass(action);
 					 // Thread.sleep(properties.waitLong);
 					  //Thread.sleep(Properties.waitLong * 4);
-				  }else {
-					  test.fail(action + " - not present");
 				  }
 			}
+				else {
+					  test.fail(action + " - not present");
+				  }
+			
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

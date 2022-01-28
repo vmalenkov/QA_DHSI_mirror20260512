@@ -10,7 +10,7 @@ import utility.Properties;
 
 public class ScreeningPageActions extends BaseAction{
 	
-	public static void fillScreeningPage(WebDriver driver, Properties properties, ExtentTest test, String HCN, String dose, String date, String vaccineFor, String PIC, String eventId) throws Exception {
+	public static void fillScreeningPage(WebDriver driver, Properties properties, ExtentTest test, String HCN, String date, String vaccineFor, String PIC, String eventId) throws Exception {
 		String action = "";
 		pageObjects.CPP.VABScreening vabScreening = (pageObjects.CPP.VABScreening)BasePage.getWebPage(pageObjects.CPP.VABScreening.PAGE, driver);
 		try {
@@ -27,7 +27,8 @@ public class ScreeningPageActions extends BaseAction{
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		try {
+		//Dose questions removed from screening page
+/*		try {
 			action = "Select dose-" + dose ;
 			if(dose.toUpperCase().equals("FIRST")) {
 				  vabScreening.select_FirstDoseRadioButton(properties);
@@ -51,7 +52,7 @@ public class ScreeningPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
-		}
+		} */
 		try {
 			action = "Enter first dose date";
 			if(!date.equals("")) {

@@ -31,6 +31,8 @@ import org.openqa.selenium.remote.CapabilityType;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.FluentWait;
 
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
@@ -659,5 +661,22 @@ public class Util {
 			wr.flush();
 			wr.close();
 		}
+	}
+	
+	public static void fluentWait(WebDriver driver, int timeoutMilliSec, int pollingMilliSec, String elementXPath) {
+		try {
+			//Declare and initialise a fluent wait
+			FluentWait<WebDriver> wait = new FluentWait<WebDriver>(driver);
+			//Specify the timout of the wait
+			wait.withTimeout(timeoutMilliSec, TimeUnit.MILLISECONDS);
+			//Sepcify polling time
+			wait.pollingEvery(pollingMilliSec, TimeUnit.MILLISECONDS);
+			//Specify what exceptions to ignore
+			wait.ignoring(NoSuchElementException.class);
+			wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(elementXPath)));
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			throw new RuntimeException(e);
+		} 
 	}
 }

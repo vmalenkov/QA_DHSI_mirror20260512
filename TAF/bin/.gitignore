@@ -1,7 +1,5 @@
-/TestEngine/
-/ae/
 /appModules/
 /pageObjects/
-/selenium_custom/
 /testCases/
+/TestEngine/
 /utility/

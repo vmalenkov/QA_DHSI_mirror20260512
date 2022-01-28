@@ -31,7 +31,7 @@ public class CPPChooseServicePageActions extends BaseAction{
 					  				+ "] doesn't match expected [" + chooseService.defaultvalue_TitleLabel() + "]");
 				  }
 				  //test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -51,7 +51,7 @@ public class CPPChooseServicePageActions extends BaseAction{
 					  				+ "] doesn't match expected [" + chooseService.defaultvalue_ProofLabel() + "]");
 				  }
 				  //test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -71,7 +71,7 @@ public class CPPChooseServicePageActions extends BaseAction{
 					  				+ "] doesn't match expected [" + chooseService.defaultvalue_BookLabel() + "]");
 				  }
 				  //test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -91,7 +91,7 @@ public class CPPChooseServicePageActions extends BaseAction{
 			if(chooseService.verifyPresent_ProofButton(driver, properties)!=null) {
 				  chooseService.click_ProofButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -111,7 +111,7 @@ public class CPPChooseServicePageActions extends BaseAction{
 			if(chooseService.verifyPresent_BookButton(driver, properties)!=null) {
 				  chooseService.click_BookButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");

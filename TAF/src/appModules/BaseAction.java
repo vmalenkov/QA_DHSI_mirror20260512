@@ -723,9 +723,9 @@ public class BaseAction {
 			//	}
 			//	return false;
 			}
-		});
+		}); 
 		// https://10.69.18.20/Inventory/servlets/LabelsServlet
-		String request = "https://" + host + requesturl;
+ 		String request = "https://" + host + requesturl;
 		//String request = "https://" + "www.panorama.prod.ehealthontario.ca" + requesturl;
 		HttpURLConnection connection = null;
 		OutputStreamWriter writer = null;

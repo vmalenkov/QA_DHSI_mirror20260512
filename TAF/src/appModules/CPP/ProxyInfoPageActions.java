@@ -12,10 +12,11 @@ public class ProxyInfoPageActions extends BaseAction{
 	
 	public static String confirmationCode = "";
 	
-	public static void proxyInfoPage(WebDriver driver, Properties properties, ExtentTest test, String yesNo, String proxyName, String proxyPhone, String relationship) throws Exception {
+	public static void proxyInfoPage(WebDriver driver, Properties properties, ExtentTest test, String yesNo, String proxyName, String proxyPhone, String relationship, String dose) throws Exception {
 		String action = "";
 		pageObjects.CPP.VABProxyInfo proxyInfo = (pageObjects.CPP.VABProxyInfo)BasePage.getWebPage(pageObjects.CPP.VABProxyInfo.PAGE, driver);
 		pageObjects.CPP.VABConfirmation confirmation = (pageObjects.CPP.VABConfirmation)BasePage.getWebPage(pageObjects.CPP.VABConfirmation.PAGE, driver);
+		pageObjects.CPP.VABScreening vabScreening = (pageObjects.CPP.VABScreening)BasePage.getWebPage(pageObjects.CPP.VABScreening.PAGE, driver);
 		try {
 			if(yesNo.toUpperCase().equals("NO")) {
 			action = "Select No";
@@ -101,6 +102,33 @@ public class ProxyInfoPageActions extends BaseAction{
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
+	//	if(!CPPHomePageActions.CPP) {
+			try {
+				action = "Select dose-" + dose ;
+				if(dose.toUpperCase().equals("FIRST")) {
+					  vabScreening.select_FirstDoseRadioButton(properties);
+					  test.pass(action);
+					  //Thread.sleep(Properties.waitLong * 4);
+				  }
+				else if(dose.toUpperCase().equals("SECOND")) {
+					  vabScreening.select_SecondDoseRadioButton(properties);
+					  test.pass(action);
+				  }
+				else if(dose.toUpperCase().equals("BOOSTER")) {
+					  vabScreening.select_BoosterDoseRadioButton(properties);
+					  test.pass(action);
+				  }
+				else if(dose.toUpperCase().equals("FOURTH")) {
+					  vabScreening.select_FourthDoseRadioButton(properties);
+					  test.pass(action);
+				  }
+				else
+					test.fail(action + " - not present");
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
+	//	}
 		Thread.sleep(properties.waitShort);
 		try {
 			action = "Click continue button";
@@ -128,7 +156,7 @@ public class ProxyInfoPageActions extends BaseAction{
 					  				+ "] doesn't match expected [" + confirmation.defaultvalue_SuccessMessageLabel() + "]");
 				  }
 				  //test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");

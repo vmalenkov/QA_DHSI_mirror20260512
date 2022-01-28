@@ -60,6 +60,14 @@ private WebElement BookAppointmentButton;
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "BackToMenuButton")
 private WebElement BackToMenuButton;
 
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NotEligibleForBoosterLabel")
+private WebElement NotEligibleForBoosterLabel;
+private String defaultvalue_NotEligibleForBoosterLabel = "You are currently not eligible to receive a booster dose";
+public String defaultvalue_NotEligibleForBoosterLabel (){
+return defaultvalue_NotEligibleForBoosterLabel;
+}
+
+
 public void click_TitleLabel(Properties properties){
 TitleLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -973,6 +981,86 @@ return waitForObject(driver, properties, Booster.PAGE, "BackToMenuButton");
 return null;
 }
 }
+
+public void click_NotEligibleForBoosterLabel(Properties properties){
+NotEligibleForBoosterLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NotEligibleForBoosterLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NotEligibleForBoosterLabel).click(NotEligibleForBoosterLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NotEligibleForBoosterLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NotEligibleForBoosterLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NotEligibleForBoosterLabel(){
+return NotEligibleForBoosterLabel.getText();
+}
+
+public void assertText_NotEligibleForBoosterLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NotEligibleForBoosterLabel.getText());
+}
+
+public boolean verifyText_NotEligibleForBoosterLabel(String expectedValue){
+if(NotEligibleForBoosterLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NotEligibleForBoosterLabel(String attributeName, String expectedValue){
+if(NotEligibleForBoosterLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NotEligibleForBoosterLabel(WebDriver driver, Properties properties){
+if (getElement_NotEligibleForBoosterLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Booster.PAGE, "NotEligibleForBoosterLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NotEligibleForBoosterLabel(driver, properties)==null) return null;
+}
+NotEligibleForBoosterLabel.isDisplayed();
+return NotEligibleForBoosterLabel;
+}
+
+public WebElement verifyEnabled_NotEligibleForBoosterLabel(Properties properties) throws Exception {
+try{
+NotEligibleForBoosterLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NotEligibleForBoosterLabel.isEnabled()) {
+throw new Exception("NotEligibleForBoosterLabel is not Enabled");
+}
+return NotEligibleForBoosterLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NotEligibleForBoosterLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Booster.PAGE, "NotEligibleForBoosterLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NotEligibleForBoosterLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NotEligibleForBoosterLabel).perform();
+NotEligibleForBoosterLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -1044,6 +1132,12 @@ test.pass(action + " - verified");
 }
 action = "Booster [BackToMenuButton]";
 if (verifyPresent_BackToMenuButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Booster [NotEligibleForBoosterLabel]";
+if (verifyPresent_NotEligibleForBoosterLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

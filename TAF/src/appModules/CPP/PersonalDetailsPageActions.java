@@ -75,7 +75,7 @@ public class PersonalDetailsPageActions extends BaseAction{
 			if(personalDetails.verifyPresent_ContinueButton(driver, properties)!=null) {
 				personalDetails.click_ContinueButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");

@@ -25,7 +25,8 @@ public class VABProxyInfo extends BaseTestCase{
 			ProxyInfoPageActions.proxyInfoPage(driver, properties, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
 					                                                     (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
 					                                                     (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)),
-					                                                     (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)));
+					                                                     (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)),
+					                                                     (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5)));
 			if(test.getStatus() != Status.PASS){
 				  result = "Fail";
 			  }

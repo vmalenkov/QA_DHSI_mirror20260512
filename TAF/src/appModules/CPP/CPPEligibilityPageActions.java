@@ -33,7 +33,7 @@ public class CPPEligibilityPageActions extends BaseAction{
 					  				+ "] doesn't match expected [" + eligibility.defaultvalue_TitleLabel() + "]");
 				  }
 				  //test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			} else if(rebooking.verifyPresent_TitleLabel(driver, properties)!=null) {
 				reBook = true;
@@ -56,7 +56,7 @@ public class CPPEligibilityPageActions extends BaseAction{
 				  eligibility.click_YesLabel(properties);
 				  if(eligibility.verifyPresent_LocalPHULink(driver, properties)!=null)
 				  test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -76,7 +76,7 @@ public class CPPEligibilityPageActions extends BaseAction{
 			if(eligibility.verifyPresent_NoLabel(driver, properties)!=null) {
 				  eligibility.click_NoLabel(properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -90,7 +90,7 @@ public class CPPEligibilityPageActions extends BaseAction{
 			if(eligibility.verifyPresent_ContinueButton(driver, properties)!=null) {
 				  eligibility.click_ContinueButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");

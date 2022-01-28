@@ -36,6 +36,14 @@ private WebElement BackToMenuButton;
 @SearchWith (inPage = Rebooking.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ChangeAppointmentButton")
 private WebElement ChangeAppointmentButton;
 
+@SearchWith (inPage = Rebooking.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FullyVaccinatedLabel")
+private WebElement FullyVaccinatedLabel;
+private String defaultvalue_FullyVaccinatedLabel = "Our records indicate you have received all the necessary doses";
+public String defaultvalue_FullyVaccinatedLabel (){
+return defaultvalue_FullyVaccinatedLabel;
+}
+
+
 public void click_TitleLabel(Properties properties){
 TitleLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -309,6 +317,86 @@ return waitForObject(driver, properties, Rebooking.PAGE, "ChangeAppointmentButto
 return null;
 }
 }
+
+public void click_FullyVaccinatedLabel(Properties properties){
+FullyVaccinatedLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FullyVaccinatedLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FullyVaccinatedLabel).click(FullyVaccinatedLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FullyVaccinatedLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", FullyVaccinatedLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_FullyVaccinatedLabel(){
+return FullyVaccinatedLabel.getText();
+}
+
+public void assertText_FullyVaccinatedLabel(String expectedValue){
+Assert.assertEquals(expectedValue, FullyVaccinatedLabel.getText());
+}
+
+public boolean verifyText_FullyVaccinatedLabel(String expectedValue){
+if(FullyVaccinatedLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_FullyVaccinatedLabel(String attributeName, String expectedValue){
+if(FullyVaccinatedLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_FullyVaccinatedLabel(WebDriver driver, Properties properties){
+if (getElement_FullyVaccinatedLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Rebooking.PAGE, "FullyVaccinatedLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_FullyVaccinatedLabel(driver, properties)==null) return null;
+}
+FullyVaccinatedLabel.isDisplayed();
+return FullyVaccinatedLabel;
+}
+
+public WebElement verifyEnabled_FullyVaccinatedLabel(Properties properties) throws Exception {
+try{
+FullyVaccinatedLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!FullyVaccinatedLabel.isEnabled()) {
+throw new Exception("FullyVaccinatedLabel is not Enabled");
+}
+return FullyVaccinatedLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_FullyVaccinatedLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Rebooking.PAGE, "FullyVaccinatedLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_FullyVaccinatedLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FullyVaccinatedLabel).perform();
+FullyVaccinatedLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -332,6 +420,12 @@ test.pass(action + " - verified");
 }
 action = "Rebooking [ChangeAppointmentButton]";
 if (verifyPresent_ChangeAppointmentButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Rebooking [FullyVaccinatedLabel]";
+if (verifyPresent_FullyVaccinatedLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

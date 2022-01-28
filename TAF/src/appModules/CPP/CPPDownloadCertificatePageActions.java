@@ -31,7 +31,7 @@ public class CPPDownloadCertificatePageActions extends BaseAction{
 					  				+ "] doesn't match expected [" + downloadCertificate.defaultvalue_TitleLabel() + "]");
 				  }
 				  //test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -53,7 +53,7 @@ public class CPPDownloadCertificatePageActions extends BaseAction{
 			if(downloadCertificate.verifyPresent_LastVaccineDateLabel(driver, properties)!=null) {
 				  lastVaccineDate = downloadCertificate.getText_LastVaccineDateLabel();
 				  test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -73,7 +73,7 @@ public class CPPDownloadCertificatePageActions extends BaseAction{
 			if(downloadCertificate.verifyPresent_BackToMenuButton(driver, properties)!=null) {
 				downloadCertificate.click_BackToMenuButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");

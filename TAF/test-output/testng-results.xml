@@ -1,21 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results skipped="0" failed="0" ignored="0" total="1" passed="1">
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite name="Default suite" duration-ms="302161" started-at="2019-02-08T16:50:51Z" finished-at="2019-02-08T16:55:53Z">
+  <suite started-at="2022-01-27T16:46:51 EST" name="Default suite" finished-at="2022-01-27T16:53:58 EST" duration-ms="427555">
     <groups>
     </groups>
-    <test name="Default test" duration-ms="302161" started-at="2019-02-08T16:50:51Z" finished-at="2019-02-08T16:55:53Z">
+    <test started-at="2022-01-27T16:46:51 EST" name="Default test" finished-at="2022-01-27T16:53:58 EST" duration-ms="427555">
       <class name="TestEngine.TestEngine">
-        <test-method status="PASS" signature="setUp()[pri:0, instance:TestEngine.TestEngine@54c562f7]" name="setUp" is-config="true" duration-ms="979" started-at="2019-02-08T11:50:51Z" finished-at="2019-02-08T11:50:52Z">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:TestEngine.TestEngine@16b2bb0c]" started-at="2022-01-27T16:46:51 EST" name="setUp" finished-at="2022-01-27T16:46:51 EST" duration-ms="306" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setUp -->
-        <test-method status="PASS" signature="executeTestCases()[pri:0, instance:TestEngine.TestEngine@54c562f7]" name="executeTestCases" duration-ms="286703" started-at="2019-02-08T11:50:52Z" finished-at="2019-02-08T11:55:39Z">
+        <test-method signature="executeTestCases()[pri:0, instance:TestEngine.TestEngine@16b2bb0c]" started-at="2022-01-27T16:46:51 EST" name="executeTestCases" finished-at="2022-01-27T16:53:52 EST" duration-ms="420816" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- executeTestCases -->
-        <test-method status="PASS" signature="tearDown()[pri:0, instance:TestEngine.TestEngine@54c562f7]" name="tearDown" is-config="true" duration-ms="14461" started-at="2019-02-08T11:55:39Z" finished-at="2019-02-08T11:55:53Z">
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:TestEngine.TestEngine@16b2bb0c]" started-at="2022-01-27T16:53:52 EST" name="tearDown" finished-at="2022-01-27T16:53:58 EST" duration-ms="6368" status="FAIL">
+          <exception class="org.openqa.selenium.remote.UnreachableBrowserException">
+            <message>
+              <![CDATA[Error communicating with the remote browser. It may have died.
+Build info: version: '2.53.1', revision: 'a36b8b1', time: '2016-06-30 17:37:03'
+System info: host: 'ON34C03220002', ip: '192.168.2.147', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '17'
+Driver info: driver.version: RemoteWebDriver
+Capabilities [{mobileEmulationEnabled=false, timeouts={implicit=0, pageLoad=300000, script=30000}, hasTouchScreen=false, platform=XP, acceptSslCerts=false, goog:chromeOptions={debuggerAddress=localhost:32288}, webauthn:extension:credBlob=true, acceptInsecureCerts=false, webStorageEnabled=true, browserName=chrome, takesScreenshot=true, javascriptEnabled=true, setWindowRect=true, webauthn:extension:largeBlob=true, unexpectedAlertBehaviour=ignore, applicationCacheEnabled=false, rotatable=false, networkConnectionEnabled=false, chrome={chromedriverVersion=96.0.4664.45 (76e4c1bb2ab4671b8beba3444e61c0f17584b2fc-refs/branch-heads/4664@{#947}), userDataDir=C:\Users\KAPADI~1\AppData\Local\Temp\scoped_dir38784_269341324}, takesHeapSnapshot=true, pageLoadStrategy=normal, strictFileInteractability=false, databaseEnabled=false, handlesAlerts=true, version=96.0.4664.45, browserConnectionEnabled=false, proxy={}, nativeEvents=true, locationContextEnabled=true, cssSelectorsEnabled=true, webauthn:virtualAuthenticators=true}]
+Session ID: 436a4297cdc541f1902c97cfdb0cbaad]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[org.openqa.selenium.remote.UnreachableBrowserException: Error communicating with the remote browser. It may have died.
+Build info: version: '2.53.1', revision: 'a36b8b1', time: '2016-06-30 17:37:03'
+System info: host: 'ON34C03220002', ip: '192.168.2.147', os.name: 'Windows 10', os.arch: 'amd64', os.version: '10.0', java.version: '17'
+Driver info: driver.version: RemoteWebDriver
+Capabilities [{mobileEmulationEnabled=false, timeouts={implicit=0, pageLoad=300000, script=30000}, hasTouchScreen=false, platform=XP, acceptSslCerts=false, goog:chromeOptions={debuggerAddress=localhost:32288}, webauthn:extension:credBlob=true, acceptInsecureCerts=false, webStorageEnabled=true, browserName=chrome, takesScreenshot=true, javascriptEnabled=true, setWindowRect=true, webauthn:extension:largeBlob=true, unexpectedAlertBehaviour=ignore, applicationCacheEnabled=false, rotatable=false, networkConnectionEnabled=false, chrome={chromedriverVersion=96.0.4664.45 (76e4c1bb2ab4671b8beba3444e61c0f17584b2fc-refs/branch-heads/4664@{#947}), userDataDir=C:\Users\KAPADI~1\AppData\Local\Temp\scoped_dir38784_269341324}, takesHeapSnapshot=true, pageLoadStrategy=normal, strictFileInteractability=false, databaseEnabled=false, handlesAlerts=true, version=96.0.4664.45, browserConnectionEnabled=false, proxy={}, nativeEvents=true, locationContextEnabled=true, cssSelectorsEnabled=true, webauthn:virtualAuthenticators=true}]
+Session ID: 436a4297cdc541f1902c97cfdb0cbaad
+at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:665)
+at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:701)
+at org.openqa.selenium.remote.RemoteWebDriver.quit(RemoteWebDriver.java:526)
+at TestEngine.TestEngine.tearDown(TestEngine.java:268)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+at org.testng.internal.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:133)
+at org.testng.internal.MethodInvocationHelper.invokeMethodConsideringTimeout(MethodInvocationHelper.java:62)
+at org.testng.internal.ConfigInvoker.invokeConfigurationMethod(ConfigInvoker.java:385)
+at org.testng.internal.ConfigInvoker.invokeConfigurations(ConfigInvoker.java:321)
+at org.testng.internal.TestInvoker.runConfigMethods(TestInvoker.java:700)
+at org.testng.internal.TestInvoker.runAfterGroupsConfigurations(TestInvoker.java:676)
+at org.testng.internal.TestInvoker.invokeMethod(TestInvoker.java:660)
+at org.testng.internal.TestInvoker.invokeTestMethod(TestInvoker.java:173)
+at org.testng.internal.MethodRunner.runInSequence(MethodRunner.java:46)
+at org.testng.internal.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:824)
+at org.testng.internal.TestInvoker.invokeTestMethods(TestInvoker.java:146)
+at org.testng.internal.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:146)
+at org.testng.internal.TestMethodWorker.run(TestMethodWorker.java:128)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:794)
+at org.testng.TestRunner.run(TestRunner.java:596)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:377)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:371)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:332)
+at org.testng.SuiteRunner.run(SuiteRunner.java:276)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:53)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:96)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1212)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1134)
+at org.testng.TestNG.runSuites(TestNG.java:1063)
+at org.testng.TestNG.run(TestNG.java:1031)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:251)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:77)
+Caused by: java.lang.RuntimeException: Process refused to die after 10 seconds, and couldn't taskkill it: Unable to make field private final long java.lang.ProcessImpl.handle accessible: module java.base does not "opens java.lang" to unnamed module @1ed6993a
+at org.openqa.selenium.os.ProcessUtils.killWinProcess(ProcessUtils.java:142)
+at org.openqa.selenium.os.ProcessUtils.killProcess(ProcessUtils.java:81)
+at org.openqa.selenium.os.UnixProcess$SeleniumWatchDog.destroyHarder(UnixProcess.java:247)
+at org.openqa.selenium.os.UnixProcess$SeleniumWatchDog.access$2(UnixProcess.java:246)
+at org.openqa.selenium.os.UnixProcess.destroy(UnixProcess.java:125)
+at org.openqa.selenium.os.CommandLine.destroy(CommandLine.java:155)
+at org.openqa.selenium.remote.service.DriverService.stop(DriverService.java:196)
+at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:94)
+at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:644)
+... 36 more
+Caused by: java.lang.reflect.InaccessibleObjectException: Unable to make field private final long java.lang.ProcessImpl.handle accessible: module java.base does not "opens java.lang" to unnamed module @1ed6993a
+at java.base/java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:354)
+at java.base/java.lang.reflect.AccessibleObject.checkCanSetAccessible(AccessibleObject.java:297)
+at java.base/java.lang.reflect.Field.checkCanSetAccessible(Field.java:178)
+at java.base/java.lang.reflect.Field.setAccessible(Field.java:172)
+at org.openqa.selenium.os.ProcessUtils.killWinProcess(ProcessUtils.java:130)
+... 44 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- org.openqa.selenium.remote.UnreachableBrowserException -->
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->

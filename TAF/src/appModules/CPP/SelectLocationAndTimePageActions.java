@@ -23,7 +23,8 @@ public class SelectLocationAndTimePageActions extends BaseAction{
 	
 	public static void selctLocationAndTime(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
-		
+		String firstAvailableDate = "";
+		String day = "";
 		pageObjects.CPP.VABSelectLocation selectLocation = (pageObjects.CPP.VABSelectLocation)BasePage.getWebPage(pageObjects.CPP.VABSelectLocation.PAGE, driver);
 		try {
 			action = "Select location";
@@ -43,7 +44,7 @@ public class SelectLocationAndTimePageActions extends BaseAction{
 			try {
 				action = "Verify bookings available based on interval";
 				if(selectLocation.verifyPresent_FirstAvailableDateWebElement(driver, properties)!=null) {
-					String firstAvailableDate = selectLocation.getText_FirstAvailableDateWebElement();
+					firstAvailableDate = selectLocation.getText_FirstAvailableDateWebElement();
 					String temp[] = firstAvailableDate.split(",");
 					String temp2[] = temp[1].trim().split(" ");
 				
@@ -65,14 +66,21 @@ public class SelectLocationAndTimePageActions extends BaseAction{
 			} 
 		}
 		Thread.sleep(properties.waitShort);
-		Calendar calendar = Calendar.getInstance();
-		calendar.add(Calendar.DAY_OF_YEAR, 1);
-		//Date date = new Date();
-		Date date = calendar.getTime();
-		DateFormat format = new SimpleDateFormat("yyyy/MM/dd");
-		String sDate = format.format(date).toString();
-		String[] temp = sDate.split("/");
-		String day = temp[2].replaceFirst("^0+(?!$)", "");
+		Date now = new Date();
+		SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH);
+		String currentDateString = formatter.format(now);
+		Date currentDate = formatter.parse(currentDateString);
+		if(!firstAvailableDate.equals("")) {
+			Date firstAvailableDateDate = formatter.parse(firstAvailableDate);
+			if(firstAvailableDateDate.compareTo(currentDate) == 0) {
+				day = getCurrentDayPlusOne();
+			} else {
+				String[] temp = firstAvailableDate.split("-");
+				day = temp[2].replaceFirst("^0+(?!$)", "");
+			}
+		} else {
+			day = getCurrentDayPlusOne();
+		}
 		action = "Select Event Date";
 	    if(selectLocation.verifyPresent_CalendarWebElement(driver, properties)!= null) {
 			  WebElement dateWidget = driver.findElement(By.xpath("//div[@class='CalendarMonthGrid_month__horizontal CalendarMonthGrid_month__horizontal_1']//div[@class='CalendarMonth CalendarMonth_1']//table[@class='CalendarMonth_table CalendarMonth_table_1']//tbody")); 
@@ -96,7 +104,7 @@ public class SelectLocationAndTimePageActions extends BaseAction{
 			if(selectLocation.verifyPresent_TimeButton(driver, properties)!=null) {
 				selectLocation.click_TimeButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -112,7 +120,7 @@ public class SelectLocationAndTimePageActions extends BaseAction{
 			if(selectLocation.verifyPresent_ContinueButton(driver, properties)!=null) {
 				selectLocation.click_ContinueButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  Thread.sleep(properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
@@ -124,5 +132,15 @@ public class SelectLocationAndTimePageActions extends BaseAction{
 		
 	}
 	
+	public static String getCurrentDayPlusOne() throws Exception {
+		Calendar calendar = Calendar.getInstance();
+		calendar.add(Calendar.DAY_OF_YEAR, 1);
+		Date date = calendar.getTime();
+		DateFormat format = new SimpleDateFormat("yyyy/MM/dd");
+		String sDate = format.format(date).toString();
+		String[] temp = sDate.split("/");
+		String day = temp[2].replaceFirst("^0+(?!$)", "");
+		return day;
+	}
 		
 }

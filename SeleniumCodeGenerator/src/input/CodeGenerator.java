@@ -26,6 +26,7 @@ public class CodeGenerator {
 	public static String testDataFilePathPEAR = "./generatedCode/testDataPEAR.xlsx";
 	public static String testDataFilePathCCM = "./generatedCode/testDataCCM.xlsx";
 	public static String testDataFilePathCPP = "./generatedCode/testDataCPP.xlsx";
+	public static String testDataFilePathCovax = "./generatedCode/testDataCovax.xlsx";
 	public static final String pageClassPath = "./generatedCode/";
 	
 	//private static boolean isImm = false;
@@ -36,7 +37,8 @@ public class CodeGenerator {
 		  EXTENTIONS,
 		  PEAR,
 		  CCM,
-		  CPP
+		  CPP,
+		  COVAX
 		};
 	
 	
@@ -47,7 +49,7 @@ public class CodeGenerator {
 	public static String objectRepositoryJSONPathPEAR = "../TAF/common/locators_pear.json";
 	public static String objectRepositoryJSONPathCCM = "../TAF/common/locators_CCM.json";
 	public static String objectRepositoryJSONPathCPP = "../TAF/common/locators_CPP.json";
-	
+	public static String objectRepositoryJSONPathCovax = "../TAF/common/locators_Covax.json";
 	public static void main(String[] args) {	
 		PageObjectGenerator pageObjectGenerator = new PageObjectGenerator();
 		//int generatePageFromXLSXRes = 0;
@@ -84,6 +86,10 @@ public class CodeGenerator {
 			case CPP:
 				testDataFilePath = CodeGenerator.testDataFilePathCPP;
 				objectRepositoryJSONPath = CodeGenerator.objectRepositoryJSONPathCPP;
+				break;
+			case COVAX:
+				testDataFilePath = CodeGenerator.testDataFilePathCovax;
+				objectRepositoryJSONPath = CodeGenerator.objectRepositoryJSONPathCovax;
 				break;
 			default:
 				throw new RuntimeException("Case is not implemented [" + CodeGenerator.app + "]");
