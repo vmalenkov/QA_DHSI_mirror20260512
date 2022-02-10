@@ -42,6 +42,14 @@ private WebElement BackToMenuButton;
 @SearchWith (inPage = Eligibility.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ContinueButton")
 private WebElement ContinueButton;
 
+@SearchWith (inPage = Eligibility.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NotEligibleLabel")
+private WebElement NotEligibleLabel;
+private String defaultvalue_NotEligibleLabel = "You are not eligible to book your COVID-19 vaccine appointment.";
+public String defaultvalue_NotEligibleLabel (){
+return defaultvalue_NotEligibleLabel;
+}
+
+
 public void click_TitleLabel(Properties properties){
 TitleLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -475,6 +483,86 @@ return waitForObject(driver, properties, Eligibility.PAGE, "ContinueButton");
 return null;
 }
 }
+
+public void click_NotEligibleLabel(Properties properties){
+NotEligibleLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NotEligibleLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NotEligibleLabel).click(NotEligibleLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NotEligibleLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NotEligibleLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NotEligibleLabel(){
+return NotEligibleLabel.getText();
+}
+
+public void assertText_NotEligibleLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NotEligibleLabel.getText());
+}
+
+public boolean verifyText_NotEligibleLabel(String expectedValue){
+if(NotEligibleLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NotEligibleLabel(String attributeName, String expectedValue){
+if(NotEligibleLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NotEligibleLabel(WebDriver driver, Properties properties){
+if (getElement_NotEligibleLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Eligibility.PAGE, "NotEligibleLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NotEligibleLabel(driver, properties)==null) return null;
+}
+NotEligibleLabel.isDisplayed();
+return NotEligibleLabel;
+}
+
+public WebElement verifyEnabled_NotEligibleLabel(Properties properties) throws Exception {
+try{
+NotEligibleLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NotEligibleLabel.isEnabled()) {
+throw new Exception("NotEligibleLabel is not Enabled");
+}
+return NotEligibleLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NotEligibleLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Eligibility.PAGE, "NotEligibleLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NotEligibleLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NotEligibleLabel).perform();
+NotEligibleLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -510,6 +598,12 @@ test.pass(action + " - verified");
 }
 action = "Eligibility [ContinueButton]";
 if (verifyPresent_ContinueButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Eligibility [NotEligibleLabel]";
+if (verifyPresent_NotEligibleLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

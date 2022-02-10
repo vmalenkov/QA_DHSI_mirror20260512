@@ -36,8 +36,8 @@ private WebElement BookingBoosterNoLabel;
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HealthCareLabel")
 private WebElement HealthCareLabel;
 
-@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LongTermResidentsLabel")
-private WebElement LongTermResidentsLabel;
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SevereIllnessLabel")
+private WebElement SevereIllnessLabel;
 
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FirstNationsLabel")
 private WebElement FirstNationsLabel;
@@ -388,83 +388,83 @@ HealthCareLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LongTermResidentsLabel(Properties properties){
-LongTermResidentsLabel.click();
+public void click_SevereIllnessLabel(Properties properties){
+SevereIllnessLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LongTermResidentsLabel_Actions(WebDriver driver, Properties properties){
+public void click_SevereIllnessLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(LongTermResidentsLabel).click(LongTermResidentsLabel).perform();
+builder.moveToElement(SevereIllnessLabel).click(SevereIllnessLabel).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_LongTermResidentsLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_SevereIllnessLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", LongTermResidentsLabel);
+executor.executeScript("arguments[0].click();window.focus();", SevereIllnessLabel);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_LongTermResidentsLabel(){
-return LongTermResidentsLabel.getText();
+public String getText_SevereIllnessLabel(){
+return SevereIllnessLabel.getText();
 }
 
-public void assertText_LongTermResidentsLabel(String expectedValue){
-Assert.assertEquals(expectedValue, LongTermResidentsLabel.getText());
+public void assertText_SevereIllnessLabel(String expectedValue){
+Assert.assertEquals(expectedValue, SevereIllnessLabel.getText());
 }
 
-public boolean verifyText_LongTermResidentsLabel(String expectedValue){
-if(LongTermResidentsLabel.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyText_SevereIllnessLabel(String expectedValue){
+if(SevereIllnessLabel.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_LongTermResidentsLabel(String attributeName, String expectedValue){
-if(LongTermResidentsLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_SevereIllnessLabel(String attributeName, String expectedValue){
+if(SevereIllnessLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_LongTermResidentsLabel(WebDriver driver, Properties properties){
-if (getElement_LongTermResidentsLabel(driver, properties) == null) {
+public WebElement verifyPresent_SevereIllnessLabel(WebDriver driver, Properties properties){
+if (getElement_SevereIllnessLabel(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(Booster.PAGE, "LongTermResidentsLabel");
+ObjectRepository.updateRepository(Booster.PAGE, "SevereIllnessLabel");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_LongTermResidentsLabel(driver, properties)==null) return null;
+if (getElement_SevereIllnessLabel(driver, properties)==null) return null;
 }
-LongTermResidentsLabel.isDisplayed();
-return LongTermResidentsLabel;
+SevereIllnessLabel.isDisplayed();
+return SevereIllnessLabel;
 }
 
-public WebElement verifyEnabled_LongTermResidentsLabel(Properties properties) throws Exception {
+public WebElement verifyEnabled_SevereIllnessLabel(Properties properties) throws Exception {
 try{
-LongTermResidentsLabel.isDisplayed();
+SevereIllnessLabel.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!LongTermResidentsLabel.isEnabled()) {
-throw new Exception("LongTermResidentsLabel is not Enabled");
+if(!SevereIllnessLabel.isEnabled()) {
+throw new Exception("SevereIllnessLabel is not Enabled");
 }
-return LongTermResidentsLabel;
+return SevereIllnessLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_LongTermResidentsLabel(WebDriver driver, Properties properties){
+public WebElement getElement_SevereIllnessLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, Booster.PAGE, "LongTermResidentsLabel");
+return waitForObject(driver, properties, Booster.PAGE, "SevereIllnessLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_LongTermResidentsLabel(WebDriver driver, Properties properties){
+public void hoverover_SevereIllnessLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(LongTermResidentsLabel).perform();
-LongTermResidentsLabel.click();
+builder.moveToElement(SevereIllnessLabel).perform();
+SevereIllnessLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -1088,8 +1088,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "Booster [LongTermResidentsLabel]";
-if (verifyPresent_LongTermResidentsLabel(driver, properties) == null) {
+action = "Booster [SevereIllnessLabel]";
+if (verifyPresent_SevereIllnessLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

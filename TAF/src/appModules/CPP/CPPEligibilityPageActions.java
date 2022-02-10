@@ -38,6 +38,9 @@ public class CPPEligibilityPageActions extends BaseAction{
 			} else if(rebooking.verifyPresent_TitleLabel(driver, properties)!=null) {
 				reBook = true;
 				CPPRebookingPageActions.rebooking(driver, properties, test);
+			} else if(eligibility.verifyPresent_NotEligibleLabel(driver, properties)!=null) {
+				action = "Client is not eligible to book";
+				test.pass(action);
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block

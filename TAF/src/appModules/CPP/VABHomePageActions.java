@@ -15,9 +15,9 @@ public class VABHomePageActions extends BaseAction{
 		try {
 			action = "Verrify VAB home page loaded";
 			pageObjects.CPP.VABHome vabHome = (pageObjects.CPP.VABHome)BasePage.getWebPage(pageObjects.CPP.VABHome.PAGE, driver);
+			Thread.sleep(properties.waitShort);
 			if(vabHome.verifyPresent_VABTitleLabel(driver, properties)!=null) {
-				  
-				  test.pass(action);
+				 test.pass(action);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");

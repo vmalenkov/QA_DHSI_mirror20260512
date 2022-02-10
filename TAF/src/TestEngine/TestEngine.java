@@ -34,6 +34,7 @@ public class TestEngine {
 	ExtentReports report;
 	ExtentTest test;
 	String result;
+	ExtentTest scenario;
 	Hashtable<String, String> tcLog = new Hashtable<String, String>();
 	String lastTC;
 	boolean openReport = true;
@@ -99,6 +100,9 @@ public class TestEngine {
 		String testData = null;
 		String dependOn = null;
 		String sessionNM = null;
+		String testScenario = null;
+		String testScenarioPreviuos = null;
+		int scenarioCount = 0;
 		int i = 1;
 		int currentTC = 0;
 		WebDriver driver = Util.initBrowser(properties.browserType, properties.brBinaryPath, properties);
@@ -125,6 +129,12 @@ public class TestEngine {
 			testData = ExcelUtils.getCellData(i, 2);
 			dependOn = ExcelUtils.getCellData(i, 3);
 			sessionNM = ExcelUtils.getCellData(i, 4).toLowerCase();
+			try {
+				  //if(ExcelUtils.getCellData(i, 5) != null || !ExcelUtils.getCellData(i, 5).equals(""))
+				  testScenario = ExcelUtils.getCellData(i, 5);
+				  testScenarioPreviuos = ExcelUtils.getCellData(i-1, 5);
+			    } catch (Exception e) {
+			}
 //			if (!testData.equalsIgnoreCase("NA")) {
 //				try {
 //					ExcelUtils.setExcelSheet(properties.environment);
@@ -162,9 +172,17 @@ public class TestEngine {
 					driver = Util.initBrowser(properties.browserType, properties.brBinaryPath, properties);
 					this.sessionsList.put(sessionNM, driver);
 				}
-
+				if(testScenario != null && !testScenario.trim().equals("") && !testScenario.toUpperCase().equals("PANORAMA")) {
+					if(!testScenarioPreviuos.equals(testScenario))
+					scenario = report.createTest("TC" + (++scenarioCount) + " " + testScenario);
+					if(scenario != null) {
+					test = scenario.createNode(testCase);
+					} else {
+						test = report.createTest(testCase);
+					}
+				} else {
 				test = report.createTest(testCase);
-
+				}				
 				String[] testObjects = testCase.split("\\.");
 				String testObjectPath = "";
 
@@ -262,10 +280,10 @@ public class TestEngine {
 			}
 
 			Thread.sleep(properties.waitLong);
-			// driver.quit();
+			//driver.quit(); //AK-uncommented to stop browser unreachable exception
 			
 			for (WebDriver session : this.sessionsList.values()) {
-				session.quit();
+				//session.quit(); //AK-Commented to stop browser unreachable exception
 			  }
 			
 			if (openReport) {

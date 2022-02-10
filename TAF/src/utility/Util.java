@@ -535,6 +535,7 @@ public class Util {
 		    options.addArguments("test-type=browser");
 		    options.addArguments("disable-infobars");
 		    options.addArguments("disable-extensions");
+		    options.addArguments("disable-notifications");
 		    options.setExperimentalOption("useAutomationExtension", false);
 
 		    wd = new ChromeDriver(options);

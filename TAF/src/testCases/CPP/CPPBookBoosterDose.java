@@ -29,7 +29,8 @@ public class CPPBookBoosterDose extends BaseTestCase{
 		try {
 			result = "Pass";
 			CPPBoosterDosePageActions.bookBoosterDose(driver, properties, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
-                    															(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)));
+                    															(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
+                    															(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)));
 			//CPPSecondDosePageActions.bookSecondDose(driver, properties, test);
 			if(test.getStatus() != Status.PASS){
 				  result = "Fail";

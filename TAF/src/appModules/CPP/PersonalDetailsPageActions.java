@@ -20,10 +20,11 @@ public class PersonalDetailsPageActions extends BaseAction{
 				  test.pass(action);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
-				 // test.fail(action + " - not present");
+				  test.warning(action + " - not editable");
 			  }
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
+			test.warning(action + " - not editable");
 			e.printStackTrace();
 		}
 		
@@ -34,10 +35,11 @@ public class PersonalDetailsPageActions extends BaseAction{
 				  test.pass(action);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
-				  //test.fail(action + " - not present");
+				  test.warning(action + " - not editable");
 			  }
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
+			test.warning(action + " - not editable");
 			e.printStackTrace();
 		}
 		
@@ -48,10 +50,11 @@ public class PersonalDetailsPageActions extends BaseAction{
 				  test.pass(action);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
-				  //test.fail(action + " - not present");
+				  test.warning(action + " - not available");
 			  }
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
+			test.warning(action + " - not available");
 			e.printStackTrace();
 		}
 		
@@ -62,10 +65,11 @@ public class PersonalDetailsPageActions extends BaseAction{
 				  //test.pass(action);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
-				  test.fail(action + " - not present");
+				  test.warning(action + " - not available");
 			  }
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
+			test.warning(action + " - not available");
 			e.printStackTrace();
 		}
 		

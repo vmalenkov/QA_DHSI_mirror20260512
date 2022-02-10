@@ -61,6 +61,15 @@ private WebElement SDMLabel;
 @SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OtherLabel")
 private WebElement OtherLabel;
 
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HealthCareRadioButton")
+private WebElement HealthCareRadioButton;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunocompromisedRadioButton")
+private WebElement ImmunocompromisedRadioButton;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "Age18OrAboveRadioButton")
+private WebElement Age18OrAboveRadioButton;
+
 @SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ContinueButton")
 private WebElement ContinueButton;
 
@@ -1128,6 +1137,159 @@ OtherLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public boolean verifyAttribute_HealthCareRadioButton(String attributeName, String expectedValue){
+if(HealthCareRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_HealthCareRadioButton(WebDriver driver, Properties properties){
+if (getElement_HealthCareRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "HealthCareRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HealthCareRadioButton(driver, properties)==null) return null;
+}
+HealthCareRadioButton.isDisplayed();
+return HealthCareRadioButton;
+}
+
+public WebElement verifyEnabled_HealthCareRadioButton(Properties properties) throws Exception {
+try{
+HealthCareRadioButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!HealthCareRadioButton.isEnabled()) {
+throw new Exception("HealthCareRadioButton is not Enabled");
+}
+return HealthCareRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HealthCareRadioButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "HealthCareRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_HealthCareRadioButton(Properties properties){
+if(!HealthCareRadioButton.isSelected()){
+HealthCareRadioButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_HealthCareRadioButton(){
+return HealthCareRadioButton.isSelected();
+}
+
+public boolean verifyAttribute_ImmunocompromisedRadioButton(String attributeName, String expectedValue){
+if(ImmunocompromisedRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ImmunocompromisedRadioButton(WebDriver driver, Properties properties){
+if (getElement_ImmunocompromisedRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "ImmunocompromisedRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ImmunocompromisedRadioButton(driver, properties)==null) return null;
+}
+ImmunocompromisedRadioButton.isDisplayed();
+return ImmunocompromisedRadioButton;
+}
+
+public WebElement verifyEnabled_ImmunocompromisedRadioButton(Properties properties) throws Exception {
+try{
+ImmunocompromisedRadioButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ImmunocompromisedRadioButton.isEnabled()) {
+throw new Exception("ImmunocompromisedRadioButton is not Enabled");
+}
+return ImmunocompromisedRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ImmunocompromisedRadioButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "ImmunocompromisedRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_ImmunocompromisedRadioButton(Properties properties){
+if(!ImmunocompromisedRadioButton.isSelected()){
+ImmunocompromisedRadioButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_ImmunocompromisedRadioButton(){
+return ImmunocompromisedRadioButton.isSelected();
+}
+
+public boolean verifyAttribute_Age18OrAboveRadioButton(String attributeName, String expectedValue){
+if(Age18OrAboveRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_Age18OrAboveRadioButton(WebDriver driver, Properties properties){
+if (getElement_Age18OrAboveRadioButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "Age18OrAboveRadioButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_Age18OrAboveRadioButton(driver, properties)==null) return null;
+}
+Age18OrAboveRadioButton.isDisplayed();
+return Age18OrAboveRadioButton;
+}
+
+public WebElement verifyEnabled_Age18OrAboveRadioButton(Properties properties) throws Exception {
+try{
+Age18OrAboveRadioButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!Age18OrAboveRadioButton.isEnabled()) {
+throw new Exception("Age18OrAboveRadioButton is not Enabled");
+}
+return Age18OrAboveRadioButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_Age18OrAboveRadioButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "Age18OrAboveRadioButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_Age18OrAboveRadioButton(Properties properties){
+if(!Age18OrAboveRadioButton.isSelected()){
+Age18OrAboveRadioButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_Age18OrAboveRadioButton(){
+return Age18OrAboveRadioButton.isSelected();
+}
+
 public void click_ContinueButton(Properties properties){
 ContinueButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -1267,6 +1429,24 @@ test.pass(action + " - verified");
 }
 action = "VABProxyInfo [OtherLabel]";
 if (verifyPresent_OtherLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [HealthCareRadioButton]";
+if (verifyPresent_HealthCareRadioButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [ImmunocompromisedRadioButton]";
+if (verifyPresent_ImmunocompromisedRadioButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [Age18OrAboveRadioButton]";
+if (verifyPresent_Age18OrAboveRadioButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

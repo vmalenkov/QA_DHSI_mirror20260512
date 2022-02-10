@@ -12,7 +12,7 @@ public class ProxyInfoPageActions extends BaseAction{
 	
 	public static String confirmationCode = "";
 	
-	public static void proxyInfoPage(WebDriver driver, Properties properties, ExtentTest test, String yesNo, String proxyName, String proxyPhone, String relationship, String dose) throws Exception {
+	public static void proxyInfoPage(WebDriver driver, Properties properties, ExtentTest test, String yesNo, String proxyName, String proxyPhone, String relationship, String eligibilityGroup, String dose) throws Exception {
 		String action = "";
 		pageObjects.CPP.VABProxyInfo proxyInfo = (pageObjects.CPP.VABProxyInfo)BasePage.getWebPage(pageObjects.CPP.VABProxyInfo.PAGE, driver);
 		pageObjects.CPP.VABConfirmation confirmation = (pageObjects.CPP.VABConfirmation)BasePage.getWebPage(pageObjects.CPP.VABConfirmation.PAGE, driver);
@@ -102,9 +102,31 @@ public class ProxyInfoPageActions extends BaseAction{
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-	//	if(!CPPHomePageActions.CPP) {
+		Thread.sleep(properties.waitShort);
+		if(!CPPHomePageActions.CPP) {
+	/*		try {
+				action = "Select eligibility group -" + eligibilityGroup ;
+				if(eligibilityGroup.toUpperCase().equals("HEALTHCARE")) {
+					  proxyInfo.select_HealthCareRadioButton(properties);
+					  test.pass(action);
+					  //Thread.sleep(Properties.waitLong * 4);
+				  }
+				else if(eligibilityGroup.toUpperCase().equals("IMMUNOCOMPROMISED")) {
+					  proxyInfo.select_ImmunocompromisedRadioButton(properties);
+					  test.pass(action);
+				  }
+				else if(eligibilityGroup.toUpperCase().equals("18OROVER")) {
+					  proxyInfo.select_Age18OrAboveRadioButton(properties);
+					  test.pass(action);
+				  }
+				else
+					test.fail(action + " - not present");
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			} */
 			try {
-				action = "Select dose-" + dose ;
+				action = "Select dose -" + dose ;
 				if(dose.toUpperCase().equals("FIRST")) {
 					  vabScreening.select_FirstDoseRadioButton(properties);
 					  test.pass(action);
@@ -128,7 +150,7 @@ public class ProxyInfoPageActions extends BaseAction{
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-	//	}
+		}
 		Thread.sleep(properties.waitShort);
 		try {
 			action = "Click continue button";

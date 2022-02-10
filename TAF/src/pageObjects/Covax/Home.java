@@ -37,6 +37,9 @@ private WebElement SearchButton;
 @SearchWith (inPage = Home.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchTextBox")
 private WebElement SearchTextBox;
 
+@SearchWith (inPage = Home.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientNameLink")
+private WebElement ClientNameLink;
+
 @SearchWith (inPage = Home.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RelatedLabel")
 private WebElement RelatedLabel;
 
@@ -489,6 +492,86 @@ public void hoverover_SearchTextBox(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(SearchTextBox).perform();
 SearchTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientNameLink(Properties properties){
+ClientNameLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientNameLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientNameLink).click(ClientNameLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientNameLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ClientNameLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ClientNameLink(){
+return ClientNameLink.getText();
+}
+
+public void assertText_ClientNameLink(String expectedValue){
+Assert.assertEquals(expectedValue, ClientNameLink.getText());
+}
+
+public boolean verifyText_ClientNameLink(String expectedValue){
+if(ClientNameLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ClientNameLink(String attributeName, String expectedValue){
+if(ClientNameLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ClientNameLink(WebDriver driver, Properties properties){
+if (getElement_ClientNameLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Home.PAGE, "ClientNameLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientNameLink(driver, properties)==null) return null;
+}
+ClientNameLink.isDisplayed();
+return ClientNameLink;
+}
+
+public WebElement verifyEnabled_ClientNameLink(Properties properties) throws Exception {
+try{
+ClientNameLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ClientNameLink.isEnabled()) {
+throw new Exception("ClientNameLink is not Enabled");
+}
+return ClientNameLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientNameLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Home.PAGE, "ClientNameLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ClientNameLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientNameLink).perform();
+ClientNameLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -983,6 +1066,12 @@ test.pass(action + " - verified");
 }
 action = "Home [SearchTextBox]";
 if (verifyPresent_SearchTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Home [ClientNameLink]";
+if (verifyPresent_ClientNameLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

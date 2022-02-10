@@ -37,7 +37,8 @@ public class HomePageActions extends BaseAction{
 		try{
 			pageObjects.Covax.Home home = (pageObjects.Covax.Home)BasePage.getWebPage(pageObjects.Covax.Home.PAGE, driver);
 			//Util.fluentWait(driver, 60000, 2000, "//h2[@class='truncate title']");
-			String nameXpath = "//a[@title = '" + name + "']";
+			//String nameXpath = "//a[@title = '" + name + "']";
+			String nameXpath = "//h2[@class='recordTitle slds-page-header__title slds-card__header-link slds-truncate slds-m-vertical_xxx-small']/a";
 			boolean clientDisplayed = false;
 			int count = 0;
 			action = "Search client in Covax";
@@ -84,26 +85,7 @@ public class HomePageActions extends BaseAction{
 		try{
 			pageObjects.Covax.Home home = (pageObjects.Covax.Home)BasePage.getWebPage(pageObjects.Covax.Home.PAGE, driver);
 			//Util.fluentWait(driver, 60000, 2000, "//h2[@class='truncate title']");
-			action = "Navigate to related tab";
-			if(home.verifyPresent_RelatedLabel(driver, properties)!=null) {
-				home.click_RelatedLabel(properties);
-				Thread.sleep(properties.waitShort);
-				
-				test.pass(action);
-			  }else {
-				  test.fail(action + " - not present");
-			  }
-			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", home.getElement_FilesLabel(driver, properties));
-			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", home.getElement_PersonHistoryLabel(driver, properties));
-			action = "Load Jobs";
-			if(home.verifyPresent_JobsLabel(driver, properties)!=null) {
-				home.click_JobsLabel(properties);
-				Thread.sleep(properties.waitShort);
-				
-				test.pass(action);
-			  }else {
-				  test.fail(action + " - not present");
-			  }
+			navigateToJob(driver, properties, test);
 			action = "Verify appointment job created in Covax";
 			String confirmationCodeXpath = "//span[contains(text(),'" + ProxyInfoPageActions.confirmationCode + ".2')]";
 			do {
@@ -145,5 +127,63 @@ public class HomePageActions extends BaseAction{
 			throw e;
 		}
 	}
+	
+	public static void verifyJobCancelled(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
+		String action = "";
+		int count = 0;
+		try{
+			pageObjects.Covax.Home home = (pageObjects.Covax.Home)BasePage.getWebPage(pageObjects.Covax.Home.PAGE, driver);
+			navigateToJob(driver, properties, test);
+			action = "Verify appointment job cancelled in Covax";
+			count = 0;
+			List<WebElement> listOfElements = null;
+				do {
+					try{
+						listOfElements = driver.findElements(By.xpath("//span[contains(text(),'Pending Allocation')]"));
+						home.click_RefreshButton(properties);
+						Thread.sleep(properties.waitLong);
+						count++;
+						if(count > 20) break;
+					} catch (NoSuchElementException e){}
+				}while(!(listOfElements.size() == 0));
+				if((home.verifyPresent_JobStatusLabel(driver, properties)!=null) && (listOfElements.size() == 0))
+				test.pass(action);		
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
 
+	public static void navigateToJob(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
+		String action = "";
+		//boolean jobDisplayed = false;
+		//int count = 0;
+		try{
+			pageObjects.Covax.Home home = (pageObjects.Covax.Home)BasePage.getWebPage(pageObjects.Covax.Home.PAGE, driver);
+			//Util.fluentWait(driver, 60000, 2000, "//h2[@class='truncate title']");
+			action = "Navigate to related tab";
+			if(home.verifyPresent_RelatedLabel(driver, properties)!=null) {
+				home.click_RelatedLabel(properties);
+				Thread.sleep(properties.waitShort);
+				
+				test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", home.getElement_FilesLabel(driver, properties));
+			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", home.getElement_PersonHistoryLabel(driver, properties));
+			action = "Load Jobs";
+			if(home.verifyPresent_JobsLabel(driver, properties)!=null) {
+				home.click_JobsLabel(properties);
+				Thread.sleep(properties.waitShort);
+				
+				test.pass(action);
+			  }else {
+				  test.fail(action + " - not present");
+			  }
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
 }

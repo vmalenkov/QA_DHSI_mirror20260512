@@ -18,7 +18,7 @@ public class FindLocationPageActions extends BaseAction{
 			if(findLocation.verifyPresent_EnterAddressTextBox(driver, properties)!=null) {
 				findLocation.fill_EnterAddressTextBox(address, 500);
 				  test.pass(action);
-				  //Thread.sleep(Properties.waitLong * 4);
+				  Thread.sleep(properties.waitShort);
 			  }else {
 				  test.fail(action + " - not present");
 			  }
@@ -32,7 +32,7 @@ public class FindLocationPageActions extends BaseAction{
 			if(findLocation.verifyPresent_ContinueButton(driver, properties)!=null) {
 				findLocation.click_ContinueButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
-				  //Thread.sleep(properties.waitShort);
+				  Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);
 			  }else {
 				  test.fail(action + " - not present");
