@@ -20,7 +20,7 @@ public class VABSelectLocationAndTime extends BaseTestCase{
 		try {
 			result = "Pass";
 			//driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));
-			SelectLocationAndTimePageActions.selctLocationAndTime(driver, properties, test);
+			SelectLocationAndTimePageActions.selctLocationAndTime(driver, properties, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)));
 			if(test.getStatus() != Status.PASS){
 				  result = "Fail";
 			  }

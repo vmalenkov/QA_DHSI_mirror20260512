@@ -21,17 +21,21 @@ import utility.Properties;
 
 public class SelectLocationAndTimePageActions extends BaseAction{
 	
-	public static void selctLocationAndTime(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+	public static void selctLocationAndTime(WebDriver driver, Properties properties, ExtentTest test, String clinic) throws Exception {
 		String action = "";
 		String firstAvailableDate = "";
 		String day = "";
+		String clinicSpecificSelectButtonXPATH = "";
 		pageObjects.CPP.VABSelectLocation selectLocation = (pageObjects.CPP.VABSelectLocation)BasePage.getWebPage(pageObjects.CPP.VABSelectLocation.PAGE, driver);
 		try {
 			action = "Select location";
-			if(selectLocation.verifyPresent_SelectAndViewButton(driver, properties)!=null) {
-				selectLocation.click_SelectAndViewButton_JavascriptExecutor(driver, properties);
+			clinicSpecificSelectButtonXPATH = "//*[@data-testid='location-select-location-continue' and contains(.,'" + clinic + "')]";
+			WebElement clinicSpecificSelectButton = driver.findElement(By.xpath(clinicSpecificSelectButtonXPATH));
+			Thread.sleep(properties.waitShort);
+			if(clinicSpecificSelectButton !=null) {
+				  clinicSpecificSelectButton.click();
 				  test.pass(action);
-				  //Thread.sleep(Properties.waitLong * 4);
+				  Thread.sleep(properties.waitShort);
 			  }else {
 				  test.fail(action + " - not present");
 			  }
@@ -69,20 +73,27 @@ public class SelectLocationAndTimePageActions extends BaseAction{
 		Date now = new Date();
 		SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd", Locale.ENGLISH);
 		String currentDateString = formatter.format(now);
+		String[] temp1 = currentDateString.split("-");
 		Date currentDate = formatter.parse(currentDateString);
 		if(!firstAvailableDate.equals("")) {
 			Date firstAvailableDateDate = formatter.parse(firstAvailableDate);
 			if(firstAvailableDateDate.compareTo(currentDate) == 0) {
+				if(Integer.valueOf(temp1[2]) == Calendar.getInstance().getActualMaximum(Calendar.DAY_OF_MONTH))
+	    		  selectLocation.click_MoveToNextMonthLabel(properties);
 				day = getCurrentDayPlusOne();
 			} else {
 				String[] temp = firstAvailableDate.split("-");
 				day = temp[2].replaceFirst("^0+(?!$)", "");
 			}
 		} else {
+			if(Integer.valueOf(temp1[2]) == Calendar.getInstance().getActualMaximum(Calendar.DAY_OF_MONTH))
+  		    selectLocation.click_MoveToNextMonthLabel(properties);
 			day = getCurrentDayPlusOne();
 		}
 		action = "Select Event Date";
 	    if(selectLocation.verifyPresent_CalendarWebElement(driver, properties)!= null) {
+	    	//System.out.println(Calendar.getInstance().getActualMaximum(Calendar.DAY_OF_MONTH));
+	    	  
 			  WebElement dateWidget = driver.findElement(By.xpath("//div[@class='CalendarMonthGrid_month__horizontal CalendarMonthGrid_month__horizontal_1']//div[@class='CalendarMonth CalendarMonth_1']//table[@class='CalendarMonth_table CalendarMonth_table_1']//tbody")); 
 			  List<WebElement> columns=dateWidget.findElements(By.xpath("//td//span"));  
 	            for (WebElement cell : columns)

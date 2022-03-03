@@ -3,6 +3,7 @@ package appModules.CPP;
 import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -51,7 +52,9 @@ public class CPPDownloadCertificatePageActions extends BaseAction{
 		try {
 			action = "Get last vaccine date";
 			if(downloadCertificate.verifyPresent_LastVaccineDateLabel(driver, properties)!=null) {
+				((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", downloadCertificate.getElement_LastVaccineDateLabel(driver, properties));
 				  lastVaccineDate = downloadCertificate.getText_LastVaccineDateLabel();
+				  Thread.sleep(properties.waitShort);
 				  test.pass(action);
 				  //Thread.sleep(properties.waitShort);
 				  //Thread.sleep(Properties.waitLong * 4);

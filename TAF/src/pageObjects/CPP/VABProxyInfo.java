@@ -73,6 +73,36 @@ private WebElement Age18OrAboveRadioButton;
 @SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ContinueButton")
 private WebElement ContinueButton;
 
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SelectEligibilityButton")
+private WebElement SelectEligibilityButton;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FirstLabel")
+private WebElement FirstLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SecondLabel")
+private WebElement SecondLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SecondNonHCLabel")
+private WebElement SecondNonHCLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "Booster5PlusLabel")
+private WebElement Booster5PlusLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "Booster12PlusHCLabel")
+private WebElement Booster12PlusHCLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "BoosterNonHCLabel")
+private WebElement BoosterNonHCLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "BoosterJanssenLabel")
+private WebElement BoosterJanssenLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FourthImmunocompromisedLabel")
+private WebElement FourthImmunocompromisedLabel;
+
+@SearchWith (inPage = VABProxyInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FourthNonHCLabel")
+private WebElement FourthNonHCLabel;
+
 public boolean verifyAttribute_YesRadioButton(String attributeName, String expectedValue){
 if(YesRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
@@ -1346,6 +1376,783 @@ return waitForObject(driver, properties, VABProxyInfo.PAGE, "ContinueButton");
 return null;
 }
 }
+
+public void click_SelectEligibilityButton(Properties properties){
+SelectEligibilityButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SelectEligibilityButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SelectEligibilityButton).click(SelectEligibilityButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SelectEligibilityButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SelectEligibilityButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_SelectEligibilityButton(String attributeName, String expectedValue){
+if(SelectEligibilityButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SelectEligibilityButton(WebDriver driver, Properties properties){
+if (getElement_SelectEligibilityButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "SelectEligibilityButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SelectEligibilityButton(driver, properties)==null) return null;
+}
+SelectEligibilityButton.isDisplayed();
+return SelectEligibilityButton;
+}
+
+public WebElement verifyEnabled_SelectEligibilityButton(Properties properties) throws Exception {
+try{
+SelectEligibilityButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SelectEligibilityButton.isEnabled()) {
+throw new Exception("SelectEligibilityButton is not Enabled");
+}
+return SelectEligibilityButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SelectEligibilityButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "SelectEligibilityButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_FirstLabel(Properties properties){
+FirstLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FirstLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FirstLabel).click(FirstLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FirstLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", FirstLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_FirstLabel(){
+return FirstLabel.getText();
+}
+
+public void assertText_FirstLabel(String expectedValue){
+Assert.assertEquals(expectedValue, FirstLabel.getText());
+}
+
+public boolean verifyText_FirstLabel(String expectedValue){
+if(FirstLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_FirstLabel(String attributeName, String expectedValue){
+if(FirstLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_FirstLabel(WebDriver driver, Properties properties){
+if (getElement_FirstLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "FirstLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_FirstLabel(driver, properties)==null) return null;
+}
+FirstLabel.isDisplayed();
+return FirstLabel;
+}
+
+public WebElement verifyEnabled_FirstLabel(Properties properties) throws Exception {
+try{
+FirstLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!FirstLabel.isEnabled()) {
+throw new Exception("FirstLabel is not Enabled");
+}
+return FirstLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_FirstLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "FirstLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_FirstLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FirstLabel).perform();
+FirstLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SecondLabel(Properties properties){
+SecondLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SecondLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SecondLabel).click(SecondLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SecondLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SecondLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_SecondLabel(){
+return SecondLabel.getText();
+}
+
+public void assertText_SecondLabel(String expectedValue){
+Assert.assertEquals(expectedValue, SecondLabel.getText());
+}
+
+public boolean verifyText_SecondLabel(String expectedValue){
+if(SecondLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_SecondLabel(String attributeName, String expectedValue){
+if(SecondLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SecondLabel(WebDriver driver, Properties properties){
+if (getElement_SecondLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "SecondLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SecondLabel(driver, properties)==null) return null;
+}
+SecondLabel.isDisplayed();
+return SecondLabel;
+}
+
+public WebElement verifyEnabled_SecondLabel(Properties properties) throws Exception {
+try{
+SecondLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SecondLabel.isEnabled()) {
+throw new Exception("SecondLabel is not Enabled");
+}
+return SecondLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SecondLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "SecondLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SecondLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SecondLabel).perform();
+SecondLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SecondNonHCLabel(Properties properties){
+SecondNonHCLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SecondNonHCLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SecondNonHCLabel).click(SecondNonHCLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SecondNonHCLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SecondNonHCLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_SecondNonHCLabel(){
+return SecondNonHCLabel.getText();
+}
+
+public void assertText_SecondNonHCLabel(String expectedValue){
+Assert.assertEquals(expectedValue, SecondNonHCLabel.getText());
+}
+
+public boolean verifyText_SecondNonHCLabel(String expectedValue){
+if(SecondNonHCLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_SecondNonHCLabel(String attributeName, String expectedValue){
+if(SecondNonHCLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SecondNonHCLabel(WebDriver driver, Properties properties){
+if (getElement_SecondNonHCLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "SecondNonHCLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SecondNonHCLabel(driver, properties)==null) return null;
+}
+SecondNonHCLabel.isDisplayed();
+return SecondNonHCLabel;
+}
+
+public WebElement verifyEnabled_SecondNonHCLabel(Properties properties) throws Exception {
+try{
+SecondNonHCLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SecondNonHCLabel.isEnabled()) {
+throw new Exception("SecondNonHCLabel is not Enabled");
+}
+return SecondNonHCLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SecondNonHCLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "SecondNonHCLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SecondNonHCLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SecondNonHCLabel).perform();
+SecondNonHCLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_Booster5PlusLabel(Properties properties){
+Booster5PlusLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_Booster5PlusLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(Booster5PlusLabel).click(Booster5PlusLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_Booster5PlusLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", Booster5PlusLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_Booster5PlusLabel(){
+return Booster5PlusLabel.getText();
+}
+
+public void assertText_Booster5PlusLabel(String expectedValue){
+Assert.assertEquals(expectedValue, Booster5PlusLabel.getText());
+}
+
+public boolean verifyText_Booster5PlusLabel(String expectedValue){
+if(Booster5PlusLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_Booster5PlusLabel(String attributeName, String expectedValue){
+if(Booster5PlusLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_Booster5PlusLabel(WebDriver driver, Properties properties){
+if (getElement_Booster5PlusLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "Booster5PlusLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_Booster5PlusLabel(driver, properties)==null) return null;
+}
+Booster5PlusLabel.isDisplayed();
+return Booster5PlusLabel;
+}
+
+public WebElement verifyEnabled_Booster5PlusLabel(Properties properties) throws Exception {
+try{
+Booster5PlusLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!Booster5PlusLabel.isEnabled()) {
+throw new Exception("Booster5PlusLabel is not Enabled");
+}
+return Booster5PlusLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_Booster5PlusLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "Booster5PlusLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_Booster5PlusLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(Booster5PlusLabel).perform();
+Booster5PlusLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_Booster12PlusHCLabel(Properties properties){
+Booster12PlusHCLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_Booster12PlusHCLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(Booster12PlusHCLabel).click(Booster12PlusHCLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_Booster12PlusHCLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", Booster12PlusHCLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_Booster12PlusHCLabel(){
+return Booster12PlusHCLabel.getText();
+}
+
+public void assertText_Booster12PlusHCLabel(String expectedValue){
+Assert.assertEquals(expectedValue, Booster12PlusHCLabel.getText());
+}
+
+public boolean verifyText_Booster12PlusHCLabel(String expectedValue){
+if(Booster12PlusHCLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_Booster12PlusHCLabel(String attributeName, String expectedValue){
+if(Booster12PlusHCLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_Booster12PlusHCLabel(WebDriver driver, Properties properties){
+if (getElement_Booster12PlusHCLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "Booster12PlusHCLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_Booster12PlusHCLabel(driver, properties)==null) return null;
+}
+Booster12PlusHCLabel.isDisplayed();
+return Booster12PlusHCLabel;
+}
+
+public WebElement verifyEnabled_Booster12PlusHCLabel(Properties properties) throws Exception {
+try{
+Booster12PlusHCLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!Booster12PlusHCLabel.isEnabled()) {
+throw new Exception("Booster12PlusHCLabel is not Enabled");
+}
+return Booster12PlusHCLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_Booster12PlusHCLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "Booster12PlusHCLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_Booster12PlusHCLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(Booster12PlusHCLabel).perform();
+Booster12PlusHCLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_BoosterNonHCLabel(Properties properties){
+BoosterNonHCLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_BoosterNonHCLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(BoosterNonHCLabel).click(BoosterNonHCLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_BoosterNonHCLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", BoosterNonHCLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_BoosterNonHCLabel(){
+return BoosterNonHCLabel.getText();
+}
+
+public void assertText_BoosterNonHCLabel(String expectedValue){
+Assert.assertEquals(expectedValue, BoosterNonHCLabel.getText());
+}
+
+public boolean verifyText_BoosterNonHCLabel(String expectedValue){
+if(BoosterNonHCLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_BoosterNonHCLabel(String attributeName, String expectedValue){
+if(BoosterNonHCLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_BoosterNonHCLabel(WebDriver driver, Properties properties){
+if (getElement_BoosterNonHCLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "BoosterNonHCLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_BoosterNonHCLabel(driver, properties)==null) return null;
+}
+BoosterNonHCLabel.isDisplayed();
+return BoosterNonHCLabel;
+}
+
+public WebElement verifyEnabled_BoosterNonHCLabel(Properties properties) throws Exception {
+try{
+BoosterNonHCLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!BoosterNonHCLabel.isEnabled()) {
+throw new Exception("BoosterNonHCLabel is not Enabled");
+}
+return BoosterNonHCLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_BoosterNonHCLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "BoosterNonHCLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_BoosterNonHCLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(BoosterNonHCLabel).perform();
+BoosterNonHCLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_BoosterJanssenLabel(Properties properties){
+BoosterJanssenLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_BoosterJanssenLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(BoosterJanssenLabel).click(BoosterJanssenLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_BoosterJanssenLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", BoosterJanssenLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_BoosterJanssenLabel(){
+return BoosterJanssenLabel.getText();
+}
+
+public void assertText_BoosterJanssenLabel(String expectedValue){
+Assert.assertEquals(expectedValue, BoosterJanssenLabel.getText());
+}
+
+public boolean verifyText_BoosterJanssenLabel(String expectedValue){
+if(BoosterJanssenLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_BoosterJanssenLabel(String attributeName, String expectedValue){
+if(BoosterJanssenLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_BoosterJanssenLabel(WebDriver driver, Properties properties){
+if (getElement_BoosterJanssenLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "BoosterJanssenLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_BoosterJanssenLabel(driver, properties)==null) return null;
+}
+BoosterJanssenLabel.isDisplayed();
+return BoosterJanssenLabel;
+}
+
+public WebElement verifyEnabled_BoosterJanssenLabel(Properties properties) throws Exception {
+try{
+BoosterJanssenLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!BoosterJanssenLabel.isEnabled()) {
+throw new Exception("BoosterJanssenLabel is not Enabled");
+}
+return BoosterJanssenLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_BoosterJanssenLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "BoosterJanssenLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_BoosterJanssenLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(BoosterJanssenLabel).perform();
+BoosterJanssenLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FourthImmunocompromisedLabel(Properties properties){
+FourthImmunocompromisedLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FourthImmunocompromisedLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FourthImmunocompromisedLabel).click(FourthImmunocompromisedLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FourthImmunocompromisedLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", FourthImmunocompromisedLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_FourthImmunocompromisedLabel(){
+return FourthImmunocompromisedLabel.getText();
+}
+
+public void assertText_FourthImmunocompromisedLabel(String expectedValue){
+Assert.assertEquals(expectedValue, FourthImmunocompromisedLabel.getText());
+}
+
+public boolean verifyText_FourthImmunocompromisedLabel(String expectedValue){
+if(FourthImmunocompromisedLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_FourthImmunocompromisedLabel(String attributeName, String expectedValue){
+if(FourthImmunocompromisedLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_FourthImmunocompromisedLabel(WebDriver driver, Properties properties){
+if (getElement_FourthImmunocompromisedLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "FourthImmunocompromisedLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_FourthImmunocompromisedLabel(driver, properties)==null) return null;
+}
+FourthImmunocompromisedLabel.isDisplayed();
+return FourthImmunocompromisedLabel;
+}
+
+public WebElement verifyEnabled_FourthImmunocompromisedLabel(Properties properties) throws Exception {
+try{
+FourthImmunocompromisedLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!FourthImmunocompromisedLabel.isEnabled()) {
+throw new Exception("FourthImmunocompromisedLabel is not Enabled");
+}
+return FourthImmunocompromisedLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_FourthImmunocompromisedLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "FourthImmunocompromisedLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_FourthImmunocompromisedLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FourthImmunocompromisedLabel).perform();
+FourthImmunocompromisedLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FourthNonHCLabel(Properties properties){
+FourthNonHCLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FourthNonHCLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FourthNonHCLabel).click(FourthNonHCLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FourthNonHCLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", FourthNonHCLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_FourthNonHCLabel(){
+return FourthNonHCLabel.getText();
+}
+
+public void assertText_FourthNonHCLabel(String expectedValue){
+Assert.assertEquals(expectedValue, FourthNonHCLabel.getText());
+}
+
+public boolean verifyText_FourthNonHCLabel(String expectedValue){
+if(FourthNonHCLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_FourthNonHCLabel(String attributeName, String expectedValue){
+if(FourthNonHCLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_FourthNonHCLabel(WebDriver driver, Properties properties){
+if (getElement_FourthNonHCLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABProxyInfo.PAGE, "FourthNonHCLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_FourthNonHCLabel(driver, properties)==null) return null;
+}
+FourthNonHCLabel.isDisplayed();
+return FourthNonHCLabel;
+}
+
+public WebElement verifyEnabled_FourthNonHCLabel(Properties properties) throws Exception {
+try{
+FourthNonHCLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!FourthNonHCLabel.isEnabled()) {
+throw new Exception("FourthNonHCLabel is not Enabled");
+}
+return FourthNonHCLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_FourthNonHCLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABProxyInfo.PAGE, "FourthNonHCLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_FourthNonHCLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FourthNonHCLabel).perform();
+FourthNonHCLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -1453,6 +2260,66 @@ test.pass(action + " - verified");
 }
 action = "VABProxyInfo [ContinueButton]";
 if (verifyPresent_ContinueButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [SelectEligibilityButton]";
+if (verifyPresent_SelectEligibilityButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [FirstLabel]";
+if (verifyPresent_FirstLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [SecondLabel]";
+if (verifyPresent_SecondLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [SecondNonHCLabel]";
+if (verifyPresent_SecondNonHCLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [Booster5PlusLabel]";
+if (verifyPresent_Booster5PlusLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [Booster12PlusHCLabel]";
+if (verifyPresent_Booster12PlusHCLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [BoosterNonHCLabel]";
+if (verifyPresent_BoosterNonHCLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [BoosterJanssenLabel]";
+if (verifyPresent_BoosterJanssenLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [FourthImmunocompromisedLabel]";
+if (verifyPresent_FourthImmunocompromisedLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABProxyInfo [FourthNonHCLabel]";
+if (verifyPresent_FourthNonHCLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

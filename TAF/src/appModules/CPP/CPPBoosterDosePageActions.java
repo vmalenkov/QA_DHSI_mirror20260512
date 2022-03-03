@@ -24,9 +24,9 @@ public class CPPBoosterDosePageActions extends BaseAction{
 					 test.pass(action + " - verified");
 					 selectBoosterDoseGroup(driver, properties, test, group, immunocompromisedGroup);
 					 Thread.sleep(properties.waitShort);
-					 if(boosterDose.getText_NotEligibleForBoosterLabel().contains(boosterDose.defaultvalue_NotEligibleForBoosterLabel())) {
+					 if(expectedResult.equals("not eligible to receive a booster")) {
 						 action = "Client is not eligible for booster";
-						 if(expectedResult.equals("not eligible to receive a booster")) {
+						 if(boosterDose.getText_NotEligibleForBoosterLabel().contains(boosterDose.defaultvalue_NotEligibleForBoosterLabel())) {
 						 test.pass(action);
 						 }
 						 else {
@@ -63,10 +63,9 @@ public class CPPBoosterDosePageActions extends BaseAction{
 				  }
 				
 			  }
-			 else if(rebooking.verifyPresent_FullyVaccinatedLabel(driver, properties)!=null) {
-				if(rebooking.getText_FullyVaccinatedLabel().contains(rebooking.defaultvalue_FullyVaccinatedLabel()))
+			 else if(rebooking.verifyPresent_FullyVaccinatedLabel(driver, properties)!=null && expectedResult.equals("received all the necessary doses")) {
 					action = "Client is fully vaccinated";
-					if(expectedResult.equals("received all the necessary doses")) {
+					if(rebooking.getText_FullyVaccinatedLabel().contains(rebooking.defaultvalue_FullyVaccinatedLabel())) {
 						 test.pass(action);
 						 }
 						 else {
@@ -129,8 +128,8 @@ public class CPPBoosterDosePageActions extends BaseAction{
 					boosterDose.click_SevereIllnessLabel(properties);
 					  test.pass(action);
 				  }
-				if(boosterDose.verifyPresent_FirstNationsLabel(driver, properties)!=null && group.toUpperCase().equals("FIRSTNATIONS")) {
-					boosterDose.click_FirstNationsLabel(properties);
+				if(boosterDose.verifyPresent_TwelevePlusLabel(driver, properties)!=null && group.toUpperCase().equals("TWELEVEPLUS")) {
+					boosterDose.click_TwelevePlusLabel(properties);
 					  test.pass(action);
 				  }
 				if(boosterDose.verifyPresent_ImmunocompromisedLabel(driver, properties)!=null && group.toUpperCase().equals("IMMUNOCOMPROMISED")) {

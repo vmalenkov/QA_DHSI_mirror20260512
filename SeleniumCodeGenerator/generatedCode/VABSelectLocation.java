@@ -34,6 +34,9 @@ private WebElement TimeButton;
 @SearchWith (inPage = VABSelectLocation.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FirstAvailableDateWebElement")
 private WebElement FirstAvailableDateWebElement;
 
+@SearchWith (inPage = VABSelectLocation.PAGE, locatorsFile = ObjectRepositoryJSON, name = "MoveToNextMonthLabel")
+private WebElement MoveToNextMonthLabel;
+
 public void click_SelectAndViewButton(Properties properties){
 SelectAndViewButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -326,6 +329,86 @@ return waitForObject(driver, properties, VABSelectLocation.PAGE, "FirstAvailable
 return null;
 }
 }
+
+public void click_MoveToNextMonthLabel(Properties properties){
+MoveToNextMonthLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_MoveToNextMonthLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(MoveToNextMonthLabel).click(MoveToNextMonthLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_MoveToNextMonthLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", MoveToNextMonthLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_MoveToNextMonthLabel(){
+return MoveToNextMonthLabel.getText();
+}
+
+public void assertText_MoveToNextMonthLabel(String expectedValue){
+Assert.assertEquals(expectedValue, MoveToNextMonthLabel.getText());
+}
+
+public boolean verifyText_MoveToNextMonthLabel(String expectedValue){
+if(MoveToNextMonthLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_MoveToNextMonthLabel(String attributeName, String expectedValue){
+if(MoveToNextMonthLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_MoveToNextMonthLabel(WebDriver driver, Properties properties){
+if (getElement_MoveToNextMonthLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(VABSelectLocation.PAGE, "MoveToNextMonthLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_MoveToNextMonthLabel(driver, properties)==null) return null;
+}
+MoveToNextMonthLabel.isDisplayed();
+return MoveToNextMonthLabel;
+}
+
+public WebElement verifyEnabled_MoveToNextMonthLabel(Properties properties) throws Exception {
+try{
+MoveToNextMonthLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!MoveToNextMonthLabel.isEnabled()) {
+throw new Exception("MoveToNextMonthLabel is not Enabled");
+}
+return MoveToNextMonthLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_MoveToNextMonthLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, VABSelectLocation.PAGE, "MoveToNextMonthLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_MoveToNextMonthLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(MoveToNextMonthLabel).perform();
+MoveToNextMonthLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -355,6 +438,12 @@ test.pass(action + " - verified");
 }
 action = "VABSelectLocation [FirstAvailableDateWebElement]";
 if (verifyPresent_FirstAvailableDateWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "VABSelectLocation [MoveToNextMonthLabel]";
+if (verifyPresent_MoveToNextMonthLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

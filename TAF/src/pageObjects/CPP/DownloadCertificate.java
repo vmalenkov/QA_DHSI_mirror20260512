@@ -21,7 +21,7 @@ public static final String ObjectRepositoryJSON = "../TAF/common/locators_CPP.js
 
 @SearchWith (inPage = DownloadCertificate.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TitleLabel")
 private WebElement TitleLabel;
-private String defaultvalue_TitleLabel = "Enhanced vaccine certificate";
+private String defaultvalue_TitleLabel = "Vaccine certificate";
 public String defaultvalue_TitleLabel (){
 return defaultvalue_TitleLabel;
 }

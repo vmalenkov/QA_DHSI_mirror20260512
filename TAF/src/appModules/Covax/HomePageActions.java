@@ -36,9 +36,7 @@ public class HomePageActions extends BaseAction{
 		
 		try{
 			pageObjects.Covax.Home home = (pageObjects.Covax.Home)BasePage.getWebPage(pageObjects.Covax.Home.PAGE, driver);
-			//Util.fluentWait(driver, 60000, 2000, "//h2[@class='truncate title']");
-			//String nameXpath = "//a[@title = '" + name + "']";
-			String nameXpath = "//h2[@class='recordTitle slds-page-header__title slds-card__header-link slds-truncate slds-m-vertical_xxx-small']/a";
+			String nameXpath = "//a[@title='" + name + "']";
 			boolean clientDisplayed = false;
 			int count = 0;
 			action = "Search client in Covax";
@@ -47,8 +45,7 @@ public class HomePageActions extends BaseAction{
 					try{
 						clientDisplayed = driver.findElement(By.xpath(nameXpath)).isDisplayed();
 						  } catch (NoSuchElementException e){
-						    //driver.navigate().refresh();
-							    home.click_SearchButton(properties); 
+						        home.click_SearchButton(properties); 
 								Thread.sleep(properties.waitShort);
 								Actions actions = new Actions(driver);
 								actions.sendKeys(Keys.chord(Keys.CONTROL,"a",Keys.DELETE));
@@ -57,7 +54,7 @@ public class HomePageActions extends BaseAction{
 								actions.build().perform();
 								Thread.sleep(properties.waitLong);
 								count++;
-								if(count > 20) break;
+								if(count > 25) break;
 						  }
 				}while(!clientDisplayed);
 				if(clientDisplayed)
@@ -84,7 +81,6 @@ public class HomePageActions extends BaseAction{
 		int count = 0;
 		try{
 			pageObjects.Covax.Home home = (pageObjects.Covax.Home)BasePage.getWebPage(pageObjects.Covax.Home.PAGE, driver);
-			//Util.fluentWait(driver, 60000, 2000, "//h2[@class='truncate title']");
 			navigateToJob(driver, properties, test);
 			action = "Verify appointment job created in Covax";
 			String confirmationCodeXpath = "//span[contains(text(),'" + ProxyInfoPageActions.confirmationCode + ".2')]";
@@ -92,13 +88,10 @@ public class HomePageActions extends BaseAction{
 				try{
 					jobDisplayed = driver.findElement(By.xpath(confirmationCodeXpath)).isDisplayed();
 					  } catch (NoSuchElementException e){
-					    //driver.navigate().refresh();
-						   home.click_RefreshButton(properties);
-							//Actions actions = new Actions(driver);
-							//actions.build().perform();
+					        home.click_RefreshButton(properties);
 							Thread.sleep(properties.waitLong);
 							count++;
-							if(count > 20) break;
+							if(count > 25) break;
 					  }
 			}while(!jobDisplayed);
 			if(jobDisplayed) {
@@ -111,7 +104,7 @@ public class HomePageActions extends BaseAction{
 						home.click_RefreshButton(properties);
 						Thread.sleep(properties.waitLong);
 						count++;
-						if(count > 20) break;
+						if(count > 25) break;
 					} catch (NoSuchElementException e){}
 				}while(!(listOfElements.size() == 1));
 				if((home.verifyPresent_JobStatusLabel(driver, properties)!=null) && (listOfElements.size() == 1))
@@ -143,7 +136,7 @@ public class HomePageActions extends BaseAction{
 						home.click_RefreshButton(properties);
 						Thread.sleep(properties.waitLong);
 						count++;
-						if(count > 20) break;
+						if(count > 25) break;
 					} catch (NoSuchElementException e){}
 				}while(!(listOfElements.size() == 0));
 				if((home.verifyPresent_JobStatusLabel(driver, properties)!=null) && (listOfElements.size() == 0))
@@ -156,11 +149,8 @@ public class HomePageActions extends BaseAction{
 
 	public static void navigateToJob(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
-		//boolean jobDisplayed = false;
-		//int count = 0;
 		try{
 			pageObjects.Covax.Home home = (pageObjects.Covax.Home)BasePage.getWebPage(pageObjects.Covax.Home.PAGE, driver);
-			//Util.fluentWait(driver, 60000, 2000, "//h2[@class='truncate title']");
 			action = "Navigate to related tab";
 			if(home.verifyPresent_RelatedLabel(driver, properties)!=null) {
 				home.click_RelatedLabel(properties);

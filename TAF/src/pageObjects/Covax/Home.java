@@ -28,6 +28,9 @@ private WebElement PasswordTextBox;
 @SearchWith (inPage = Home.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LogInButton")
 private WebElement LogInButton;
 
+@SearchWith (inPage = Home.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AcceptPolicyButton")
+private WebElement AcceptPolicyButton;
+
 @SearchWith (inPage = Home.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientSearchTitleLabel")
 private WebElement ClientSearchTitleLabel;
 
@@ -272,6 +275,63 @@ return null;
 public WebElement getElement_LogInButton(WebDriver driver, Properties properties){
 try{
 return waitForObject(driver, properties, Home.PAGE, "LogInButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_AcceptPolicyButton(Properties properties){
+AcceptPolicyButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AcceptPolicyButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AcceptPolicyButton).click(AcceptPolicyButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AcceptPolicyButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AcceptPolicyButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_AcceptPolicyButton(String attributeName, String expectedValue){
+if(AcceptPolicyButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AcceptPolicyButton(WebDriver driver, Properties properties){
+if (getElement_AcceptPolicyButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Home.PAGE, "AcceptPolicyButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AcceptPolicyButton(driver, properties)==null) return null;
+}
+AcceptPolicyButton.isDisplayed();
+return AcceptPolicyButton;
+}
+
+public WebElement verifyEnabled_AcceptPolicyButton(Properties properties) throws Exception {
+try{
+AcceptPolicyButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AcceptPolicyButton.isEnabled()) {
+throw new Exception("AcceptPolicyButton is not Enabled");
+}
+return AcceptPolicyButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AcceptPolicyButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Home.PAGE, "AcceptPolicyButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -1048,6 +1108,12 @@ test.pass(action + " - verified");
 }
 action = "Home [LogInButton]";
 if (verifyPresent_LogInButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Home [AcceptPolicyButton]";
+if (verifyPresent_AcceptPolicyButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

@@ -103,20 +103,45 @@ public class ProxyInfoPageActions extends BaseAction{
 			e.printStackTrace();
 		}
 		Thread.sleep(properties.waitShort);
-		if(!CPPHomePageActions.CPP) {
-	/*		try {
+		
+//		if(!CPPHomePageActions.CPP) {
+			try {
 				action = "Select eligibility group -" + eligibilityGroup ;
-				if(eligibilityGroup.toUpperCase().equals("HEALTHCARE")) {
-					  proxyInfo.select_HealthCareRadioButton(properties);
+				if(eligibilityGroup.toUpperCase().equals("FIRST")) {
+					  proxyInfo.click_FirstLabel(properties);
 					  test.pass(action);
 					  //Thread.sleep(Properties.waitLong * 4);
 				  }
-				else if(eligibilityGroup.toUpperCase().equals("IMMUNOCOMPROMISED")) {
-					  proxyInfo.select_ImmunocompromisedRadioButton(properties);
+				else if(eligibilityGroup.toUpperCase().equals("SECOND")) {
+					  proxyInfo.click_SecondLabel(properties);
 					  test.pass(action);
 				  }
-				else if(eligibilityGroup.toUpperCase().equals("18OROVER")) {
-					  proxyInfo.select_Age18OrAboveRadioButton(properties);
+				else if(eligibilityGroup.toUpperCase().equals("SECONDNONHC")) {
+					  proxyInfo.click_SecondNonHCLabel(properties);
+					  test.pass(action);
+				  }
+				else if(eligibilityGroup.toUpperCase().equals("BOOSTER5PLUS")) {
+					  proxyInfo.click_Booster5PlusLabel(properties);
+					  test.pass(action);
+				  }
+				else if(eligibilityGroup.toUpperCase().equals("BOOSTER12PLUSHC")) {
+					  proxyInfo.click_Booster12PlusHCLabel(properties);
+					  test.pass(action);
+				  }
+				else if(eligibilityGroup.toUpperCase().equals("BOOSTERNONHC")) {
+					  proxyInfo.click_BoosterNonHCLabel(properties);
+					  test.pass(action);
+				  }
+				else if(eligibilityGroup.toUpperCase().equals("BOOSTERJANSSEN")) {
+					  proxyInfo.click_BoosterJanssenLabel(properties);
+					  test.pass(action);
+				  }
+				else if(eligibilityGroup.toUpperCase().equals("FOURTHIMMUNOCOMPROMISED")) {
+					  proxyInfo.click_FourthImmunocompromisedLabel(properties);
+					  test.pass(action);
+				  }
+				else if(eligibilityGroup.toUpperCase().equals("FOURTHNONHC")) {
+					  proxyInfo.click_FourthNonHCLabel(properties);
 					  test.pass(action);
 				  }
 				else
@@ -124,8 +149,8 @@ public class ProxyInfoPageActions extends BaseAction{
 			} catch (Exception e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
-			} */
-			try {
+			}
+	/*		try {
 				action = "Select dose -" + dose ;
 				if(dose.toUpperCase().equals("FIRST")) {
 					  vabScreening.select_FirstDoseRadioButton(properties);
@@ -149,8 +174,8 @@ public class ProxyInfoPageActions extends BaseAction{
 			} catch (Exception e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
-			}
-		}
+			} */
+//		}
 		Thread.sleep(properties.waitShort);
 		try {
 			action = "Click continue button";

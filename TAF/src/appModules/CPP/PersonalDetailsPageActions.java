@@ -16,6 +16,7 @@ public class PersonalDetailsPageActions extends BaseAction{
 		try {
 			action = "Enter first name";
 			if(personalDetails.verifyPresent_FirstNameTextBox(driver, properties)!=null) {
+				if(personalDetails.getElement_FirstNameTextBox(driver, properties).isEnabled())
 				personalDetails.fill_FirstNameTextBox(firstName, 500);
 				  test.pass(action);
 				  //Thread.sleep(Properties.waitLong * 4);
@@ -31,6 +32,7 @@ public class PersonalDetailsPageActions extends BaseAction{
 		try {
 			action = "Enter last name";
 			if(personalDetails.verifyPresent_LastNameTextBox(driver, properties)!=null) {
+				if(personalDetails.getElement_LastNameTextBox(driver, properties).isEnabled())
 				personalDetails.fill_LastNameTextBox(LastName, 500);
 				  test.pass(action);
 				  //Thread.sleep(Properties.waitLong * 4);

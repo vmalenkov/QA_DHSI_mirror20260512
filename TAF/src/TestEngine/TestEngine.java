@@ -189,8 +189,11 @@ public class TestEngine {
 				for (int j = 0; j < testObjects.length - 1; j++) {
 					testObjectPath += testObjects[j] + ".";
 				}
-
-				Util.printLog(null, "STARTED - " + testCase + " - STARTED", 5, properties);
+				if(scenario != null) {
+				Util.printLog(null, "STARTED - " + testScenario + " " + testCase + " - STARTED", 5, properties);
+				} else {
+					Util.printLog(null, "STARTED - " + testCase + " - STARTED", 5, properties);
+				}
 
 				try {
 					Class<?> testClass = Class
@@ -222,10 +225,11 @@ public class TestEngine {
 					this.tcLog.put(testCase, result);
 					this.lastTC = testCase;
 					report.flush();
-
-					Util.printLog(null,
-							"COMPLETED - " + testCase + " (" + currentTC + " of " + totalTCCount + ") - COMPLETED", 5,
-							properties);
+					if(scenario != null) {
+					Util.printLog(null,	"COMPLETED - " + testScenario + " " + testCase + " (" + currentTC + " of " + totalTCCount + ") - COMPLETED", 5, properties);
+					} else {
+						Util.printLog(null,	"COMPLETED - " + testCase + " (" + currentTC + " of " + totalTCCount + ") - COMPLETED", 5, properties);
+					}
 
 					if (Util.isAlertPresent(driver)) {
 						System.out.println(Util.isAlertPresent(driver));

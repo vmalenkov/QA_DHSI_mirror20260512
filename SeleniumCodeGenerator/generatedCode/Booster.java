@@ -39,8 +39,8 @@ private WebElement HealthCareLabel;
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SevereIllnessLabel")
 private WebElement SevereIllnessLabel;
 
-@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FirstNationsLabel")
-private WebElement FirstNationsLabel;
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TwelevePlusLabel")
+private WebElement TwelevePlusLabel;
 
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunocompromisedLabel")
 private WebElement ImmunocompromisedLabel;
@@ -468,83 +468,83 @@ SevereIllnessLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_FirstNationsLabel(Properties properties){
-FirstNationsLabel.click();
+public void click_TwelevePlusLabel(Properties properties){
+TwelevePlusLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_FirstNationsLabel_Actions(WebDriver driver, Properties properties){
+public void click_TwelevePlusLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(FirstNationsLabel).click(FirstNationsLabel).perform();
+builder.moveToElement(TwelevePlusLabel).click(TwelevePlusLabel).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_FirstNationsLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_TwelevePlusLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", FirstNationsLabel);
+executor.executeScript("arguments[0].click();window.focus();", TwelevePlusLabel);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_FirstNationsLabel(){
-return FirstNationsLabel.getText();
+public String getText_TwelevePlusLabel(){
+return TwelevePlusLabel.getText();
 }
 
-public void assertText_FirstNationsLabel(String expectedValue){
-Assert.assertEquals(expectedValue, FirstNationsLabel.getText());
+public void assertText_TwelevePlusLabel(String expectedValue){
+Assert.assertEquals(expectedValue, TwelevePlusLabel.getText());
 }
 
-public boolean verifyText_FirstNationsLabel(String expectedValue){
-if(FirstNationsLabel.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyText_TwelevePlusLabel(String expectedValue){
+if(TwelevePlusLabel.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_FirstNationsLabel(String attributeName, String expectedValue){
-if(FirstNationsLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_TwelevePlusLabel(String attributeName, String expectedValue){
+if(TwelevePlusLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_FirstNationsLabel(WebDriver driver, Properties properties){
-if (getElement_FirstNationsLabel(driver, properties) == null) {
+public WebElement verifyPresent_TwelevePlusLabel(WebDriver driver, Properties properties){
+if (getElement_TwelevePlusLabel(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(Booster.PAGE, "FirstNationsLabel");
+ObjectRepository.updateRepository(Booster.PAGE, "TwelevePlusLabel");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_FirstNationsLabel(driver, properties)==null) return null;
+if (getElement_TwelevePlusLabel(driver, properties)==null) return null;
 }
-FirstNationsLabel.isDisplayed();
-return FirstNationsLabel;
+TwelevePlusLabel.isDisplayed();
+return TwelevePlusLabel;
 }
 
-public WebElement verifyEnabled_FirstNationsLabel(Properties properties) throws Exception {
+public WebElement verifyEnabled_TwelevePlusLabel(Properties properties) throws Exception {
 try{
-FirstNationsLabel.isDisplayed();
+TwelevePlusLabel.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!FirstNationsLabel.isEnabled()) {
-throw new Exception("FirstNationsLabel is not Enabled");
+if(!TwelevePlusLabel.isEnabled()) {
+throw new Exception("TwelevePlusLabel is not Enabled");
 }
-return FirstNationsLabel;
+return TwelevePlusLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_FirstNationsLabel(WebDriver driver, Properties properties){
+public WebElement getElement_TwelevePlusLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, Booster.PAGE, "FirstNationsLabel");
+return waitForObject(driver, properties, Booster.PAGE, "TwelevePlusLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_FirstNationsLabel(WebDriver driver, Properties properties){
+public void hoverover_TwelevePlusLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(FirstNationsLabel).perform();
-FirstNationsLabel.click();
+builder.moveToElement(TwelevePlusLabel).perform();
+TwelevePlusLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -1094,8 +1094,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "Booster [FirstNationsLabel]";
-if (verifyPresent_FirstNationsLabel(driver, properties) == null) {
+action = "Booster [TwelevePlusLabel]";
+if (verifyPresent_TwelevePlusLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

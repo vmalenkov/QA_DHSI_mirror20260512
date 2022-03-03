@@ -25,7 +25,7 @@ public class VABEnterPersonalDetails extends BaseTestCase{
 					                                                                 (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
 					                                                                 (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)),
 					                                                                 (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)));
-			if(test.getStatus() != Status.PASS){
+			if(test.getStatus() != Status.PASS && test.getStatus() != Status.WARNING){
 				  result = "Fail";
 			  }
 		} catch (Exception e) {
