@@ -104,7 +104,7 @@ public class ProxyInfoPageActions extends BaseAction{
 		}
 		Thread.sleep(properties.waitShort);
 		
-//		if(!CPPHomePageActions.CPP) {
+		if(!CPPHomePageActions.CPP) {
 			try {
 				action = "Select eligibility group -" + eligibilityGroup ;
 				if(eligibilityGroup.toUpperCase().equals("FIRST")) {
@@ -150,7 +150,7 @@ public class ProxyInfoPageActions extends BaseAction{
 				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
-	/*		try {
+			try {
 				action = "Select dose -" + dose ;
 				if(dose.toUpperCase().equals("FIRST")) {
 					  vabScreening.select_FirstDoseRadioButton(properties);
@@ -174,8 +174,8 @@ public class ProxyInfoPageActions extends BaseAction{
 			} catch (Exception e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
-			} */
-//		}
+			} 
+		}
 		Thread.sleep(properties.waitShort);
 		try {
 			action = "Click continue button";

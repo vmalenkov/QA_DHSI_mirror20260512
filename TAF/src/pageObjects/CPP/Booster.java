@@ -36,8 +36,8 @@ private WebElement BookingBoosterNoLabel;
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HealthCareLabel")
 private WebElement HealthCareLabel;
 
-@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SevereIllnessLabel")
-private WebElement SevereIllnessLabel;
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FNIMLabel")
+private WebElement FNIMLabel;
 
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TwelevePlusLabel")
 private WebElement TwelevePlusLabel;
@@ -388,83 +388,83 @@ HealthCareLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SevereIllnessLabel(Properties properties){
-SevereIllnessLabel.click();
+public void click_FNIMLabel(Properties properties){
+FNIMLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SevereIllnessLabel_Actions(WebDriver driver, Properties properties){
+public void click_FNIMLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(SevereIllnessLabel).click(SevereIllnessLabel).perform();
+builder.moveToElement(FNIMLabel).click(FNIMLabel).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SevereIllnessLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_FNIMLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", SevereIllnessLabel);
+executor.executeScript("arguments[0].click();window.focus();", FNIMLabel);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_SevereIllnessLabel(){
-return SevereIllnessLabel.getText();
+public String getText_FNIMLabel(){
+return FNIMLabel.getText();
 }
 
-public void assertText_SevereIllnessLabel(String expectedValue){
-Assert.assertEquals(expectedValue, SevereIllnessLabel.getText());
+public void assertText_FNIMLabel(String expectedValue){
+Assert.assertEquals(expectedValue, FNIMLabel.getText());
 }
 
-public boolean verifyText_SevereIllnessLabel(String expectedValue){
-if(SevereIllnessLabel.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyText_FNIMLabel(String expectedValue){
+if(FNIMLabel.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_SevereIllnessLabel(String attributeName, String expectedValue){
-if(SevereIllnessLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_FNIMLabel(String attributeName, String expectedValue){
+if(FNIMLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_SevereIllnessLabel(WebDriver driver, Properties properties){
-if (getElement_SevereIllnessLabel(driver, properties) == null) {
+public WebElement verifyPresent_FNIMLabel(WebDriver driver, Properties properties){
+if (getElement_FNIMLabel(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(Booster.PAGE, "SevereIllnessLabel");
+ObjectRepository.updateRepository(Booster.PAGE, "FNIMLabel");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_SevereIllnessLabel(driver, properties)==null) return null;
+if (getElement_FNIMLabel(driver, properties)==null) return null;
 }
-SevereIllnessLabel.isDisplayed();
-return SevereIllnessLabel;
+FNIMLabel.isDisplayed();
+return FNIMLabel;
 }
 
-public WebElement verifyEnabled_SevereIllnessLabel(Properties properties) throws Exception {
+public WebElement verifyEnabled_FNIMLabel(Properties properties) throws Exception {
 try{
-SevereIllnessLabel.isDisplayed();
+FNIMLabel.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!SevereIllnessLabel.isEnabled()) {
-throw new Exception("SevereIllnessLabel is not Enabled");
+if(!FNIMLabel.isEnabled()) {
+throw new Exception("FNIMLabel is not Enabled");
 }
-return SevereIllnessLabel;
+return FNIMLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_SevereIllnessLabel(WebDriver driver, Properties properties){
+public WebElement getElement_FNIMLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, Booster.PAGE, "SevereIllnessLabel");
+return waitForObject(driver, properties, Booster.PAGE, "FNIMLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_SevereIllnessLabel(WebDriver driver, Properties properties){
+public void hoverover_FNIMLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(SevereIllnessLabel).perform();
-SevereIllnessLabel.click();
+builder.moveToElement(FNIMLabel).perform();
+FNIMLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -1088,8 +1088,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "Booster [SevereIllnessLabel]";
-if (verifyPresent_SevereIllnessLabel(driver, properties) == null) {
+action = "Booster [FNIMLabel]";
+if (verifyPresent_FNIMLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

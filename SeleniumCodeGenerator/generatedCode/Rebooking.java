@@ -52,6 +52,14 @@ return defaultvalue_FourthDoseLabel;
 }
 
 
+@SearchWith (inPage = Rebooking.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FifthDoseLabel")
+private WebElement FifthDoseLabel;
+private String defaultvalue_FifthDoseLabel = "COVID-19 vaccine 5th dose";
+public String defaultvalue_FifthDoseLabel (){
+return defaultvalue_FifthDoseLabel;
+}
+
+
 @SearchWith (inPage = Rebooking.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CancelButton")
 private WebElement CancelButton;
 
@@ -503,6 +511,86 @@ FourthDoseLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void click_FifthDoseLabel(Properties properties){
+FifthDoseLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FifthDoseLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FifthDoseLabel).click(FifthDoseLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FifthDoseLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", FifthDoseLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_FifthDoseLabel(){
+return FifthDoseLabel.getText();
+}
+
+public void assertText_FifthDoseLabel(String expectedValue){
+Assert.assertEquals(expectedValue, FifthDoseLabel.getText());
+}
+
+public boolean verifyText_FifthDoseLabel(String expectedValue){
+if(FifthDoseLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_FifthDoseLabel(String attributeName, String expectedValue){
+if(FifthDoseLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_FifthDoseLabel(WebDriver driver, Properties properties){
+if (getElement_FifthDoseLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Rebooking.PAGE, "FifthDoseLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_FifthDoseLabel(driver, properties)==null) return null;
+}
+FifthDoseLabel.isDisplayed();
+return FifthDoseLabel;
+}
+
+public WebElement verifyEnabled_FifthDoseLabel(Properties properties) throws Exception {
+try{
+FifthDoseLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!FifthDoseLabel.isEnabled()) {
+throw new Exception("FifthDoseLabel is not Enabled");
+}
+return FifthDoseLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_FifthDoseLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Rebooking.PAGE, "FifthDoseLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_FifthDoseLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FifthDoseLabel).perform();
+FifthDoseLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void click_CancelButton(Properties properties){
 CancelButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -788,6 +876,12 @@ test.pass(action + " - verified");
 }
 action = "Rebooking [FourthDoseLabel]";
 if (verifyPresent_FourthDoseLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Rebooking [FifthDoseLabel]";
+if (verifyPresent_FifthDoseLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

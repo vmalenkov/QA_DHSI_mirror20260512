@@ -477,12 +477,12 @@ public class Util {
 			 capabilities.setCapability("marionette", true);
 			 capabilities.setCapability("acceptInsecureCerts", true);
 			
-			 FirefoxOptions options = new FirefoxOptions();
-			 options.setBinary("./Common/SeleniumResources/firefox-46.0.win32.sdk/firefox-sdk/bin/firefox - Copy.exe"); //("C:/01.MOH/03.Tools/Mozila/32bit/firefox.exe");
-			 capabilities.setCapability("moz:firefoxOptions", options);
+			// FirefoxOptions options = new FirefoxOptions();
+			// options.setBinary("./Common/SeleniumResources/firefox-46.0.win32.sdk/firefox-sdk/bin/firefox - Copy.exe"); //("C:/01.MOH/03.Tools/Mozila/32bit/firefox.exe");
+			// capabilities.setCapability("moz:firefoxOptions", options);
 			
 			 wd = new FirefoxDriver(capabilities);
-			 wd.get("https://google.com");*/
+			 wd.get("https://google.com"); */
 			// VM - Selenium 2
 			File binaryFile = new File(brBinaryPath);// ("C:\\01.MOH\\02.Func\\02.Automation\\PHIX\\framework\\TAF\\common\\SeleniumResources\\firefox-46.0.1.win32.sdk\\firefox-sdk\\bin\\firefox.exe");
 			FirefoxBinary binary = new FirefoxBinary(binaryFile);
@@ -512,7 +512,7 @@ public class Util {
 
 			capabilities.setJavascriptEnabled(true);
 			
-			wd = new FirefoxDriver(binary, profile, capabilities);
+			wd = new FirefoxDriver(binary, profile, capabilities); 
 			//DriverFactory.getInstance().setDriver(wd);
 			//wd.get("https://google.com");
 			

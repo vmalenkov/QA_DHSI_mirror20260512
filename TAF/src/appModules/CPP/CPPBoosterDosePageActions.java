@@ -14,65 +14,63 @@ public class CPPBoosterDosePageActions extends BaseAction{
 		pageObjects.CPP.Booster boosterDose = (pageObjects.CPP.Booster)BasePage.getWebPage(pageObjects.CPP.Booster.PAGE, driver);
 		pageObjects.CPP.Rebooking rebooking = (pageObjects.CPP.Rebooking)BasePage.getWebPage(pageObjects.CPP.Rebooking.PAGE, driver);
 		try {
-			if(boosterDose.verifyPresent_TitleLabel(driver, properties)!=null) {
-			     
-				 if(boosterDose.verifyText_TitleLabel(boosterDose.defaultvalue_TitleLabel())) {
-					 action = "Verify Booster Dose page loaded";
-					  try {
-							 boosterDose.click_BookingBoosterYesLabel_JavascriptExecutor(driver, properties);
-						 } catch(Exception e) {}
-					 test.pass(action + " - verified");
-					 selectBoosterDoseGroup(driver, properties, test, group, immunocompromisedGroup);
-					 Thread.sleep(properties.waitShort);
-					 if(expectedResult.equals("not eligible to receive a booster")) {
-						 action = "Client is not eligible for booster";
-						 if(boosterDose.getText_NotEligibleForBoosterLabel().contains(boosterDose.defaultvalue_NotEligibleForBoosterLabel())) {
-						 test.pass(action);
-						 }
-						 else {
+			switch(expectedResult) {
+			    case "booster dose":
+			    		 action = "Verify Booster Dose page and continue booking";
+						 if(boosterDose.verifyText_TitleLabel(boosterDose.defaultvalue_TitleLabel())) {
+							nthDoseBooking(driver, properties, test, group, immunocompromisedGroup);
+						    test.pass(action);
+						 } else {
 							 test.fail(action);
 						 }
-					 } else {
-					 if(rebooking.verifyPresent_TitleLabel(driver, properties)!=null) {
-							CPPRebookingPageActions.rebooking(driver, properties, test);
-							CPPRebookingPageActions.changeAppointment(driver, properties, test);
-						} 
-					 else {
-							clickBookBoosterDose(driver, properties, test);
-						}
-				  }
-				 }
-				 else if(rebooking.getText_FourthDoseLabel().contains(rebooking.defaultvalue_FourthDoseLabel())) {
-							action = "4th dose booking";
-							try {
+						 break;
+			    case "not eligible to receive a booster":
+				    	action = "Verify client is not eligible to receive a booster";
+						 if(boosterDose.verifyText_TitleLabel(boosterDose.defaultvalue_TitleLabel())) {
+						  try {
 								 boosterDose.click_BookingBoosterYesLabel_JavascriptExecutor(driver, properties);
 							 } catch(Exception e) {}
-							selectBoosterDoseGroup(driver, properties, test, group, immunocompromisedGroup);
-							if(rebooking.verifyPresent_TitleLabel(driver, properties)!=null) {
-								CPPRebookingPageActions.rebooking(driver, properties, test);
-								CPPRebookingPageActions.changeAppointment(driver, properties, test);
-							} 
-						 else {
-								clickBookBoosterDose(driver, properties, test);
-							}
-							
-					}
-				 else {
-					  test.fail(action + " - Title [" + boosterDose.getText_TitleLabel() 
-					  				+ "] doesn't match expected [" + boosterDose.defaultvalue_TitleLabel() + "]");
-				  }
-				
-			  }
-			 else if(rebooking.verifyPresent_FullyVaccinatedLabel(driver, properties)!=null && expectedResult.equals("received all the necessary doses")) {
-					action = "Client is fully vaccinated";
-					if(rebooking.getText_FullyVaccinatedLabel().contains(rebooking.defaultvalue_FullyVaccinatedLabel())) {
-						 test.pass(action);
+						 selectBoosterDoseGroup(driver, properties, test, group, immunocompromisedGroup);
+						 Thread.sleep(properties.waitShort);
+						 if(boosterDose.getText_NotEligibleForBoosterLabel().contains(boosterDose.defaultvalue_NotEligibleForBoosterLabel())) {
+						    test.pass(action + " - verified");
+						 } else {
+							 test.fail(action);
+						 }
+						 } else {
+							 test.fail(action);
+						 }
+						 break;
+			    case "4th dose":
+			    		action = "4th dose booking";
+			    		if(rebooking.getText_FourthDoseLabel().contains(rebooking.defaultvalue_FourthDoseLabel())) {
+							nthDoseBooking(driver, properties, test, group, immunocompromisedGroup);
+						    test.pass(action);
+						 } else {
+							 test.fail(action);
+						 }
+						 break;
+			    case "5th dose":
+		    		action = "5th dose booking";
+		    		if(rebooking.getText_FifthDoseLabel().contains(rebooking.defaultvalue_FifthDoseLabel())) {
+						nthDoseBooking(driver, properties, test, group, immunocompromisedGroup);
+					    test.pass(action);
+					 } else {
+						 test.fail(action);
+					 }
+					 break;
+			    case "received all the necessary doses":
+			    	action = "Verify client is fully vaccinated";
+			    	if(rebooking.getText_FullyVaccinatedLabel().contains(rebooking.defaultvalue_FullyVaccinatedLabel())) {
+						 test.pass(action + "-verified");
 						 }
 						 else {
 							 test.fail(action);
 						 }
+			    	break;
+			    default:
+					throw new RuntimeException("Case is not implemented [" + expectedResult + "]");
 			}
-			 
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
@@ -114,6 +112,28 @@ public class CPPBoosterDosePageActions extends BaseAction{
 		}		
 	}
 	
+	public static void nthDoseBooking(WebDriver driver, Properties properties, ExtentTest test, String group, String immunocompromisedGroup) throws Exception {
+		pageObjects.CPP.Booster boosterDose = (pageObjects.CPP.Booster)BasePage.getWebPage(pageObjects.CPP.Booster.PAGE, driver);
+		pageObjects.CPP.Rebooking rebooking = (pageObjects.CPP.Rebooking)BasePage.getWebPage(pageObjects.CPP.Rebooking.PAGE, driver);
+		try {
+			try {
+				 boosterDose.click_BookingBoosterYesLabel_JavascriptExecutor(driver, properties);
+			 } catch(Exception e) {}
+		 selectBoosterDoseGroup(driver, properties, test, group, immunocompromisedGroup);
+		 Thread.sleep(properties.waitShort);
+		 if(rebooking.verifyPresent_TitleLabel(driver, properties)!=null) {
+				CPPRebookingPageActions.rebooking(driver, properties, test);
+				CPPRebookingPageActions.changeAppointment(driver, properties, test);
+			} 
+		 else {
+				clickBookBoosterDose(driver, properties, test);
+			}
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}		
+	}
+	
 	public static void selectBoosterDoseGroup(WebDriver driver, Properties properties, ExtentTest test, String group, String immunocompromisedGroup) throws Exception {
 		String action = "";
 		pageObjects.CPP.Booster boosterDose = (pageObjects.CPP.Booster)BasePage.getWebPage(pageObjects.CPP.Booster.PAGE, driver);
@@ -124,8 +144,8 @@ public class CPPBoosterDosePageActions extends BaseAction{
 					boosterDose.click_HealthCareLabel(properties);
 					  test.pass(action);
 				  }
-				if(boosterDose.verifyPresent_SevereIllnessLabel(driver, properties)!=null && group.toUpperCase().equals("SEVEREILLNESS")) {
-					boosterDose.click_SevereIllnessLabel(properties);
+				if(boosterDose.verifyPresent_FNIMLabel(driver, properties)!=null && group.toUpperCase().equals("FNIM")) {
+					boosterDose.click_FNIMLabel(properties);
 					  test.pass(action);
 				  }
 				if(boosterDose.verifyPresent_TwelevePlusLabel(driver, properties)!=null && group.toUpperCase().equals("TWELEVEPLUS")) {
