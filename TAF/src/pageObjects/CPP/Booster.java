@@ -51,6 +51,9 @@ private WebElement ImmunocompromisedYesLabel;
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunocompromisedNoLabel")
 private WebElement ImmunocompromisedNoLabel;
 
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SixtyPlusLabel")
+private WebElement SixtyPlusLabel;
+
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AnotherGroupLabel")
 private WebElement AnotherGroupLabel;
 
@@ -788,6 +791,86 @@ ImmunocompromisedNoLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void click_SixtyPlusLabel(Properties properties){
+SixtyPlusLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SixtyPlusLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SixtyPlusLabel).click(SixtyPlusLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SixtyPlusLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SixtyPlusLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_SixtyPlusLabel(){
+return SixtyPlusLabel.getText();
+}
+
+public void assertText_SixtyPlusLabel(String expectedValue){
+Assert.assertEquals(expectedValue, SixtyPlusLabel.getText());
+}
+
+public boolean verifyText_SixtyPlusLabel(String expectedValue){
+if(SixtyPlusLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_SixtyPlusLabel(String attributeName, String expectedValue){
+if(SixtyPlusLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SixtyPlusLabel(WebDriver driver, Properties properties){
+if (getElement_SixtyPlusLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Booster.PAGE, "SixtyPlusLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SixtyPlusLabel(driver, properties)==null) return null;
+}
+SixtyPlusLabel.isDisplayed();
+return SixtyPlusLabel;
+}
+
+public WebElement verifyEnabled_SixtyPlusLabel(Properties properties) throws Exception {
+try{
+SixtyPlusLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SixtyPlusLabel.isEnabled()) {
+throw new Exception("SixtyPlusLabel is not Enabled");
+}
+return SixtyPlusLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SixtyPlusLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Booster.PAGE, "SixtyPlusLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SixtyPlusLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SixtyPlusLabel).perform();
+SixtyPlusLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void click_AnotherGroupLabel(Properties properties){
 AnotherGroupLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -1114,6 +1197,12 @@ test.pass(action + " - verified");
 }
 action = "Booster [ImmunocompromisedNoLabel]";
 if (verifyPresent_ImmunocompromisedNoLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Booster [SixtyPlusLabel]";
+if (verifyPresent_SixtyPlusLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

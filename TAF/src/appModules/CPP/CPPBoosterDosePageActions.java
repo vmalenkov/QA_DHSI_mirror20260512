@@ -164,6 +164,10 @@ public class CPPBoosterDosePageActions extends BaseAction{
 					}
 					 test.pass(action);
 				  }
+				if(boosterDose.verifyPresent_SixtyPlusLabel(driver, properties)!=null && group.toUpperCase().equals("60+")) {
+					boosterDose.click_SixtyPlusLabel_JavascriptExecutor(driver, properties);
+					  test.pass(action);
+				  }
 				if(boosterDose.verifyPresent_AnotherGroupLabel(driver, properties)!=null && group.toUpperCase().equals("ANOTHERGROUP")) {
 					boosterDose.click_AnotherGroupLabel_JavascriptExecutor(driver, properties);
 					  test.pass(action);
