@@ -764,6 +764,16 @@ public class BaseAction {
 				os.close();
 				// For POST only - END
 			}
+			   if (requestMethod.equalsIgnoreCase("GET")) {
+					if (paramsString.length() > 0) {
+						connection = (HttpURLConnection) new URL(request + "?" + paramsString).openConnection();
+					} else {
+						connection = (HttpURLConnection) new URL(request).openConnection();
+					}
+
+					connection.addRequestProperty("Cookie", cookieString);
+					connection.setRequestMethod("GET");
+				}
 
 			inputStream = connection.getInputStream();
 			

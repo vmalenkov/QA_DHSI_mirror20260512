@@ -6,6 +6,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.FluentWait;
 
@@ -27,6 +28,7 @@ public class CPPDownloadCertificatePageActions extends BaseAction{
 			if(downloadCertificate.verifyPresent_TitleLabel(driver, properties)!=null) {
 				 if(downloadCertificate.verifyText_TitleLabel(downloadCertificate.defaultvalue_TitleLabel())) {
 					 test.pass(action + " - verified");
+					 verifySmartHealthCardPDF(driver, properties, test);
 				  }else {
 					  test.fail(action + " - Title [" + downloadCertificate.getText_TitleLabel() 
 					  				+ "] doesn't match expected [" + downloadCertificate.defaultvalue_TitleLabel() + "]");
@@ -37,6 +39,41 @@ public class CPPDownloadCertificatePageActions extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+
+	}
+	
+	public static void verifySmartHealthCardPDF(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		String res = "";
+		String SHCURL = driver.getCurrentUrl();
+		String request = "/vaccine-credential?viewId=" + SHCURL.split("=")[1] + "&format=shc";
+		System.out.println(request);
+		pageObjects.CPP.DownloadCertificate downloadCertificate = (pageObjects.CPP.DownloadCertificate)BasePage.getWebPage(pageObjects.CPP.DownloadCertificate.PAGE, driver);
+		
+		try {
+			action = "Verify smart health card PDF";
+			if(downloadCertificate.verifyPresent_DownloadCertificateButton(driver, properties)!= null) {
+				  WebElement downloadCertificateButton = downloadCertificate.getElement_DownloadCertificateButton(driver, properties);
+				  if(downloadCertificateButton.isEnabled())
+				  {
+					  res = BaseAction.postFormData(driver, properties, properties.host, request, "GET", "", "", "", "pdf").replaceAll("[^A-Za-z0-9]+", "");
+					  System.out.println(res);
+					  if(res.contains("COVID19ProofofvaccinationPreuvedevaccinationcontrelaCOVID19"))
+					  {  
+				        test.pass(action + " - verified");
+					  } else {
+						  test.fail(action + " - PDF is not generated");  
+					  }
+				  } else {
+					  test.fail(action + " - download certificate button not enabled");  
+				  }
+			 }else {
+			  test.fail(action + " - download certificate button not present");
+		     } 
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();

@@ -26,6 +26,7 @@ public class CPPHomePage extends BaseTestCase{
 		try {
 			result = "Pass";
 			driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));
+			properties.host = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).split("/")[2];
 			CPPHomePageActions.verifyCPPHomePage(driver, properties, test);
 			if(test.getStatus() != Status.PASS){
 				  result = "Fail";
