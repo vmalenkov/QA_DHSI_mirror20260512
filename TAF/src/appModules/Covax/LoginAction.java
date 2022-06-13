@@ -33,8 +33,6 @@ public class LoginAction extends BaseAction{
 				EnterCredentialsAndLogin(home,new String[]{ user, psw},properties);
 				if(properties.environment.equals("PROD")) {
 					Util.fluentWait(driver, 60000, 2000, "//button[@class='slds-button slds-button_brand flow-button__FINISH']");
-				if(home.verifyPresent_AcceptPolicyButton(driver, properties)!=null)
-					home.click_AcceptPolicyButton_JavascriptExecutor(driver, properties);
 				}
 				if(home.verifyPresent_AcceptPolicyButton(driver, properties)!=null)
 					home.click_AcceptPolicyButton_JavascriptExecutor(driver, properties);
