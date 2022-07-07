@@ -353,6 +353,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			}
 			
 			immunizations.click_DisplayClientInfoButton(properties);
+			Thread.sleep(properties.waitShort);
 			immunizations.waitForDisabledElement(driver, immunizations.getElement_OIIDLabel(driver, properties), properties);
 			
 			action = "Verify Demographics [OIID]";

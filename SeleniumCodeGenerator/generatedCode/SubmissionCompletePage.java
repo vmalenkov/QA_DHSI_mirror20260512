@@ -17,7 +17,7 @@ import utility.ObjectRepository;
 public class SubmissionCompletePage extends  pageObjects.BasePage {
 
 public static final String PAGE = "ICON.SubmissionCompletePage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_icon.json";
 
 @SearchWith (inPage = SubmissionCompletePage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReferenceNumberLabel")
 private WebElement ReferenceNumberLabel;

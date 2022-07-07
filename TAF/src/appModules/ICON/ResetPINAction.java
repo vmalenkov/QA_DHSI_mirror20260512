@@ -18,6 +18,7 @@ import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.ExcelUtils;
 import utility.Properties;
+import utility.Util;
 
 public class ResetPINAction extends BaseAction{
 
@@ -153,7 +154,9 @@ public class ResetPINAction extends BaseAction{
 			String resetURL = driver.getCurrentUrl();
 			String[] temp = resetURL.split("/");
 			String evnURL = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).split("/")[2];
-			resetURL = "https://" + evnURL + temp[3] + "/" + temp[4] + "/" + temp[5];
+			//System.out.println(evnURL);
+			Thread.sleep(properties.waitShort);
+			resetURL = "https://" + evnURL + "/" + temp[3] + "/" + temp[4] + "/" + temp[5];
 			driver.get(resetURL);
 			test.pass(action + " - clicked");     
 

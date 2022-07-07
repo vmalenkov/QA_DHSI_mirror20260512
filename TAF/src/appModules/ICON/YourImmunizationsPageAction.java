@@ -155,47 +155,47 @@ public class YourImmunizationsPageAction extends BaseAction{
 			} else {
 				test.pass(action + " - verified");
 			}
-			
-			action = "Your Immunizations Page - [Quick Survey]";
-			if (ImmunizationsPage.verifyPresent_QuickSurveyButton(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
-			action = "Your Immunizations Page - [Return Home]";
-			if (ImmunizationsPage.verifyPresent_ReturnHomeButton(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-				
-				action = "Your Immunizations Page - [Return Home Modal]";
-				ImmunizationsPage.click_ReturnHomeButton(properties);
-				//Thread.sleep(Properties.waitShort);
-				//ImmunizationsPage.waitForDisabledElement(driver, ImmunizationsPage.getElement_ReturnHomeQuickSurveyButton());
-				
-				action = "Return Home Modal - [Quick Survey Button]";
-				if (ImmunizationsPage.verifyPresent_ReturnHomeQuickSurveyButton(driver, properties) == null) {
-					test.fail(action + " - not present");
-				} else {
-					test.pass(action + " - verified");
-				}
-				
-				action = "Return Home Modal - [Continue To Home Button]";
-				if (ImmunizationsPage.verifyPresent_ReturnHomeContinueButton(driver, properties) == null) {
-					test.fail(action + " - not present");
-				} else {
-					test.pass(action + " - verified");
-				}
-				
-				action = "Return Home Modal - [Close Button]";
-				if (ImmunizationsPage.verifyPresent_ReturnHomeCloseButton(driver, properties) == null) {
-					test.fail(action + " - not present");
-				} else {
-					test.pass(action + " - verified");
-					ImmunizationsPage.click_ReturnHomeCloseButton(properties);
-				}
-			}
+			//AK 22, Jun 2022
+//			action = "Your Immunizations Page - [Quick Survey]";
+//			if (ImmunizationsPage.verifyPresent_QuickSurveyButton(driver, properties) == null) {
+//				test.fail(action + " - not present");
+//			} else {
+//				test.pass(action + " - verified");
+//			}
+//			
+//			action = "Your Immunizations Page - [Return Home]";
+//			if (ImmunizationsPage.verifyPresent_ReturnHomeButton(driver, properties) == null) {
+//				test.fail(action + " - not present");
+//			} else {
+//				test.pass(action + " - verified");
+//				
+//				action = "Your Immunizations Page - [Return Home Modal]";
+//				ImmunizationsPage.click_ReturnHomeButton(properties);
+//				//Thread.sleep(Properties.waitShort);
+//				//ImmunizationsPage.waitForDisabledElement(driver, ImmunizationsPage.getElement_ReturnHomeQuickSurveyButton());
+//				
+//				action = "Return Home Modal - [Quick Survey Button]";
+//				if (ImmunizationsPage.verifyPresent_ReturnHomeQuickSurveyButton(driver, properties) == null) {
+//					test.fail(action + " - not present");
+//				} else {
+//					test.pass(action + " - verified");
+//				}
+//				
+//				action = "Return Home Modal - [Continue To Home Button]";
+//				if (ImmunizationsPage.verifyPresent_ReturnHomeContinueButton(driver, properties) == null) {
+//					test.fail(action + " - not present");
+//				} else {
+//					test.pass(action + " - verified");
+//				}
+//				
+//				action = "Return Home Modal - [Close Button]";
+//				if (ImmunizationsPage.verifyPresent_ReturnHomeCloseButton(driver, properties) == null) {
+//					test.fail(action + " - not present");
+//				} else {
+//					test.pass(action + " - verified");
+//					ImmunizationsPage.click_ReturnHomeCloseButton(properties);
+//				}
+//			}
 			
 		} catch (Exception e) {
 			test.fail(action + " - failed");
@@ -487,10 +487,11 @@ public class YourImmunizationsPageAction extends BaseAction{
 			test.pass(action + " - clicked");
 			
 			//ImmunizationsPage.waitForDisabledElement(driver, ImmunizationsPage.getElement_ReturnHomeQuickSurveyButton());
+			if(ImmunizationsPage.verifyPresent_ReturnHomeContinueButton(driver, properties) != null){
 			action = "Your Immunizations Page - [Return Home Modal - Return Home Continue Button]";
 			ImmunizationsPage.click_ReturnHomeContinueButton(properties);
 			test.pass(action + " - clicked");
-		
+			}
 			WebDriverWait wait = new WebDriverWait(driver, 10);
 			
 			action = "WelcomePage - [GetStarted Button]";

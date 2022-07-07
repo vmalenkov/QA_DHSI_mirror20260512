@@ -38,13 +38,13 @@ public class TermsOfUsePageAction extends BaseAction{
 			} else {
 				test.fail(action + " - missing");
 			}
-			
-			action = "AUP Page - [Read Terms of Use Link]";
-			if (TermsOfUsePage.verifyPresent_ReadTermsOfUseLink(driver, properties)!= null){	
-				test.pass(action + " - present");
-			} else {
-				test.fail(action + " - missing");
-			}
+//			commented for TPH
+//			action = "AUP Page - [Read Terms of Use Link]";
+//			if (TermsOfUsePage.verifyPresent_ReadTermsOfUseLink(driver, properties)!= null){	
+//				test.pass(action + " - present");
+//			} else {
+//				test.fail(action + " - missing");
+//			}
 			
 		}catch (Exception e){
 			test.fail(action + " - failed");

@@ -19,6 +19,7 @@ import com.aventstack.extentreports.Status;
 
 import appModules.BaseAction;
 import appModules.BaseAction.PDFValidations;
+//import appModules.ICON.commented;
 import testCases.BaseTestCase;
 //import appModules.EnterPINAction;
 //import pageObjects.EnterPINPage;
@@ -388,24 +389,24 @@ public class WelcomePage extends BaseTestCase {
 			
 			action = "AUP Page - [Validate AUP Page]";
 			appModules.ICON.TermsOfUsePageAction.validateAUPPage(driver, properties, test);
-			
-			String currentUrl = driver.getCurrentUrl();
-			action = "AUP Page - [Read Terms of Use Link]";
-			appModules.ICON.TermsOfUsePageAction.navigateReadTermsOfUse(driver, properties, test);
-
-			action = "ICON [Read Terms Of Use]";
-			if (appModules.BaseAction.waitForWindow(driver,
-					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), properties)) {
-				test.pass(action + " - switched");
-			} else {
-				test.fail(action + " - not switched");
-			}
-			
-			appModules.BaseAction.closeSubWindow(driver);
-			action = "ICON [WelcomePage]";
-			if (!appModules.BaseAction.waitForWindow(driver, currentUrl.replace("?", "\\?"  ), properties)) {
-				throw new Exception(action + "Error: cannot switch to URL [" + currentUrl + "]");
-			}
+//			commented for TPH Jun 22, 2022
+//			String currentUrl = driver.getCurrentUrl();
+//			action = "AUP Page - [Read Terms of Use Link]";
+//			appModules.ICON.TermsOfUsePageAction.navigateReadTermsOfUse(driver, properties, test);
+//
+//			action = "ICON [Read Terms Of Use]";
+//			if (appModules.BaseAction.waitForWindow(driver,
+//					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), properties)) {
+//				test.pass(action + " - switched");
+//			} else {
+//				test.fail(action + " - not switched");
+//			}
+//			
+//			appModules.BaseAction.closeSubWindow(driver);
+//			action = "ICON [WelcomePage]";
+//			if (!appModules.BaseAction.waitForWindow(driver, currentUrl.replace("?", "\\?"  ), properties)) {
+//				throw new Exception(action + "Error: cannot switch to URL [" + currentUrl + "]");
+//			}
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";

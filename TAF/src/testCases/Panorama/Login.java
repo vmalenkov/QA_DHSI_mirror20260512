@@ -219,6 +219,11 @@ public class Login extends BaseTestCase{
 			
 			try {
 			driver.get(URL);
+			if (Util.isAlertPresent(driver)) {
+				System.out.println(Util.isAlertPresent(driver));
+				driver.switchTo().alert().accept();
+				Thread.sleep(properties.waitLong);
+			}
 			}catch(Exception ex) {
 				if( JOptionPane.showConfirmDialog(null, "Something wrong with login. Try manually!", "InfoBox: ", JOptionPane.YES_OPTION) != 0) {
 					throw ex;
