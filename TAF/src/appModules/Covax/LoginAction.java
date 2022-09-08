@@ -36,7 +36,7 @@ public class LoginAction extends BaseAction{
 				}
 				if(home.verifyPresent_AcceptPolicyButton(driver, properties)!=null)
 					home.click_AcceptPolicyButton_JavascriptExecutor(driver, properties);
-				Util.fluentWait(driver, 60000, 2000, "//h2[@class='truncate title']");
+				Util.fluentWait(driver, 60000, 2000, "//h2[@class='truncate title'] | //h1[@class='truncate title']");
 			}
 			
 			action = "Verify login is successfull";

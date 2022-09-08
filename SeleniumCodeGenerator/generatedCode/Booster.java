@@ -36,8 +36,8 @@ private WebElement BookingBoosterNoLabel;
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HealthCareLabel")
 private WebElement HealthCareLabel;
 
-@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FNIMLabel")
-private WebElement FNIMLabel;
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EighteenPlusLabel")
+private WebElement EighteenPlusLabel;
 
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TwelevePlusLabel")
 private WebElement TwelevePlusLabel;
@@ -391,83 +391,83 @@ HealthCareLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_FNIMLabel(Properties properties){
-FNIMLabel.click();
+public void click_EighteenPlusLabel(Properties properties){
+EighteenPlusLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_FNIMLabel_Actions(WebDriver driver, Properties properties){
+public void click_EighteenPlusLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(FNIMLabel).click(FNIMLabel).perform();
+builder.moveToElement(EighteenPlusLabel).click(EighteenPlusLabel).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_FNIMLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_EighteenPlusLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", FNIMLabel);
+executor.executeScript("arguments[0].click();window.focus();", EighteenPlusLabel);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_FNIMLabel(){
-return FNIMLabel.getText();
+public String getText_EighteenPlusLabel(){
+return EighteenPlusLabel.getText();
 }
 
-public void assertText_FNIMLabel(String expectedValue){
-Assert.assertEquals(expectedValue, FNIMLabel.getText());
+public void assertText_EighteenPlusLabel(String expectedValue){
+Assert.assertEquals(expectedValue, EighteenPlusLabel.getText());
 }
 
-public boolean verifyText_FNIMLabel(String expectedValue){
-if(FNIMLabel.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyText_EighteenPlusLabel(String expectedValue){
+if(EighteenPlusLabel.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_FNIMLabel(String attributeName, String expectedValue){
-if(FNIMLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_EighteenPlusLabel(String attributeName, String expectedValue){
+if(EighteenPlusLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_FNIMLabel(WebDriver driver, Properties properties){
-if (getElement_FNIMLabel(driver, properties) == null) {
+public WebElement verifyPresent_EighteenPlusLabel(WebDriver driver, Properties properties){
+if (getElement_EighteenPlusLabel(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(Booster.PAGE, "FNIMLabel");
+ObjectRepository.updateRepository(Booster.PAGE, "EighteenPlusLabel");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_FNIMLabel(driver, properties)==null) return null;
+if (getElement_EighteenPlusLabel(driver, properties)==null) return null;
 }
-FNIMLabel.isDisplayed();
-return FNIMLabel;
+EighteenPlusLabel.isDisplayed();
+return EighteenPlusLabel;
 }
 
-public WebElement verifyEnabled_FNIMLabel(Properties properties) throws Exception {
+public WebElement verifyEnabled_EighteenPlusLabel(Properties properties) throws Exception {
 try{
-FNIMLabel.isDisplayed();
+EighteenPlusLabel.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!FNIMLabel.isEnabled()) {
-throw new Exception("FNIMLabel is not Enabled");
+if(!EighteenPlusLabel.isEnabled()) {
+throw new Exception("EighteenPlusLabel is not Enabled");
 }
-return FNIMLabel;
+return EighteenPlusLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_FNIMLabel(WebDriver driver, Properties properties){
+public WebElement getElement_EighteenPlusLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, Booster.PAGE, "FNIMLabel");
+return waitForObject(driver, properties, Booster.PAGE, "EighteenPlusLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_FNIMLabel(WebDriver driver, Properties properties){
+public void hoverover_EighteenPlusLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(FNIMLabel).perform();
-FNIMLabel.click();
+builder.moveToElement(EighteenPlusLabel).perform();
+EighteenPlusLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -1171,8 +1171,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "Booster [FNIMLabel]";
-if (verifyPresent_FNIMLabel(driver, properties) == null) {
+action = "Booster [EighteenPlusLabel]";
+if (verifyPresent_EighteenPlusLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

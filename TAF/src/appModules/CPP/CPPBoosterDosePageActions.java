@@ -144,8 +144,8 @@ public class CPPBoosterDosePageActions extends BaseAction{
 					boosterDose.click_HealthCareLabel(properties);
 					  test.pass(action);
 				  }
-				if(boosterDose.verifyPresent_FNIMLabel(driver, properties)!=null && group.toUpperCase().equals("FNIM")) {
-					boosterDose.click_FNIMLabel(properties);
+				if(boosterDose.verifyPresent_EighteenPlusLabel(driver, properties)!=null && group.toUpperCase().equals("18+")) {
+					boosterDose.click_EighteenPlusLabel(properties);
 					  test.pass(action);
 				  }
 				if(boosterDose.verifyPresent_TwelevePlusLabel(driver, properties)!=null && group.toUpperCase().equals("TWELEVEPLUS")) {
