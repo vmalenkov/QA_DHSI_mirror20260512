@@ -29,6 +29,7 @@ public class CPPDownloadCertificatePageActions extends BaseAction{
 				 if(downloadCertificate.verifyText_TitleLabel(downloadCertificate.defaultvalue_TitleLabel())) {
 					 test.pass(action + " - verified");
 					 verifySmartHealthCardPDF(driver, properties, test);
+					 
 				  }else {
 					  test.fail(action + " - Title [" + downloadCertificate.getText_TitleLabel() 
 					  				+ "] doesn't match expected [" + downloadCertificate.defaultvalue_TitleLabel() + "]");
@@ -77,6 +78,7 @@ public class CPPDownloadCertificatePageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - PDF is not generated");
 		}
 
 	}
