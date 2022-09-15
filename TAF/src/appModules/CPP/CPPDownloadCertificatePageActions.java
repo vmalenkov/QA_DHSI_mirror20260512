@@ -43,6 +43,7 @@ public class CPPDownloadCertificatePageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action);
 		}
 
 	}
@@ -103,6 +104,7 @@ public class CPPDownloadCertificatePageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action);
 		}
 	}
 	
@@ -123,6 +125,7 @@ public class CPPDownloadCertificatePageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action);
 		}
 	}
 		

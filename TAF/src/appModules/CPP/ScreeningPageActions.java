@@ -26,6 +26,7 @@ public class ScreeningPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		//Dose questions removed from screening page
 /*		try {
@@ -68,6 +69,7 @@ public class ScreeningPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		try {
 			action = "Select vaccine brand-" + vaccineFor ;
@@ -89,6 +91,7 @@ public class ScreeningPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		try {
 			action = "Enter PIC";
@@ -102,6 +105,7 @@ public class ScreeningPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		try {
 			action = "Enter Event ID";
@@ -115,6 +119,7 @@ public class ScreeningPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		try {
 			action = "Click continue button";
@@ -128,6 +133,7 @@ public class ScreeningPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		
 	}

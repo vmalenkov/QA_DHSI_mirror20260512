@@ -25,6 +25,7 @@ public class FindLocationPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		Thread.sleep(properties.waitShort);
 		try {
@@ -40,6 +41,7 @@ public class FindLocationPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		
 	}

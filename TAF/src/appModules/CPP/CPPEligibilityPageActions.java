@@ -45,6 +45,7 @@ public class CPPEligibilityPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		
 	}
@@ -67,6 +68,7 @@ public class CPPEligibilityPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 	}
 	
@@ -87,6 +89,7 @@ public class CPPEligibilityPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		try {
 			action = "Click continue button";
@@ -101,6 +104,7 @@ public class CPPEligibilityPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 	}
 		

@@ -43,6 +43,7 @@ public class CPPEnterYourInfoPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		
 		try {
@@ -57,6 +58,7 @@ public class CPPEnterYourInfoPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		
 		try {
@@ -71,6 +73,7 @@ public class CPPEnterYourInfoPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		
 		try {
@@ -85,6 +88,7 @@ public class CPPEnterYourInfoPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		
 		try {
@@ -99,6 +103,7 @@ public class CPPEnterYourInfoPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		
 		try {
@@ -113,6 +118,7 @@ public class CPPEnterYourInfoPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		
 		Thread.sleep(properties.waitShort);
@@ -129,6 +135,7 @@ public class CPPEnterYourInfoPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		
 	}
