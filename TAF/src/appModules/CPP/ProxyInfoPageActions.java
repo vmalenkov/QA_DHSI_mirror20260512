@@ -101,6 +101,7 @@ public class ProxyInfoPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		Thread.sleep(properties.waitShort);
 		
@@ -149,6 +150,7 @@ public class ProxyInfoPageActions extends BaseAction{
 			} catch (Exception e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
+				test.fail(action + " - failed");
 			}
 			try {
 				action = "Select dose -" + dose ;
@@ -174,6 +176,7 @@ public class ProxyInfoPageActions extends BaseAction{
 			} catch (Exception e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
+				test.fail(action + " - failed");
 			} 
 		}
 		Thread.sleep(properties.waitShort);
@@ -190,6 +193,7 @@ public class ProxyInfoPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		Thread.sleep(properties.waitShort);
 		try {
@@ -211,6 +215,7 @@ public class ProxyInfoPageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		
 	}

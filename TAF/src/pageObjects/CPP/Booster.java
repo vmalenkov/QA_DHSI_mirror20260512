@@ -39,8 +39,8 @@ private WebElement HealthCareLabel;
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EighteenPlusLabel")
 private WebElement EighteenPlusLabel;
 
-@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TwelevePlusLabel")
-private WebElement TwelevePlusLabel;
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FivePlusLabel")
+private WebElement FivePlusLabel;
 
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunocompromisedLabel")
 private WebElement ImmunocompromisedLabel;
@@ -471,83 +471,83 @@ EighteenPlusLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_TwelevePlusLabel(Properties properties){
-TwelevePlusLabel.click();
+public void click_FivePlusLabel(Properties properties){
+FivePlusLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_TwelevePlusLabel_Actions(WebDriver driver, Properties properties){
+public void click_FivePlusLabel_Actions(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(TwelevePlusLabel).click(TwelevePlusLabel).perform();
+builder.moveToElement(FivePlusLabel).click(FivePlusLabel).perform();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_TwelevePlusLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+public void click_FivePlusLabel_JavascriptExecutor(WebDriver driver, Properties properties){
 JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", TwelevePlusLabel);
+executor.executeScript("arguments[0].click();window.focus();", FivePlusLabel);
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public String getText_TwelevePlusLabel(){
-return TwelevePlusLabel.getText();
+public String getText_FivePlusLabel(){
+return FivePlusLabel.getText();
 }
 
-public void assertText_TwelevePlusLabel(String expectedValue){
-Assert.assertEquals(expectedValue, TwelevePlusLabel.getText());
+public void assertText_FivePlusLabel(String expectedValue){
+Assert.assertEquals(expectedValue, FivePlusLabel.getText());
 }
 
-public boolean verifyText_TwelevePlusLabel(String expectedValue){
-if(TwelevePlusLabel.getText().equalsIgnoreCase(expectedValue) ){
+public boolean verifyText_FivePlusLabel(String expectedValue){
+if(FivePlusLabel.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public boolean verifyAttribute_TwelevePlusLabel(String attributeName, String expectedValue){
-if(TwelevePlusLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_FivePlusLabel(String attributeName, String expectedValue){
+if(FivePlusLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_TwelevePlusLabel(WebDriver driver, Properties properties){
-if (getElement_TwelevePlusLabel(driver, properties) == null) {
+public WebElement verifyPresent_FivePlusLabel(WebDriver driver, Properties properties){
+if (getElement_FivePlusLabel(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(Booster.PAGE, "TwelevePlusLabel");
+ObjectRepository.updateRepository(Booster.PAGE, "FivePlusLabel");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_TwelevePlusLabel(driver, properties)==null) return null;
+if (getElement_FivePlusLabel(driver, properties)==null) return null;
 }
-TwelevePlusLabel.isDisplayed();
-return TwelevePlusLabel;
+FivePlusLabel.isDisplayed();
+return FivePlusLabel;
 }
 
-public WebElement verifyEnabled_TwelevePlusLabel(Properties properties) throws Exception {
+public WebElement verifyEnabled_FivePlusLabel(Properties properties) throws Exception {
 try{
-TwelevePlusLabel.isDisplayed();
+FivePlusLabel.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!TwelevePlusLabel.isEnabled()) {
-throw new Exception("TwelevePlusLabel is not Enabled");
+if(!FivePlusLabel.isEnabled()) {
+throw new Exception("FivePlusLabel is not Enabled");
 }
-return TwelevePlusLabel;
+return FivePlusLabel;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_TwelevePlusLabel(WebDriver driver, Properties properties){
+public WebElement getElement_FivePlusLabel(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, Booster.PAGE, "TwelevePlusLabel");
+return waitForObject(driver, properties, Booster.PAGE, "FivePlusLabel");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void hoverover_TwelevePlusLabel(WebDriver driver, Properties properties){
+public void hoverover_FivePlusLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
-builder.moveToElement(TwelevePlusLabel).perform();
-TwelevePlusLabel.click();
+builder.moveToElement(FivePlusLabel).perform();
+FivePlusLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -1177,8 +1177,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "Booster [TwelevePlusLabel]";
-if (verifyPresent_TwelevePlusLabel(driver, properties) == null) {
+action = "Booster [FivePlusLabel]";
+if (verifyPresent_FivePlusLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

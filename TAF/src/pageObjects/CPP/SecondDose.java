@@ -21,7 +21,7 @@ public static final String ObjectRepositoryJSON = "../TAF/common/locators_CPP.js
 
 @SearchWith (inPage = SecondDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TitleLabel")
 private WebElement TitleLabel;
-private String defaultvalue_TitleLabel = "You can book your second or booster dose appointment";
+private String defaultvalue_TitleLabel = "You can book your next dose appointment";
 public String defaultvalue_TitleLabel (){
 return defaultvalue_TitleLabel;
 }

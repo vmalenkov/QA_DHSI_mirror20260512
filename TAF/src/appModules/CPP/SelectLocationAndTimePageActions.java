@@ -42,6 +42,7 @@ public class SelectLocationAndTimePageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		Thread.sleep(properties.waitShort);
 		if(CPPHomePageActions.CPP && !CPPDownloadCertificatePageActions.lastVaccineDate.equals("")) {
@@ -67,6 +68,7 @@ public class SelectLocationAndTimePageActions extends BaseAction{
 			} catch (Exception e) {
 				// TODO Auto-generated catch block
 				e.printStackTrace();
+				test.fail(action + " - failed");
 			} 
 		}
 		Thread.sleep(properties.waitShort);
@@ -123,6 +125,7 @@ public class SelectLocationAndTimePageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		
 		Thread.sleep(properties.waitShort);
@@ -139,6 +142,7 @@ public class SelectLocationAndTimePageActions extends BaseAction{
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
+			test.fail(action + " - failed");
 		}
 		
 	}

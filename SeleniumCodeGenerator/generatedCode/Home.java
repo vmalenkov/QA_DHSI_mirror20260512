@@ -46,6 +46,9 @@ private WebElement ClientNameLink;
 @SearchWith (inPage = Home.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RelatedLabel")
 private WebElement RelatedLabel;
 
+@SearchWith (inPage = Home.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SociodemographicDataLabel")
+private WebElement SociodemographicDataLabel;
+
 @SearchWith (inPage = Home.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FilesLabel")
 private WebElement FilesLabel;
 
@@ -715,6 +718,86 @@ RelatedLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void click_SociodemographicDataLabel(Properties properties){
+SociodemographicDataLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SociodemographicDataLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SociodemographicDataLabel).click(SociodemographicDataLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SociodemographicDataLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SociodemographicDataLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_SociodemographicDataLabel(){
+return SociodemographicDataLabel.getText();
+}
+
+public void assertText_SociodemographicDataLabel(String expectedValue){
+Assert.assertEquals(expectedValue, SociodemographicDataLabel.getText());
+}
+
+public boolean verifyText_SociodemographicDataLabel(String expectedValue){
+if(SociodemographicDataLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_SociodemographicDataLabel(String attributeName, String expectedValue){
+if(SociodemographicDataLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SociodemographicDataLabel(WebDriver driver, Properties properties){
+if (getElement_SociodemographicDataLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Home.PAGE, "SociodemographicDataLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SociodemographicDataLabel(driver, properties)==null) return null;
+}
+SociodemographicDataLabel.isDisplayed();
+return SociodemographicDataLabel;
+}
+
+public WebElement verifyEnabled_SociodemographicDataLabel(Properties properties) throws Exception {
+try{
+SociodemographicDataLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SociodemographicDataLabel.isEnabled()) {
+throw new Exception("SociodemographicDataLabel is not Enabled");
+}
+return SociodemographicDataLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SociodemographicDataLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Home.PAGE, "SociodemographicDataLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SociodemographicDataLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SociodemographicDataLabel).perform();
+SociodemographicDataLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void click_FilesLabel(Properties properties){
 FilesLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -1144,6 +1227,12 @@ test.pass(action + " - verified");
 }
 action = "Home [RelatedLabel]";
 if (verifyPresent_RelatedLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Home [SociodemographicDataLabel]";
+if (verifyPresent_SociodemographicDataLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

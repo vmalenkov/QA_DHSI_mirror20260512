@@ -160,6 +160,7 @@ public class HomePageActions extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
+			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", home.getElement_SociodemographicDataLabel(driver, properties));
 			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", home.getElement_FilesLabel(driver, properties));
 			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", home.getElement_PersonHistoryLabel(driver, properties));
 			action = "Load Jobs";

@@ -68,6 +68,15 @@ public class CPPBoosterDosePageActions extends BaseAction{
 							 test.fail(action);
 						 }
 			    	break;
+			    case "completed all doses in your primary series":
+			    	action = "Verify infant is fully vaccinated";
+			    	if(rebooking.getText_FullyVaccinatedLabel().contains(expectedResult)) {
+						 test.pass(action + "-verified");
+						 }
+						 else {
+							 test.fail(action);
+						 }
+			    	break;
 			    default:
 					throw new RuntimeException("Case is not implemented [" + expectedResult + "]");
 			}
@@ -123,7 +132,7 @@ public class CPPBoosterDosePageActions extends BaseAction{
 				 boosterDose.click_BookingBoosterYesLabel_JavascriptExecutor(driver, properties);
 			 } catch(Exception e) {}
 		 selectBoosterDoseGroup(driver, properties, test, group, immunocompromisedGroup);
-		 Thread.sleep(properties.waitShort);
+		 //Thread.sleep(properties.waitShort);
 		 if(rebooking.verifyPresent_TitleLabel(driver, properties)!=null) {
 				CPPRebookingPageActions.rebooking(driver, properties, test);
 				CPPRebookingPageActions.changeAppointment(driver, properties, test);
@@ -152,8 +161,8 @@ public class CPPBoosterDosePageActions extends BaseAction{
 					boosterDose.click_EighteenPlusLabel(properties);
 					  test.pass(action);
 				  }
-				if(boosterDose.verifyPresent_TwelevePlusLabel(driver, properties)!=null && group.toUpperCase().equals("TWELEVEPLUS")) {
-					boosterDose.click_TwelevePlusLabel(properties);
+				if(boosterDose.verifyPresent_FivePlusLabel(driver, properties)!=null && group.toUpperCase().equals("FIVEPLUS")) {
+					boosterDose.click_FivePlusLabel(properties);
 					  test.pass(action);
 				  }
 				if(boosterDose.verifyPresent_ImmunocompromisedLabel(driver, properties)!=null && group.toUpperCase().equals("IMMUNOCOMPROMISED")) {
