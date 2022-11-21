@@ -7,6 +7,7 @@ import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.Properties;
 
+
 public class CPPBoosterDosePageActions extends BaseAction{
 	static boolean isBoosterDose = false;
 	public static void bookBoosterDose(WebDriver driver, Properties properties, ExtentTest test, String immunocompromised, String interval, String expectedResult) throws Exception {
