@@ -27,21 +27,6 @@ return defaultvalue_TitleLabel;
 }
 
 
-@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "BookingBoosterYesLabel")
-private WebElement BookingBoosterYesLabel;
-
-@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "BookingBoosterNoLabel")
-private WebElement BookingBoosterNoLabel;
-
-@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HealthCareLabel")
-private WebElement HealthCareLabel;
-
-@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EighteenPlusLabel")
-private WebElement EighteenPlusLabel;
-
-@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FivePlusLabel")
-private WebElement FivePlusLabel;
-
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunocompromisedLabel")
 private WebElement ImmunocompromisedLabel;
 
@@ -50,12 +35,6 @@ private WebElement ImmunocompromisedYesLabel;
 
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunocompromisedNoLabel")
 private WebElement ImmunocompromisedNoLabel;
-
-@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SixtyPlusLabel")
-private WebElement SixtyPlusLabel;
-
-@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AnotherGroupLabel")
-private WebElement AnotherGroupLabel;
 
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "BookAppointmentButton")
 private WebElement BookAppointmentButton;
@@ -68,6 +47,28 @@ private WebElement NotEligibleForBoosterLabel;
 private String defaultvalue_NotEligibleForBoosterLabel = "You are currently not eligible to receive a booster dose";
 public String defaultvalue_NotEligibleForBoosterLabel (){
 return defaultvalue_NotEligibleForBoosterLabel;
+}
+
+
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ThreeMonthsLabel")
+private WebElement ThreeMonthsLabel;
+
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SixMonthsLabel")
+private WebElement SixMonthsLabel;
+
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TwoDosesLabel")
+private WebElement TwoDosesLabel;
+private String defaultvalue_TwoDosesLabel = "Our records indicate you have received two doses of COVID-19 vaccine.";
+public String defaultvalue_TwoDosesLabel (){
+return defaultvalue_TwoDosesLabel;
+}
+
+
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EligibleForBoosterLabel")
+private WebElement EligibleForBoosterLabel;
+private String defaultvalue_EligibleForBoosterLabel = "Our records indicate you are eligible for a COVID-19 booster vaccine.";
+public String defaultvalue_EligibleForBoosterLabel (){
+return defaultvalue_EligibleForBoosterLabel;
 }
 
 
@@ -148,406 +149,6 @@ public void hoverover_TitleLabel(WebDriver driver, Properties properties){
 Actions builder = new Actions(driver);
 builder.moveToElement(TitleLabel).perform();
 TitleLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_BookingBoosterYesLabel(Properties properties){
-BookingBoosterYesLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_BookingBoosterYesLabel_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(BookingBoosterYesLabel).click(BookingBoosterYesLabel).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_BookingBoosterYesLabel_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", BookingBoosterYesLabel);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_BookingBoosterYesLabel(){
-return BookingBoosterYesLabel.getText();
-}
-
-public void assertText_BookingBoosterYesLabel(String expectedValue){
-Assert.assertEquals(expectedValue, BookingBoosterYesLabel.getText());
-}
-
-public boolean verifyText_BookingBoosterYesLabel(String expectedValue){
-if(BookingBoosterYesLabel.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_BookingBoosterYesLabel(String attributeName, String expectedValue){
-if(BookingBoosterYesLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_BookingBoosterYesLabel(WebDriver driver, Properties properties){
-if (getElement_BookingBoosterYesLabel(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(Booster.PAGE, "BookingBoosterYesLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_BookingBoosterYesLabel(driver, properties)==null) return null;
-}
-BookingBoosterYesLabel.isDisplayed();
-return BookingBoosterYesLabel;
-}
-
-public WebElement verifyEnabled_BookingBoosterYesLabel(Properties properties) throws Exception {
-try{
-BookingBoosterYesLabel.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!BookingBoosterYesLabel.isEnabled()) {
-throw new Exception("BookingBoosterYesLabel is not Enabled");
-}
-return BookingBoosterYesLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_BookingBoosterYesLabel(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, Booster.PAGE, "BookingBoosterYesLabel");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_BookingBoosterYesLabel(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(BookingBoosterYesLabel).perform();
-BookingBoosterYesLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_BookingBoosterNoLabel(Properties properties){
-BookingBoosterNoLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_BookingBoosterNoLabel_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(BookingBoosterNoLabel).click(BookingBoosterNoLabel).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_BookingBoosterNoLabel_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", BookingBoosterNoLabel);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_BookingBoosterNoLabel(){
-return BookingBoosterNoLabel.getText();
-}
-
-public void assertText_BookingBoosterNoLabel(String expectedValue){
-Assert.assertEquals(expectedValue, BookingBoosterNoLabel.getText());
-}
-
-public boolean verifyText_BookingBoosterNoLabel(String expectedValue){
-if(BookingBoosterNoLabel.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_BookingBoosterNoLabel(String attributeName, String expectedValue){
-if(BookingBoosterNoLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_BookingBoosterNoLabel(WebDriver driver, Properties properties){
-if (getElement_BookingBoosterNoLabel(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(Booster.PAGE, "BookingBoosterNoLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_BookingBoosterNoLabel(driver, properties)==null) return null;
-}
-BookingBoosterNoLabel.isDisplayed();
-return BookingBoosterNoLabel;
-}
-
-public WebElement verifyEnabled_BookingBoosterNoLabel(Properties properties) throws Exception {
-try{
-BookingBoosterNoLabel.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!BookingBoosterNoLabel.isEnabled()) {
-throw new Exception("BookingBoosterNoLabel is not Enabled");
-}
-return BookingBoosterNoLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_BookingBoosterNoLabel(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, Booster.PAGE, "BookingBoosterNoLabel");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_BookingBoosterNoLabel(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(BookingBoosterNoLabel).perform();
-BookingBoosterNoLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_HealthCareLabel(Properties properties){
-HealthCareLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_HealthCareLabel_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(HealthCareLabel).click(HealthCareLabel).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_HealthCareLabel_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", HealthCareLabel);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_HealthCareLabel(){
-return HealthCareLabel.getText();
-}
-
-public void assertText_HealthCareLabel(String expectedValue){
-Assert.assertEquals(expectedValue, HealthCareLabel.getText());
-}
-
-public boolean verifyText_HealthCareLabel(String expectedValue){
-if(HealthCareLabel.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_HealthCareLabel(String attributeName, String expectedValue){
-if(HealthCareLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_HealthCareLabel(WebDriver driver, Properties properties){
-if (getElement_HealthCareLabel(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(Booster.PAGE, "HealthCareLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_HealthCareLabel(driver, properties)==null) return null;
-}
-HealthCareLabel.isDisplayed();
-return HealthCareLabel;
-}
-
-public WebElement verifyEnabled_HealthCareLabel(Properties properties) throws Exception {
-try{
-HealthCareLabel.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!HealthCareLabel.isEnabled()) {
-throw new Exception("HealthCareLabel is not Enabled");
-}
-return HealthCareLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_HealthCareLabel(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, Booster.PAGE, "HealthCareLabel");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_HealthCareLabel(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(HealthCareLabel).perform();
-HealthCareLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_EighteenPlusLabel(Properties properties){
-EighteenPlusLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_EighteenPlusLabel_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(EighteenPlusLabel).click(EighteenPlusLabel).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_EighteenPlusLabel_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", EighteenPlusLabel);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_EighteenPlusLabel(){
-return EighteenPlusLabel.getText();
-}
-
-public void assertText_EighteenPlusLabel(String expectedValue){
-Assert.assertEquals(expectedValue, EighteenPlusLabel.getText());
-}
-
-public boolean verifyText_EighteenPlusLabel(String expectedValue){
-if(EighteenPlusLabel.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_EighteenPlusLabel(String attributeName, String expectedValue){
-if(EighteenPlusLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_EighteenPlusLabel(WebDriver driver, Properties properties){
-if (getElement_EighteenPlusLabel(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(Booster.PAGE, "EighteenPlusLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_EighteenPlusLabel(driver, properties)==null) return null;
-}
-EighteenPlusLabel.isDisplayed();
-return EighteenPlusLabel;
-}
-
-public WebElement verifyEnabled_EighteenPlusLabel(Properties properties) throws Exception {
-try{
-EighteenPlusLabel.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!EighteenPlusLabel.isEnabled()) {
-throw new Exception("EighteenPlusLabel is not Enabled");
-}
-return EighteenPlusLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_EighteenPlusLabel(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, Booster.PAGE, "EighteenPlusLabel");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_EighteenPlusLabel(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(EighteenPlusLabel).perform();
-EighteenPlusLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_FivePlusLabel(Properties properties){
-FivePlusLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_FivePlusLabel_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(FivePlusLabel).click(FivePlusLabel).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_FivePlusLabel_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", FivePlusLabel);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_FivePlusLabel(){
-return FivePlusLabel.getText();
-}
-
-public void assertText_FivePlusLabel(String expectedValue){
-Assert.assertEquals(expectedValue, FivePlusLabel.getText());
-}
-
-public boolean verifyText_FivePlusLabel(String expectedValue){
-if(FivePlusLabel.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_FivePlusLabel(String attributeName, String expectedValue){
-if(FivePlusLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_FivePlusLabel(WebDriver driver, Properties properties){
-if (getElement_FivePlusLabel(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(Booster.PAGE, "FivePlusLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_FivePlusLabel(driver, properties)==null) return null;
-}
-FivePlusLabel.isDisplayed();
-return FivePlusLabel;
-}
-
-public WebElement verifyEnabled_FivePlusLabel(Properties properties) throws Exception {
-try{
-FivePlusLabel.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!FivePlusLabel.isEnabled()) {
-throw new Exception("FivePlusLabel is not Enabled");
-}
-return FivePlusLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_FivePlusLabel(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, Booster.PAGE, "FivePlusLabel");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_FivePlusLabel(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(FivePlusLabel).perform();
-FivePlusLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -791,166 +392,6 @@ ImmunocompromisedNoLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public void click_SixtyPlusLabel(Properties properties){
-SixtyPlusLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_SixtyPlusLabel_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(SixtyPlusLabel).click(SixtyPlusLabel).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_SixtyPlusLabel_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", SixtyPlusLabel);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_SixtyPlusLabel(){
-return SixtyPlusLabel.getText();
-}
-
-public void assertText_SixtyPlusLabel(String expectedValue){
-Assert.assertEquals(expectedValue, SixtyPlusLabel.getText());
-}
-
-public boolean verifyText_SixtyPlusLabel(String expectedValue){
-if(SixtyPlusLabel.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_SixtyPlusLabel(String attributeName, String expectedValue){
-if(SixtyPlusLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_SixtyPlusLabel(WebDriver driver, Properties properties){
-if (getElement_SixtyPlusLabel(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(Booster.PAGE, "SixtyPlusLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_SixtyPlusLabel(driver, properties)==null) return null;
-}
-SixtyPlusLabel.isDisplayed();
-return SixtyPlusLabel;
-}
-
-public WebElement verifyEnabled_SixtyPlusLabel(Properties properties) throws Exception {
-try{
-SixtyPlusLabel.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!SixtyPlusLabel.isEnabled()) {
-throw new Exception("SixtyPlusLabel is not Enabled");
-}
-return SixtyPlusLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_SixtyPlusLabel(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, Booster.PAGE, "SixtyPlusLabel");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_SixtyPlusLabel(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(SixtyPlusLabel).perform();
-SixtyPlusLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_AnotherGroupLabel(Properties properties){
-AnotherGroupLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_AnotherGroupLabel_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(AnotherGroupLabel).click(AnotherGroupLabel).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_AnotherGroupLabel_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", AnotherGroupLabel);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_AnotherGroupLabel(){
-return AnotherGroupLabel.getText();
-}
-
-public void assertText_AnotherGroupLabel(String expectedValue){
-Assert.assertEquals(expectedValue, AnotherGroupLabel.getText());
-}
-
-public boolean verifyText_AnotherGroupLabel(String expectedValue){
-if(AnotherGroupLabel.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_AnotherGroupLabel(String attributeName, String expectedValue){
-if(AnotherGroupLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_AnotherGroupLabel(WebDriver driver, Properties properties){
-if (getElement_AnotherGroupLabel(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(Booster.PAGE, "AnotherGroupLabel");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_AnotherGroupLabel(driver, properties)==null) return null;
-}
-AnotherGroupLabel.isDisplayed();
-return AnotherGroupLabel;
-}
-
-public WebElement verifyEnabled_AnotherGroupLabel(Properties properties) throws Exception {
-try{
-AnotherGroupLabel.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!AnotherGroupLabel.isEnabled()) {
-throw new Exception("AnotherGroupLabel is not Enabled");
-}
-return AnotherGroupLabel;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_AnotherGroupLabel(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, Booster.PAGE, "AnotherGroupLabel");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void hoverover_AnotherGroupLabel(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(AnotherGroupLabel).perform();
-AnotherGroupLabel.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
 public void click_BookAppointmentButton(Properties properties){
 BookAppointmentButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -1144,41 +585,331 @@ builder.moveToElement(NotEligibleForBoosterLabel).perform();
 NotEligibleForBoosterLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void click_ThreeMonthsLabel(Properties properties){
+ThreeMonthsLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ThreeMonthsLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ThreeMonthsLabel).click(ThreeMonthsLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ThreeMonthsLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ThreeMonthsLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ThreeMonthsLabel(){
+return ThreeMonthsLabel.getText();
+}
+
+public void assertText_ThreeMonthsLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ThreeMonthsLabel.getText());
+}
+
+public boolean verifyText_ThreeMonthsLabel(String expectedValue){
+if(ThreeMonthsLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ThreeMonthsLabel(String attributeName, String expectedValue){
+if(ThreeMonthsLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ThreeMonthsLabel(WebDriver driver, Properties properties){
+if (getElement_ThreeMonthsLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Booster.PAGE, "ThreeMonthsLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ThreeMonthsLabel(driver, properties)==null) return null;
+}
+ThreeMonthsLabel.isDisplayed();
+return ThreeMonthsLabel;
+}
+
+public WebElement verifyEnabled_ThreeMonthsLabel(Properties properties) throws Exception {
+try{
+ThreeMonthsLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ThreeMonthsLabel.isEnabled()) {
+throw new Exception("ThreeMonthsLabel is not Enabled");
+}
+return ThreeMonthsLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ThreeMonthsLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Booster.PAGE, "ThreeMonthsLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ThreeMonthsLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ThreeMonthsLabel).perform();
+ThreeMonthsLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SixMonthsLabel(Properties properties){
+SixMonthsLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SixMonthsLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SixMonthsLabel).click(SixMonthsLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SixMonthsLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SixMonthsLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_SixMonthsLabel(){
+return SixMonthsLabel.getText();
+}
+
+public void assertText_SixMonthsLabel(String expectedValue){
+Assert.assertEquals(expectedValue, SixMonthsLabel.getText());
+}
+
+public boolean verifyText_SixMonthsLabel(String expectedValue){
+if(SixMonthsLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_SixMonthsLabel(String attributeName, String expectedValue){
+if(SixMonthsLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SixMonthsLabel(WebDriver driver, Properties properties){
+if (getElement_SixMonthsLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Booster.PAGE, "SixMonthsLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SixMonthsLabel(driver, properties)==null) return null;
+}
+SixMonthsLabel.isDisplayed();
+return SixMonthsLabel;
+}
+
+public WebElement verifyEnabled_SixMonthsLabel(Properties properties) throws Exception {
+try{
+SixMonthsLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SixMonthsLabel.isEnabled()) {
+throw new Exception("SixMonthsLabel is not Enabled");
+}
+return SixMonthsLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SixMonthsLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Booster.PAGE, "SixMonthsLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SixMonthsLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SixMonthsLabel).perform();
+SixMonthsLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_TwoDosesLabel(Properties properties){
+TwoDosesLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_TwoDosesLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(TwoDosesLabel).click(TwoDosesLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_TwoDosesLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", TwoDosesLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_TwoDosesLabel(){
+return TwoDosesLabel.getText();
+}
+
+public void assertText_TwoDosesLabel(String expectedValue){
+Assert.assertEquals(expectedValue, TwoDosesLabel.getText());
+}
+
+public boolean verifyText_TwoDosesLabel(String expectedValue){
+if(TwoDosesLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_TwoDosesLabel(String attributeName, String expectedValue){
+if(TwoDosesLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_TwoDosesLabel(WebDriver driver, Properties properties){
+if (getElement_TwoDosesLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Booster.PAGE, "TwoDosesLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_TwoDosesLabel(driver, properties)==null) return null;
+}
+TwoDosesLabel.isDisplayed();
+return TwoDosesLabel;
+}
+
+public WebElement verifyEnabled_TwoDosesLabel(Properties properties) throws Exception {
+try{
+TwoDosesLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!TwoDosesLabel.isEnabled()) {
+throw new Exception("TwoDosesLabel is not Enabled");
+}
+return TwoDosesLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_TwoDosesLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Booster.PAGE, "TwoDosesLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_TwoDosesLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(TwoDosesLabel).perform();
+TwoDosesLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EligibleForBoosterLabel(Properties properties){
+EligibleForBoosterLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EligibleForBoosterLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EligibleForBoosterLabel).click(EligibleForBoosterLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EligibleForBoosterLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", EligibleForBoosterLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_EligibleForBoosterLabel(){
+return EligibleForBoosterLabel.getText();
+}
+
+public void assertText_EligibleForBoosterLabel(String expectedValue){
+Assert.assertEquals(expectedValue, EligibleForBoosterLabel.getText());
+}
+
+public boolean verifyText_EligibleForBoosterLabel(String expectedValue){
+if(EligibleForBoosterLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_EligibleForBoosterLabel(String attributeName, String expectedValue){
+if(EligibleForBoosterLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_EligibleForBoosterLabel(WebDriver driver, Properties properties){
+if (getElement_EligibleForBoosterLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Booster.PAGE, "EligibleForBoosterLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EligibleForBoosterLabel(driver, properties)==null) return null;
+}
+EligibleForBoosterLabel.isDisplayed();
+return EligibleForBoosterLabel;
+}
+
+public WebElement verifyEnabled_EligibleForBoosterLabel(Properties properties) throws Exception {
+try{
+EligibleForBoosterLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!EligibleForBoosterLabel.isEnabled()) {
+throw new Exception("EligibleForBoosterLabel is not Enabled");
+}
+return EligibleForBoosterLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_EligibleForBoosterLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Booster.PAGE, "EligibleForBoosterLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_EligibleForBoosterLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EligibleForBoosterLabel).perform();
+EligibleForBoosterLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
 action = "Booster [TitleLabel]";
 if (verifyPresent_TitleLabel(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "Booster [BookingBoosterYesLabel]";
-if (verifyPresent_BookingBoosterYesLabel(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "Booster [BookingBoosterNoLabel]";
-if (verifyPresent_BookingBoosterNoLabel(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "Booster [HealthCareLabel]";
-if (verifyPresent_HealthCareLabel(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "Booster [EighteenPlusLabel]";
-if (verifyPresent_EighteenPlusLabel(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "Booster [FivePlusLabel]";
-if (verifyPresent_FivePlusLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -1201,18 +932,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "Booster [SixtyPlusLabel]";
-if (verifyPresent_SixtyPlusLabel(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "Booster [AnotherGroupLabel]";
-if (verifyPresent_AnotherGroupLabel(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "Booster [BookAppointmentButton]";
 if (verifyPresent_BookAppointmentButton(driver, properties) == null) {
 test.fail(action + " - not present");
@@ -1227,6 +946,30 @@ test.pass(action + " - verified");
 }
 action = "Booster [NotEligibleForBoosterLabel]";
 if (verifyPresent_NotEligibleForBoosterLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Booster [ThreeMonthsLabel]";
+if (verifyPresent_ThreeMonthsLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Booster [SixMonthsLabel]";
+if (verifyPresent_SixMonthsLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Booster [TwoDosesLabel]";
+if (verifyPresent_TwoDosesLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Booster [EligibleForBoosterLabel]";
+if (verifyPresent_EligibleForBoosterLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
