@@ -505,7 +505,8 @@ public class Util {
 			profile.setPreference("browser.download.manager.showWhenStarting", false);
 			profile.setPreference("browser.helperApps.neverAsk.saveToDisk",
 					"application/pdf,application/x-pdf,application/octet-stream");
-
+			//TODO:vm
+			profile.setPreference("network.proxy.type", 0);
 			capabilities = DesiredCapabilities.firefox();
 			capabilities.setCapability(CapabilityType.UNEXPECTED_ALERT_BEHAVIOUR,
 					org.openqa.selenium.UnexpectedAlertBehaviour.IGNORE);
