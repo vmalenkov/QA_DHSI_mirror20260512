@@ -96,4 +96,30 @@ public class HomePage extends BaseTestCase{
 		return result;
 
 	}
+	
+	public String navigateToClientsTab(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
+			String result, String reportFolder) throws IOException {
+		String action = "";
+		try {
+			// Thread.sleep(60000);
+			result = "Pass";
+
+			action = "Navigate to clients tab";
+			// driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber)-1,
+			// 3));
+								
+			appModules.Covax.ClientsActions.navigateToClientsTab(driver, properties, test);
+
+			            
+			if (test.getStatus() != Status.PASS) {
+				result = "Fail";
+			}
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+		}
+		Util.printLog(test,action + " - " + result,5,properties);
+		return result;
+
+	}
 }
