@@ -108,14 +108,14 @@ public class CPPBoosterDosePageActions extends BaseAction{
 		try {
 		 if(!isBoosterDose)	
 		 selectBoosterDoseimmunocompromised(driver, properties, test, immunocompromised);
-		 if(immunocompromised.toUpperCase().equals("NO") || isBoosterDose)
-		 selectInterval(driver, properties, test, interval);
+		 //if(immunocompromised.toUpperCase().equals("NO") || isBoosterDose)
+		 //selectInterval(driver, properties, test, interval);
 		 isBoosterDose = false;
 		 //Thread.sleep(properties.waitShort);
 		 if(rebooking.verifyPresent_TitleLabel(driver, properties)!=null) {
 				CPPRebookingPageActions.rebooking(driver, properties, test);
-				if(immunocompromised.toUpperCase().equals("NO") || isBoosterDose)
-				selectInterval(driver, properties, test, interval);
+				//if(immunocompromised.toUpperCase().equals("NO") || isBoosterDose)
+				//selectInterval(driver, properties, test, interval);
 				CPPRebookingPageActions.changeAppointment(driver, properties, test);
 			} 
 		 else {
