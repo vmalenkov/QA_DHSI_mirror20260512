@@ -76,6 +76,12 @@ private WebElement LeftArmLabel;
 @SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RightArmLabel")
 private WebElement RightArmLabel;
 
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DosageAdminLabel")
+private WebElement DosageAdminLabel;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DosageAdminOptionLabel")
+private WebElement DosageAdminOptionLabel;
+
 @SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DateTextBox")
 private WebElement DateTextBox;
 
@@ -1503,6 +1509,166 @@ RightArmLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void click_DosageAdminLabel(Properties properties){
+DosageAdminLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DosageAdminLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(DosageAdminLabel).click(DosageAdminLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DosageAdminLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", DosageAdminLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_DosageAdminLabel(){
+return DosageAdminLabel.getText();
+}
+
+public void assertText_DosageAdminLabel(String expectedValue){
+Assert.assertEquals(expectedValue, DosageAdminLabel.getText());
+}
+
+public boolean verifyText_DosageAdminLabel(String expectedValue){
+if(DosageAdminLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_DosageAdminLabel(String attributeName, String expectedValue){
+if(DosageAdminLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_DosageAdminLabel(WebDriver driver, Properties properties){
+if (getElement_DosageAdminLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "DosageAdminLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DosageAdminLabel(driver, properties)==null) return null;
+}
+DosageAdminLabel.isDisplayed();
+return DosageAdminLabel;
+}
+
+public WebElement verifyEnabled_DosageAdminLabel(Properties properties) throws Exception {
+try{
+DosageAdminLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DosageAdminLabel.isEnabled()) {
+throw new Exception("DosageAdminLabel is not Enabled");
+}
+return DosageAdminLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_DosageAdminLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "DosageAdminLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_DosageAdminLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(DosageAdminLabel).perform();
+DosageAdminLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DosageAdminOptionLabel(Properties properties){
+DosageAdminOptionLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DosageAdminOptionLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(DosageAdminOptionLabel).click(DosageAdminOptionLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DosageAdminOptionLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", DosageAdminOptionLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_DosageAdminOptionLabel(){
+return DosageAdminOptionLabel.getText();
+}
+
+public void assertText_DosageAdminOptionLabel(String expectedValue){
+Assert.assertEquals(expectedValue, DosageAdminOptionLabel.getText());
+}
+
+public boolean verifyText_DosageAdminOptionLabel(String expectedValue){
+if(DosageAdminOptionLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_DosageAdminOptionLabel(String attributeName, String expectedValue){
+if(DosageAdminOptionLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_DosageAdminOptionLabel(WebDriver driver, Properties properties){
+if (getElement_DosageAdminOptionLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "DosageAdminOptionLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DosageAdminOptionLabel(driver, properties)==null) return null;
+}
+DosageAdminOptionLabel.isDisplayed();
+return DosageAdminOptionLabel;
+}
+
+public WebElement verifyEnabled_DosageAdminOptionLabel(Properties properties) throws Exception {
+try{
+DosageAdminOptionLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DosageAdminOptionLabel.isEnabled()) {
+throw new Exception("DosageAdminOptionLabel is not Enabled");
+}
+return DosageAdminOptionLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_DosageAdminOptionLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "DosageAdminOptionLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_DosageAdminOptionLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(DosageAdminOptionLabel).perform();
+DosageAdminOptionLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void fill_DateTextBox(String expectedValue, long millis) throws Exception {
 DateTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -2074,6 +2240,18 @@ test.pass(action + " - verified");
 }
 action = "Immunization [RightArmLabel]";
 if (verifyPresent_RightArmLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [DosageAdminLabel]";
+if (verifyPresent_DosageAdminLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [DosageAdminOptionLabel]";
+if (verifyPresent_DosageAdminOptionLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

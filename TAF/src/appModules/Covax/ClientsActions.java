@@ -108,6 +108,13 @@ public class ClientsActions extends BaseAction{
 				  }else {
 					  test.fail(action + " - not present");
 				  } 
+			  action = "Enter HCN";
+			     if(Clients.verifyPresent_HCNTextBox(driver, properties)!=null) {
+				       Clients.fill_HCNTextBox(Client.HCN,2000);
+				       test.pass(action + " "+ Client.HCN +" - entered");
+			      }else {
+				       test.fail(action + " - not present");
+			  } 
 			  action = "Enter DOB";
 			  //((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 2);", Clients.getElement_DOBTextBox(driver, properties));
 				if(Clients.verifyPresent_DOBTextBox(driver, properties)!=null) {
@@ -196,12 +203,30 @@ public class ClientsActions extends BaseAction{
 		}
 	}
 	
+	public static void navigateToClientSearchTab(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
+		String action = "";
+		
+		try{
+			pageObjects.Covax.ClientSearch clientSearch = (pageObjects.Covax.ClientSearch)BasePage.getWebPage(pageObjects.Covax.ClientSearch.PAGE, driver);
+			//((JavascriptExecutor)driver).executeScript("arguments[0].blur();", modules.getElement_SearchButton(driver, properties));
+			action = "Navigate to clients tab";
+			
+			clientSearch.click_ClientSearchTabLabel_JavascriptExecutor(driver, properties);
+			test.pass(action + " - pass");
+			
+			}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
 	public static void searchClient(WebDriver driver, Properties properties, ExtentTest test, String lastName) {
 		ca.moh.panorama.client.ClientGenerator clientGen = new ca.moh.panorama.client.ClientGenerator();
 		ClientAutoGen = clientGen.getClient();
 		
 		String action = "";
 		try {
+			navigateToClientSearchTab(driver, properties, test);
 			pageObjects.Covax.ClientSearch clientSearch = (pageObjects.Covax.ClientSearch)BasePage.getWebPage(pageObjects.Covax.ClientSearch.PAGE, driver);
 			pageObjects.Covax.Client Clients = (pageObjects.Covax.Client)BasePage.getWebPage(pageObjects.Covax.Client.PAGE, driver);
 			
@@ -236,12 +261,12 @@ public class ClientsActions extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			
+			if(Client.HCN == null)
 			Client.HCN = ClientAutoGen.getHealthCardNumber();
 			action = "Enter HCN";
 			if(clientSearch.verifyPresent_HCNTextBox(driver, properties)!=null) {
 				  clientSearch.fill_HCNTextBox(Client.HCN,2000);
-				  test.pass(action);
+				  test.pass(action + " " + Client.HCN + " entered");
 			  }else {
 				  test.fail(action + " - not present");
 			  }
@@ -254,6 +279,22 @@ public class ClientsActions extends BaseAction{
 			  }
 			 Thread.sleep(properties.waitShort);
 			 
+			 if(clientSearch.verifyPresent_ClientSearchResultsLabel(driver, properties) !=null) {
+				 action = "Select existing client";
+				 //String clientNameLinkXpath = "//lightning-formatted-url[@data-navigation='enable']/a[contains(text(),'" + Client.FirstName + " " + Client.LastName +"')]";
+				 //String clientNameLinkXpath = "//lightning-formatted-url[@data-navigation='enable']";
+				 try {
+				 clientSearch.click_ClientNameLink_JavascriptExecutor(driver, properties);
+				 for(String winHandle : driver.getWindowHandles()){
+					    driver.switchTo().window(winHandle);
+				}
+				 test.pass(action);
+				 } catch(Exception e) {
+					 test.fail(action + " - not present"); 
+				 }
+			 }
+			 else 
+			 {
 			 action = "Verify search client form display";
 				if(clientSearch.verifyPresent_SearchClientLabel(driver, properties)!=null) {
 					  test.pass(action);
@@ -325,7 +366,7 @@ public class ClientsActions extends BaseAction{
 					  }else {
 						  test.fail(action + " - not present");
 					  }	
-		  
+			 	}
 			  
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
