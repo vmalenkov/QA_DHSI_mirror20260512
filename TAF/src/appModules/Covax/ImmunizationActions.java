@@ -63,29 +63,14 @@ public class ImmunizationActions extends BaseAction{
 					}
 				}
 				
-				if(DAtype.equals("POS"))
-				immunizeClientPOS(driver, properties, test, VE, vaccineName, DADate, adminBy);
 				
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			test.fail("Client is not immunized");
-			e.printStackTrace();
-		}
-		
-	}
-	
-	public static void immunizeClientPOS(WebDriver driver, Properties properties, ExtentTest test, String VE,String vaccineName,String DADate,String adminBy) {
-		String action = "";
-		try {
-			pageObjects.Covax.Immunization Immunization = (pageObjects.Covax.Immunization)BasePage.getWebPage(pageObjects.Covax.Immunization.PAGE, driver);
-							
-				String VEnameXpath="//strong[contains(text(),'" + VEActions.VaccinationEvent + "')]";		
+				String VEnameXpath="//strong[contains(text(),'" + VE + "')]";		
 			    action = "Enter VE name";
 				if(Immunization.verifyPresent_VETextBox(driver, properties)!=null) {
-					Immunization.fill_VETextBox(VEActions.VaccinationEvent,2000);
+					Immunization.fill_VETextBox(VE,2000);
 					Thread.sleep(properties.waitShort*3);
 					driver.findElement(By.xpath(VEnameXpath)).click();
-					test.pass(action + " "+ VEActions.VaccinationEvent +" - entered");
+					test.pass(action + " "+ VE +" - entered");
 				  }else {
 					  test.fail(action + " - not present");
 				  } 
@@ -139,13 +124,6 @@ public class ImmunizationActions extends BaseAction{
 				  test.pass(action);
 				}else {
 				  test.pass(action + " - not present");
-				}
-				Thread.sleep(properties.waitShort);
-				((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 2);", Immunization.getElement_DosageAdminLabel(driver, properties));
-				if(Immunization.verifyPresent_DosageAdminLabel(driver, properties)!=null) {
-					action = "Select dosage";
-					Immunization.click_DosageAdminLabel(properties);
-					Immunization.click_DosageAdminOptionLabel(properties);
 				}
 				action = "Enter date";
 				if(Immunization.verifyPresent_DateTextBox(driver, properties)!=null) {

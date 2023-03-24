@@ -11,8 +11,8 @@ public class CodeGenerator {
 	//change name of the page for which you want to generate code	
 	//public static String pageName = "Panorama.IMM_QuickEntryPage";
 	//Use tesDataIMM for Panorama.PanoramaDashboardPage and Panorama.TermsOfAccessPage
-	private static String targetPageName = "Covax.Shipment";//"Panorama.IMM_Reports";//"Panorama.INV_ReportFilterPg";//"ICON.EnterPINPage"; //"Panorama.INV_ReportFilterPg";
-	private static APP app = APP.COVAX;
+	private static String targetPageName = "CPP.ContactInfo";//"Panorama.IMM_Reports";//"Panorama.INV_ReportFilterPg";//"ICON.EnterPINPage"; //"Panorama.INV_ReportFilterPg";
+	private static APP app = APP.CPP;
 	
 	//Framework parameters
 	private static boolean doSourceFileUpdate = true;
