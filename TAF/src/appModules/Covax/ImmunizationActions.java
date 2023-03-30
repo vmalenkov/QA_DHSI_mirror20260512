@@ -24,7 +24,8 @@ public class ImmunizationActions extends BaseAction{
 		String action = "";
 		try {
 			pageObjects.Covax.Immunization Immunization = (pageObjects.Covax.Immunization)BasePage.getWebPage(pageObjects.Covax.Immunization.PAGE, driver);
-							
+			
+			int totalDA = Integer.valueOf(Immunization.getText_TotalDALabel());
 			action = "Click create new immunization button";
 			if(Immunization.verifyPresent_NewImmsButton(driver, properties)!=null) {
 				Immunization.click_NewImmsButton_JavascriptExecutor(driver, properties);
@@ -63,7 +64,8 @@ public class ImmunizationActions extends BaseAction{
 					}
 				}
 				
-				
+				if(VEActions.VaccinationEvent != null)
+					VE=VEActions.VaccinationEvent;
 				String VEnameXpath="//strong[contains(text(),'" + VE + "')]";		
 			    action = "Enter VE name";
 				if(Immunization.verifyPresent_VETextBox(driver, properties)!=null) {
@@ -125,6 +127,20 @@ public class ImmunizationActions extends BaseAction{
 				}else {
 				  test.pass(action + " - not present");
 				}
+				
+				if(vaccineName.contains("Moderna")) {
+					((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 2);", Immunization.getElement_DosageAdminLabel(driver, properties));
+					action = "Select dosage value";
+					if(Immunization.verifyPresent_DosageAdminLabel(driver, properties)!=null) {
+						Immunization.click_DosageAdminLabel(properties);
+						Thread.sleep(properties.waitShort);
+						Immunization.click_DosageAdminOptionLabel(properties);
+					  test.pass(action);
+					}else {
+					  test.pass(action + " - not present");
+					}
+				}
+				
 				action = "Enter date";
 				if(Immunization.verifyPresent_DateTextBox(driver, properties)!=null) {
 					  
@@ -164,7 +180,7 @@ public class ImmunizationActions extends BaseAction{
 				Thread.sleep(properties.waitShort*2);
 				action = "Varify DA saved";
 				if(Immunization.verifyPresent_TotalDALabel(driver, properties)!=null) {
-					Immunization.getText_TotalDALabel().equals("1");
+					Immunization.getText_TotalDALabel().equals(Integer.toString(totalDA+1));
 				  test.pass(action);
 				}else {
 				  test.pass(action + " - not present");
@@ -176,4 +192,5 @@ public class ImmunizationActions extends BaseAction{
 		}
 		
 	}
+	
 }

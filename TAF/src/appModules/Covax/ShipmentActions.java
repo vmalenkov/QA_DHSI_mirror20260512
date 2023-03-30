@@ -59,6 +59,7 @@ public class ShipmentActions extends BaseAction{
 		
 		try{
 			navigateToShipmentTab(driver, properties, test);
+			Thread.sleep(properties.waitShort);
 			pageObjects.Covax.Shipment shipment = (pageObjects.Covax.Shipment)BasePage.getWebPage(pageObjects.Covax.Shipment.PAGE, driver);
 				
 				//((JavascriptExecutor)driver).executeScript("arguments[0].blur();", modules.getElement_SearchButton(driver, properties));

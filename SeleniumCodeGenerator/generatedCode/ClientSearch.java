@@ -74,6 +74,12 @@ return defaultvalue_NoRecordFoundLabel;
 }
 
 
+@SearchWith (inPage = ClientSearch.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientSearchResultsLabel")
+private WebElement ClientSearchResultsLabel;
+
+@SearchWith (inPage = ClientSearch.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientNameLink")
+private WebElement ClientNameLink;
+
 public void click_ClientSearchTabLabel(Properties properties){
 ClientSearchTabLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -1140,6 +1146,166 @@ builder.moveToElement(NoRecordFoundLabel).perform();
 NoRecordFoundLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void click_ClientSearchResultsLabel(Properties properties){
+ClientSearchResultsLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientSearchResultsLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientSearchResultsLabel).click(ClientSearchResultsLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientSearchResultsLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ClientSearchResultsLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ClientSearchResultsLabel(){
+return ClientSearchResultsLabel.getText();
+}
+
+public void assertText_ClientSearchResultsLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ClientSearchResultsLabel.getText());
+}
+
+public boolean verifyText_ClientSearchResultsLabel(String expectedValue){
+if(ClientSearchResultsLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ClientSearchResultsLabel(String attributeName, String expectedValue){
+if(ClientSearchResultsLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ClientSearchResultsLabel(WebDriver driver, Properties properties){
+if (getElement_ClientSearchResultsLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(ClientSearch.PAGE, "ClientSearchResultsLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientSearchResultsLabel(driver, properties)==null) return null;
+}
+ClientSearchResultsLabel.isDisplayed();
+return ClientSearchResultsLabel;
+}
+
+public WebElement verifyEnabled_ClientSearchResultsLabel(Properties properties) throws Exception {
+try{
+ClientSearchResultsLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ClientSearchResultsLabel.isEnabled()) {
+throw new Exception("ClientSearchResultsLabel is not Enabled");
+}
+return ClientSearchResultsLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientSearchResultsLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, ClientSearch.PAGE, "ClientSearchResultsLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ClientSearchResultsLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientSearchResultsLabel).perform();
+ClientSearchResultsLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientNameLink(Properties properties){
+ClientNameLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientNameLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientNameLink).click(ClientNameLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientNameLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ClientNameLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ClientNameLink(){
+return ClientNameLink.getText();
+}
+
+public void assertText_ClientNameLink(String expectedValue){
+Assert.assertEquals(expectedValue, ClientNameLink.getText());
+}
+
+public boolean verifyText_ClientNameLink(String expectedValue){
+if(ClientNameLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ClientNameLink(String attributeName, String expectedValue){
+if(ClientNameLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ClientNameLink(WebDriver driver, Properties properties){
+if (getElement_ClientNameLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(ClientSearch.PAGE, "ClientNameLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientNameLink(driver, properties)==null) return null;
+}
+ClientNameLink.isDisplayed();
+return ClientNameLink;
+}
+
+public WebElement verifyEnabled_ClientNameLink(Properties properties) throws Exception {
+try{
+ClientNameLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ClientNameLink.isEnabled()) {
+throw new Exception("ClientNameLink is not Enabled");
+}
+return ClientNameLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientNameLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, ClientSearch.PAGE, "ClientNameLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ClientNameLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientNameLink).perform();
+ClientNameLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -1229,6 +1395,18 @@ test.pass(action + " - verified");
 }
 action = "ClientSearch [NoRecordFoundLabel]";
 if (verifyPresent_NoRecordFoundLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "ClientSearch [ClientSearchResultsLabel]";
+if (verifyPresent_ClientSearchResultsLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "ClientSearch [ClientNameLink]";
+if (verifyPresent_ClientNameLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
