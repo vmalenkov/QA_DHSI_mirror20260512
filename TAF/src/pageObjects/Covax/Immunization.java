@@ -100,6 +100,51 @@ private WebElement FinishButton;
 @SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TotalDALabel")
 private WebElement TotalDALabel;
 
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewImmHistLabel")
+private WebElement NewImmHistLabel;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgentTextBox")
+private WebElement AgentTextBox;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProductTextBox")
+private WebElement ProductTextBox;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProductLotNameTextBox")
+private WebElement ProductLotNameTextBox;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "VaccineSearchResultsLabel")
+private WebElement VaccineSearchResultsLabel;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FirstRadioLabel")
+private WebElement FirstRadioLabel;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "VaccineInfoValidatedCheckBox")
+private WebElement VaccineInfoValidatedCheckBox;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SourceLabel")
+private WebElement SourceLabel;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SourceClientLabel")
+private WebElement SourceClientLabel;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SubtypeLabel")
+private WebElement SubtypeLabel;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SubtypeOtherLabel")
+private WebElement SubtypeOtherLabel;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CountryLabel")
+private WebElement CountryLabel;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ContryOptionLabel")
+private WebElement ContryOptionLabel;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProofUploadedCheckBox")
+private WebElement ProofUploadedCheckBox;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SuccessfullyRecordedDoseLabel")
+private WebElement SuccessfullyRecordedDoseLabel;
+
 public void click_NewImmsButton(Properties properties){
 NewImmsButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -2127,6 +2172,1165 @@ builder.moveToElement(TotalDALabel).perform();
 TotalDALabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void click_NewImmHistLabel(Properties properties){
+NewImmHistLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewImmHistLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewImmHistLabel).click(NewImmHistLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NewImmHistLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NewImmHistLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NewImmHistLabel(){
+return NewImmHistLabel.getText();
+}
+
+public void assertText_NewImmHistLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NewImmHistLabel.getText());
+}
+
+public boolean verifyText_NewImmHistLabel(String expectedValue){
+if(NewImmHistLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NewImmHistLabel(String attributeName, String expectedValue){
+if(NewImmHistLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NewImmHistLabel(WebDriver driver, Properties properties){
+if (getElement_NewImmHistLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "NewImmHistLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NewImmHistLabel(driver, properties)==null) return null;
+}
+NewImmHistLabel.isDisplayed();
+return NewImmHistLabel;
+}
+
+public WebElement verifyEnabled_NewImmHistLabel(Properties properties) throws Exception {
+try{
+NewImmHistLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NewImmHistLabel.isEnabled()) {
+throw new Exception("NewImmHistLabel is not Enabled");
+}
+return NewImmHistLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NewImmHistLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "NewImmHistLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NewImmHistLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NewImmHistLabel).perform();
+NewImmHistLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_AgentTextBox(String expectedValue, long millis) throws Exception {
+AgentTextBox.clear();
+if(expectedValue.trim().length()>0){
+AgentTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_AgentTextBox(Properties properties){
+AgentTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgentTextBox(Properties properties){
+AgentTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AgentTextBox(){
+return AgentTextBox.getAttribute("value");
+}
+
+public void assertText_AgentTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, AgentTextBox.getText());
+}
+
+public boolean verifyText_AgentTextBox(String expectedValue){
+if(AgentTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AgentTextBox(String attributeName, String expectedValue){
+if(AgentTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AgentTextBox(WebDriver driver, Properties properties){
+if (getElement_AgentTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "AgentTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AgentTextBox(driver, properties)==null) return null;
+}
+AgentTextBox.isDisplayed();
+return AgentTextBox;
+}
+
+public WebElement verifyEnabled_AgentTextBox(Properties properties) throws Exception {
+try{
+AgentTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AgentTextBox.isEnabled()) {
+throw new Exception("AgentTextBox is not Enabled");
+}
+return AgentTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AgentTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "AgentTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AgentTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AgentTextBox).perform();
+AgentTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_ProductTextBox(String expectedValue, long millis) throws Exception {
+ProductTextBox.clear();
+if(expectedValue.trim().length()>0){
+ProductTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ProductTextBox(Properties properties){
+ProductTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ProductTextBox(Properties properties){
+ProductTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ProductTextBox(){
+return ProductTextBox.getAttribute("value");
+}
+
+public void assertText_ProductTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ProductTextBox.getText());
+}
+
+public boolean verifyText_ProductTextBox(String expectedValue){
+if(ProductTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ProductTextBox(String attributeName, String expectedValue){
+if(ProductTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ProductTextBox(WebDriver driver, Properties properties){
+if (getElement_ProductTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "ProductTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProductTextBox(driver, properties)==null) return null;
+}
+ProductTextBox.isDisplayed();
+return ProductTextBox;
+}
+
+public WebElement verifyEnabled_ProductTextBox(Properties properties) throws Exception {
+try{
+ProductTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ProductTextBox.isEnabled()) {
+throw new Exception("ProductTextBox is not Enabled");
+}
+return ProductTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ProductTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "ProductTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ProductTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ProductTextBox).perform();
+ProductTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_ProductLotNameTextBox(String expectedValue, long millis) throws Exception {
+ProductLotNameTextBox.clear();
+if(expectedValue.trim().length()>0){
+ProductLotNameTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ProductLotNameTextBox(Properties properties){
+ProductLotNameTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ProductLotNameTextBox(Properties properties){
+ProductLotNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ProductLotNameTextBox(){
+return ProductLotNameTextBox.getAttribute("value");
+}
+
+public void assertText_ProductLotNameTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ProductLotNameTextBox.getText());
+}
+
+public boolean verifyText_ProductLotNameTextBox(String expectedValue){
+if(ProductLotNameTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ProductLotNameTextBox(String attributeName, String expectedValue){
+if(ProductLotNameTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ProductLotNameTextBox(WebDriver driver, Properties properties){
+if (getElement_ProductLotNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "ProductLotNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProductLotNameTextBox(driver, properties)==null) return null;
+}
+ProductLotNameTextBox.isDisplayed();
+return ProductLotNameTextBox;
+}
+
+public WebElement verifyEnabled_ProductLotNameTextBox(Properties properties) throws Exception {
+try{
+ProductLotNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ProductLotNameTextBox.isEnabled()) {
+throw new Exception("ProductLotNameTextBox is not Enabled");
+}
+return ProductLotNameTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ProductLotNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "ProductLotNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ProductLotNameTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ProductLotNameTextBox).perform();
+ProductLotNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_VaccineSearchResultsLabel(Properties properties){
+VaccineSearchResultsLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_VaccineSearchResultsLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(VaccineSearchResultsLabel).click(VaccineSearchResultsLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_VaccineSearchResultsLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", VaccineSearchResultsLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_VaccineSearchResultsLabel(){
+return VaccineSearchResultsLabel.getText();
+}
+
+public void assertText_VaccineSearchResultsLabel(String expectedValue){
+Assert.assertEquals(expectedValue, VaccineSearchResultsLabel.getText());
+}
+
+public boolean verifyText_VaccineSearchResultsLabel(String expectedValue){
+if(VaccineSearchResultsLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_VaccineSearchResultsLabel(String attributeName, String expectedValue){
+if(VaccineSearchResultsLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_VaccineSearchResultsLabel(WebDriver driver, Properties properties){
+if (getElement_VaccineSearchResultsLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "VaccineSearchResultsLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_VaccineSearchResultsLabel(driver, properties)==null) return null;
+}
+VaccineSearchResultsLabel.isDisplayed();
+return VaccineSearchResultsLabel;
+}
+
+public WebElement verifyEnabled_VaccineSearchResultsLabel(Properties properties) throws Exception {
+try{
+VaccineSearchResultsLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!VaccineSearchResultsLabel.isEnabled()) {
+throw new Exception("VaccineSearchResultsLabel is not Enabled");
+}
+return VaccineSearchResultsLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_VaccineSearchResultsLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "VaccineSearchResultsLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_VaccineSearchResultsLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(VaccineSearchResultsLabel).perform();
+VaccineSearchResultsLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FirstRadioLabel(Properties properties){
+FirstRadioLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FirstRadioLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FirstRadioLabel).click(FirstRadioLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FirstRadioLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", FirstRadioLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_FirstRadioLabel(){
+return FirstRadioLabel.getText();
+}
+
+public void assertText_FirstRadioLabel(String expectedValue){
+Assert.assertEquals(expectedValue, FirstRadioLabel.getText());
+}
+
+public boolean verifyText_FirstRadioLabel(String expectedValue){
+if(FirstRadioLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_FirstRadioLabel(String attributeName, String expectedValue){
+if(FirstRadioLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_FirstRadioLabel(WebDriver driver, Properties properties){
+if (getElement_FirstRadioLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "FirstRadioLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_FirstRadioLabel(driver, properties)==null) return null;
+}
+FirstRadioLabel.isDisplayed();
+return FirstRadioLabel;
+}
+
+public WebElement verifyEnabled_FirstRadioLabel(Properties properties) throws Exception {
+try{
+FirstRadioLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!FirstRadioLabel.isEnabled()) {
+throw new Exception("FirstRadioLabel is not Enabled");
+}
+return FirstRadioLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_FirstRadioLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "FirstRadioLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_FirstRadioLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FirstRadioLabel).perform();
+FirstRadioLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_VaccineInfoValidatedCheckBox(String attributeName, String expectedValue){
+if(VaccineInfoValidatedCheckBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_VaccineInfoValidatedCheckBox(WebDriver driver, Properties properties){
+if (getElement_VaccineInfoValidatedCheckBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "VaccineInfoValidatedCheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_VaccineInfoValidatedCheckBox(driver, properties)==null) return null;
+}
+VaccineInfoValidatedCheckBox.isDisplayed();
+return VaccineInfoValidatedCheckBox;
+}
+
+public WebElement verifyEnabled_VaccineInfoValidatedCheckBox(Properties properties) throws Exception {
+try{
+VaccineInfoValidatedCheckBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!VaccineInfoValidatedCheckBox.isEnabled()) {
+throw new Exception("VaccineInfoValidatedCheckBox is not Enabled");
+}
+return VaccineInfoValidatedCheckBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_VaccineInfoValidatedCheckBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "VaccineInfoValidatedCheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_VaccineInfoValidatedCheckBox(Properties properties){
+if(!VaccineInfoValidatedCheckBox.isSelected()){
+VaccineInfoValidatedCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public void deSelect_VaccineInfoValidatedCheckBox(Properties properties){
+if(VaccineInfoValidatedCheckBox.isSelected()){
+VaccineInfoValidatedCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_VaccineInfoValidatedCheckBox(){
+return VaccineInfoValidatedCheckBox.isSelected();
+}
+
+public void click_SourceLabel(Properties properties){
+SourceLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SourceLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SourceLabel).click(SourceLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SourceLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SourceLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_SourceLabel(){
+return SourceLabel.getText();
+}
+
+public void assertText_SourceLabel(String expectedValue){
+Assert.assertEquals(expectedValue, SourceLabel.getText());
+}
+
+public boolean verifyText_SourceLabel(String expectedValue){
+if(SourceLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_SourceLabel(String attributeName, String expectedValue){
+if(SourceLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SourceLabel(WebDriver driver, Properties properties){
+if (getElement_SourceLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "SourceLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SourceLabel(driver, properties)==null) return null;
+}
+SourceLabel.isDisplayed();
+return SourceLabel;
+}
+
+public WebElement verifyEnabled_SourceLabel(Properties properties) throws Exception {
+try{
+SourceLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SourceLabel.isEnabled()) {
+throw new Exception("SourceLabel is not Enabled");
+}
+return SourceLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SourceLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "SourceLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SourceLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SourceLabel).perform();
+SourceLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SourceClientLabel(Properties properties){
+SourceClientLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SourceClientLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SourceClientLabel).click(SourceClientLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SourceClientLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SourceClientLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_SourceClientLabel(){
+return SourceClientLabel.getText();
+}
+
+public void assertText_SourceClientLabel(String expectedValue){
+Assert.assertEquals(expectedValue, SourceClientLabel.getText());
+}
+
+public boolean verifyText_SourceClientLabel(String expectedValue){
+if(SourceClientLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_SourceClientLabel(String attributeName, String expectedValue){
+if(SourceClientLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SourceClientLabel(WebDriver driver, Properties properties){
+if (getElement_SourceClientLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "SourceClientLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SourceClientLabel(driver, properties)==null) return null;
+}
+SourceClientLabel.isDisplayed();
+return SourceClientLabel;
+}
+
+public WebElement verifyEnabled_SourceClientLabel(Properties properties) throws Exception {
+try{
+SourceClientLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SourceClientLabel.isEnabled()) {
+throw new Exception("SourceClientLabel is not Enabled");
+}
+return SourceClientLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SourceClientLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "SourceClientLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SourceClientLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SourceClientLabel).perform();
+SourceClientLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SubtypeLabel(Properties properties){
+SubtypeLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SubtypeLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SubtypeLabel).click(SubtypeLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SubtypeLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SubtypeLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_SubtypeLabel(){
+return SubtypeLabel.getText();
+}
+
+public void assertText_SubtypeLabel(String expectedValue){
+Assert.assertEquals(expectedValue, SubtypeLabel.getText());
+}
+
+public boolean verifyText_SubtypeLabel(String expectedValue){
+if(SubtypeLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_SubtypeLabel(String attributeName, String expectedValue){
+if(SubtypeLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SubtypeLabel(WebDriver driver, Properties properties){
+if (getElement_SubtypeLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "SubtypeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SubtypeLabel(driver, properties)==null) return null;
+}
+SubtypeLabel.isDisplayed();
+return SubtypeLabel;
+}
+
+public WebElement verifyEnabled_SubtypeLabel(Properties properties) throws Exception {
+try{
+SubtypeLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SubtypeLabel.isEnabled()) {
+throw new Exception("SubtypeLabel is not Enabled");
+}
+return SubtypeLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SubtypeLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "SubtypeLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SubtypeLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SubtypeLabel).perform();
+SubtypeLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SubtypeOtherLabel(Properties properties){
+SubtypeOtherLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SubtypeOtherLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SubtypeOtherLabel).click(SubtypeOtherLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SubtypeOtherLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SubtypeOtherLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_SubtypeOtherLabel(){
+return SubtypeOtherLabel.getText();
+}
+
+public void assertText_SubtypeOtherLabel(String expectedValue){
+Assert.assertEquals(expectedValue, SubtypeOtherLabel.getText());
+}
+
+public boolean verifyText_SubtypeOtherLabel(String expectedValue){
+if(SubtypeOtherLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_SubtypeOtherLabel(String attributeName, String expectedValue){
+if(SubtypeOtherLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SubtypeOtherLabel(WebDriver driver, Properties properties){
+if (getElement_SubtypeOtherLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "SubtypeOtherLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SubtypeOtherLabel(driver, properties)==null) return null;
+}
+SubtypeOtherLabel.isDisplayed();
+return SubtypeOtherLabel;
+}
+
+public WebElement verifyEnabled_SubtypeOtherLabel(Properties properties) throws Exception {
+try{
+SubtypeOtherLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SubtypeOtherLabel.isEnabled()) {
+throw new Exception("SubtypeOtherLabel is not Enabled");
+}
+return SubtypeOtherLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SubtypeOtherLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "SubtypeOtherLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SubtypeOtherLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SubtypeOtherLabel).perform();
+SubtypeOtherLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CountryLabel(Properties properties){
+CountryLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CountryLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CountryLabel).click(CountryLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CountryLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CountryLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_CountryLabel(){
+return CountryLabel.getText();
+}
+
+public void assertText_CountryLabel(String expectedValue){
+Assert.assertEquals(expectedValue, CountryLabel.getText());
+}
+
+public boolean verifyText_CountryLabel(String expectedValue){
+if(CountryLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_CountryLabel(String attributeName, String expectedValue){
+if(CountryLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CountryLabel(WebDriver driver, Properties properties){
+if (getElement_CountryLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "CountryLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CountryLabel(driver, properties)==null) return null;
+}
+CountryLabel.isDisplayed();
+return CountryLabel;
+}
+
+public WebElement verifyEnabled_CountryLabel(Properties properties) throws Exception {
+try{
+CountryLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CountryLabel.isEnabled()) {
+throw new Exception("CountryLabel is not Enabled");
+}
+return CountryLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CountryLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "CountryLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_CountryLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CountryLabel).perform();
+CountryLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ContryOptionLabel(Properties properties){
+ContryOptionLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ContryOptionLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ContryOptionLabel).click(ContryOptionLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ContryOptionLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ContryOptionLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ContryOptionLabel(){
+return ContryOptionLabel.getText();
+}
+
+public void assertText_ContryOptionLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ContryOptionLabel.getText());
+}
+
+public boolean verifyText_ContryOptionLabel(String expectedValue){
+if(ContryOptionLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ContryOptionLabel(String attributeName, String expectedValue){
+if(ContryOptionLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ContryOptionLabel(WebDriver driver, Properties properties){
+if (getElement_ContryOptionLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "ContryOptionLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ContryOptionLabel(driver, properties)==null) return null;
+}
+ContryOptionLabel.isDisplayed();
+return ContryOptionLabel;
+}
+
+public WebElement verifyEnabled_ContryOptionLabel(Properties properties) throws Exception {
+try{
+ContryOptionLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ContryOptionLabel.isEnabled()) {
+throw new Exception("ContryOptionLabel is not Enabled");
+}
+return ContryOptionLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ContryOptionLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "ContryOptionLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ContryOptionLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ContryOptionLabel).perform();
+ContryOptionLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ProofUploadedCheckBox(String attributeName, String expectedValue){
+if(ProofUploadedCheckBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ProofUploadedCheckBox(WebDriver driver, Properties properties){
+if (getElement_ProofUploadedCheckBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "ProofUploadedCheckBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ProofUploadedCheckBox(driver, properties)==null) return null;
+}
+ProofUploadedCheckBox.isDisplayed();
+return ProofUploadedCheckBox;
+}
+
+public WebElement verifyEnabled_ProofUploadedCheckBox(Properties properties) throws Exception {
+try{
+ProofUploadedCheckBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ProofUploadedCheckBox.isEnabled()) {
+throw new Exception("ProofUploadedCheckBox is not Enabled");
+}
+return ProofUploadedCheckBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ProofUploadedCheckBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "ProofUploadedCheckBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_ProofUploadedCheckBox(Properties properties){
+if(!ProofUploadedCheckBox.isSelected()){
+ProofUploadedCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public void deSelect_ProofUploadedCheckBox(Properties properties){
+if(ProofUploadedCheckBox.isSelected()){
+ProofUploadedCheckBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+}
+
+public boolean isChecked_ProofUploadedCheckBox(){
+return ProofUploadedCheckBox.isSelected();
+}
+
+public void click_SuccessfullyRecordedDoseLabel(Properties properties){
+SuccessfullyRecordedDoseLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SuccessfullyRecordedDoseLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SuccessfullyRecordedDoseLabel).click(SuccessfullyRecordedDoseLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SuccessfullyRecordedDoseLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SuccessfullyRecordedDoseLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_SuccessfullyRecordedDoseLabel(){
+return SuccessfullyRecordedDoseLabel.getText();
+}
+
+public void assertText_SuccessfullyRecordedDoseLabel(String expectedValue){
+Assert.assertEquals(expectedValue, SuccessfullyRecordedDoseLabel.getText());
+}
+
+public boolean verifyText_SuccessfullyRecordedDoseLabel(String expectedValue){
+if(SuccessfullyRecordedDoseLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_SuccessfullyRecordedDoseLabel(String attributeName, String expectedValue){
+if(SuccessfullyRecordedDoseLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SuccessfullyRecordedDoseLabel(WebDriver driver, Properties properties){
+if (getElement_SuccessfullyRecordedDoseLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "SuccessfullyRecordedDoseLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SuccessfullyRecordedDoseLabel(driver, properties)==null) return null;
+}
+SuccessfullyRecordedDoseLabel.isDisplayed();
+return SuccessfullyRecordedDoseLabel;
+}
+
+public WebElement verifyEnabled_SuccessfullyRecordedDoseLabel(Properties properties) throws Exception {
+try{
+SuccessfullyRecordedDoseLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SuccessfullyRecordedDoseLabel.isEnabled()) {
+throw new Exception("SuccessfullyRecordedDoseLabel is not Enabled");
+}
+return SuccessfullyRecordedDoseLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SuccessfullyRecordedDoseLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "SuccessfullyRecordedDoseLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SuccessfullyRecordedDoseLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SuccessfullyRecordedDoseLabel).perform();
+SuccessfullyRecordedDoseLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -2288,6 +3492,96 @@ test.pass(action + " - verified");
 }
 action = "Immunization [TotalDALabel]";
 if (verifyPresent_TotalDALabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [NewImmHistLabel]";
+if (verifyPresent_NewImmHistLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [AgentTextBox]";
+if (verifyPresent_AgentTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [ProductTextBox]";
+if (verifyPresent_ProductTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [ProductLotNameTextBox]";
+if (verifyPresent_ProductLotNameTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [VaccineSearchResultsLabel]";
+if (verifyPresent_VaccineSearchResultsLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [FirstRadioLabel]";
+if (verifyPresent_FirstRadioLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [VaccineInfoValidatedCheckBox]";
+if (verifyPresent_VaccineInfoValidatedCheckBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [SourceLabel]";
+if (verifyPresent_SourceLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [SourceClientLabel]";
+if (verifyPresent_SourceClientLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [SubtypeLabel]";
+if (verifyPresent_SubtypeLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [SubtypeOtherLabel]";
+if (verifyPresent_SubtypeOtherLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [CountryLabel]";
+if (verifyPresent_CountryLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [ContryOptionLabel]";
+if (verifyPresent_ContryOptionLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [ProofUploadedCheckBox]";
+if (verifyPresent_ProofUploadedCheckBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [SuccessfullyRecordedDoseLabel]";
+if (verifyPresent_SuccessfullyRecordedDoseLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
