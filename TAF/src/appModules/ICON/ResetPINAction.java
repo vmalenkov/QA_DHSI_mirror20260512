@@ -149,8 +149,11 @@ public class ResetPINAction extends BaseAction{
 	public static void NavogateToSetNewPINURL(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentTest test) throws Exception{
 		String action = "";
 		try {
-			ArrayList<String> windowHandles = new ArrayList<String> (driver.getWindowHandles());
-            driver.switchTo().window(windowHandles.get(1));
+			//ArrayList<String> windowHandles = new ArrayList<String> (driver.getWindowHandles());
+            //driver.switchTo().window(windowHandles.get(1));
+			for(String winHandle : driver.getWindowHandles()){
+			    driver.switchTo().window(winHandle);
+		    }
 			String resetURL = driver.getCurrentUrl();
 			String[] temp = resetURL.split("/");
 			String evnURL = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).split("/")[2];
