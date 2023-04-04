@@ -133,6 +133,14 @@ private WebElement SubtypeLabel;
 @SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SubtypeOtherLabel")
 private WebElement SubtypeOtherLabel;
 
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RouteLabel")
+private WebElement RouteLabel;
+private String defaultvalue_RouteLabel = "";
+public String defaultvalue_RouteLabel (){
+return defaultvalue_RouteLabel;
+}
+
+
 @SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CountryLabel")
 private WebElement CountryLabel;
 
@@ -144,6 +152,9 @@ private WebElement ProofUploadedCheckBox;
 
 @SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SuccessfullyRecordedDoseLabel")
 private WebElement SuccessfullyRecordedDoseLabel;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DateHistoricalTextBox")
+private WebElement DateHistoricalTextBox;
 
 public void click_NewImmsButton(Properties properties){
 NewImmsButton.click();
@@ -3034,6 +3045,86 @@ SubtypeOtherLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void click_RouteLabel(Properties properties){
+RouteLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RouteLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RouteLabel).click(RouteLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RouteLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RouteLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RouteLabel(){
+return RouteLabel.getText();
+}
+
+public void assertText_RouteLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RouteLabel.getText());
+}
+
+public boolean verifyText_RouteLabel(String expectedValue){
+if(RouteLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RouteLabel(String attributeName, String expectedValue){
+if(RouteLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RouteLabel(WebDriver driver, Properties properties){
+if (getElement_RouteLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "RouteLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RouteLabel(driver, properties)==null) return null;
+}
+RouteLabel.isDisplayed();
+return RouteLabel;
+}
+
+public WebElement verifyEnabled_RouteLabel(Properties properties) throws Exception {
+try{
+RouteLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RouteLabel.isEnabled()) {
+throw new Exception("RouteLabel is not Enabled");
+}
+return RouteLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RouteLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "RouteLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RouteLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RouteLabel).perform();
+RouteLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void click_CountryLabel(Properties properties){
 CountryLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -3331,6 +3422,87 @@ builder.moveToElement(SuccessfullyRecordedDoseLabel).perform();
 SuccessfullyRecordedDoseLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void fill_DateHistoricalTextBox(String expectedValue, long millis) throws Exception {
+DateHistoricalTextBox.clear();
+if(expectedValue.trim().length()>0){
+DateHistoricalTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_DateHistoricalTextBox(Properties properties){
+DateHistoricalTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DateHistoricalTextBox(Properties properties){
+DateHistoricalTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_DateHistoricalTextBox(){
+return DateHistoricalTextBox.getAttribute("value");
+}
+
+public void assertText_DateHistoricalTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, DateHistoricalTextBox.getText());
+}
+
+public boolean verifyText_DateHistoricalTextBox(String expectedValue){
+if(DateHistoricalTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_DateHistoricalTextBox(String attributeName, String expectedValue){
+if(DateHistoricalTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_DateHistoricalTextBox(WebDriver driver, Properties properties){
+if (getElement_DateHistoricalTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "DateHistoricalTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DateHistoricalTextBox(driver, properties)==null) return null;
+}
+DateHistoricalTextBox.isDisplayed();
+return DateHistoricalTextBox;
+}
+
+public WebElement verifyEnabled_DateHistoricalTextBox(Properties properties) throws Exception {
+try{
+DateHistoricalTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DateHistoricalTextBox.isEnabled()) {
+throw new Exception("DateHistoricalTextBox is not Enabled");
+}
+return DateHistoricalTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_DateHistoricalTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "DateHistoricalTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_DateHistoricalTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(DateHistoricalTextBox).perform();
+DateHistoricalTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -3562,6 +3734,12 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
+action = "Immunization [RouteLabel]";
+if (verifyPresent_RouteLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
 action = "Immunization [CountryLabel]";
 if (verifyPresent_CountryLabel(driver, properties) == null) {
 test.fail(action + " - not present");
@@ -3582,6 +3760,12 @@ test.pass(action + " - verified");
 }
 action = "Immunization [SuccessfullyRecordedDoseLabel]";
 if (verifyPresent_SuccessfullyRecordedDoseLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [DateHistoricalTextBox]";
+if (verifyPresent_DateHistoricalTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

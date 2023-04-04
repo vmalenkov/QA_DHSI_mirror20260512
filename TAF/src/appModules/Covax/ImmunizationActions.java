@@ -396,24 +396,30 @@ public class ImmunizationActions extends BaseAction{
 				if(Immunization.verifyPresent_SubtypeLabel(driver, properties)!=null) {
 					Immunization.click_SubtypeLabel(properties);
 					Immunization.click_SubtypeOtherLabel(properties);
+					Immunization.click_SubtypeLabel(properties);
 				  test.pass(action);
 				}else {
 				  test.pass(action + " - not present");
 				}
 				
+				((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", Immunization.getElement_RouteLabel(driver, properties));
+				
+				
 				action = "Enter date";
-				if(Immunization.verifyPresent_DateTextBox(driver, properties)!=null) {
+				if(Immunization.verifyPresent_DateHistoricalTextBox(driver, properties)!=null) {
 					  
-					Immunization.fill_DateTextBox(DADate,2000);
+					Immunization.fill_DateHistoricalTextBox(DADate,2000);
 					test.pass(action + " "+ DADate +" - entered");
 				  }else {
 					  test.fail(action + " - not present");
 				  } 
 				
+				((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", Immunization.getElement_CountryLabel(driver, properties));
 				action = "Select country vaccine administered";
 				if(Immunization.verifyPresent_CountryLabel(driver, properties)!=null) {
 					Immunization.click_CountryLabel(properties);
 					Immunization.click_ContryOptionLabel(properties);
+					Immunization.click_CountryLabel(properties);
 				  test.pass(action);
 				}else {
 				  test.pass(action + " - not present");
@@ -421,7 +427,7 @@ public class ImmunizationActions extends BaseAction{
 				
 				action = "Select proof of vaccination uploaded checkbox";
 				if(Immunization.verifyPresent_ProofUploadedCheckBox(driver, properties)!=null) {
-					Immunization.select_ProofUploadedCheckBox(properties);
+					Immunization.getElement_ProofUploadedCheckBox(driver,properties).click();
 				  test.pass(action);
 				}else {
 				  test.pass(action + " - not present");
@@ -435,6 +441,7 @@ public class ImmunizationActions extends BaseAction{
 				  test.pass(action + " - not present");
 				}
 				
+				Thread.sleep(properties.waitShort*2);
 				action = "Click Finish button";
 				if(Immunization.verifyPresent_FinishButton(driver, properties)!=null) {
 					Immunization.click_FinishButton_JavascriptExecutor(driver, properties);
