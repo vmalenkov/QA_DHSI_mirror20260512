@@ -69,7 +69,7 @@ public class ImmunizationActions extends BaseAction{
 				//if(DAtype.equals("NoVE"))
 					//immunizeClientPOS(driver, properties, test, DAtype, VE, vaccineName, DADate, adminBy);
 				if(DAtype.equals("Historical"))
-					immunizeClientHistorical(driver, properties, test, DADate);
+					immunizeClientHistorical(driver, properties, test, VE, DADate);
 				
 				action = "Varify DA saved";
 				if(Immunization.verifyPresent_TotalDALabel(driver, properties)!=null) {
@@ -340,7 +340,7 @@ public class ImmunizationActions extends BaseAction{
 		}
 	}
 	
-	public static void immunizeClientHistorical(WebDriver driver, Properties properties, ExtentTest test, String DADate) {
+	public static void immunizeClientHistorical(WebDriver driver, Properties properties, ExtentTest test, String VE,String DADate) {
 		String action = "";
 		try {
 			pageObjects.Covax.Immunization Immunization = (pageObjects.Covax.Immunization)BasePage.getWebPage(pageObjects.Covax.Immunization.PAGE, driver);
@@ -361,12 +361,15 @@ public class ImmunizationActions extends BaseAction{
 				  test.pass(action + " - not present");
 				}
 				
-				action = "Select vaccine";
-				if(Immunization.verifyPresent_VaccineSearchResultsLabel(driver, properties)!=null) {
-					Immunization.click_FirstRadioLabel(properties);
-				  test.pass(action);
-				}else {
-				  test.pass(action + " - not present");
+				if(!VE.equals("Manual"))
+				{
+					action = "Select vaccine";
+					if(Immunization.verifyPresent_VaccineSearchResultsLabel(driver, properties)!=null) {
+						Immunization.click_FirstRadioLabel(properties);
+					  test.pass(action);
+					}else {
+					  test.pass(action + " - not present");
+					}
 				}
 				action = "Click Next button";
 				if(Immunization.verifyPresent_NextButton(driver, properties)!=null) {
@@ -375,6 +378,27 @@ public class ImmunizationActions extends BaseAction{
 				}else {
 				  test.pass(action + " - not present");
 				}
+				
+				if(VE.equals("Manual")) {
+					action = "Enter manual product info";
+					if(Immunization.verifyPresent_ManualProductLabel(driver, properties)!=null) {
+						Immunization.click_AgentManualTextBox(properties);
+						Immunization.fill_AgentManualTextBox("Covid",2000);
+						Immunization.click_AgentManualOptionLabel(properties);
+					    test.pass(action);
+					}else {
+					  test.pass(action + " - not present");
+					}
+					
+					action = "Click Next button";
+					if(Immunization.verifyPresent_NextButton(driver, properties)!=null) {
+						Immunization.click_NextButton_JavascriptExecutor(driver, properties);
+					  test.pass(action);
+					}else {
+					  test.pass(action + " - not present");
+					}
+				}
+				
 				Thread.sleep(properties.waitShort);
 				action = "Select vaccine info has been validate checkbox";
 				if(Immunization.verifyPresent_VaccineInfoValidatedCheckBox(driver, properties)!=null) {

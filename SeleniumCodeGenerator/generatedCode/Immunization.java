@@ -156,6 +156,15 @@ private WebElement SuccessfullyRecordedDoseLabel;
 @SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DateHistoricalTextBox")
 private WebElement DateHistoricalTextBox;
 
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ManualProductLabel")
+private WebElement ManualProductLabel;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgentManualTextBox")
+private WebElement AgentManualTextBox;
+
+@SearchWith (inPage = Immunization.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgentManualOptionLabel")
+private WebElement AgentManualOptionLabel;
+
 public void click_NewImmsButton(Properties properties){
 NewImmsButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -3503,6 +3512,247 @@ builder.moveToElement(DateHistoricalTextBox).perform();
 DateHistoricalTextBox.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void click_ManualProductLabel(Properties properties){
+ManualProductLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ManualProductLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ManualProductLabel).click(ManualProductLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ManualProductLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ManualProductLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ManualProductLabel(){
+return ManualProductLabel.getText();
+}
+
+public void assertText_ManualProductLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ManualProductLabel.getText());
+}
+
+public boolean verifyText_ManualProductLabel(String expectedValue){
+if(ManualProductLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ManualProductLabel(String attributeName, String expectedValue){
+if(ManualProductLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ManualProductLabel(WebDriver driver, Properties properties){
+if (getElement_ManualProductLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "ManualProductLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ManualProductLabel(driver, properties)==null) return null;
+}
+ManualProductLabel.isDisplayed();
+return ManualProductLabel;
+}
+
+public WebElement verifyEnabled_ManualProductLabel(Properties properties) throws Exception {
+try{
+ManualProductLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ManualProductLabel.isEnabled()) {
+throw new Exception("ManualProductLabel is not Enabled");
+}
+return ManualProductLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ManualProductLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "ManualProductLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ManualProductLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ManualProductLabel).perform();
+ManualProductLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_AgentManualTextBox(String expectedValue, long millis) throws Exception {
+AgentManualTextBox.clear();
+if(expectedValue.trim().length()>0){
+AgentManualTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_AgentManualTextBox(Properties properties){
+AgentManualTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgentManualTextBox(Properties properties){
+AgentManualTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AgentManualTextBox(){
+return AgentManualTextBox.getAttribute("value");
+}
+
+public void assertText_AgentManualTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, AgentManualTextBox.getText());
+}
+
+public boolean verifyText_AgentManualTextBox(String expectedValue){
+if(AgentManualTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AgentManualTextBox(String attributeName, String expectedValue){
+if(AgentManualTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AgentManualTextBox(WebDriver driver, Properties properties){
+if (getElement_AgentManualTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "AgentManualTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AgentManualTextBox(driver, properties)==null) return null;
+}
+AgentManualTextBox.isDisplayed();
+return AgentManualTextBox;
+}
+
+public WebElement verifyEnabled_AgentManualTextBox(Properties properties) throws Exception {
+try{
+AgentManualTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AgentManualTextBox.isEnabled()) {
+throw new Exception("AgentManualTextBox is not Enabled");
+}
+return AgentManualTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AgentManualTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "AgentManualTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AgentManualTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AgentManualTextBox).perform();
+AgentManualTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgentManualOptionLabel(Properties properties){
+AgentManualOptionLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgentManualOptionLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AgentManualOptionLabel).click(AgentManualOptionLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgentManualOptionLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AgentManualOptionLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AgentManualOptionLabel(){
+return AgentManualOptionLabel.getText();
+}
+
+public void assertText_AgentManualOptionLabel(String expectedValue){
+Assert.assertEquals(expectedValue, AgentManualOptionLabel.getText());
+}
+
+public boolean verifyText_AgentManualOptionLabel(String expectedValue){
+if(AgentManualOptionLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AgentManualOptionLabel(String attributeName, String expectedValue){
+if(AgentManualOptionLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AgentManualOptionLabel(WebDriver driver, Properties properties){
+if (getElement_AgentManualOptionLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Immunization.PAGE, "AgentManualOptionLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AgentManualOptionLabel(driver, properties)==null) return null;
+}
+AgentManualOptionLabel.isDisplayed();
+return AgentManualOptionLabel;
+}
+
+public WebElement verifyEnabled_AgentManualOptionLabel(Properties properties) throws Exception {
+try{
+AgentManualOptionLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AgentManualOptionLabel.isEnabled()) {
+throw new Exception("AgentManualOptionLabel is not Enabled");
+}
+return AgentManualOptionLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AgentManualOptionLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Immunization.PAGE, "AgentManualOptionLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AgentManualOptionLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AgentManualOptionLabel).perform();
+AgentManualOptionLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -3766,6 +4016,24 @@ test.pass(action + " - verified");
 }
 action = "Immunization [DateHistoricalTextBox]";
 if (verifyPresent_DateHistoricalTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [ManualProductLabel]";
+if (verifyPresent_ManualProductLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [AgentManualTextBox]";
+if (verifyPresent_AgentManualTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Immunization [AgentManualOptionLabel]";
+if (verifyPresent_AgentManualOptionLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

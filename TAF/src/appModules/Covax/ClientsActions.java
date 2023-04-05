@@ -249,6 +249,7 @@ public class ClientsActions extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
+			Thread.sleep(properties.waitShort);
 			action = "Verify client search page Create New client button";
 			if(clientSearch.verifyPresent_CreateNewClientButton(driver, properties)!=null) {
 				  test.pass(action);
