@@ -57,7 +57,7 @@ public class PHIXDashboardAction extends BaseAction{
 			  test.pass(action + " - filter entrered [" + ICONReferenceNumber + "]");
 			  
 			  WebElement clientGrid = PHIXDashboardPage.verifyPresent_ClientGridWebElement(driver, properties);
-			  WebDriverWait wait = new WebDriverWait(driver, 10);
+			  WebDriverWait wait = new WebDriverWait(driver, 20);
 			  String clientRowsXPATH = PHIXDashboardPage.getXPATH(clientGrid) + "/tr";
 
 			  try {

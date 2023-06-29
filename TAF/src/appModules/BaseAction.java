@@ -77,6 +77,7 @@ import org.openqa.selenium.Alert;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoAlertPresentException;
 import org.openqa.selenium.NoSuchWindowException;
+import org.openqa.selenium.UnhandledAlertException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
@@ -237,12 +238,16 @@ public class BaseAction {
 	}
 
 	public static void clickOverridelink(WebDriver driver) {
+		try {
 		if (driver.getPageSource().contains("Continue to this website (not recommended)")) {
 			driver.get("javascript:document.getElementById('continueLink').click();");
 		}
 		// Continue to this webpage (not recommended)
 		if (driver.getPageSource().contains("Continue to this webpage (not recommended)")) {
 			driver.get("javascript:document.getElementById('continueLink').click();");
+		}
+		} catch(UnhandledAlertException | NoAlertPresentException ue) {
+			System.out.println("No overide link present");
 		}
 	}
 

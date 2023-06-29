@@ -33,7 +33,7 @@ public class SubmissionCompletePageAction extends BaseAction{
 			  //Possibly add a wait for the modal/blockUI to be removed?  May have issues when slow submitting new immunization
 			  WebDriverWait wait = new WebDriverWait(driver, 60);
 			  wait.until(ExpectedConditions.elementToBeClickable(SubmissionCompletePage.getElement_ReferenceNumberLabel(driver, properties)));
-			  Util.fluentWait(driver, 60000, 2000, ".//confirmation-message/div/div[2]/p[1]");
+			  Util.fluentWait(driver, 60000, 2000, "//p[@class='icon-text-larger ng-binding']");
 
 			  action = "Submission Complete Page - [Map Reference Number]";	
 			  String ReferenceNumber = SubmissionCompletePage.getText_ReferenceNumberLabel();

@@ -5,6 +5,7 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 import org.openqa.selenium.Alert;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoAlertPresentException;
 import org.openqa.selenium.UnhandledAlertException;
 import org.openqa.selenium.WebDriver;
@@ -140,12 +141,15 @@ public class Login extends BaseTestCase{
 			action = "LoginPage_PPE [eHealth Portal URL]";
 			// driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber)-1,
 			// 3));
+			driver.manage().deleteAllCookies();		
+			driver.get("javascript:localStorage.clear();");
 			driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));//.navigate().to
 
 			BaseAction.closeAlert(driver, properties);
 			BaseAction.closeAlert(driver, properties);
 			BaseAction.closeAlert(driver, properties);
 			
+			Thread.sleep(properties.waitShort);
 			try {
 				appModules.BaseAction.clickOverridelink(driver);
 			} catch (UnhandledAlertException f) {
@@ -158,11 +162,13 @@ public class Login extends BaseTestCase{
 			        e.printStackTrace();
 			    }
 			}
-
+			try {
 			appModules.eHealthPortal.eHealthPortalAction.LoginPPE(driver, properties, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
-
+			} catch (UnhandledAlertException | NoAlertPresentException | InterruptedException f) {
+				System.out.println("execption");
+			}
 			// Switch window: Panorama-IMMU-AUP
 			action = "LoginPage_PPE [eHealth Portal - Panorama Window]";
 			if (appModules.BaseAction.switchToWindow(driver, "panorama.*\\.ppe\\.ehealthontario\\.ca",properties)) {

@@ -499,6 +499,8 @@ public class Util {
 			}
 			
 			profile.setPreference("browser.formfill.enable", "false");
+			profile.setPreference("dom.disable_beforeunload", true); //AK: added to disable warning when navigating away from ICON
+			//profile.setPreference("browser.link.open_newwindow", 1); //AK: added to disable new window for Panorama PPE/PROD login
 			profile.setEnableNativeEvents(true);
 			profile.setAcceptUntrustedCertificates(true);
 			profile.setPreference("browser.download.folderList", 2);
@@ -508,9 +510,11 @@ public class Util {
 			//TODO:vm
 			profile.setPreference("network.proxy.type", 0);
 			capabilities = DesiredCapabilities.firefox();
+			//capabilities.setCapability(CapabilityType.UNEXPECTED_ALERT_BEHAVIOUR,
+			//		org.openqa.selenium.UnexpectedAlertBehaviour.DISMISS);
 			capabilities.setCapability(CapabilityType.UNEXPECTED_ALERT_BEHAVIOUR,
 					org.openqa.selenium.UnexpectedAlertBehaviour.IGNORE);
-
+			
 			capabilities.setJavascriptEnabled(true);
 			
 			wd = new FirefoxDriver(binary, profile, capabilities); 
