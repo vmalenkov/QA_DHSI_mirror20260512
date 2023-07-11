@@ -2,6 +2,7 @@ package pageObjects;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
+import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Set;
@@ -45,7 +46,7 @@ public class BasePage {
 	
 	public void waitForElement(WebDriver driver, WebElement we, Properties properties){
 		Util.printLog(null,"**************"+ we.getTagName() +" checking..............",6, properties);
-		WebDriverWait wait = new WebDriverWait(driver, 60);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
 		wait.until(ExpectedConditions.elementToBeClickable(we));
 		Util.printLog(null,"**************"+ we.getTagName() +" is ready**************",6, properties);
 
@@ -55,7 +56,7 @@ public class BasePage {
 		//System.out.println("HERE");
 		if (element!=null) element = null; 
 		Util.printLog(null,"IDENTIFIER TYPE "+ identifierType + " "+ "IDENTIFIER "+identifier,6, properties);
-		WebDriverWait wait = new WebDriverWait(driver, MaxWaitSec);	
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(MaxWaitSec));	
 		//System.out.println("HERE3");
 		try{
 			//waitForPageLoaded(wait);
@@ -189,8 +190,8 @@ public class BasePage {
 	public void waitForDisabledElement(WebDriver driver, WebElement elem, Properties properties) {
 
 		Wait<WebDriver> wait = new FluentWait<WebDriver>(driver)
-				.withTimeout((properties.waitLong * 2)/1000, TimeUnit.SECONDS)
-				.pollingEvery(500, TimeUnit.MILLISECONDS)
+				.withTimeout(Duration.ofSeconds((properties.waitLong * 2)/1000))
+				.pollingEvery(Duration.ofSeconds(1))
 				.ignoring(StaleElementReferenceException.class)
 				.ignoring(org.openqa.selenium.StaleElementReferenceException.class);
 		
@@ -293,8 +294,8 @@ public class BasePage {
 					.getAttribute("style").contains("display: block")) {
 				
 				Wait<WebDriver> wait2 = new FluentWait<WebDriver>(driver)
-						.withTimeout(properties.waitLong, TimeUnit.SECONDS)
-						.pollingEvery(500, TimeUnit.MILLISECONDS)
+						.withTimeout(Duration.ofSeconds(properties.waitLong))
+						.pollingEvery(Duration.ofSeconds(1))
 						.ignoring(StaleElementReferenceException.class)
 						.ignoring(org.openqa.selenium.StaleElementReferenceException.class);
 				
@@ -309,7 +310,7 @@ public class BasePage {
 	}
 	
 	public static WebElement waitForObject(WebDriver driver, Properties properties, String pageName, String objectName) {
-		WebDriverWait wait = new WebDriverWait(driver, properties.waitImplicit/1000);	
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(properties.waitImplicit/1000));	
 		By by = null;
 		
 		JsonObject testObject = ObjectRepository.findObject(pageName, objectName);

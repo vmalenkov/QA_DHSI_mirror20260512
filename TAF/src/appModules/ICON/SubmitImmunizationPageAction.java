@@ -1,6 +1,7 @@
 package appModules.ICON;
 
 import java.text.DateFormatSymbols;
+import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
@@ -205,7 +206,7 @@ public class SubmitImmunizationPageAction extends BaseAction{
 				  ImmunizationsPage.fill_ImmunizationTextBox(immunization.ImmunizationBrand, 0);
 				  
 				  //Need a wait for possible load time for Immunization dropdown.
-				  WebDriverWait wait = new WebDriverWait(driver, properties.waitLong * 2);
+				  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(properties.waitLong * 2));
 				  wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@role='listbox']")));
 				  
 				  if(ImmunizationsPage.verifyPresent_ImmunizationInputErrorLabel(driver, properties)!= null){

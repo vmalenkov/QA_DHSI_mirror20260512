@@ -3,6 +3,7 @@ package appModules.Panorama;
 import java.awt.RenderingHints.Key;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.util.Date;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -135,7 +136,7 @@ public class IMM_WarningsAction extends BaseAction{
 			   test.fail(action + " - not present");
 			 }
 			  Thread.sleep(properties.waitShort);
-			  WebDriverWait wait = new WebDriverWait(driver, 10); 
+			  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10)); 
 			  WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
 			  
 			  action = "Verify warning saved successfully";

@@ -8,6 +8,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementNotInteractableException;
 import org.openqa.selenium.ElementNotVisibleException;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
@@ -63,6 +64,12 @@ public class IMM_InDeDucRO6800ImmsProfileAction extends BaseAction{
 				  try {
 				  iMMPage.click_ImmunizationProfileLink(properties);
 				  } catch (ElementNotVisibleException e2)
+				  {
+					  iMMPage.click_ImmunizationsLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage.click_ImmunizationProfileLink(properties);
+				  }
+				  catch (ElementNotInteractableException e2)
 				  {
 					  iMMPage.click_ImmunizationsLink(properties);
 					  Thread.sleep(properties.waitShort);

@@ -3,6 +3,7 @@ package appModules.ICON;
 import java.text.DateFormat;
 import java.text.DateFormatSymbols;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -89,7 +90,7 @@ public class YourImmunizationsPageAction extends BaseAction{
 			action = "Your Immunizations Page [Click All Show Info Links]";
 			String showInfoButtonsXPATH = ImmunizationsPage.getXPATH(ImmunizationsPage.getElement_ShowInfoButton(driver, properties));
 			List<WebElement> showInfoButtons = driver.findElements(By.xpath(showInfoButtonsXPATH));
-			WebDriverWait wait = new WebDriverWait(driver, 10); 
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10)); 
 			
 			for (int i = 0; i < showInfoButtons.size(); i++) {
 				
@@ -525,7 +526,7 @@ public class YourImmunizationsPageAction extends BaseAction{
 			ImmunizationsPage.click_ReturnHomeContinueButton(properties);
 			test.pass(action + " - clicked");
 			}
-			WebDriverWait wait = new WebDriverWait(driver, 10);
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 			
 			action = "WelcomePage - [GetStarted Button]";
 			wait.until(ExpectedConditions.numberOfElementsToBe(By.xpath(".//*[@uib-modal-window='modal-window']"), 0));

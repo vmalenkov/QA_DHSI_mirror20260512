@@ -1,5 +1,7 @@
 package appModules.ICON;
 
+import java.time.Duration;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -133,7 +135,7 @@ public class EnterPINPageAction {
 			action = "ICON [EnterPINPage - Submit]";
 			EnterPINPage.click_SubmitButton(properties);
 			
-			WebDriverWait wait = new WebDriverWait(driver, 10);
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 			wait.until(ExpectedConditions.numberOfElementsToBe(By.xpath(".//*[@uib-modal-window='modal-window']"), 0));
 			test.pass(action + " - clicked");
 			
@@ -230,7 +232,7 @@ public class EnterPINPageAction {
 			
 			action = "ICON [EnterPINPage - Click Return Home Button]";
 			
-			WebDriverWait wait = new WebDriverWait(driver, 10);
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 			wait.until(ExpectedConditions.numberOfElementsToBe(By.xpath(".//*[@uib-modal-window='modal-window']"), 0));
 			EnterPINPage.click_ResetPINReturnHomeButton(properties);
 			test.pass(action + " - clicked");

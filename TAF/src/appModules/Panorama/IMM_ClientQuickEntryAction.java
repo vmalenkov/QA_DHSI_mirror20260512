@@ -1,6 +1,7 @@
 package appModules.Panorama;
 
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.regex.Matcher;
@@ -180,7 +181,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
-			  WebDriverWait wait = new WebDriverWait(driver, 30); 
+			  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30)); 
 			  WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(".//*[@id='actionMenuSearch:commandButtonId']")));
 			     
 			  action = "Search Client Page [Click Client Quick Entry button]";
@@ -303,7 +304,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  //Thread.sleep(Properties.waitLong);
-			  WebDriverWait wait1 = new WebDriverWait(driver, 60); 
+			  WebDriverWait wait1 = new WebDriverWait(driver, Duration.ofSeconds(60)); 
 			  WebElement element1 = wait1.until(ExpectedConditions.elementToBeClickable(By.xpath(".//*[@id='actionMenuSave:commandButtonId']")));
 			  
               String winHandleBefore = driver.getWindowHandle();
@@ -595,7 +596,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
                              test.fail(action + " - not present");
                       }
                      
-                     WebDriverWait wait = new WebDriverWait(driver, 60); 
+                     WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60)); 
        			     WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(".//*[@id='actionMenuSearch:commandButtonId']")));
 
                      action = "Search Client Page [Click Client Quick Entry button]";

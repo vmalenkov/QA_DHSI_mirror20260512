@@ -25,6 +25,7 @@ import utility.Properties;
 import utility.Util;
 
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.util.Calendar;
 
 //import utility.ExcelUtils;
@@ -65,7 +66,7 @@ public class InvestigationAction extends BaseAction{
 			Thread.sleep(properties.waitShort*3);
 			((JavascriptExecutor)driver).executeScript("arguments[0].click();", element);
 			//element.click();
-			WebDriverWait wait = new WebDriverWait(driver, 60);
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
 			Actions actions = new Actions(driver);
 			Thread.sleep(properties.waitShort*2);
 			pageObjects.CCM.Investigations investigations = (pageObjects.CCM.Investigations)BasePage.getWebPage(pageObjects.CCM.Investigations.PAGE, driver);
@@ -890,7 +891,7 @@ public class InvestigationAction extends BaseAction{
 		String linkText="";
 		
 		try{
-			  WebDriverWait wait = new WebDriverWait(driver, 60); 
+			  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60)); 
 			  Actions actions = new Actions(driver);
 			  pageObjects.CCM.Investigations investigations = (pageObjects.CCM.Investigations)BasePage.getWebPage(pageObjects.CCM.Investigations.PAGE, driver);
 			  actions.keyDown(Keys.CONTROL).sendKeys(Keys.END).perform();

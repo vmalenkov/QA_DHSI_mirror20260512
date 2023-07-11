@@ -9,6 +9,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementNotInteractableException;
 import org.openqa.selenium.ElementNotVisibleException;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
@@ -57,7 +58,17 @@ public class IMM_SubjectSummaryAction extends BaseAction{
 					  iMMPage258.click_ImmunizationsLink(properties);
 					  Thread.sleep(properties.waitShort);
 					  iMMPage258.click_SubjectSummaryLink(properties);
+				  }catch (ElementNotInteractableException e2)
+				  {
+					  iMMPage258.click_ImmunizationsLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage258.click_SubjectSummaryLink(properties);
 				  }
+			  }catch (ElementNotInteractableException e2)
+			  {
+				  iMMPage.click_ImmunizationsLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage.click_SubjectSummaryLink(properties);
 			  }
 			  
 			  if(Util.isAlertPresent(driver)){

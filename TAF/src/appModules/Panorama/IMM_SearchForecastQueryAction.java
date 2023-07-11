@@ -12,6 +12,7 @@ import java.util.HashMap;
 import java.util.Random;
 import java.util.Set;
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementNotInteractableException;
 import org.openqa.selenium.ElementNotVisibleException;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
@@ -50,6 +51,11 @@ public class IMM_SearchForecastQueryAction extends BaseAction{
 				  try {
 				  iMMPage.click_SearchForecastQueryLink(properties);
 				  } catch (ElementNotVisibleException e2)
+				  {
+					  iMMPage.click_ReportingAnalysisLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage.click_SearchForecastQueryLink(properties);
+				  }catch (ElementNotInteractableException e2)
 				  {
 					  iMMPage.click_ReportingAnalysisLink(properties);
 					  Thread.sleep(properties.waitShort);

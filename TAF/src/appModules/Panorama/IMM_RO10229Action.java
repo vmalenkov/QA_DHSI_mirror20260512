@@ -188,8 +188,10 @@ public class IMM_RO10229Action extends BaseAction{
 			  {
 			    action = "Enter Start Date";
 			    if(ro10229.verifyPresent_DateFromTextBox(driver, properties)!= null) {
-				  ro10229.fill_DateFromTextBox(startDate, 1000);
-				  test.pass(action + " - entered");
+			    	ro10229.getElement_DateFromTextBox(driver, properties).clear();
+			    	Thread.sleep(properties.waitShort);
+					  ro10229.getElement_DateFromTextBox(driver, properties).sendKeys(startDate);
+					  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
@@ -207,7 +209,9 @@ public class IMM_RO10229Action extends BaseAction{
 			  {
 			    action = "Enter End date";
 			    if(ro10229.verifyPresent_DateToTextBox(driver, properties)!= null) {
-				  ro10229.fill_DateToTextBox(endDate, 1000);
+			    	ro10229.getElement_DateToTextBox(driver, properties).clear();
+			    	Thread.sleep(properties.waitShort);
+					  ro10229.getElement_DateToTextBox(driver, properties).sendKeys(endDate);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");

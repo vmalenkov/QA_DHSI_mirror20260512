@@ -11,6 +11,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.Set;
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementNotInteractableException;
 import org.openqa.selenium.ElementNotVisibleException;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
@@ -56,6 +57,17 @@ public class IMM_ADGRefreshAction extends BaseAction{
 					  Thread.sleep(properties.waitShort);
 					  iMMPage.click_StandardReportsLink(properties);
 				  }
+				  catch (ElementNotInteractableException e2)
+				  {
+					  iMMPage.click_ReportingAnalysisLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage.click_StandardReportsLink(properties);
+				  }
+			  }catch (ElementNotInteractableException e2)
+			  {
+				  iMMPage258.click_ReportingAnalysisLink(properties);
+				  Thread.sleep(properties.waitShort);
+				  iMMPage258.click_StandardReportsLink(properties);
 			  }
 			  
 			  if(Util.isAlertPresent(driver)){

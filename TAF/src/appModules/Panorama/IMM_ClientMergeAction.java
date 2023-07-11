@@ -3,6 +3,7 @@ package appModules.Panorama;
 import java.awt.RenderingHints.Key;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.util.Date;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -44,7 +45,7 @@ public class IMM_ClientMergeAction extends BaseAction{
 			  pageObjects.Panorama.IMMPage258 iMMPage258=(pageObjects.Panorama.IMMPage258)BasePage.getWebPage(pageObjects.Panorama.IMMPage258.PAGE, driver);
 			  Util.initResultSwitch(true);
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
-			  WebDriverWait wait = new WebDriverWait(driver, 60); 
+			  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60)); 
 			  action = "Navigate to clientMerge Page";
 			  //iMMPage.click_ClientclientMergeLink();
 			  try {

@@ -7,6 +7,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URL;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Hashtable;
@@ -24,7 +25,7 @@ import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.firefox.FirefoxBinary;
 import org.openqa.selenium.firefox.FirefoxDriver;
-//import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.firefox.FirefoxProfile;
 import org.openqa.selenium.ie.InternetExplorerDriver;
 import org.openqa.selenium.remote.CapabilityType;
@@ -447,7 +448,7 @@ public class Util {
 		Util.printLog(null, BrowserType, 6, properties);
 		switch (Util.BrowserType.valueOf(BrowserType.toUpperCase())) {
 
-		case IE:
+	/*	case IE:
 			// case 0:
 			capabilities = DesiredCapabilities.internetExplorer();
 			capabilities.setCapability(InternetExplorerDriver.INTRODUCE_FLAKINESS_BY_IGNORING_SECURITY_DOMAINS, true);
@@ -465,7 +466,7 @@ public class Util {
 			wd = new InternetExplorerDriver(capabilities);
 			wd.getWindowHandle();
 
-			break;
+			break; */
 		case EDGE:
 			System.setProperty("webdriver.edge.driver", brBinaryPath); // put actual location
 			wd = new EdgeDriver();
@@ -484,8 +485,9 @@ public class Util {
 			 wd = new FirefoxDriver(capabilities);
 			 wd.get("https://google.com"); */
 			// VM - Selenium 2
-			File binaryFile = new File(brBinaryPath);// ("C:\\01.MOH\\02.Func\\02.Automation\\PHIX\\framework\\TAF\\common\\SeleniumResources\\firefox-46.0.1.win32.sdk\\firefox-sdk\\bin\\firefox.exe");
-			FirefoxBinary binary = new FirefoxBinary(binaryFile);
+			System.setProperty("webdriver.gecko.driver", brBinaryPath);
+			//File binaryFile = new File(brBinaryPath);// ("C:\\01.MOH\\02.Func\\02.Automation\\PHIX\\framework\\TAF\\common\\SeleniumResources\\firefox-46.0.1.win32.sdk\\firefox-sdk\\bin\\firefox.exe");
+			//FirefoxBinary binary = new FirefoxBinary(binaryFile);
 			FirefoxProfile profile = new FirefoxProfile();
 			
 			//TODO: load firebug
@@ -500,8 +502,6 @@ public class Util {
 			
 			profile.setPreference("browser.formfill.enable", "false");
 			profile.setPreference("dom.disable_beforeunload", true); //AK: added to disable warning when navigating away from ICON
-			//profile.setPreference("browser.link.open_newwindow", 1); //AK: added to disable new window for Panorama PPE/PROD login
-			profile.setEnableNativeEvents(true);
 			profile.setAcceptUntrustedCertificates(true);
 			profile.setPreference("browser.download.folderList", 2);
 			profile.setPreference("browser.download.manager.showWhenStarting", false);
@@ -509,18 +509,13 @@ public class Util {
 					"application/pdf,application/x-pdf,application/octet-stream");
 			//TODO:vm
 			profile.setPreference("network.proxy.type", 0);
-			capabilities = DesiredCapabilities.firefox();
-			//capabilities.setCapability(CapabilityType.UNEXPECTED_ALERT_BEHAVIOUR,
-			//		org.openqa.selenium.UnexpectedAlertBehaviour.DISMISS);
-			capabilities.setCapability(CapabilityType.UNEXPECTED_ALERT_BEHAVIOUR,
+			profile.setPreference("javascript.enabled", true);
+		
+			FirefoxOptions ffoptions = new FirefoxOptions();
+			ffoptions.setCapability(CapabilityType.UNHANDLED_PROMPT_BEHAVIOUR,
 					org.openqa.selenium.UnexpectedAlertBehaviour.IGNORE);
 			
-			capabilities.setJavascriptEnabled(true);
-			
-			wd = new FirefoxDriver(binary, profile, capabilities); 
-			//DriverFactory.getInstance().setDriver(wd);
-			//wd.get("https://google.com");
-			
+			wd = new FirefoxDriver(ffoptions);
 			break;
 		case CH:
 			// case 2:
@@ -674,9 +669,9 @@ public class Util {
 			//Declare and initialise a fluent wait
 			FluentWait<WebDriver> wait = new FluentWait<WebDriver>(driver);
 			//Specify the timout of the wait
-			wait.withTimeout(timeoutMilliSec, TimeUnit.MILLISECONDS);
+			wait.withTimeout(Duration.ofSeconds(timeoutMilliSec));
 			//Sepcify polling time
-			wait.pollingEvery(pollingMilliSec, TimeUnit.MILLISECONDS);
+			wait.pollingEvery(Duration.ofSeconds(pollingMilliSec));
 			//Specify what exceptions to ignore
 			wait.ignoring(NoSuchElementException.class);
 			wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(elementXPath)));

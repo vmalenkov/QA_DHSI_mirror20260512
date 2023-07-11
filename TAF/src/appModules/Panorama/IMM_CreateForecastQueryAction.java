@@ -7,11 +7,13 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Random;
 import java.util.Set;
 import org.openqa.selenium.By;
+import org.openqa.selenium.ElementNotInteractableException;
 import org.openqa.selenium.ElementNotVisibleException;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
@@ -55,6 +57,12 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 				  try {
 				  iMMPage.click_CreateForecastQueryLink(properties);
 				  } catch (ElementNotVisibleException e2)
+				  {
+					  iMMPage.click_ReportingAnalysisLink(properties);
+					  Thread.sleep(properties.waitShort);
+					  iMMPage.click_CreateForecastQueryLink(properties);
+				  }
+				  catch (ElementNotInteractableException e2)
 				  {
 					  iMMPage.click_ReportingAnalysisLink(properties);
 					  Thread.sleep(properties.waitShort);
@@ -239,7 +247,7 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			 
-			 WebDriverWait wait = new WebDriverWait(driver, 60); 
+			 WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60)); 
 			 WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div[2]/div/div[2]/span")));
 			 
 			 action = "Verify Query and Client List saved";

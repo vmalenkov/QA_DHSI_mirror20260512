@@ -1,5 +1,7 @@
 package appModules.ICON;
 
+import java.time.Duration;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -22,7 +24,7 @@ public class TermsOfUsePageAction extends BaseAction{
 		try{
 			pageObjects.ICON.TermsOfUsePage TermsOfUsePage=(pageObjects.ICON.TermsOfUsePage)BasePage.getWebPage(pageObjects.ICON.TermsOfUsePage.PAGE, driver);
 			
-			WebDriverWait wait = new WebDriverWait(driver, 10);
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 			wait.until(ExpectedConditions.elementToBeClickable(TermsOfUsePage.getElement_AUPHeaderWebElement(driver, properties)));
 			
 			action = "AUP Page - [Accept Use Policy Button]";			  

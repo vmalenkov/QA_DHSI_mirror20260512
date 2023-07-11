@@ -3,6 +3,7 @@ package appModules.Panorama;
 import java.awt.RenderingHints.Key;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.time.Duration;
 import java.util.Date;
 import java.util.List;
 import java.util.regex.Matcher;
@@ -36,7 +37,7 @@ public class IMM_NotesAction extends BaseAction{
 			  pageObjects.Panorama.IMM_Notes notes=(pageObjects.Panorama.IMM_Notes)BasePage.getWebPage(pageObjects.Panorama.IMM_Notes.PAGE, driver);
 			  pageObjects.Panorama.IMMPage iMMPage=(pageObjects.Panorama.IMMPage)BasePage.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
 			  Util.initResultSwitch(true);
-			  WebDriverWait wait = new WebDriverWait(driver, 60);
+			  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
 			  action = "Navigate to Clinical Notes Page";
 			  iMMPage.click_NotesLink(properties);
 			  if(notes.verifyPresent_NotesLabel(driver, properties)!= null) {

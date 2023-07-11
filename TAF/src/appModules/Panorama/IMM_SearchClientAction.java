@@ -1,5 +1,6 @@
 package appModules.Panorama;
 
+import java.time.Duration;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -111,7 +112,7 @@ public class IMM_SearchClientAction extends BaseAction{
 	public static void SearchSetInContext(WebDriver driver,Properties properties, ExtentTest test,String gender,String lastName,String DOBFrom,String DOBTo,String org) throws Exception{
 		String action = "";
 		boolean isPass = true;
-		WebDriverWait wait = new WebDriverWait(driver, 60);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
 		try{
 			  pageObjects.Panorama.IMM_ClientSearchPage clientSearchPage1=(pageObjects.Panorama.IMM_ClientSearchPage)BasePage.getWebPage(pageObjects.Panorama.IMM_ClientSearchPage.PAGE, driver);
 			  pageObjects.Panorama.IMMPage iMMPage=(pageObjects.Panorama.IMMPage)BasePage.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
@@ -284,7 +285,7 @@ public class IMM_SearchClientAction extends BaseAction{
 	public static void SearchClientICON(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		boolean isPass = true;
-		WebDriverWait wait = new WebDriverWait(driver, 60);
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
 		try{
 			  pageObjects.Panorama.IMM_ClientSearchPage clientSearchPage1=(pageObjects.Panorama.IMM_ClientSearchPage)BasePage.getWebPage(pageObjects.Panorama.IMM_ClientSearchPage.PAGE, driver);
 			  

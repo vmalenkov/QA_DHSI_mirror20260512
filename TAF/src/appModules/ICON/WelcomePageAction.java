@@ -1,5 +1,7 @@
 package appModules.ICON;
 
+import java.time.Duration;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -454,7 +456,7 @@ public class WelcomePageAction extends BaseAction{
 			pageObjects.ICON.TermsOfUsePage TermsOfUsePage=(pageObjects.ICON.TermsOfUsePage)BasePage.getWebPage(pageObjects.ICON.TermsOfUsePage.PAGE, driver);
 			action = "ICON [WelcomePage - GetStarted Modal: Select Public Device]";	
 			
-			WebDriverWait wait = new WebDriverWait(driver, 10);
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 			wait.until(ExpectedConditions.visibilityOf(WelcomePage.getElement_PublicDeviceButton(driver, properties)));
 			WelcomePage.click_PublicDeviceButton(properties);
 			

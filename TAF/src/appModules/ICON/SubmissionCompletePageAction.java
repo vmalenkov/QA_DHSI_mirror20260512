@@ -1,5 +1,6 @@
 package appModules.ICON;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
@@ -31,7 +32,7 @@ public class SubmissionCompletePageAction extends BaseAction{
 			  pageObjects.ICON.SubmissionCompletePage SubmissionCompletePage=(pageObjects.ICON.SubmissionCompletePage)BasePage.getWebPage(pageObjects.ICON.SubmissionCompletePage.PAGE, driver);
 			  
 			  //Possibly add a wait for the modal/blockUI to be removed?  May have issues when slow submitting new immunization
-			  WebDriverWait wait = new WebDriverWait(driver, 60);
+			  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
 			  wait.until(ExpectedConditions.elementToBeClickable(SubmissionCompletePage.getElement_ReferenceNumberLabel(driver, properties)));
 			  Util.fluentWait(driver, 60000, 2000, "//p[@class='icon-text-larger ng-binding']");
 
@@ -174,7 +175,7 @@ public class SubmissionCompletePageAction extends BaseAction{
 			  SubmissionCompletePage.click_ModalPersonalHealthInformationCloseButton(properties);
 			  test.pass(action + " - clicked");
 			  
-			  WebDriverWait wait = new WebDriverWait(driver, 10);
+			  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
 			  
 			  action = "WelcomePage - [GetStarted Button]";	
 			  wait.until(ExpectedConditions.numberOfElementsToBe(By.xpath(".//*[@uib-modal-window='modal-window']"), 0));

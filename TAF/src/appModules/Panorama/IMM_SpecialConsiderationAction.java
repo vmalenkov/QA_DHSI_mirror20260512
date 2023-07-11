@@ -1,5 +1,6 @@
 package appModules.Panorama;
 
+import java.time.Duration;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -161,7 +162,7 @@ public class IMM_SpecialConsiderationAction extends BaseAction{
 		     }
 			  Thread.sleep(properties.waitShort);
 			  
-			  WebDriverWait wait = new WebDriverWait(driver, 60); 
+			  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60)); 
 			  WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
 			  
 			  action = "Verify Special Consideration saved successfully";

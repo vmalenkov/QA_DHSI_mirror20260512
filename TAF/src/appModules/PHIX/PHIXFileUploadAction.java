@@ -2,6 +2,7 @@ package appModules.PHIX;
 
 import java.awt.Robot;
 import java.awt.event.KeyEvent;
+import java.time.Duration;
 
 import org.openqa.selenium.Alert;
 
@@ -30,7 +31,7 @@ public class PHIXFileUploadAction extends BaseAction{
 			  test.pass(action + " - clicked");
 			  
 			  action = "PHIX [Browse File]";	  			  
-			  WebDriverWait wait = new WebDriverWait(driver, 10);
+			  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 			  wait.until(ExpectedConditions.alertIsPresent());
 			  
 			  Alert alert = driver.switchTo().alert();

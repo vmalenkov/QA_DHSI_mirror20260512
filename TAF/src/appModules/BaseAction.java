@@ -25,6 +25,7 @@ import java.net.URLEncoder;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -393,7 +394,7 @@ public class BaseAction {
 		Util.printLog(test, "	fileName: " + fileName, 6, properties);
 		try {
 			action = parentAction + " [File Upload Dialog]";
-			WebDriverWait wait = new WebDriverWait(driver, 10);
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 			wait.until(ExpectedConditions.alertIsPresent());
 
 			Alert alert = driver.switchTo().alert();
@@ -833,10 +834,10 @@ public class BaseAction {
 
 		                    Cell currentCell = cellIterator.next();
 		                    
-		                    if (currentCell.getCellTypeEnum() == CellType.STRING) {
+		                    if (currentCell.getCellType() == CellType.STRING) {
 		                        //System.out.print(currentCell.getStringCellValue() + "--");
 		                    	report = report.concat(currentCell.getStringCellValue() + " | ");
-		                    } else if (currentCell.getCellTypeEnum() == CellType.NUMERIC) {
+		                    } else if (currentCell.getCellType() == CellType.NUMERIC) {
 		                        //System.out.print(currentCell.getNumericCellValue() + "--");
 		                    	report = report.concat(String.valueOf(currentCell.getNumericCellValue()) + " | ");
 		                    }
