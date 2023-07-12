@@ -114,15 +114,16 @@ public class IMM_RO7090BAction extends BaseAction{
 			  {
 			    action = "Enter from Date";
 			    if(reports.verifyPresent_RO7090BDateAdminFromTextBox(driver, properties)!= null) {
-			    	reports.waitForDisabledElement(driver, reports.getElement_RO7090BDateAdminFromTextBox(driver, properties), properties);
-			    	reports.fill_RO7090BDateAdminFromTextBox(dateFrom, 1000);
-				  test.pass(action + " - entered");
+			    	reports.getElement_RO7090BDateAdminFromTextBox(driver, properties).clear();
+			    	Thread.sleep(properties.waitShort);
+			    	reports.getElement_RO7090BDateAdminFromTextBox(driver, properties).sendKeys(dateFrom);
+					  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
 			  }
 			  
-			  //Thread.sleep(Properties.waitShort);
+			  //Thread.sleep(properties.waitShort);
 			  action = "Verify Date Administered - To text box";
 			    if(reports.verifyPresent_RO7090BDateAdminToTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
@@ -130,13 +131,14 @@ public class IMM_RO7090BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			  
-			  //Thread.sleep(Properties.waitShort);  
+			  Thread.sleep(properties.waitShort);  
 			  if(!dateTo.equals(""))
 			  {
 			    action = "Enter To date";
 			    if(reports.verifyPresent_RO7090BDateAdminToTextBox(driver, properties)!= null) {
-			    	reports.waitForDisabledElement(driver, reports.getElement_RO7090BDateAdminToTextBox(driver, properties), properties);
-			    	reports.fill_RO7090BDateAdminToTextBox(dateTo, 1000);
+			    	reports.getElement_RO7090BDateAdminToTextBox(driver, properties).clear();
+			    	Thread.sleep(properties.waitShort);
+			    	reports.getElement_RO7090BDateAdminToTextBox(driver, properties).sendKeys(dateTo);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");

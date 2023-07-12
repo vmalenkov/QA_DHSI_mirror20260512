@@ -190,7 +190,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  action = "Select provider";
 			  if(immunizations.verifyPresent_ProviderTextBox(driver, properties)!= null) {
 				  immunizations.fill_ProviderTextBox("xxSupport", 100);
-				  //Thread.sleep(Properties.waitLong*2);
+				  Thread.sleep(properties.waitLong);
 				  immunizations.waitForDisabledElement(driver, immunizations.getElement_ProviderLabel(driver, properties), properties);
 				  if(immunizations.verifyPresent_ProviderLabel(driver, properties)!= null)
 				  {

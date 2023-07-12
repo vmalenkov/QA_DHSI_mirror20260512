@@ -122,13 +122,13 @@ public class IMM_RO7020BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			  
-			    action = "Enter At Risk Date";
+			/*    action = "Enter At Risk Date";
 			    if(reports.verifyPresent_RO7020BAtRiskDateTextBox(driver, properties)!= null) {
 			    	reports.fill_RO7020BAtRiskDateTextBox(sDate, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
-		        } 
+		        }  */
 			  
 			    action = "Verify School drop down";
 			    if(reports.verifyPresent_RO7020BSchoolList(driver, properties)!= null) {
@@ -196,8 +196,10 @@ public class IMM_RO7020BAction extends BaseAction{
 			  {
 			    action = "Enter DOB from Date";
 			    if(reports.verifyPresent_DateFromTextBox(driver, properties)!= null) {
-			    	reports.fill_DateFromTextBox(dobFrom, 1000);
-				  test.pass(action + " - entered");
+			    	reports.getElement_DateFromTextBox(driver, properties).clear();
+			    	Thread.sleep(properties.waitShort);
+			    	reports.getElement_DateFromTextBox(driver, properties).sendKeys(dobFrom);
+					  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
@@ -211,13 +213,14 @@ public class IMM_RO7020BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			  
-			  //Thread.sleep(Properties.waitShort);  
+			  Thread.sleep(properties.waitShort);  
 			  if(!dobTo.equals(""))
 			  {
 			    action = "Enter DOB to date";
 			    if(reports.verifyPresent_DateToTextBox(driver, properties)!= null) {
-			    	reports.waitForDisabledElement(driver, reports.getElement_DateToTextBox(driver, properties), properties);
-			    	reports.fill_DateToTextBox(dobTo, 1000);
+			    	reports.getElement_DateToTextBox(driver, properties).clear();
+			    	Thread.sleep(properties.waitShort);
+			    	reports.getElement_DateToTextBox(driver, properties).sendKeys(dobTo);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");

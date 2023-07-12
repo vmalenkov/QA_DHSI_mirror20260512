@@ -161,7 +161,7 @@ public class IMM_RO7010Action extends BaseAction{
 				    	Thread.sleep(properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7010SDLLabel(driver, properties), properties);
 				    	reports.click_RO7010SDLLabel(properties);
-				    	//Thread.sleep(Properties.waitShort);
+				    	Thread.sleep(properties.waitShort);
 				    	reports.waitForDisabledElement(driver, reports.getElement_RO7010SDLList(driver, properties), properties);
 				       	//reports.select_RO7010SDLList(SDL);
 				    	WebElement sdllList = reports.getElement_RO7010SDLList(driver, properties);
@@ -192,9 +192,10 @@ public class IMM_RO7010Action extends BaseAction{
 			  {
 			    action = "Enter Immunization from Date";
 			    if(reports.verifyPresent_RO7010FromDateTextBox(driver, properties)!= null) {
-			    	reports.waitForDisabledElement(driver, reports.getElement_RO7010FromDateTextBox(driver, properties), properties);
-			    	reports.fill_RO7010FromDateTextBox(startDate, 1000);
-			    	test.pass(action + " - entered");
+			    	reports.getElement_RO7010FromDateTextBox(driver, properties).clear();
+			    	Thread.sleep(properties.waitShort);
+			    	reports.getElement_RO7010FromDateTextBox(driver, properties).sendKeys(startDate);
+					  test.pass(action + " - entered");
 			    }else {
 			    	test.fail(action + " - not present");
 		        } 
@@ -213,9 +214,10 @@ public class IMM_RO7010Action extends BaseAction{
 			  {
 			    action = "Enter Immunization To date";
 			    if(reports.verifyPresent_RO7010ToDateTextBox(driver, properties)!= null) {
-			    	reports.waitForDisabledElement(driver, reports.getElement_RO7010ToDateTextBox(driver, properties), properties);
-			    	reports.fill_RO7010ToDateTextBox(endDate, 1000);
-			    	test.pass(action + " - entered");
+			    	reports.getElement_RO7010ToDateTextBox(driver, properties).clear();
+			    	Thread.sleep(properties.waitShort);
+			    	reports.getElement_RO7010ToDateTextBox(driver, properties).sendKeys(endDate);
+				  test.pass(action + " - entered");
 			    }else {
 			    	test.fail(action + " - not present");
 		        } 

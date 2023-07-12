@@ -203,14 +203,16 @@ public class IMM_RO7002Action extends BaseAction{
 			  {
 			    action = "Enter DOB from Date";
 			    if(reports.verifyPresent_DateFromTextBox(driver, properties)!= null) {
-				  reports.fill_DateFromTextBox(startDate, 1000);
-				  test.pass(action + " - entered");
+			    	reports.getElement_DateFromTextBox(driver, properties).clear();
+			    	Thread.sleep(properties.waitShort);
+			    	reports.getElement_DateFromTextBox(driver, properties).sendKeys(startDate);
+					  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
 			  }
 			  
-			  //Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  action = "Verify Date To text box";
 			    if(reports.verifyPresent_DateToTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
@@ -223,9 +225,10 @@ public class IMM_RO7002Action extends BaseAction{
 			  {
 			    action = "Enter End date";
 			    if(reports.verifyPresent_DateToTextBox(driver, properties)!= null) {
-			    	reports.waitForDisabledElement(driver, reports.getElement_DateToTextBox(driver, properties), properties);
-			    	reports.fill_DateToTextBox(endDate, 1000);
-			    	test.pass(action + " - entered");
+			    	reports.getElement_DateToTextBox(driver, properties).clear();
+			    	Thread.sleep(properties.waitShort);
+			    	reports.getElement_DateToTextBox(driver, properties).sendKeys(endDate);
+				  test.pass(action + " - entered");
 			    }else {
 			    	test.fail(action + " - not present");
 		        } 

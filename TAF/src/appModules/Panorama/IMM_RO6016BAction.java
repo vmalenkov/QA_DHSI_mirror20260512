@@ -245,14 +245,15 @@ public class IMM_RO6016BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			  
-			  //Thread.sleep(Properties.waitLong);  
+			  Thread.sleep(properties.waitShort);  
 			  if(!dobTo.equals(""))
 			  {
 			    action = "Enter End date";
 			    if(reports.verifyPresent_DateToTextBox(driver, properties)!= null) {
-			    	reports.waitForDisabledElement(driver, reports.getElement_DateToTextBox(driver, properties), properties);
-			    	reports.fill_DateToTextBox(dobTo, 1000);
-			    	test.pass(action + " - entered");
+			    	reports.getElement_DateToTextBox(driver, properties).clear();
+			    	Thread.sleep(properties.waitShort);
+			    	reports.getElement_DateToTextBox(driver, properties).sendKeys(dobTo);
+				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 

@@ -197,7 +197,7 @@ public class IMM_RO10229Action extends BaseAction{
 		        } 
 			  }
 			  
-			  //Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  action = "Verify End Date text box";
 			    if(ro10229.verifyPresent_DateToTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");

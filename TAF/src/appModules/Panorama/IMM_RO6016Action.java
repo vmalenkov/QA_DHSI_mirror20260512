@@ -301,7 +301,7 @@ public class IMM_RO6016Action extends BaseAction{
 					}
 				}
 			  
-			  //Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitShort);
 			  action = "Verify Date of birth To text box";
 			  if(ro6016.verifyPresent_DateToTextBox(driver, properties)!= null) {
 				  test.pass(action + " - verified");
@@ -314,10 +314,11 @@ public class IMM_RO6016Action extends BaseAction{
 			  {
 				  action = "Enter End date";
 				  if(ro6016.verifyPresent_DateToTextBox(driver, properties)!= null) {
-				      ro6016.waitForDisabledElement(driver, ro6016.getElement_DateToTextBox(driver, properties), properties);
-					  ro6016.fill_DateToTextBox(dobTo, 1000);
+					  ro6016.getElement_DateToTextBox(driver, properties).clear();
+				    	Thread.sleep(properties.waitShort);
+				    	ro6016.getElement_DateToTextBox(driver, properties).sendKeys(dobTo);
 					  test.pass(action + " - entered");
-				  }else {
+				    }else {
 			     test.fail(action + " - not present");
 				  } 
 			  }
