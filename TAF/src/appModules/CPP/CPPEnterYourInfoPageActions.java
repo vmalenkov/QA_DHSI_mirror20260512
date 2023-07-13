@@ -25,7 +25,7 @@ public class CPPEnterYourInfoPageActions extends BaseAction{
 		
 		try {
 			//Util.fluentWait(driver, timeOutinMilliSec, pollingInMiliSec, xPathString);
-			Util.fluentWait(driver, 60000, 2000, "//h1[@id='identity_page_title']");
+			Util.fluentWait(driver, 60, 2, "//h1[@id='identity_page_title']");
 			action = "Verify Enter your information page loaded";
 			if(enterInfo.verifyPresent_TitleLabel(driver, properties)!=null) {
 				 if(enterInfo.verifyText_TitleLabel(enterInfo.defaultvalue_TitleLabel())) {

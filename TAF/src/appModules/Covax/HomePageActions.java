@@ -48,8 +48,13 @@ public class HomePageActions extends BaseAction{
 						        home.click_SearchButton(properties); 
 								Thread.sleep(properties.waitShort);
 								Actions actions = new Actions(driver);
-								actions.sendKeys(Keys.chord(Keys.CONTROL,"a",Keys.DELETE));
+							/*	actions.sendKeys(Keys.chord(Keys.CONTROL,"a",Keys.DELETE));
 								actions.sendKeys(HCN);
+								actions.sendKeys(Keys.RETURN);
+								actions.build().perform(); */
+								home.getElement_SearchTextBox(driver, properties).clear();
+						    	Thread.sleep(properties.waitShort);
+						    	home.getElement_SearchTextBox(driver, properties).sendKeys(HCN);
 								actions.sendKeys(Keys.RETURN);
 								actions.build().perform();
 								Thread.sleep(properties.waitLong);

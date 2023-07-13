@@ -664,14 +664,14 @@ public class Util {
 		}
 	}
 	
-	public static void fluentWait(WebDriver driver, int timeoutMilliSec, int pollingMilliSec, String elementXPath) {
+	public static void fluentWait(WebDriver driver, int timeoutSec, int pollingSec, String elementXPath) {
 		try {
 			//Declare and initialise a fluent wait
 			FluentWait<WebDriver> wait = new FluentWait<WebDriver>(driver);
 			//Specify the timout of the wait
-			wait.withTimeout(Duration.ofSeconds(timeoutMilliSec));
+			wait.withTimeout(Duration.ofSeconds(timeoutSec));
 			//Sepcify polling time
-			wait.pollingEvery(Duration.ofSeconds(pollingMilliSec));
+			wait.pollingEvery(Duration.ofSeconds(pollingSec));
 			//Specify what exceptions to ignore
 			wait.ignoring(NoSuchElementException.class);
 			wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(elementXPath)));
