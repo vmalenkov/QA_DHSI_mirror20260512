@@ -348,7 +348,7 @@ public class ImmunizationActions extends BaseAction{
 				action = "Enter product name";
 				if(Immunization.verifyPresent_NewImmHistLabel(driver, properties)!=null) {
 					Immunization.click_ProductTextBox(properties);
-					Immunization.fill_ProductTextBox("Covid",2000);
+					Immunization.fill_ProductTextBox("medicago",2000);
 					test.pass(action + " - entered");
 				  }else {
 					  test.fail(action + " - not present");
