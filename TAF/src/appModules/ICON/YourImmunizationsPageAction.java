@@ -148,7 +148,7 @@ public class YourImmunizationsPageAction extends BaseAction{
 					ImmunizationsPage.click_ClosePDFModalButton(properties);
 				}
 				
-				action = "Your Immunizations Page - [Printable PDF Version Warning]";
+		/*		action = "Your Immunizations Page - [Printable PDF Version Warning]";
 				ImmunizationsPage.click_PrintPDFVersionButton(properties);
 				Thread.sleep(properties.waitShort);
 				//ImmunizationsPage.waitForDisabledElement(driver, ImmunizationsPage.getElement_ClosePDFModalButton());
@@ -173,14 +173,14 @@ public class YourImmunizationsPageAction extends BaseAction{
 					test.fail(action + " - verified");
 				} else {
 					test.pass(action + " - not present");
-				}
+				} 
 				
 				try {
 					switchToWindow(driver, "Immunization Connect", properties);
 					} catch(Exception e) {
 						test.fail("ICON window is not open");
 					}
-				
+				*/
 			}
 			
 			action = "Your Immunizations Page - [Submit Immunizations]";

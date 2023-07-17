@@ -116,7 +116,8 @@ public class SubmitterPageAction extends BaseAction{
 			}
 			
 			action = "Submitter Page - [Phone Num]";
-			SubmitterPage.getElement_PhoneNumTextBox(driver, properties).sendKeys(Keys.chord(Keys.CONTROL, "a"), submitterPhoneNum);
+			//SubmitterPage.getElement_PhoneNumTextBox(driver, properties).sendKeys(Keys.chord(Keys.CONTROL, "a"), submitterPhoneNum);
+			SubmitterPage.getElement_PhoneNumTextBox(driver, properties).sendKeys(submitterPhoneNum);
 			String phoneNum = SubmitterPage.getElement_PhoneNumTextBox(driver, properties).getAttribute("value").replaceAll("[()-]", "").replaceAll(" ", "");
 			if (phoneNum.equals(submitterPhoneNum)) {
 				test.pass(action + " - filled [" + submitterPhoneNum + "]");

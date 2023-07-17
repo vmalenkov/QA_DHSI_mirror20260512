@@ -502,6 +502,8 @@ public class Util {
 			
 			profile.setPreference("browser.formfill.enable", "false");
 			profile.setPreference("dom.disable_beforeunload", true); //AK: added to disable warning when navigating away from ICON
+			profile.setPreference("browser.link.open_newwindow.restriction", 0); //AK: added to open link in same tab for PHIX
+			profile.setPreference("browser.link.open_newwindow", 1); //AK: added to open link in same tab for PHIX
 			profile.setAcceptUntrustedCertificates(true);
 			profile.setPreference("browser.download.folderList", 2);
 			profile.setPreference("browser.download.manager.showWhenStarting", false);

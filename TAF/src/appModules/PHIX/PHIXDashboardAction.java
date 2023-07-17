@@ -60,14 +60,13 @@ public class PHIXDashboardAction extends BaseAction{
 			  WebElement clientGrid = PHIXDashboardPage.verifyPresent_ClientGridWebElement(driver, properties);
 			  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
 			  String clientRowsXPATH = PHIXDashboardPage.getXPATH(clientGrid) + "/tr";
-
+			  
 			  try {
 				  wait.until(ExpectedConditions.numberOfElementsToBe(By.xpath(clientRowsXPATH + "/td/span/span[contains(text(), '" + Client.ICONReferenceNumber + "')]"),1));
 				  test.pass(action + " - filtered");
-				  
-				  List<WebElement> clientRows = driver.findElements(By.xpath(clientRowsXPATH));
-				  clientRows.get(0).click();
+				  driver.findElement(By.xpath(clientRowsXPATH + "/td/span/span[contains(text(), '" + Client.ICONReferenceNumber + "')]")).click();
 				  test.pass(action + " - clicked");	
+				  Thread.sleep(properties.waitLong);
 			  } catch (Exception e) {
 				  throw new RuntimeException("PHIX is unable to filter the grid data using the ICON Reference Number: [" + Client.ICONReferenceNumber + "]");
 			  }
