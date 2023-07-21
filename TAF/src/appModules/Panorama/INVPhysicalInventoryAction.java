@@ -322,7 +322,7 @@ public class INVPhysicalInventoryAction extends BaseAction {
 			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
 			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
 			
-			driver.manage().timeouts().implicitlyWait(properties.waitShort, TimeUnit.MILLISECONDS);
+			driver.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
 
 			if (INVPage.verifyPresent_InventoryMaintenanceButton(driver, properties) != null) {
 				action = "Inventory [Inventory Maintenance]";

@@ -4,6 +4,7 @@ import java.awt.event.KeyEvent;
 import java.io.IOException;
 //import java.util.concurrent.TimeUnit;
 import java.util.Date;
+import java.util.concurrent.TimeUnit;
 
 //import org.openqa.selenium.By;
 //import org.openqa.selenium.JavascriptExecutor;
@@ -30,12 +31,12 @@ public class InvAdjustInventory extends BaseTestCase {
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
-			// Thread.sleep(60000);
+			driver.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
 			result = "Pass";
 
 			action = "AdjustInventory [Navigate]";
 			appModules.Panorama.INVAdjustInventoryAction.NavigateAdjustInventory(driver, properties, test);
-
+			driver.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
 			// Verify Page
 			action = "Inventory Adjustments and Reconciliation [Inventory Item Search - Verify Page]";
 			appModules.Panorama.INVAdjustInventoryAction.ValidateINV_AdjsInvItmSearchPg(driver,  properties, test);
