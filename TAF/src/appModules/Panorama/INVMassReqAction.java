@@ -97,19 +97,67 @@ public class INVMassReqAction extends BaseAction{
 		}
 	}
 	
-	public static void SearchMassReq(WebDriver driver,Properties properties, ExtentTest test, String massreqid) throws Exception{
+	public static boolean SearchMassReqByID(WebDriver driver,Properties properties, ExtentTest test, String massreqid) throws Exception{
 		String action = "";
 		try{
 		//	  pageObjects.Panorama.INV_MassReqSearchPage INV_MassReqSearchPage=PageFactory.initElements(driver, pageObjects.Panorama.INV_MassReqSearchPage.class);
 			  pageObjects.Panorama.INV_MassReqSearchPage INV_MassReqSearchPage=(pageObjects.Panorama.INV_MassReqSearchPage)BasePage.getWebPage(pageObjects.Panorama.INV_MassReqSearchPage.PAGE, driver);
 			  //TODO: Enter req id
-			  if(massreqid.isEmpty()) {
+			  if(!massreqid.isEmpty()) {
 				  //TODO: Enter reqid
 				  action = "Mass Requisitions Search [Enter Requisition ID]";
 				  //INV_MassReqSearchPage.click_SearchButton();
-				  //Thread.sleep(Properties.waitShort);
-				  test.pass(action + " - entered requisition id [" + massreqid + "]");	
+				  INV_MassReqSearchPage.fill_RequisitionIdTextBox(massreqid, properties.waitShort);
+				  Thread.sleep(properties.waitShort);
+				  if(INV_MassReqSearchPage.getText_RequisitionIdTextBox().equalsIgnoreCase(massreqid)) {
+					  test.info(action + " - entered requisition id [" + massreqid + "]");	
+				  }
+				  else {
+					  test.info(action + " - expected [" +massreqid + "] doesn't match actual [" +INV_MassReqSearchPage.getText_RequisitionIdTextBox() + "]");
+					  return false;
+				  }
 			  }
+			  
+			  return INVMassReqAction.SearchMassReq(driver, properties, test, massreqid);				 
+			  
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static boolean SearchMassReqByStatus(WebDriver driver,Properties properties, ExtentTest test, String status) throws Exception{
+		String action = "";
+		try{
+			  pageObjects.Panorama.INV_MassReqSearchPage INV_MassReqSearchPage=(pageObjects.Panorama.INV_MassReqSearchPage)BasePage.getWebPage(pageObjects.Panorama.INV_MassReqSearchPage.PAGE, driver);
+			  
+			  if(!status.isEmpty()) {
+				  //TODO: Enter reqid
+				  action = "Mass Requisitions Search [Enter Requisition Status]";
+				  //INV_MassReqSearchPage.click_SearchButton();
+				  INV_MassReqSearchPage.select_MassRequisitionStatusDropDown(status, properties);
+				  Thread.sleep(properties.waitShort);
+				  if(INV_MassReqSearchPage.getSelectedText_MassRequisitionStatusDropDown().equalsIgnoreCase(status)) {
+					  test.pass(action + " - selected requisition status [" + status + "]");	
+				  }
+				  else {
+					  test.fail(action + " - expected [" +status + "] doesn't match actual [" +INV_MassReqSearchPage.getSelectedText_MassRequisitionStatusDropDown() + "]");
+					  return false;
+				  }
+			  }
+			  
+			  return INVMassReqAction.SearchMassReq(driver, properties, test, "");			 
+			  
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}	
+
+	public static boolean SearchMassReq(WebDriver driver,Properties properties, ExtentTest test, String value) throws Exception{
+		String action = "";
+		try{
+			  pageObjects.Panorama.INV_MassReqSearchPage INV_MassReqSearchPage=(pageObjects.Panorama.INV_MassReqSearchPage)BasePage.getWebPage(pageObjects.Panorama.INV_MassReqSearchPage.PAGE, driver);
 			  
 			  action = "Mass Requisitions Search [Search]";
 			  INV_MassReqSearchPage.click_SearchButton(properties);
@@ -119,22 +167,23 @@ public class INVMassReqAction extends BaseAction{
 			  
 			  action = "Mass Requisitions Search [Search Results]";
 			  String pattern = "Your search criteria returned \\(1\\).*";
-			  if(massreqid.isEmpty()) {
+			  if(value.isEmpty()) {
 				  pattern = "Your search criteria returned \\([1-9][0-9]*\\).*";				  
 			  }
 			  
 			  if (INV_MassReqSearchPage.getText_errorMsgsLabel().matches(pattern)) {
-				  test.pass(action + " - verified");
+				  test.info(action + " - verified");
 			  }else {
-				  test.fail(action + " - expected message [" +pattern + "] doesn't match actual [" +INV_MassReqSearchPage.getText_errorMsgsLabel() + "]");
+				  test.info(action + " - expected message [" +pattern + "] doesn't match actual [" +INV_MassReqSearchPage.getText_errorMsgsLabel() + "]");
+				  return false;
 			  }
 			 
-			  
+			  return true;
 		}catch (Exception e){
 			test.fail(action + " - failed");
 			throw e;
 		}
-	}
+	}		
 	
 	public static void NavigateMassReqMaintain(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
