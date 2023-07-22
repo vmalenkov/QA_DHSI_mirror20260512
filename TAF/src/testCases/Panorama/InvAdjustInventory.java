@@ -111,7 +111,7 @@ public class InvAdjustInventory extends BaseTestCase {
 		String action = "";
 		try {
 			result = "Pass";
-			// Thread.sleep(60000);
+			driver.manage().timeouts().implicitlyWait(properties.waitLong, TimeUnit.MILLISECONDS);
 
 			result = AdjustInventorySubTest(driver,  properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder,
 					"Cold Chain Adjustment",ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));

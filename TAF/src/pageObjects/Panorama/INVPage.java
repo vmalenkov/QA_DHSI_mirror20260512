@@ -52,6 +52,9 @@ private WebElement HoldingPointProfileButton;
 @SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventoryMaintenanceButton")
 private WebElement InventoryMaintenanceButton;
 
+@SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventoryMaintenanceExpButton")
+private WebElement InventoryMaintenanceExpButton;
+
 @SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventoryReplenishmentButton")
 private WebElement InventoryReplenishmentButton;
 
@@ -812,6 +815,63 @@ return null;
 public WebElement getElement_InventoryMaintenanceButton(WebDriver driver, Properties properties){
 try{
 return waitForObject(driver, properties, INVPage.PAGE, "InventoryMaintenanceButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_InventoryMaintenanceExpButton(Properties properties){
+InventoryMaintenanceExpButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventoryMaintenanceExpButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(InventoryMaintenanceExpButton).click(InventoryMaintenanceExpButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventoryMaintenanceExpButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", InventoryMaintenanceExpButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_InventoryMaintenanceExpButton(String attributeName, String expectedValue){
+if(InventoryMaintenanceExpButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_InventoryMaintenanceExpButton(WebDriver driver, Properties properties){
+if (getElement_InventoryMaintenanceExpButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "InventoryMaintenanceExpButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_InventoryMaintenanceExpButton(driver, properties)==null) return null;
+}
+InventoryMaintenanceExpButton.isDisplayed();
+return InventoryMaintenanceExpButton;
+}
+
+public WebElement verifyEnabled_InventoryMaintenanceExpButton(Properties properties) throws Exception {
+try{
+InventoryMaintenanceExpButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!InventoryMaintenanceExpButton.isEnabled()) {
+throw new Exception("InventoryMaintenanceExpButton is not Enabled");
+}
+return InventoryMaintenanceExpButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_InventoryMaintenanceExpButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INVPage.PAGE, "InventoryMaintenanceExpButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }

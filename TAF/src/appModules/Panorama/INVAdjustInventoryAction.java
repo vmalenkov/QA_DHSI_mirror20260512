@@ -542,7 +542,7 @@ public class INVAdjustInventoryAction extends BaseAction {
 
 			driver.manage().timeouts().implicitlyWait(properties.waitShort, TimeUnit.MILLISECONDS);
 
-			if (INVPage.verifyPresent_InventoryMaintenanceButton(driver, properties) != null) {
+			if (INVPage.verifyPresent_InventoryMaintenanceExpButton(driver, properties) == null) {
 				action = "Inventory [Inventory Maintenance Expand]";
 				INVPage.click_InventoryMaintenanceButton(properties);
 				test.pass(action + " - clicked");
