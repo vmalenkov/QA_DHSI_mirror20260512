@@ -139,7 +139,7 @@ public class InvAdjustInventory extends BaseTestCase {
 			result = "Pass";
 			// Thread.sleep(60000);
 			result = AdjustInventorySubTest(driver,  properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder,
-					"Value Adjustment","", "");
+					"Value Adjustment",ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Inventory Adjustments and Reconciliation [Value Adjustment Details - Verify Page]";

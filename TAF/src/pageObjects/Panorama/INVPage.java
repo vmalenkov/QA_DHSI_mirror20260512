@@ -49,17 +49,32 @@ private WebElement HoldingPointLocationButton;
 @SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HoldingPointProfileButton")
 private WebElement HoldingPointProfileButton;
 
+@SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventoryMaintenanceAllButton")
+private WebElement InventoryMaintenanceAllButton;
+
 @SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventoryMaintenanceButton")
 private WebElement InventoryMaintenanceButton;
 
 @SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventoryMaintenanceExpButton")
 private WebElement InventoryMaintenanceExpButton;
 
+@SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventoryReplenishmentAllButton")
+private WebElement InventoryReplenishmentAllButton;
+
 @SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventoryReplenishmentButton")
 private WebElement InventoryReplenishmentButton;
 
+@SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventoryReplenishmentExpButton")
+private WebElement InventoryReplenishmentExpButton;
+
+@SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventorySetupAllButton")
+private WebElement InventorySetupAllButton;
+
 @SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventorySetupButton")
 private WebElement InventorySetupButton;
+
+@SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InventorySetupExpButton")
+private WebElement InventorySetupExpButton;
 
 @SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "JurisdictionNotificationsButton")
 private WebElement JurisdictionNotificationsButton;
@@ -145,8 +160,14 @@ private WebElement ReceivePDRProductButton;
 @SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReceiveReqProductButton")
 private WebElement ReceiveReqProductButton;
 
+@SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReportingAndAnalysisAllButton")
+private WebElement ReportingAndAnalysisAllButton;
+
 @SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReportingAndAnalysisButton")
 private WebElement ReportingAndAnalysisButton;
+
+@SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReportingAndAnalysisExpButton")
+private WebElement ReportingAndAnalysisExpButton;
 
 @SearchWith (inPage = INVPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReportingAndAnalysis31Button")
 private WebElement ReportingAndAnalysis31Button;
@@ -763,6 +784,63 @@ return null;
 }
 }
 
+public void click_InventoryMaintenanceAllButton(Properties properties){
+InventoryMaintenanceAllButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventoryMaintenanceAllButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(InventoryMaintenanceAllButton).click(InventoryMaintenanceAllButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventoryMaintenanceAllButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", InventoryMaintenanceAllButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_InventoryMaintenanceAllButton(String attributeName, String expectedValue){
+if(InventoryMaintenanceAllButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_InventoryMaintenanceAllButton(WebDriver driver, Properties properties){
+if (getElement_InventoryMaintenanceAllButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "InventoryMaintenanceAllButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_InventoryMaintenanceAllButton(driver, properties)==null) return null;
+}
+InventoryMaintenanceAllButton.isDisplayed();
+return InventoryMaintenanceAllButton;
+}
+
+public WebElement verifyEnabled_InventoryMaintenanceAllButton(Properties properties) throws Exception {
+try{
+InventoryMaintenanceAllButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!InventoryMaintenanceAllButton.isEnabled()) {
+throw new Exception("InventoryMaintenanceAllButton is not Enabled");
+}
+return InventoryMaintenanceAllButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_InventoryMaintenanceAllButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INVPage.PAGE, "InventoryMaintenanceAllButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
 public void click_InventoryMaintenanceButton(Properties properties){
 InventoryMaintenanceButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -877,6 +955,63 @@ return null;
 }
 }
 
+public void click_InventoryReplenishmentAllButton(Properties properties){
+InventoryReplenishmentAllButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventoryReplenishmentAllButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(InventoryReplenishmentAllButton).click(InventoryReplenishmentAllButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventoryReplenishmentAllButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", InventoryReplenishmentAllButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_InventoryReplenishmentAllButton(String attributeName, String expectedValue){
+if(InventoryReplenishmentAllButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_InventoryReplenishmentAllButton(WebDriver driver, Properties properties){
+if (getElement_InventoryReplenishmentAllButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "InventoryReplenishmentAllButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_InventoryReplenishmentAllButton(driver, properties)==null) return null;
+}
+InventoryReplenishmentAllButton.isDisplayed();
+return InventoryReplenishmentAllButton;
+}
+
+public WebElement verifyEnabled_InventoryReplenishmentAllButton(Properties properties) throws Exception {
+try{
+InventoryReplenishmentAllButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!InventoryReplenishmentAllButton.isEnabled()) {
+throw new Exception("InventoryReplenishmentAllButton is not Enabled");
+}
+return InventoryReplenishmentAllButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_InventoryReplenishmentAllButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INVPage.PAGE, "InventoryReplenishmentAllButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
 public void click_InventoryReplenishmentButton(Properties properties){
 InventoryReplenishmentButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -934,6 +1069,120 @@ return null;
 }
 }
 
+public void click_InventoryReplenishmentExpButton(Properties properties){
+InventoryReplenishmentExpButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventoryReplenishmentExpButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(InventoryReplenishmentExpButton).click(InventoryReplenishmentExpButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventoryReplenishmentExpButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", InventoryReplenishmentExpButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_InventoryReplenishmentExpButton(String attributeName, String expectedValue){
+if(InventoryReplenishmentExpButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_InventoryReplenishmentExpButton(WebDriver driver, Properties properties){
+if (getElement_InventoryReplenishmentExpButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "InventoryReplenishmentExpButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_InventoryReplenishmentExpButton(driver, properties)==null) return null;
+}
+InventoryReplenishmentExpButton.isDisplayed();
+return InventoryReplenishmentExpButton;
+}
+
+public WebElement verifyEnabled_InventoryReplenishmentExpButton(Properties properties) throws Exception {
+try{
+InventoryReplenishmentExpButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!InventoryReplenishmentExpButton.isEnabled()) {
+throw new Exception("InventoryReplenishmentExpButton is not Enabled");
+}
+return InventoryReplenishmentExpButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_InventoryReplenishmentExpButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INVPage.PAGE, "InventoryReplenishmentExpButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_InventorySetupAllButton(Properties properties){
+InventorySetupAllButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventorySetupAllButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(InventorySetupAllButton).click(InventorySetupAllButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventorySetupAllButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", InventorySetupAllButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_InventorySetupAllButton(String attributeName, String expectedValue){
+if(InventorySetupAllButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_InventorySetupAllButton(WebDriver driver, Properties properties){
+if (getElement_InventorySetupAllButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "InventorySetupAllButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_InventorySetupAllButton(driver, properties)==null) return null;
+}
+InventorySetupAllButton.isDisplayed();
+return InventorySetupAllButton;
+}
+
+public WebElement verifyEnabled_InventorySetupAllButton(Properties properties) throws Exception {
+try{
+InventorySetupAllButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!InventorySetupAllButton.isEnabled()) {
+throw new Exception("InventorySetupAllButton is not Enabled");
+}
+return InventorySetupAllButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_InventorySetupAllButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INVPage.PAGE, "InventorySetupAllButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
 public void click_InventorySetupButton(Properties properties){
 InventorySetupButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -986,6 +1235,63 @@ return null;
 public WebElement getElement_InventorySetupButton(WebDriver driver, Properties properties){
 try{
 return waitForObject(driver, properties, INVPage.PAGE, "InventorySetupButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_InventorySetupExpButton(Properties properties){
+InventorySetupExpButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventorySetupExpButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(InventorySetupExpButton).click(InventorySetupExpButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InventorySetupExpButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", InventorySetupExpButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_InventorySetupExpButton(String attributeName, String expectedValue){
+if(InventorySetupExpButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_InventorySetupExpButton(WebDriver driver, Properties properties){
+if (getElement_InventorySetupExpButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "InventorySetupExpButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_InventorySetupExpButton(driver, properties)==null) return null;
+}
+InventorySetupExpButton.isDisplayed();
+return InventorySetupExpButton;
+}
+
+public WebElement verifyEnabled_InventorySetupExpButton(Properties properties) throws Exception {
+try{
+InventorySetupExpButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!InventorySetupExpButton.isEnabled()) {
+throw new Exception("InventorySetupExpButton is not Enabled");
+}
+return InventorySetupExpButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_InventorySetupExpButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INVPage.PAGE, "InventorySetupExpButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -2587,6 +2893,63 @@ return null;
 }
 }
 
+public void click_ReportingAndAnalysisAllButton(Properties properties){
+ReportingAndAnalysisAllButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReportingAndAnalysisAllButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ReportingAndAnalysisAllButton).click(ReportingAndAnalysisAllButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReportingAndAnalysisAllButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ReportingAndAnalysisAllButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ReportingAndAnalysisAllButton(String attributeName, String expectedValue){
+if(ReportingAndAnalysisAllButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ReportingAndAnalysisAllButton(WebDriver driver, Properties properties){
+if (getElement_ReportingAndAnalysisAllButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ReportingAndAnalysisAllButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReportingAndAnalysisAllButton(driver, properties)==null) return null;
+}
+ReportingAndAnalysisAllButton.isDisplayed();
+return ReportingAndAnalysisAllButton;
+}
+
+public WebElement verifyEnabled_ReportingAndAnalysisAllButton(Properties properties) throws Exception {
+try{
+ReportingAndAnalysisAllButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ReportingAndAnalysisAllButton.isEnabled()) {
+throw new Exception("ReportingAndAnalysisAllButton is not Enabled");
+}
+return ReportingAndAnalysisAllButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ReportingAndAnalysisAllButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INVPage.PAGE, "ReportingAndAnalysisAllButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
 public void click_ReportingAndAnalysisButton(Properties properties){
 ReportingAndAnalysisButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -2639,6 +3002,63 @@ return null;
 public WebElement getElement_ReportingAndAnalysisButton(WebDriver driver, Properties properties){
 try{
 return waitForObject(driver, properties, INVPage.PAGE, "ReportingAndAnalysisButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_ReportingAndAnalysisExpButton(Properties properties){
+ReportingAndAnalysisExpButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReportingAndAnalysisExpButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ReportingAndAnalysisExpButton).click(ReportingAndAnalysisExpButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReportingAndAnalysisExpButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ReportingAndAnalysisExpButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ReportingAndAnalysisExpButton(String attributeName, String expectedValue){
+if(ReportingAndAnalysisExpButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ReportingAndAnalysisExpButton(WebDriver driver, Properties properties){
+if (getElement_ReportingAndAnalysisExpButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INVPage.PAGE, "ReportingAndAnalysisExpButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReportingAndAnalysisExpButton(driver, properties)==null) return null;
+}
+ReportingAndAnalysisExpButton.isDisplayed();
+return ReportingAndAnalysisExpButton;
+}
+
+public WebElement verifyEnabled_ReportingAndAnalysisExpButton(Properties properties) throws Exception {
+try{
+ReportingAndAnalysisExpButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ReportingAndAnalysisExpButton.isEnabled()) {
+throw new Exception("ReportingAndAnalysisExpButton is not Enabled");
+}
+return ReportingAndAnalysisExpButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ReportingAndAnalysisExpButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INVPage.PAGE, "ReportingAndAnalysisExpButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -3501,26 +3921,26 @@ return null;
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
-action = "INVPage [InventoryMaintenanceButton]";
-if (verifyPresent_InventoryMaintenanceButton(driver, properties) == null) {
+action = "INVPage [InventoryMaintenanceAllButton]";
+if (verifyPresent_InventoryMaintenanceAllButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INVPage [InventoryReplenishmentButton]";
-if (verifyPresent_InventoryReplenishmentButton(driver, properties) == null) {
+action = "INVPage [InventoryReplenishmentAllButton]";
+if (verifyPresent_InventoryReplenishmentAllButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INVPage [InventorySetupButton]";
-if (verifyPresent_InventorySetupButton(driver, properties) == null) {
+action = "INVPage [InventorySetupAllButton]";
+if (verifyPresent_InventorySetupAllButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INVPage [ReportingAndAnalysisButton]";
-if (verifyPresent_ReportingAndAnalysisButton(driver, properties) == null) {
+action = "INVPage [ReportingAndAnalysisAllButton]";
+if (verifyPresent_ReportingAndAnalysisAllButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
