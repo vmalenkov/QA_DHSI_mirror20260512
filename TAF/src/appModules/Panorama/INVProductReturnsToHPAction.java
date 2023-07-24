@@ -47,7 +47,7 @@ public class INVProductReturnsToHPAction extends BaseAction {
 			}
 
 			action = "INVSrchRtnToHPPckShpPg [ShipToHPWebElement]";
-			if (INVSrchRtnToHPPckShpPg.verifyPresent_ShipToHPWebElement(driver, properties) != null) {
+			if (INVSrchRtnToHPPckShpPg.verifyPresent_ShipToHPTextBox(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");

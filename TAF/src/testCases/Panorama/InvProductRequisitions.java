@@ -336,39 +336,43 @@ public class InvProductRequisitions extends BaseTestCase {
 
 							// TODO extract report id
 							// System.out.println("getPageSource: " + driver.getPageSource());
-							Pattern MY_PATTERN = Pattern
-									.compile("(?<=option selected=\"selected\" value=\")\\d+(?=\" title=\"RO0160)");
-							Matcher m = MY_PATTERN.matcher(driver.getPageSource());
-							String labelRepID = null;
-							if (m.find()) {
-								labelRepID = m.group();
-							}
-							if (labelRepID == null) {
-								MY_PATTERN = Pattern
-										.compile("(?<=option value=\")\\d+(?=\" selected=\"selected\" title=\"RO0160)");
-								m = MY_PATTERN.matcher(driver.getPageSource());
-								if (m.find()) {
-									labelRepID = m.group();
-								}
-							}
+//							Pattern MY_PATTERN = Pattern
+//									.compile("(?<=option selected=\"selected\" value=\")\\d+(?=\" title=\"RO0160)");
+//							Matcher m = MY_PATTERN.matcher(driver.getPageSource());
+//							String labelRepID = null;
+//							if (m.find()) {
+//								labelRepID = m.group();
+//							}
+//							if (labelRepID == null) {
+//								MY_PATTERN = Pattern
+//										.compile("(?<=option value=\")\\d+(?=\" selected=\"selected\" title=\"RO0160)");
+//								m = MY_PATTERN.matcher(driver.getPageSource());
+//								if (m.find()) {
+//									labelRepID = m.group();
+//								}
+//							}
+							action = "Pack Requisition [Extract RO0160 Shipping Label ID]";
+							String labelRepID = appModules.Panorama.INVPickPackShipRequisitionsAction.ExtractRO0160ShippingLabelID(driver, properties, test);
 							System.out.println("labelRepID: " + labelRepID);
 
-							MY_PATTERN = Pattern
-									.compile("(?<=option selected=\"selected\" value=\")\\d+(?=\" title=\"RO0150B)");
-							m = MY_PATTERN.matcher(driver.getPageSource());
-							String reportRepID = null;
-							if (m.find()) {
-								reportRepID = m.group();
-							}
-
-							if (reportRepID == null) {
-								MY_PATTERN = Pattern.compile(
-										"(?<=<option value=\")\\d+(?=\" selected=\"selected\" title=\"RO0150B)");
-								m = MY_PATTERN.matcher(driver.getPageSource());
-								if (m.find()) {
-									reportRepID = m.group();
-								}
-							}
+//							MY_PATTERN = Pattern
+//									.compile("(?<=option selected=\"selected\" value=\")\\d+(?=\" title=\"RO0150B)");
+//							m = MY_PATTERN.matcher(driver.getPageSource());
+//							String reportRepID = null;
+//							if (m.find()) {
+//								reportRepID = m.group();
+//							}
+//
+//							if (reportRepID == null) {
+//								MY_PATTERN = Pattern.compile(
+//										"(?<=<option value=\")\\d+(?=\" selected=\"selected\" title=\"RO0150B)");
+//								m = MY_PATTERN.matcher(driver.getPageSource());
+//								if (m.find()) {
+//									reportRepID = m.group();
+//								}
+//							}
+							action = "Pack Requisition [Extract RO0150B Packing Slip ID]";
+							String reportRepID = appModules.Panorama.INVPickPackShipRequisitionsAction.ExtractRO0150BPackingSlipID(driver, properties, test);
 							System.out.println("reportRepID: " + reportRepID);
 
 							// Shipping Label

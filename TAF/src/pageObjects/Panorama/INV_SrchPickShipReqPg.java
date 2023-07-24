@@ -22,8 +22,8 @@ public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.js
 @SearchWith (inPage = INV_SrchPickShipReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PageTitleLabel")
 private WebElement PageTitleLabel;
 
-@SearchWith (inPage = INV_SrchPickShipReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ShipToHPDropDown")
-private WebElement ShipToHPDropDown;
+@SearchWith (inPage = INV_SrchPickShipReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ShipToHPTextBox")
+private WebElement ShipToHPTextBox;
 
 @SearchWith (inPage = INV_SrchPickShipReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ShipToHPSearchLink")
 private WebElement ShipToHPSearchLink;
@@ -189,63 +189,85 @@ PageTitleLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_ShipToHPDropDown(String attributeName, String expectedValue){
-if(ShipToHPDropDown.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public void fill_ShipToHPTextBox(String expectedValue, long millis) throws Exception {
+ShipToHPTextBox.clear();
+if(expectedValue.trim().length()>0){
+ShipToHPTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ShipToHPTextBox(Properties properties){
+ShipToHPTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ShipToHPTextBox(Properties properties){
+ShipToHPTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ShipToHPTextBox(){
+return ShipToHPTextBox.getAttribute("value");
+}
+
+public void assertText_ShipToHPTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ShipToHPTextBox.getText());
+}
+
+public boolean verifyText_ShipToHPTextBox(String expectedValue){
+if(ShipToHPTextBox.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_ShipToHPDropDown(WebDriver driver, Properties properties){
-if (getElement_ShipToHPDropDown(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(INV_SrchPickShipReqPg.PAGE, "ShipToHPDropDown");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_ShipToHPDropDown(driver, properties)==null) return null;
+public boolean verifyAttribute_ShipToHPTextBox(String attributeName, String expectedValue){
+if(ShipToHPTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
 }
-ShipToHPDropDown.isDisplayed();
-return ShipToHPDropDown;
 }
 
-public WebElement verifyEnabled_ShipToHPDropDown(Properties properties) throws Exception {
-try{
-ShipToHPDropDown.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!ShipToHPDropDown.isEnabled()) {
-throw new Exception("ShipToHPDropDown is not Enabled");
+public WebElement verifyPresent_ShipToHPTextBox(WebDriver driver, Properties properties){
+if (getElement_ShipToHPTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_SrchPickShipReqPg.PAGE, "ShipToHPTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ShipToHPTextBox(driver, properties)==null) return null;
 }
-return ShipToHPDropDown;
+ShipToHPTextBox.isDisplayed();
+return ShipToHPTextBox;
+}
+
+public WebElement verifyEnabled_ShipToHPTextBox(Properties properties) throws Exception {
+try{
+ShipToHPTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ShipToHPTextBox.isEnabled()) {
+throw new Exception("ShipToHPTextBox is not Enabled");
+}
+return ShipToHPTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_ShipToHPDropDown(WebDriver driver, Properties properties){
+public WebElement getElement_ShipToHPTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, INV_SrchPickShipReqPg.PAGE, "ShipToHPDropDown");
+return waitForObject(driver, properties, INV_SrchPickShipReqPg.PAGE, "ShipToHPTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_ShipToHPDropDown(String inputdata, Properties properties){
-if(inputdata.trim().length()==0)return;
-new Select (ShipToHPDropDown).selectByVisibleText(inputdata);
+public void hoverover_ShipToHPTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ShipToHPTextBox).perform();
+ShipToHPTextBox.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void deSelect_ShipToHPDropDown(String inputdata, Properties properties){
-new Select (ShipToHPDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public String getSelectedText_ShipToHPDropDown(){
-return new Select (ShipToHPDropDown).getFirstSelectedOption().getText();
-}
-
-public String getSelectedID_ShipToHPDropDown(){
-return new Select (ShipToHPDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
 public void click_ShipToHPSearchLink(Properties properties){
@@ -1961,8 +1983,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_SrchPickShipReqPg [ShipToHPDropDown]";
-if (verifyPresent_ShipToHPDropDown(driver, properties) == null) {
+action = "INV_SrchPickShipReqPg [ShipToHPTextBox]";
+if (verifyPresent_ShipToHPTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
