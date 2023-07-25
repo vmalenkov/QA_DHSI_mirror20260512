@@ -5,6 +5,9 @@ package appModules.Panorama;
 
 //import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
@@ -104,9 +107,11 @@ public class INV_RO0090Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0090GroupByList(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0090GroupByList(driver, properties), properties);
 			
 			action = "RO0090 Filters [GroupBy List]";
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0090GroupByList(driver, properties)));
 			if (INV_ReportFilterPg.verifyPresent_RO0090GroupByList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0090GroupByList(DefaultListElementIndex, properties);
@@ -142,9 +147,11 @@ public class INV_RO0090Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0090ReplenishmentSourceList(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0090ReplenishmentSourceList(driver, properties), properties);
 			
 			action = "RO0090 Filters [GroupBy List]";
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0090ReplenishmentSourceList(driver, properties)));
 			if (INV_ReportFilterPg.verifyPresent_RO0090ReplenishmentSourceList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0090ReplenishmentSourceList(DefaultListElementIndex, properties);

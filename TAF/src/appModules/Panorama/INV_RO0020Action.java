@@ -5,6 +5,9 @@ package appModules.Panorama;
 
 //import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
@@ -86,9 +89,11 @@ public class INV_RO0020Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0020DrillDownOrderDetailsList(driver, properties), properties);
-			
 			action = "RO0020 Filters [Drill Down Order Details List]";
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0020DrillDownOrderDetailsList(driver, properties), properties);
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0020DrillDownOrderDetailsList(driver, properties)));
+						
 			if (INV_ReportFilterPg.verifyPresent_RO0020DrillDownOrderDetailsList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0020DrillDownOrderDetailsList(DefaultListElementIndex, properties);

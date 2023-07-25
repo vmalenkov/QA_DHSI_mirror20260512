@@ -5,6 +5,9 @@ package appModules.Panorama;
 
 //import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
@@ -134,7 +137,9 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0010HPCList(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0010HPCList(driver, properties), properties);
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0010HPCList(driver, properties)));
 			
 			action = "RO0010 Filters [HPC List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0010HPCList(driver, properties) != null) {
@@ -177,7 +182,9 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0010HPLTypeList(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0010HPLTypeList(driver, properties), properties);
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0010HPLTypeList(driver, properties)));
 			
 			action = "RO0010 Filters [HPL Type List]";
 			if (INV_ReportFilterPg.verifyPresent_RO0010HPLTypeList(driver, properties) != null) {
@@ -220,15 +227,17 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0010MonthsToExpiryList(driver, properties), properties);
-			
 			action = "RO0010 Filters [Months to Expiry List]";
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0010MonthsToExpiryList(driver, properties), properties);
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0010MonthsToExpiryList(driver, properties)));
+			//driver.manage().timeouts().implicitlyWait(java.time.Duration.ofSeconds(properties.waitShort/1000));			
 			if (INV_ReportFilterPg.verifyPresent_RO0010HPLTypeList(driver, properties) != null) {
 				if(MonthstoExpiry.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0010ProductAltIDList(1, properties);
 					test.pass(action + " - selected [1]");
 				}else {
-					INV_ReportFilterPg.select_RO0010MonthsToExpiryList(MonthstoExpiry, properties);
+					INV_ReportFilterPg.select_RO0010MonthsToExpiryList(MonthstoExpiry, properties);					
 					if (INV_ReportFilterPg.verifyText_RO0010MonthsToExpiryLabel(MonthstoExpiry)) {
 						test.pass(action + " - selected [" + MonthstoExpiry + "]");
 					}else {
@@ -236,7 +245,7 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 					}
 				}		
 				
-				test.pass(action + " - selected [" + (MonthstoExpiry.equalsIgnoreCase("NA")?"1":MonthstoExpiry) + "]");
+				//test.pass(action + " - selected [" + (MonthstoExpiry.equalsIgnoreCase("NA")?"1":MonthstoExpiry) + "]");
 			}
 						
 		} catch (Exception e) {

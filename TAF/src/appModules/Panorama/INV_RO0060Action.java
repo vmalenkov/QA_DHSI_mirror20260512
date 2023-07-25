@@ -5,6 +5,9 @@ package appModules.Panorama;
 
 //import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
@@ -44,65 +47,60 @@ public class INV_RO0060Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 
-			action = "INV_ReportFilterPg [RO0060ReportLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO0060ReportLabel(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
 			action = "INV_ReportFilterPg [RO0060ReportOutputPDFRadioButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0060ReportOutputPDFRadioButton(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
+			if(INV_ReportFilterPg.verifyPresent_RO0060ReportOutputPDFRadioButton(driver,properties)!=null) {
 			test.pass(action + " - verified");
-			}
-			action = "INV_ReportFilterPg [RO0060AvailableSDLList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0060AvailableSDLList(driver, properties) == null) {
+			}else {
 			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
 			}
-			action = "INV_ReportFilterPg [RO0060SelectedSDLList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0060SelectedSDLList(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
+
 			action = "INV_ReportFilterPg [RO0060SelecteAllSDLButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0060SelecteAllSDLButton(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
+			if(INV_ReportFilterPg.verifyPresent_RO0060SelecteAllSDLButton(driver,properties)!=null) {
 			test.pass(action + " - verified");
-			}
-			action = "INV_ReportFilterPg [RO0060AvailableHPList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0060AvailableHPList(driver, properties) == null) {
+			}else {
 			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
 			}
-			action = "INV_ReportFilterPg [RO0060SelectedHPList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0060SelectedHPList(driver, properties) == null) {
+
+			action = "INV_ReportFilterPg [RO0060SelectSDLButton]";
+			if(INV_ReportFilterPg.verifyPresent_RO0060SelectSDLButton(driver,properties)!=null) {
+			test.pass(action + " - verified");
+			}else {
 			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
 			}
+
 			action = "INV_ReportFilterPg [RO0060SelecteAllHPButton]";
-			if (INV_ReportFilterPg.verifyPresent_RO0060SelecteAllHPButton(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
+			if(INV_ReportFilterPg.verifyPresent_RO0060SelecteAllHPButton(driver,properties)!=null) {
 			test.pass(action + " - verified");
+			}else {
+			test.fail(action + " - not present");
 			}
+
+			action = "INV_ReportFilterPg [RO0060SelectHPButton]";
+			if(INV_ReportFilterPg.verifyPresent_RO0060SelectHPButton(driver,properties)!=null) {
+			test.pass(action + " - verified");
+			}else {
+			test.fail(action + " - not present");
+			}
+
 			action = "INV_ReportFilterPg [RO0060RunByLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO0060RunByLabel(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
+			if(INV_ReportFilterPg.verifyPresent_RO0060RunByLabel(driver,properties)!=null) {
 			test.pass(action + " - verified");
+			}else {
+			test.fail(action + " - not present");
 			}
-			action = "INV_ReportFilterPg [RO0060RunByList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0060RunByList(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
+
+			action = "INV_ReportFilterPg [RO0060ProductAltIDTextBox]";
+			if(INV_ReportFilterPg.verifyPresent_RO0060ProductAltIDTextBox(driver,properties)!=null) {
 			test.pass(action + " - verified");
+			}else {
+			test.fail(action + " - not present");
+			}
+
+			action = "INV_ReportFilterPg [RO0060HPLLabel]";
+			if(INV_ReportFilterPg.verifyPresent_RO0060HPLLabel(driver,properties)!=null) {
+			test.pass(action + " - verified");
+			}else {
+			test.fail(action + " - not present");
 			}
 			
 		} catch (Exception e) {
@@ -164,9 +162,11 @@ public class INV_RO0060Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0060RunByList(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0060RunByList(driver, properties), properties);
 			
 			action = "RO0060 Filters [RunBy List]";
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0060RunByList(driver, properties)));
 			if (INV_ReportFilterPg.verifyPresent_RO0060RunByList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0060RunByList(DefaultListElementIndex, properties);
