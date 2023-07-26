@@ -1,10 +1,16 @@
 package appModules.Panorama;
 
+import java.time.Duration;
+
 //import java.util.List;
 //import java.util.concurrent.TimeUnit;
 
 //import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
@@ -43,12 +49,25 @@ public class INV_RO0158Action extends INV_ROBaseAction {
 			
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
-			action = "INV_ReportFilterPg [RO0158ReportLabel]";
-			if (INV_ReportFilterPg.verifyPresent_RO0158ReportLabel(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
+//			action = "INV_ReportFilterPg [RO0158ReportLabel]";
+//			if (INV_ReportFilterPg.verifyPresent_RO0158ReportLabel(driver, properties) == null) {
+//			test.fail(action + " - not present");
+//			} else {
+//			test.pass(action + " - verified");
+//			}
+			boolean isFound = false;			
+			for (int i= 0; i<100; i++) {
+				isFound = (INV_ReportFilterPg.getElement_RO0158ReportLabel(driver, properties)!=null);
+				if(isFound) {
+					break;
+				}
 			}
+			if(isFound) {
+				test.pass(action + " - verified");
+			}else {
+				test.fail(action + " - not present");
+			}
+
 			action = "INV_ReportFilterPg [RO0158ReportOutputExcelRadioButton]";
 			if (INV_ReportFilterPg.verifyPresent_RO0158ReportOutputExcelRadioButton(driver, properties) == null) {
 			test.fail(action + " - not present");
@@ -175,9 +194,11 @@ public class INV_RO0158Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0158DrilldownLevelList(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0158DrilldownLevelList(driver, properties), properties);
 			
 			action = "RO0158 Filters [DrilldownLevel List]";
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0158DrilldownLevelList(driver, properties)));
 			if (INV_ReportFilterPg.verifyPresent_RO0158DrilldownLevelList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0158DrilldownLevelList(DefaultListElementIndex, properties);
@@ -213,9 +234,11 @@ public class INV_RO0158Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0158ReturnToHPList(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0158ReturnToHPList(driver, properties), properties);
 
 			action = "RO0158 Filters [ReturnToHP List]";
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0158ReturnToHPList(driver, properties)));
 			if (INV_ReportFilterPg.verifyPresent_RO0158ReturnToHPList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0158ReturnToHPList(DefaultListElementIndex, properties);
@@ -246,7 +269,7 @@ public class INV_RO0158Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0158 Filters [StartDate Box]";
-						
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0158StartDateTextBox(driver, properties), properties);			
 			if (INV_ReportFilterPg.verifyEnabled_RO0158StartDateTextBox(properties) != null) {
 				INV_ReportFilterPg.fill_RO0158StartDateTextBox(inputdata, properties.waitShort);
 				if (INV_ReportFilterPg.verifyAttribute_RO0158StartDateTextBox("value", inputdata)) {
@@ -271,11 +294,14 @@ public class INV_RO0158Action extends INV_ROBaseAction {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
 			action = "RO0158 Filters [EndDate Box]";
-			/*if (INV_ReportFilterPg.verifyEnabled_RO0158EndDateTextBox() == null) {
-				Thread.sleep(Properties.waitImplicit);
-			}*/
-			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0158EndDateTextBox(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0158EndDateTextBox(driver, properties), properties);
+			boolean isFound = false;			
+			for (int i= 0; i<100; i++) {
+				isFound = (INV_ReportFilterPg.getElement_RO0158EndDateTextBox(driver, properties)!=null);
+				if(isFound) {
+					break;
+				}
+			}
 			
 			if (INV_ReportFilterPg.verifyEnabled_RO0158EndDateTextBox(properties) != null) {
 				INV_ReportFilterPg.fill_RO0158EndDateTextBox(inputdata, properties.waitShort);
