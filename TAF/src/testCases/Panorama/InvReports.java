@@ -692,17 +692,18 @@ public class InvReports extends BaseTestCase {
 			appModules.Panorama.INV_RO0158Action.NavigateFilterPage(driver,  properties, test);
 						
 			action = "RO0158 [Validate Filter Page]";
+			//Thread.sleep(properties.waitLong);			
 			appModules.Panorama.INV_RO0158Action.ValidateINV_ReportFilterPg(driver,  properties, test);
 			
 			action = "RO0158 [Select DrilldownLevel]";
 			appModules.Panorama.INV_RO0158Action.Select_DrilldownLevel(driver,  properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 			
-			action = "RO0158 [Select DrilldownLevel]";
+			action = "RO0158 [Select ReturnToHP]";
 			appModules.Panorama.INV_RO0158Action.Select_ReturnToHP(driver,  properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 			
 			action = "RO0158 [Enter Start Date]";
 			appModules.Panorama.INV_RO0158Action.Enter_StartDateTextBox(driver,  properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
-			//Thread.sleep(properties.waitLong);
+			Thread.sleep(properties.waitLong);
 			action = "RO0158 [Enter End Date]";
 			appModules.Panorama.INV_RO0158Action.Enter_EndDateTextBox(driver,  properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
 			

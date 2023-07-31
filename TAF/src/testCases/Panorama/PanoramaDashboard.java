@@ -55,8 +55,8 @@ public class PanoramaDashboard extends BaseTestCase{
  		   action = "Panorama Dashboard [Navigate To Inventory]";
  		   appModules.Panorama.PanoramaDashboardAction.NavigateToINV(driver, properties,test);	 
  		   
- 		  action = "Panorama Inventory [Validate CI Search Page]";
- 		  appModules.Panorama.INV_CatalogueItemAction.ValidateCISearchPage(driver, properties,test);
+ 		  action = "Panorama Inventory [Validate INV Page]";
+ 		  appModules.Panorama.INVAction.ValidateINVPage(driver, test, properties);
 		  
 		  if(test.getStatus() != Status.PASS){
 			  result = "Fail";

@@ -52,6 +52,8 @@ public class TestEngine {
 	@BeforeMethod
 	public void setUp() throws Exception {
 		Util.printLog(null, "java.version: " + System.getProperty("java.version"), 5, properties);
+		Util.printLog(null, "java.version: " + System.getProperty("java.home"), 5, properties);
+		
 		File dir = null;
 
 		if (properties.doClearLogs) {

@@ -5,6 +5,9 @@ package appModules.Panorama;
 
 //import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
@@ -123,9 +126,11 @@ public class INV_RO0200Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0200ReplenishmentSourceList(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0200ReplenishmentSourceList(driver, properties), properties);
 			
 			action = "RO0200 Filters [ReplenishmentSource List]";
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0200ReplenishmentSourceList(driver, properties)));
 			if (INV_ReportFilterPg.verifyPresent_RO0200ReplenishmentSourceList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0200ReplenishmentSourceList(DefaultListElementIndex, properties);
@@ -163,9 +168,11 @@ public class INV_RO0200Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0200OSStatusList(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0200OSStatusList(driver, properties), properties);
 
 			action = "RO0200 Filters [OSStatus List]";
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0200OSStatusList(driver, properties)));
 			if (INV_ReportFilterPg.verifyPresent_RO0200OSStatusList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0200OSStatusList(DefaultListElementIndex, properties);

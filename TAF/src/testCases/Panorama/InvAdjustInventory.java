@@ -4,6 +4,7 @@ import java.awt.event.KeyEvent;
 import java.io.IOException;
 //import java.util.concurrent.TimeUnit;
 import java.util.Date;
+import java.util.concurrent.TimeUnit;
 
 //import org.openqa.selenium.By;
 //import org.openqa.selenium.JavascriptExecutor;
@@ -30,12 +31,12 @@ public class InvAdjustInventory extends BaseTestCase {
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
-			// Thread.sleep(60000);
+			driver.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
 			result = "Pass";
 
 			action = "AdjustInventory [Navigate]";
 			appModules.Panorama.INVAdjustInventoryAction.NavigateAdjustInventory(driver, properties, test);
-
+			driver.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
 			// Verify Page
 			action = "Inventory Adjustments and Reconciliation [Inventory Item Search - Verify Page]";
 			appModules.Panorama.INVAdjustInventoryAction.ValidateINV_AdjsInvItmSearchPg(driver,  properties, test);
@@ -110,7 +111,7 @@ public class InvAdjustInventory extends BaseTestCase {
 		String action = "";
 		try {
 			result = "Pass";
-			// Thread.sleep(60000);
+			driver.manage().timeouts().implicitlyWait(properties.waitLong, TimeUnit.MILLISECONDS);
 
 			result = AdjustInventorySubTest(driver,  properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder,
 					"Cold Chain Adjustment",ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
@@ -138,7 +139,7 @@ public class InvAdjustInventory extends BaseTestCase {
 			result = "Pass";
 			// Thread.sleep(60000);
 			result = AdjustInventorySubTest(driver,  properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder,
-					"Value Adjustment","", "");
+					"Value Adjustment",ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Inventory Adjustments and Reconciliation [Value Adjustment Details - Verify Page]";

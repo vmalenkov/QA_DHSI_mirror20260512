@@ -4,6 +4,7 @@ import java.awt.event.KeyEvent;
 import java.io.IOException;
 //import java.util.concurrent.TimeUnit;
 import java.util.Date;
+import java.util.concurrent.TimeUnit;
 
 //import org.openqa.selenium.By;
 //import org.openqa.selenium.JavascriptExecutor;
@@ -61,7 +62,7 @@ public class InvPhysicalInventory extends BaseTestCase {
 			ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
-			// Thread.sleep(60000);
+			driver.manage().timeouts().implicitlyWait(properties.waitImplicit, TimeUnit.MILLISECONDS);
 			result = "Pass";
 
 			action = "PhysicalInventory [Recount Data Navigate]";

@@ -217,6 +217,15 @@ private WebElement RO0060RunByLabel;
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0060RunByList")
 private WebElement RO0060RunByList;
 
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0060ProductAltIDTextBox")
+private WebElement RO0060ProductAltIDTextBox;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0060HPLLabel")
+private WebElement RO0060HPLLabel;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0060HPLList")
+private WebElement RO0060HPLList;
+
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0070ReportLabel")
 private WebElement RO0070ReportLabel;
 
@@ -291,9 +300,6 @@ private WebElement RO0120SelectedCIList;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0120SelecteAllCIButton")
 private WebElement RO0120SelecteAllCIButton;
-
-@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0120SelectCIButton")
-private WebElement RO0120SelectCIButton;
 
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0120SelecteCIButton")
 private WebElement RO0120SelecteCIButton;
@@ -5277,6 +5283,225 @@ options.get(inputdata).click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void fill_RO0060ProductAltIDTextBox(String expectedValue, long millis) throws Exception {
+RO0060ProductAltIDTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO0060ProductAltIDTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO0060ProductAltIDTextBox(Properties properties){
+RO0060ProductAltIDTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0060ProductAltIDTextBox(Properties properties){
+RO0060ProductAltIDTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO0060ProductAltIDTextBox(){
+return RO0060ProductAltIDTextBox.getAttribute("value");
+}
+
+public void assertText_RO0060ProductAltIDTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO0060ProductAltIDTextBox.getText());
+}
+
+public boolean verifyText_RO0060ProductAltIDTextBox(String expectedValue){
+if(RO0060ProductAltIDTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO0060ProductAltIDTextBox(String attributeName, String expectedValue){
+if(RO0060ProductAltIDTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0060ProductAltIDTextBox(WebDriver driver, Properties properties){
+if (getElement_RO0060ProductAltIDTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ReportFilterPg.PAGE, "RO0060ProductAltIDTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO0060ProductAltIDTextBox(driver, properties)==null) return null;
+}
+RO0060ProductAltIDTextBox.isDisplayed();
+return RO0060ProductAltIDTextBox;
+}
+
+public WebElement verifyEnabled_RO0060ProductAltIDTextBox(Properties properties) throws Exception {
+try{
+RO0060ProductAltIDTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO0060ProductAltIDTextBox.isEnabled()) {
+throw new Exception("RO0060ProductAltIDTextBox is not Enabled");
+}
+return RO0060ProductAltIDTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0060ProductAltIDTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ReportFilterPg.PAGE, "RO0060ProductAltIDTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO0060ProductAltIDTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0060ProductAltIDTextBox).perform();
+RO0060ProductAltIDTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0060HPLLabel(Properties properties){
+RO0060HPLLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0060HPLLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0060HPLLabel).click(RO0060HPLLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0060HPLLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO0060HPLLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO0060HPLLabel(){
+return RO0060HPLLabel.getText();
+}
+
+public void assertText_RO0060HPLLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO0060HPLLabel.getText());
+}
+
+public boolean verifyText_RO0060HPLLabel(String expectedValue){
+if(RO0060HPLLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO0060HPLLabel(String attributeName, String expectedValue){
+if(RO0060HPLLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0060HPLLabel(WebDriver driver, Properties properties){
+if (getElement_RO0060HPLLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ReportFilterPg.PAGE, "RO0060HPLLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO0060HPLLabel(driver, properties)==null) return null;
+}
+RO0060HPLLabel.isDisplayed();
+return RO0060HPLLabel;
+}
+
+public WebElement verifyEnabled_RO0060HPLLabel(Properties properties) throws Exception {
+try{
+RO0060HPLLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO0060HPLLabel.isEnabled()) {
+throw new Exception("RO0060HPLLabel is not Enabled");
+}
+return RO0060HPLLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0060HPLLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ReportFilterPg.PAGE, "RO0060HPLLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO0060HPLLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0060HPLLabel).perform();
+RO0060HPLLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0060HPLList(String attributeName, String expectedValue){
+if(RO0060HPLList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0060HPLList(WebDriver driver, Properties properties){
+if (getElement_RO0060HPLList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ReportFilterPg.PAGE, "RO0060HPLList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO0060HPLList(driver, properties)==null) return null;
+}
+RO0060HPLList.isDisplayed();
+return RO0060HPLList;
+}
+
+public WebElement verifyEnabled_RO0060HPLList(Properties properties) throws Exception {
+try{
+RO0060HPLList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO0060HPLList.isEnabled()) {
+throw new Exception("RO0060HPLList is not Enabled");
+}
+return RO0060HPLList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0060HPLList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ReportFilterPg.PAGE, "RO0060HPLList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO0060HPLList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO0060HPLList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO0060HPLList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO0060HPLList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO0070ReportLabel(Properties properties){
 RO0070ReportLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -6843,63 +7068,6 @@ return null;
 public WebElement getElement_RO0120SelecteAllCIButton(WebDriver driver, Properties properties){
 try{
 return waitForObject(driver, properties, INV_ReportFilterPg.PAGE, "RO0120SelecteAllCIButton");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void click_RO0120SelectCIButton(Properties properties){
-RO0120SelectCIButton.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_RO0120SelectCIButton_Actions(WebDriver driver, Properties properties){
-Actions builder = new Actions(driver);
-builder.moveToElement(RO0120SelectCIButton).click(RO0120SelectCIButton).perform();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void click_RO0120SelectCIButton_JavascriptExecutor(WebDriver driver, Properties properties){
-JavascriptExecutor executor = (JavascriptExecutor) driver;
-executor.executeScript("arguments[0].click();window.focus();", RO0120SelectCIButton);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public boolean verifyAttribute_RO0120SelectCIButton(String attributeName, String expectedValue){
-if(RO0120SelectCIButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0120SelectCIButton(WebDriver driver, Properties properties){
-if (getElement_RO0120SelectCIButton(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(INV_ReportFilterPg.PAGE, "RO0120SelectCIButton");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_RO0120SelectCIButton(driver, properties)==null) return null;
-}
-RO0120SelectCIButton.isDisplayed();
-return RO0120SelectCIButton;
-}
-
-public WebElement verifyEnabled_RO0120SelectCIButton(Properties properties) throws Exception {
-try{
-RO0120SelectCIButton.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!RO0120SelectCIButton.isEnabled()) {
-throw new Exception("RO0120SelectCIButton is not Enabled");
-}
-return RO0120SelectCIButton;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0120SelectCIButton(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, INV_ReportFilterPg.PAGE, "RO0120SelectCIButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -25013,6 +25181,18 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
+action = "INV_ReportFilterPg [RO0060ProductAltIDTextBox]";
+if (verifyPresent_RO0060ProductAltIDTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0060HPLLabel]";
+if (verifyPresent_RO0060HPLLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
 action = "INV_ReportFilterPg [RO0070ReportLabel]";
 if (verifyPresent_RO0070ReportLabel(driver, properties) == null) {
 test.fail(action + " - not present");
@@ -25105,12 +25285,6 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0120SelecteAllCIButton]";
 if (verifyPresent_RO0120SelecteAllCIButton(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportFilterPg [RO0120SelectCIButton]";
-if (verifyPresent_RO0120SelectCIButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

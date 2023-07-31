@@ -401,6 +401,55 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 		}
 	}
 	
+	public static String ExtractRO0160ShippingLabelID(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+
+			//pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_PackReqPg.class);
+			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg=(pageObjects.Panorama.INV_PackReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PackReqPg.PAGE, driver);
+
+			action = "Pick / Ship Requisition [RO0160 Shipping Label ID]";
+			WebElement we = INV_PackReqPg.getElement_RO0160ShippingLabelWebElement(driver, properties);
+			if (we != null) {
+				action = we.getAttribute("value");
+			}
+			// Thread.sleep(Properties.waitShort);
+			if(!action.isEmpty()) {
+				test.pass(action + " - extracted");
+			}
+			return action;
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static String ExtractRO0150BPackingSlipID(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+
+			//pageObjects.Panorama.INV_PackReqPg INV_PackReqPg = PageFactory.initElements(driver,
+			//		pageObjects.Panorama.INV_PackReqPg.class);
+			pageObjects.Panorama.INV_PackReqPg INV_PackReqPg=(pageObjects.Panorama.INV_PackReqPg)BasePage.getWebPage(pageObjects.Panorama.INV_PackReqPg.PAGE, driver);
+
+			action = "Pick / Ship Requisition [RO0150B Packing Slip ID]";
+			WebElement we = INV_PackReqPg.getElement_RO0150BPackingSlipWebElement(driver, properties);
+			if (we != null) {
+				action = we.getAttribute("value");
+			}
+			// Thread.sleep(Properties.waitShort);
+			if(!action.isEmpty()) {
+				test.pass(action + " - extracted");
+			}
+			return action;
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
 	
 	public static void NavigatePackRequisitionCancell(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 
@@ -508,7 +557,7 @@ public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAct
 			}
 
 			action = "INV_SrchPickShipReqPg [ShipToHPDropDown]";
-			if (INV_SrchPickShipReqPg.verifyPresent_ShipToHPDropDown(driver, properties) != null) {
+			if (INV_SrchPickShipReqPg.verifyPresent_ShipToHPTextBox(driver, properties)!= null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");

@@ -5,6 +5,9 @@ package appModules.Panorama;
 
 //import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
@@ -128,9 +131,12 @@ public class INV_RO0040Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0040DrillDownOrderDetailsList(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0040DrillDownOrderDetailsList(driver, properties), properties);
 
 			action = "RO0040 Filters [DownOrderDetails List]";
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0040DrillDownOrderDetailsList(driver, properties)));
+			
 			if (INV_ReportFilterPg.verifyPresent_RO0040DrillDownOrderDetailsList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					//INV_ReportFilterPg.selectbyind_RO0040DrillDownOrderDetailsList(DefaultListElementIndex);
@@ -186,9 +192,12 @@ public class INV_RO0040Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0040HPList(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0040HPList(driver, properties), properties);
 
 			action = "RO0040 Filters [HP List]";
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0040HPList(driver, properties)));
+			
 			if (INV_ReportFilterPg.verifyPresent_RO0040HPList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0040HPList(DefaultListElementIndex, properties);
@@ -227,9 +236,11 @@ public class INV_RO0040Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0040ReplenishmentSourceList(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0040ReplenishmentSourceList(driver, properties), properties);
 			
 			action = "RO0040 Filters [ReplenishmentSource List]";
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0040ReplenishmentSourceList(driver, properties)));
 			if (INV_ReportFilterPg.verifyPresent_RO0040ReplenishmentSourceList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0040ReplenishmentSourceList(DefaultListElementIndex, properties);

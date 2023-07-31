@@ -5,6 +5,9 @@ package appModules.Panorama;
 
 //import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
@@ -138,7 +141,10 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 			
 			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120AvailableCIList(driver, properties), properties);
 			if (INV_ReportFilterPg.verifyPresent_RO0120AvailableCIList(driver, properties) != null) {
-				if(CatalogueCategory.equalsIgnoreCase("NA")) {
+				if(CatalogueCategory.equalsIgnoreCase("ALL")) {
+					INV_RO0120Action.SelectAll_AvailableCatalogueCategory(driver, properties, test);
+					return;
+				}else if(CatalogueCategory.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0120AvailableCIList(0, properties);
 					CatalogueCategory = "0";
 				}else {
@@ -146,9 +152,9 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 					
 				}	
 				
-				if (INV_ReportFilterPg.verifyEnabled_RO0120SelectCIButton(properties) != null) {
+				if (INV_ReportFilterPg.verifyEnabled_RO0120SelecteCIButton(properties) != null) {
 					action = "RO0120 Filters [Add Catalogue Category to Selected]";
-					INV_ReportFilterPg.click_RO0120SelectCIButton(properties);
+					INV_ReportFilterPg.click_RO0120SelecteCIButton(properties);
 					test.pass(action + " - selected [" + CatalogueCategory + "]");
 				}else {
 					test.fail(action + " - not selected [" + CatalogueCategory + "]");
@@ -176,9 +182,11 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120HPCodeList(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120HPCodeList(driver, properties), properties);
 			
 			action = "RO0120 Filters [HPCode List]";
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0120HPCodeList(driver, properties)));
 			if (INV_ReportFilterPg.verifyPresent_RO0120HPCodeList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0120HPCodeList(DefaultListElementIndex, properties);
@@ -214,9 +222,11 @@ public class INV_RO0120Action extends INV_ROBaseAction {
 			test.pass(action + " - clicked");
 			//Thread.sleep(Properties.waitLong);
 			
-			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120NumberofMonthsList(driver, properties), properties);
+			//INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0120NumberofMonthsList(driver, properties), properties);
 			
 			action = "RO0120 Filters [NumberofMonths List]";
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_ReportFilterPg.getElement_RO0120NumberofMonthsList(driver, properties)));
 			if (INV_ReportFilterPg.verifyPresent_RO0120NumberofMonthsList(driver, properties) != null) {
 				if(inputdata.equalsIgnoreCase("NA")) {
 					INV_ReportFilterPg.selectbyind_RO0120NumberofMonthsList(DefaultListElementIndex, properties);

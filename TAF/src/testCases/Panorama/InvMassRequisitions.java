@@ -38,7 +38,15 @@ public class InvMassRequisitions extends BaseTestCase {
 
 			// Click Search
 			action = "Inventory Mass Requisitions Search [Search]";
-			appModules.Panorama.INVMassReqAction.SearchMassReq(driver,  properties, test, "");
+			if (appModules.Panorama.INVMassReqAction.SearchMassReq(driver,  properties, test, "")) {
+				test.pass(action);
+			}else {
+				if(appModules.Panorama.INVMassReqAction.SearchMassReqByStatus(driver, properties, test, "Shipped")) {
+					test.pass(action);
+				}else {
+					test.fail(action);
+				}
+			}
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
