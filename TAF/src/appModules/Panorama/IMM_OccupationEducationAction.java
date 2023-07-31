@@ -155,7 +155,7 @@ public class IMM_OccupationEducationAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  action = "Click Save Relationships";
+			  action = "Click Save Education";
 			  if(occupationEducation.verifyPresent_SaveButton(driver, properties)!= null) {
 				  occupationEducation.click_SaveButton(properties);
 				  test.pass(action + " - Clicked");

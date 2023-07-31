@@ -172,7 +172,7 @@ public class IMM_SearchClientAction extends BaseAction{
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Search Client Page [Select Date of Birth range radio button]";
 			  if(clientSearchPage1.verifyPresent_DateofBirthRangeRadioButton(driver, properties)!=null) {
-				  Thread.sleep(properties.waitLong);
+				  //Thread.sleep(properties.waitLong);
 				  clientSearchPage1.getElement_DateofBirthRangeRadioButton(driver, properties).click();
 				  Thread.sleep(properties.waitShort);
 				  test.pass(action + " - Date of Birth range radio button selected");
@@ -185,7 +185,8 @@ public class IMM_SearchClientAction extends BaseAction{
 			  if(clientSearchPage1.verifyPresent_DOBRangeFromTextBox(driver, properties)!=null) {
 				  //wait.until(ExpectedConditions.presenceOfElementLocated(By.linkText(linkText)));
 				  clientSearchPage1.waitForDisabledElement(driver, clientSearchPage1.getElement_DOBRangeFromTextBox(driver, properties), properties);
-				  clientSearchPage1.fill_DOBRangeFromTextBox(DOBFrom,100);
+				  //clientSearchPage1.fill_DOBRangeFromTextBox(DOBFrom,100);
+				  clientSearchPage1.getElement_DOBRangeFromTextBox(driver, properties).sendKeys(DOBFrom);
 				  test.pass(action + " - Date of Birth range From entered");
 			  }else {
 				  test.fail(action + " - not present");
@@ -195,7 +196,8 @@ public class IMM_SearchClientAction extends BaseAction{
 			  action = "Search Client Page [Enter Date of Birth range To]";
 			  if(clientSearchPage1.verifyPresent_DOBRangeToTextBox(driver, properties)!=null) {
 				  clientSearchPage1.waitForDisabledElement(driver, clientSearchPage1.getElement_DOBRangeToTextBox(driver, properties), properties);
-				  clientSearchPage1.fill_DOBRangeToTextBox(DOBTo,100);
+				  //clientSearchPage1.fill_DOBRangeToTextBox(DOBTo,100);
+				  clientSearchPage1.getElement_DOBRangeToTextBox(driver, properties).sendKeys(DOBTo);
 				  test.pass(action + " - Date of Birth range To entered");
 			  }else {
 				  test.fail(action + " - not present");
@@ -230,7 +232,7 @@ public class IMM_SearchClientAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			  Thread.sleep(properties.waitLong * 2);
+			  Thread.sleep(properties.waitLong);
 			  //WebDriverWait wait = new WebDriverWait(driver, 60); 
 			  WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(".//*[@id='actionMenuSearch:commandButtonId']")));
 			  
@@ -245,7 +247,7 @@ public class IMM_SearchClientAction extends BaseAction{
 			  if(clientSearchPage1.verifyPresent_SelectClientCheckBox(driver, properties)!=null) {
 				  clientSearchPage1.select_SelectClientCheckBox(properties);
 				  test.pass(action + " - selected");
-				  Thread.sleep(properties.waitLong);
+				  //Thread.sleep(properties.waitLong);
 			  }else {
 				  test.fail(action + " - not present");
 			  }

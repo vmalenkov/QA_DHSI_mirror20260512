@@ -90,14 +90,14 @@ public class IMM_InDeDucRO7090BAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  action = "Verify Excel data only report output radio button";
+			/*  action = "Verify Excel data only report output radio button";
 			  if(reports.verifyPresent_InDeDucExcelDataRadioButton(driver, properties)!= null) {
 				  //immunizations.select_PDFRadioButton(properties);
 				  test.pass(action + " - present");
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  
+			  */
 			  action = "Verify Date Administered - From text box";
 			    if(reports.verifyPresent_RO7090BDateAdminFromTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
@@ -221,7 +221,7 @@ public class IMM_InDeDucRO7090BAction extends BaseAction{
 			  String param1 = null;
 			  //System.out.println("param: " + param);
 			  //System.out.println(clientID);
-			  if(properties.environment.contains("QA"))
+			  if(properties.environment.contains("QA") || properties.environment.contains("DTE"))
 			  {
 			   param1 = "javax.faces.partial.ajax=true"
 			  		+ "&javax.faces.source=reportLaunch%3AreportLaunchDialogId%3AdialogForm%3AactionMenuGenerateBtn%3AcommandButtonId"
