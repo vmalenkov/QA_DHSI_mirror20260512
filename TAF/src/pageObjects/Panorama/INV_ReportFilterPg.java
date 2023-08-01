@@ -655,6 +655,12 @@ private WebElement RO0219HPCodeNameLabel;
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0219HPCodeNameList")
 private WebElement RO0219HPCodeNameList;
 
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0219TransTypeLabel")
+private WebElement RO0219TransTypeLabel;
+
+@SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0219TransTypeList")
+private WebElement RO0219TransTypeList;
+
 @SearchWith (inPage = INV_ReportFilterPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0230ReportLabel")
 private WebElement RO0230ReportLabel;
 
@@ -14688,6 +14694,144 @@ options.get(inputdata).click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void click_RO0219TransTypeLabel(Properties properties){
+RO0219TransTypeLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0219TransTypeLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0219TransTypeLabel).click(RO0219TransTypeLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO0219TransTypeLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO0219TransTypeLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO0219TransTypeLabel(){
+return RO0219TransTypeLabel.getText();
+}
+
+public void assertText_RO0219TransTypeLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO0219TransTypeLabel.getText());
+}
+
+public boolean verifyText_RO0219TransTypeLabel(String expectedValue){
+if(RO0219TransTypeLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO0219TransTypeLabel(String attributeName, String expectedValue){
+if(RO0219TransTypeLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0219TransTypeLabel(WebDriver driver, Properties properties){
+if (getElement_RO0219TransTypeLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ReportFilterPg.PAGE, "RO0219TransTypeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO0219TransTypeLabel(driver, properties)==null) return null;
+}
+RO0219TransTypeLabel.isDisplayed();
+return RO0219TransTypeLabel;
+}
+
+public WebElement verifyEnabled_RO0219TransTypeLabel(Properties properties) throws Exception {
+try{
+RO0219TransTypeLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO0219TransTypeLabel.isEnabled()) {
+throw new Exception("RO0219TransTypeLabel is not Enabled");
+}
+return RO0219TransTypeLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0219TransTypeLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ReportFilterPg.PAGE, "RO0219TransTypeLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO0219TransTypeLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO0219TransTypeLabel).perform();
+RO0219TransTypeLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO0219TransTypeList(String attributeName, String expectedValue){
+if(RO0219TransTypeList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO0219TransTypeList(WebDriver driver, Properties properties){
+if (getElement_RO0219TransTypeList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_ReportFilterPg.PAGE, "RO0219TransTypeList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO0219TransTypeList(driver, properties)==null) return null;
+}
+RO0219TransTypeList.isDisplayed();
+return RO0219TransTypeList;
+}
+
+public WebElement verifyEnabled_RO0219TransTypeList(Properties properties) throws Exception {
+try{
+RO0219TransTypeList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO0219TransTypeList.isEnabled()) {
+throw new Exception("RO0219TransTypeList is not Enabled");
+}
+return RO0219TransTypeList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO0219TransTypeList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_ReportFilterPg.PAGE, "RO0219TransTypeList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO0219TransTypeList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO0219TransTypeList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO0219TransTypeList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO0219TransTypeList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void click_RO0230ReportLabel(Properties properties){
 RO0230ReportLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -25717,6 +25861,12 @@ test.pass(action + " - verified");
 }
 action = "INV_ReportFilterPg [RO0219HPCodeNameLabel]";
 if (verifyPresent_RO0219HPCodeNameLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_ReportFilterPg [RO0219TransTypeLabel]";
+if (verifyPresent_RO0219TransTypeLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

@@ -135,4 +135,42 @@ public class INV_RO0390Action extends INV_ROBaseAction {
 		}
 	}
 	
+	public static void Select_HPChartAccountsCategory(WebDriver driver, Properties properties, ExtentTest test, String HPType) throws Exception {
+		String action = "";
+		try {
+			
+			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
+
+			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
+			action = "RO0390 Filters [Selecte Available HP Chart of Accounts Category]";
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0390AvailableHPChartList(driver, properties), properties);
+			if (INV_ReportFilterPg.verifyPresent_RO0390AvailableHPChartList(driver, properties) != null) {
+				if(HPType.equalsIgnoreCase("NA")) {
+					INV_ReportFilterPg.selectbyind_RO0390AvailableHPChartList(0, properties);
+					HPType = "0";
+				}else {
+					INV_ReportFilterPg.select_RO0390AvailableHPChartList(HPType, properties);
+					
+				}	
+				
+				if (INV_ReportFilterPg.verifyEnabled_RO0390SelectHPChartButton(properties) != null) {
+					action = "RO0390 Filters [Add HP Chart of Accounts Category to Selected]";
+					INV_ReportFilterPg.click_RO0390SelectHPChartButton(properties);
+					test.pass(action + " - selected [" + HPType + "]");
+				}else {
+					test.fail(action + " - not selected [" + HPType + "]");
+				}
+				
+				//test.pass(action + " - selected [" + (HPC.equalsIgnoreCase("NA")?"1":HPC) + "]");
+			}
+									
+		} catch (Exception e) {
+			test.fail(action + " - not clicked");
+			throw e;
+		} finally {
+			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		}
+	}
+	
 }

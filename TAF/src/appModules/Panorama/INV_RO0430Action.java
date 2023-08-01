@@ -82,6 +82,9 @@ public class INV_RO0430Action extends INV_ROBaseAction {
 	
 	public static void Enter_StartDate(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
+		if(inputdata.equalsIgnoreCase("NA")) {
+			return;
+		}
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
@@ -109,6 +112,9 @@ public class INV_RO0430Action extends INV_ROBaseAction {
 	
 	public static void Enter_EndDate(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
+		if(inputdata.equalsIgnoreCase("NA")) {
+			return;
+		}
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 

@@ -1824,8 +1824,10 @@ public class InvReports extends BaseTestCase {
 				action = "RO0390 [Enter End Date]";
 				appModules.Panorama.INV_RO0390Action.Enter_EndDate(driver,  properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 				
-				Thread.sleep(properties.waitShort);
-				
+				action = "RO0390 [Enter End DateSelect HP Chart of Accounts Category]";
+				appModules.Panorama.INV_RO0390Action.Select_HPChartAccountsCategory(driver, properties, test, "NA");
+				//Thread.sleep(properties.waitShort);
+				//appModules.Panorama.INV_RO0390Action.
 				if (test.getStatus() == Status.PASS) {
 					action = "RO0390 [Generate Report Now and Verify]";
 					String formId = "excel"; // , pdf, binary, excel

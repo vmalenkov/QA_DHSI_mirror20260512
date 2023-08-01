@@ -61,12 +61,6 @@ private WebElement CompletePickingToPackingButton;
 @SearchWith (inPage = INV_PickShipReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CancelButton")
 private WebElement CancelButton;
 
-@SearchWith (inPage = INV_PickShipReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0160ShippingLabelWebElement")
-private WebElement RO0160ShippingLabelWebElement;
-
-@SearchWith (inPage = INV_PickShipReqPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO0150BPackingSlipWebElement")
-private WebElement RO0150BPackingSlipWebElement;
-
 public void click_PageTitleLabel(Properties properties){
 PageTitleLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -1007,128 +1001,6 @@ return waitForObject(driver, properties, INV_PickShipReqPg.PAGE, "CancelButton")
 return null;
 }
 }
-
-public void click_RO0160ShippingLabelWebElement(Properties properties){
-RO0160ShippingLabelWebElement.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_RO0160ShippingLabelWebElement(){
-return RO0160ShippingLabelWebElement.getText();
-}
-
-public void assertText_RO0160ShippingLabelWebElement(String expectedValue){
-Assert.assertEquals(expectedValue, RO0160ShippingLabelWebElement.getText());
-}
-
-public boolean verifyText_RO0160ShippingLabelWebElement(String expectedValue){
-if(RO0160ShippingLabelWebElement.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_RO0160ShippingLabelWebElement(String attributeName, String expectedValue){
-if(RO0160ShippingLabelWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0160ShippingLabelWebElement(WebDriver driver, Properties properties){
-if (getElement_RO0160ShippingLabelWebElement(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(INV_PickShipReqPg.PAGE, "RO0160ShippingLabelWebElement");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_RO0160ShippingLabelWebElement(driver, properties)==null) return null;
-}
-RO0160ShippingLabelWebElement.isDisplayed();
-return RO0160ShippingLabelWebElement;
-}
-
-public WebElement verifyEnabled_RO0160ShippingLabelWebElement(Properties properties) throws Exception {
-try{
-RO0160ShippingLabelWebElement.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!RO0160ShippingLabelWebElement.isEnabled()) {
-throw new Exception("RO0160ShippingLabelWebElement is not Enabled");
-}
-return RO0160ShippingLabelWebElement;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0160ShippingLabelWebElement(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, INV_PickShipReqPg.PAGE, "RO0160ShippingLabelWebElement");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public void click_RO0150BPackingSlipWebElement(Properties properties){
-RO0150BPackingSlipWebElement.click();
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public String getText_RO0150BPackingSlipWebElement(){
-return RO0150BPackingSlipWebElement.getText();
-}
-
-public void assertText_RO0150BPackingSlipWebElement(String expectedValue){
-Assert.assertEquals(expectedValue, RO0150BPackingSlipWebElement.getText());
-}
-
-public boolean verifyText_RO0150BPackingSlipWebElement(String expectedValue){
-if(RO0150BPackingSlipWebElement.getText().equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public boolean verifyAttribute_RO0150BPackingSlipWebElement(String attributeName, String expectedValue){
-if(RO0150BPackingSlipWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
-return true;
-}else{
-return false;
-}
-}
-
-public WebElement verifyPresent_RO0150BPackingSlipWebElement(WebDriver driver, Properties properties){
-if (getElement_RO0150BPackingSlipWebElement(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(INV_PickShipReqPg.PAGE, "RO0150BPackingSlipWebElement");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_RO0150BPackingSlipWebElement(driver, properties)==null) return null;
-}
-RO0150BPackingSlipWebElement.isDisplayed();
-return RO0150BPackingSlipWebElement;
-}
-
-public WebElement verifyEnabled_RO0150BPackingSlipWebElement(Properties properties) throws Exception {
-try{
-RO0150BPackingSlipWebElement.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!RO0150BPackingSlipWebElement.isEnabled()) {
-throw new Exception("RO0150BPackingSlipWebElement is not Enabled");
-}
-return RO0150BPackingSlipWebElement;
-}catch (org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
-
-public WebElement getElement_RO0150BPackingSlipWebElement(WebDriver driver, Properties properties){
-try{
-return waitForObject(driver, properties, INV_PickShipReqPg.PAGE, "RO0150BPackingSlipWebElement");
-}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
-return null;
-}
-}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -1212,18 +1084,6 @@ test.pass(action + " - verified");
 }
 action = "INV_PickShipReqPg [CancelButton]";
 if (verifyPresent_CancelButton(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_PickShipReqPg [RO0160ShippingLabelWebElement]";
-if (verifyPresent_RO0160ShippingLabelWebElement(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_PickShipReqPg [RO0150BPackingSlipWebElement]";
-if (verifyPresent_RO0150BPackingSlipWebElement(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
