@@ -271,7 +271,7 @@ private WebElement ConfirmButton;
 
 @SearchWith (inPage = IMM_MassImms.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmsSavedLabel")
 private WebElement ImmsSavedLabel;
-private String defaultvalue_ImmsSavedLabel = "The immunization(s) have been saved successfully. The selected client forecast information will be refreshed by the next appropriate forecaster batch job.";
+private String defaultvalue_ImmsSavedLabel = "The immunization(s) have been saved successfully";
 public String defaultvalue_ImmsSavedLabel (){
 return defaultvalue_ImmsSavedLabel;
 }

@@ -150,7 +150,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Search Client Page [Enter Lastname]";
 			  if(clientSearchPage2.verifyPresent_LastNameTextBox(driver, properties)!= null) {
-				  clientSearchPage2.waitForDisabledElement(driver, clientSearchPage2.getElement_LastNameTextBox(driver, properties), properties);
+				  //clientSearchPage2.waitForDisabledElement(driver, clientSearchPage2.getElement_LastNameTextBox(driver, properties), properties);
 				  clientSearchPage2.fill_LastNameTextBox(lastName,100);
 				  test.pass(action + " "+ lastName + " - entered");
 			  }else {
@@ -160,7 +160,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Search Client Page [Enter Firstname]";
 			  if(clientSearchPage2.verifyPresent_FirstNameTextBox(driver, properties)!= null) {
-				  clientSearchPage2.waitForDisabledElement(driver, clientSearchPage2.getElement_FirstNameTextBox(driver, properties), properties);
+				  //clientSearchPage2.waitForDisabledElement(driver, clientSearchPage2.getElement_FirstNameTextBox(driver, properties), properties);
 				  clientSearchPage2.fill_FirstNameTextBox(firstName,100);
 				  test.pass(action + " "+ firstName +" - entered");
 			  }else {
@@ -168,7 +168,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  }
 			  
 			  //Thread.sleep(Properties.waitShort);
-			  clientSearchPage2.waitForDisabledElement(driver, clientSearchPage2.getElement_SearchButton(driver, properties), properties);
+			  //clientSearchPage2.waitForDisabledElement(driver, clientSearchPage2.getElement_SearchButton(driver, properties), properties);
 			  action = "Search Client Page [Click Seach button]";
 			  if(clientSearchPage2.verifyPresent_SearchButton(driver, properties)!=null) {
 				  //clientSearchPage2.click_SearchButton();
@@ -186,10 +186,10 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			     
 			  action = "Search Client Page [Click Client Quick Entry button]";
 			  if(clientSearchPage2.verifyPresent_ClientQuickEntryButton(driver, properties)!=null) {
-				  clientSearchPage2.waitForDisabledElement(driver, clientSearchPage2.getElement_ClientQuickEntryButton(driver, properties), properties);
+				  //clientSearchPage2.waitForDisabledElement(driver, clientSearchPage2.getElement_ClientQuickEntryButton(driver, properties), properties);
 				  clientSearchPage2.click_ClientQuickEntryButton_JavascriptExecutor(driver, properties);
 				  test.pass(action + " - clicked");
-				  Thread.sleep(properties.waitLong);
+				  Thread.sleep(properties.waitShort);
 			  }else {
 				  test.fail(action + " - not present");
 			  }
@@ -213,13 +213,14 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			  Thread.sleep(properties.waitShort);
+			  //Thread.sleep(properties.waitShort);
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
 			  Thread.sleep(properties.waitShort);
 			  
 			  action = "Client Quick Entry Page [Select Address Type]";
 			  if(quickEntryPage.verifyPresent_AddressTypeDropDown(driver, properties)!= null) {
 				  quickEntryPage.click_AddressTypeButton(properties);
+				  //Thread.sleep(properties.waitShort);
 				  quickEntryPage.click_HomeLabel(properties);
 				  test.pass(action + " "+ "Home/Residence" +" - entered");
 			  }else {
@@ -245,6 +246,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  action = "Client Quick Entry Page [Select Street Type]";
 			  if(quickEntryPage.verifyPresent_StreetTypeDropDown(driver, properties)!= null) {
 				  quickEntryPage.click_StreetTypeButton(properties);
+				  //Thread.sleep(properties.waitShort);
 				  quickEntryPage.click_AvenueLabel(properties);
 				  test.pass(action + " "+ "Avenue" +" - entered");
 			  }else {
@@ -256,9 +258,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  action = "Client Quick Entry Page [Select Province]";
 			  if(quickEntryPage.verifyPresent_ProvinceButton(driver, properties)!= null) {
 				  quickEntryPage.click_ProvinceButton(properties);
-				  //Thread.sleep(Properties.waitShort);
-				  //((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,-500)");
-				  //Thread.sleep(Properties.waitShort);
+				  //Thread.sleep(properties.waitShort);
 				  quickEntryPage.click_ProvinceLabel(properties);
 				  test.pass(action + " "+ "Province selected");
 			  }else {
@@ -287,7 +287,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  
 			  action = "Client Quick Entry Page [Enter Postal code]";
 			  if(quickEntryPage.verifyPresent_PostalCodeTextBox(driver, properties)!= null) {
-				  quickEntryPage.waitForDisabledElement(driver, quickEntryPage.getElement_PostalCodeTextBox(driver, properties), properties);
+				  //quickEntryPage.waitForDisabledElement(driver, quickEntryPage.getElement_PostalCodeTextBox(driver, properties), properties);
 				  quickEntryPage.fill_PostalCodeTextBox(postalCode,100);
 				  test.pass(action + " "+ postalCode +" - entered");
 			  }else {
@@ -479,13 +479,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
                pageObjects.Panorama.IMMPage iMMPage=(pageObjects.Panorama.IMMPage)BasePage.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
                Util.initResultSwitch(true);
 
-               //ca.moh.panorama.client.ClientGenerator clientGen = new ca.moh.panorama.client.ClientGenerator();
-               //ClientAutoGen = clientGen.getClient();
-
                action = "Navigate to Search Client Page";
-
-                //((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();", driver.findElement(By.xpath(".//*[@id='menu:comibmpdcephsimmunization_SearchClients']/a")));
-                //((JavascriptExecutor)driver).executeScript("window.scrollTo(-10,document.body.scrollHeight)");
                ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
                if(iMMPage.verifyPresent_SearchClientLink(driver, properties)!=null) {
                            iMMPage.click_SearchClientLink(properties);
@@ -495,58 +489,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
                        test.fail(action + " - not present");
                      }
 
-         /*      if (gender.equals("!RANDOM!")) {
-                          gender = (!ClientAutoGen.getGender().equalsIgnoreCase("M")
-                                     && !ClientAutoGen.getGender().equalsIgnoreCase("F") ? "O" : ClientAutoGen.getGender());
-                          ExcelUtils.setCellData(Properties.testSuite, Integer.parseInt(dataRowNumber), "One", gender);
-                }
-
-               if (lastName.equals("!RANDOM!")) {
-                         lastName = ClientAutoGen.getLastName().replaceAll("ON", "XXSupport");
-                         ExcelUtils.setCellData(Properties.testSuite, Integer.parseInt(dataRowNumber), "Two", lastName);
-                }
-
-               if (firstName.equals("!RANDOM!")) {
-                         firstName = "XXSupport" + ClientAutoGen.getFirstName();
-                         ExcelUtils.setCellData(Properties.testSuite, Integer.parseInt(dataRowNumber), "Three", firstName);
-                }
-
-               if (DOB.equals("!RANDOM!")) {
-                         //DOB = simpleDateFormat.format(simpleDateFormat.parse(ClientAutoGen.getDateOfBirth()));
-                          LocalDate startDate = LocalDate.of(1990, 1, 1); //start date
-                          long start = startDate.toEpochDay();
-                            //System.out.println(start);
-
-                          LocalDate endDate = LocalDate.now(); //end date
-                          long end = endDate.toEpochDay();
-                          //System.out.println(start);
-
-                          long randomEpochDay = ThreadLocalRandom.current().longs(start, end).findAny().getAsLong();
-                          //System.out.println(LocalDate.ofEpochDay(randomEpochDay)); 
-                          DOB = String.valueOf(LocalDate.ofEpochDay(randomEpochDay));
-                          ExcelUtils.setCellData(Properties.testSuite, Integer.parseInt(dataRowNumber), "Four", DOB);
-                }
-
-                if (streetNb.equals("!RANDOM!")) {
-                          streetNb = ClientAutoGen.getAddressStreetNum().replace('"', ' ').trim();
-                          ExcelUtils.setCellData(Properties.testSuite, Integer.parseInt(dataRowNumber), "Five", streetNb);
-                 }
-
-                 if (streetName.equals("!RANDOM!")) {
-                         streetName = ClientAutoGen.getAddressStreetName().replace('"', ' ').trim();
-                         ExcelUtils.setCellData(Properties.testSuite, Integer.parseInt(dataRowNumber), "Six", streetName);
-                 }
-
-                  if (city.equals("!RANDOM!")) {
-                          city = ClientAutoGen.getAddressCity().replace('"', ' ').trim();
-                          ExcelUtils.setCellData(Properties.testSuite, Integer.parseInt(dataRowNumber), "Seven", city);
-                  }
-
-                  if (postalCode.equals("!RANDOM!")) {
-                          postalCode = ClientAutoGen.getAddressPostalCode().replace('"', ' ').trim();
-                          ExcelUtils.setCellData(Properties.testSuite, Integer.parseInt(dataRowNumber), "Eight", postalCode);
-                   }
-                  */
+         
                    action = "Search Client Page [Select Gender]";
                    if(clientSearchPage.verifyPresent_GenderDropDown(driver, properties)!= null && clientSearchPage.verifyPresent_GenderSelectButton(driver, properties)!= null) {
                       clientSearchPage.click_GenderSelectButton(properties);
@@ -641,9 +584,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
                             test.fail(action + " - not present");
                      }
                      Thread.sleep(properties.waitShort);
-                      //WebDriverWait wait1 = new WebDriverWait(driver, 60); 
-                      //WebElement element1 = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(".//*[@id='actionMenuSave:commandButtonId']")));
-
+                      
                       String winHandleBefore = driver.getWindowHandle();
 
                       if(quickEntryPage.verifyPresent_ConfirmDuplicateButton(driver, properties)!= null)
@@ -654,16 +595,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
                           quickEntryPage.click_ConfirmDuplicateButton(properties);
                           driver.switchTo().window(winHandleBefore);
                       }
-                      //Thread.sleep(Properties.waitLong);
-
-                 /*     action = "Client Quick Entry Page [Verify Client Saved successfully]";
-                      if(quickEntryPage.verifyPresent_ClientSavedLabel()!= null) {
-                         test.pass(action + " verified");
-                      }else {
-                             test.fail(action + " - not present");
-                      }       */
-                      
-                      //WebElement element2 = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='uiContextHeaderCCId:uiContextHeaderList:0:uiContextHeaderPanelheaderGridId:1:j_id_3_2pr']/div[2]")));
+                     
                       wait.until(ExpectedConditions.visibilityOf(quickEntryPage.getElement_ClientSetInContextLabel(driver, properties)));
                       action = "Client Quick Entry Page [Verify Client Saved successfully]";
                       if(quickEntryPage.getText_ClientSetInContextLabel().contains(Client.LastName)) {

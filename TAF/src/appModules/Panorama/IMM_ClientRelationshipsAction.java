@@ -163,7 +163,7 @@ public class IMM_ClientRelationshipsAction extends BaseAction{
 		     }
 			  //clientRelationship.click_LastNameTextBox();
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,200)");
-			  Thread.sleep(properties.waitLong);
+			 // Thread.sleep(properties.waitLong);
 			  action = "Click Apply Relationships";
 			  if(clientRelationship.verifyPresent_ApplyButton(driver, properties)!= null) {
 				  clientRelationship.click_ApplyButton(properties);

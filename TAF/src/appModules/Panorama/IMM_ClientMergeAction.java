@@ -93,7 +93,7 @@ public class IMM_ClientMergeAction extends BaseAction{
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Click Compare Demographics button";
 			  if(clientMerge.verifyPresent_CompareDemoButton(driver, properties)!= null) {
-				  clientMerge.waitForDisabledElement(driver, clientMerge.getElement_CompareDemoButton(driver, properties), properties);
+				  //clientMerge.waitForDisabledElement(driver, clientMerge.getElement_CompareDemoButton(driver, properties), properties);
 				 clientMerge.click_CompareDemoButton(properties);
 					  test.pass(action + " - clicked");
 				}else {
@@ -197,8 +197,8 @@ public class IMM_ClientMergeAction extends BaseAction{
 			  action = "Enter comment";
 			  if(clientMerge.verifyPresent_CommentTextBox(driver, properties)!= null) {
 				  //WebElement element1 = driver.findElement(By.xpath(".//*[@id='pageForm_richTextEditor']"));
-				  wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_CommentTextBox(driver, properties)));
-				  Thread.sleep(properties.waitShort);
+				  //wait.until(ExpectedConditions.elementToBeClickable(clientMerge.getElement_CommentTextBox(driver, properties)));
+				  //Thread.sleep(properties.waitShort);
 				  clientMerge.getElement_CommentTextBox(driver, properties).sendKeys("Test");
 				  Thread.sleep(properties.waitShort);
 				  test.pass(action + " - entered");
@@ -216,7 +216,7 @@ public class IMM_ClientMergeAction extends BaseAction{
 				  test.fail(action + " - not present");
 			  }
 			  
-			  Thread.sleep(properties.waitLong * 2);
+			  Thread.sleep(properties.waitLong);
 			  
 			  action = "Verify merge started";
 			  if(clientMerge.verifyPresent_MergeStartedLabel(driver, properties)!= null) {

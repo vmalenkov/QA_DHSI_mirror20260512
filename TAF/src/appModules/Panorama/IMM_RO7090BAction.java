@@ -84,9 +84,7 @@ public class IMM_RO7090BAction extends BaseAction{
 					              test.fail(action + " - not present");
 				           }
 					
-			  //Thread.sleep(Properties.waitShort);
 			  action = "Click RO7090B";
-			  //((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 			  if(reports.verifyPresent_RO7090BLink(driver, properties)!= null) {
 				  reports.click_RO7090BLink_JavascriptExecutor(driver, properties);
 				  test.pass(action + " - clicked");
@@ -94,7 +92,7 @@ public class IMM_RO7090BAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  //Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(reports.verifyPresent_ReportFiltersLabel(driver, properties)!= null) {
 				 test.pass(action + " - verified");
@@ -109,14 +107,12 @@ public class IMM_RO7090BAction extends BaseAction{
 			     test.fail(action + " - not present");
 		        } 
 			    
-			  //Thread.sleep(Properties.waitShort);
+			 
 			  if(!dateFrom.equals(""))
 			  {
 			    action = "Enter from Date";
 			    if(reports.verifyPresent_RO7090BDateAdminFromTextBox(driver, properties)!= null) {
-			    	reports.getElement_RO7090BDateAdminFromTextBox(driver, properties).clear();
-			    	Thread.sleep(properties.waitShort);
-			    	reports.getElement_RO7090BDateAdminFromTextBox(driver, properties).sendKeys(dateFrom);
+			    	  reports.getElement_RO7090BDateAdminFromTextBox(driver, properties).sendKeys(dateFrom);
 					  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
@@ -136,16 +132,14 @@ public class IMM_RO7090BAction extends BaseAction{
 			  {
 			    action = "Enter To date";
 			    if(reports.verifyPresent_RO7090BDateAdminToTextBox(driver, properties)!= null) {
-			    	reports.getElement_RO7090BDateAdminToTextBox(driver, properties).clear();
-			    	Thread.sleep(properties.waitShort);
 			    	reports.getElement_RO7090BDateAdminToTextBox(driver, properties).sendKeys(dateTo);
-				  test.pass(action + " - entered");
+				    test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
 			  }
-			  
-			  //Thread.sleep(Properties.waitShort);
+			  //reports.click_ReportFiltersLabel(properties);
+			  Thread.sleep(properties.waitShort);
 			  action = "Verify Service Delivery Location text box";
 			    if(reports.verifyPresent_RO7090BSDLTextBox(driver, properties)!= null) {
 				   test.pass(action + " - verified");
@@ -199,7 +193,7 @@ public class IMM_RO7090BAction extends BaseAction{
 			  Thread.sleep(properties.waitShort);
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)"); 
 			  Thread.sleep(properties.waitShort);
-			  reports.click_ReportFiltersLabel(properties);
+			  //reports.click_ReportFiltersLabel(properties);
 			  Thread.sleep(properties.waitShort);
 			  String request = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 			  String res = "";

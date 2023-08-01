@@ -139,7 +139,6 @@ public class IMM_RO7030BAction extends BaseAction{
 				    	((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				    	//reports.click_RO7030BSchoolLabel();
 				    	Thread.sleep(properties.waitShort);
-				    	//reports.waitForDisabledElement(driver, reports.getElement_RO7030BSelectSchoolList());
 				    	reports.fill_RO7030BAvailableSchoolTextBox(school, 1000);
 				        WebElement schoolList = reports.getElement_RO7030BSelectSchoolList(driver, properties);
 				    	List<WebElement> options = schoolList.findElements(By.xpath("//following::li"));

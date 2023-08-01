@@ -84,7 +84,7 @@ public class IMM_NotesAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  Thread.sleep(properties.waitLong);
+			  Thread.sleep(properties.waitShort);
 		  	  
 		  action = "Enter note";
 			  if(notes.verifyPresent_NoteTextBox(driver, properties)!= null) {
