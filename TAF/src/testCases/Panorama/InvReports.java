@@ -335,8 +335,10 @@ public class InvReports extends BaseTestCase {
 				action = "RO0060 [Select All Available SDL]";
 				appModules.Panorama.INV_RO0060Action.SelectAll_AvailableSDL(driver,  properties, test);			
 				//Thread.sleep(properties.waitLong);
-				action = "RO0060 [Select All Available HP]";
-				appModules.Panorama.INV_RO0060Action.SelectAll_AvailableHP(driver,  properties, test);
+				//action = "RO0060 [Select All Available HP]";
+				//appModules.Panorama.INV_RO0060Action.SelectAll_AvailableHP(driver,  properties, test);
+				action = "RO0060 [Select Available HP]";
+				appModules.Panorama.INV_RO0060Action.Select_AvailableHP(driver, properties, test, "NA");
 				//Thread.sleep(properties.waitLong);
 				action = "RO0060 [Select Run By]";
 				appModules.Panorama.INV_RO0060Action.Select_RunBy(driver,  properties, test,
@@ -748,6 +750,7 @@ public class InvReports extends BaseTestCase {
 			appModules.Panorama.INV_RO0160Action.NavigateFilterPage(driver,  properties, test);
 						
 			action = "RO0160 [Validate Filter Page]";
+			Thread.sleep(properties.waitLong);
 			appModules.Panorama.INV_RO0160Action.ValidateINV_ReportFilterPg(driver,  properties, test);
 
 			if (test.getStatus() == Status.PASS) {

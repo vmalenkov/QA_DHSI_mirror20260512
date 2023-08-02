@@ -646,10 +646,15 @@ public class BaseAction {
 			
 			switch (reportFormat) {
 			case "pdf":
-				PDFParser TestPDF = new PDFParser(new RandomAccessBuffer(inputStream));
+				try{
+					PDFParser TestPDF = new PDFParser(new RandomAccessBuffer(inputStream));
+				
 				TestPDF.parse();
 				report = new PDFTextStripper().getText(TestPDF.getPDDocument());
 				System.out.println("parse pdf:" + report);
+				}catch(Exception ex) {
+					throw new Exception("PDF read/parse Exception: " + ex.getMessage());
+				}
 				break;
 			case "binary":
 				BufferedReader bufferedReader = null;

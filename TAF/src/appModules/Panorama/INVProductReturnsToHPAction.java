@@ -9,6 +9,9 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
@@ -802,6 +805,8 @@ public class INVProductReturnsToHPAction extends BaseAction {
 		//	pageObjects.Panorama.INV_RtnProdToHPPg INV_RtnProdToHPPg = PageFactory.initElements(driver,	pageObjects.Panorama.INV_RtnProdToHPPg.class);
 			pageObjects.Panorama.INV_RtnProdToHPPg INV_RtnProdToHPPg=(pageObjects.Panorama.INV_RtnProdToHPPg)BasePage.getWebPage(pageObjects.Panorama.INV_RtnProdToHPPg.PAGE, driver);
 			action = "INV_RtnProdToHPPg [PageTitleLabel]";
+			WebDriverWait wait = new WebDriverWait(driver,java.time.Duration.ofSeconds(properties.waitLong/1000));
+			wait.until(ExpectedConditions.visibilityOf(INV_RtnProdToHPPg.getElement_PageTitleLabel(driver, properties)));
 			if (INV_RtnProdToHPPg.verifyPresent_PageTitleLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {

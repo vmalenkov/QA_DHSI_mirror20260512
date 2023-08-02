@@ -148,6 +148,45 @@ public class INV_RO0060Action extends INV_ROBaseAction {
 			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
 		}
 	}
+	
+	public static void Select_AvailableHP(WebDriver driver, Properties properties, ExtentTest test, String value) throws Exception {
+		String action = "";
+		try {
+			
+			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
+
+			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
+			action = "RO0060 Filters [Selecte Catalogue Category]";
+			
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0060AvailableHPList(driver, properties), properties);
+			if (INV_ReportFilterPg.verifyPresent_RO0060AvailableHPList(driver, properties) != null) {
+				if(value.equalsIgnoreCase("ALL")) {
+					SelectAll_AvailableHP(driver, properties, test);
+					return;
+				}else if(value.equalsIgnoreCase("NA")) {
+					INV_ReportFilterPg.selectbyind_RO0060AvailableHPList(0, properties);
+					value = "0";
+				}else {
+					INV_ReportFilterPg.select_RO0060AvailableHPList(value, properties);					
+				}	
+				
+				if (INV_ReportFilterPg.verifyEnabled_RO0060SelectHPButton(properties) != null) {
+					action = "RO0060 Filters [Add Catalogue Category to Selected]";
+					INV_ReportFilterPg.click_RO0060SelectHPButton(properties);
+					test.pass(action + " - selected [" + value + "]");
+				}else {
+					test.fail(action + " - not selected [" + value + "]");
+				}
+				
+			}
+									
+		} catch (Exception e) {
+			test.fail(action + " - not clicked");
+			throw e;
+		} finally {
+			//driver.manage().timeouts().implicitlyWait(Properties.waitImplicit, TimeUnit.MILLISECONDS);
+		}
+	}	
 		
 	public static void Select_RunBy(WebDriver driver, Properties properties, ExtentTest test, String inputdata) throws Exception {
 		String action = "";
