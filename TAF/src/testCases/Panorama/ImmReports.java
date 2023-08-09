@@ -59,6 +59,30 @@ public class ImmReports extends BaseTestCase{
 	
 	}
 	
+	public String RO6000(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
+		String action = ""; 
+		try {
+ 		   //Thread.sleep(10000);
+ 		   Boolean testPass = true;
+ 		   result = "Pass";
+ 		    		   
+ 		   action = "RO6000";
+ 		   appModules.Panorama.IMM_RO6000Action.RO6000(driver, properties, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)),
+                                                                       (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)));
+		  
+		  if(test.getStatus() != Status.PASS){
+			  result = "Fail";
+		  }
+		}catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+   		}
+		Util.printLog(test,action + " - " + result,5, properties);
+		return result; 
+	
+	}
+	
 	public String RO6016(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,ExtentReports report,ExtentTest test,String result, String reportFolder) throws IOException{
 		String action = ""; 
 		try {

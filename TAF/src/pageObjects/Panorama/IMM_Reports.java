@@ -118,6 +118,41 @@ private WebElement RO10229AvailableBussTextBox;
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO10229selectedBussTextBox")
 private WebElement RO10229selectedBussTextBox;
 
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6000Link")
+private WebElement RO6000Link;
+private String defaultvalue_RO6000Link = "RO6000-Client List by School";
+public String defaultvalue_RO6000Link (){
+return defaultvalue_RO6000Link;
+}
+
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6000SchoolLabel")
+private WebElement RO6000SchoolLabel;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6000SchoolList")
+private WebElement RO6000SchoolList;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6000GradeLabel")
+private WebElement RO6000GradeLabel;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6000GradeList")
+private WebElement RO6000GradeList;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6000ClassTextBox")
+private WebElement RO6000ClassTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6000PreMappingValuesLabel")
+private WebElement RO6000PreMappingValuesLabel;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6000PreMappingValuesList")
+private WebElement RO6000PreMappingValuesList;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6000GenderOutputLabel")
+private WebElement RO6000GenderOutputLabel;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6000GenderOutputList")
+private WebElement RO6000GenderOutputList;
+
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016Link")
 private WebElement RO6016Link;
 private String defaultvalue_RO6016Link = "RO6016-Alpha List by School JOrg SDL";
@@ -2920,6 +2955,719 @@ public void hoverover_RO10229selectedBussTextBox(WebDriver driver, Properties pr
 Actions builder = new Actions(driver);
 builder.moveToElement(RO10229selectedBussTextBox).perform();
 RO10229selectedBussTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000Link(Properties properties){
+RO6000Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000Link_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6000Link).click(RO6000Link).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000Link_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO6000Link);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO6000Link(){
+return RO6000Link.getText();
+}
+
+public void assertText_RO6000Link(String expectedValue){
+Assert.assertEquals(expectedValue, RO6000Link.getText());
+}
+
+public boolean verifyText_RO6000Link(String expectedValue){
+if(RO6000Link.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO6000Link(String attributeName, String expectedValue){
+if(RO6000Link.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6000Link(WebDriver driver, Properties properties){
+if (getElement_RO6000Link(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO6000Link");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO6000Link(driver, properties)==null) return null;
+}
+RO6000Link.isDisplayed();
+return RO6000Link;
+}
+
+public WebElement verifyEnabled_RO6000Link(Properties properties) throws Exception {
+try{
+RO6000Link.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO6000Link.isEnabled()) {
+throw new Exception("RO6000Link is not Enabled");
+}
+return RO6000Link;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6000Link(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO6000Link");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO6000Link(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6000Link).perform();
+RO6000Link.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000SchoolLabel(Properties properties){
+RO6000SchoolLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000SchoolLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6000SchoolLabel).click(RO6000SchoolLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000SchoolLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO6000SchoolLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO6000SchoolLabel(){
+return RO6000SchoolLabel.getText();
+}
+
+public void assertText_RO6000SchoolLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO6000SchoolLabel.getText());
+}
+
+public boolean verifyText_RO6000SchoolLabel(String expectedValue){
+if(RO6000SchoolLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO6000SchoolLabel(String attributeName, String expectedValue){
+if(RO6000SchoolLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6000SchoolLabel(WebDriver driver, Properties properties){
+if (getElement_RO6000SchoolLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO6000SchoolLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO6000SchoolLabel(driver, properties)==null) return null;
+}
+RO6000SchoolLabel.isDisplayed();
+return RO6000SchoolLabel;
+}
+
+public WebElement verifyEnabled_RO6000SchoolLabel(Properties properties) throws Exception {
+try{
+RO6000SchoolLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO6000SchoolLabel.isEnabled()) {
+throw new Exception("RO6000SchoolLabel is not Enabled");
+}
+return RO6000SchoolLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6000SchoolLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO6000SchoolLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO6000SchoolLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6000SchoolLabel).perform();
+RO6000SchoolLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO6000SchoolList(String attributeName, String expectedValue){
+if(RO6000SchoolList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6000SchoolList(WebDriver driver, Properties properties){
+if (getElement_RO6000SchoolList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO6000SchoolList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO6000SchoolList(driver, properties)==null) return null;
+}
+RO6000SchoolList.isDisplayed();
+return RO6000SchoolList;
+}
+
+public WebElement verifyEnabled_RO6000SchoolList(Properties properties) throws Exception {
+try{
+RO6000SchoolList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO6000SchoolList.isEnabled()) {
+throw new Exception("RO6000SchoolList is not Enabled");
+}
+return RO6000SchoolList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6000SchoolList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO6000SchoolList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO6000SchoolList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO6000SchoolList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO6000SchoolList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6000SchoolList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000GradeLabel(Properties properties){
+RO6000GradeLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000GradeLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6000GradeLabel).click(RO6000GradeLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000GradeLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO6000GradeLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO6000GradeLabel(){
+return RO6000GradeLabel.getText();
+}
+
+public void assertText_RO6000GradeLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO6000GradeLabel.getText());
+}
+
+public boolean verifyText_RO6000GradeLabel(String expectedValue){
+if(RO6000GradeLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO6000GradeLabel(String attributeName, String expectedValue){
+if(RO6000GradeLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6000GradeLabel(WebDriver driver, Properties properties){
+if (getElement_RO6000GradeLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO6000GradeLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO6000GradeLabel(driver, properties)==null) return null;
+}
+RO6000GradeLabel.isDisplayed();
+return RO6000GradeLabel;
+}
+
+public WebElement verifyEnabled_RO6000GradeLabel(Properties properties) throws Exception {
+try{
+RO6000GradeLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO6000GradeLabel.isEnabled()) {
+throw new Exception("RO6000GradeLabel is not Enabled");
+}
+return RO6000GradeLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6000GradeLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO6000GradeLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO6000GradeLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6000GradeLabel).perform();
+RO6000GradeLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO6000GradeList(String attributeName, String expectedValue){
+if(RO6000GradeList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6000GradeList(WebDriver driver, Properties properties){
+if (getElement_RO6000GradeList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO6000GradeList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO6000GradeList(driver, properties)==null) return null;
+}
+RO6000GradeList.isDisplayed();
+return RO6000GradeList;
+}
+
+public WebElement verifyEnabled_RO6000GradeList(Properties properties) throws Exception {
+try{
+RO6000GradeList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO6000GradeList.isEnabled()) {
+throw new Exception("RO6000GradeList is not Enabled");
+}
+return RO6000GradeList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6000GradeList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO6000GradeList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO6000GradeList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO6000GradeList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO6000GradeList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6000GradeList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_RO6000ClassTextBox(String expectedValue, long millis) throws Exception {
+RO6000ClassTextBox.clear();
+if(expectedValue.trim().length()>0){
+RO6000ClassTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_RO6000ClassTextBox(Properties properties){
+RO6000ClassTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000ClassTextBox(Properties properties){
+RO6000ClassTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO6000ClassTextBox(){
+return RO6000ClassTextBox.getAttribute("value");
+}
+
+public void assertText_RO6000ClassTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, RO6000ClassTextBox.getText());
+}
+
+public boolean verifyText_RO6000ClassTextBox(String expectedValue){
+if(RO6000ClassTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO6000ClassTextBox(String attributeName, String expectedValue){
+if(RO6000ClassTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6000ClassTextBox(WebDriver driver, Properties properties){
+if (getElement_RO6000ClassTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO6000ClassTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO6000ClassTextBox(driver, properties)==null) return null;
+}
+RO6000ClassTextBox.isDisplayed();
+return RO6000ClassTextBox;
+}
+
+public WebElement verifyEnabled_RO6000ClassTextBox(Properties properties) throws Exception {
+try{
+RO6000ClassTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO6000ClassTextBox.isEnabled()) {
+throw new Exception("RO6000ClassTextBox is not Enabled");
+}
+return RO6000ClassTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6000ClassTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO6000ClassTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO6000ClassTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6000ClassTextBox).perform();
+RO6000ClassTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000PreMappingValuesLabel(Properties properties){
+RO6000PreMappingValuesLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000PreMappingValuesLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6000PreMappingValuesLabel).click(RO6000PreMappingValuesLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000PreMappingValuesLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO6000PreMappingValuesLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO6000PreMappingValuesLabel(){
+return RO6000PreMappingValuesLabel.getText();
+}
+
+public void assertText_RO6000PreMappingValuesLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO6000PreMappingValuesLabel.getText());
+}
+
+public boolean verifyText_RO6000PreMappingValuesLabel(String expectedValue){
+if(RO6000PreMappingValuesLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO6000PreMappingValuesLabel(String attributeName, String expectedValue){
+if(RO6000PreMappingValuesLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6000PreMappingValuesLabel(WebDriver driver, Properties properties){
+if (getElement_RO6000PreMappingValuesLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO6000PreMappingValuesLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO6000PreMappingValuesLabel(driver, properties)==null) return null;
+}
+RO6000PreMappingValuesLabel.isDisplayed();
+return RO6000PreMappingValuesLabel;
+}
+
+public WebElement verifyEnabled_RO6000PreMappingValuesLabel(Properties properties) throws Exception {
+try{
+RO6000PreMappingValuesLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO6000PreMappingValuesLabel.isEnabled()) {
+throw new Exception("RO6000PreMappingValuesLabel is not Enabled");
+}
+return RO6000PreMappingValuesLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6000PreMappingValuesLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO6000PreMappingValuesLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO6000PreMappingValuesLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6000PreMappingValuesLabel).perform();
+RO6000PreMappingValuesLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO6000PreMappingValuesList(String attributeName, String expectedValue){
+if(RO6000PreMappingValuesList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6000PreMappingValuesList(WebDriver driver, Properties properties){
+if (getElement_RO6000PreMappingValuesList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO6000PreMappingValuesList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO6000PreMappingValuesList(driver, properties)==null) return null;
+}
+RO6000PreMappingValuesList.isDisplayed();
+return RO6000PreMappingValuesList;
+}
+
+public WebElement verifyEnabled_RO6000PreMappingValuesList(Properties properties) throws Exception {
+try{
+RO6000PreMappingValuesList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO6000PreMappingValuesList.isEnabled()) {
+throw new Exception("RO6000PreMappingValuesList is not Enabled");
+}
+return RO6000PreMappingValuesList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6000PreMappingValuesList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO6000PreMappingValuesList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO6000PreMappingValuesList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO6000PreMappingValuesList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO6000PreMappingValuesList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6000PreMappingValuesList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000GenderOutputLabel(Properties properties){
+RO6000GenderOutputLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000GenderOutputLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6000GenderOutputLabel).click(RO6000GenderOutputLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_RO6000GenderOutputLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", RO6000GenderOutputLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_RO6000GenderOutputLabel(){
+return RO6000GenderOutputLabel.getText();
+}
+
+public void assertText_RO6000GenderOutputLabel(String expectedValue){
+Assert.assertEquals(expectedValue, RO6000GenderOutputLabel.getText());
+}
+
+public boolean verifyText_RO6000GenderOutputLabel(String expectedValue){
+if(RO6000GenderOutputLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_RO6000GenderOutputLabel(String attributeName, String expectedValue){
+if(RO6000GenderOutputLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6000GenderOutputLabel(WebDriver driver, Properties properties){
+if (getElement_RO6000GenderOutputLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO6000GenderOutputLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO6000GenderOutputLabel(driver, properties)==null) return null;
+}
+RO6000GenderOutputLabel.isDisplayed();
+return RO6000GenderOutputLabel;
+}
+
+public WebElement verifyEnabled_RO6000GenderOutputLabel(Properties properties) throws Exception {
+try{
+RO6000GenderOutputLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO6000GenderOutputLabel.isEnabled()) {
+throw new Exception("RO6000GenderOutputLabel is not Enabled");
+}
+return RO6000GenderOutputLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6000GenderOutputLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO6000GenderOutputLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_RO6000GenderOutputLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(RO6000GenderOutputLabel).perform();
+RO6000GenderOutputLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_RO6000GenderOutputList(String attributeName, String expectedValue){
+if(RO6000GenderOutputList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_RO6000GenderOutputList(WebDriver driver, Properties properties){
+if (getElement_RO6000GenderOutputList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "RO6000GenderOutputList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_RO6000GenderOutputList(driver, properties)==null) return null;
+}
+RO6000GenderOutputList.isDisplayed();
+return RO6000GenderOutputList;
+}
+
+public WebElement verifyEnabled_RO6000GenderOutputList(Properties properties) throws Exception {
+try{
+RO6000GenderOutputList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!RO6000GenderOutputList.isEnabled()) {
+throw new Exception("RO6000GenderOutputList is not Enabled");
+}
+return RO6000GenderOutputList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_RO6000GenderOutputList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "RO6000GenderOutputList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_RO6000GenderOutputList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = RO6000GenderOutputList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_RO6000GenderOutputList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = RO6000GenderOutputList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -21735,6 +22483,66 @@ test.pass(action + " - verified");
 }
 action = "IMM_Reports [RO10229selectedBussTextBox]";
 if (verifyPresent_RO10229selectedBussTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6000Link]";
+if (verifyPresent_RO6000Link(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6000SchoolLabel]";
+if (verifyPresent_RO6000SchoolLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6000SchoolList]";
+if (verifyPresent_RO6000SchoolList(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6000GradeLabel]";
+if (verifyPresent_RO6000GradeLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6000GradeList]";
+if (verifyPresent_RO6000GradeList(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6000ClassTextBox]";
+if (verifyPresent_RO6000ClassTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6000PreMappingValuesLabel]";
+if (verifyPresent_RO6000PreMappingValuesLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6000PreMappingValuesList]";
+if (verifyPresent_RO6000PreMappingValuesList(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6000GenderOutputLabel]";
+if (verifyPresent_RO6000GenderOutputLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [RO6000GenderOutputList]";
+if (verifyPresent_RO6000GenderOutputList(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
