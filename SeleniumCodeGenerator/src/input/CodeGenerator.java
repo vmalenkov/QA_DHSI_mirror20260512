@@ -11,8 +11,8 @@ public class CodeGenerator {
 	//change name of the page for which you want to generate code	
 	//public static String pageName = "Panorama.IMM_QuickEntryPage";
 	//Use tesDataIMM for Panorama.PanoramaDashboardPage and Panorama.TermsOfAccessPage
-	private static String targetPageName = "Covax.Home";//"Panorama.IMM_Reports";//"Panorama.INV_ReportFilterPg";//"ICON.EnterPINPage"; //"Panorama.INV_ReportFilterPg";
-	private static APP app = APP.COVAX;
+	private static String targetPageName = "IPHIS.LogonPg";//"Panorama.IMM_Reports";//"Panorama.INV_ReportFilterPg";//"ICON.EnterPINPage"; //"Panorama.INV_ReportFilterPg";
+	private static APP app = APP.IPHIS;
 	
 	//Framework parameters
 	private static boolean doSourceFileUpdate = true;
@@ -27,6 +27,7 @@ public class CodeGenerator {
 	public static String testDataFilePathCCM = "./generatedCode/testDataCCM.xlsx";
 	public static String testDataFilePathCPP = "./generatedCode/testDataCPP.xlsx";
 	public static String testDataFilePathCovax = "./generatedCode/testDataCovax.xlsx";
+	public static String testDataFilePathIPHIS = "./generatedCode/testDataIPHIS.xlsx";
 	public static final String pageClassPath = "./generatedCode/";
 	
 	//private static boolean isImm = false;
@@ -38,7 +39,8 @@ public class CodeGenerator {
 		  PEAR,
 		  CCM,
 		  CPP,
-		  COVAX
+		  COVAX,
+		  IPHIS
 		};
 	
 	
@@ -50,6 +52,7 @@ public class CodeGenerator {
 	public static String objectRepositoryJSONPathCCM = "../TAF/common/locators_CCM.json";
 	public static String objectRepositoryJSONPathCPP = "../TAF/common/locators_CPP.json";
 	public static String objectRepositoryJSONPathCovax = "../TAF/common/locators_Covax.json";
+	public static String objectRepositoryJSONPathIPHIS = "../TAF/common/locators_IPHIS.json";
 	public static void main(String[] args) {	
 		PageObjectGenerator pageObjectGenerator = new PageObjectGenerator();
 		//int generatePageFromXLSXRes = 0;
@@ -90,6 +93,10 @@ public class CodeGenerator {
 			case COVAX:
 				testDataFilePath = CodeGenerator.testDataFilePathCovax;
 				objectRepositoryJSONPath = CodeGenerator.objectRepositoryJSONPathCovax;
+				break;
+			case IPHIS:
+				testDataFilePath = CodeGenerator.testDataFilePathIPHIS;
+				objectRepositoryJSONPath = CodeGenerator.objectRepositoryJSONPathIPHIS;
 				break;
 			default:
 				throw new RuntimeException("Case is not implemented [" + CodeGenerator.app + "]");
