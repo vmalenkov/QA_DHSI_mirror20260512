@@ -94,7 +94,7 @@ public class IMM_RO7030Action extends BaseAction{
 			  test.fail(action + " - not present");
 		     } 
 			  
-			  //Thread.sleep(Properties.waitShort);
+			  Thread.sleep(properties.waitShort);
 			  action = "Verify report filter page displays";
 			  if(reports.verifyPresent_ReportFiltersLabel(driver, properties)!= null) {
 				 test.pass(action + " - verified");
