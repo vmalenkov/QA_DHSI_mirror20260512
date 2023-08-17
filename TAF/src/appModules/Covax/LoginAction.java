@@ -5,6 +5,7 @@ import javax.swing.JOptionPane;
 
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.TimeoutException;
 //import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 //import org.openqa.selenium.WebElement;
@@ -31,9 +32,14 @@ public class LoginAction extends BaseAction{
 			action = "Login";
 			if(!isLoggedIn) {
 				EnterCredentialsAndLogin(home,new String[]{ user, psw},properties);
-				if(properties.environment.equals("PROD")) {
+			/*	if(properties.environment.equals("PROD")) {
 					Util.fluentWait(driver, 60, 2, "//button[@class='slds-button slds-button_brand flow-button__FINISH']");
-				}
+				} */
+				
+				try {
+					Util.fluentWait(driver, 15, 2, "//button[@class='slds-button slds-button_brand flow-button__FINISH']");
+				}catch(RuntimeException e) {}
+				
 				if(home.verifyPresent_AcceptPolicyButton(driver, properties)!=null)
 					home.click_AcceptPolicyButton_JavascriptExecutor(driver, properties);
 				Util.fluentWait(driver, 60, 2, "//h2[@class='truncate title'] | //h1[@class='truncate title']");

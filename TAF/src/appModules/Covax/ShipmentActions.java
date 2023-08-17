@@ -96,8 +96,10 @@ public class ShipmentActions extends BaseAction{
 					  if(shippedDate.equals("!CURRENTDATE!"))
 					  {
 						  if(shipment.verifyPresent_ShippedDateTextBox(driver, properties)!=null) {
-							  shipment.fill_ShippedDateTextBox(Util.getTimeStamp("yyyy-MM-dd"), 2000);
-						       test.pass(action + " - entered");
+							  LocalDate localDate = LocalDate.now();
+							  LocalDate yesterdayDate = localDate.minusDays(1);
+							  shipment.fill_ShippedDateTextBox(yesterdayDate.toString(), 2000);
+							  test.pass(action + " - entered");
 					           }else {
 					                  test.fail(action + " - not present");
 				                     } 
@@ -207,14 +209,14 @@ public class ShipmentActions extends BaseAction{
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-			
-			action = "Enter allocated doses";
+			//for Sys Admin
+		/*	action = "Enter allocated doses";
 			if(shipment.verifyPresent_AllocatedDosesTextBox(driver, properties)!=null) {
 				shipment.fill_AllocatedDosesTextBox(allocatedDoses,2000);
 				test.pass(action + " "+ allocatedDoses +" - entered");
 			  }else {
 				  test.fail(action + " - not present");
-			  } 
+			  } */
 			
 			action = "Select VE Status";
 			  if(shipment.verifyPresent_StatusLabel(driver, properties)!= null) {
@@ -254,7 +256,7 @@ public class ShipmentActions extends BaseAction{
 			Thread.sleep(properties.waitShort);
 			//((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", shipment.getElement_ReportLinksLabel(driver, properties));
 			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", shipment.getElement_ShipmentTotalsLabel(driver, properties));
-			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", shipment.getElement_HistoricalTotalsLabel(driver, properties));
+			//((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", shipment.getElement_HistoricalTotalsLabel(driver, properties));
 			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", shipment.getElement_SystemInfoLabel(driver, properties));
 			((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0, -window.innerHeight / 4);", shipment.getElement_ReportLinksLabel(driver, properties));
 			Thread.sleep(properties.waitShort);
