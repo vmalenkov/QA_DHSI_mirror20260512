@@ -18,6 +18,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.ElementNotVisibleException;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
@@ -124,9 +125,9 @@ public class IMM_RO7301Action extends BaseAction{
 			    	test.fail(action + " - not present");
 		        } 
 			  }
-			  Thread.sleep(properties.waitLong);
+			  Thread.sleep(properties.waitShort);
 			  reports.click_ReportFiltersLabel(properties);
-			  Thread.sleep(properties.waitLong);
+			  //Thread.sleep(properties.waitShort);
 			  Thread.sleep(properties.waitLong);
 			  action = "Select results set value";
 				if(reports.verifyPresent_RO7301ForecastQueryClientList(driver, properties)!= null) {
@@ -145,6 +146,15 @@ public class IMM_RO7301Action extends BaseAction{
 		        } 
 			  
 			    //Thread.sleep(Properties.waitShort);
+				
+				//Thread.sleep(properties.waitShort);
+			    try {
+			    	reports.getElement_RO7301DiseaseList(driver, properties);
+			    }catch(StaleElementReferenceException e) {
+			    	reports=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+			    	reports.getElement_RO7301DiseaseList(driver, properties);
+			    }
+				
 			    action = "Verify Include Agents And Diseases drop down";
 			    if(reports.verifyPresent_RO7301DiseaseList(driver, properties)!= null) {
 				   test.pass(action + " - verified");

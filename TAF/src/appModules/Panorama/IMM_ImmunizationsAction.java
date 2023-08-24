@@ -78,7 +78,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 		            properties.driver.switchTo().alert().accept();
 		            Thread.sleep(properties.waitLong * 2);
 		        }
-			  
+			  Thread.sleep(properties.waitShort);
 			  if(immunizations.verifyPresent_ImmunizationsLabel(driver, properties)!= null) {
 				  if(immunizations.verifyText_ImmunizationsLabel(immunizations.defaultvalue_ImmunizationsLabel())) {
 					  test.pass(action + " - verified");

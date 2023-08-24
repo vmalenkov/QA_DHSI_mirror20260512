@@ -18,6 +18,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.ElementNotVisibleException;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
@@ -126,7 +127,7 @@ public class IMM_RO7300BAction extends BaseAction{
 			    	test.fail(action + " - not present");
 		        } 
 			  }
-			  Thread.sleep(properties.waitLong);
+			  Thread.sleep(properties.waitShort);
 			  pageObjects.Panorama.IMM_Reports reports0=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
 			  reports0.click_ReportFiltersLabel(properties);
 			  Thread.sleep(properties.waitLong);
@@ -146,6 +147,15 @@ public class IMM_RO7300BAction extends BaseAction{
 		        } 
 			    
 			    pageObjects.Panorama.IMM_Reports reports1=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+			   
+			    //Thread.sleep(properties.waitShort);
+			    try {
+			    	reports1.getElement_RO7300BHCNList(driver, properties);
+			    }catch(StaleElementReferenceException e) {
+			    	reports1=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+			    	reports1.getElement_RO7300BHCNList(driver, properties);
+			    }
+			    
 			    reports1.getElement_RO7300BHCNList(driver, properties);
 			    action = "Verify Include HCN drop down";
 			    if(reports1.verifyPresent_RO7300BHCNList(driver, properties)!= null) {
@@ -177,7 +187,16 @@ public class IMM_RO7300BAction extends BaseAction{
 			        } 
 				  }
 			    pageObjects.Panorama.IMM_Reports reports11=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
-			    reports11.getElement_RO7300BClientIDOIIDList(driver, properties);
+			    
+			    //Thread.sleep(properties.waitShort);
+			    try {
+			    	reports11.getElement_RO7300BClientIDOIIDList(driver, properties);
+			    }catch(StaleElementReferenceException e) {
+			    	reports11=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+			    	reports11.getElement_RO7300BClientIDOIIDList(driver, properties);
+			    }
+			    
+			    
 			    action = "Verify Include Client ID/OIID drop down";
 			    if(reports11.verifyPresent_RO7300BClientIDOIIDList(driver, properties)!= null) {
 				   test.pass(action + " - verified");
@@ -209,7 +228,16 @@ public class IMM_RO7300BAction extends BaseAction{
 			        } 
 				  }
 			    pageObjects.Panorama.IMM_Reports reports12=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
-			    reports12.getElement_RO7300BGradeClassList(driver, properties);
+			    
+			    //Thread.sleep(properties.waitShort);
+			    try {
+			    	reports12.getElement_RO7300BGradeClassList(driver, properties);
+			    }catch(StaleElementReferenceException e) {
+			    	reports12=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+			    	reports12.getElement_RO7300BGradeClassList(driver, properties);
+			    }
+			    
+			    
 			    action = "Verify Include Grade and Class drop down";
 			    if(reports12.verifyPresent_RO7300BGradeClassList(driver, properties)!= null) {
 				   test.pass(action + " - verified");
@@ -241,7 +269,16 @@ public class IMM_RO7300BAction extends BaseAction{
 			        } 
 				  }
 			    pageObjects.Panorama.IMM_Reports reports13=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
-			    reports13.getElement_RO7300BPhoneList(driver, properties);
+			    
+			    //Thread.sleep(properties.waitShort);
+			    try {
+			    	reports13.getElement_RO7300BPhoneList(driver, properties);
+			    }catch(StaleElementReferenceException e) {
+			    	reports13=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+			    	reports13.getElement_RO7300BPhoneList(driver, properties);
+			    }
+			    
+			   
 			    action = "Verify Include phone number drop down";
 			    if(reports13.verifyPresent_RO7300BPhoneList(driver, properties)!= null) {
 				   test.pass(action + " - verified");
@@ -272,6 +309,15 @@ public class IMM_RO7300BAction extends BaseAction{
 			        } 
 				  }
 			    pageObjects.Panorama.IMM_Reports reports2=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+			    
+			    //Thread.sleep(properties.waitShort);
+			    try {
+			    	reports2.getElement_RO7300BAddressList(driver, properties);
+			    }catch(StaleElementReferenceException e) {
+			    	reports2=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+			    	reports2.getElement_RO7300BAddressList(driver, properties);
+			    }
+			    
 			    reports2.getElement_RO7300BAddressList(driver, properties);
 			    action = "Verify Include address drop down";
 			    if(reports2.verifyPresent_RO7300BAddressList(driver, properties)!= null) {
@@ -303,7 +349,16 @@ public class IMM_RO7300BAction extends BaseAction{
 			        } 
 				  }
 			    pageObjects.Panorama.IMM_Reports reports21=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
-			    reports21.getElement_RO7300BParentInfoList(driver, properties);
+			    
+			    //Thread.sleep(properties.waitShort);
+			    try {
+			    	reports21.getElement_RO7300BParentInfoList(driver, properties);
+			    }catch(StaleElementReferenceException e) {
+			    	reports21=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+			    	reports21.getElement_RO7300BParentInfoList(driver, properties);
+			    }
+			    
+			    
 			    action = "Verify Include Parent/Guardian info drop down";
 			    if(reports21.verifyPresent_RO7300BParentInfoList(driver, properties)!= null) {
 				   test.pass(action + " - verified");
@@ -334,7 +389,16 @@ public class IMM_RO7300BAction extends BaseAction{
 			        } 
 				  }
 			    pageObjects.Panorama.IMM_Reports reports22=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
-			    reports22.getElement_RO7300BDiseaseList(driver, properties);
+			    
+			    //Thread.sleep(properties.waitShort);
+			    try {
+			    	reports22.getElement_RO7300BDiseaseList(driver, properties);
+			    }catch(StaleElementReferenceException e) {
+			    	reports22=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+			    	reports22.getElement_RO7300BDiseaseList(driver, properties);
+			    }
+			    
+			    
 			    action = "Verify Include  Disease(s) / Agent(s) drop down";
 			    if(reports22.verifyPresent_RO7300BDiseaseList(driver, properties)!= null) {
 				   test.pass(action + " - verified");
@@ -365,9 +429,18 @@ public class IMM_RO7300BAction extends BaseAction{
 			        } 
 				  }
 			    
-			    Thread.sleep(properties.waitShort);
+			    //Thread.sleep(properties.waitShort);
 			    pageObjects.Panorama.IMM_Reports reports23=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
-			    reports23.getElement_RO7300BHistoryList(driver, properties);
+			    
+			    //Thread.sleep(properties.waitShort);
+			    try {
+			    	reports23.getElement_RO7300BHistoryList(driver, properties);
+			    }catch(StaleElementReferenceException e) {
+			    	reports23=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+			    	reports23.getElement_RO7300BHistoryList(driver, properties);
+			    }
+			    
+			    
 			    action = "Verify Include  Imms History and Meningococcal flag for ISPA drop down";
 			    if(reports23.verifyPresent_RO7300BHistoryList(driver, properties)!= null) {
 				   test.pass(action + " - verified");

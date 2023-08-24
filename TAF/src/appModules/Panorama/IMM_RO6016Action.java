@@ -15,6 +15,7 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.ElementNotVisibleException;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
@@ -261,6 +262,14 @@ public class IMM_RO6016Action extends BaseAction{
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
+			    
+			    
+			    try {
+			    	ro6016.getElement_SelectedGenderTextBox(driver, properties);
+			    }catch(StaleElementReferenceException e) {
+			    	ro6016=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+			    	ro6016.getElement_SelectedGenderTextBox(driver, properties);
+			    }
 			    
 			    //Thread.sleep(Properties.waitShort);
 			    action = "Verify Selected Gender text box";
