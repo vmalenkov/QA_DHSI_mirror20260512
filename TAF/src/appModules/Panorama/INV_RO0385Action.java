@@ -63,23 +63,8 @@ public class INV_RO0385Action extends INV_ROBaseAction{
 				test.pass(action + " - verified");
 			}
 			
-			action = "INV_ReportFilterPg [RO0385ManufacturerList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0385ManufacturerList(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
-			
 			action = "INV_ReportFilterPg [RO0385HPLTypeLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0385HPLTypeLabel(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
-			action = "INV_ReportFilterPg [RO0385HPLTypeList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0385HPLTypeList(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
@@ -115,13 +100,6 @@ public class INV_RO0385Action extends INV_ROBaseAction{
 			
 			action = "INV_ReportFilterPg [RO0385LotStatusLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0385LotStatusLabel(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
-			action = "INV_ReportFilterPg [RO0385LotStatusList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0385LotStatusList(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");

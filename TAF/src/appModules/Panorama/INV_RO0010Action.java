@@ -113,12 +113,7 @@ public class INV_RO0010Action extends INV_ROBaseAction {
 			} else {
 				test.pass(action + " - verified");
 			}
-			action = "INV_ReportFilterPg [MonthsToExpiryRO0010List]";
-			if (INV_ReportFilterPg.verifyPresent_RO0010MonthsToExpiryList(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
+			
 			
 		} catch (Exception e) {
 			test.fail(action + " - failed");

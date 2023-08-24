@@ -430,12 +430,12 @@ public class Util {
 					test.log(Status.INFO, log);
 				}
 			}
-			try {
-				SqLiteUtil.insertRunLog(properties.logURL, properties.runid, log, logTypeId);
-			} catch (Exception e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
+//			try {
+//				SqLiteUtil.insertRunLog(properties.logURL, properties.runid, log, logTypeId);
+//			} catch (Exception e) {
+//				// TODO Auto-generated catch block
+//				e.printStackTrace();
+//			}
 			System.out.println(Util.getTimeStamp() + " : [" + properties.testSuiteNM + "] " + log );
 		}
 	}

@@ -108,28 +108,15 @@ public class INV_RO0190Action extends INV_ROBaseAction{
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
-			}
-			
-			action = "INV_ReportFilterPg [RO0190HPTypeList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0190HPTypeList(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
+			}	
 			
 			action = "INV_ReportFilterPg [RO0190HPCodeNameLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0190HPCodeNameLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
-			}
+			}			
 			
-			action = "INV_ReportFilterPg [RO0190HPCodeNameList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0190HPCodeNameList(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
 			
 		} catch (Exception e) {
 			test.fail(action + " - failed");

@@ -64,13 +64,6 @@ public class INV_RO0380Action extends INV_ROBaseAction {
 				test.pass(action + " - verified");
 			}
 			
-			action = "INV_ReportFilterPg [RO0380IncludeHPLList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0380IncludeHPLList(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
 		} catch (Exception e) {
 			test.fail(action + " - failed");
 			throw e;

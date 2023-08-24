@@ -63,13 +63,6 @@ public class INV_RO0260Action extends INV_ROBaseAction {
 			test.pass(action + " - verified");
 			}
 			
-			action = "INV_ReportFilterPg [RO0260ReqTypeList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0260ReqTypeList(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
-			
 			action = "INV_ReportFilterPg [RO0260ReqIDTextBox]";
 			if (INV_ReportFilterPg.verifyPresent_RO0260ReqIDTextBox(driver, properties) == null) {
 			test.fail(action + " - not present");

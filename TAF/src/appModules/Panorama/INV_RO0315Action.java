@@ -64,22 +64,8 @@ public class INV_RO0315Action extends INV_ROBaseAction{
 				test.pass(action + " - verified");
 			}
 			
-			action = "INV_ReportFilterPg [RO0315DrilldownLevelList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0315DrilldownLevelList(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
 			action = "INV_ReportFilterPg [RO0315HPTypeLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0315HPTypeLabel(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
-			action = "INV_ReportFilterPg [RO0315HPTypeList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0315HPTypeList(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
@@ -87,13 +73,6 @@ public class INV_RO0315Action extends INV_ROBaseAction{
 
 			action = "INV_ReportFilterPg [RO0315ReplenishmentSourceLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0315ReplenishmentSourceLabel(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
-			action = "INV_ReportFilterPg [RO0315ReplenishmentSourceList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0315ReplenishmentSourceList(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");

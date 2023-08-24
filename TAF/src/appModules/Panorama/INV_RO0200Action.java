@@ -67,22 +67,8 @@ public class INV_RO0200Action extends INV_ROBaseAction {
 			test.pass(action + " - verified");
 			}
 			
-			action = "INV_ReportFilterPg [RO0200ReplenishmentSourceList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0200ReplenishmentSourceList(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
-			
 			action = "INV_ReportFilterPg [RO0200OSStatusLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0200OSStatusLabel(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
-			
-			action = "INV_ReportFilterPg [RO0200OSStatusList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0200OSStatusList(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");

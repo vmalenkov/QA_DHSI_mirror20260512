@@ -673,10 +673,10 @@ public class Inventory extends BaseTestCase {
 
 			}
 
-			// if (test.getStatus() != Status.PASS) {
-			// result = "Fail";
-			// }
-			result = test.getStatus().toString();
+			 if (test.getStatus() != Status.PASS) {
+				 result = "Fail";
+			 }
+			//result = test.getStatus().toString();
 
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, properties, reportFolder);

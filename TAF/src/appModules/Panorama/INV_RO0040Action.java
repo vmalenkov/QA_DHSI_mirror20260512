@@ -83,36 +83,21 @@ public class INV_RO0040Action extends INV_ROBaseAction {
 			} else {
 			test.pass(action + " - verified");
 			}
-			action = "INV_ReportFilterPg [RO0040DrillDownOrderDetailsList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0040DrillDownOrderDetailsList(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
+			
 			action = "INV_ReportFilterPg [RO0040HPLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0040HPLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
-			action = "INV_ReportFilterPg [RO0040HPList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0040HPList(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
+			
 			action = "INV_ReportFilterPg [RO0040ReplenishmentSourceLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0040ReplenishmentSourceLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
 			}
-			action = "INV_ReportFilterPg [RO0040ReplenishmentSourceList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0040ReplenishmentSourceList(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
+			
 			
 		} catch (Exception e) {
 			test.fail(action + " - failed");

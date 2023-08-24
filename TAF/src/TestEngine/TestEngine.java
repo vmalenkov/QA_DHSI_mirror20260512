@@ -3,7 +3,7 @@ package TestEngine;
 import utility.ExcelUtils;
 import utility.ObjectRepository;
 import utility.Properties;
-import utility.SqLiteUtil;
+//import utility.SqLiteUtil;
 import utility.Util;
 
 import java.io.File;
@@ -23,7 +23,6 @@ import com.aventstack.extentreports.reporter.ExtentHtmlReporter;
 import appModules.BaseAction;
 import java.util.HashMap;
 import java.util.Hashtable;
-import java.lang.reflect.InvocationTargetException;
 
 public class TestEngine {
 
@@ -57,9 +56,9 @@ public class TestEngine {
 		File dir = null;
 
 		if (properties.doClearLogs) {
-			Util.printLog(null,
-					"@BeforeMethod - Logs deleted [" + SqLiteUtil.deleteRunLog(properties.logURL, null) + "]", 6,
-					properties);
+//			Util.printLog(null,
+//					"@BeforeMethod - Logs deleted [" + SqLiteUtil.deleteRunLog(properties.logURL, null) + "]", 6,
+//					properties);
 
 			dir = new File(properties.reportsPath);
 			for (File sub : dir.listFiles()) {
@@ -69,7 +68,7 @@ public class TestEngine {
 			}
 		}
 
-		properties.runid = SqLiteUtil.openRun(properties.logURL, null);
+//		properties.runid = SqLiteUtil.openRun(properties.logURL, null);
 		reportFolder = properties.reportsPath + properties.testSuiteNM.substring(0, properties.testSuiteNM.indexOf('.'))
 				+ " " + properties.environment + " " + Util.getTimeStamp("yyyyMMdd_HHmmss");
 		dir = new File(reportFolder);
@@ -306,12 +305,12 @@ public class TestEngine {
 			e.printStackTrace();
 		}
 
-		try {
-			SqLiteUtil.closeRun(properties.logURL, properties.runid, properties.runComments, properties.runStatus);
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+//		try {
+//			SqLiteUtil.closeRun(properties.logURL, properties.runid, properties.runComments, properties.runStatus);
+//		} catch (Exception e) {
+//			// TODO Auto-generated catch block
+//			e.printStackTrace();
+//		}
 		Util.printLog(null, "@AfterMethod - COMPLETED", 4, properties);
 	}
 

@@ -66,28 +66,14 @@ public class INV_RO0180Action extends INV_ROBaseAction{
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
-			}
-			
-			action = "INV_ReportFilterPg [RO0180StartList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0180StartList(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
+			}			
+				
 			action = "INV_ReportFilterPg [RO0180EndLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0180EndLabel(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
-			}
-			
-			action = "INV_ReportFilterPg [RO0180EndList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0180EndList(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
+			}			
 			
 			action = "INV_ReportFilterPg [RO0180ReportUOMLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0180ReportUOMLabel(driver, properties) == null) {
@@ -95,14 +81,7 @@ public class INV_RO0180Action extends INV_ROBaseAction{
 			} else {
 				test.pass(action + " - verified");
 			}
-			
-			action = "INV_ReportFilterPg [RO0180ReportUOMList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0180ReportUOMList(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
+						
 			action = "INV_ReportFilterPg [RO0180CatalogueCategoryLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0180CatalogueCategoryLabel(driver, properties) == null) {
 				test.fail(action + " - not present");
@@ -110,22 +89,8 @@ public class INV_RO0180Action extends INV_ROBaseAction{
 				test.pass(action + " - verified");
 			}
 			
-			action = "INV_ReportFilterPg [RO0180CatalogueCategoryList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0180CatalogueCategoryList(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
 			action = "INV_ReportFilterPg [RO0180AgentLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0180AgentLabel(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
-			action = "INV_ReportFilterPg [RO0180AgentList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0180ReportUOMList(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");

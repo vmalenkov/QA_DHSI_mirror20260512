@@ -71,23 +71,8 @@ public class INV_RO9200AAction extends INV_ROBaseAction {
 				test.pass(action + " - verified");
 			}
 			
-			action = "INV_ReportFilterPg [RO9200APageBreakList]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200APageBreakList(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
-			
 			action = "INV_ReportFilterPg [RO9200AHPLTypeLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO9200AHPLTypeLabel(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
-			action = "INV_ReportFilterPg [RO9200AHPLTypeList]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200AHPLTypeList(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");

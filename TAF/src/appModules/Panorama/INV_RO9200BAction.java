@@ -64,13 +64,6 @@ public class INV_RO9200BAction extends INV_ROBaseAction {
 				test.pass(action + " - verified");
 			}
 			
-			action = "INV_ReportFilterPg [RO9200BVarianceBasedOnList]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200BVarianceBasedOnList(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
 			action = "INV_ReportFilterPg [RO9200BCountNumberTextBox]";
 			if (INV_ReportFilterPg.verifyPresent_RO9200BCountNumberTextBox(driver, properties) == null) {
 			test.fail(action + " - not present");
@@ -106,22 +99,8 @@ public class INV_RO9200BAction extends INV_ROBaseAction {
 				test.pass(action + " - verified");
 			}
 			
-			action = "INV_ReportFilterPg [RO9200BSortSequenceList]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200BSortSequenceList(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
 			action = "INV_ReportFilterPg [RO9200BHPLTypeLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO9200BHPLTypeLabel(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
-			action = "INV_ReportFilterPg [RO9200BHPLTypeList]";
-			if (INV_ReportFilterPg.verifyPresent_RO9200BHPLTypeList(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");

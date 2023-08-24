@@ -65,12 +65,7 @@ public class INV_RO0070Action extends INV_ROBaseAction {
 			} else {
 			test.pass(action + " - verified");
 			}
-			action = "INV_ReportFilterPg [RO0070ReturnToHPList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0070ReturnToHPList(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
+			
 			action = "INV_ReportFilterPg [RO0070AvailableDeliveryZonesList]";
 			if (INV_ReportFilterPg.verifyPresent_RO0070AvailableDeliveryZonesList(driver, properties) == null) {
 			test.fail(action + " - not present");

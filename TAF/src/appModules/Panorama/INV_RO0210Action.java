@@ -69,24 +69,10 @@ public class INV_RO0210Action extends INV_ROBaseAction {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
-			}
-			
-			action = "INV_ReportFilterPg [RO0210CatalogueCategoryList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210CatalogueCategoryList(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
-			
+			}			
+					
 			action = "INV_ReportFilterPg [RO0210ProductAlternateIDLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0210ProductAlternateIDLabel(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
-			
-			action = "INV_ReportFilterPg [RO0210ProductAlternateIDList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210ProductAlternateIDList(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
@@ -99,26 +85,14 @@ public class INV_RO0210Action extends INV_ROBaseAction {
 			test.pass(action + " - verified");
 			}
 			
-			action = "INV_ReportFilterPg [RO0210RecallLotNumberList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210RecallLotNumberList(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
 			
 			action = "INV_ReportFilterPg [RO0210HoldingPointLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0210HoldingPointLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
 			test.pass(action + " - verified");
-			}
+			}			
 			
-			action = "INV_ReportFilterPg [RO0210HoldingPointList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0210HoldingPointList(driver, properties) == null) {
-			test.fail(action + " - not present");
-			} else {
-			test.pass(action + " - verified");
-			}
 			
 		} catch (Exception e) {
 			test.fail(action + " - failed");

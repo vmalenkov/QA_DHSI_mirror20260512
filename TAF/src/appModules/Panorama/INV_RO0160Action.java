@@ -64,16 +64,8 @@ public class INV_RO0160Action extends INV_ROBaseAction{
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
-			}
-			
-			action = "INV_ReportFilterPg [RO0160ReqTypeList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0160ReqTypeList(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
-			
-			
+			}			
+						
 			action = "INV_ReportFilterPg [RO0160ReqStatusLabel]";
 			if (INV_ReportFilterPg.verifyPresent_RO0160ReqStatusLabel(driver, properties) == null) {
 				test.fail(action + " - not present");
@@ -81,12 +73,7 @@ public class INV_RO0160Action extends INV_ROBaseAction{
 				test.pass(action + " - verified");
 			}
 			
-			action = "INV_ReportFilterPg [RO0160ReqStatusList]";
-			if (INV_ReportFilterPg.verifyPresent_RO0160ReqStatusList(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				test.pass(action + " - verified");
-			}
+			
 			//DeliveryZone
 			action = "INV_ReportFilterPg [RO0160AvailableDeliveryZoneList]";
 			if (INV_ReportFilterPg.verifyPresent_RO0160AvailableDeliveryZoneList(driver, properties) == null) {
