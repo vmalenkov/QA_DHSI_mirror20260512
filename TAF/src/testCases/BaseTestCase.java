@@ -1,17 +1,9 @@
 package testCases;
 
-import java.io.IOException;
-
 import org.openqa.selenium.WebDriver;
-
-import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
-import com.aventstack.extentreports.Status;
-
 import appModules.BaseAction;
 import utility.Properties;
-import utility.ScreenShot;
-import utility.SqLiteUtil;
 import utility.Util;
 
 public class BaseTestCase {
