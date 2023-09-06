@@ -453,6 +453,7 @@ public class VerifyPatient extends BaseTestCase {
 
 			action = "Review Page - [Submit Immunizations]";
 			appModules.ICON.ReviewPageAction.submitImmunizations(driver, properties, test);
+			Thread.sleep(properties.waitLong*2);
 			action = "Submission Complete Page - [Map Reference Number]";
 			appModules.ICON.SubmissionCompletePageAction.extractReferenceNumber(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber)-1, 1));
 

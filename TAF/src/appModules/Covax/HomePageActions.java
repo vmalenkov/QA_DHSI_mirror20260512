@@ -88,7 +88,7 @@ public class HomePageActions extends BaseAction{
 			pageObjects.Covax.Home home = (pageObjects.Covax.Home)BasePage.getWebPage(pageObjects.Covax.Home.PAGE, driver);
 			navigateToJob(driver, properties, test);
 			action = "Verify appointment job created in Covax";
-			String confirmationCodeXpath = "//tbody[contains(@style,'counter-reset:row-number 0')]//tr[contains(@class,'slds-hint-parent')]//td[contains(@role,'gridcell')]//lightning-primitive-cell-factory[contains(@data-label,'Confirmation Number')]//span[contains(@class,'slds-grid slds-grid_align-spread')]//div[contains(@class,'slds-truncate')]//lightning-primitive-custom-cell//lst-formatted-text[contains(text(),'" + ProxyInfoPageActions.confirmationCode + ".2')]";
+			String confirmationCodeXpath = "//tbody[@style='counter-reset:row-number 0']//tr[@class='slds-hint-parent']//td[@role='gridcell']//lightning-primitive-cell-factory[@data-label='Confirmation Number']//span[@class='slds-grid slds-grid_align-spread']//div[@class='slds-truncate']//lightning-primitive-custom-cell//lst-formatted-text//span[@title='" + ProxyInfoPageActions.confirmationCode + ".2']";
 			do {
 				try{
 					jobDisplayed = driver.findElement(By.xpath(confirmationCodeXpath)).isDisplayed();
@@ -106,7 +106,7 @@ public class HomePageActions extends BaseAction{
 				List<WebElement> listOfElements = null;
 				do {
 					try{
-						listOfElements = driver.findElements(By.xpath("//lst-formatted-text[contains(text(),'Pending Allocation')]"));
+						listOfElements = driver.findElements(By.xpath("//lst-formatted-text//span[contains(text(),'Pending Allocation')]"));
 						home.click_RefreshButton(properties);
 						Thread.sleep(properties.waitLong);
 						count++;
