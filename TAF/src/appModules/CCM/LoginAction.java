@@ -62,20 +62,7 @@ public class LoginAction extends BaseAction{
 			  } else {
 				  test.fail(action + " - not present");
 			  }
-			Thread.sleep(properties.waitShort * 5);
-			action = "Verify Contact Tracing title present";
-			if(login.verifyPresent_ContactTracingLabel(driver, properties)!=null) {
-				  test.pass(action);
-				  
-				  //Thread.sleep(Properties.waitLong * 4);
-			  }else {
-				  test.fail(action + " - not present");
-			  }
-			try {
-			     ModulesAction.closeAllTabs(driver, properties, test);
-			}catch (NoSuchElementException e){
-				
-			}
+
 		}catch (Exception e){
 			test.fail(action + " - failed");
 			throw e;

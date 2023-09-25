@@ -1,18 +1,11 @@
 package testCases.CCM;
 
 import java.io.IOException;
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
-
-import org.openqa.selenium.Alert;
-import org.openqa.selenium.NoAlertPresentException;
-import org.openqa.selenium.UnhandledAlertException;
 import org.openqa.selenium.WebDriver;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
-import appModules.BaseAction;
 import testCases.BaseTestCase;
 import utility.ExcelUtils;
 import utility.Properties;
@@ -59,16 +52,20 @@ public class Login extends BaseTestCase{
 			// Thread.sleep(60000);
 			result = "Pass";
 
-			action = "LoginPage";
-			// driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber)-1,
-			// 3));
-			driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));//.navigate().to
+			action = "Login";
+
+			driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));
 						
 			appModules.CCM.LoginAction.Login(driver, properties, test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 
-			            
+			action = "Validate HomePage";
+			appModules.CCM.HomePageActions.ValidateHomePage(driver, test, properties);
+			
+			action = "close All Open Tabs";
+			appModules.CCM.HomePageActions.closeAllTabs(driver, properties, test);
+						
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}

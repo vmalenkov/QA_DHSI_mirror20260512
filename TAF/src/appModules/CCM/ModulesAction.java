@@ -237,39 +237,24 @@ public class ModulesAction extends BaseAction{
 		
 		try{
 			pageObjects.CCM.Modules modules = (pageObjects.CCM.Modules)BasePage.getWebPage(pageObjects.CCM.Modules.PAGE, driver);
-			verifyHomeScreenDisplay(driver, properties, test);
+			
 			modules.click_SearchButton(properties);
-			Thread.sleep(properties.waitShort);
+			
 			action = "Enter search text";
 			if(modules.verifyPresent_GlobalSearchTextBox(driver, properties)!=null) {
 				  modules.fill_GlobalSearchTextBox(searchString, 100);
-				  Thread.sleep(properties.waitShort);
-				  String searchResult = ".//span[@title='" + searchString + "']";
-				  WebElement searchList = driver.findElement(By.xpath(searchResult));
-				  Thread.sleep(properties.waitShort);
-				  searchList.click();
+				  
+				  
+				  action = "Navigate search result";
+				  String searchResultLocator = ".//span[@title='" + searchString + "']";
+				  WebElement searchWebElement = driver.findElement(By.xpath(searchResultLocator));
+				  //Thread.sleep(properties.waitShort);
+				  searchWebElement.click();
 				  test.pass(action);
-				  //Thread.sleep(Properties.waitLong * 4);
+				  
 			  }else {
 				  test.fail(action + " - not present");
 			  }
-		}catch (Exception e){
-			test.fail(action + " - failed");
-			throw e;
-		}
-	}
-	
-	public static void closeAllTabs(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
-		String action = "";
-		try{
-			pageObjects.CCM.Modules modules = (pageObjects.CCM.Modules)BasePage.getWebPage(pageObjects.CCM.Modules.PAGE, driver);
-			action = "Close all tabs";
-			String closeButton = ".//div[@data-aura-class='oneConsoleTabContainer']//button[contains(@title,'Close')]";
-			List<WebElement> closeButtons = driver.findElements(By.xpath(closeButton));
-			for(int i=0; i<closeButtons.size()-1; i++) {
-				modules.click_CloseButton(properties);
-				Thread.sleep(properties.waitShort*2);
-			}
 		}catch (Exception e){
 			test.fail(action + " - failed");
 			throw e;

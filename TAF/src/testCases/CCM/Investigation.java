@@ -28,6 +28,10 @@ public class Investigation extends BaseTestCase{
 			result = "Pass";
 			action = "Search investigation";
 			appModules.CCM.InvestigationAction.SearchInvestigation(driver, properties, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)));
+			
+			action = "Validate investigation Details Page";
+			appModules.CCM.InvestigationDetailsActions.ValidateInvestigationDetailsPg(driver, test, properties);
+			
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}

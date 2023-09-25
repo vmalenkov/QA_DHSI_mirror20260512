@@ -50,10 +50,14 @@ public class Client extends BaseTestCase{
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
-			// Thread.sleep(60000);
+			
 			result = "Pass";
 			action = "Search Client";
 			appModules.CCM.ClientsActions.SearchClient(driver, properties, test, (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)));
+			
+			action = "Validate Client Details Page";
+			appModules.CCM.ClientDetailsActions.ValidateClientDetails(driver, test, properties);
+			
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
