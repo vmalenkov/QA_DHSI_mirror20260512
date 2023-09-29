@@ -113,10 +113,12 @@ public class TestEngine {
 		System.out.println("Thread ID = " + Thread.currentThread().getId());
 		System.out.println("p.driver = " + properties.driver.toString());
 		ExcelUtils ExcelUtils = new ExcelUtils();
-		int totalTCCount = ExcelUtils.setExcelFile(properties.testSuite, "TestCases");
+//		int totalTCCount = ExcelUtils.setExcelFile(properties.testSuite, "TestCases");
+		int totalTCCount = ExcelUtils.setExcelFile(properties.testSuite, "TestCases") - 1;//JZ:remove 1st row(header) in testcases tab
 		
 		//while (i < ExcelUtils.setExcelFile(properties.testSuite, "TestCases")) {
-		while (i < totalTCCount) {
+//		while (i < totalTCCount) {
+		while (i <= totalTCCount) {//JZ:remove 1st row(header) in testcases tab
 			ExcelUtils.setExcelSheet("TestCases");
 			Boolean dependOnFail = false;
 			//int totalTCCount = ExcelUtils.getRowCount("TestCases");
