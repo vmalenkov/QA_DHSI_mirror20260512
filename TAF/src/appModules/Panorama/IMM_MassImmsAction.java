@@ -247,7 +247,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  //Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitShort);
 			  
 			  action = "Click select Lot Number button";
 			  
@@ -258,7 +258,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  //Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitShort);
 			  
 			  action = "Select Lot Number";
 			  massImms.waitForDisabledElement(driver, massImms.getElement_LotNumberLabel(driver, properties), properties);
@@ -269,7 +269,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  //Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitShort);
 			  
 			  action = "Click select route button";
 			  massImms.waitForDisabledElement(driver, massImms.getElement_RouteButton(driver, properties), properties);
@@ -279,7 +279,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  //Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitShort);
 			  
 			  action = "Select route";
 			  massImms.waitForDisabledElement(driver, massImms.getElement_RouteLabel(driver, properties), properties);
@@ -291,7 +291,7 @@ public class IMM_MassImmsAction extends BaseAction{
 		     }
 			  
 			  
-			  //Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitShort);
 			  massImms.waitForDisabledElement(driver, massImms.getElement_ReasonButton(driver, properties), properties);
 			  action = "Click select Reason button";
 			  if(massImms.verifyPresent_ReasonButton(driver, properties)!= null) {
@@ -300,7 +300,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  //Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitShort);
 			  
 			  action = "Select Reason";
 			  massImms.waitForDisabledElement(driver, massImms.getElement_ReasonLabel(driver, properties), properties);
@@ -311,7 +311,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  //Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitShort);
 			  
 			  action = "Click Apply agent button";
 			  massImms.waitForDisabledElement(driver, massImms.getElement_ApplyAgentButton(driver, properties), properties);

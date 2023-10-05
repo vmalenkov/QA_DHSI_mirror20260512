@@ -237,38 +237,6 @@ public class BaseAction {
 		}
 		return false;
 	}
-	
-	public static void switchToNewWindow(WebDriver driver, Properties properties, String winHandleSwitchFrom) throws IOException {
-	try {
-			for(String winHandle : driver.getWindowHandles())
-			{
-				if(!winHandle.equals(winHandleSwitchFrom))
-				{
-					driver.switchTo().window(winHandle);
-					Util.printLog(null,
-							String.format("#switchToWindow() : title=%s ; url=%s", driver.getTitle(), driver.getCurrentUrl()),
-							6, properties);
-				}
-			}
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} 
-	}
-	
-	public static String getCurrentWindow(WebDriver driver, Properties properties) throws IOException {
-	try {
-			String winHandleCurrent = properties.driver.getWindowHandle();		
-			Util.printLog(null,
-					String.format("#currentWindow() : title=%s ; url=%s", driver.getTitle(), driver.getCurrentUrl()),
-					6, properties);
-            return winHandleCurrent;
-		} catch (Exception e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-			return null;
-		} 
-	}
 
 	public static void clickOverridelink(WebDriver driver) {
 		try {
@@ -426,7 +394,8 @@ public class BaseAction {
 		Util.printLog(test, "	fileName: " + fileName, 6, properties);
 		try {
 			action = parentAction + " [File Upload Dialog]";
-			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		    WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+			//WebDriverWait wait = new WebDriverWait(driver, 10);
 			wait.until(ExpectedConditions.alertIsPresent());
 
 			Alert alert = driver.switchTo().alert();
@@ -871,17 +840,14 @@ public class BaseAction {
 
 		                    Cell currentCell = cellIterator.next();
 		                    
-		                    // JZ - Selenium 4.10.0
-//		                    if (currentCell.getCellType() == CellType.STRING) {
-		                    if (currentCell.getCellTypeEnum() == CellType.STRING) {
+		                    if (currentCell.getCellType() == CellType.STRING) {
 		                        //System.out.print(currentCell.getStringCellValue() + "--");
 		                    	report = report.concat(currentCell.getStringCellValue() + " | ");
-		                    	// JZ - Selenium 4.10.0
-//		                    } else if (currentCell.getCellType() == CellType.NUMERIC) {
-		                    } else if (currentCell.getCellTypeEnum() == CellType.NUMERIC) {
+		                    } else if (currentCell.getCellType() == CellType.NUMERIC) {
 		                        //System.out.print(currentCell.getNumericCellValue() + "--");
 		                    	report = report.concat(String.valueOf(currentCell.getNumericCellValue()) + " | ");
 		                    }
+
 		                }
 		                report = report.concat("\n");
 		                //System.out.println();

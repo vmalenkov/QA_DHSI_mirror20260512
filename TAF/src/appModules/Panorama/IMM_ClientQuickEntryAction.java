@@ -13,6 +13,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -182,6 +183,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  }
 			  
 			  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(30)); 
+			  //WebDriverWait wait = new WebDriverWait(driver, 30); 
 			  WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(".//*[@id='actionMenuSearch:commandButtonId']")));
 			     
 			  action = "Search Client Page [Click Client Quick Entry button]";
@@ -305,6 +307,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
 			  }
 			  //Thread.sleep(Properties.waitLong);
 			  WebDriverWait wait1 = new WebDriverWait(driver, Duration.ofSeconds(60)); 
+			  //WebDriverWait wait1 = new WebDriverWait(driver, 60); 
 			  WebElement element1 = wait1.until(ExpectedConditions.elementToBeClickable(By.xpath(".//*[@id='actionMenuSave:commandButtonId']")));
 			  
               String winHandleBefore = driver.getWindowHandle();
@@ -540,6 +543,7 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
                       }
                      
                      WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60)); 
+                     //WebDriverWait wait = new WebDriverWait(driver,60); 
        			     WebElement element = wait.until(ExpectedConditions.elementToBeClickable(By.xpath(".//*[@id='actionMenuSearch:commandButtonId']")));
 
                      action = "Search Client Page [Click Client Quick Entry button]";
@@ -595,8 +599,20 @@ public class IMM_ClientQuickEntryAction extends BaseAction{
                           quickEntryPage.click_ConfirmDuplicateButton(properties);
                           driver.switchTo().window(winHandleBefore);
                       }
-                     
-                      wait.until(ExpectedConditions.visibilityOf(quickEntryPage.getElement_ClientSetInContextLabel(driver, properties)));
+                      
+                      int count = 0;
+                      do {
+                    	  Thread.sleep(properties.waitLong);
+	                      try {
+	                    	  ExpectedCondition<WebElement> clientSaved = ExpectedConditions.visibilityOf(quickEntryPage.getElement_ClientSetInContextLabel(driver, properties));
+	                    	  if(clientSaved != null)
+	                    		  break;
+	                          //wait.until(ExpectedConditions.visibilityOf(quickEntryPage.getElement_ClientSetInContextLabel(driver, properties)));
+	                      } catch(NullPointerException e) {
+	                    	  
+	                      }
+	                      count++;
+                      }while(count < 25);
                       action = "Client Quick Entry Page [Verify Client Saved successfully]";
                       if(quickEntryPage.getText_ClientSetInContextLabel().contains(Client.LastName)) {
                     	 //quickEntryPage.getText_ClientSetInContextLabel().contains(Client.LastName);
