@@ -684,7 +684,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
-			  Thread.sleep(properties.waitShort);
+			  //Thread.sleep(properties.waitShort);
 			  if(massImms.getElement_ConfirmButton(driver, properties) != null)
 			    {
 				  massImms.click_ConfirmButton(properties);
@@ -694,7 +694,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			  //Thread.sleep(properties.waitShort);
 			  
 			  //element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div/div/div[2]/span")));
-			  element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']")));
+			  //element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//span[@class='ui-growl-title']")));
 			  action = "Verify immunizations saved successfully";
 			  if(massImms.verifyPresent_ImmsSavedLabel(driver, properties)!= null) {
 				  if(massImms.getText_ImmsSavedLabel().contains(massImms.defaultvalue_ImmsSavedLabel())) {
@@ -731,13 +731,13 @@ public class IMM_MassImmsAction extends BaseAction{
 			if(massImms.verifyPresent_CloseRecordImmButton(driver, properties)!= null)
 				massImms.click_CloseRecordImmButton(properties);
 			 }
-			catch(ElementNotVisibleException e1) {}
+			catch(ElementNotVisibleException | ElementNotInteractableException e1) {}
 			try
 			{
 			if(massImms.verifyPresent_CloseRecordConsentButton(driver, properties)!= null)
 				massImms.click_CloseRecordConsentButton(properties);
 			 }
-			catch(ElementNotVisibleException e2){}
+			catch(ElementNotVisibleException | ElementNotInteractableException e2){}
 			massImms.click_ReturnButton(properties);
 			throw e;
 		}
