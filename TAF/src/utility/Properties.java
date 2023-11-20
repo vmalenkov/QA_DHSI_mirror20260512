@@ -8,8 +8,7 @@ import ae.common.data.DataSet;
 
 ///Desc: Object to manage properties global for execution
 public class Properties {
-	
-	
+
 	public static String utilityPath = "././Common/XLS/AutomationEngineConfigurations.xlsx";
 	//public static final String ObjectRepositoryINV = "./Common/locators_inv.json";
 	//public static final String ObjectRepositoryIMM = "./Common/locators_imm.json";
@@ -69,6 +68,8 @@ public class Properties {
 	public String firePathPath = "";
 	
 	public String boReportRequest = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
+	
+	public appModules.IPHIS.IPHISParametersContainer iPHIS_PC = new appModules.IPHIS.IPHISParametersContainer();
 	
 	public Properties() {
 		try {

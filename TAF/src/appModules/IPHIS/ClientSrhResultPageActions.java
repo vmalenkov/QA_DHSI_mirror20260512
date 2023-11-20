@@ -15,41 +15,54 @@ public class ClientSrhResultPageActions extends BaseAction{
 		try {
 			pageObjects.IPHIS.ClientSrhResult ClientSrhResult = (pageObjects.IPHIS.ClientSrhResult)BasePage.getWebPage(pageObjects.IPHIS.ClientSrhResult.PAGE, driver);
 
-//			action = "In client search result page";
-//			if(ClientSrhResult.verifyPresent_ClientSrhResult_NoClientLabel(driver, properties) == null) {
-				
-				action = "Exact Name Match header in client search result page";
-				if(ClientSrhResult.verifyPresent_ExactNameMatch_HeaderTextBox(driver, properties)!=null) {
-					  test.pass(action + " - verified. Client search return result");
-				  }else {
-					  test.pass(action + " - not present");
-				  }
-				
-				action = "Details button in client search result page";
-				if(ClientSrhResult.verifyPresent_DetailButton(driver, properties)!=null) {
-					  test.pass(action + " - verified. Client search return result");
-				  }else {
-					  test.pass(action + " - not present");
-				  }
-
-//				test.pass(action + " - Found client(s) meet your search criteria");
-//			  }else {
-//				  test.fail(action + " - No clients meet your search criteria");
-//			  }
-
+			action = "Details button in 1st record from client search result page";
+			if(ClientSrhResult.verifyPresent_Detail_1st_ClientButton(driver, properties)!=null) {
+				  test.pass(action + " - verified. Client search return result");
+			 }else {
+				  test.pass(action + " - not present");
+			 }
 		} catch (Exception e) {		
 			test.fail(action + " - verified failed: " + e.getMessage());	
 			e.printStackTrace();
 		}
 	}
 	
-	public static void clickClientDetails(WebDriver driver, Properties properties, ExtentTest test) {
+	public static void getClientID(WebDriver driver, Properties properties, ExtentTest test) {
+		String action = "";
+		try {
+			pageObjects.IPHIS.ClientSrhResult ClientSrhResult = (pageObjects.IPHIS.ClientSrhResult)BasePage.getWebPage(pageObjects.IPHIS.ClientSrhResult.PAGE, driver);
+
+			action = "retrieve Client ID from 1st client record in Client Search result page";
+			String stClientID = ClientSrhResult.getText_ClientID_1st_ClientWebElement();
+			properties.iPHIS_PC.setClientID(stClientID);
+			test.pass(action + " - pass");
+		} catch (Exception e) {
+			test.fail(action + " - failed: " + e.getMessage());	
+			e.printStackTrace();
+		}
+	}
+	
+	public static void clickClient_Select(WebDriver driver, Properties properties, ExtentTest test) {
+		String action = "";
+		try {
+			pageObjects.IPHIS.ClientSrhResult ClientSrhResult = (pageObjects.IPHIS.ClientSrhResult)BasePage.getWebPage(pageObjects.IPHIS.ClientSrhResult.PAGE, driver);
+			
+			action = "click Select button from 1st client record in Client Search result page";
+			ClientSrhResult.click_Select_1st_ClientButton_JavascriptExecutor(driver, properties);
+			test.pass(action + " - pass");
+		} catch (Exception e) {
+			test.fail(action + " - failed: " + e.getMessage());	
+			e.printStackTrace();
+		}
+	}
+	
+	public static void clickClient_Details(WebDriver driver, Properties properties, ExtentTest test) {
 		String action = "";
 		try {
 			pageObjects.IPHIS.ClientSrhResult ClientSrhResult = (pageObjects.IPHIS.ClientSrhResult)BasePage.getWebPage(pageObjects.IPHIS.ClientSrhResult.PAGE, driver);
 			
 			action = "click Details button from 1st client record in Client Search result page";
-			ClientSrhResult.click_DetailButton_JavascriptExecutor(driver, properties);
+			ClientSrhResult.click_Detail_1st_ClientButton_JavascriptExecutor(driver, properties);
 			test.pass(action + " - pass");
 		} catch (Exception e) {
 			test.fail(action + " - failed: " + e.getMessage());	

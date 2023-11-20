@@ -28,6 +28,15 @@ private WebElement OutbreakNameTextBox;
 @SearchWith (inPage = CaseSrh.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchButton")
 private WebElement SearchButton;
 
+@SearchWith (inPage = CaseSrh.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientIDTextBox")
+private WebElement ClientIDTextBox;
+
+@SearchWith (inPage = CaseSrh.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientSubSrh_SearchButton")
+private WebElement ClientSubSrh_SearchButton;
+
+@SearchWith (inPage = CaseSrh.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientSubSrh_ClientSelectButton")
+private WebElement ClientSubSrh_ClientSelectButton;
+
 public boolean verifyAttribute_OutbreakTypeDropDown(String attributeName, String expectedValue){
 if(OutbreakTypeDropDown.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
@@ -224,6 +233,201 @@ return waitForObject(driver, properties, CaseSrh.PAGE, "SearchButton");
 return null;
 }
 }
+
+public void fill_ClientIDTextBox(String expectedValue, long millis) throws Exception {
+ClientIDTextBox.clear();
+if(expectedValue.trim().length()>0){
+ClientIDTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ClientIDTextBox(Properties properties){
+ClientIDTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientIDTextBox(Properties properties){
+ClientIDTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ClientIDTextBox(){
+return ClientIDTextBox.getAttribute("value");
+}
+
+public void assertText_ClientIDTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ClientIDTextBox.getText());
+}
+
+public boolean verifyText_ClientIDTextBox(String expectedValue){
+if(ClientIDTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ClientIDTextBox(String attributeName, String expectedValue){
+if(ClientIDTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ClientIDTextBox(WebDriver driver, Properties properties){
+if (getElement_ClientIDTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(CaseSrh.PAGE, "ClientIDTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientIDTextBox(driver, properties)==null) return null;
+}
+ClientIDTextBox.isDisplayed();
+return ClientIDTextBox;
+}
+
+public WebElement verifyEnabled_ClientIDTextBox(Properties properties) throws Exception {
+try{
+ClientIDTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ClientIDTextBox.isEnabled()) {
+throw new Exception("ClientIDTextBox is not Enabled");
+}
+return ClientIDTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientIDTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, CaseSrh.PAGE, "ClientIDTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ClientIDTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientIDTextBox).perform();
+ClientIDTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientSubSrh_SearchButton(Properties properties){
+ClientSubSrh_SearchButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientSubSrh_SearchButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientSubSrh_SearchButton).click(ClientSubSrh_SearchButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientSubSrh_SearchButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ClientSubSrh_SearchButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ClientSubSrh_SearchButton(String attributeName, String expectedValue){
+if(ClientSubSrh_SearchButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ClientSubSrh_SearchButton(WebDriver driver, Properties properties){
+if (getElement_ClientSubSrh_SearchButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(CaseSrh.PAGE, "ClientSubSrh_SearchButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientSubSrh_SearchButton(driver, properties)==null) return null;
+}
+ClientSubSrh_SearchButton.isDisplayed();
+return ClientSubSrh_SearchButton;
+}
+
+public WebElement verifyEnabled_ClientSubSrh_SearchButton(Properties properties) throws Exception {
+try{
+ClientSubSrh_SearchButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ClientSubSrh_SearchButton.isEnabled()) {
+throw new Exception("ClientSubSrh_SearchButton is not Enabled");
+}
+return ClientSubSrh_SearchButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientSubSrh_SearchButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, CaseSrh.PAGE, "ClientSubSrh_SearchButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_ClientSubSrh_ClientSelectButton(Properties properties){
+ClientSubSrh_ClientSelectButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientSubSrh_ClientSelectButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientSubSrh_ClientSelectButton).click(ClientSubSrh_ClientSelectButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientSubSrh_ClientSelectButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ClientSubSrh_ClientSelectButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ClientSubSrh_ClientSelectButton(String attributeName, String expectedValue){
+if(ClientSubSrh_ClientSelectButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ClientSubSrh_ClientSelectButton(WebDriver driver, Properties properties){
+if (getElement_ClientSubSrh_ClientSelectButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(CaseSrh.PAGE, "ClientSubSrh_ClientSelectButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientSubSrh_ClientSelectButton(driver, properties)==null) return null;
+}
+ClientSubSrh_ClientSelectButton.isDisplayed();
+return ClientSubSrh_ClientSelectButton;
+}
+
+public WebElement verifyEnabled_ClientSubSrh_ClientSelectButton(Properties properties) throws Exception {
+try{
+ClientSubSrh_ClientSelectButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ClientSubSrh_ClientSelectButton.isEnabled()) {
+throw new Exception("ClientSubSrh_ClientSelectButton is not Enabled");
+}
+return ClientSubSrh_ClientSelectButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientSubSrh_ClientSelectButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, CaseSrh.PAGE, "ClientSubSrh_ClientSelectButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -241,6 +445,24 @@ test.pass(action + " - verified");
 }
 action = "CaseSrh [SearchButton]";
 if (verifyPresent_SearchButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "CaseSrh [ClientIDTextBox]";
+if (verifyPresent_ClientIDTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "CaseSrh [ClientSubSrh_SearchButton]";
+if (verifyPresent_ClientSubSrh_SearchButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "CaseSrh [ClientSubSrh_ClientSelectButton]";
+if (verifyPresent_ClientSubSrh_ClientSelectButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

@@ -270,6 +270,24 @@ public class BaseAction {
 		} 
 	}
 
+	public static void switchToFrame(WebDriver driver, Properties properties, boolean tofaultContent, String stFrameName) throws IOException {
+	try {
+		if (tofaultContent)
+			driver.switchTo().defaultContent();
+		
+//		driver.switchTo().frame("bottom"); 
+		driver.switchTo().frame(stFrameName); 
+		
+		Util.printLog(null,
+				String.format("#switchToFrame(): defaultContent=%s; Name=%s", tofaultContent, stFrameName),
+				6, properties);
+		
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} 
+	}
+	
 	public static void clickOverridelink(WebDriver driver) {
 		try {
 		if (driver.getPageSource().contains("Continue to this website (not recommended)")) {
@@ -872,13 +890,13 @@ public class BaseAction {
 		                    Cell currentCell = cellIterator.next();
 		                    
 		                    // JZ - Selenium 4.10.0
-		                    if (currentCell.getCellType() == CellType.STRING) {
-//		                    if (currentCell.getCellTypeEnum() == CellType.STRING) {
+//		                    if (currentCell.getCellType() == CellType.STRING) {
+		                    if (currentCell.getCellTypeEnum() == CellType.STRING) {
 		                        //System.out.print(currentCell.getStringCellValue() + "--");
 		                    	report = report.concat(currentCell.getStringCellValue() + " | ");
 		                    	// JZ - Selenium 4.10.0
-		                    } else if (currentCell.getCellType() == CellType.NUMERIC) {
-//		                    } else if (currentCell.getCellTypeEnum() == CellType.NUMERIC) {
+//		                    } else if (currentCell.getCellType() == CellType.NUMERIC) {
+		                    } else if (currentCell.getCellTypeEnum() == CellType.NUMERIC) {
 		                        //System.out.print(currentCell.getNumericCellValue() + "--");
 		                    	report = report.concat(String.valueOf(currentCell.getNumericCellValue()) + " | ");
 		                    }
