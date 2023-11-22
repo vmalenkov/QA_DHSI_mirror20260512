@@ -21,7 +21,7 @@ public static final String ObjectRepositoryJSON = "../TAF/common/locators_CPP.js
 
 @SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TitleLabel")
 private WebElement TitleLabel;
-private String defaultvalue_TitleLabel = "COVID-19 vaccine booster dose";
+private String defaultvalue_TitleLabel = "COVID-19 vaccine next dose";
 public String defaultvalue_TitleLabel (){
 return defaultvalue_TitleLabel;
 }
@@ -71,6 +71,18 @@ public String defaultvalue_EligibleForBoosterLabel (){
 return defaultvalue_EligibleForBoosterLabel;
 }
 
+
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "BookingNextDoseLabel")
+private WebElement BookingNextDoseLabel;
+
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NextDoseYesLabel")
+private WebElement NextDoseYesLabel;
+
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NextDoseNoLabel")
+private WebElement NextDoseNoLabel;
+
+@SearchWith (inPage = Booster.PAGE, locatorsFile = ObjectRepositoryJSON, name = "InfantEligibilityGroupLabel")
+private WebElement InfantEligibilityGroupLabel;
 
 public void click_TitleLabel(Properties properties){
 TitleLabel.click();
@@ -905,6 +917,326 @@ builder.moveToElement(EligibleForBoosterLabel).perform();
 EligibleForBoosterLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void click_BookingNextDoseLabel(Properties properties){
+BookingNextDoseLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_BookingNextDoseLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(BookingNextDoseLabel).click(BookingNextDoseLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_BookingNextDoseLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", BookingNextDoseLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_BookingNextDoseLabel(){
+return BookingNextDoseLabel.getText();
+}
+
+public void assertText_BookingNextDoseLabel(String expectedValue){
+Assert.assertEquals(expectedValue, BookingNextDoseLabel.getText());
+}
+
+public boolean verifyText_BookingNextDoseLabel(String expectedValue){
+if(BookingNextDoseLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_BookingNextDoseLabel(String attributeName, String expectedValue){
+if(BookingNextDoseLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_BookingNextDoseLabel(WebDriver driver, Properties properties){
+if (getElement_BookingNextDoseLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Booster.PAGE, "BookingNextDoseLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_BookingNextDoseLabel(driver, properties)==null) return null;
+}
+BookingNextDoseLabel.isDisplayed();
+return BookingNextDoseLabel;
+}
+
+public WebElement verifyEnabled_BookingNextDoseLabel(Properties properties) throws Exception {
+try{
+BookingNextDoseLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!BookingNextDoseLabel.isEnabled()) {
+throw new Exception("BookingNextDoseLabel is not Enabled");
+}
+return BookingNextDoseLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_BookingNextDoseLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Booster.PAGE, "BookingNextDoseLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_BookingNextDoseLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(BookingNextDoseLabel).perform();
+BookingNextDoseLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NextDoseYesLabel(Properties properties){
+NextDoseYesLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NextDoseYesLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NextDoseYesLabel).click(NextDoseYesLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NextDoseYesLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NextDoseYesLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NextDoseYesLabel(){
+return NextDoseYesLabel.getText();
+}
+
+public void assertText_NextDoseYesLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NextDoseYesLabel.getText());
+}
+
+public boolean verifyText_NextDoseYesLabel(String expectedValue){
+if(NextDoseYesLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NextDoseYesLabel(String attributeName, String expectedValue){
+if(NextDoseYesLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NextDoseYesLabel(WebDriver driver, Properties properties){
+if (getElement_NextDoseYesLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Booster.PAGE, "NextDoseYesLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NextDoseYesLabel(driver, properties)==null) return null;
+}
+NextDoseYesLabel.isDisplayed();
+return NextDoseYesLabel;
+}
+
+public WebElement verifyEnabled_NextDoseYesLabel(Properties properties) throws Exception {
+try{
+NextDoseYesLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NextDoseYesLabel.isEnabled()) {
+throw new Exception("NextDoseYesLabel is not Enabled");
+}
+return NextDoseYesLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NextDoseYesLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Booster.PAGE, "NextDoseYesLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NextDoseYesLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NextDoseYesLabel).perform();
+NextDoseYesLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NextDoseNoLabel(Properties properties){
+NextDoseNoLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NextDoseNoLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NextDoseNoLabel).click(NextDoseNoLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NextDoseNoLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NextDoseNoLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NextDoseNoLabel(){
+return NextDoseNoLabel.getText();
+}
+
+public void assertText_NextDoseNoLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NextDoseNoLabel.getText());
+}
+
+public boolean verifyText_NextDoseNoLabel(String expectedValue){
+if(NextDoseNoLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NextDoseNoLabel(String attributeName, String expectedValue){
+if(NextDoseNoLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NextDoseNoLabel(WebDriver driver, Properties properties){
+if (getElement_NextDoseNoLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Booster.PAGE, "NextDoseNoLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NextDoseNoLabel(driver, properties)==null) return null;
+}
+NextDoseNoLabel.isDisplayed();
+return NextDoseNoLabel;
+}
+
+public WebElement verifyEnabled_NextDoseNoLabel(Properties properties) throws Exception {
+try{
+NextDoseNoLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NextDoseNoLabel.isEnabled()) {
+throw new Exception("NextDoseNoLabel is not Enabled");
+}
+return NextDoseNoLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NextDoseNoLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Booster.PAGE, "NextDoseNoLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NextDoseNoLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NextDoseNoLabel).perform();
+NextDoseNoLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InfantEligibilityGroupLabel(Properties properties){
+InfantEligibilityGroupLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InfantEligibilityGroupLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(InfantEligibilityGroupLabel).click(InfantEligibilityGroupLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_InfantEligibilityGroupLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", InfantEligibilityGroupLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_InfantEligibilityGroupLabel(){
+return InfantEligibilityGroupLabel.getText();
+}
+
+public void assertText_InfantEligibilityGroupLabel(String expectedValue){
+Assert.assertEquals(expectedValue, InfantEligibilityGroupLabel.getText());
+}
+
+public boolean verifyText_InfantEligibilityGroupLabel(String expectedValue){
+if(InfantEligibilityGroupLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_InfantEligibilityGroupLabel(String attributeName, String expectedValue){
+if(InfantEligibilityGroupLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_InfantEligibilityGroupLabel(WebDriver driver, Properties properties){
+if (getElement_InfantEligibilityGroupLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Booster.PAGE, "InfantEligibilityGroupLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_InfantEligibilityGroupLabel(driver, properties)==null) return null;
+}
+InfantEligibilityGroupLabel.isDisplayed();
+return InfantEligibilityGroupLabel;
+}
+
+public WebElement verifyEnabled_InfantEligibilityGroupLabel(Properties properties) throws Exception {
+try{
+InfantEligibilityGroupLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!InfantEligibilityGroupLabel.isEnabled()) {
+throw new Exception("InfantEligibilityGroupLabel is not Enabled");
+}
+return InfantEligibilityGroupLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_InfantEligibilityGroupLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Booster.PAGE, "InfantEligibilityGroupLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_InfantEligibilityGroupLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(InfantEligibilityGroupLabel).perform();
+InfantEligibilityGroupLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -970,6 +1302,30 @@ test.pass(action + " - verified");
 }
 action = "Booster [EligibleForBoosterLabel]";
 if (verifyPresent_EligibleForBoosterLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Booster [BookingNextDoseLabel]";
+if (verifyPresent_BookingNextDoseLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Booster [NextDoseYesLabel]";
+if (verifyPresent_NextDoseYesLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Booster [NextDoseNoLabel]";
+if (verifyPresent_NextDoseNoLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Booster [InfantEligibilityGroupLabel]";
+if (verifyPresent_InfantEligibilityGroupLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

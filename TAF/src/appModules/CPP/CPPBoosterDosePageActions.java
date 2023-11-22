@@ -26,11 +26,28 @@ public class CPPBoosterDosePageActions extends BaseAction{
 							 test.fail(action);
 						 }
 						 break;
-			    case "booster dose":
-		    		 action = "Verify Booster Dose page and continue booking";
+			    case "next dose":
+		    		 action = "Verify next Dose page and continue booking";
+		    		 if(boosterDose.verifyPresent_ImmunocompromisedLabel(driver, properties) != null) 
 		    		 isBoosterDose = true;
 		    		 //if(boosterDose.verifyText_TitleLabel(boosterDose.defaultvalue_TitleLabel()) && boosterDose.verifyText_EligibleForBoosterLabel(boosterDose.defaultvalue_EligibleForBoosterLabel())) {
-					 if(boosterDose.verifyText_TitleLabel(boosterDose.defaultvalue_TitleLabel()) && boosterDose.verifyPresent_ImmunocompromisedLabel(driver, properties) == null) {
+					 //if(boosterDose.verifyText_TitleLabel(boosterDose.defaultvalue_TitleLabel()) && boosterDose.verifyPresent_ImmunocompromisedLabel(driver, properties) == null) {
+					if(boosterDose.verifyText_TitleLabel(boosterDose.defaultvalue_TitleLabel())) {
+						nthDoseBooking(driver, properties, test, immunocompromised, interval);
+					    test.pass(action);
+					 } else {
+						 test.fail(action);
+					 }
+					 break;
+			    case "next dose infant":
+		    		 action = "Verify next Dose page and continue booking";
+		    		 if(boosterDose.verifyPresent_BookingNextDoseLabel(driver, properties) != null)
+		    			boosterDose.click_NextDoseYesLabel(properties); 
+		    		 if(boosterDose.verifyPresent_InfantEligibilityGroupLabel(driver, properties) != null) 
+		    		 isBoosterDose = true;
+		    		 //if(boosterDose.verifyText_TitleLabel(boosterDose.defaultvalue_TitleLabel()) && boosterDose.verifyText_EligibleForBoosterLabel(boosterDose.defaultvalue_EligibleForBoosterLabel())) {
+					 //if(boosterDose.verifyText_TitleLabel(boosterDose.defaultvalue_TitleLabel()) && boosterDose.verifyPresent_ImmunocompromisedLabel(driver, properties) == null) {
+					if(boosterDose.verifyText_TitleLabel(boosterDose.defaultvalue_TitleLabel())) {
 						nthDoseBooking(driver, properties, test, immunocompromised, interval);
 					    test.pass(action);
 					 } else {
@@ -88,7 +105,7 @@ public class CPPBoosterDosePageActions extends BaseAction{
 		String action = "";
 		pageObjects.CPP.Booster boosterDose = (pageObjects.CPP.Booster)BasePage.getWebPage(pageObjects.CPP.Booster.PAGE, driver);
 		try {
-			action = "Click book booster dose button";
+			action = "Click book appointment button";
 			if(boosterDose.verifyPresent_BookAppointmentButton(driver, properties)!=null) {
 				boosterDose.click_BookAppointmentButton_JavascriptExecutor(driver, properties);
 				  test.pass(action);
@@ -106,7 +123,7 @@ public class CPPBoosterDosePageActions extends BaseAction{
 		pageObjects.CPP.Booster boosterDose = (pageObjects.CPP.Booster)BasePage.getWebPage(pageObjects.CPP.Booster.PAGE, driver);
 		pageObjects.CPP.Rebooking rebooking = (pageObjects.CPP.Rebooking)BasePage.getWebPage(pageObjects.CPP.Rebooking.PAGE, driver);
 		try {
-		 if(!isBoosterDose)	
+		 if(isBoosterDose)	
 		 selectBoosterDoseimmunocompromised(driver, properties, test, immunocompromised);
 		 //if(immunocompromised.toUpperCase().equals("NO") || isBoosterDose)
 		 //selectInterval(driver, properties, test, interval);
@@ -132,7 +149,7 @@ public class CPPBoosterDosePageActions extends BaseAction{
 		String action = "";
 		pageObjects.CPP.Booster boosterDose = (pageObjects.CPP.Booster)BasePage.getWebPage(pageObjects.CPP.Booster.PAGE, driver);
 		try {
-			action = "Select Booster Dose immunocompromised";
+			action = "Select next Dose immunocompromised";
 			if(!immunocompromised.equals("") && !immunocompromised.equals(null)) {
 				if(boosterDose.verifyPresent_ImmunocompromisedLabel(driver, properties)!=null) {
 				
