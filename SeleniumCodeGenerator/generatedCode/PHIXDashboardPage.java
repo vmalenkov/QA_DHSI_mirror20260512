@@ -17,7 +17,7 @@ import utility.ObjectRepository;
 public class PHIXDashboardPage extends  pageObjects.BasePage {
 
 public static final String PAGE = "PHIX.PHIXDashboardPage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_extentions.json";
 
 @SearchWith (inPage = PHIXDashboardPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HeaderTitleLabel")
 private WebElement HeaderTitleLabel;
