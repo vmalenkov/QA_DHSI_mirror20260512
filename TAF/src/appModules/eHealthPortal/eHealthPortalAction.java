@@ -3,6 +3,9 @@ package appModules.eHealthPortal;
 import java.awt.Robot;
 import java.awt.event.KeyEvent;
 
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+
 //import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 //import org.openqa.selenium.WebElement;
@@ -69,6 +72,47 @@ public class eHealthPortalAction extends BaseAction{
 		}
 	}
 	
+	public static void LoginPPECl(WebDriver driver, Properties properties, ExtentTest test, String user, String psw) throws Exception{
+		String action = "";
+		
+		try{
+			pageObjects.eHealthPortal.eHealthPortalPage eHealthPortalPage = (pageObjects.eHealthPortal.eHealthPortalPage)BasePage.getWebPage(pageObjects.eHealthPortal.eHealthPortalPage.PAGE, driver);
+			
+			action = "LoginPage_PPECl [eHealth Portal - Click Sign in Button]";
+		    eHealthPortalPage.click_SignInButton(properties);
+		    
+		    action = "LoginPage_PPECl [eHealth Portal - Click One Id Button]";
+		    eHealthPortalPage.click_OneIdButton(properties);
+			
+			action = "LoginPage_PPECl [eHealth Portal - Login Credentials]";
+			EnterCredentialsAndLoginCl(eHealthPortalPage,new String[]{ user, psw},properties);
+			test.pass(action + " - submitted");
+
+			//Manually enter security questions
+			flowPauseForManualEntry();
+			
+                   
+            if(eHealthPortalPage.getElement_PanoramaAUPButton(driver, properties) != null) {
+            action = "LoginPage_PPECl [eHealth Portal - Click accept agreement checkbox]";
+		    eHealthPortalPage.click_PanoramaAUPButton(properties);
+		    
+		    action = "LoginPage_PPECl [eHealth Portal - Click Continue Button]";
+		    eHealthPortalPage.click_ContinueTermsButton(properties);
+            }
+            
+			Thread.sleep(properties.waitShort);
+			
+			action = "LoginPage_PPECl [eHealth Portal - Click Continue Button]";
+		    eHealthPortalPage.click_PanoramaImmunizationPPEClLink(properties);
+		    
+		    Thread.sleep(properties.waitShort);
+			
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
 	public static void LoginPPE(WebDriver driver,Properties properties, ExtentTest test, String user, String psw) throws Exception{
 		String action = "";
 		
@@ -101,6 +145,22 @@ public class eHealthPortalAction extends BaseAction{
 		eHealthPortalPage.fill_LoginTextBox(credentials[0],0);
 		eHealthPortalPage.fill_PasswordTextBox(credentials[1],0);
 		eHealthPortalPage.click_PanoramaLoginButton(properties);
+	}
+	
+	public static void EnterCredentialsAndLoginCl(pageObjects.eHealthPortal.eHealthPortalPage eHealthPortalPage,String [] credentials, Properties properties) throws Exception{
+		eHealthPortalPage.fill_LoginIdTextBox(credentials[0],0);
+		eHealthPortalPage.fill_PasswordIdTextBox(credentials[1],0);
+		eHealthPortalPage.click_LoginIdButton(properties);
+	}
+	
+	public static void flowPauseForManualEntry() throws Exception{
+		JFrame frame = new JFrame();
+        frame.setVisible(true);
+        frame.toFront();
+        frame.setAlwaysOnTop(true);
+		JOptionPane.showMessageDialog(frame, "Enter PIN/Token and confirm", "Authentication", JOptionPane.INFORMATION_MESSAGE);
+		frame.setVisible(false);
+        frame.dispose();
 	}
 
 }

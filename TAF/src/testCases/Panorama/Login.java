@@ -14,6 +14,7 @@ import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
 import appModules.BaseAction;
+import appModules.eHealthPortal.eHealthPortalAction;
 import testCases.BaseTestCase;
 import utility.ExcelUtils;
 import utility.Properties;
@@ -35,6 +36,12 @@ public class Login extends BaseTestCase{
 			case "PPE":
 				result  = Login_PPE(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
 				break;	
+			case "PPECl":
+				result  = Login_PPECl(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
+				break;
+			case "PRODCl":
+				result  = Login_PRODCl(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
+				break;
 			case "DTE":
 				result  = Login_DTE(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
 				break;
@@ -115,6 +122,86 @@ public class Login extends BaseTestCase{
 				throw new Exception(action);
 			};            
 			// TODO: SecurityWeb/Portal
+			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, properties ,test,
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
+			//uncommented AK 20June2020 for GDC
+			//properties.host = "www.panorama.prod.ehealthontario.ca:8005";
+			if (test.getStatus() != Status.PASS) {
+				result = "Fail";
+			}
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+		}
+		Util.printLog(test,action + " - " + result,5,properties);
+		return result;
+
+	}
+	
+	public String Login_PRODCl(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
+			String result, String reportFolder) throws IOException {
+		String action = "";
+		try {
+			// Thread.sleep(60000);
+			result = "Pass";
+
+			action = "LoginPage_PRODCl [eHealth Portal URL]";
+			
+			driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));//.navigate().to
+
+		/*	appModules.eHealthPortal.eHealthPortalAction.LoginPPECl(driver, properties,test,
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2),
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)); */
+            //Manually enter security questions
+			eHealthPortalAction.flowPauseForManualEntry();
+			
+            action = "LoginPage_PRODCl [eHealth Portal - Panorama Window]";
+			if (appModules.BaseAction.waitForWindow(driver,"panorama|trpanoramadhir.prod",properties)) {    //for PROD
+			//	if (appModules.BaseAction.waitForWindow(driver,"trpanoramadhir.prod",properties)) {  //for TRAIN
+				test.pass(action + " - switch");
+			} else {
+				throw new Exception(action);
+			};            
+			// SecurityWeb/Portal
+			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, properties ,test,
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
+			//uncommented AK 20June2020 for GDC
+			//properties.host = "www.panorama.prod.ehealthontario.ca:8005";
+			if (test.getStatus() != Status.PASS) {
+				result = "Fail";
+			}
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+		}
+		Util.printLog(test,action + " - " + result,5,properties);
+		return result;
+
+	}
+	
+	public String Login_PPECl(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
+			String result, String reportFolder) throws IOException {
+		String action = "";
+		try {
+			// Thread.sleep(60000);
+			result = "Pass";
+
+			action = "LoginPage_PPECl [eHealth Portal URL]";
+			
+			driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));//.navigate().to
+
+			appModules.eHealthPortal.eHealthPortalAction.LoginPPECl(driver, properties,test,
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2),
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+            
+            action = "LoginPage_PPECl [eHealth Portal - Panorama Window]";
+			if (appModules.BaseAction.waitForWindow(driver,"panorama|trpanoramadhir.prod",properties)) {    //for PROD
+			//	if (appModules.BaseAction.waitForWindow(driver,"trpanoramadhir.prod",properties)) {  //for TRAIN
+				test.pass(action + " - switch");
+			} else {
+				throw new Exception(action);
+			};            
+			// SecurityWeb/Portal
 			appModules.Panorama.SecurityWebPortalAction.SubmitOrgAndRole(driver, properties ,test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
