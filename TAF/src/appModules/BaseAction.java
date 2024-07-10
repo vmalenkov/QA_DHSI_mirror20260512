@@ -890,13 +890,13 @@ public class BaseAction {
 		                    Cell currentCell = cellIterator.next();
 		                    
 		                    // JZ - Selenium 4.10.0
-//		                    if (currentCell.getCellType() == CellType.STRING) {
-		                    if (currentCell.getCellTypeEnum() == CellType.STRING) {
+		                    if (currentCell.getCellType() == CellType.STRING) {
+//		                    if (currentCell.getCellTypeEnum() == CellType.STRING) {
 		                        //System.out.print(currentCell.getStringCellValue() + "--");
 		                    	report = report.concat(currentCell.getStringCellValue() + " | ");
 		                    	// JZ - Selenium 4.10.0
-//		                    } else if (currentCell.getCellType() == CellType.NUMERIC) {
-		                    } else if (currentCell.getCellTypeEnum() == CellType.NUMERIC) {
+		                    } else if (currentCell.getCellType() == CellType.NUMERIC) {
+//		                    } else if (currentCell.getCellTypeEnum() == CellType.NUMERIC) {
 		                        //System.out.print(currentCell.getNumericCellValue() + "--");
 		                    	report = report.concat(String.valueOf(currentCell.getNumericCellValue()) + " | ");
 		                    }

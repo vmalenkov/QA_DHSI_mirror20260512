@@ -295,10 +295,24 @@ public class TestEngine {
 			
 			if (openReport) {
 				// "C:\\Program Files\\Internet Explorer\\iexplore.exe "
+				
 				try {
-					Runtime.getRuntime()
-							.exec(new String[] { "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
-									(new File(reportName)).getCanonicalPath() });
+					String chromeEXEPath = "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe";
+					
+					if (!new File(chromeEXEPath).exists()) {
+						chromeEXEPath = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+						if (!new File(chromeEXEPath).exists()) {
+							chromeEXEPath="";							
+						}
+					}
+					
+					if(!chromeEXEPath.isEmpty()) {
+						Runtime.getRuntime()
+								.exec(new String[] { chromeEXEPath,
+										(new File(reportName)).getCanonicalPath() });
+					}else {
+						System.out.println("Cannot open Chrome for Report");
+					}
 				} catch (IOException e) {
 					e.printStackTrace();
 				}
