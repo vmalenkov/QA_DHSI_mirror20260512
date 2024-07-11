@@ -1,22 +1,11 @@
 package appModules.Covax;
 
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
-
-import org.openqa.selenium.Keys;
-import org.openqa.selenium.NoSuchElementException;
-import org.openqa.selenium.TimeoutException;
 //import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
-//import org.openqa.selenium.WebElement;
-//import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.PageFactory;
-
 import com.aventstack.extentreports.ExtentTest;
 
 import appModules.BaseAction;
 import pageObjects.BasePage;
-import pageObjects.BasePage.IdentifierType;
 import utility.Properties;
 import utility.Util;
 

@@ -1,24 +1,10 @@
 package appModules.Panorama;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.OutputStream;
-import java.util.List;
-import java.util.concurrent.TimeUnit;
-
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
-import org.testng.reporters.Files;
-
 import com.aventstack.extentreports.ExtentTest;
-import com.aventstack.extentreports.Status;
-
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.Properties;
-import utility.Util;
 
 public class INV_ROBaseAction extends BaseAction {
 	protected static int DefaultListElementIndex = 1;

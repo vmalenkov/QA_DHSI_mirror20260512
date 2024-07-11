@@ -9,7 +9,6 @@ import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
-import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
 import utility.ObjectRepository;

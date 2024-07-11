@@ -4,8 +4,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
 
-import ae.common.data.Address;
-import ae.common.data.Client;
 import appModules.BaseAction;
 import utility.Properties;
 

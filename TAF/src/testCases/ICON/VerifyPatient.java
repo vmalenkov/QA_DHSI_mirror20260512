@@ -1,9 +1,5 @@
 package testCases.ICON;
 
-import java.io.File;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.util.HashMap;
 import java.util.Set;
 
 import org.openqa.selenium.WebDriver;
@@ -11,13 +7,9 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
-import ae.common.data.Address;
 import ae.common.data.Client;
 import ae.common.data.DiseaseMap;
-import ae.common.data.ImmMap;
 import ae.common.data.Immunization;
-import appModules.BaseAction;
-import appModules.BaseAction.PDFValidations;
 import testCases.BaseTestCase;
 import utility.ExcelUtils;
 import utility.Properties;

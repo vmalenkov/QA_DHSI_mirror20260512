@@ -1,8 +1,6 @@
 package appModules.CCM;
 
 import java.time.LocalDate;
-import java.util.List;
-import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
 import org.openqa.selenium.By;
@@ -11,17 +9,11 @@ import org.openqa.selenium.Keys;
 //import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-//import org.openqa.selenium.WebElement;
-//import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import com.aventstack.extentreports.ExtentTest;
 
 import ae.common.data.Client;
 import appModules.BaseAction;
 import pageObjects.BasePage;
-import pageObjects.BasePage.IdentifierType;
 import utility.Properties;
 
 //import utility.ExcelUtils;

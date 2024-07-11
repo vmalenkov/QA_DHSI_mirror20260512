@@ -10,8 +10,6 @@ import org.apache.poi.ss.usermodel.Sheet;
 import jxl.write.Label;
 import jxl.write.WritableCell;
 import jxl.write.WritableSheet;
-import jxl.write.WriteException;
-import jxl.write.biff.RowsExceededException;
 import utility.Properties;
 
 public class DataTable {

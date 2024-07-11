@@ -2,23 +2,15 @@ package appModules.Panorama;
 
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.List;
 import java.util.Set;
-import java.util.concurrent.TimeUnit;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.Properties;
-import utility.Util;
 
 public class INVPickPackShipRequisitionsAction extends INVProductRequisitionsAction {
 

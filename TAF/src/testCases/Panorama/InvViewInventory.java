@@ -1,11 +1,7 @@
 package testCases.Panorama;
 
-import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.util.Calendar;
-//import java.util.concurrent.TimeUnit;
-import java.util.Date;
-
 //import org.openqa.selenium.By;
 //import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -22,7 +18,6 @@ import testCases.BaseTestCase;
 //import pageObjects.UserPolicyPage;
 import utility.ExcelUtils;
 import utility.Properties;
-import utility.ScreenShot;
 import utility.Util;
 
 public class InvViewInventory extends BaseTestCase {

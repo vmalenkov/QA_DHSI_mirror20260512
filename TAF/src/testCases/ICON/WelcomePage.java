@@ -1,12 +1,10 @@
 package testCases.ICON;
 
-import java.awt.AWTException;
 import java.io.IOException;
 //import java.util.concurrent.TimeUnit;
 import java.net.URL;
 import java.util.HashMap;
 
-import org.openqa.selenium.NoAlertPresentException;
 //import org.openqa.selenium.By;
 //import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -25,7 +23,6 @@ import testCases.BaseTestCase;
 //import pageObjects.EnterPINPage;
 //import pageObjects.UserPolicyPage;
 import utility.ExcelUtils;
-import utility.ObjectRepository;
 import utility.Properties;
 import utility.ScreenShot;
 import utility.Util;

@@ -4,7 +4,6 @@ import org.openqa.selenium.WebDriver;
 import com.aventstack.extentreports.ExtentTest;
 import appModules.BaseAction;
 import pageObjects.BasePage;
-import pageObjects.Panorama.SecurityWebPortalPage;
 import pageObjects.IPHIS.IAcceptPg;
 import utility.Properties;
 

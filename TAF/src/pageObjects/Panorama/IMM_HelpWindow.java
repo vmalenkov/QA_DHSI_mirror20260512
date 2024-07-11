@@ -1,15 +1,12 @@
 package pageObjects.Panorama;
-import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
-import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
 import utility.ObjectRepository;
@@ -24,7 +21,7 @@ private WebElement LogoWebElement;
 
 @SearchWith (inPage = IMM_HelpWindow.PAGE, locatorsFile = ObjectRepositoryJSON, name = "IMMOnlineHelpLink")
 private WebElement IMMOnlineHelpLink;
-private String defaultvalue_IMMOnlineHelpLink = "Immunization Online Help";
+private String defaultvalue_IMMOnlineHelpLink = "Immunizationï¿½Onlineï¿½Help";
 public String defaultvalue_IMMOnlineHelpLink (){
 return defaultvalue_IMMOnlineHelpLink;
 }
@@ -32,7 +29,7 @@ return defaultvalue_IMMOnlineHelpLink;
 
 @SearchWith (inPage = IMM_HelpWindow.PAGE, locatorsFile = ObjectRepositoryJSON, name = "IMMKnowledgeBaseLink")
 private WebElement IMMKnowledgeBaseLink;
-private String defaultvalue_IMMKnowledgeBaseLink = "Immunization Knowledge Base";
+private String defaultvalue_IMMKnowledgeBaseLink = "Immunizationï¿½Knowledgeï¿½Base";
 public String defaultvalue_IMMKnowledgeBaseLink (){
 return defaultvalue_IMMKnowledgeBaseLink;
 }
@@ -48,7 +45,7 @@ return defaultvalue_INVOnlineHelpLink;
 
 @SearchWith (inPage = IMM_HelpWindow.PAGE, locatorsFile = ObjectRepositoryJSON, name = "INVKnowledgeBaseLink")
 private WebElement INVKnowledgeBaseLink;
-private String defaultvalue_INVKnowledgeBaseLink = "Inventory Knowledge Base";
+private String defaultvalue_INVKnowledgeBaseLink = "Inventoryï¿½Knowledgeï¿½Base";
 public String defaultvalue_INVKnowledgeBaseLink (){
 return defaultvalue_INVKnowledgeBaseLink;
 }
@@ -64,7 +61,7 @@ return defaultvalue_INVOGPMSSOnlineHelpLink;
 
 @SearchWith (inPage = IMM_HelpWindow.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ContactUsLink")
 private WebElement ContactUsLink;
-private String defaultvalue_ContactUsLink = "Contact Us";
+private String defaultvalue_ContactUsLink = "Contactï¿½Us";
 public String defaultvalue_ContactUsLink (){
 return defaultvalue_ContactUsLink;
 }

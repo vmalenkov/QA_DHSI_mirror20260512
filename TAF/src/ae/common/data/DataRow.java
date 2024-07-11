@@ -4,8 +4,6 @@ import java.util.HashMap;
 import java.util.Set;
 
 import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.CellType;
-
 import utility.Properties;
 //import jxl.Cell;
 import utility.Util;

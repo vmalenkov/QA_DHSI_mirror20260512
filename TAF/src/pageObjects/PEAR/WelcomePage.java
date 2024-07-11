@@ -1,15 +1,12 @@
 package pageObjects.PEAR;
-import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
-import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
 import utility.ObjectRepository;

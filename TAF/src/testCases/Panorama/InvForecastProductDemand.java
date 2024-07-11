@@ -1,6 +1,5 @@
 package testCases.Panorama;
 
-import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -24,7 +23,6 @@ import testCases.BaseTestCase;
 //import pageObjects.UserPolicyPage;
 import utility.ExcelUtils;
 import utility.Properties;
-import utility.ScreenShot;
 import utility.Util;
 
 public class InvForecastProductDemand extends BaseTestCase {

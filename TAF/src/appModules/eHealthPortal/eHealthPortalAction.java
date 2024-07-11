@@ -1,17 +1,10 @@
 package appModules.eHealthPortal;
 
-import java.awt.Robot;
-import java.awt.event.KeyEvent;
-
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
 //import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
-//import org.openqa.selenium.WebElement;
-//import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.PageFactory;
-
 import com.aventstack.extentreports.ExtentTest;
 
 import appModules.BaseAction;

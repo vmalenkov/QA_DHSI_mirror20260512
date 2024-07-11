@@ -1,14 +1,7 @@
 package testCases.Panorama;
 
-import java.awt.event.KeyEvent;
 import java.io.IOException;
-import java.util.concurrent.TimeUnit;
-import java.util.Date;
-import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
 import org.openqa.selenium.WebDriver;
 
 import com.aventstack.extentreports.ExtentReports;
@@ -18,7 +11,6 @@ import com.aventstack.extentreports.Status;
 import testCases.BaseTestCase;
 import utility.ExcelUtils;
 import utility.Properties;
-import utility.ScreenShot;
 import utility.Util;
 
 public class InvProductRequisitions extends BaseTestCase {

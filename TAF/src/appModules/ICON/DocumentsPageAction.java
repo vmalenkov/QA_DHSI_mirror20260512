@@ -1,23 +1,12 @@
 package appModules.ICON;
 
-import java.awt.Robot;
-import java.awt.event.KeyEvent;
 import java.util.List;
-import java.util.Set;
-
-import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import com.aventstack.extentreports.ExtentTest;
 
-import ae.common.data.Client;
-import ae.common.data.Immunization;
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.Properties;

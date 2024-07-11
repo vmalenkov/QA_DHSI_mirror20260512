@@ -1,15 +1,10 @@
 package appModules.ICON;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
 import com.aventstack.extentreports.ExtentTest;
 
 import ae.common.data.Client;
 import pageObjects.BasePage;
-import testCases.ICON.WelcomePage;
 import utility.Properties;
 
 public class SetNewPINPageAction {
