@@ -516,7 +516,7 @@ public class Util {
 			FirefoxOptions ffoptions = new FirefoxOptions();
 			ffoptions.setCapability(CapabilityType.UNHANDLED_PROMPT_BEHAVIOUR,
 					org.openqa.selenium.UnexpectedAlertBehaviour.IGNORE);
-			
+			ffoptions.setBinary("C:\\Program Files (x86)\\Mozilla Firefox\\firefox.exe"); //AK: added to resolve binary not found issue 2024-09-26
 			wd = new FirefoxDriver(ffoptions);
 			break;
 		case CH:
