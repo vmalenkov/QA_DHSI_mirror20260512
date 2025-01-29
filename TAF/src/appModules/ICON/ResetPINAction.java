@@ -50,7 +50,13 @@ public class ResetPINAction extends BaseAction{
 			pageObjects.ICON.WebmailLoginPage LoginPage=(pageObjects.ICON.WebmailLoginPage)BasePage.getWebPage(pageObjects.ICON.WebmailLoginPage.PAGE, driver);
 
 			Object[] windowHandles=driver.getWindowHandles().toArray();
-	        driver.switchTo().window((String) windowHandles[2]);
+			
+			for(Object winHandle:windowHandles) {
+				driver.switchTo().window((String) winHandle);
+				if((driver.getTitle()).equals("Sign in to Outlook")) break;
+				
+			}
+			    
 	        
 			action = "ICON [Webmail Login Page - Username]";
 			if(LoginPage.verifyPresent_UsernameTextBox(driver, properties)!= null){	
