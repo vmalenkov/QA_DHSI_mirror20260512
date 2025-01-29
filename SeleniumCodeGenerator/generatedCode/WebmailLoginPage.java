@@ -17,16 +17,82 @@ import utility.ObjectRepository;
 public class WebmailLoginPage extends  pageObjects.BasePage {
 
 public static final String PAGE = "ICON.WebmailLoginPage";
-public static final String ObjectRepositoryJSON = "../TAF/common/locators_inv.json";
+public static final String ObjectRepositoryJSON = "../TAF/common/locators_icon.json";
+
+@SearchWith (inPage = WebmailLoginPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SignInMainButton")
+private WebElement SignInMainButton;
 
 @SearchWith (inPage = WebmailLoginPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "UsernameTextBox")
 private WebElement UsernameTextBox;
+
+@SearchWith (inPage = WebmailLoginPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NextButton")
+private WebElement NextButton;
 
 @SearchWith (inPage = WebmailLoginPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PasswordTextBox")
 private WebElement PasswordTextBox;
 
 @SearchWith (inPage = WebmailLoginPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SignInButton")
 private WebElement SignInButton;
+
+@SearchWith (inPage = WebmailLoginPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DeclineButton")
+private WebElement DeclineButton;
+
+public void click_SignInMainButton(Properties properties){
+SignInMainButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SignInMainButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SignInMainButton).click(SignInMainButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SignInMainButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SignInMainButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_SignInMainButton(String attributeName, String expectedValue){
+if(SignInMainButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SignInMainButton(WebDriver driver, Properties properties){
+if (getElement_SignInMainButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WebmailLoginPage.PAGE, "SignInMainButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SignInMainButton(driver, properties)==null) return null;
+}
+SignInMainButton.isDisplayed();
+return SignInMainButton;
+}
+
+public WebElement verifyEnabled_SignInMainButton(Properties properties) throws Exception {
+try{
+SignInMainButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SignInMainButton.isEnabled()) {
+throw new Exception("SignInMainButton is not Enabled");
+}
+return SignInMainButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SignInMainButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WebmailLoginPage.PAGE, "SignInMainButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
 
 public void fill_UsernameTextBox(String expectedValue, long millis) throws Exception {
 UsernameTextBox.clear();
@@ -107,6 +173,63 @@ Actions builder = new Actions(driver);
 builder.moveToElement(UsernameTextBox).perform();
 UsernameTextBox.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NextButton(Properties properties){
+NextButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NextButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NextButton).click(NextButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NextButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NextButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_NextButton(String attributeName, String expectedValue){
+if(NextButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NextButton(WebDriver driver, Properties properties){
+if (getElement_NextButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WebmailLoginPage.PAGE, "NextButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NextButton(driver, properties)==null) return null;
+}
+NextButton.isDisplayed();
+return NextButton;
+}
+
+public WebElement verifyEnabled_NextButton(Properties properties) throws Exception {
+try{
+NextButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NextButton.isEnabled()) {
+throw new Exception("NextButton is not Enabled");
+}
+return NextButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NextButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WebmailLoginPage.PAGE, "NextButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
 }
 
 public void fill_PasswordTextBox(String expectedValue, long millis) throws Exception {
@@ -246,11 +369,80 @@ return waitForObject(driver, properties, WebmailLoginPage.PAGE, "SignInButton");
 return null;
 }
 }
+
+public void click_DeclineButton(Properties properties){
+DeclineButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DeclineButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(DeclineButton).click(DeclineButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DeclineButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", DeclineButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_DeclineButton(String attributeName, String expectedValue){
+if(DeclineButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_DeclineButton(WebDriver driver, Properties properties){
+if (getElement_DeclineButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WebmailLoginPage.PAGE, "DeclineButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DeclineButton(driver, properties)==null) return null;
+}
+DeclineButton.isDisplayed();
+return DeclineButton;
+}
+
+public WebElement verifyEnabled_DeclineButton(Properties properties) throws Exception {
+try{
+DeclineButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DeclineButton.isEnabled()) {
+throw new Exception("DeclineButton is not Enabled");
+}
+return DeclineButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_DeclineButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WebmailLoginPage.PAGE, "DeclineButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
+action = "WebmailLoginPage [SignInMainButton]";
+if (verifyPresent_SignInMainButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
 action = "WebmailLoginPage [UsernameTextBox]";
 if (verifyPresent_UsernameTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "WebmailLoginPage [NextButton]";
+if (verifyPresent_NextButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -263,6 +455,12 @@ test.pass(action + " - verified");
 }
 action = "WebmailLoginPage [SignInButton]";
 if (verifyPresent_SignInButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "WebmailLoginPage [DeclineButton]";
+if (verifyPresent_DeclineButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

@@ -29,9 +29,11 @@ public class ResetPINAction extends BaseAction{
 
 			action = "ICON [Webmail Login Screen]";	
 			driver.navigate().to(URL);
-			
-			if(LoginPage.verifyPresent_UsernameTextBox(driver, properties)!= null){	
+			Thread.sleep(properties.waitShort);
+			if(LoginPage.verifyPresent_SignInMainButton(driver, properties)!= null){	
 				test.pass(action + " - navigated [" + URL + "]");
+				LoginPage.click_SignInMainButton(properties);
+				
 			}else{
 				test.fail(action + " - cannot navigate [" + URL + "]");
 			}
@@ -47,7 +49,9 @@ public class ResetPINAction extends BaseAction{
 		try {
 			pageObjects.ICON.WebmailLoginPage LoginPage=(pageObjects.ICON.WebmailLoginPage)BasePage.getWebPage(pageObjects.ICON.WebmailLoginPage.PAGE, driver);
 
-			
+			Object[] windowHandles=driver.getWindowHandles().toArray();
+	        driver.switchTo().window((String) windowHandles[2]);
+	        
 			action = "ICON [Webmail Login Page - Username]";
 			if(LoginPage.verifyPresent_UsernameTextBox(driver, properties)!= null){	
 				test.pass(action + " - present");
@@ -55,7 +59,7 @@ public class ResetPINAction extends BaseAction{
 				test.fail(action + " - missing");
 			}
 			
-			action = "ICON [Webmail Login Page - Password]";
+		/*	action = "ICON [Webmail Login Page - Password]";
 			if(LoginPage.verifyPresent_PasswordTextBox(driver, properties)!= null){	
 				test.pass(action + " - present");
 			}else{
@@ -67,7 +71,7 @@ public class ResetPINAction extends BaseAction{
 				test.pass(action + " - present");
 			}else{
 				test.fail(action + " - missing");
-			}
+			} */
 			
 		} catch (Exception e) {
 			test.fail(action + " - failed");
@@ -89,12 +93,20 @@ public class ResetPINAction extends BaseAction{
 						  " [" + LoginPage.getElement_UsernameTextBox(driver, properties).getAttribute("value") + "]");
 			}
 			
+			action = "Webmail Login Page - [Click Next Button]";
+			LoginPage.click_NextButton(properties);
+			test.pass(action + " - clicked");
+			
 			action = "Webmail Login Page - [Enter Password]";
 			LoginPage.fill_PasswordTextBox(password, properties.waitShort);
 			test.pass(action + " - filled password");
 			
 			action = "Webmail Login Page - [Sign In Button]";
 			LoginPage.click_SignInButton(properties);
+			test.pass(action + " - clicked");
+			
+			action = "Webmail Login Page - [No to keep logged]";
+			LoginPage.click_DeclineButton(properties);
 			test.pass(action + " - clicked");
 			
 		} catch (Exception e) {
@@ -117,6 +129,7 @@ public class ResetPINAction extends BaseAction{
 				
 				recentEmail.click();
 				test.pass(action + " - opened");
+				Thread.sleep(properties.waitShort);
 			}
 
 		} catch (Exception e) {
