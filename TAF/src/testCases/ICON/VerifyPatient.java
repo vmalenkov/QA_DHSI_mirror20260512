@@ -458,7 +458,7 @@ public class VerifyPatient extends BaseTestCase {
 		} finally {
 			// ExcelUtils.setExcelFile(Properties.testSuite, "TestCases");
 		}
-		Util.printLog(test,action + " - " + result,5, properties);
+		Util.printLog(test,action + Client.ICONReferenceNumber + " - " + result,5, properties);
 		return result;
 
 	}

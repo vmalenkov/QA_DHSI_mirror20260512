@@ -64,6 +64,12 @@ private WebElement ConsentButton;
 @SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConsentObtainedLabel")
 private WebElement ConsentObtainedLabel;
 
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReasonForImmsLabel")
+private WebElement ReasonForImmsLabel;
+
+@SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReasonForImmsOptLabel")
+private WebElement ReasonForImmsOptLabel;
+
 @SearchWith (inPage = IMM_Immunizations.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProviderTextBox")
 private WebElement ProviderTextBox;
 
@@ -966,6 +972,166 @@ public void hoverover_ConsentObtainedLabel(WebDriver driver, Properties properti
 Actions builder = new Actions(driver);
 builder.moveToElement(ConsentObtainedLabel).perform();
 ConsentObtainedLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReasonForImmsLabel(Properties properties){
+ReasonForImmsLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReasonForImmsLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ReasonForImmsLabel).click(ReasonForImmsLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReasonForImmsLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ReasonForImmsLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ReasonForImmsLabel(){
+return ReasonForImmsLabel.getText();
+}
+
+public void assertText_ReasonForImmsLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ReasonForImmsLabel.getText());
+}
+
+public boolean verifyText_ReasonForImmsLabel(String expectedValue){
+if(ReasonForImmsLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ReasonForImmsLabel(String attributeName, String expectedValue){
+if(ReasonForImmsLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ReasonForImmsLabel(WebDriver driver, Properties properties){
+if (getElement_ReasonForImmsLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "ReasonForImmsLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReasonForImmsLabel(driver, properties)==null) return null;
+}
+ReasonForImmsLabel.isDisplayed();
+return ReasonForImmsLabel;
+}
+
+public WebElement verifyEnabled_ReasonForImmsLabel(Properties properties) throws Exception {
+try{
+ReasonForImmsLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ReasonForImmsLabel.isEnabled()) {
+throw new Exception("ReasonForImmsLabel is not Enabled");
+}
+return ReasonForImmsLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ReasonForImmsLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "ReasonForImmsLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ReasonForImmsLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ReasonForImmsLabel).perform();
+ReasonForImmsLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReasonForImmsOptLabel(Properties properties){
+ReasonForImmsOptLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReasonForImmsOptLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ReasonForImmsOptLabel).click(ReasonForImmsOptLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReasonForImmsOptLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ReasonForImmsOptLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ReasonForImmsOptLabel(){
+return ReasonForImmsOptLabel.getText();
+}
+
+public void assertText_ReasonForImmsOptLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ReasonForImmsOptLabel.getText());
+}
+
+public boolean verifyText_ReasonForImmsOptLabel(String expectedValue){
+if(ReasonForImmsOptLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ReasonForImmsOptLabel(String attributeName, String expectedValue){
+if(ReasonForImmsOptLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ReasonForImmsOptLabel(WebDriver driver, Properties properties){
+if (getElement_ReasonForImmsOptLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Immunizations.PAGE, "ReasonForImmsOptLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReasonForImmsOptLabel(driver, properties)==null) return null;
+}
+ReasonForImmsOptLabel.isDisplayed();
+return ReasonForImmsOptLabel;
+}
+
+public WebElement verifyEnabled_ReasonForImmsOptLabel(Properties properties) throws Exception {
+try{
+ReasonForImmsOptLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ReasonForImmsOptLabel.isEnabled()) {
+throw new Exception("ReasonForImmsOptLabel is not Enabled");
+}
+return ReasonForImmsOptLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ReasonForImmsOptLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Immunizations.PAGE, "ReasonForImmsOptLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ReasonForImmsOptLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ReasonForImmsOptLabel).perform();
+ReasonForImmsOptLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -3135,6 +3301,18 @@ test.pass(action + " - verified");
 }
 action = "IMM_Immunizations [ConsentObtainedLabel]";
 if (verifyPresent_ConsentObtainedLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ReasonForImmsLabel]";
+if (verifyPresent_ReasonForImmsLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Immunizations [ReasonForImmsOptLabel]";
+if (verifyPresent_ReasonForImmsOptLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

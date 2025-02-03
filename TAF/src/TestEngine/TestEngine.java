@@ -56,9 +56,6 @@ public class TestEngine {
 		File dir = null;
 
 		if (properties.doClearLogs) {
-//			Util.printLog(null,
-//					"@BeforeMethod - Logs deleted [" + SqLiteUtil.deleteRunLog(properties.logURL, null) + "]", 6,
-//					properties);
 
 			dir = new File(properties.reportsPath);
 			for (File sub : dir.listFiles()) {
@@ -287,11 +284,13 @@ public class TestEngine {
 			}
 
 			Thread.sleep(properties.waitLong);
-			//driver.quit(); //AK-uncommented to stop browser unreachable exception
 			
-			for (WebDriver session : this.sessionsList.values()) {
-				//session.quit(); //AK-Commented to stop browser unreachable exception
-			  }
+			if(properties.quiteSessions) {
+				//driver.quit(); //AK-uncommented to stop browser unreachable exception				
+				for (WebDriver session : this.sessionsList.values()) {
+					session.quit(); //AK-Commented to stop browser unreachable exception
+				}
+			}
 			
 			if (openReport) {
 				// "C:\\Program Files\\Internet Explorer\\iexplore.exe "

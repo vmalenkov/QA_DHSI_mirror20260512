@@ -179,6 +179,26 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
+			  action = "Reason for Immunization";
+			  
+			  immunizations.waitForDisabledElement(driver, immunizations.getElement_ReasonForImmsLabel(driver, properties), properties);
+			  if(immunizations.verifyPresent_ReasonForImmsLabel(driver, properties)!= null) {
+				  immunizations.click_ReasonForImmsLabel(properties);
+				  //Thread.sleep(Properties.waitShort);
+				  
+				  //immunizations.waitForDisabledElement(driver, immunizations.getElement_ReasonForImmsOptLabel(driver, properties), properties);
+
+				  if(immunizations.verifyPresent_ReasonForImmsOptLabel(driver, properties)!= null)
+				  {
+				  immunizations.click_ReasonForImmsOptLabel(properties);
+				  test.pass(action + " - selected");
+				  } else {
+					  test.fail(action + " - not present");
+				  }
+			 }else {
+			  test.fail(action + " - not present");
+		     }
+			  
 			  action = "Select provider";
 			  if(immunizations.verifyPresent_ProviderTextBox(driver, properties)!= null) {
 				  immunizations.fill_ProviderTextBox("xxSupport", 100);
