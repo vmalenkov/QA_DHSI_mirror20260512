@@ -35,12 +35,14 @@ public class YourImmunizationsPageAction extends BaseAction{
 		try {
 
 			pageObjects.ICON.VerifyImmunizationsPage ImmunizationsPage=(pageObjects.ICON.VerifyImmunizationsPage)BasePage.getWebPage(pageObjects.ICON.VerifyImmunizationsPage.PAGE, driver);
-
+			String firstName = "";
+			String lastName = "";
 			action = "Your Immunizations Page - [FirstName]";
 			if (ImmunizationsPage.verifyPresent_FirstNameLabel(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
+				firstName = ImmunizationsPage.getText_FirstNameLabel();
 			}
 			
 			action = "Your Immunizations Page - [MiddleName]";
@@ -51,10 +53,11 @@ public class YourImmunizationsPageAction extends BaseAction{
 			}
 			
 			action = "Your Immunizations Page - [LastName]";
-			if (ImmunizationsPage.verifyPresent_FirstNameLabel(driver, properties) == null) {
+			if (ImmunizationsPage.verifyPresent_LastNameLabel(driver, properties) == null) {
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
+				lastName = ImmunizationsPage.getText_LastNameLabel();
 			}
 			
 			action = "Your Immunizations Page - [Sex]";
@@ -147,8 +150,17 @@ public class YourImmunizationsPageAction extends BaseAction{
 					test.pass(action + " - verified");
 					ImmunizationsPage.click_ClosePDFModalButton(properties);
 				}
+				String request="";
+			/*	action = "Verify YC PDF donwload";
+				if (ImmunizationsPage.verifyPresent_DownloadFileButton(driver, properties) != null) {
+					//ImmunizationsPage.click_DownloadFileButton(properties);
+					String res = BaseAction.postFormData(driver, properties, properties.host, request, "POST", properties.user, properties.psw, BaseAction.buildRequest(driver, "displayreport"), "pdf").replaceAll("[^A-Za-z0-9]+", "");
+					test.pass(action);
+				} else {
+					test.fail(action);
+				} */
 				
-		/*		action = "Your Immunizations Page - [Printable PDF Version Warning]";
+				action = "Your Immunizations Page - [Printable PDF Version Warning]";
 				ImmunizationsPage.click_PrintPDFVersionButton(properties);
 				Thread.sleep(properties.waitShort);
 				//ImmunizationsPage.waitForDisabledElement(driver, ImmunizationsPage.getElement_ClosePDFModalButton());
@@ -163,16 +175,17 @@ public class YourImmunizationsPageAction extends BaseAction{
 				
 				action = "Verify YC PDF contains client name";
 				try {
-				switchToWindow(driver, "Yellow Card PDF", properties);
+				Util.getTabFocus(driver, "Yellow Card PDF");
 				} catch(Exception e) {
 					test.fail("PDF window is not open");
 				}
-				action = "YC PDF - [FirstName]";
-				String firstNameXpath = ".//span[contains(text(),'" + ImmunizationsPage.getElement_FirstNameLabel(driver, properties).getText() + "')]";
-				if (driver.findElement(By.xpath(firstNameXpath)) != null) {
-					test.fail(action + " - verified");
+				action = "YC PDF - [Verify Client name on PDF]";
+				String clientNameXpath = ".//span[contains(text(),'" + firstName +" " + lastName +"')]";
+				if (driver.findElement(By.xpath(clientNameXpath)) != null) {
+					// driver.close();
+					test.pass(action + " - verified");
 				} else {
-					test.pass(action + " - not present");
+					test.fail(action + " - not present");
 				} 
 				
 				try {
@@ -180,7 +193,7 @@ public class YourImmunizationsPageAction extends BaseAction{
 					} catch(Exception e) {
 						test.fail("ICON window is not open");
 					}
-				*/
+				
 			}
 			
 			action = "Your Immunizations Page - [Submit Immunizations]";

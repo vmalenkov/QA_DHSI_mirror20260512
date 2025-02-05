@@ -682,4 +682,18 @@ public class Util {
 			throw new RuntimeException(e);
 		} 
 	}
+	
+	public static void getTabFocus(WebDriver driver, String tabTitle) {
+		try {
+			Object[] windowHandles=driver.getWindowHandles().toArray();
+			
+			for(Object winHandle:windowHandles) {
+				driver.switchTo().window((String) winHandle);
+				if((driver.getTitle()).contains(tabTitle)) break;
+				}
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			throw new RuntimeException(e);
+		} 
+	}
 }
