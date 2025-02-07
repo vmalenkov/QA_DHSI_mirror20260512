@@ -19,6 +19,7 @@ import ae.common.data.Immunization;
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.Properties;
+import utility.Util;
 
 public class YourImmunizationsPageAction extends BaseAction{	
 	
