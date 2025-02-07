@@ -3,19 +3,14 @@ package appModules.ICON;
 import java.time.Duration;
 
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.aventstack.extentreports.ExtentTest;
 
-import ae.common.data.Address;
-import ae.common.data.Client;
 import appModules.BaseAction;
 import pageObjects.BasePage;
-import utility.ExcelUtils;
 import utility.Properties;
-import utility.Util;
 
 public class TermsOfUsePageAction extends BaseAction{		
 	

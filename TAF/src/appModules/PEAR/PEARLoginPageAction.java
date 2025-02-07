@@ -1,14 +1,12 @@
 package appModules.PEAR;
 
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.Properties;
-import utility.Util;
 
 public class PEARLoginPageAction extends BaseAction{	
 	public static void navigateLoginPage(WebDriver driver,Properties properties, ExtentTest test, String URL) throws Exception{

@@ -6,10 +6,7 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
-import appModules.CPP.FindLocationPageActions;
-import appModules.CPP.PersonalDetailsPageActions;
 import appModules.CPP.ProxyInfoPageActions;
-import appModules.CPP.SelectLocationAndTimePageActions;
 import testCases.BaseTestCase;
 import utility.ExcelUtils;
 import utility.Properties;

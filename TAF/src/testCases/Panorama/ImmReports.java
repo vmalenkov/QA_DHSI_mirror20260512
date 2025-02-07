@@ -1,16 +1,8 @@
 package testCases.Panorama;
 
-import java.awt.Robot;
-import java.awt.Toolkit;
-import java.awt.datatransfer.Clipboard;
-import java.awt.datatransfer.StringSelection;
-import java.awt.event.KeyEvent;
 import java.io.IOException;
 //import java.util.concurrent.TimeUnit;
 
-import org.openqa.selenium.Alert;
-import org.openqa.selenium.NoAlertPresentException;
-import org.openqa.selenium.UnhandledAlertException;
 //import org.openqa.selenium.By;
 //import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -21,14 +13,12 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
-import appModules.BaseAction;
 import testCases.BaseTestCase;
 //import appModules.EnterPINAction;
 //import pageObjects.EnterPINPage;
 //import pageObjects.UserPolicyPage;
 import utility.ExcelUtils;
 import utility.Properties;
-import utility.ScreenShot;
 import utility.Util;
 
 public class ImmReports extends BaseTestCase{

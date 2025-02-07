@@ -1,23 +1,11 @@
 package appModules.Covax;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
-import java.time.LocalDate;
-import java.util.Date;
 import java.util.Random;
-import java.util.concurrent.ThreadLocalRandom;
-
 import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
-import ae.common.data.Client;
 import appModules.BaseAction;
 import pageObjects.BasePage;
-import pageObjects.BasePage.IdentifierType;
 import utility.Properties;
 
 

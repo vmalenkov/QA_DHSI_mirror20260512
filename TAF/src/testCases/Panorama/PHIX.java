@@ -22,7 +22,6 @@ import testCases.BaseTestCase;
 //import pageObjects.UserPolicyPage;
 import utility.ExcelUtils;
 import utility.Properties;
-import utility.ScreenShot;
 import utility.Util;
 
 public class PHIX extends BaseTestCase{

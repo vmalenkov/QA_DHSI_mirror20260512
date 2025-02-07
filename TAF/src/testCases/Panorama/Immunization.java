@@ -1,17 +1,9 @@
 package testCases.Panorama;
 
-import java.awt.Robot;
-import java.awt.Toolkit;
-import java.awt.datatransfer.Clipboard;
-import java.awt.datatransfer.StringSelection;
-import java.awt.event.KeyEvent;
 import java.io.IOException;
 //import java.util.concurrent.TimeUnit;
 import java.util.Set;
 
-import org.openqa.selenium.Alert;
-import org.openqa.selenium.NoAlertPresentException;
-import org.openqa.selenium.UnhandledAlertException;
 //import org.openqa.selenium.By;
 //import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -23,15 +15,12 @@ import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
 import ae.common.data.DiseaseMap;
-import ae.common.data.ImmMap;
-import appModules.BaseAction;
 import testCases.BaseTestCase;
 //import appModules.EnterPINAction;
 //import pageObjects.EnterPINPage;
 //import pageObjects.UserPolicyPage;
 import utility.ExcelUtils;
 import utility.Properties;
-import utility.ScreenShot;
 import utility.Util;
 
 public class Immunization extends BaseTestCase{

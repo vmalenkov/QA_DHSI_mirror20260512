@@ -1,9 +1,6 @@
 package appModules.ICON;
 
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.support.PageFactory;
-
 import com.aventstack.extentreports.ExtentTest;
 
 import ae.common.data.Client;

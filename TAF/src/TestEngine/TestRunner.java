@@ -24,7 +24,7 @@ public class TestRunner {
 			Sheet sheet = Util.getXLCSheets(Properties.utilityPath, null)[0];
 			int configCol = 1;
 
-			while (sheet.getRow(1).getCell(configCol) != null) {
+			while (sheet.getRow(1).getCell(configCol) != null && !sheet.getRow(1).getCell(configCol).getStringCellValue().isEmpty()) {
 				Properties p = new Properties(sheet, configCol);
 				Thread thr = new Thread() {
 					public void run() {

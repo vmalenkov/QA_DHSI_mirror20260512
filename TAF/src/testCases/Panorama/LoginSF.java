@@ -16,7 +16,6 @@ import appModules.BaseAction;
 import pageObjects.BasePage;
 import pageObjects.Panorama.PanoramaSF;
 import pageObjects.Panorama.PanoramaSFAPPs;
-import pageObjects.Panorama.SecurityWebPortalPage;
 import testCases.BaseTestCase;
 import utility.ExcelUtils;
 import utility.Properties;

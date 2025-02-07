@@ -6,10 +6,7 @@ import com.google.gson.JsonObject;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.CacheLookup;
 import org.openqa.selenium.support.pagefactory.AbstractAnnotations;
-import selenium_custom.support.pagefactory.SearchWith;
 import utility.ObjectRepository;
-import utility.Util;
-
 import java.lang.reflect.Field;
  
 class CustomAnnotations extends AbstractAnnotations {

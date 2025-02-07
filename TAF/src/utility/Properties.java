@@ -67,6 +67,8 @@ public class Properties {
 	public String fireBugVersion = "";
 	public String firePathPath = "";
 	
+	public boolean quiteSessions = false;
+	
 	public String boReportRequest = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 	
 	public appModules.IPHIS.IPHISParametersContainer iPHIS_PC = new appModules.IPHIS.IPHISParametersContainer();
@@ -192,7 +194,7 @@ public class Properties {
 		doClearLogs = ((int) sheet.getRow(20).getCell(configCol).getNumericCellValue()==1);
 		fireBugPath = sheet.getRow(21).getCell(configCol).getStringCellValue();
 		fireBugVersion = sheet.getRow(22).getCell(configCol).getStringCellValue();
-		firePathPath = sheet.getRow(23).getCell(configCol).getStringCellValue();
+		firePathPath = sheet.getRow(23).getCell(configCol).getStringCellValue();		
 		
 		return true;
 	}

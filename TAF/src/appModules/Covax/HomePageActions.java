@@ -2,9 +2,6 @@ package appModules.Covax;
 
 import java.util.List;
 
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
-
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
@@ -13,19 +10,12 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
-//import org.openqa.selenium.WebElement;
-//import org.openqa.selenium.interactions.Actions;
-import org.openqa.selenium.support.PageFactory;
-
 import com.aventstack.extentreports.ExtentTest;
 
 import appModules.BaseAction;
 import appModules.CPP.ProxyInfoPageActions;
 import pageObjects.BasePage;
-import pageObjects.BasePage.IdentifierType;
 import utility.Properties;
-import utility.Util;
-import org.openqa.selenium.Keys;
 
 //import utility.ExcelUtils;
 

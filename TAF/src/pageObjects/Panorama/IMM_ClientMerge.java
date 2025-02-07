@@ -1,11 +1,9 @@
 package pageObjects.Panorama;
-import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
@@ -133,7 +131,7 @@ private WebElement CompleteMergeButton;
 
 @SearchWith (inPage = IMM_ClientMerge.PAGE, locatorsFile = ObjectRepositoryJSON, name = "MergeCompletedLabel")
 private WebElement MergeCompletedLabel;
-private String defaultvalue_MergeCompletedLabel = "Merge has been completed";
+private String defaultvalue_MergeCompletedLabel = "Mergeï¿½hasï¿½beenï¿½completed";
 public String defaultvalue_MergeCompletedLabel (){
 return defaultvalue_MergeCompletedLabel;
 }

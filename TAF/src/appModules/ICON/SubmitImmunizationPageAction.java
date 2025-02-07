@@ -7,10 +7,8 @@ import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -20,9 +18,7 @@ import ae.common.data.Client;
 import ae.common.data.Immunization;
 import appModules.BaseAction;
 import pageObjects.BasePage;
-import utility.ExcelUtils;
 import utility.Properties;
-import utility.Util;
 
 public class SubmitImmunizationPageAction extends BaseAction{	
 
