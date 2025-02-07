@@ -44,6 +44,8 @@ public class SubmissionCompletePageAction extends BaseAction{
 			  }else{
 				  throw new Exception(action + " Error: ReferenceNumber is missing");
 			  }
+			  
+			  navigateDownloadPrintableFileButton(driver,properties, test, ReferenceNumber);
 		
 		}catch (Exception e){
 			test.fail(action + " - failed");
@@ -54,21 +56,58 @@ public class SubmissionCompletePageAction extends BaseAction{
 		}
 	}
 	
-	public static void navigateDownloadPrintableFileButton(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
+	public static void navigateDownloadPrintableFileButton(WebDriver driver,Properties properties, ExtentTest test, String referenceNumber) throws Exception{
 		String action = "";
 
 		try{
 			  pageObjects.ICON.SubmissionCompletePage SubmissionCompletePage=(pageObjects.ICON.SubmissionCompletePage)BasePage.getWebPage(pageObjects.ICON.SubmissionCompletePage.PAGE, driver);
+			  pageObjects.ICON.VerifyImmunizationsPage ImmunizationsPage=(pageObjects.ICON.VerifyImmunizationsPage)BasePage.getWebPage(pageObjects.ICON.VerifyImmunizationsPage.PAGE, driver);
 			  
 			  action = "ICON [SubmissionCompletePage - DownloadPrintableFileButton]";	
 			  
 			  if(SubmissionCompletePage.verifyPresent_DownloadPrintableFileButton(driver, properties)==null){
-				  new Exception(action + "Error: ChildCareAct Link not found");
-			  }
+				  new Exception(action + "Error: DownloadPrintableFileButton not found");
+			  } else {
 			  SubmissionCompletePage.verifyPresent_DownloadPrintableFileButton(driver, properties).sendKeys ("");
 			  
 			  SubmissionCompletePage.click_DownloadPrintableFileButton_Actions(driver, properties);
 			  test.pass(action + " - clicked");
+			  
+			  action = "Printable PDF - [Click Download File Button]";
+				if (ImmunizationsPage.verifyPresent_DownloadFileButton(driver, properties) != null) {
+					ImmunizationsPage.click_DownloadFileButton(properties);
+					test.pass(action);
+				} else {
+					test.fail(action);
+				}
+			  
+			  action = "Verify Submission confrimation PDF contains reference number";
+				try {
+				Util.getTabFocus(driver, "Confirmation PDF");
+				} catch(Exception e) {
+					test.fail("PDF window is not open");
+				}
+				action = "Confirmation PDF - [Verify confirmation number on PDF]";
+				//String referenceNumberXpath = ".//div/span[@id='p6R_mc14']/span[contains(text(),'" + referenceNumber +"')]";
+				String referenceNumberXpath = "//html/body/div[1]/div[2]/div[2]/div[2]/div/div[2]/span[17]/span[2] | //html/body/div[1]/div[2]/div[2]/div[2]/div/div[2]/span[16]/span[2]";
+				try {
+					if (driver.findElement(By.xpath(referenceNumberXpath)).getText().equals(referenceNumber)) {
+						driver.close();
+						test.pass(action + " - verified");
+					} else {
+						driver.close();
+						test.fail(action + " - not present");
+					} 
+				}catch(Exception e) {
+						test.fail(action + " - not present");
+				}
+				
+				try {
+					switchToWindow(driver, "Immunization Connect", properties);
+					} catch(Exception e) {
+						test.fail("ICON window is not open");
+					}
+			  }
 			  
 		}catch (Exception e){
 			test.fail(action + " - failed");

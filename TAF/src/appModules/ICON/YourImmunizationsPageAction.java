@@ -182,9 +182,10 @@ public class YourImmunizationsPageAction extends BaseAction{
 				action = "YC PDF - [Verify Client name on PDF]";
 				String clientNameXpath = ".//span[contains(text(),'" + firstName +" " + lastName +"')]";
 				if (driver.findElement(By.xpath(clientNameXpath)) != null) {
-					// driver.close();
+					driver.close();
 					test.pass(action + " - verified");
 				} else {
+					driver.close();
 					test.fail(action + " - not present");
 				} 
 				
