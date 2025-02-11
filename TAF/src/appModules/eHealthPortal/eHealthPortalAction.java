@@ -5,12 +5,16 @@ import javax.swing.JOptionPane;
 
 //import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
+
+import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import pageObjects.BasePage.IdentifierType;
+import utility.ExcelUtils;
 import utility.Properties;
+import utility.Util;
 
 //import utility.ExcelUtils;
 
@@ -65,27 +69,73 @@ public class eHealthPortalAction extends BaseAction{
 		}
 	}
 	
-	public static void LoginPPECl(WebDriver driver, Properties properties, ExtentTest test, String user, String psw) throws Exception{
+	public static void LoginPPECl(WebDriver driver, Properties properties, ExtentTest test, String user, String psw, String ans1, String ans2) throws Exception{
 		String action = "";
 		
 		try{
 			pageObjects.eHealthPortal.eHealthPortalPage eHealthPortalPage = (pageObjects.eHealthPortal.eHealthPortalPage)BasePage.getWebPage(pageObjects.eHealthPortal.eHealthPortalPage.PAGE, driver);
+			pageObjects.OneId.MyWorkspace MyWorkspace = (pageObjects.OneId.MyWorkspace)BasePage.getWebPage(pageObjects.OneId.MyWorkspace.PAGE, driver);
+			pageObjects.OneId.Login LoginPage = (pageObjects.OneId.Login)BasePage.getWebPage(pageObjects.OneId.Login.PAGE, driver);
 			
 			action = "LoginPage_PPECl [eHealth Portal - Click Sign in Button]";
 		    eHealthPortalPage.click_SignInButton(properties);
 		    
 		    action = "LoginPage_PPECl [eHealth Portal - Click One Id Button]";
 		    eHealthPortalPage.click_OneIdButton(properties);
+		    
+		    action = "LoginPage_PPECl [eHealth Portal - Select work stream  Mock Ontario Health - Panorama Immunization]";
+		    MyWorkspace.click_WorkCategoryPPELabel(properties);
+		    Thread.sleep(properties.waitShort);
+		    MyWorkspace.click_ContinuePPEButton_JavascriptExecutor(driver, properties);
+		    
+		    action = "LoginPage_PPECl [eHealth Portal - Click Panorama Immunization Open link]";
+		    appModules.OneId.MyWorkspaceAction.NavigatePanoramaImmsPPE(driver, properties, test);
 			
+		    try {
+				Util.getTabFocus(driver, "Log in - ONE ID");
+				} catch(Exception e) {
+					test.fail("Log in - ONE ID window is not open");
+				}
+		    
 			action = "LoginPage_PPECl [eHealth Portal - Login Credentials]";
-			EnterCredentialsAndLoginCl(eHealthPortalPage,new String[]{ user, psw},properties);
-			test.pass(action + " - submitted");
-
+			//EnterCredentialsAndLoginCl(eHealthPortalPage,new String[]{ user, psw},properties);
+			action = "OneId Portal [Set Login Id]";
+			LoginPage.fill_LoginIDTextBox(user, 0);
+			action = "OneId Portal [Set Login Id]";
+			LoginPage.fill_PasswordTextBox(psw, 0);
+			
+			action = "OneId Portal [Click Login Button]";
+		    LoginPage.click_LoginButton(properties);
+		    
+		    Thread.sleep(properties.waitLong*2);
+			//test.pass(action + " - submitted");
+			
+			try {
+				Util.getTabFocus(driver, "Security questions");
+				} catch(Exception e) {
+					test.fail("Security questions window is not open");
+				}
+			Thread.sleep(properties.waitLong*2);
 			//Manually enter security questions
-			flowPauseForManualEntry();
+			//flowPauseForManualEntry();
+			Util.fluentWait(driver, 60, 2, "//*[@for='answer']");
+			action = "OneId Portal [Enter security question 1 answer]";
+			if(LoginPage.getText_QuestionLabel().contains("car")) {
+				LoginPage.fill_AnswerTextBox(ans1, 0);
+				LoginPage.click_ContinueButton(properties);
+			}
+			
+			Thread.sleep(properties.waitShort*2);
+			
+			Util.fluentWait(driver, 60, 2, "//*[@for='answer']");
+			action = "OneId Portal [Enter security question 2 answer]";
+			if(LoginPage.getText_QuestionLabel().contains("name")) {
+				LoginPage.fill_AnswerTextBox(ans2, 0);
+				LoginPage.click_ContinueButton(properties);
+			}
 			
                    
-            if(eHealthPortalPage.getElement_PanoramaAUPButton(driver, properties) != null) {
+         /*   if(eHealthPortalPage.getElement_PanoramaAUPButton(driver, properties) != null) {
             action = "LoginPage_PPECl [eHealth Portal - Click accept agreement checkbox]";
 		    eHealthPortalPage.click_PanoramaAUPButton(properties);
 		    
@@ -96,9 +146,9 @@ public class eHealthPortalAction extends BaseAction{
 			Thread.sleep(properties.waitShort);
 			
 			action = "LoginPage_PPECl [eHealth Portal - Click Continue Button]";
-		    eHealthPortalPage.click_PanoramaImmunizationPPEClLink(properties);
+		    eHealthPortalPage.click_PanoramaImmunizationPPEClLink(properties); */
 		    
-		    Thread.sleep(properties.waitShort);
+		    Thread.sleep(properties.waitShort*2);
 			
 		}catch (Exception e){
 			test.fail(action + " - failed");

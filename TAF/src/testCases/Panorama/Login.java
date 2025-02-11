@@ -272,7 +272,9 @@ public class Login extends BaseTestCase{
 
 			appModules.eHealthPortal.eHealthPortalAction.LoginPPECl(driver, properties,test,
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2),
-					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3),
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 7),
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 8));
             
             action = "LoginPage_PPECl [eHealth Portal - Panorama Window]";
 			if (appModules.BaseAction.waitForWindow(driver,"panorama|trpanoramadhir.prod",properties)) {    //for PROD
