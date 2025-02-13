@@ -28,6 +28,12 @@ private WebElement PanoramaImmStagingLink;
 @SearchWith (inPage = MyWorkspace.PAGE, locatorsFile = ObjectRepositoryJSON, name = "OHISUATLink")
 private WebElement OHISUATLink;
 
+@SearchWith (inPage = MyWorkspace.PAGE, locatorsFile = ObjectRepositoryJSON, name = "WorkCategoryPPELabel")
+private WebElement WorkCategoryPPELabel;
+
+@SearchWith (inPage = MyWorkspace.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ContinuePPEButton")
+private WebElement ContinuePPEButton;
+
 public void click_PanoramaImmLink(Properties properties){
 PanoramaImmLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -267,6 +273,143 @@ builder.moveToElement(OHISUATLink).perform();
 OHISUATLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void click_WorkCategoryPPELabel(Properties properties){
+WorkCategoryPPELabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_WorkCategoryPPELabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(WorkCategoryPPELabel).click(WorkCategoryPPELabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_WorkCategoryPPELabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", WorkCategoryPPELabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_WorkCategoryPPELabel(){
+return WorkCategoryPPELabel.getText();
+}
+
+public void assertText_WorkCategoryPPELabel(String expectedValue){
+Assert.assertEquals(expectedValue, WorkCategoryPPELabel.getText());
+}
+
+public boolean verifyText_WorkCategoryPPELabel(String expectedValue){
+if(WorkCategoryPPELabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_WorkCategoryPPELabel(String attributeName, String expectedValue){
+if(WorkCategoryPPELabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_WorkCategoryPPELabel(WebDriver driver, Properties properties){
+if (getElement_WorkCategoryPPELabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(MyWorkspace.PAGE, "WorkCategoryPPELabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_WorkCategoryPPELabel(driver, properties)==null) return null;
+}
+WorkCategoryPPELabel.isDisplayed();
+return WorkCategoryPPELabel;
+}
+
+public WebElement verifyEnabled_WorkCategoryPPELabel(Properties properties) throws Exception {
+try{
+WorkCategoryPPELabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!WorkCategoryPPELabel.isEnabled()) {
+throw new Exception("WorkCategoryPPELabel is not Enabled");
+}
+return WorkCategoryPPELabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_WorkCategoryPPELabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, MyWorkspace.PAGE, "WorkCategoryPPELabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_WorkCategoryPPELabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(WorkCategoryPPELabel).perform();
+WorkCategoryPPELabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ContinuePPEButton(Properties properties){
+ContinuePPEButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ContinuePPEButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ContinuePPEButton).click(ContinuePPEButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ContinuePPEButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ContinuePPEButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ContinuePPEButton(String attributeName, String expectedValue){
+if(ContinuePPEButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ContinuePPEButton(WebDriver driver, Properties properties){
+if (getElement_ContinuePPEButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(MyWorkspace.PAGE, "ContinuePPEButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ContinuePPEButton(driver, properties)==null) return null;
+}
+ContinuePPEButton.isDisplayed();
+return ContinuePPEButton;
+}
+
+public WebElement verifyEnabled_ContinuePPEButton(Properties properties) throws Exception {
+try{
+ContinuePPEButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ContinuePPEButton.isEnabled()) {
+throw new Exception("ContinuePPEButton is not Enabled");
+}
+return ContinuePPEButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ContinuePPEButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, MyWorkspace.PAGE, "ContinuePPEButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -284,6 +427,18 @@ test.pass(action + " - verified");
 }
 action = "MyWorkspace [OHISUATLink]";
 if (verifyPresent_OHISUATLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "MyWorkspace [WorkCategoryPPELabel]";
+if (verifyPresent_WorkCategoryPPELabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "MyWorkspace [ContinuePPEButton]";
+if (verifyPresent_ContinuePPEButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

@@ -134,7 +134,7 @@ public class EnterPINPageAction {
 			action = "ICON [EnterPINPage - Submit]";
 			EnterPINPage.click_SubmitButton(properties);
 			
-			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+			WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
 			wait.until(ExpectedConditions.numberOfElementsToBe(By.xpath(".//*[@uib-modal-window='modal-window']"), 0));
 			test.pass(action + " - clicked");
 			

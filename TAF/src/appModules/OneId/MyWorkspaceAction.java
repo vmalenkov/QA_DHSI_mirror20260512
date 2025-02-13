@@ -31,4 +31,21 @@ public class MyWorkspaceAction extends BaseAction {
 			throw e;
 		}
 	}
+	
+	public static void NavigatePanoramaImmsPPE(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		
+		try{
+			pageObjects.OneId.MyWorkspace MyWorkspace = (pageObjects.OneId.MyWorkspace)BasePage.getWebPage(pageObjects.OneId.MyWorkspace.PAGE, driver);
+			
+			action = "MyWorkspace [Navigate Panorama Imms PPE]";
+			MyWorkspace.click_PanoramaImmLink(properties);
+		    
+		    Thread.sleep(properties.waitShort);
+			
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
 }
