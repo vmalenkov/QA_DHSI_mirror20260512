@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.Hashtable;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -42,6 +43,7 @@ import ae.common.data.Client;
 import ae.common.data.Immunization;
 import autoitx4java.AutoItX;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -156,9 +158,25 @@ public class Util {
 		case "!CURRENTTIME!":
 			dFormat = new SimpleDateFormat(properties.timeFormat);
 			return dFormat.format(new Date());
+		case "!RANDOM!":			
+			return randomString(properties.defaultRandomStringLen);
 		}
 
 		return val;
+	}
+	
+	public static String randomString(int maxLen) {
+		String randomString = "";
+		int randomNum;
+
+		while(randomString.length()<maxLen) {
+			randomNum = new Random().nextInt((122 - 48) + 1) + 48;
+			if(Character.isLetterOrDigit((char)randomNum)) {
+				randomString += (char)randomNum;
+			}
+		}
+	    
+	    return randomString;
 	}
 
 	public static String getTimeStamp() {

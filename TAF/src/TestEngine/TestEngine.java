@@ -293,8 +293,6 @@ public class TestEngine {
 			}
 			
 			if (openReport) {
-				// "C:\\Program Files\\Internet Explorer\\iexplore.exe "
-				
 				try {
 					String chromeEXEPath = "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe";
 					

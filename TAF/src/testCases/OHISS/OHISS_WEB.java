@@ -205,4 +205,103 @@ public class OHISS_WEB extends BaseTestCase {
 		Util.printLog(test, action + " - " + result, 5,properties);
 		return result;
 	}
+	
+	public String CreateScreeningSessionTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
+			String result, String reportFolder) throws IOException {
+		String action = "";
+		try {
+			result = "Pass";
+			
+			action = "OHISS [Navigate Manage Class Lists]";
+			appModules.OHISS.SharedPgAction.NavigateScreeningSessions(driver, properties, test);			
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not navigated");
+				return "Fail";
+			}else {
+				test.pass(action + " - navigated");
+			}	
+			action = "Screening Session Search [Validate Page]";
+			appModules.OHISS.ScreeningSessionSearchPgAction.ValidateScreeningSessionSearchPg(driver, test, properties);	
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not valid");
+				return "Fail";
+			}else {
+				test.pass(action + " - valid");
+			}
+			action = "New Session [Navigate]";
+			appModules.OHISS.ScreeningSessionSearchPgAction.NewSession(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not navifated");
+				return "Fail";
+			}else {
+				test.pass(action + " - navigated");
+			}
+			action = "Add Screening Session [Validate Page]";
+			appModules.OHISS.AddScreeningSessionPgAction.ValidateAddScreeningSessionPg(driver, test, properties);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not valid");
+				return "Fail";
+			}else {
+				test.pass(action + " - valid");
+			}
+			
+			action = "Add Screening Session [Fill Screening Date]";
+			appModules.OHISS.AddScreeningSessionPgAction.FillScreeningDate(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));
+			if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+				test.fail(action + " - fail");
+				return "Fail";
+			}
+			
+			action = "Add Screening Session [Fill Screening Description]";
+			appModules.OHISS.AddScreeningSessionPgAction.FillSessionDescription(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
+			if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+				test.fail(action + " - fail");
+				return "Fail";
+			}
+			
+			action = "Add Screening Session [Select Screening Type]";
+			appModules.OHISS.AddScreeningSessionPgAction.SelectScreeningType(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+			if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+				test.fail(action + " - fail");
+				return "Fail";
+			}
+			
+			action = "Add Screening Session [Select Facility Type]";
+			appModules.OHISS.AddScreeningSessionPgAction.SelectFacilityType(driver, properties, test,  ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
+			if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+				test.fail(action + " - fail");
+				return "Fail";
+			}
+			
+			action = "Add Screening Session [Select Facility Board]";
+			appModules.OHISS.AddScreeningSessionPgAction.SelectFacilityBoard(driver, properties, test,  ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
+			if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+				test.fail(action + " - fail");
+				return "Fail";
+			}
+			
+			action = "Add Screening Session [Select Facility Board]";
+			appModules.OHISS.AddScreeningSessionPgAction.SelectFacility(driver, properties, test,  ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6));
+			if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+				test.fail(action + " - fail");
+				return "Fail";
+			}
+			
+			action = "Add Screening Session [Save]";
+			appModules.OHISS.AddScreeningSessionPgAction.Save(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - fail");
+				return "Fail";
+			}
+			
+			
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+		} finally {
+			appModules.BaseAction.acceptAlert(driver,properties);
+		}
+		
+		Util.printLog(test, action + " - " + result, 5,properties);
+		return result;
+	}
 }

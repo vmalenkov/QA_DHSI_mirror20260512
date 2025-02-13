@@ -88,6 +88,9 @@ private WebElement NewProviderLink;
 @SearchWith (inPage = SharedPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchProviderLink")
 private WebElement SearchProviderLink;
 
+@SearchWith (inPage = SharedPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FacilityExpandedLink")
+private WebElement FacilityExpandedLink;
+
 @SearchWith (inPage = SharedPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FacilityLink")
 private WebElement FacilityLink;
 
@@ -1942,6 +1945,86 @@ SearchProviderLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void click_FacilityExpandedLink(Properties properties){
+FacilityExpandedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FacilityExpandedLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FacilityExpandedLink).click(FacilityExpandedLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FacilityExpandedLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", FacilityExpandedLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_FacilityExpandedLink(){
+return FacilityExpandedLink.getText();
+}
+
+public void assertText_FacilityExpandedLink(String expectedValue){
+Assert.assertEquals(expectedValue, FacilityExpandedLink.getText());
+}
+
+public boolean verifyText_FacilityExpandedLink(String expectedValue){
+if(FacilityExpandedLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_FacilityExpandedLink(String attributeName, String expectedValue){
+if(FacilityExpandedLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_FacilityExpandedLink(WebDriver driver, Properties properties){
+if (getElement_FacilityExpandedLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SharedPg.PAGE, "FacilityExpandedLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_FacilityExpandedLink(driver, properties)==null) return null;
+}
+FacilityExpandedLink.isDisplayed();
+return FacilityExpandedLink;
+}
+
+public WebElement verifyEnabled_FacilityExpandedLink(Properties properties) throws Exception {
+try{
+FacilityExpandedLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!FacilityExpandedLink.isEnabled()) {
+throw new Exception("FacilityExpandedLink is not Enabled");
+}
+return FacilityExpandedLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_FacilityExpandedLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SharedPg.PAGE, "FacilityExpandedLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_FacilityExpandedLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FacilityExpandedLink).perform();
+FacilityExpandedLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void click_FacilityLink(Properties properties){
 FacilityLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -3514,6 +3597,12 @@ test.pass(action + " - verified");
 }
 action = "SharedPg [ProviderLink]";
 if (verifyPresent_ProviderLink(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "SharedPg [FacilityExpandedLink]";
+if (verifyPresent_FacilityExpandedLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
