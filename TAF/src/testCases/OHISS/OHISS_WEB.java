@@ -11,6 +11,7 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
+import appModules.BaseAction;
 import testCases.BaseTestCase;
 //import appModules.EnterPINAction;
 //import pageObjects.EnterPINPage;
@@ -297,6 +298,20 @@ public class OHISS_WEB extends BaseTestCase {
 			}else {
 				test.pass(action + " - done");
 			}
+			
+			BaseAction.closeAlert(driver, properties);
+			BaseAction.closeAlert(driver, properties);
+			BaseAction.closeAlert(driver, properties);
+			
+			action = "ClassList Import [SelecteSimilarFacilityAndContinue]";
+			appModules.OHISS.ClassListImportPgAction.SelecteSimilarFacilityAndContinue(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not done");
+				return "Fail";
+			}else {
+				test.pass(action + " - done");
+			}
+			
 			action = "ClassList Import Add/Reject [Validate Page]";
 			appModules.OHISS.ClassListImportAddRejecPgAction.ValidateClassListImportAddRejecPg(driver, test, properties);
 			if (test.getStatus() != Status.PASS) {
@@ -304,6 +319,33 @@ public class OHISS_WEB extends BaseTestCase {
 				return "Fail";
 			}else {
 				test.pass(action + " - valid");
+			}
+			
+			action = "ClassList Import Add/Reject [Select All]";
+			appModules.OHISS.ClassListImportAddRejecPgAction.SelectAll(driver, properties, test, uploadFilePath);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not selected");
+				return "Fail";
+			}else {
+				test.pass(action + " - selected");
+			}
+			
+			action = "ClassList Import Add/Reject [Add]";
+			appModules.OHISS.ClassListImportAddRejecPgAction.Add(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not added");
+				return "Fail";
+			}else {
+				test.pass(action + " - added");
+			}
+			
+			action = "ClassList Import Add/Reject [Validate Import Successful]";
+			appModules.OHISS.ClassListImportPgAction.ValidateImportSuccessful(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not added");
+				return "Fail";
+			}else {
+				test.pass(action + " - added");
 			}
 			
 		} catch (Exception e) {
