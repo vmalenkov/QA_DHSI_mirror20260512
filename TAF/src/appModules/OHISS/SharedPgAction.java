@@ -144,6 +144,26 @@ public class SharedPgAction extends BaseAction {
 		}
 	}
 	
+	public static void NavigateNewFacility(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		
+		try{
+			pageObjects.OHISS.SharedPg SharedPg = (pageObjects.OHISS.SharedPg)BasePage.getWebPage(pageObjects.OHISS.SharedPg.PAGE, driver);
+			
+			if(SharedPg.getElement_FacilityLink(driver, properties).getAttribute("aria-expanded") == null) {
+				action = "OHISS [Expand Facility sub-Menu]";
+				SharedPg.click_FacilityLink(properties);
+			}
+			
+			action = "OHISS [Navigate Facility Search]";
+			SharedPg.click_NewFacilityLink(properties);
+		    
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
 	public static void NavigateManageClassLists(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		
