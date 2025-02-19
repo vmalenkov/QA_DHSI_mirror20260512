@@ -300,9 +300,7 @@ public class OHISS_WEB extends BaseTestCase {
 			}
 			
 			BaseAction.closeAlert(driver, properties);
-			BaseAction.closeAlert(driver, properties);
-			BaseAction.closeAlert(driver, properties);
-			
+
 			action = "ClassList Import [SelecteSimilarFacilityAndContinue]";
 			appModules.OHISS.ClassListImportPgAction.SelecteSimilarFacilityAndContinue(driver, properties, test);
 			if (test.getStatus() != Status.PASS) {

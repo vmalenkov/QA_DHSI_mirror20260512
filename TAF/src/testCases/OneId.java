@@ -27,8 +27,8 @@ public class OneId extends BaseTestCase{
 			action = "eHealth Portal [Answer Security Questions]";
 			appModules.OneId.OneIdAction.AnswerSecurityQuestions(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
 			
-//			action = "eHealth Portal [Pause For Manual Entry]";
-//			eHealthPortalAction.flowPauseForManualEntry();
+			action = "eHealth Portal [Pause For Manual Entry]";
+			eHealthPortalAction.flowPauseForManualEntry();
 			
 			action = "eHealth Portal [Navigate OHISS UAT]";
 			appModules.OneId.MyWorkspaceAction.NavigateOHISSUAT(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);			
