@@ -168,7 +168,7 @@ public class Util {
 	public static String randomString(int maxLen) {
 		String randomString = "";
 		int randomNum;
-		
+
 		while(randomString.length()<maxLen) {
 			randomNum = new Random().nextInt((122 - 48) + 1) + 48;
 			if(Character.isLetterOrDigit((char)randomNum)) {
@@ -462,18 +462,18 @@ public class Util {
 			System.setProperty("webdriver.edge.driver", brBinaryPath); // put actual location
 			wd = new EdgeDriver();
 			break;
-		case FF:
+		case FF:		
 			FirefoxOptions ffoptions = new FirefoxOptions();
 			ffoptions.setCapability(CapabilityType.UNHANDLED_PROMPT_BEHAVIOUR,
 					org.openqa.selenium.UnexpectedAlertBehaviour.IGNORE);
-			
+		
 			String firefoxExePath = "C:\\Program Files (x86)\\Mozilla Firefox\\firefox.exe";
 			File f = new File(firefoxExePath);
-			if(!f.exists()) {
+			if(!f.exists()) { 
 				firefoxExePath = "C:\\Program Files\\Mozilla Firefox\\firefox.exe";
 			}
 			ffoptions.setBinary(firefoxExePath);			
- 
+
 			wd = new FirefoxDriver(ffoptions);
 			break;
 		case CH:
@@ -653,22 +653,4 @@ public class Util {
 			throw new RuntimeException(e);
 		} 
 	}
-		
-		public static void closeTabsExceptCurrent(WebDriver driver) {
-			try {
-				Object[] windowHandles=driver.getWindowHandles().toArray();
-				String currentTab = driver.getWindowHandle();
-				for(Object winHandle:windowHandles) {
-					driver.switchTo().window((String) winHandle);
-					driver.manage().deleteAllCookies();
-					if(!winHandle.equals(currentTab)) {
-						
-						driver.close();
-					}
-					}
-			} catch (Exception e) {
-				// TODO Auto-generated catch block
-				throw new RuntimeException(e);
-			}
-		}
 }

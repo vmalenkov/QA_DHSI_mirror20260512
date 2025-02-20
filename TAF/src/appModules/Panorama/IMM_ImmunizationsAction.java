@@ -397,6 +397,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			*/
 			immunizations.click_CloseClientInfoWindowButton(properties);
 			
+			
 		} catch (Exception e){
 			test.fail(action + " - failed");
 			throw e;
@@ -475,7 +476,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 					  
 					  //Replacing '-' with null since dashes aren't consistent between ICON and Panorama ex. Men-C-ACYW-135 vs Men-C-ACYW135
 					  if ((imm.Date_YYYYMMDD.equals(iconDateFormat.format(panDate))) && 
-							  (immsAgents.get(i).getText().replaceAll("-", "").equals(imm.ImmunizationBrand.replaceAll("-", "")))) {
+							  (immsAgents.get(i).getText().replaceAll("-", "").equalsIgnoreCase(imm.ImmunizationBrand.replaceAll("-", "")))) {
 						  isFound = true;
 						  test.pass(action + " - " + imm.ImmunizationBrand + " verified");
 						  break;

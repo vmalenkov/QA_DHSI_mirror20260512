@@ -10,6 +10,7 @@ import java.util.HashMap;
 import org.openqa.selenium.WebDriver;
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.WindowType;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
@@ -38,7 +39,8 @@ public class WelcomePage extends BaseTestCase {
 			// Thread.sleep(60000);
 			// Boolean testPass = true;
 			result = "Pass";
-
+			
+			//driver.switchTo().newWindow(WindowType.TAB);
 			action = "ICON [Navigate To Welcome Page]";
 			appModules.ICON.WelcomePageAction.navigateWelcomePage(driver, properties, test,
 
@@ -54,6 +56,8 @@ public class WelcomePage extends BaseTestCase {
 				result = "Fail";
 			}
 			parentWindow = driver.getWindowHandle();
+			
+			//Util.closeTabsExceptCurrent(driver);
 			
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, properties, reportFolder);

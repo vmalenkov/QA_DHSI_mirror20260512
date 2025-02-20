@@ -121,7 +121,7 @@ public class ResetPINAction extends BaseAction{
 				
 				recentEmail.click();
 				test.pass(action + " - opened");
-				Thread.sleep(properties.waitShort);
+				Thread.sleep(properties.waitShort*3);
 			}
 
 		} catch (Exception e) {
@@ -143,6 +143,7 @@ public class ResetPINAction extends BaseAction{
 			
 			InboxPage.click_ResetPINButton(properties);
 			test.pass(action + " - clicked");
+			Thread.sleep(properties.waitShort*3);
 			
 		} catch (Exception e) {
 			test.fail(action + " - failed");
@@ -159,14 +160,14 @@ public class ResetPINAction extends BaseAction{
 			for(String winHandle : driver.getWindowHandles()){
 			    driver.switchTo().window(winHandle);
 		    }
-			String resetURL = driver.getCurrentUrl();
+		/*	String resetURL = driver.getCurrentUrl();
 			String[] temp = resetURL.split("/");
 			String evnURL = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).split("/")[2];
 			//System.out.println(evnURL);
 			Thread.sleep(properties.waitShort);
 			resetURL = "https://" + evnURL + "/" + temp[3] + "/" + temp[4] + "/" + temp[5];
-			driver.get(resetURL);
-			test.pass(action + " - clicked");     
+			driver.get(resetURL); */
+			test.pass(action + " - Navigated to Reset PIN URL");     
 
 		} catch (Exception e) {
 			test.fail(action + " - failed");

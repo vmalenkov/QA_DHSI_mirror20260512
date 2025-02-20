@@ -444,6 +444,7 @@ public class VerifyPatient extends BaseTestCase {
 			result = "Pass";
 
 			action = "Review Page - [Submit Immunizations]";
+			Thread.sleep(properties.waitLong*3);
 			appModules.ICON.ReviewPageAction.submitImmunizations(driver, properties, test);
 			Thread.sleep(properties.waitLong*2);
 			action = "Submission Complete Page - [Map Reference Number]";

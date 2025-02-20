@@ -15,18 +15,10 @@ public class PanoramaDashboardAction extends BaseAction{
 			pageObjects.Panorama.PanoramaDashboardPage panoramaDashboardPage=(pageObjects.Panorama.PanoramaDashboardPage)BasePage.getWebPage(pageObjects.Panorama.PanoramaDashboardPage.PAGE, driver);
 			  
 			  action = "PanoramaDashboard [PHIX Link]";
+			  
 			  panoramaDashboardPage.click_PHIXLink(properties);
 			  Thread.sleep(properties.waitLong);			  
-//			  for(int i=0;i<=Properties.numberOfRetries; i++){
-//				  panoramaDashboardPage.click_PHIXLink_JavascriptExecutor(driver);
-//				  System.out.println(action + " - click_PHIXLink_JavascriptExecutor[# " + Integer.toString(i) + "]");
-//				  Thread.sleep(2000);
-//				  if(panoramaDashboardPage.verifyPresent_PHIXLink()==null){
-//					  System.out.println(action + " cleared");
-//					  test.pass(action + " - entered");
-//					  break;
-//				  }			  
-//			  }
+
 			  test.pass(action + " - clicked");			  
 
 			  //Switch window: Panorama-IMMU-AUP

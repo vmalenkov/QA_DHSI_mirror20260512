@@ -29,7 +29,9 @@ public class YourImmunizationsPageAction extends BaseAction{
 
 			pageObjects.ICON.VerifyImmunizationsPage ImmunizationsPage=(pageObjects.ICON.VerifyImmunizationsPage)BasePage.getWebPage(pageObjects.ICON.VerifyImmunizationsPage.PAGE, driver);
 			String firstName = "";
+			String middleName = "";
 			String lastName = "";
+			String clientNameXpath = "";
 			action = "Your Immunizations Page - [FirstName]";
 			if (ImmunizationsPage.verifyPresent_FirstNameLabel(driver, properties) == null) {
 				test.fail(action + " - not present");
@@ -43,6 +45,7 @@ public class YourImmunizationsPageAction extends BaseAction{
 				test.fail(action + " - not present");
 			} else {
 				test.pass(action + " - verified");
+				middleName = ImmunizationsPage.getText_MiddleNameLabel();
 			}
 			
 			action = "Your Immunizations Page - [LastName]";
@@ -173,7 +176,12 @@ public class YourImmunizationsPageAction extends BaseAction{
 					test.fail("PDF window is not open");
 				}
 				action = "YC PDF - [Verify Client name on PDF]";
-				String clientNameXpath = ".//span[contains(text(),'" + firstName +" " + lastName +"')]";
+				if(middleName.equals("")) {
+					clientNameXpath = ".//span[contains(text(),'" + firstName +" " +lastName +"')]";
+				} else {
+				    clientNameXpath = ".//span[contains(text(),'" + firstName +" " + middleName + " " +lastName +"')]";
+				}
+				
 				if (driver.findElement(By.xpath(clientNameXpath)) != null) {
 					driver.close();
 					test.pass(action + " - verified");
@@ -196,47 +204,6 @@ public class YourImmunizationsPageAction extends BaseAction{
 			} else {
 				test.pass(action + " - verified");
 			}
-			//AK 22, Jun 2022
-//			action = "Your Immunizations Page - [Quick Survey]";
-//			if (ImmunizationsPage.verifyPresent_QuickSurveyButton(driver, properties) == null) {
-//				test.fail(action + " - not present");
-//			} else {
-//				test.pass(action + " - verified");
-//			}
-//			
-//			action = "Your Immunizations Page - [Return Home]";
-//			if (ImmunizationsPage.verifyPresent_ReturnHomeButton(driver, properties) == null) {
-//				test.fail(action + " - not present");
-//			} else {
-//				test.pass(action + " - verified");
-//				
-//				action = "Your Immunizations Page - [Return Home Modal]";
-//				ImmunizationsPage.click_ReturnHomeButton(properties);
-//				//Thread.sleep(Properties.waitShort);
-//				//ImmunizationsPage.waitForDisabledElement(driver, ImmunizationsPage.getElement_ReturnHomeQuickSurveyButton());
-//				
-//				action = "Return Home Modal - [Quick Survey Button]";
-//				if (ImmunizationsPage.verifyPresent_ReturnHomeQuickSurveyButton(driver, properties) == null) {
-//					test.fail(action + " - not present");
-//				} else {
-//					test.pass(action + " - verified");
-//				}
-//				
-//				action = "Return Home Modal - [Continue To Home Button]";
-//				if (ImmunizationsPage.verifyPresent_ReturnHomeContinueButton(driver, properties) == null) {
-//					test.fail(action + " - not present");
-//				} else {
-//					test.pass(action + " - verified");
-//				}
-//				
-//				action = "Return Home Modal - [Close Button]";
-//				if (ImmunizationsPage.verifyPresent_ReturnHomeCloseButton(driver, properties) == null) {
-//					test.fail(action + " - not present");
-//				} else {
-//					test.pass(action + " - verified");
-//					ImmunizationsPage.click_ReturnHomeCloseButton(properties);
-//				}
-//			}
 			
 		} catch (Exception e) {
 			test.fail(action + " - failed");
