@@ -13,6 +13,7 @@ import java.util.HashMap;
 import java.util.Hashtable;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Random;
 import java.util.concurrent.TimeUnit;
 
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
@@ -42,6 +43,7 @@ import ae.common.data.Client;
 import ae.common.data.Immunization;
 import autoitx4java.AutoItX;
 
+import org.apache.commons.lang3.StringUtils;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.ss.usermodel.Sheet;
 import org.apache.poi.ss.usermodel.Workbook;
@@ -156,9 +158,25 @@ public class Util {
 		case "!CURRENTTIME!":
 			dFormat = new SimpleDateFormat(properties.timeFormat);
 			return dFormat.format(new Date());
+		case "!RANDOM!":			
+			return randomString(properties.defaultRandomStringLen);
 		}
 
 		return val;
+	}
+	
+	public static String randomString(int maxLen) {
+		String randomString = "";
+		int randomNum;
+		
+		while(randomString.length()<maxLen) {
+			randomNum = new Random().nextInt((122 - 48) + 1) + 48;
+			if(Character.isLetterOrDigit((char)randomNum)) {
+				randomString += (char)randomNum;
+			}
+		}
+	    
+	    return randomString;
 	}
 
 	public static String getTimeStamp() {
@@ -433,82 +451,29 @@ public class Util {
 	}
 
 	public static WebDriver initBrowser(String BrowserType, String brBinaryPath, Properties properties) throws Exception {
-		// if (wDriver != null) wDriver.quit();
+		
 		WebDriver wd = DriverFactory.getInstance().getDriver();
 		DesiredCapabilities capabilities = null;
 
 		Util.printLog(null, BrowserType, 6, properties);
 		switch (Util.BrowserType.valueOf(BrowserType.toUpperCase())) {
 
-	/*	case IE:
-			// case 0:
-			capabilities = DesiredCapabilities.internetExplorer();
-			capabilities.setCapability(InternetExplorerDriver.INTRODUCE_FLAKINESS_BY_IGNORING_SECURITY_DOMAINS, true);
-			capabilities.setCapability("useLegacyInternalServer", true);
-			capabilities.setCapability(CapabilityType.ACCEPT_SSL_CERTS, true);
-			capabilities.setCapability(InternetExplorerDriver.NATIVE_EVENTS, false);
-			capabilities.setCapability("ignoreZoomSetting", true);
-
-			// capabilities.setCapability(CapabilityType.BROWSER_NAME, "IE");
-			capabilities.setCapability(InternetExplorerDriver.IE_ENSURE_CLEAN_SESSION, true);
-			// capabilities.setCapability("browserstack.ie.enablePopups", "true");
-
-			System.setProperty("webdriver.ie.driver", brBinaryPath);
-
-			wd = new InternetExplorerDriver(capabilities);
-			wd.getWindowHandle();
-
-			break; */
 		case EDGE:
 			System.setProperty("webdriver.edge.driver", brBinaryPath); // put actual location
 			wd = new EdgeDriver();
 			break;
 		case FF:
-			// VM - Selenium 3 code
-/*			 System.setProperty("webdriver.gecko.driver", brBinaryPath);
-			 capabilities = DesiredCapabilities.firefox();
-			 capabilities.setCapability("marionette", true);
-			 capabilities.setCapability("acceptInsecureCerts", true);
-			
-			// FirefoxOptions options = new FirefoxOptions();
-			// options.setBinary("./Common/SeleniumResources/firefox-46.0.win32.sdk/firefox-sdk/bin/firefox - Copy.exe"); //("C:/01.MOH/03.Tools/Mozila/32bit/firefox.exe");
-			// capabilities.setCapability("moz:firefoxOptions", options);
-			
-			 wd = new FirefoxDriver(capabilities);
-			 wd.get("https://google.com"); */
-			// VM - Selenium 2
-			System.setProperty("webdriver.gecko.driver", brBinaryPath);
-			//File binaryFile = new File(brBinaryPath);// ("C:\\01.MOH\\02.Func\\02.Automation\\PHIX\\framework\\TAF\\common\\SeleniumResources\\firefox-46.0.1.win32.sdk\\firefox-sdk\\bin\\firefox.exe");
-			//FirefoxBinary binary = new FirefoxBinary(binaryFile);
-			FirefoxProfile profile = new FirefoxProfile();
-			
-			//TODO: load firebug
-			if(properties.reportingLevel==4) {
-				File firebug = new File(properties.fireBugPath);//"./common/SeleniumResources/firebug@software.joehewitt.com.xpi");
-				profile.addExtension(firebug);				
-				profile.setPreference("extensions.firebug.currentVersion",properties.fireBugVersion);// "2.0.19");
-				
-				File firepath = new File(properties.firePathPath);//"./common/SeleniumResources/FireXPath@pierre.tholence.com.xpi");
-				profile.addExtension(firepath);
-			}
-			
-			profile.setPreference("browser.formfill.enable", "false");
-			profile.setPreference("dom.disable_beforeunload", true); //AK: added to disable warning when navigating away from ICON
-			profile.setPreference("browser.link.open_newwindow.restriction", 0); //AK: added to open link in same tab for PHIX
-			profile.setPreference("browser.link.open_newwindow", 1); //AK: added to open link in same tab for PHIX
-			profile.setAcceptUntrustedCertificates(true);
-			profile.setPreference("browser.download.folderList", 2);
-			profile.setPreference("browser.download.manager.showWhenStarting", false);
-			profile.setPreference("browser.helperApps.neverAsk.saveToDisk",
-					"application/pdf,application/x-pdf,application/octet-stream");
-			//TODO:vm
-			profile.setPreference("network.proxy.type", 0);
-			profile.setPreference("javascript.enabled", true);
-		
 			FirefoxOptions ffoptions = new FirefoxOptions();
 			ffoptions.setCapability(CapabilityType.UNHANDLED_PROMPT_BEHAVIOUR,
 					org.openqa.selenium.UnexpectedAlertBehaviour.IGNORE);
-			ffoptions.setBinary("C:\\Program Files (x86)\\Mozilla Firefox\\firefox.exe"); //AK: added to resolve binary not found issue 2024-09-26
+			
+			String firefoxExePath = "C:\\Program Files (x86)\\Mozilla Firefox\\firefox.exe";
+			File f = new File(firefoxExePath);
+			if(!f.exists()) {
+				firefoxExePath = "C:\\Program Files\\Mozilla Firefox\\firefox.exe";
+			}
+			ffoptions.setBinary(firefoxExePath);			
+ 
 			wd = new FirefoxDriver(ffoptions);
 			break;
 		case CH:
@@ -688,4 +653,22 @@ public class Util {
 			throw new RuntimeException(e);
 		} 
 	}
+		
+		public static void closeTabsExceptCurrent(WebDriver driver) {
+			try {
+				Object[] windowHandles=driver.getWindowHandles().toArray();
+				String currentTab = driver.getWindowHandle();
+				for(Object winHandle:windowHandles) {
+					driver.switchTo().window((String) winHandle);
+					driver.manage().deleteAllCookies();
+					if(!winHandle.equals(currentTab)) {
+						
+						driver.close();
+					}
+					}
+			} catch (Exception e) {
+				// TODO Auto-generated catch block
+				throw new RuntimeException(e);
+			}
+		}
 }

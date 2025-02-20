@@ -71,6 +71,8 @@ public class Properties {
 	
 	public String boReportRequest = "/phsdsm/SharedServiceWeb/pages/reporting/sections/promptPage.xhtml";
 	
+	public int defaultRandomStringLen = 20;
+	
 	public appModules.IPHIS.IPHISParametersContainer iPHIS_PC = new appModules.IPHIS.IPHISParametersContainer();
 	
 	public Properties() {
