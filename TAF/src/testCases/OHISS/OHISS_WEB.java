@@ -11,6 +11,7 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
+import appModules.BaseAction;
 import testCases.BaseTestCase;
 //import appModules.EnterPINAction;
 //import pageObjects.EnterPINPage;
@@ -19,9 +20,9 @@ import utility.ExcelUtils;
 import utility.Properties;
 import utility.Util;
 
-public class OHISS_WEB extends BaseTestCase {
+public class OHISS_WEB extends BaseTestCase {	
 
-	public String SearchFacilityTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String CreateAndSearchFacilityTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
@@ -44,62 +45,122 @@ public class OHISS_WEB extends BaseTestCase {
 			}else {
 				test.pass(action + " - valid");
 			}
-			action = "Search Facility [Set Status]";
-			appModules.OHISS.SearchFacilityPgAction.SetStatus(driver, properties, test, "Active");
+			
+			String FacilityNumber = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1);
+			String FacilityName = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2);
+			action = "Search Facility [Search Facility]";
+			this.SearchFacility(driver, properties, report, test, result, reportFolder, FacilityNumber,FacilityName);
 			if (test.getStatus() != Status.PASS) {
-				test.fail(action + " - not set");
+				test.fail(action + " - not valid");
 				return "Fail";
 			}else {
-				test.pass(action + " - set");
+				test.pass(action + " - valid");
+			}	
+			
+			if(!appModules.OHISS.SearchFacilityPgAction.AreResultsFound(driver, properties, test)) {
+				//create facility
+				action = "OHISS [Navigate New Facility]";
+				appModules.OHISS.SharedPgAction.NavigateNewFacility(driver, properties, test);			
+				if (test.getStatus() != Status.PASS) {
+					test.fail(action + " - not navigated");
+					return "Fail";
+				}else {
+					test.pass(action + " - navigated");
+				}
+				
+				action = "Add Facility  [Validate Page]";
+				appModules.OHISS.AddFacilityPgAction.ValidateAddFacilityPg(driver, test, properties);
+				if (test.getStatus() != Status.PASS) {
+					test.fail(action + " - not valid");
+					return "Fail";
+				}else {
+					test.pass(action + " - valid");
+				}
+				
+				action = "Add Facility [Fill Facility Number]";
+				appModules.OHISS.AddFacilityPgAction.FillFacilityNumber(driver, properties, test, FacilityNumber);
+				if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+					test.fail(action + " - fail");
+					return "Fail";
+				}
+				
+				action = "Add Facility [Fill Facility Name]";
+				appModules.OHISS.AddFacilityPgAction.FillFacilityName(driver, properties, test, FacilityName);
+				if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+					test.fail(action + " - fail");
+					return "Fail";
+				}
+				
+				action = "Add Facility [Select Facility Type]";
+				appModules.OHISS.AddFacilityPgAction.SelectFacilityType(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+				if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+					test.fail(action + " - fail");
+					return "Fail";
+				}
+				
+				action = "Add Facility [Select Facility Board]";
+				appModules.OHISS.AddFacilityPgAction.SelectFacilityBoard(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
+				if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+					test.fail(action + " - fail");
+					return "Fail";
+				}
+				
+				action = "Add Facility [Fill Street Number]";
+				appModules.OHISS.AddFacilityPgAction.FillStreetNumber(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
+				if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+					test.fail(action + " - fail");
+					return "Fail";
+				}
+				
+				action = "Add Facility [Fill Street Name]";
+				appModules.OHISS.AddFacilityPgAction.FillStreetName(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6));
+				if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+					test.fail(action + " - fail");
+					return "Fail";
+				}
+				
+				action = "Add Facility [Fill City]";
+				appModules.OHISS.AddFacilityPgAction.FillCity(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 7));
+				if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+					test.fail(action + " - fail");
+					return "Fail";
+				}
+				
+				action = "Add Facility [Add]";
+				appModules.OHISS.AddFacilityPgAction.Add(driver, properties, test);
+				if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+					test.fail(action + " - fail");
+					return "Fail";
+				}
+				
+				action = "OHISS [Navigate Search Facility]";
+				appModules.OHISS.SharedPgAction.NavigateSearchFacility(driver, properties, test);			
+				if (test.getStatus() != Status.PASS) {
+					test.fail(action + " - not navigated");
+					return "Fail";
+				}else {
+					test.pass(action + " - navigated");
+				}
+				
+				action = "Search Facility [Validate Page]";
+				appModules.OHISS.SearchFacilityPgAction.ValidateSearchFacilityPg(driver, test, properties);	
+				if (test.getStatus() != Status.PASS) {
+					test.fail(action + " - not valid");
+					return "Fail";
+				}else {
+					test.pass(action + " - valid");
+				}
+				
+				action = "Search Facility [Search Facility]";
+				this.SearchFacility(driver, properties, report, test, result, reportFolder, FacilityNumber,FacilityName);
+				if (test.getStatus() != Status.PASS) {
+					test.fail(action + " - not valid");
+					return "Fail";
+				}else {
+					test.pass(action + " - valid");
+				}
 			}
-			action = "Search Facility [Search]";
-			appModules.OHISS.SearchFacilityPgAction.Search(driver, properties, test);
-			if (test.getStatus() != Status.PASS) {
-				test.fail(action + " - not done");
-				return "Fail";
-			}else {
-				test.pass(action + " - done");
-			}
-			action = "Search Facility [Get First Result Facility Nunmber]";
-			String FacilityNumber = appModules.OHISS.SearchFacilityPgAction.GetFirstResultFacilityNunmber(driver, properties, test);
-			if (test.getStatus() != Status.PASS) {
-				test.fail(action + " - not done");
-				return "Fail";
-			}else {
-				test.pass(action + " - done");
-			}
-			action = "Search Facility [Fill Facility Number]";
-			appModules.OHISS.SearchFacilityPgAction.FillFacilityNumber(driver, properties, test, FacilityNumber);
-			if (test.getStatus() != Status.PASS) {
-				test.fail(action + " - not filled");
-				return "Fail";
-			}else {
-				test.pass(action + " - filled");
-			}		
-			action = "Search Facility [Get First Result Facility Name]";
-			String FacilityName = appModules.OHISS.SearchFacilityPgAction.GetFirstResultFacilityName(driver, properties, test);
-			if (test.getStatus() != Status.PASS) {
-				test.fail(action + " - not done");
-				return "Fail";
-			}else {
-				test.pass(action + " - done");
-			}
-			action = "Search Facility [Fill Facility Name]";
-			appModules.OHISS.SearchFacilityPgAction.FillFacilityName(driver, properties, test, FacilityName);
-			if (test.getStatus() != Status.PASS) {
-				test.fail(action + " - not filled");
-				return "Fail";
-			}else {
-				test.pass(action + " - filled");
-			}
-			action = "Search Facility [Search]";
-			appModules.OHISS.SearchFacilityPgAction.Search(driver, properties, test);
-			if (test.getStatus() != Status.PASS) {
-				test.fail(action + " - not done");
-				return "Fail";
-			}else {
-				test.pass(action + " - done");
-			}
+			
 			action = "Search Facility [Navigate First Result Facility Detials]";
 			appModules.OHISS.SearchFacilityPgAction.NavigateFirstResultFacilityDetials(driver, properties, test);
 			if (test.getStatus() != Status.PASS) {
@@ -115,6 +176,58 @@ public class OHISS_WEB extends BaseTestCase {
 				return "Fail";
 			}else {
 				test.pass(action + " - valid");
+			}
+			
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+		} finally {
+			appModules.BaseAction.acceptAlert(driver,properties);
+		}
+		
+		Util.printLog(test, action + " - " + result, 5,properties);
+		return result;
+	}
+	
+	private String SearchFacility(WebDriver driver, Properties properties, ExtentReports report, ExtentTest test,
+			String result, String reportFolder, String FacilityNumber, String FacilityName) throws IOException {
+		String action = "";
+		try {
+			result = "Pass";
+			
+			action = "Search Facility [Set Status]";
+			appModules.OHISS.SearchFacilityPgAction.SetStatus(driver, properties, test, "Active");
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not set");
+				return "Fail";
+			}else {
+				test.pass(action + " - set");
+			}			
+			
+			action = "Search Facility [Fill Facility Number] [" + FacilityNumber + "]";
+			appModules.OHISS.SearchFacilityPgAction.FillFacilityNumber(driver, properties, test, FacilityNumber);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not filled");
+				return "Fail";
+			}else {
+				test.pass(action + " - filled");
+			}	
+			
+			action = "Search Facility [Fill Facility Name] [" + FacilityName + "]";
+			appModules.OHISS.SearchFacilityPgAction.FillFacilityName(driver, properties, test, FacilityName);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not filled");
+				return "Fail";
+			}else {
+				test.pass(action + " - filled");
+			}
+			
+			action = "Search Facility [Search]";
+			appModules.OHISS.SearchFacilityPgAction.Search(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not done");
+				return "Fail";
+			}else {
+				test.pass(action + " - done");
 			}
 			
 		} catch (Exception e) {
@@ -166,8 +279,6 @@ public class OHISS_WEB extends BaseTestCase {
 				test.pass(action + " - valid");
 			}
 			action = "ClassList Import [Fill Choose File TextBox]";
-			//"C:\\Users\\MalenkovVa\\git\\QA_DHSI\\TAF\\common\\testdata\\MobileUpgrade testingStudent List-Vandana-222001.csv"
-			// C:\\Users\\MalenkovVa\\git\\QA_DHSI\\TAF
 			String uploadFilePath = System.getProperty("user.dir") + ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1);
 			System.out.println("uploadFilePath = " + uploadFilePath);
 			
@@ -187,6 +298,18 @@ public class OHISS_WEB extends BaseTestCase {
 			}else {
 				test.pass(action + " - done");
 			}
+			
+			BaseAction.closeAlert(driver, properties);
+
+			action = "ClassList Import [SelecteSimilarFacilityAndContinue]";
+			appModules.OHISS.ClassListImportPgAction.SelecteSimilarFacilityAndContinue(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not done");
+				return "Fail";
+			}else {
+				test.pass(action + " - done");
+			}
+			
 			action = "ClassList Import Add/Reject [Validate Page]";
 			appModules.OHISS.ClassListImportAddRejecPgAction.ValidateClassListImportAddRejecPg(driver, test, properties);
 			if (test.getStatus() != Status.PASS) {
@@ -195,6 +318,132 @@ public class OHISS_WEB extends BaseTestCase {
 			}else {
 				test.pass(action + " - valid");
 			}
+			
+			action = "ClassList Import Add/Reject [Select All]";
+			appModules.OHISS.ClassListImportAddRejecPgAction.SelectAll(driver, properties, test, uploadFilePath);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not selected");
+				return "Fail";
+			}else {
+				test.pass(action + " - selected");
+			}
+			
+			action = "ClassList Import Add/Reject [Add]";
+			appModules.OHISS.ClassListImportAddRejecPgAction.Add(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not added");
+				return "Fail";
+			}else {
+				test.pass(action + " - added");
+			}
+			
+			action = "ClassList Import Add/Reject [Validate Import Successful]";
+			appModules.OHISS.ClassListImportPgAction.ValidateImportSuccessful(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not added");
+				return "Fail";
+			}else {
+				test.pass(action + " - added");
+			}
+			
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+		} finally {
+			appModules.BaseAction.acceptAlert(driver,properties);
+		}
+		
+		Util.printLog(test, action + " - " + result, 5,properties);
+		return result;
+	}
+	
+	public String CreateScreeningSessionTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
+			String result, String reportFolder) throws IOException {
+		String action = "";
+		try {
+			result = "Pass";
+			
+			action = "OHISS [Navigate Manage Class Lists]";
+			appModules.OHISS.SharedPgAction.NavigateScreeningSessions(driver, properties, test);			
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not navigated");
+				return "Fail";
+			}else {
+				test.pass(action + " - navigated");
+			}	
+			action = "Screening Session Search [Validate Page]";
+			appModules.OHISS.ScreeningSessionSearchPgAction.ValidateScreeningSessionSearchPg(driver, test, properties);	
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not valid");
+				return "Fail";
+			}else {
+				test.pass(action + " - valid");
+			}
+			action = "New Session [Navigate]";
+			appModules.OHISS.ScreeningSessionSearchPgAction.NewSession(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not navifated");
+				return "Fail";
+			}else {
+				test.pass(action + " - navigated");
+			}
+			action = "Add Screening Session [Validate Page]";
+			appModules.OHISS.AddScreeningSessionPgAction.ValidateAddScreeningSessionPg(driver, test, properties);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not valid");
+				return "Fail";
+			}else {
+				test.pass(action + " - valid");
+			}
+			
+			action = "Add Screening Session [Fill Screening Date]";
+			appModules.OHISS.AddScreeningSessionPgAction.FillScreeningDate(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));
+			if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+				test.fail(action + " - fail");
+				return "Fail";
+			}
+			
+			action = "Add Screening Session [Fill Screening Description]";
+			appModules.OHISS.AddScreeningSessionPgAction.FillSessionDescription(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
+			if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+				test.fail(action + " - fail");
+				return "Fail";
+			}
+			
+			action = "Add Screening Session [Select Screening Type]";
+			appModules.OHISS.AddScreeningSessionPgAction.SelectScreeningType(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+			if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+				test.fail(action + " - fail");
+				return "Fail";
+			}
+			
+			action = "Add Screening Session [Select Facility Type]";
+			appModules.OHISS.AddScreeningSessionPgAction.SelectFacilityType(driver, properties, test,  ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
+			if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+				test.fail(action + " - fail");
+				return "Fail";
+			}
+			
+			action = "Add Screening Session [Select Facility Board]";
+			appModules.OHISS.AddScreeningSessionPgAction.SelectFacilityBoard(driver, properties, test,  ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
+			if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+				test.fail(action + " - fail");
+				return "Fail";
+			}
+			
+			action = "Add Screening Session [Select Facility Board]";
+			appModules.OHISS.AddScreeningSessionPgAction.SelectFacility(driver, properties, test,  ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6));
+			if (test.getStatus() != Status.PASS && test.getStatus() != Status.SKIP) {
+				test.fail(action + " - fail");
+				return "Fail";
+			}
+			
+			action = "Add Screening Session [Save]";
+			appModules.OHISS.AddScreeningSessionPgAction.Save(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - fail");
+				return "Fail";
+			}
+			
 			
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, properties, reportFolder);

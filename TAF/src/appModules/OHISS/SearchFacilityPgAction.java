@@ -208,6 +208,23 @@ public class SearchFacilityPgAction extends BaseAction {
 			throw e;
 		}
 	}
+	
+	public static boolean AreResultsFound(WebDriver driver, Properties properties, ExtentTest test)
+			throws Exception {
+		String action = "";
+
+		try {
+			pageObjects.OHISS.SearchFacilityPg SearchFacilityPg = (pageObjects.OHISS.SearchFacilityPg) BasePage
+					.getWebPage(pageObjects.OHISS.SearchFacilityPg.PAGE, driver);
+
+			action = "Search Facility [Are Results Found]";
+			return (SearchFacilityPg.verifyPresent_NoResultsToDisplayLabel(driver, properties) == null);
+			
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
 
 	public static void NavigateFirstResultFacilityDetials(WebDriver driver, Properties properties, ExtentTest test)
 			throws Exception {

@@ -37,12 +37,13 @@ public class BasePage {
 	protected WebElement element = null;
 	//public static boolean isElementFound = false;
 	
-	public void waitForElement(WebDriver driver, WebElement we, Properties properties){
+	public WebElement waitForElement(WebDriver driver, WebElement we, Properties properties){
+		WebElement wel = null;
 		Util.printLog(null,"**************"+ we.getTagName() +" checking..............",6, properties);
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
-		wait.until(ExpectedConditions.elementToBeClickable(we));
+		wel = wait.until(ExpectedConditions.elementToBeClickable(we));
 		Util.printLog(null,"**************"+ we.getTagName() +" is ready**************",6, properties);
-
+		return wel;
 	}
 	
 	public WebElement findObj(WebDriver driver, IdentifierType identifierType, String identifier, boolean doHighlight,long MaxWaitSec, Properties properties) throws Exception {
@@ -92,7 +93,7 @@ public class BasePage {
 		return element;
 	}
 	
-	private static void waitForPageLoaded(WebDriverWait wait){
+	public static void waitForPageLoaded(WebDriverWait wait){
 		
 		ExpectedCondition<Boolean> pageLoadCondition = new
 		        ExpectedCondition<Boolean>() {
@@ -303,32 +304,46 @@ public class BasePage {
 	}
 	
 	public static WebElement waitForObject(WebDriver driver, Properties properties, String pageName, String objectName) {
-		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(properties.waitImplicit/1000));	
-		By by = null;
+		By by = getTestObjectLocator(pageName,objectName);
 		
-		JsonObject testObject = ObjectRepository.findObject(pageName, objectName);
-		if(testObject == null) {
-			throw new RuntimeException("Test Objects Repository doesn't have the object["+pageName+"." + objectName +"]");
-		}
-		String locator = testObject.get("locator").getAsString();
-		switch(testObject.get("locateUsing").getAsString().toUpperCase()) {
-			case "XPATH":
-				by = By.xpath(locator);
-				break;
-			case "ID":
-				by = By.id(locator);
-				break;
-			case "NAME":
-				by = By.name(locator);
-				break;
-			case "CSSSELECTOR":
-				by = By.cssSelector(locator);
-				break;
-			default:
-				throw new RuntimeException("locateUsing [" + testObject.get("locateUsing").getAsString() + "] not implemented");
-		}
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(properties.waitImplicit/1000));	
+		
 		return wait.until(ExpectedConditions.presenceOfElementLocated(by));
 	}	
+	
+	public static List <WebElement> findElements(WebDriver driver, String pageName, String objectName) {
+		By by = getTestObjectLocator(pageName,objectName);		
+		return driver.findElements(by);
+	}
+	
+	public static By getTestObjectLocator(String pageName, String objectName) {
+		By by = null;
+		JsonObject testObject = ObjectRepository.findObject(pageName, objectName);
+		if (testObject == null) {
+			throw new RuntimeException(
+					"Test Objects Repository doesn't have the object[" + pageName + "." + objectName + "]");
+		}
+		String locator = testObject.get("locator").getAsString();
+		switch (testObject.get("locateUsing").getAsString().toUpperCase()) {
+		case "XPATH":
+			by = By.xpath(locator);
+			break;
+		case "ID":
+			by = By.id(locator);
+			break;
+		case "NAME":
+			by = By.name(locator);
+			break;
+		case "CSSSELECTOR":
+			by = By.cssSelector(locator);
+			break;
+		default:
+			throw new RuntimeException(
+					"locateUsing [" + testObject.get("locateUsing").getAsString() + "] not implemented");
+		}
+		
+		return by;
+	}
 	
 	//private static HashMap<String,BasePage> webPages = new HashMap<String,BasePage>();
 	

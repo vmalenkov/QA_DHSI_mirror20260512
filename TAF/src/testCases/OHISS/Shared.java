@@ -33,7 +33,7 @@ public class Shared extends BaseTestCase {
 			
 			if (test.getStatus() != Status.PASS) {
 				return "Fail";
-			}
+			}			
 			
 			action = "Select PHU Office [Validate Page]";
 			appModules.OHISS.SelectPHUOfficePgAction.ValidateSelectPHUOfficePg(driver, test, properties);

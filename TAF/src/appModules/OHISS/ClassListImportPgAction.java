@@ -81,6 +81,46 @@ public class ClassListImportPgAction extends BaseAction {
 			throw e;
 		}
 	}
-
 	
+	public static void SelecteSimilarFacilityAndContinue(WebDriver driver, Properties properties, ExtentTest test)
+			throws Exception {
+		String action = "";
+
+		try {
+			pageObjects.OHISS.ClassListImportPg ClassListImportPg = (pageObjects.OHISS.ClassListImportPg) BasePage
+					.getWebPage(pageObjects.OHISS.ClassListImportPg.PAGE, driver);
+
+			action = "Class List Import [Validate similar existing Facilities]";
+			if(ClassListImportPg.getElement_ExistingFacilitiesInfoLabel(driver, properties)!=null) {
+				action = "Class List Import [Select Test Automation Facility]";
+				ClassListImportPg.select_Import_TA123456789RadioButton(properties);
+				
+				action = "Class List Import [Continue]";
+				ClassListImportPg.click_ContinueButton(properties);
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+
+	public static void ValidateImportSuccessful(WebDriver driver, Properties properties, ExtentTest test)
+			throws Exception {
+		String action = "";
+
+		try {
+			pageObjects.OHISS.ClassListImportPg ClassListImportPg = (pageObjects.OHISS.ClassListImportPg) BasePage
+					.getWebPage(pageObjects.OHISS.ClassListImportPg.PAGE, driver);
+
+			action = "Class List Import [Validate Import Successful]";
+			if(ClassListImportPg.getElement_SuccessfulInfoLabel(driver, properties)==null) {
+				test.fail(action + " - failed");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
 }

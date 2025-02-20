@@ -16,7 +16,7 @@ public class ClassListImportAddRejecPgAction extends BaseAction {
 	public static void ValidateClassListImportAddRejecPg(WebDriver driver, ExtentTest test, Properties properties)
 			throws Exception {
 		String action = "";
-		boolean isPass = true;
+		
 		try {
 			pageObjects.OHISS.ClassListImportAddRejecPg ClassListImportAddRejecPg = (pageObjects.OHISS.ClassListImportAddRejecPg) BasePage
 					.getWebPage(pageObjects.OHISS.ClassListImportAddRejecPg.PAGE, driver);
@@ -61,16 +61,16 @@ public class ClassListImportAddRejecPgAction extends BaseAction {
 		}
 	}
 
-	public static void FillChooseFileTextBox(WebDriver driver, Properties properties, ExtentTest test, String inputdata)
+	public static void SelectAll(WebDriver driver, Properties properties, ExtentTest test, String inputdata)
 			throws Exception {
 		String action = "";
 
 		try {
-			pageObjects.OHISS.ClassListImportPg ClassListImportPg = (pageObjects.OHISS.ClassListImportPg) BasePage
-					.getWebPage(pageObjects.OHISS.ClassListImportPg.PAGE, driver);
+			pageObjects.OHISS.ClassListImportAddRejecPg ClassListImportAddRejecPg = (pageObjects.OHISS.ClassListImportAddRejecPg) BasePage
+					.getWebPage(pageObjects.OHISS.ClassListImportAddRejecPg.PAGE, driver);
 
-			action = "Class List Import [Fill Choose File TextBox]";
-			ClassListImportPg.fill_ChooseFileTextBox(inputdata, 0);
+			action = "Class List Import Add/Rejec [Select All]";
+			ClassListImportAddRejecPg.select_SelectAllCheckBox(properties);
 
 		} catch (Exception e) {
 			test.fail(action + " - failed");
@@ -78,15 +78,15 @@ public class ClassListImportAddRejecPgAction extends BaseAction {
 		}
 	}
 
-	public static void Import(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+	public static void Add(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 
 		try {
-			pageObjects.OHISS.ClassListImportPg ClassListImportPg = (pageObjects.OHISS.ClassListImportPg) BasePage
-					.getWebPage(pageObjects.OHISS.ClassListImportPg.PAGE, driver);
+			pageObjects.OHISS.ClassListImportAddRejecPg ClassListImportAddRejecPg = (pageObjects.OHISS.ClassListImportAddRejecPg) BasePage
+					.getWebPage(pageObjects.OHISS.ClassListImportAddRejecPg.PAGE, driver);
 
-			action = "Class List Import [Import File]";
-			ClassListImportPg.click_ImportButton(properties);
+			action = "Class List Import Add/Rejec [Add]";
+			ClassListImportAddRejecPg.click_AddButton(properties);
 
 		} catch (Exception e) {
 			test.fail(action + " - failed");

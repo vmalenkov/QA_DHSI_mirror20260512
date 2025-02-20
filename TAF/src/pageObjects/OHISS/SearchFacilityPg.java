@@ -58,6 +58,9 @@ private WebElement ClassListImportButton;
 @SearchWith (inPage = SearchFacilityPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NewStudentButton")
 private WebElement NewStudentButton;
 
+@SearchWith (inPage = SearchFacilityPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NoResultsToDisplayLabel")
+private WebElement NoResultsToDisplayLabel;
+
 public boolean verifyAttribute_FacilityTypeDropDown(String attributeName, String expectedValue){
 if(FacilityTypeDropDown.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
@@ -896,6 +899,86 @@ return waitForObject(driver, properties, SearchFacilityPg.PAGE, "NewStudentButto
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
+}
+
+public void click_NoResultsToDisplayLabel(Properties properties){
+NoResultsToDisplayLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NoResultsToDisplayLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NoResultsToDisplayLabel).click(NoResultsToDisplayLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_NoResultsToDisplayLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", NoResultsToDisplayLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_NoResultsToDisplayLabel(){
+return NoResultsToDisplayLabel.getText();
+}
+
+public void assertText_NoResultsToDisplayLabel(String expectedValue){
+Assert.assertEquals(expectedValue, NoResultsToDisplayLabel.getText());
+}
+
+public boolean verifyText_NoResultsToDisplayLabel(String expectedValue){
+if(NoResultsToDisplayLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_NoResultsToDisplayLabel(String attributeName, String expectedValue){
+if(NoResultsToDisplayLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_NoResultsToDisplayLabel(WebDriver driver, Properties properties){
+if (getElement_NoResultsToDisplayLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchFacilityPg.PAGE, "NoResultsToDisplayLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_NoResultsToDisplayLabel(driver, properties)==null) return null;
+}
+NoResultsToDisplayLabel.isDisplayed();
+return NoResultsToDisplayLabel;
+}
+
+public WebElement verifyEnabled_NoResultsToDisplayLabel(Properties properties) throws Exception {
+try{
+NoResultsToDisplayLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!NoResultsToDisplayLabel.isEnabled()) {
+throw new Exception("NoResultsToDisplayLabel is not Enabled");
+}
+return NoResultsToDisplayLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_NoResultsToDisplayLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchFacilityPg.PAGE, "NoResultsToDisplayLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_NoResultsToDisplayLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(NoResultsToDisplayLabel).perform();
+NoResultsToDisplayLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
