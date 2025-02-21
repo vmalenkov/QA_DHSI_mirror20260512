@@ -144,6 +144,8 @@ public class SharedPgAction extends BaseAction {
 		}
 	}
 	
+	
+	
 	public static void NavigateNewFacility(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		
@@ -190,11 +192,7 @@ public class SharedPgAction extends BaseAction {
 		
 		try{
 			pageObjects.OHISS.SharedPg SharedPg = (pageObjects.OHISS.SharedPg)BasePage.getWebPage(pageObjects.OHISS.SharedPg.PAGE, driver);
-			
-//			if(SharedPg.getElement_ScreeningLink(driver, properties).getAttribute("aria-expanded") == null) {
-//				action = "OHISS [Expand Screening sub-Menu]";
-//				SharedPg.click_ScreeningLink(properties);
-//			}			
+				
 			SharedPgAction.ExpandScreeningLftMenu(driver,properties,test);
 			
 			action = "OHISS [Navigate ScreeningSessions]";
@@ -205,7 +203,7 @@ public class SharedPgAction extends BaseAction {
 			throw e;
 		}
 	}
-	
+		
 	public static void ExpandScreeningLftMenu(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		

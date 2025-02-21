@@ -73,7 +73,7 @@ public class OneIdAction extends BaseAction {
 					Util.printLog(test,action + " - Present",5,properties);
 					Thread.sleep(properties.waitLong);
 					action = "Answer security questions [Get Question]";
-					SecurityQuestionsPg.waitForElement(driver, SecurityQuestionsPg.getElement_QuestionLabel(driver, properties), properties);
+					//doesn't help SecurityQuestionsPg.waitForElement(driver, SecurityQuestionsPg.getElement_QuestionLabel(driver, properties), properties);
 					String question = SecurityQuestionsPg.getText_QuestionLabel();
 					Util.printLog(test,action + " - " + question,5,properties);
 					
@@ -83,7 +83,7 @@ public class OneIdAction extends BaseAction {
 						action = "Answer security questions - question [" + question + "] answer [" + lQuestionAnswer[1] + "]";
 						Util.printLog(test,action,5,properties);
 						Thread.sleep(properties.waitLong);
-						SecurityQuestionsPg.waitForElement(driver, SecurityQuestionsPg.getElement_AnswerTextBox(driver, properties), properties);
+						//doesn't help SecurityQuestionsPg.waitForElement(driver, SecurityQuestionsPg.getElement_AnswerTextBox(driver, properties), properties);
 						SecurityQuestionsPg.fill_AnswerTextBox(lQuestionAnswer[1], 0);
 						Thread.sleep(properties.waitLong);
 						SecurityQuestionsPg.waitForElement(driver, SecurityQuestionsPg.getElement_ContinueButton(driver, properties), properties);
