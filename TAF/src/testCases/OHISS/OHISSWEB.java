@@ -1,6 +1,10 @@
 package testCases.OHISS;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.HashMap;
+
 //import org.openqa.selenium.By;
 //import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
@@ -12,6 +16,7 @@ import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
 import appModules.BaseAction;
+import appModules.OHISS.ClassListImportPgAction;
 import testCases.BaseTestCase;
 //import appModules.EnterPINAction;
 //import pageObjects.EnterPINPage;
@@ -20,7 +25,7 @@ import utility.ExcelUtils;
 import utility.Properties;
 import utility.Util;
 
-public class OHISS_WEB extends BaseTestCase {	
+public class OHISSWEB extends BaseTestCase {	
 
 	public String CreateAndSearchFacilityTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
@@ -278,11 +283,14 @@ public class OHISS_WEB extends BaseTestCase {
 			}else {
 				test.pass(action + " - valid");
 			}
-			action = "ClassList Import [Fill Choose File TextBox]";
-			String uploadFilePath = System.getProperty("user.dir") + ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1);
-			System.out.println("uploadFilePath = " + uploadFilePath);
 			
-			appModules.OHISS.ClassListImportPgAction.FillChooseFileTextBox(driver, properties, test,uploadFilePath );
+			ArrayList <String> paramMap = new ArrayList <String> (Arrays.asList(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2).split("\\|")));		
+			String distPath = ClassListImportPgAction.PrepareClassListFile(System.getProperty("user.dir") + ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1),paramMap);
+			
+			action = "ClassList Import [Fill Choose File TextBox] [" + distPath + "]";
+			System.out.println("uploadFilePath = " + distPath);
+			
+			appModules.OHISS.ClassListImportPgAction.FillChooseFileTextBox(driver, properties, test,distPath );
 
 			if (test.getStatus() != Status.PASS) {
 				test.fail(action + " - not filled");
@@ -302,7 +310,7 @@ public class OHISS_WEB extends BaseTestCase {
 			BaseAction.closeAlert(driver, properties);
 
 			action = "ClassList Import [SelecteSimilarFacilityAndContinue]";
-			appModules.OHISS.ClassListImportPgAction.SelecteSimilarFacilityAndContinue(driver, properties, test);
+			appModules.OHISS.ClassListImportPgAction.SelecteSimilarFacilityAndContinue(driver, properties, test,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
 			if (test.getStatus() != Status.PASS) {
 				test.fail(action + " - not done");
 				return "Fail";
@@ -320,7 +328,7 @@ public class OHISS_WEB extends BaseTestCase {
 			}
 			
 			action = "ClassList Import Add/Reject [Select All]";
-			appModules.OHISS.ClassListImportAddRejecPgAction.SelectAll(driver, properties, test, uploadFilePath);
+			appModules.OHISS.ClassListImportAddRejecPgAction.SelectAll(driver, properties, test);
 			if (test.getStatus() != Status.PASS) {
 				test.fail(action + " - not selected");
 				return "Fail";
@@ -454,4 +462,117 @@ public class OHISS_WEB extends BaseTestCase {
 		Util.printLog(test, action + " - " + result, 5,properties);
 		return result;
 	}
+	
+	public String VerifyScreeningStudentsAssociationTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
+			String result, String reportFolder) throws IOException {
+		String action = "";
+		try {
+			result = "Pass";
+			
+			action = "OHISS [Navigate Manage Class Lists]";
+			appModules.OHISS.SharedPgAction.NavigateManageClassLists(driver, properties, test);			
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not navigated");
+				return "Fail";
+			}else {
+				test.pass(action + " - navigated");
+			}	
+			
+			action = "Search Facility [Validate Page]";
+			appModules.OHISS.SearchFacilityPgAction.ValidateSearchFacilityManageClassListsPg(driver, test, properties);	
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not valid");
+				return "Fail";
+			}else {
+				test.pass(action + " - valid");
+			}
+			
+			action = "Search Facility [Fill Facility Number]";
+			appModules.OHISS.SearchFacilityPgAction.FillFacilityNumber(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not done");
+				return "Fail";
+			}else {
+				test.pass(action + " - done");
+			}
+			
+			action = "Search Facility [Search]";
+			appModules.OHISS.SearchFacilityPgAction.Search(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not done");
+				return "Fail";
+			}else {
+				test.pass(action + " - done");
+			}
+			
+			action = "Search Facility [Are Results Found]";
+			if(!appModules.OHISS.SearchFacilityPgAction.AreResultsFound(driver, properties, test)) {
+				test.fail(action + " - false");
+				return "Fail";
+			}
+			test.pass(action + " - true");
+			
+			action = "Search Facility [Navigate First Result Facility Detials]";
+			appModules.OHISS.SearchFacilityPgAction.NavigateFirstResultFacilityDetials(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not navigated");
+				return "Fail";
+			}else {
+				test.pass(action + " - navigated");
+			}
+			
+			action = "Classroom List [Validate Page]";
+			appModules.OHISS.ClassroomListPgAction.ValidateClassroomListPg(driver, test, properties);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not valid");
+				return "Fail";
+			}else {
+				test.pass(action + " - valid");
+			}
+			
+			action = "Classroom List [Navigate Class Group Link]";
+			appModules.OHISS.ClassroomListPgAction.NavigateClassGroup(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2));
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not navigated");
+				return "Fail";
+			}else {
+				test.pass(action + " - navigated");
+			}
+			
+			action = "Edit Screening Classroom [Validate Page]";
+			appModules.OHISS.EditScreeningClassroomPgAction.ValidateEditScreeningClassroomPg(driver, test, properties);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not valid");
+				return "Fail";
+			}else {
+				test.pass(action + " - valid");
+			}
+			
+			action = "Edit Screening Classroom [Navigate Students List Student Name]";
+			appModules.OHISS.EditScreeningClassroomPgAction.NavigateStudentsListStudentName(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not navigate");
+				return "Fail";
+			}else {
+				test.pass(action + " - navigate");
+			}
+			
+			action = "Edit Screening Student [Validate Page]";
+			appModules.OHISS.EditScreeningStudentPgAction.ValidateEditScreeningStudentPg(driver, test, properties);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not valid");
+				return "Fail";
+			}else {
+				test.pass(action + " - valid");
+			}
+			
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+		} finally {
+			appModules.BaseAction.acceptAlert(driver,properties);
+		}
+		
+		Util.printLog(test, action + " - " + result, 5,properties);
+		return result;
+	}	
 }

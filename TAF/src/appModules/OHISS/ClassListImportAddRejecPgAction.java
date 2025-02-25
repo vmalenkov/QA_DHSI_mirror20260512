@@ -61,7 +61,7 @@ public class ClassListImportAddRejecPgAction extends BaseAction {
 		}
 	}
 
-	public static void SelectAll(WebDriver driver, Properties properties, ExtentTest test, String inputdata)
+	public static void SelectAll(WebDriver driver, Properties properties, ExtentTest test)
 			throws Exception {
 		String action = "";
 
