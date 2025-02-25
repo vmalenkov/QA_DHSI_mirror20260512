@@ -100,6 +100,9 @@ private WebElement TransferSchoolButton;
 @SearchWith (inPage = EditScreeningStudentPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ScreeningResultNoResultsLabel")
 private WebElement ScreeningResultNoResultsLabel;
 
+@SearchWith (inPage = EditScreeningStudentPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ScreeningResultScreeningDateLink")
+private WebElement ScreeningResultScreeningDateLink;
+
 @SearchWith (inPage = EditScreeningStudentPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddDentalScreeningResultButton")
 private WebElement AddDentalScreeningResultButton;
 
@@ -2045,6 +2048,86 @@ public void hoverover_ScreeningResultNoResultsLabel(WebDriver driver, Properties
 Actions builder = new Actions(driver);
 builder.moveToElement(ScreeningResultNoResultsLabel).perform();
 ScreeningResultNoResultsLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ScreeningResultScreeningDateLink(Properties properties){
+ScreeningResultScreeningDateLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ScreeningResultScreeningDateLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ScreeningResultScreeningDateLink).click(ScreeningResultScreeningDateLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ScreeningResultScreeningDateLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ScreeningResultScreeningDateLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ScreeningResultScreeningDateLink(){
+return ScreeningResultScreeningDateLink.getText();
+}
+
+public void assertText_ScreeningResultScreeningDateLink(String expectedValue){
+Assert.assertEquals(expectedValue, ScreeningResultScreeningDateLink.getText());
+}
+
+public boolean verifyText_ScreeningResultScreeningDateLink(String expectedValue){
+if(ScreeningResultScreeningDateLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ScreeningResultScreeningDateLink(String attributeName, String expectedValue){
+if(ScreeningResultScreeningDateLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ScreeningResultScreeningDateLink(WebDriver driver, Properties properties){
+if (getElement_ScreeningResultScreeningDateLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(EditScreeningStudentPg.PAGE, "ScreeningResultScreeningDateLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ScreeningResultScreeningDateLink(driver, properties)==null) return null;
+}
+ScreeningResultScreeningDateLink.isDisplayed();
+return ScreeningResultScreeningDateLink;
+}
+
+public WebElement verifyEnabled_ScreeningResultScreeningDateLink(Properties properties) throws Exception {
+try{
+ScreeningResultScreeningDateLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ScreeningResultScreeningDateLink.isEnabled()) {
+throw new Exception("ScreeningResultScreeningDateLink is not Enabled");
+}
+return ScreeningResultScreeningDateLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ScreeningResultScreeningDateLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, EditScreeningStudentPg.PAGE, "ScreeningResultScreeningDateLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ScreeningResultScreeningDateLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ScreeningResultScreeningDateLink).perform();
+ScreeningResultScreeningDateLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 

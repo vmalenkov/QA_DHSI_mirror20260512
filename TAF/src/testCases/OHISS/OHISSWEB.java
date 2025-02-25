@@ -566,6 +566,24 @@ public class OHISSWEB extends BaseTestCase {
 				test.pass(action + " - valid");
 			}
 			
+			action = "Edit Screening Student [Navigate Screening Result by Screening Date]";
+			appModules.OHISS.EditScreeningStudentPgAction.NavigateScreeningResultScreeningDate(driver, properties, test, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not valid");
+				return "Fail";
+			}else {
+				test.pass(action + " - valid");
+			}
+			
+			action = "Screening Result Details [Validate Page]";
+			appModules.OHISS.ScreeningResultDetailsPgAction.ValidateScreeningResultDetailsPg(driver, test, properties);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not valid");
+				return "Fail";
+			}else {
+				test.pass(action + " - valid");
+			}
+			
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		} finally {

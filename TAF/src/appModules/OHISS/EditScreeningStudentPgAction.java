@@ -227,16 +227,16 @@ public class EditScreeningStudentPgAction extends BaseAction {
 		}
 	}
 
-	public static void NavigateStudentsListStudentName(WebDriver driver, Properties properties, ExtentTest test, String inputdata)
+	public static void NavigateScreeningResultScreeningDate(WebDriver driver, Properties properties, ExtentTest test, String inputdata)
 			throws Exception {
 		String action = "";
 
 		try {
-			action = "Edit Screening Classroom [Navigate Students List Student Name] [" + ((inputdata.isEmpty()||inputdata.equalsIgnoreCase("NA"))?"FIRST":inputdata) + "]";
-			List <WebElement> wes = pageObjects.OHISS.EditScreeningClassroomPg.findElements(driver, pageObjects.OHISS.EditScreeningClassroomPg.PAGE, "StudentsListStudentNameLink");			
+			action = "Edit Screening Student [Navigate Screening Result] [" + ((inputdata.isEmpty()||inputdata.equalsIgnoreCase("NA"))?"FIRST":inputdata) + "]";
+			List <WebElement> wes = pageObjects.OHISS.EditScreeningStudentPg.findElements(driver, pageObjects.OHISS.EditScreeningStudentPg.PAGE, "ScreeningResultScreeningDateLink");			
 			
 			if(wes.size() == 0) {
-				test.fail(action + " - Student Name web elements are missing");
+				test.fail(action + " - Screening Date web elements are missing");
 			}else {				
 				for(WebElement we : wes) {
 					if(inputdata.isEmpty()||inputdata.equalsIgnoreCase("NA")||we.getText().equalsIgnoreCase(inputdata)) {
@@ -245,7 +245,7 @@ public class EditScreeningStudentPgAction extends BaseAction {
 						return;
 					}
 				}
-				test.fail(action + " - Student Name is missing");
+				test.fail(action + " - Screening Date is missing");
 			}
 
 		} catch (Exception e) {
