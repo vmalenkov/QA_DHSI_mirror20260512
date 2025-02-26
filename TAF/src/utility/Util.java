@@ -158,8 +158,9 @@ public class Util {
 		case "!CURRENTTIME!":
 			dFormat = new SimpleDateFormat(properties.timeFormat);
 			return dFormat.format(new Date());
-		case "!RANDOM!":			
-			return randomString(properties.defaultRandomStringLen);
+		case "!RANDOM!":
+			dFormat = new SimpleDateFormat("yyyyMMddhhmmss");
+			return randomString(properties.defaultRandomStringLen) + dFormat.format(new Date());
 		}
 
 		return val;

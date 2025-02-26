@@ -232,32 +232,117 @@ public class ScreeningResultDetailsPgAction extends BaseAction {
 			throw e;
 		}
 	}
-
-	public static void NavigateScreeningResultScreeningDate(WebDriver driver, Properties properties, ExtentTest test, String inputdata)
-			throws Exception {
-		String action = "";
-
-		try {
-			action = "Edit Screening Student [Navigate Screening Result] [" + ((inputdata.isEmpty()||inputdata.equalsIgnoreCase("NA"))?"FIRST":inputdata) + "]";
-			List <WebElement> wes = pageObjects.OHISS.EditScreeningStudentPg.findElements(driver, pageObjects.OHISS.EditScreeningStudentPg.PAGE, "ScreeningResultScreeningDateLink");			
-			
-			if(wes.size() == 0) {
-				test.fail(action + " - Screening Date web elements are missing");
-			}else {				
-				for(WebElement we : wes) {
-					if(inputdata.isEmpty()||inputdata.equalsIgnoreCase("NA")||we.getText().equalsIgnoreCase(inputdata)) {
-						we.click();
-						test.pass(action + " - clicked");
-						return;
-					}
-				}
-				test.fail(action + " - Screening Date is missing");
+	
+	private static void ValidateActualVSExpected(String action, ExtentTest test, String expeceted, String actual) {
+		if (expeceted != null && !expeceted.equalsIgnoreCase("NA")) {
+			if (expeceted.equalsIgnoreCase("!BLANK!")) {
+				expeceted = "";
 			}
+			if (actual.equalsIgnoreCase(expeceted)) {
+				test.pass(action + " - text verified");
+			} else {
+				test.fail(action + " - actual [" + actual + "] doesn't match expected [" + expeceted + "]");
+			}
+		}
+	}
 
+	public static void ValidateScreeningResultDetailsData(WebDriver driver, ExtentTest test, Properties properties,
+			String LastName, String FirstName, String Gender,String DOB,String OHCN,String OHCNVersion,String PanoramaId
+			,String FacilityBoard,String FacilityName,String Classroom,String ScreeningType
+			,String ScreenedBy,String ScreeningDate,String RecipientStatus,String ClinicalFindings
+			,String NCR,String CUC,String NonUrgent,String PATF,String PFS,String Scaling
+			,String DecayNumber,String MissingNumber,String FilledNumber,String GNG,String Fluorosis,String Note)
+			throws Exception {
+		String action = "";		
+		
+		try {
+			pageObjects.OHISS.ScreeningResultDetailsPg ScreeningResultDetailsPg = (pageObjects.OHISS.ScreeningResultDetailsPg) BasePage
+					.getWebPage(pageObjects.OHISS.ScreeningResultDetailsPg.PAGE, driver);
+			
+			action = "ScreeningResultDetailsPg [LastName]";
+			ValidateActualVSExpected(action,test,LastName,ScreeningResultDetailsPg.getElement_LastNameLabel(driver, properties).getAttribute("value"));
+						
+			action = "ScreeningResultDetailsPg [FirstName]";
+			ValidateActualVSExpected(action,test,FirstName,ScreeningResultDetailsPg.getElement_FirstNameLabel(driver, properties).getAttribute("value"));		
+			
+			action = "ScreeningResultDetailsPg [Gender]";
+			ValidateActualVSExpected(action,test,Gender,ScreeningResultDetailsPg.getElement_GenderLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [DOB]";
+			ValidateActualVSExpected(action,test,DOB,ScreeningResultDetailsPg.getElement_DOBLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [OHCN]";
+			ValidateActualVSExpected(action,test,OHCN,ScreeningResultDetailsPg.getElement_OHCNLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [OHCNVersion]";
+			ValidateActualVSExpected(action,test,OHCNVersion,ScreeningResultDetailsPg.getElement_OHCNVersionLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [PanoramaId]";
+			ValidateActualVSExpected(action,test,PanoramaId,ScreeningResultDetailsPg.getElement_PanoramaIdLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [FacilityBoard]";
+			ValidateActualVSExpected(action,test,FacilityBoard,ScreeningResultDetailsPg.getElement_FacilityBoardLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [FacilityName]";
+			ValidateActualVSExpected(action,test,FacilityName,ScreeningResultDetailsPg.getElement_FacilityNameLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [Classroom]";
+			ValidateActualVSExpected(action,test,Classroom,ScreeningResultDetailsPg.getElement_ClassroomLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [ScreeningType]";
+			ValidateActualVSExpected(action,test,ScreeningType,ScreeningResultDetailsPg.getSelectedText_ScreeningTypeDropDown());			
+
+			action = "ScreeningResultDetailsPg [ScreenedBy]";
+			ValidateActualVSExpected(action,test,ScreenedBy,ScreeningResultDetailsPg.getElement_ScreenedByLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [ScreeningDate]";
+			ValidateActualVSExpected(action,test,ScreeningDate,ScreeningResultDetailsPg.getElement_ScreeningDateLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [RecipientStatus]";
+			ValidateActualVSExpected(action,test,RecipientStatus,ScreeningResultDetailsPg.getElement_RecipientStatusLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [ClinicalFindings]";
+			ValidateActualVSExpected(action,test,ClinicalFindings,ScreeningResultDetailsPg.getElement_ClinicalFindingsLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [NCR]";
+			ValidateActualVSExpected(action,test,NCR,ScreeningResultDetailsPg.getElement_NCRLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [CUC]";
+			ValidateActualVSExpected(action,test,CUC,ScreeningResultDetailsPg.getElement_CUCLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [NonUrgent]";
+			ValidateActualVSExpected(action,test,NonUrgent,ScreeningResultDetailsPg.getElement_NonUrgentLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [PATF]";
+			ValidateActualVSExpected(action,test,PATF,ScreeningResultDetailsPg.getElement_PATFLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [PFS]";
+			ValidateActualVSExpected(action,test,PFS,ScreeningResultDetailsPg.getElement_PFSLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [Scaling]";
+			ValidateActualVSExpected(action,test,Scaling,ScreeningResultDetailsPg.getElement_ScalingLabel(driver, properties).getAttribute("value"));
+
+			action = "ScreeningResultDetailsPg [DecayNumber]";
+			ValidateActualVSExpected(action,test,DecayNumber,ScreeningResultDetailsPg.getElement_DecayNumberLabel(driver, properties).getAttribute("value"));
+			
+			action = "ScreeningResultDetailsPg [MissingNumber]";
+			ValidateActualVSExpected(action,test,MissingNumber,ScreeningResultDetailsPg.getElement_MissingNumberLabel(driver, properties).getAttribute("value"));
+
+			action = "ScreeningResultDetailsPg [FilledNumber]";
+			ValidateActualVSExpected(action,test,FilledNumber,ScreeningResultDetailsPg.getElement_FilledNumberLabel(driver, properties).getAttribute("value"));
+
+			action = "ScreeningResultDetailsPg [GNG]";
+			ValidateActualVSExpected(action,test,GNG,ScreeningResultDetailsPg.getElement_GNGLabel(driver, properties).getAttribute("value"));
+
+			action = "ScreeningResultDetailsPg [Fluorosis]";
+			ValidateActualVSExpected(action,test,Fluorosis,ScreeningResultDetailsPg.getElement_FluorosisLabel(driver, properties).getAttribute("value"));
+
+			action = "ScreeningResultDetailsPg [Note]";
+			ValidateActualVSExpected(action,test,Note,ScreeningResultDetailsPg.getElement_NoteLabel(driver, properties).getAttribute("value"));
 		} catch (Exception e) {
 			test.fail(action + " - failed");
 			throw e;
 		}
 	}
-
+	
 }

@@ -584,6 +584,27 @@ public class OHISSWEB extends BaseTestCase {
 				test.pass(action + " - valid");
 			}
 			
+			action = "Screening Result Details [Validate Data]";
+			/* 1- ValidateScreeningResultDetailsData(WebDriver driver, ExtentTest test, Properties properties,
+			   2- String LastName, String FirstName, String Gender,String DOB,String OHCN,String OHCNVersion,String PanoramaId
+			   3-,String FacilityBoard,String FacilityName,String Classroom,String ScreeningType
+			   4-,String ScreenedBy,String ScreeningDate,String RecipientStatus,String ClinicalFindings
+			   5-,String NCR,String CUC,String NonUrgent,String PATF,String PFS,String Scaling
+			   6-,String DecayNumber,String MissingNumber,String FilledNumber,String GNG,String Fluorosis,String Note)
+			 */
+			appModules.OHISS.ScreeningResultDetailsPgAction.ValidateScreeningResultDetailsData(driver, test, properties,
+					null, null, null, null, null, null, null,
+					null, null, null, null,
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5), null, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 7),
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 8), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 9), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 10),ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 11),ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 12), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 13),
+					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 14),ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 15), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 16), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 17), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 18), ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 19));
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not valid");
+				return "Fail";
+			}else {
+				test.pass(action + " - valid");
+			}
+			
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		} finally {
