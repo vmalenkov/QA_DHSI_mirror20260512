@@ -159,7 +159,7 @@ public class Util {
 			dFormat = new SimpleDateFormat(properties.timeFormat);
 			return dFormat.format(new Date());
 		case "!RANDOM!":
-			dFormat = new SimpleDateFormat("yyyyMMddhhmmss");
+			dFormat = new SimpleDateFormat("yyyyMMdd_HHmmss");
 			return randomString(properties.defaultRandomStringLen) + dFormat.format(new Date());
 		}
 

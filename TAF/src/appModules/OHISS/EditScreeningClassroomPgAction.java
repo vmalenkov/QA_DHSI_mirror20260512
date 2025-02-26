@@ -112,7 +112,7 @@ public class EditScreeningClassroomPgAction extends BaseAction {
 				test.fail(action + " - Student Name web elements are missing");
 			}else {				
 				for(WebElement we : wes) {
-					if(inputdata.isEmpty()||inputdata.equalsIgnoreCase("NA")||we.getText().contains(inputdata)) {
+					if(inputdata.isEmpty()||inputdata.equalsIgnoreCase("NA")||we.getText().equalsIgnoreCase(inputdata)) {
 						we.click();
 						test.pass(action + " - clicked");
 						return;
