@@ -463,7 +463,7 @@ public class OHISSWEB extends BaseTestCase {
 		return result;
 	}
 	
-	public String VerifyScreeningStudentsAssociationTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
+	public String VerifyScreeningResultsTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
 		try {
