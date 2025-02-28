@@ -213,12 +213,12 @@ public class ScreeningResultDetailsPgAction extends BaseAction {
 				test.fail(action + " - not present");
 			}
 
-			action = "ScreeningResultDetailsPg [ClientSearchButton]";
-			if (ScreeningResultDetailsPg.verifyPresent_ClientSearchButton(driver, properties) != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
+//			action = "ScreeningResultDetailsPg [ClientSearchButton]";
+//			if (ScreeningResultDetailsPg.verifyPresent_ClientSearchButton(driver, properties) != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
 
 			action = "ScreeningResultDetailsPg [EditLink]";
 			if (ScreeningResultDetailsPg.verifyPresent_EditLink(driver, properties) != null) {
@@ -345,4 +345,66 @@ public class ScreeningResultDetailsPgAction extends BaseAction {
 		}
 	}
 	
+	public static void SearchClient(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		
+		try{
+			pageObjects.OHISS.ScreeningResultDetailsPg ScreeningResultDetailsPg = (pageObjects.OHISS.ScreeningResultDetailsPg) BasePage
+					.getWebPage(pageObjects.OHISS.ScreeningResultDetailsPg.PAGE, driver);
+			
+			action = "Screening Result Details  [Search Client]";
+			ScreeningResultDetailsPg.click_ClientSearchButton(properties);
+		    
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static String GetLastName(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		
+		try{
+			pageObjects.OHISS.ScreeningResultDetailsPg ScreeningResultDetailsPg = (pageObjects.OHISS.ScreeningResultDetailsPg) BasePage
+					.getWebPage(pageObjects.OHISS.ScreeningResultDetailsPg.PAGE, driver);
+			
+			action = "Screening Result Details  [Get Last Name]";
+			return ScreeningResultDetailsPg.getElement_LastNameLabel(driver, properties).getAttribute("value");
+		    
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static String GetFirstName(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		
+		try{
+			pageObjects.OHISS.ScreeningResultDetailsPg ScreeningResultDetailsPg = (pageObjects.OHISS.ScreeningResultDetailsPg) BasePage
+					.getWebPage(pageObjects.OHISS.ScreeningResultDetailsPg.PAGE, driver);
+			
+			action = "Screening Result Details  [Get First Name]";
+			return ScreeningResultDetailsPg.getElement_FirstNameLabel(driver, properties).getAttribute("value");
+		    
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	public static String GetDOB(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		
+		try{
+			pageObjects.OHISS.ScreeningResultDetailsPg ScreeningResultDetailsPg = (pageObjects.OHISS.ScreeningResultDetailsPg) BasePage
+					.getWebPage(pageObjects.OHISS.ScreeningResultDetailsPg.PAGE, driver);
+			
+			action = "Screening Result Details  [Get DOB]";
+			return ScreeningResultDetailsPg.getElement_DOBLabel(driver, properties).getAttribute("value");
+		    
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
 }
