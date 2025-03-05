@@ -9,6 +9,9 @@ import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.ExcelUtils;
 import utility.Properties;
+
+import java.util.List;
+
 import org.openqa.selenium.JavascriptExecutor;
 
 public class ClassroomListPgAction extends BaseAction {
@@ -90,32 +93,27 @@ public class ClassroomListPgAction extends BaseAction {
 		}
 	}
 
-	public static void SelectAll(WebDriver driver, Properties properties, ExtentTest test, String inputdata)
+	public static void NavigateClassGroup(WebDriver driver, Properties properties, ExtentTest test, String inputdata)
 			throws Exception {
 		String action = "";
 
 		try {
-			pageObjects.OHISS.ClassListImportAddRejecPg ClassListImportAddRejecPg = (pageObjects.OHISS.ClassListImportAddRejecPg) BasePage
-					.getWebPage(pageObjects.OHISS.ClassListImportAddRejecPg.PAGE, driver);
-
-			action = "Class List Import Add/Rejec [Select All]";
-			ClassListImportAddRejecPg.select_SelectAllCheckBox(properties);
-
-		} catch (Exception e) {
-			test.fail(action + " - failed");
-			throw e;
-		}
-	}
-
-	public static void Add(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
-		String action = "";
-
-		try {
-			pageObjects.OHISS.ClassListImportAddRejecPg ClassListImportAddRejecPg = (pageObjects.OHISS.ClassListImportAddRejecPg) BasePage
-					.getWebPage(pageObjects.OHISS.ClassListImportAddRejecPg.PAGE, driver);
-
-			action = "Class List Import Add/Rejec [Add]";
-			ClassListImportAddRejecPg.click_AddButton(properties);
+			action = "Classroom List [Navigate Class Group] [" + ((inputdata.isEmpty()||inputdata.equalsIgnoreCase("NA"))?"FIRST":inputdata) + "]";
+			List <WebElement> classGroups = pageObjects.OHISS.ClassroomListPg.findElements(driver, pageObjects.OHISS.ClassroomListPg.PAGE, "ClassroomListClassLink");			
+			
+			if(classGroups.size() == 0) {
+				test.fail(action + " - Class Group  web elements are missing");
+			}else {
+				
+				for(WebElement classGroup : classGroups) {
+					if(inputdata.isEmpty()||inputdata.equalsIgnoreCase("NA")||classGroup.getText().equalsIgnoreCase(inputdata)) {
+						classGroup.click();
+						test.pass(action + " - clicked");
+						return;
+					}
+				}
+				test.fail(action + " - Class Group is missing");
+			}
 
 		} catch (Exception e) {
 			test.fail(action + " - failed");

@@ -72,6 +72,11 @@ public class BaseAction {
 	 */
 
 	public static String reportFolder = "";
+	
+	public String getReportFolder() {
+		return BaseAction.reportFolder;
+	}
+	
 	private static int attempts = 0;
 
 	public static boolean ifAlertPresentSwitchToIt(WebDriver driver, Properties properties) {

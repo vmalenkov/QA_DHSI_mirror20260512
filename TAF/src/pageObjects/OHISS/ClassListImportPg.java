@@ -28,8 +28,11 @@ private WebElement ChooseFileTextBox;
 @SearchWith (inPage = ClassListImportPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImportButton")
 private WebElement ImportButton;
 
-@SearchWith (inPage = ClassListImportPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "Import_TA123456789RadioButton")
-private WebElement Import_TA123456789RadioButton;
+@SearchWith (inPage = ClassListImportPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImportRadioButton")
+private WebElement ImportRadioButton;
+
+@SearchWith (inPage = ClassListImportPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImportRadioButtonLabel")
+private WebElement ImportRadioButtonLabel;
 
 @SearchWith (inPage = ClassListImportPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ExistingFacilitiesInfoLabel")
 private WebElement ExistingFacilitiesInfoLabel;
@@ -235,55 +238,135 @@ return null;
 }
 }
 
-public boolean verifyAttribute_Import_TA123456789RadioButton(String attributeName, String expectedValue){
-if(Import_TA123456789RadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public boolean verifyAttribute_ImportRadioButton(String attributeName, String expectedValue){
+if(ImportRadioButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_Import_TA123456789RadioButton(WebDriver driver, Properties properties){
-if (getElement_Import_TA123456789RadioButton(driver, properties) == null) {
+public WebElement verifyPresent_ImportRadioButton(WebDriver driver, Properties properties){
+if (getElement_ImportRadioButton(driver, properties) == null) {
 if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(ClassListImportPg.PAGE, "Import_TA123456789RadioButton");
+ObjectRepository.updateRepository(ClassListImportPg.PAGE, "ImportRadioButton");
 PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_Import_TA123456789RadioButton(driver, properties)==null) return null;
+if (getElement_ImportRadioButton(driver, properties)==null) return null;
 }
-Import_TA123456789RadioButton.isDisplayed();
-return Import_TA123456789RadioButton;
+ImportRadioButton.isDisplayed();
+return ImportRadioButton;
 }
 
-public WebElement verifyEnabled_Import_TA123456789RadioButton(Properties properties) throws Exception {
+public WebElement verifyEnabled_ImportRadioButton(Properties properties) throws Exception {
 try{
-Import_TA123456789RadioButton.isDisplayed();
+ImportRadioButton.isDisplayed();
 Thread.sleep(properties.waitLong);
-if(!Import_TA123456789RadioButton.isEnabled()) {
-throw new Exception("Import_TA123456789RadioButton is not Enabled");
+if(!ImportRadioButton.isEnabled()) {
+throw new Exception("ImportRadioButton is not Enabled");
 }
-return Import_TA123456789RadioButton;
+return ImportRadioButton;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_Import_TA123456789RadioButton(WebDriver driver, Properties properties){
+public WebElement getElement_ImportRadioButton(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, ClassListImportPg.PAGE, "Import_TA123456789RadioButton");
+return waitForObject(driver, properties, ClassListImportPg.PAGE, "ImportRadioButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_Import_TA123456789RadioButton(Properties properties){
-if(!Import_TA123456789RadioButton.isSelected()){
-Import_TA123456789RadioButton.click();
+public void select_ImportRadioButton(Properties properties){
+if(!ImportRadioButton.isSelected()){
+ImportRadioButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 }
 
-public boolean isChecked_Import_TA123456789RadioButton(){
-return Import_TA123456789RadioButton.isSelected();
+public boolean isChecked_ImportRadioButton(){
+return ImportRadioButton.isSelected();
+}
+
+public void click_ImportRadioButtonLabel(Properties properties){
+ImportRadioButtonLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImportRadioButtonLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImportRadioButtonLabel).click(ImportRadioButtonLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImportRadioButtonLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ImportRadioButtonLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ImportRadioButtonLabel(){
+return ImportRadioButtonLabel.getText();
+}
+
+public void assertText_ImportRadioButtonLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ImportRadioButtonLabel.getText());
+}
+
+public boolean verifyText_ImportRadioButtonLabel(String expectedValue){
+if(ImportRadioButtonLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ImportRadioButtonLabel(String attributeName, String expectedValue){
+if(ImportRadioButtonLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ImportRadioButtonLabel(WebDriver driver, Properties properties){
+if (getElement_ImportRadioButtonLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(ClassListImportPg.PAGE, "ImportRadioButtonLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ImportRadioButtonLabel(driver, properties)==null) return null;
+}
+ImportRadioButtonLabel.isDisplayed();
+return ImportRadioButtonLabel;
+}
+
+public WebElement verifyEnabled_ImportRadioButtonLabel(Properties properties) throws Exception {
+try{
+ImportRadioButtonLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ImportRadioButtonLabel.isEnabled()) {
+throw new Exception("ImportRadioButtonLabel is not Enabled");
+}
+return ImportRadioButtonLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ImportRadioButtonLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, ClassListImportPg.PAGE, "ImportRadioButtonLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ImportRadioButtonLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImportRadioButtonLabel).perform();
+ImportRadioButtonLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void click_ExistingFacilitiesInfoLabel(Properties properties){
