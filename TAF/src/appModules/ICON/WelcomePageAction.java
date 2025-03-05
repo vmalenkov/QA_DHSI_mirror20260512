@@ -10,6 +10,7 @@ import com.aventstack.extentreports.ExtentTest;
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.Properties;
+import utility.Util;
 
 public class WelcomePageAction extends BaseAction{	
 	
@@ -28,6 +29,8 @@ public class WelcomePageAction extends BaseAction{
 			  }else{
 				  test.fail(action + " - cannot navigate [" + URL + "]");
 			  }
+	 		  
+	 		  Util.closeTabsExceptCurrent(driver);
 			  
 		}catch (Exception e){
 			test.fail(action + " - failed");

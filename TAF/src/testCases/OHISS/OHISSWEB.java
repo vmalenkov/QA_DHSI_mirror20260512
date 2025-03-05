@@ -20,7 +20,7 @@ import utility.ExcelUtils;
 import utility.Properties;
 import utility.Util;
 
-public class OHISS_WEB extends BaseTestCase {	
+public class OHISSWEB extends BaseTestCase {	
 
 	public String CreateAndSearchFacilityTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {

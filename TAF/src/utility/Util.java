@@ -653,4 +653,22 @@ public class Util {
 			throw new RuntimeException(e);
 		} 
 	}
+	
+	public static void closeTabsExceptCurrent(WebDriver driver) {
+		try {
+			Object[] windowHandles=driver.getWindowHandles().toArray();
+			String currentTab = driver.getWindowHandle();
+			for(Object winHandle:windowHandles) {
+				driver.switchTo().window((String) winHandle);
+				driver.manage().deleteAllCookies();
+				if(!winHandle.equals(currentTab)) {
+					
+					driver.close();
+				}
+				}
+		} catch (Exception e) {
+			// TODO Auto-generated catch block
+			throw new RuntimeException(e);
+		}
+	}
 }
