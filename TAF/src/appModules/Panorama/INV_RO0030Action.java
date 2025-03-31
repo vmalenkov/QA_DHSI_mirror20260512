@@ -1,5 +1,7 @@
 package appModules.Panorama;
 
+import java.time.Duration;
+
 //import java.util.List;
 //import java.util.concurrent.TimeUnit;
 
@@ -181,7 +183,8 @@ public class INV_RO0030Action extends INV_ROBaseAction {
 		try {
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
 
-			//driver.manage().timeouts().implicitlyWait(Properties.waitShort, TimeUnit.MILLISECONDS);
+			//driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(properties.waitShort/1000));
+			INV_ReportFilterPg.waitForDisabledElement(driver, INV_ReportFilterPg.getElement_RO0030HPLabel(driver, properties), properties);
 			action = "RO0030 Filters [HP Label]";
 			INV_ReportFilterPg.click_RO0030HPLabel(properties);
 			test.pass(action + " - clicked");
