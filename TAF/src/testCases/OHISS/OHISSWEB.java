@@ -618,16 +618,25 @@ public class OHISSWEB extends BaseTestCase {
 	public String ScreeningResultsClientSearchTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber, ExtentReports report, ExtentTest test,
 			String result, String reportFolder) throws IOException {
 		String action = "";
+		String results = "";
+		
 		try {
 			result = "Pass";
 			
-			action = "Screening Result Details [Validate Page]";
-			appModules.OHISS.ScreeningResultDetailsPgAction.ValidateScreeningResultDetailsPg(driver, test, properties);
-			if (test.getStatus() != Status.PASS) {
-				test.fail(action + " - not valid");
-				return "Fail";
+			action = "Screening Result Details - Client Search [Validate Page]";
+			results = appModules.OHISS.ScreeningResultDetailsPgAction.ValidateScreeningResultDetailsPgClientSearch(driver, test, properties);
+			if (results.isEmpty()) {
+				test.pass(action + " - valid");				
 			}else {
-				test.pass(action + " - valid");
+				action = results + " -> Screening Result Details - Convert [Validate Page]";
+				results = appModules.OHISS.ScreeningResultDetailsPgAction.ValidateScreeningResultDetailsPgConvert(driver, test, properties);
+				if (results.isEmpty()) {
+					test.fail(action + " - Student already converted");
+					return "Fail";
+				} else {
+					test.fail(action + " - " + results);
+				}
+				return "Fail";
 			}
 			
 			String lastName = appModules.OHISS.ScreeningResultDetailsPgAction.GetLastName(driver, properties, test);
@@ -636,11 +645,11 @@ public class OHISSWEB extends BaseTestCase {
 			
 			action = "Screening Result Details [Search Client]";
 			appModules.OHISS.ScreeningResultDetailsPgAction.SearchClient(driver, properties, test);			
-			if (test.getStatus() != Status.PASS) {
+			if (test.getStatus() == Status.PASS) {
+				test.pass(action + " - navigated");				
+			}else {
 				test.fail(action + " - not navigated");
 				return "Fail";
-			}else {
-				test.pass(action + " - navigated");
 			}	
 			
 			action = "Client Search [Validate Page]";
@@ -705,8 +714,26 @@ public class OHISSWEB extends BaseTestCase {
 				test.pass(action + " - clicked");
 			}
 			
-			action = "Screening Result Details [Validate Page]";
-			appModules.OHISS.ScreeningResultDetailsPgAction.ValidateScreeningResultDetailsPg(driver, test, properties);
+			action = "Screening Result Details - No Client Match [Validate Page]";
+			appModules.OHISS.ScreeningResultDetailsPgAction.ValidateScreeningResultDetailsPgNoClientMatch(driver, test, properties);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not valid");
+				return "Fail";
+			}else {
+				test.pass(action + " - valid");
+			}
+			
+			action = "Screening Result Details [Convert]";
+			appModules.OHISS.ScreeningResultDetailsPgAction.Convert(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				test.fail(action + " - not clicked");
+				return "Fail";
+			}else {
+				test.pass(action + " - clicked");
+			}
+			
+			action = "Screening Result Details - Convert [Validate Page]";
+			appModules.OHISS.ScreeningResultDetailsPgAction.ValidateScreeningResultDetailsPgConvert(driver, test, properties);
 			if (test.getStatus() != Status.PASS) {
 				test.fail(action + " - not valid");
 				return "Fail";

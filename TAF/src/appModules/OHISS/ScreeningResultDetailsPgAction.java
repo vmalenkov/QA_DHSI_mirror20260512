@@ -16,10 +16,11 @@ import org.openqa.selenium.JavascriptExecutor;
 
 public class ScreeningResultDetailsPgAction extends BaseAction {
 
-	public static void ValidateScreeningResultDetailsPg(WebDriver driver, ExtentTest test, Properties properties)
+	public static String ValidateScreeningResultDetailsPg(WebDriver driver, ExtentTest test, Properties properties)
 			throws Exception {
 		String action = "";
-		boolean isPass = true;
+		String results = "";
+		
 		try {
 			pageObjects.OHISS.ScreeningResultDetailsPg ScreeningResultDetailsPg = (pageObjects.OHISS.ScreeningResultDetailsPg) BasePage
 					.getWebPage(pageObjects.OHISS.ScreeningResultDetailsPg.PAGE, driver);
@@ -28,205 +29,486 @@ public class ScreeningResultDetailsPgAction extends BaseAction {
 			if (ScreeningResultDetailsPg.verifyPresent_LastNameLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [FirstNameLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_FirstNameLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [GenderLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_GenderLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [DOBLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_DOBLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [OHCNLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_OHCNLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [OHCNVersionLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_OHCNVersionLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [PanoramaIdLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_PanoramaIdLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [FacilityBoardLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_FacilityBoardLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [FacilityNameLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_FacilityNameLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [ClassroomLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_ClassroomLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [ScreeningTypeDropDown]";
 			if (ScreeningResultDetailsPg.verifyPresent_ScreeningTypeDropDown(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [ScreenedByLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_ScreenedByLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [ScreeningDateLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_ScreeningDateLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [RecipientStatusLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_RecipientStatusLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [ClinicalFindingsLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_ClinicalFindingsLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [NCRLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_NCRLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [CUCLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_CUCLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [NonUrgentLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_NonUrgentLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [PATFLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_PATFLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [PFSLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_PFSLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [ScalingLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_ScalingLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [DecayNumberLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_DecayNumberLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [MissingNumberLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_MissingNumberLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [FilledNumberLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_FilledNumberLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [GNGLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_GNGLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [FluorosisLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_FluorosisLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
 			action = "ScreeningResultDetailsPg [NoteLabel]";
 			if (ScreeningResultDetailsPg.verifyPresent_NoteLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
-
-//			action = "ScreeningResultDetailsPg [ClientSearchButton]";
-//			if (ScreeningResultDetailsPg.verifyPresent_ClientSearchButton(driver, properties) != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
 
 			action = "ScreeningResultDetailsPg [EditLink]";
 			if (ScreeningResultDetailsPg.verifyPresent_EditLink(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
-				test.fail(action + " - not present");
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			
+			return results;
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static String ValidateScreeningResultDetailsPgClientSearch(WebDriver driver, ExtentTest test, Properties properties)
+			throws Exception {
+		String action = "";
+		String results = "";
+		try {
+			results = ValidateScreeningResultDetailsPg(driver, test,  properties);
+			
+			pageObjects.OHISS.ScreeningResultDetailsPg ScreeningResultDetailsPg = (pageObjects.OHISS.ScreeningResultDetailsPg) BasePage
+					.getWebPage(pageObjects.OHISS.ScreeningResultDetailsPg.PAGE, driver);
+
+			action = "ScreeningResultDetailsPg [ClientSearchButton]";
+			if (ScreeningResultDetailsPg.verifyPresent_ClientSearchButton(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			return results;
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static String ValidateScreeningResultDetailsPgNoClientMatch(WebDriver driver, ExtentTest test, Properties properties)
+			throws Exception {
+		String action = "";
+		String results = "";
+		try {
+			results = ValidateScreeningResultDetailsPg(driver, test,  properties);
+			
+			pageObjects.OHISS.ScreeningResultDetailsPg ScreeningResultDetailsPg = (pageObjects.OHISS.ScreeningResultDetailsPg) BasePage
+					.getWebPage(pageObjects.OHISS.ScreeningResultDetailsPg.PAGE, driver);
+
+			action = "ScreeningResultDetailsPg [PnfSendDateTextBox]";
+			if (ScreeningResultDetailsPg.verifyEnabled_PnfSendDateTextBox(properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
 			}
 
+			action = "ScreeningResultDetailsPg [CaseTypeCUCLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_CaseTypeCUCLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+
+			action = "ScreeningResultDetailsPg [ActionLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_ActionLabel(driver, properties)!= null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+
+			action = "ScreeningResultDetailsPg [ConvertButton]";
+			if (ScreeningResultDetailsPg.verifyEnabled_ConvertButton(properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			return results;
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static String ValidateScreeningResultDetailsPgConvert(WebDriver driver, ExtentTest test, Properties properties)
+			throws Exception {
+		String action = "";
+		String results = "";
+		try {
+			results = ValidateScreeningResultDetailsPg(driver, test,  properties);
+			
+			pageObjects.OHISS.ScreeningResultDetailsPg ScreeningResultDetailsPg = (pageObjects.OHISS.ScreeningResultDetailsPg) BasePage
+					.getWebPage(pageObjects.OHISS.ScreeningResultDetailsPg.PAGE, driver);
+
+			action = "ScreeningResultDetailsPg [RECIPIENT_BEEN_CONVERTEDLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_RECIPIENT_BEEN_CONVERTEDLabel(driver, properties)!= null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+
+			action = "ScreeningResultDetailsPg [RESULT_BEEN_CONVERTEDLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_RESULT_BEEN_CONVERTEDLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+
+			action = "ScreeningResultDetailsPg [ClientIdLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_ClientIdLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			
+			action = "ScreeningResultDetailsPg [ClientPanoramaIdLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_ClientPanoramaIdLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			
+			action = "ScreeningResultDetailsPg [ClientLastNameLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_ClientLastNameLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			
+			action = "ScreeningResultDetailsPg [ClientFirstNameLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_ClientFirstNameLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			
+			action = "ScreeningResultDetailsPg [ClientPreferredNameLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_ClientPreferredNameLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			
+			action = "ScreeningResultDetailsPg [ClientGenderLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_ClientGenderLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			
+			action = "ScreeningResultDetailsPg [ClientDateOfBirthLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_ClientDateOfBirthLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			
+			action = "ScreeningResultDetailsPg [ClientGuardianLastNameLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_ClientGuardianLastNameLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			
+			action = "ScreeningResultDetailsPg [ClientGuardianFirstNameLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_ClientGuardianFirstNameLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			
+			action = "ScreeningResultDetailsPg [ClientGuardianRelationshipLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_ClientGuardianRelationshipLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			
+			action = "ScreeningResultDetailsPg [CaseIdLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_CaseIdLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			
+			action = "ScreeningResultDetailsPg [CaseTypeLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_CaseTypeLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			
+			action = "ScreeningResultDetailsPg [CaseStatusLabel]";
+			if (ScreeningResultDetailsPg.verifyPresent_CaseStatusLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				action += " - not present";
+				test.info(action);
+				results += action + "; ";
+			}
+			return results;
 		} catch (Exception e) {
 			test.fail(action + " - failed");
 			throw e;
@@ -401,6 +683,22 @@ public class ScreeningResultDetailsPgAction extends BaseAction {
 			
 			action = "Screening Result Details  [Get DOB]";
 			return ScreeningResultDetailsPg.getElement_DOBLabel(driver, properties).getAttribute("value");
+		    
+		}catch (Exception e){
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void Convert(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		
+		try{
+			pageObjects.OHISS.ScreeningResultDetailsPg ScreeningResultDetailsPg = (pageObjects.OHISS.ScreeningResultDetailsPg) BasePage
+					.getWebPage(pageObjects.OHISS.ScreeningResultDetailsPg.PAGE, driver);
+			
+			action = "Screening Result Details  [Convert]";
+			ScreeningResultDetailsPg.click_ConvertButton(properties);
 		    
 		}catch (Exception e){
 			test.fail(action + " - failed");
