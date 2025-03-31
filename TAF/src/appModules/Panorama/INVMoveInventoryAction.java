@@ -77,8 +77,8 @@ public class INVMoveInventoryAction extends BaseAction {
 				test.fail(action + " - not present");
 			}
 
-			action = "INV_MoveInvExistMovePg [ReasonToMoveDropDown]";
-			if (INV_MoveInvExistMovePg.verifyPresent_ReasonToMoveDropDown(driver, properties) != null) {
+			action = "INV_MoveInvExistMovePg [ReasonToMoveTextBox]";
+			if (INV_MoveInvExistMovePg.verifyPresent_ReasonToMoveTextBox(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");

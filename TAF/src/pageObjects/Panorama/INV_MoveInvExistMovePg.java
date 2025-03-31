@@ -1,9 +1,11 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
@@ -26,8 +28,8 @@ private WebElement HPLFromLabel;
 @SearchWith (inPage = INV_MoveInvExistMovePg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HPLToLink")
 private WebElement HPLToLink;
 
-@SearchWith (inPage = INV_MoveInvExistMovePg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReasonToMoveDropDown")
-private WebElement ReasonToMoveDropDown;
+@SearchWith (inPage = INV_MoveInvExistMovePg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReasonToMoveTextBox")
+private WebElement ReasonToMoveTextBox;
 
 @SearchWith (inPage = INV_MoveInvExistMovePg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "QTYToMoveLabel")
 private WebElement QTYToMoveLabel;
@@ -278,63 +280,85 @@ HPLToLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
-public boolean verifyAttribute_ReasonToMoveDropDown(String attributeName, String expectedValue){
-if(ReasonToMoveDropDown.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+public void fill_ReasonToMoveTextBox(String expectedValue, long millis) throws Exception {
+ReasonToMoveTextBox.clear();
+if(expectedValue.trim().length()>0){
+ReasonToMoveTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ReasonToMoveTextBox(Properties properties){
+ReasonToMoveTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReasonToMoveTextBox(Properties properties){
+ReasonToMoveTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ReasonToMoveTextBox(){
+return ReasonToMoveTextBox.getAttribute("value");
+}
+
+public void assertText_ReasonToMoveTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ReasonToMoveTextBox.getText());
+}
+
+public boolean verifyText_ReasonToMoveTextBox(String expectedValue){
+if(ReasonToMoveTextBox.getText().equalsIgnoreCase(expectedValue) ){
 return true;
 }else{
 return false;
 }
 }
 
-public WebElement verifyPresent_ReasonToMoveDropDown(WebDriver driver, Properties properties){
-if (getElement_ReasonToMoveDropDown(driver, properties) == null) {
-if(properties.reportingLevel < 4) return null;
-ObjectRepository.updateRepository(INV_MoveInvExistMovePg.PAGE, "ReasonToMoveDropDown");
-PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
-if (getElement_ReasonToMoveDropDown(driver, properties)==null) return null;
+public boolean verifyAttribute_ReasonToMoveTextBox(String attributeName, String expectedValue){
+if(ReasonToMoveTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
 }
-ReasonToMoveDropDown.isDisplayed();
-return ReasonToMoveDropDown;
 }
 
-public WebElement verifyEnabled_ReasonToMoveDropDown(Properties properties) throws Exception {
-try{
-ReasonToMoveDropDown.isDisplayed();
-Thread.sleep(properties.waitLong);
-if(!ReasonToMoveDropDown.isEnabled()) {
-throw new Exception("ReasonToMoveDropDown is not Enabled");
+public WebElement verifyPresent_ReasonToMoveTextBox(WebDriver driver, Properties properties){
+if (getElement_ReasonToMoveTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_MoveInvExistMovePg.PAGE, "ReasonToMoveTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReasonToMoveTextBox(driver, properties)==null) return null;
 }
-return ReasonToMoveDropDown;
+ReasonToMoveTextBox.isDisplayed();
+return ReasonToMoveTextBox;
+}
+
+public WebElement verifyEnabled_ReasonToMoveTextBox(Properties properties) throws Exception {
+try{
+ReasonToMoveTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ReasonToMoveTextBox.isEnabled()) {
+throw new Exception("ReasonToMoveTextBox is not Enabled");
+}
+return ReasonToMoveTextBox;
 }catch (org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public WebElement getElement_ReasonToMoveDropDown(WebDriver driver, Properties properties){
+public WebElement getElement_ReasonToMoveTextBox(WebDriver driver, Properties properties){
 try{
-return waitForObject(driver, properties, INV_MoveInvExistMovePg.PAGE, "ReasonToMoveDropDown");
+return waitForObject(driver, properties, INV_MoveInvExistMovePg.PAGE, "ReasonToMoveTextBox");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
 }
 
-public void select_ReasonToMoveDropDown(String inputdata, Properties properties){
-if(inputdata.trim().length()==0)return;
-new Select (ReasonToMoveDropDown).selectByVisibleText(inputdata);
+public void hoverover_ReasonToMoveTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ReasonToMoveTextBox).perform();
+ReasonToMoveTextBox.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public void deSelect_ReasonToMoveDropDown(String inputdata, Properties properties){
-new Select (ReasonToMoveDropDown).deselectByVisibleText(inputdata);
-try{Thread.sleep(properties.waitShort);}catch(Exception e){}
-}
-
-public String getSelectedText_ReasonToMoveDropDown(){
-return new Select (ReasonToMoveDropDown).getFirstSelectedOption().getText();
-}
-
-public String getSelectedID_ReasonToMoveDropDown(){
-return new Select (ReasonToMoveDropDown).getFirstSelectedOption().getAttribute("value");
 }
 
 public void click_QTYToMoveLabel(Properties properties){
@@ -551,8 +575,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "INV_MoveInvExistMovePg [ReasonToMoveDropDown]";
-if (verifyPresent_ReasonToMoveDropDown(driver, properties) == null) {
+action = "INV_MoveInvExistMovePg [ReasonToMoveTextBox]";
+if (verifyPresent_ReasonToMoveTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
