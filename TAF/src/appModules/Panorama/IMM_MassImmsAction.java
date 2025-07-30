@@ -178,7 +178,7 @@ public class IMM_MassImmsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  //Thread.sleep(Properties.waitLong);
+			  Thread.sleep(properties.waitShort);
 			  
 			  massImms.waitForDisabledElement(driver, massImms.getElement_EventTypeLabel(driver, properties), properties);
 			  action = "Select Event type";

@@ -82,13 +82,16 @@ public class eHealthPortalAction extends BaseAction{
 			
 			
 			if(!PPEClloggedin) {
-				action = "LoginPage_PPECl [eHealth Portal - Click Sign in Button]";
+				//Manual login
+				flowPauseForManualEntry();
+				/*	action = "LoginPage_PPECl [eHealth Portal - Click Sign in Button]";
 			    eHealthPortalPage.click_SignInButton(properties);
 			    
 			    action = "LoginPage_PPECl [eHealth Portal - Click One Id Button]";
 			    eHealthPortalPage.click_OneIdButton(properties);
-			    
-			    action = "LoginPage_PPECl [eHealth Portal - Select work stream  Mock Ontario Health - Panorama Immunization]";
+			    //Manually enter security questions
+				flowPauseForManualEntry();
+			   action = "LoginPage_PPECl [eHealth Portal - Select work stream  Mock Ontario Health - Panorama Immunization]";
 			    MyWorkspace.click_WorkCategoryPPELabel(properties);
 			    Thread.sleep(properties.waitShort);
 			    MyWorkspace.click_ContinuePPEButton_JavascriptExecutor(driver, properties);
@@ -137,10 +140,10 @@ public class eHealthPortalAction extends BaseAction{
 				if(LoginPage.getText_QuestionLabel().contains("name")) {
 					LoginPage.fill_AnswerTextBox(ans2, 0);
 					LoginPage.click_ContinueButton(properties);
-				}
+				} */
 				
 				Thread.sleep(properties.waitShort*2);       
-	         /*   if(eHealthPortalPage.getElement_PanoramaAUPButton(driver, properties) != null) {
+	       /*    if(eHealthPortalPage.getElement_PanoramaAUPButton(driver, properties) != null) {
 	            action = "LoginPage_PPECl [eHealth Portal - Click accept agreement checkbox]";
 			    eHealthPortalPage.click_PanoramaAUPButton(properties);
 			    
@@ -151,10 +154,10 @@ public class eHealthPortalAction extends BaseAction{
 				Thread.sleep(properties.waitShort);
 				
 				action = "LoginPage_PPECl [eHealth Portal - Click Continue Button]";
-			    eHealthPortalPage.click_PanoramaImmunizationPPEClLink(properties); */
+			    eHealthPortalPage.click_PanoramaImmunizationPPEClLink(properties);  */
 				PPEClloggedin = true;
 				
-			    Thread.sleep(properties.waitShort*2);
+			    //Thread.sleep(properties.waitShort*2);
 			} else {
 				driver.get("https://panoramadhir.ppe.ehealthontario.ca:8005");
 			}

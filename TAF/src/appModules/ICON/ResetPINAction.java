@@ -93,11 +93,17 @@ public class ResetPINAction extends BaseAction{
 			LoginPage.fill_PasswordTextBox(password, properties.waitShort);
 			test.pass(action + " - filled password");
 			
+			if(LoginPage.verifyPresent_SignInButton(driver, properties) != null) {
 			action = "Webmail Login Page - [Sign In Button]";
 			LoginPage.click_SignInButton(properties);
 			test.pass(action + " - clicked");
+			} else {
+				action = "Webmail Login Page - [Click Next Button]";
+				LoginPage.click_NextButton(properties);
+				test.pass(action + " - clicked");
+			}
 			
-			action = "Webmail Login Page - [No to keep logged]";
+			action = "Webmail Login Page - [No to keep loggedin]";
 			LoginPage.click_DeclineButton(properties);
 			test.pass(action + " - clicked");
 			

@@ -166,7 +166,7 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			 
-			 Thread.sleep(properties.waitShort);
+			 Thread.sleep(properties.waitLong*2);
 			 
 			 action = "Verify Client List generated";
 			 if(createForecastQuery.verifyPresent_TotalLabel(driver, properties)!= null) {
@@ -238,6 +238,8 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
+			 
+			 Thread.sleep(properties.waitLong);
 			 
 			 WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60)); 
 			 WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div[2]/div/div[2]/span")));

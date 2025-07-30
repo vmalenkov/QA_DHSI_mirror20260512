@@ -168,6 +168,7 @@ public class YourImmunizationsPageAction extends BaseAction{
 				} else {
 					test.fail(action);
 				}
+				Thread.sleep(properties.waitLong);
 				
 				action = "Verify YC PDF contains client name";
 				try {

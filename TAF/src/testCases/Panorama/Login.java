@@ -29,7 +29,7 @@ public class Login extends BaseTestCase{
 			
 			switch (properties.environment) {
 			case "PROD":
-			case "TRAIN":
+			//case "TRAIN":
 				result  = Login_PROD(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
 				break;
 			case "PPE":
@@ -39,6 +39,7 @@ public class Login extends BaseTestCase{
 				result  = Login_PPECl(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
 				break;
 			case "PRODCl":
+			case "TRAIN":
 				result  = Login_PRODCl(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
 				break;
 			case "PPE-MNL":

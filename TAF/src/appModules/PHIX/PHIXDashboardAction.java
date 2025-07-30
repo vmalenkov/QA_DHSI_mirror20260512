@@ -55,9 +55,9 @@ public class PHIXDashboardAction extends BaseAction{
 			  WebElement clientGrid = PHIXDashboardPage.verifyPresent_ClientGridWebElement(driver, properties);
 			  WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60));
 			  String clientRowsXPATH = PHIXDashboardPage.getXPATH(clientGrid) + "/tr";
-			  if(!(properties.environment).contains("QA")) {
+			  //if(!(properties.environment).contains("QA")) {
 				  Client.ICONReferenceNumber = Client.ICONReferenceNumber.substring(0, Math.min(Client.ICONReferenceNumber.length(), 17));
-			  }
+			  //}
 			  
 			  try {
 				  wait.until(ExpectedConditions.numberOfElementsToBe(By.xpath(clientRowsXPATH + "/td/span/span[contains(text(), '" + Client.ICONReferenceNumber + "')]"),1));
