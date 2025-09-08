@@ -158,6 +158,8 @@ public class INVHPPAction extends BaseAction {
 			INV_HPPSearchPg.click_SearchButton(properties);
 			test.pass(action + " - clicked");
 			
+			Thread.sleep(properties.waitLong);
+			
 			action = "HPP Search [Found Count]";
 			WebElement hppTable = INV_HPPSearchPg.verifyPresent_SearchResultsTableBodyWebElement(driver, properties);
 			List<WebElement> hppTableRows = hppTable.findElements(By.tagName("tr"));
