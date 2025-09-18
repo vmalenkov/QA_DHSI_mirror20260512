@@ -89,6 +89,10 @@ public class ResetPINAction extends BaseAction{
 			LoginPage.click_NextButton(properties);
 			test.pass(action + " - clicked");
 			
+			action = "Webmail Login Page - [Click Use Password]";
+			LoginPage.click_UsePasswordButton(properties);
+			test.pass(action + " - clicked");
+			
 			action = "Webmail Login Page - [Enter Password]";
 			LoginPage.fill_PasswordTextBox(password, properties.waitShort);
 			test.pass(action + " - filled password");

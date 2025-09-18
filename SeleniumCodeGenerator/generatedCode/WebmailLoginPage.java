@@ -37,6 +37,9 @@ private WebElement SignInButton;
 @SearchWith (inPage = WebmailLoginPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DeclineButton")
 private WebElement DeclineButton;
 
+@SearchWith (inPage = WebmailLoginPage.PAGE, locatorsFile = ObjectRepositoryJSON, name = "UsePasswordButton")
+private WebElement UsePasswordButton;
+
 public void click_SignInMainButton(Properties properties){
 SignInMainButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -426,6 +429,63 @@ return waitForObject(driver, properties, WebmailLoginPage.PAGE, "DeclineButton")
 return null;
 }
 }
+
+public void click_UsePasswordButton(Properties properties){
+UsePasswordButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_UsePasswordButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(UsePasswordButton).click(UsePasswordButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_UsePasswordButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", UsePasswordButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_UsePasswordButton(String attributeName, String expectedValue){
+if(UsePasswordButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_UsePasswordButton(WebDriver driver, Properties properties){
+if (getElement_UsePasswordButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(WebmailLoginPage.PAGE, "UsePasswordButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_UsePasswordButton(driver, properties)==null) return null;
+}
+UsePasswordButton.isDisplayed();
+return UsePasswordButton;
+}
+
+public WebElement verifyEnabled_UsePasswordButton(Properties properties) throws Exception {
+try{
+UsePasswordButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!UsePasswordButton.isEnabled()) {
+throw new Exception("UsePasswordButton is not Enabled");
+}
+return UsePasswordButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_UsePasswordButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, WebmailLoginPage.PAGE, "UsePasswordButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -461,6 +521,12 @@ test.pass(action + " - verified");
 }
 action = "WebmailLoginPage [DeclineButton]";
 if (verifyPresent_DeclineButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "WebmailLoginPage [UsePasswordButton]";
+if (verifyPresent_UsePasswordButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

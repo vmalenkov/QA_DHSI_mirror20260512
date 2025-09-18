@@ -65,15 +65,19 @@ public class SubmissionCompletePageAction extends BaseAction{
 			  
 			  SubmissionCompletePage.click_DownloadPrintableFileButton_Actions(driver, properties);
 			  test.pass(action + " - clicked");
+			  Thread.sleep(properties.waitShort);
 			  
 			  action = "Printable PDF - [Click Download File Button]";
 				if (ImmunizationsPage.verifyPresent_DownloadFileButton(driver, properties) != null) {
 					ImmunizationsPage.click_DownloadFileButton(properties);
 					test.pass(action);
+					//Thread.sleep(properties.waitShort);
 				} else {
 					test.fail(action);
 				}
 			  
+				Thread.sleep(properties.waitLong);
+				
 			  action = "Verify Submission confrimation PDF contains reference number";
 				try {
 				Util.getTabFocus(driver, "Confirmation PDF");
