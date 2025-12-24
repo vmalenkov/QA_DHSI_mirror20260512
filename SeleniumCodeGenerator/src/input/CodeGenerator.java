@@ -11,8 +11,8 @@ public class CodeGenerator {
 	//change name of the page for which you want to generate code	
 	//public static String pageName = "Panorama.IMM_QuickEntryPage";
 	//Use tesDataIMM for Panorama.PanoramaDashboardPage and Panorama.TermsOfAccessPage
-	private static String targetPageName = "OHISS.ClassListImportAddRejecPg";
-	private static APP app = APP.OHISS;
+	private static String targetPageName = "REACT.ImmunizeClient";
+	private static APP app = APP.REACT;
 	
 	//Framework parameters
 	private static boolean doSourceFileUpdate = true;
@@ -30,6 +30,7 @@ public class CodeGenerator {
 	public static String testDataFilePathIPHIS = "./generatedCode/testDataIPHIS.xlsx";
 	public static String testDataFilePathOHISS = "./generatedCode/testDataOHISS.xlsx";
 	public static String testDataFilePathOneId = "./generatedCode/testDataOneId.xlsx";
+	public static String testDataFilePathREACT = "./generatedCode/testDataREACTIMM.xlsx";
 	public static final String pageClassPath = "./generatedCode/";
 	
 	//private static boolean isImm = false;
@@ -44,7 +45,8 @@ public class CodeGenerator {
 		  COVAX,
 		  IPHIS,
 		  OHISS,
-		  ONEID
+		  ONEID,
+		  REACT
 		};
 	
 	
@@ -59,6 +61,7 @@ public class CodeGenerator {
 	public static String objectRepositoryJSONPathIPHIS = "../TAF/common/locators_IPHIS.json";
 	public static String objectRepositoryJSONPathOHISS = "../TAF/common/locators_OHISS.json";
 	public static String objectRepositoryJSONPathOneId = "../TAF/common/locators_OneId.json";
+	public static String objectRepositoryJSONPathREACTIMM = "../TAF/common/locators_REACTIMM.json";
 	public static void main(String[] args) {	
 		PageObjectGenerator pageObjectGenerator = new PageObjectGenerator();
 		//int generatePageFromXLSXRes = 0;
@@ -111,6 +114,10 @@ public class CodeGenerator {
 			case ONEID:
 				testDataFilePath = CodeGenerator.testDataFilePathOneId;
 				objectRepositoryJSONPath = CodeGenerator.objectRepositoryJSONPathOneId;
+				break;
+			case REACT:
+				testDataFilePath = CodeGenerator.testDataFilePathREACT;
+				objectRepositoryJSONPath = CodeGenerator.objectRepositoryJSONPathREACTIMM;
 				break;
 			default:
 				throw new RuntimeException("Case is not implemented [" + CodeGenerator.app + "]");

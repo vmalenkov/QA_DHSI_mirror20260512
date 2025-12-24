@@ -2,3 +2,9 @@
 *.class
 *.html
 /bin/
+/TAF/common/SeleniumResources/
+/TAF/common/testresults/
+/.classpath
+/.project
+/.settings/
+/TAF/test-output/
