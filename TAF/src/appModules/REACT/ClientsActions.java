@@ -522,6 +522,7 @@ public class ClientsActions extends BaseAction{
 				   Thread.sleep(properties.waitShort);
 				   immunizeClient.getElement_AdvSearchDOBTextBox(driver, properties).sendKeys(DOB);
 				   Thread.sleep(properties.waitShort);
+				   immunizeClient.getElement_AdvSearchDOBTextBox(driver, properties).click();
 				   test.pass(action + " "+ DOB +" - entered");
 				  }else {
 					  test.fail(action + " - not present");
