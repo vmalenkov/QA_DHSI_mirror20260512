@@ -1,12 +1,15 @@
 package pageObjects.Panorama;
+import java.util.List;
 import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
 import utility.ObjectRepository;
@@ -39,6 +42,9 @@ private WebElement SaveButton;
 
 @SearchWith (inPage = INV_MaintainHPLInfoPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CancelButton")
 private WebElement CancelButton;
+
+@SearchWith (inPage = INV_MaintainHPLInfoPg.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HPLink")
+private WebElement HPLink;
 
 public void click_PageTitleLabel(Properties properties){
 PageTitleLabel.click();
@@ -591,23 +597,91 @@ return waitForObject(driver, properties, INV_MaintainHPLInfoPg.PAGE, "CancelButt
 return null;
 }
 }
+
+public void click_HPLink(Properties properties){
+HPLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HPLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(HPLink).click(HPLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HPLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", HPLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_HPLink(){
+return HPLink.getText();
+}
+
+public void assertText_HPLink(String expectedValue){
+Assert.assertEquals(expectedValue, HPLink.getText());
+}
+
+public boolean verifyText_HPLink(String expectedValue){
+if(HPLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_HPLink(String attributeName, String expectedValue){
+if(HPLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_HPLink(WebDriver driver, Properties properties){
+if (getElement_HPLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(INV_MaintainHPLInfoPg.PAGE, "HPLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HPLink(driver, properties)==null) return null;
+}
+HPLink.isDisplayed();
+return HPLink;
+}
+
+public WebElement verifyEnabled_HPLink(Properties properties) throws Exception {
+try{
+HPLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!HPLink.isEnabled()) {
+throw new Exception("HPLink is not Enabled");
+}
+return HPLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HPLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, INV_MaintainHPLInfoPg.PAGE, "HPLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_HPLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(HPLink).perform();
+HPLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
 action = "INV_MaintainHPLInfoPg [PageTitleLabel]";
 if (verifyPresent_PageTitleLabel(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_MaintainHPLInfoPg [HPTextBox]";
-if (verifyPresent_HPTextBox(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_MaintainHPLInfoPg [HPSearchLink]";
-if (verifyPresent_HPSearchLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
@@ -638,6 +712,12 @@ test.pass(action + " - verified");
 }
 action = "INV_MaintainHPLInfoPg [CancelButton]";
 if (verifyPresent_CancelButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "INV_MaintainHPLInfoPg [HPLink]";
+if (verifyPresent_HPLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

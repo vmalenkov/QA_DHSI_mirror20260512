@@ -220,7 +220,7 @@ public class Inventory extends BaseTestCase {
 
 					if (test.getStatus() == Status.PASS) {
 						action = "Maintain Holding Point Location Information [Verify Page]";
-						appModules.Panorama.INVHPLAction.ValidateINV_MaintainHPLInfoPg(driver,  properties, test);
+						appModules.Panorama.INVHPLAction.ValidateINV_MaintainHPLInfoPg(driver, test, properties);
 
 					}
 				}

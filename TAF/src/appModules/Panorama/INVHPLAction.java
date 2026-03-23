@@ -9,12 +9,15 @@ import utility.Properties;
 
 public class INVHPLAction extends BaseAction {
 
-	public static void NavigateHoldingPointLocation(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+	public static void NavigateHoldingPointLocation(WebDriver driver, Properties properties, ExtentTest test)
+			throws Exception {
 
 		String action = "";
 		try {
-			//pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver, pageObjects.Panorama.INVPage.class);
-			  pageObjects.Panorama.INVPage INVPage=(pageObjects.Panorama.INVPage)BasePage.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
+			// pageObjects.Panorama.INVPage INVPage=PageFactory.initElements(driver,
+			// pageObjects.Panorama.INVPage.class);
+			pageObjects.Panorama.INVPage INVPage = (pageObjects.Panorama.INVPage) BasePage
+					.getWebPage(pageObjects.Panorama.INVPage.PAGE, driver);
 
 			driver.manage().timeouts().implicitlyWait(properties.waitShort, TimeUnit.MILLISECONDS);
 
@@ -36,12 +39,15 @@ public class INVHPLAction extends BaseAction {
 		}
 	}
 
-	public static void ValidateINV_HPLSearchPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+	public static void ValidateINV_HPLSearchPg(WebDriver driver, Properties properties, ExtentTest test)
+			throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-		//	pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg = PageFactory.initElements(driver,	pageObjects.Panorama.INV_HPLSearchPg.class);
-			pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg=(pageObjects.Panorama.INV_HPLSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPLSearchPg.PAGE, driver);
+			// pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg =
+			// PageFactory.initElements(driver, pageObjects.Panorama.INV_HPLSearchPg.class);
+			pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg = (pageObjects.Panorama.INV_HPLSearchPg) BasePage
+					.getWebPage(pageObjects.Panorama.INV_HPLSearchPg.PAGE, driver);
 			action = "INV_HPLSearchPg [PageTitleLabel]";
 			if (INV_HPLSearchPg.verifyPresent_PageTitleLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
@@ -101,8 +107,10 @@ public class INVHPLAction extends BaseAction {
 		String action = "";
 		try {
 
-		//	pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg = PageFactory.initElements(driver,	pageObjects.Panorama.INV_HPLSearchPg.class);
-			pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg=(pageObjects.Panorama.INV_HPLSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPLSearchPg.PAGE, driver);
+			// pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg =
+			// PageFactory.initElements(driver, pageObjects.Panorama.INV_HPLSearchPg.class);
+			pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg = (pageObjects.Panorama.INV_HPLSearchPg) BasePage
+					.getWebPage(pageObjects.Panorama.INV_HPLSearchPg.PAGE, driver);
 			action = "Holding Point Location Search [HP Search]";
 			INV_HPLSearchPg.click_HPSearchLink(properties);
 			// Thread.sleep(Properties.waitShort);
@@ -114,12 +122,15 @@ public class INVHPLAction extends BaseAction {
 		}
 	}
 
-	public static void VerifyHPTextBox(WebDriver driver, Properties properties, ExtentTest test, String expectedValue) throws Exception {
+	public static void VerifyHPTextBox(WebDriver driver, Properties properties, ExtentTest test, String expectedValue)
+			throws Exception {
 		String action = "";
 		try {
 
-		//	pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg = PageFactory.initElements(driver,	pageObjects.Panorama.INV_HPLSearchPg.class);
-			pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg=(pageObjects.Panorama.INV_HPLSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPLSearchPg.PAGE, driver);
+			// pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg =
+			// PageFactory.initElements(driver, pageObjects.Panorama.INV_HPLSearchPg.class);
+			pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg = (pageObjects.Panorama.INV_HPLSearchPg) BasePage
+					.getWebPage(pageObjects.Panorama.INV_HPLSearchPg.PAGE, driver);
 			action = "Holding Point Location Search [HPTextBox]";
 			String actualValue = INV_HPLSearchPg.getText_HPTextBox();
 
@@ -147,8 +158,10 @@ public class INVHPLAction extends BaseAction {
 		String action = "";
 		try {
 
-		//	pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg = PageFactory.initElements(driver,	pageObjects.Panorama.INV_HPLSearchPg.class);
-			pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg=(pageObjects.Panorama.INV_HPLSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPLSearchPg.PAGE, driver);
+			// pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg =
+			// PageFactory.initElements(driver, pageObjects.Panorama.INV_HPLSearchPg.class);
+			pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg = (pageObjects.Panorama.INV_HPLSearchPg) BasePage
+					.getWebPage(pageObjects.Panorama.INV_HPLSearchPg.PAGE, driver);
 			action = "Holding Point Location Search [Search Button]";
 			INV_HPLSearchPg.click_SearchButton(properties);
 			// Thread.sleep(Properties.waitShort);
@@ -165,8 +178,10 @@ public class INVHPLAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-		//	pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg = PageFactory.initElements(driver,	pageObjects.Panorama.INV_HPLSearchPg.class);
-			pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg=(pageObjects.Panorama.INV_HPLSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPLSearchPg.PAGE, driver);
+			// pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg =
+			// PageFactory.initElements(driver, pageObjects.Panorama.INV_HPLSearchPg.class);
+			pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg = (pageObjects.Panorama.INV_HPLSearchPg) BasePage
+					.getWebPage(pageObjects.Panorama.INV_HPLSearchPg.PAGE, driver);
 			action = "Holding Point Location Search [Results First Row CheckBox]";
 			INV_HPLSearchPg.select_HPLRow1CheckBox(properties);
 			test.pass(action + " - selected");
@@ -182,16 +197,18 @@ public class INVHPLAction extends BaseAction {
 		String action = "";
 		boolean isPass = true;
 		try {
-		//	pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg = PageFactory.initElements(driver,	pageObjects.Panorama.INV_HPLSearchPg.class);
-			pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg=(pageObjects.Panorama.INV_HPLSearchPg)BasePage.getWebPage(pageObjects.Panorama.INV_HPLSearchPg.PAGE, driver);
+			// pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg =
+			// PageFactory.initElements(driver, pageObjects.Panorama.INV_HPLSearchPg.class);
+			pageObjects.Panorama.INV_HPLSearchPg INV_HPLSearchPg = (pageObjects.Panorama.INV_HPLSearchPg) BasePage
+					.getWebPage(pageObjects.Panorama.INV_HPLSearchPg.PAGE, driver);
 			action = "Holding Point Location Search [Update Button]";
-			
+
 			try {
-				INV_HPLSearchPg.verifyEnabled_UpdateHPLButton(properties);				
-			}catch(Exception e) {
+				INV_HPLSearchPg.verifyEnabled_UpdateHPLButton(properties);
+			} catch (Exception e) {
 				Thread.sleep(properties.waitLong);
 			}
-			
+
 			INV_HPLSearchPg.click_UpdateHPLButton(properties);
 			test.pass(action + " - clicked");
 		} catch (Exception e) {
@@ -201,28 +218,16 @@ public class INVHPLAction extends BaseAction {
 
 	}
 
-	public static void ValidateINV_MaintainHPLInfoPg(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+	public static void ValidateINV_MaintainHPLInfoPg(WebDriver driver, ExtentTest test, Properties properties)
+			throws Exception {
 		String action = "";
 		boolean isPass = true;
 		try {
-		//	pageObjects.Panorama.INV_MaintainHPLInfoPg INV_MaintainHPLInfoPg = PageFactory.initElements(driver,	pageObjects.Panorama.INV_MaintainHPLInfoPg.class);
-			pageObjects.Panorama.INV_MaintainHPLInfoPg INV_MaintainHPLInfoPg=(pageObjects.Panorama.INV_MaintainHPLInfoPg)BasePage.getWebPage(pageObjects.Panorama.INV_MaintainHPLInfoPg.PAGE, driver);
+			pageObjects.Panorama.INV_MaintainHPLInfoPg INV_MaintainHPLInfoPg = (pageObjects.Panorama.INV_MaintainHPLInfoPg) BasePage
+					.getWebPage(pageObjects.Panorama.INV_MaintainHPLInfoPg.PAGE, driver);
+
 			action = "INV_MaintainHPLInfoPg [PageTitleLabel]";
 			if (INV_MaintainHPLInfoPg.verifyPresent_PageTitleLabel(driver, properties) != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_MaintainHPLInfoPg [HPTextBox]";
-			if (INV_MaintainHPLInfoPg.verifyPresent_HPTextBox(driver, properties) != null) {
-				test.pass(action + " - verified");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			action = "INV_MaintainHPLInfoPg [HPSearchLink]";
-			if (INV_MaintainHPLInfoPg.verifyPresent_HPSearchLink(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
@@ -258,6 +263,13 @@ public class INVHPLAction extends BaseAction {
 
 			action = "INV_MaintainHPLInfoPg [CancelButton]";
 			if (INV_MaintainHPLInfoPg.verifyPresent_CancelButton(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "INV_MaintainHPLInfoPg [HPLink]";
+			if (INV_MaintainHPLInfoPg.verifyPresent_HPLink(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
