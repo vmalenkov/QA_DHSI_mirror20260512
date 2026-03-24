@@ -29,9 +29,10 @@ public class IMM_ImmunizationsAction extends BaseAction{
 
 	public static void AddImmunizations(WebDriver driver,Properties properties, ExtentTest test) throws Exception{
 		String action = "";
-		boolean isPass = true;
+		//boolean isPass = true;
 		pageObjects.Panorama.IMM_Immunizations immunizations=(pageObjects.Panorama.IMM_Immunizations)BasePage.getWebPage(pageObjects.Panorama.IMM_Immunizations.PAGE, driver);
-		pageObjects.Panorama.IMM_Reports reports=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+		//pageObjects.Panorama.IMM_Reports reports=(pageObjects.Panorama.IMM_Reports)BasePage.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+		
 		try{
 			  //pageObjects.Panorama.IMM_Immunizations immunizations=(pageObjects.Panorama.IMM_Immunizations)BasePage.getWebPage(pageObjects.Panorama.IMM_Immunizations.PAGE, driver);
 			  pageObjects.Panorama.IMMPage iMMPage=(pageObjects.Panorama.IMMPage)BasePage.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
@@ -131,6 +132,24 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  test.fail(action + " - not present");
 		     }
 			  
+			 // ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
+			  Thread.sleep(properties.waitShort);
+			  action = "Select LotNumber";
+			  if(immunizations.verifyPresent_LotNumberButton(driver, properties)!= null) {
+				  immunizations.click_LotNumberButton(properties);
+				  Thread.sleep(properties.waitShort);
+				  immunizations.waitForDisabledElement(driver, immunizations.getElement_LotNumberLabel(driver, properties), properties);
+				  if(immunizations.verifyPresent_LotNumberLabel(driver, properties)!= null)
+				  {
+				  immunizations.click_LotNumberLabel(properties);
+				  test.pass(action + " - selected");
+				  } else {
+					  test.fail(action + " - lot number not present");
+				  }
+			 }else {
+			  test.fail(action + " - not present");
+		     }
+			  
 			  Date date = new Date();
 			  DateFormat format = new SimpleDateFormat("yyyy/MM/dd");
 			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
@@ -215,23 +234,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }
-			  ((JavascriptExecutor)driver).executeScript("window.scrollTo(document.body.scrollHeight,400)");
-			  Thread.sleep(properties.waitShort);
-			  action = "Select LotNumber";
-			  if(immunizations.verifyPresent_LotNumberButton(driver, properties)!= null) {
-				  immunizations.click_LotNumberButton(properties);
-				  //Thread.sleep(Properties.waitShort);
-				  immunizations.waitForDisabledElement(driver, immunizations.getElement_LotNumberLabel(driver, properties), properties);
-				  if(immunizations.verifyPresent_LotNumberLabel(driver, properties)!= null)
-				  {
-				  immunizations.click_LotNumberLabel(properties);
-				  test.pass(action + " - selected");
-				  } else {
-					  test.fail(action + " - lot number not present");
-				  }
-			 }else {
-			  test.fail(action + " - not present");
-		     }
+			  
 			  //Thread.sleep(Properties.waitShort);
 			  action = "Select Site";
 			  if(immunizations.verifyPresent_SiteButton(driver, properties)!= null) {
@@ -305,7 +308,7 @@ public class IMM_ImmunizationsAction extends BaseAction{
 			  }
 		  
 		}catch (Exception e){
-			test.fail(action + " - failed");
+			test.fail(action + " - failed [" + e.getLocalizedMessage() + "]");
 			//try
 			//{
 			//if(immunizations.verifyPresent_CloseAddImmButton()!= null)
