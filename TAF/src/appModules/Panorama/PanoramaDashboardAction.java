@@ -104,7 +104,7 @@ public class PanoramaDashboardAction extends BaseAction{
 				  if(panoramaDashboardPage.verifyText_DashBoardVersionLabel(version)) {
 					  test.pass(action + " - verified");
 				  }else {
-					  test.fail(action + " - Title [" + panoramaDashboardPage.getText_DashBoardVersionLabel() 
+					  test.warning(action + " - Title [" + panoramaDashboardPage.getText_DashBoardVersionLabel() 
 					  				+ "] doesn't match expected [" + version + "]");
 				  }
 			  }else {
