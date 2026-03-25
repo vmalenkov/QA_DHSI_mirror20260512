@@ -9,6 +9,7 @@ import org.openqa.selenium.By;
 import selenium_custom.support.pagefactory.FileBasedElementLocatorFactory;
 import selenium_custom.support.pagefactory.SearchWith;
 import com.aventstack.extentreports.ExtentTest;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.PageFactory;
 import utility.Properties;
 import utility.ObjectRepository;
@@ -93,7 +94,7 @@ private WebElement GroupbyList;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO10229Link")
 private WebElement RO10229Link;
-private String defaultvalue_RO10229Link = "RO10229-Personal�Health�Information�access�by�date�range";
+private String defaultvalue_RO10229Link = "RO10229-Personal Health Information access by date range";
 public String defaultvalue_RO10229Link (){
 return defaultvalue_RO10229Link;
 }
@@ -154,7 +155,7 @@ private WebElement RO6000GenderOutputList;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016Link")
 private WebElement RO6016Link;
-private String defaultvalue_RO6016Link = "RO6016-Alpha�List�by�School�JOrg�SDL";
+private String defaultvalue_RO6016Link = "RO6016-Alpha List by School JOrg SDL";
 public String defaultvalue_RO6016Link (){
 return defaultvalue_RO6016Link;
 }
@@ -204,7 +205,7 @@ private WebElement RO6016StudentIDList;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO6016BLink")
 private WebElement RO6016BLink;
-private String defaultvalue_RO6016BLink = "RO6016B-Alpha�Client�ID�List�by�School";
+private String defaultvalue_RO6016BLink = "RO6016B-Alpha Client ID List by School";
 public String defaultvalue_RO6016BLink (){
 return defaultvalue_RO6016BLink;
 }
@@ -325,7 +326,7 @@ private WebElement RO7012BirthYearToTextBox;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "RO7014Link")
 private WebElement RO7014Link;
-private String defaultvalue_RO7014Link = "RO7014-Duplicates Management Report � Summary";
+private String defaultvalue_RO7014Link = "RO7014-Duplicates Management Report – Summary";
 public String defaultvalue_RO7014Link (){
 return defaultvalue_RO7014Link;
 }

@@ -7,15 +7,332 @@ import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
+
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.ExcelUtils;
 import utility.Properties;
 import utility.Util;
 
-public class IMM_InDeDucRO7090Action extends BaseAction{	
+public class IMM_InDeDucRO7090Action extends BaseAction {
 
-	public static void InDeDucRO7090Action(WebDriver driver,Properties properties, ExtentTest test, ExcelUtils ExcelUtils, String dataRowNumber, String request, String dateFrom,String dateTo,String locationType,String dobFrom,String dobTo) throws Exception{
+	public static void InDeDucRO7090Action(WebDriver driver, Properties properties, ExtentTest test,
+			ExcelUtils ExcelUtils, String dataRowNumber, String request, String dateFrom, String dateTo,
+			String locationType, String dobFrom, String dobTo) throws Exception {
+		String action = "";
+		//boolean isPass = true;
+		pageObjects.Panorama.IMM_Immunizations immunizations = (pageObjects.Panorama.IMM_Immunizations) BasePage
+				.getWebPage(pageObjects.Panorama.IMM_Immunizations.PAGE, driver);
+		pageObjects.Panorama.IMM_Reports reports = (pageObjects.Panorama.IMM_Reports) BasePage
+				.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
+		try {
+
+			pageObjects.Panorama.IMMPage iMMPage = (pageObjects.Panorama.IMMPage) BasePage
+					.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
+			pageObjects.Panorama.IMMPage258 iMMPage258 = (pageObjects.Panorama.IMMPage258) BasePage
+					.getWebPage(pageObjects.Panorama.IMMPage258.PAGE, driver);
+			Util.initResultSwitch(true);
+			// Thread.sleep(properties.waitShort);
+
+			action = "Click More button to Launch Report";
+			if (immunizations.verifyPresent_MoreButton(driver, properties) != null) {
+				immunizations.click_MoreButton_JavascriptExecutor(driver, properties);
+				immunizations.click_LaunchReportButton_JavascriptExecutor(driver, properties);
+				test.pass(action + " - clicked");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			// Thread.sleep(properties.waitLong);
+			action = "Verify Launch Report dialog opened";
+			if (immunizations.verifyPresent_LaunchReportLabel(driver, properties) != null) {
+				if (immunizations.verifyText_LaunchReportLabel(immunizations.defaultvalue_LaunchReportLabel())) {
+					test.pass(action + " - verified");
+				} else {
+					test.fail(action + " - Title [" + immunizations.getText_LaunchReportLabel()
+							+ "] doesn't match expected [" + immunizations.defaultvalue_LaunchReportLabel() + "]");
+				}
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "Select RO7090-Immunizations Administered or Wasted at Health Unit";
+			if (immunizations.verifyPresent_ReportLabel(driver, properties) != null) {
+				immunizations.click_ReportLabel_JavascriptExecutor(driver, properties);
+				Thread.sleep(properties.waitShort);
+				WebElement reportlList = immunizations.getElement_ReportList(driver, properties);
+				List<WebElement> options = reportlList.findElements(By.xpath("//following::li"));
+				for (WebElement option : options) {
+					if (option.getText()
+							.equalsIgnoreCase("RO7090-Immunizations Administered or Wasted at Health Unit")) {
+						option.click();
+						break;
+					}
+				}
+				immunizations.click_ConfirmButton_JavascriptExecutor(driver, properties);
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			// Thread.sleep(properties.waitShort);
+			action = "Verify PDF report output radio button";
+			if (immunizations.verifyPresent_PDFRadioButton(driver, properties) != null) {
+				// immunizations.select_PDFRadioButton(properties);
+				test.pass(action + " - present");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			/*
+			 * action = "Verify Excel data only report output radio button";
+			 * if(immunizations.verifyPresent_ExcelDataOnlyRadioButton(driver, properties)!=
+			 * null) { //immunizations.select_PDFRadioButton(properties); test.pass(action +
+			 * " - present"); }else { test.fail(action + " - not present"); }
+			 */
+
+			action = "Verify Date Immunization Administered or Wasted - From text box";
+			if (reports.verifyPresent_RO7090DateAdminFromTextBox(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			// Thread.sleep(Properties.waitShort);
+			if (!dateFrom.equals("")) {
+				action = "Enter from Date";
+				if (reports.verifyPresent_RO7090DateAdminFromTextBox(driver, properties) != null) {
+					reports.waitForDisabledElement(driver,
+							reports.getElement_RO7090DateAdminFromTextBox(driver, properties), properties);
+					reports.fill_RO7090DateAdminFromTextBox(dateFrom, 1000);
+					test.pass(action + " - entered");
+				} else {
+					test.fail(action + " - not present");
+				}
+			}
+
+			Thread.sleep(properties.waitShort);
+			action = "Verify Date Immunization Administered or Wasted - To text box";
+			if (reports.verifyPresent_RO7090DateAdminToTextBox(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			// Thread.sleep(Properties.waitShort);
+			if (!dateTo.equals("")) {
+				action = "Enter To date";
+				if (reports.verifyPresent_RO7090DateAdminToTextBox(driver, properties) != null) {
+					reports.waitForDisabledElement(driver,
+							reports.getElement_RO7090DateAdminToTextBox(driver, properties), properties);
+					reports.fill_RO7090DateAdminToTextBox(dateTo, 1000);
+					test.pass(action + " - entered");
+				} else {
+					test.fail(action + " - not present");
+				}
+			}
+
+			// Thread.sleep(Properties.waitShort);
+			action = "Verify Available Immunizing Agent text box";
+			if (reports.verifyPresent_RO7090AvailableAgentTextBox(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			// Thread.sleep(Properties.waitShort);
+			action = "Verify Selected Immunizing Agent text box";
+			if (reports.verifyPresent_RO7090SelectedAgentTextBox(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			// Thread.sleep(Properties.waitShort);
+			action = "Verify Select All Agent";
+			if (reports.verifyPresent_RO7090SelectAllAgentButton(driver, properties) != null) {
+				reports.waitForDisabledElement(driver,
+						reports.getElement_RO7090SelectAllAgentButton(driver, properties), properties);
+				reports.click_RO7090SelectAllAgentButton(properties);
+				test.pass(action + " - selected");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			// Thread.sleep(Properties.waitShort);
+
+			action = "Verify Location Type drop down";
+			if (reports.verifyPresent_RO7090LocationTypeList(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			if (!locationType.equals("")) {
+				action = "Select Location Type value";
+				if (reports.verifyPresent_RO7090LocationTypeList(driver, properties) != null) {
+					((JavascriptExecutor) driver).executeScript("window.scrollTo(document.body.scrollHeight,300)");
+					Thread.sleep(properties.waitShort);
+					reports.waitForDisabledElement(driver,
+							reports.getElement_RO7090LocationTypeLabel(driver, properties), properties);
+					reports.click_RO7090LocationTypeLabel(properties);
+					reports.waitForDisabledElement(driver,
+							reports.getElement_RO7090LocationTypeList(driver, properties), properties);
+					// Thread.sleep(Properties.waitShort);
+					WebElement locationTypeList = reports.getElement_RO7090LocationTypeList(driver, properties);
+					List<WebElement> options = locationTypeList.findElements(By.xpath("//following::li"));
+					for (WebElement option : options) {
+						if (option.getText().equalsIgnoreCase(locationType)) {
+							((JavascriptExecutor) driver).executeScript("arguments[0].click();", option);
+							break;
+						}
+					}
+					test.pass(action + " - selected");
+				} else {
+					test.fail(action + " - not present");
+				}
+			}
+
+			// Thread.sleep(Properties.waitShort);
+			action = "Verify Available Gender text box";
+			if (reports.verifyPresent_AvailableGenderTextBox(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			// Thread.sleep(Properties.waitShort);
+			action = "Verify Selected Gender text box";
+			if (reports.verifyPresent_SelectedGenderTextBox(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			// Thread.sleep(Properties.waitShort);
+			action = "Verify Select All Gender";
+			if (reports.verifyPresent_SelectAllGenderButton(driver, properties) != null) {
+				reports.waitForDisabledElement(driver, reports.getElement_SelectAllGenderButton(driver, properties),
+						properties);
+				reports.click_SelectAllGenderButton_JavascriptExecutor(driver, properties);
+				test.pass(action + " - selected");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "Verify Date of birth from text box";
+			if (reports.verifyPresent_RO7090DOBFromTextBox(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			// Thread.sleep(Properties.waitShort);
+			if (!dobFrom.equals("")) {
+				action = "Enter DOB from Date";
+				if (reports.verifyPresent_RO7090DOBFromTextBox(driver, properties) != null) {
+					reports.waitForDisabledElement(driver, reports.getElement_RO7090DOBFromTextBox(driver, properties),
+							properties);
+					reports.fill_RO7090DOBFromTextBox(dobFrom, 1000);
+					test.pass(action + " - entered");
+				} else {
+					test.fail(action + " - not present");
+				}
+			}
+
+			// Thread.sleep(Properties.waitShort);
+			action = "Verify Date of birth To text box";
+			if (reports.verifyPresent_RO7090DOBToTextBox(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			// Thread.sleep(Properties.waitShort);
+			if (!dobTo.equals("")) {
+				action = "Enter DOB to date";
+				if (reports.verifyPresent_RO7090DOBToTextBox(driver, properties) != null) {
+					reports.waitForDisabledElement(driver, reports.getElement_RO7090DOBToTextBox(driver, properties),
+							properties);
+					reports.fill_RO7090DOBToTextBox(dobTo, 1000);
+					test.pass(action + " - entered");
+				} else {
+					test.fail(action + " - not present");
+				}
+			}
+			
+			Thread.sleep(properties.waitShort);
+
+			action = "Verify Generate Report Now button";
+			if (reports.verifyPresent_GenerateReportButton(driver, properties) != null) {
+				WebElement generateButton = reports.getElement_GenerateReportButton(driver, properties);
+				if (generateButton.isEnabled()) {
+					test.pass(action + " - verified");
+
+					reports.click_GenerateReportButton(properties);
+
+					test.pass(action + " - clicked");
+
+				} else {
+					test.fail(action + " - not clickable");
+				}
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			if (test.getStatus() == Status.PASS) {
+				action = "Switch [RO7090-Immunizations Administered or Wasted Summary Window]";
+				if (appModules.BaseAction.waitForWindow(driver, "RO7090-Immunizations Administered or Wasted Summary",
+						properties)) { 
+					test.pass(action + " - switch");
+				} else {
+					test.fail(action + " - cannot find report window");
+				}
+
+			}
+
+			if (test.getStatus() == Status.PASS) {
+
+				action = "Verify RO7090 generated successfully";
+				List<WebElement> elements = driver.findElements(
+						By.xpath("//span[normalize-space()='RO7090-Immunizations Administered or Wasted Summary']"));
+				if (elements.size() > 0) {
+					test.pass(action + " - verified");
+				} else {
+					test.fail(action + " - report not generated correctly");
+				}				
+			}
+			
+			action = "Switch [Panorama]";
+			if (appModules.BaseAction.waitForWindow(driver, "Panorama", properties)) { // for PROD
+				test.pass(action + " - switch");
+			} else {
+				throw new Exception(action + " - cannot find window");
+			}
+
+			action = "Close Launch Report dialog box";
+			if (immunizations.verifyPresent_CancelButton(driver, properties) != null) {
+				immunizations.click_CancelButton_JavascriptExecutor(driver, properties);
+				test.pass(action + " - closed");
+			} else {
+				test.fail(action + " - not present");
+			}
+			
+			appModules.BaseAction.closeWindow(driver, "RO7090-Immunizations Administered or Wasted Summary", properties);
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			try {
+				if (immunizations.verifyPresent_LaunchReportLabel(driver, properties) != null)
+					immunizations.click_CancelButton_JavascriptExecutor(driver, properties);
+			} catch (ElementNotVisibleException e1) {
+			}
+			throw e;
+		}
+	}
+	
+	//Original method coded by Amol K.
+	public static void InDeDucRO7090ActionDeprecated(WebDriver driver,Properties properties, ExtentTest test, ExcelUtils ExcelUtils, String dataRowNumber, String request, String dateFrom,String dateTo,String locationType,String dobFrom,String dobTo) throws Exception{
 		String action = "";
 		boolean isPass = true;
 		pageObjects.Panorama.IMM_Immunizations immunizations=(pageObjects.Panorama.IMM_Immunizations)BasePage.getWebPage(pageObjects.Panorama.IMM_Immunizations.PAGE, driver);
@@ -413,5 +730,5 @@ public class IMM_InDeDucRO7090Action extends BaseAction{
 			throw e;
 		}
 	}
-	
+
 }

@@ -170,7 +170,7 @@ public class BaseAction {
 	}
 
 	/**
-	 * Switch's to a window that is already in existance.
+	 * Switch's to a window that is already in existence.
 	 * 
 	 * @param regex
 	 *            Regex enabled. Url of the window, or title.
@@ -228,6 +228,51 @@ public class BaseAction {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		} 
+	}
+	
+	/**
+	 * Close a window that is already in existence.
+	 * 
+	 * @param regex
+	 *            Regex enabled. Url of the window, or title.
+	 * @return
+	 * @throws Exception 
+	 */
+	public static boolean closeWindow(WebDriver driver, String regex, Properties properties) throws Exception {
+		Set<String> windows = driver.getWindowHandles();
+
+		for (String window : windows) {
+			driver.switchTo().window(window);
+			Util.printLog(null,
+					String.format("#switchToWindow() : title=%s ; url=%s", driver.getTitle(), driver.getCurrentUrl()),
+					6, properties);
+
+			Pattern p = Pattern.compile(regex);
+			Matcher m = p.matcher(driver.getTitle());
+
+			if (m.find()) {
+				driver.close();
+				Set<String> remainingHandles = driver.getWindowHandles();
+			    if (!remainingHandles.isEmpty()) {
+			        driver.switchTo().window(remainingHandles.iterator().next());
+			    }
+				return true;
+			}
+
+			else {
+				m = p.matcher(driver.getCurrentUrl());
+				if (m.find()) {
+					driver.close();
+					Set<String> remainingHandles = driver.getWindowHandles();
+				    if (!remainingHandles.isEmpty()) {
+				        driver.switchTo().window(remainingHandles.iterator().next());
+				    }
+					return true;
+				}
+			}
+		}
+
+		return false;
 	}
 	
 	public static String getCurrentWindow(WebDriver driver, Properties properties) throws IOException {
