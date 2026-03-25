@@ -162,41 +162,43 @@ public class IMM_RO10229Action extends BaseAction{
 		        } 
 			  }
 			  
-			  action = "Verify Start Date text box";
-			    if(ro10229.verifyPresent_DateFromTextBox(driver, properties)!= null) {
-				   test.pass(action + " - verified");
-			    }else {
-			     test.fail(action + " - not present");
-		        } 
+//			  action = "Verify Start Date text box";
+//			    if(ro10229.verifyPresent_DateFromTextBox(driver, properties)!= null) {
+//				   test.pass(action + " - verified");
+//			    }else {
+//			     test.fail(action + " - not present");
+//		        } 
 			  
 			  if(!startDate.equals(""))
 			  {
 			    action = "Enter Start Date";
 			    if(ro10229.verifyPresent_DateFromTextBox(driver, properties)!= null) {
-			    	ro10229.getElement_DateFromTextBox(driver, properties).clear();
-			    	Thread.sleep(properties.waitShort);
-					  ro10229.getElement_DateFromTextBox(driver, properties).sendKeys(startDate);
+//			    	ro10229.getElement_DateFromTextBox(driver, properties).clear();
+//			    	Thread.sleep(properties.waitShort);
+//					  ro10229.getElement_DateFromTextBox(driver, properties).sendKeys(startDate);
+					  ro10229.fill_DateFromTextBox(startDate, 1000);
 					  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
 			  }
 			  
-			  Thread.sleep(properties.waitShort);
-			  action = "Verify End Date text box";
-			    if(ro10229.verifyPresent_DateToTextBox(driver, properties)!= null) {
-				   test.pass(action + " - verified");
-			    }else {
-			     test.fail(action + " - not present");
-		        } 
+//			  Thread.sleep(properties.waitShort);
+//			  action = "Verify End Date text box";
+//			    if(ro10229.verifyPresent_DateToTextBox(driver, properties)!= null) {
+//				   test.pass(action + " - verified");
+//			    }else {
+//			     test.fail(action + " - not present");
+//		        } 
 			  
 			  if(!endDate.equals(""))
 			  {
 			    action = "Enter End date";
 			    if(ro10229.verifyPresent_DateToTextBox(driver, properties)!= null) {
-			    	ro10229.getElement_DateToTextBox(driver, properties).clear();
-			    	Thread.sleep(properties.waitShort);
-					  ro10229.getElement_DateToTextBox(driver, properties).sendKeys(endDate);
+//			    	ro10229.getElement_DateToTextBox(driver, properties).clear();
+//			    	Thread.sleep(properties.waitShort);
+//					  ro10229.getElement_DateToTextBox(driver, properties).sendKeys(endDate);
+					  ro10229.fill_DateToTextBox(endDate, 1000);
 				  test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
