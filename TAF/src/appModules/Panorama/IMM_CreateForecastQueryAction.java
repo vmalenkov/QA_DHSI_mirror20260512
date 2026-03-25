@@ -242,9 +242,9 @@ public class IMM_CreateForecastQueryAction extends BaseAction{
 			 Thread.sleep(properties.waitLong);
 			 
 			 WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(60)); 
-			 wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath(".//*[@id='form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId:commandButtonId']")));
+			 //wait.until(ExpectedConditions.invisibilityOfElementLocated(By.xpath(".//*[@id='form:ForecastStatusSearchResults_SaveQueryAndListPanel_querySaveButtonId:commandButtonId']")));
 			 //WebElement element = 
-			 //wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div[2]/div/div[2]/span")));
+			 wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath(".//*[@id='infoMessage_container']/div[2]/div/div[2]/span")));
 			 
 			 action = "Verify Query and Client List saved";
 			 if(createForecastQuery.verifyPresent_ListSavedLabel(driver, properties)!= null) {
