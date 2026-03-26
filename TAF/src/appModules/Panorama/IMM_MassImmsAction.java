@@ -97,8 +97,10 @@ public class IMM_MassImmsAction extends BaseAction{
 			 }else {
 			  test.fail(action + " - not present");
 		     }   
+			    
 			  
 			  action = "Navigate to Mass Immunization event Page";
+			  BasePage.waitForPageLoaded(new WebDriverWait(driver, Duration.ofSeconds(30)));
 			  //For new UI use below code
 			  try {
 				  iMMPage.click_MassImmunizationEventsLink(properties);
