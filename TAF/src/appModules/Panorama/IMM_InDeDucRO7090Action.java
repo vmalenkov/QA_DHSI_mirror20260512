@@ -318,7 +318,7 @@ public class IMM_InDeDucRO7090Action extends BaseAction {
 				test.fail(action + " - not present");
 			}
 			
-			appModules.BaseAction.closeWindow(driver, "RO7090-Immunizations Administered or Wasted Summary", properties);
+			//appModules.BaseAction.closeWindow(driver, "RO7090-Immunizations Administered or Wasted Summary", properties);
 
 		} catch (Exception e) {
 			test.fail(action + " - failed");

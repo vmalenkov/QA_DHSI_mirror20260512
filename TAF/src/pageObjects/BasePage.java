@@ -95,13 +95,21 @@ public class BasePage {
 	
 	public static void waitForPageLoaded(WebDriverWait wait){
 		
-		ExpectedCondition<Boolean> pageLoadCondition = new
-		        ExpectedCondition<Boolean>() {
-		            public Boolean apply(WebDriver driver) {
-		                return ((JavascriptExecutor)driver).executeScript("return document.readyState").equals("complete");
-		            }
-		        };
-		wait.until(pageLoadCondition);
+//		ExpectedCondition<Boolean> pageLoadCondition = new
+//		        ExpectedCondition<Boolean>() {
+//		            public Boolean apply(WebDriver driver) {
+//		                return ((JavascriptExecutor)driver).executeScript("return document.readyState").equals("complete");
+//		            }
+//		        };
+//		wait.until(pageLoadCondition);
+		
+		// 1. Document ready
+	    wait.until(d -> ((JavascriptExecutor) d)
+	        .executeScript("return document.readyState").equals("complete"));
+
+	    // 2. PrimeFaces AJAX complete
+	    wait.until(d -> (Boolean) ((JavascriptExecutor) d)
+	        .executeScript("return window.PrimeFaces && PrimeFaces.ajax.Queue.isEmpty()"));
 	}
 	
 	public static void highlightElement(WebDriver driver, WebElement element) {

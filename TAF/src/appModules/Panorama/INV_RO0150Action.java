@@ -1,10 +1,14 @@
 package appModules.Panorama;
 
+import java.time.Duration;
+
 //import java.util.List;
 //import java.util.concurrent.TimeUnit;
 
 //import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.support.PageFactory;
 import com.aventstack.extentreports.ExtentTest;
@@ -42,8 +46,11 @@ public class INV_RO0150Action extends INV_ROBaseAction {
 			INV_ROBaseAction.ValidateINV_ReportFilterPg(driver, properties, test);
 			
 			pageObjects.Panorama.INV_ReportFilterPg INV_ReportFilterPg=(pageObjects.Panorama.INV_ReportFilterPg)BasePage.getWebPage(pageObjects.Panorama.INV_ReportFilterPg.PAGE, driver);
-
-			action = "INV_ReportFilterPg [RO0150ReportLabel]";
+			
+			action = "INV_ReportFilterPg [Wait For Page]";
+			BasePage.waitForPageLoaded(new WebDriverWait(driver, Duration.ofSeconds(30)));
+			
+			action = "INV_ReportFilterPg [RO0150ReportLabel]";			
 			if (INV_ReportFilterPg.verifyPresent_RO0150ReportLabel(driver, properties) == null) {
 			test.fail(action + " - not present");
 			} else {
