@@ -1008,6 +1008,9 @@ return defaultvalue_CORO0002Link;
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002AvailableSchoolTextBox")
 private WebElement CORO0002AvailableSchoolTextBox;
 
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002AvailableSchoolList")
+private WebElement CORO0002AvailableSchoolList;
+
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002SelectedSchoolTextBox")
 private WebElement CORO0002SelectedSchoolTextBox;
 
@@ -1022,6 +1025,9 @@ private WebElement CORO0002SelectSchoolButton;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002AvailableClientListTextBox")
 private WebElement CORO0002AvailableClientListTextBox;
+
+@SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002AvailableClientListList")
+private WebElement CORO0002AvailableClientListList;
 
 @SearchWith (inPage = IMM_Reports.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CORO0002SelectedClientListTextBox")
 private WebElement CORO0002SelectedClientListTextBox;
@@ -20878,6 +20884,64 @@ CORO0002AvailableSchoolTextBox.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public boolean verifyAttribute_CORO0002AvailableSchoolList(String attributeName, String expectedValue){
+if(CORO0002AvailableSchoolList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002AvailableSchoolList(WebDriver driver, Properties properties){
+if (getElement_CORO0002AvailableSchoolList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002AvailableSchoolList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002AvailableSchoolList(driver, properties)==null) return null;
+}
+CORO0002AvailableSchoolList.isDisplayed();
+return CORO0002AvailableSchoolList;
+}
+
+public WebElement verifyEnabled_CORO0002AvailableSchoolList(Properties properties) throws Exception {
+try{
+CORO0002AvailableSchoolList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002AvailableSchoolList.isEnabled()) {
+throw new Exception("CORO0002AvailableSchoolList is not Enabled");
+}
+return CORO0002AvailableSchoolList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002AvailableSchoolList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002AvailableSchoolList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_CORO0002AvailableSchoolList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = CORO0002AvailableSchoolList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_CORO0002AvailableSchoolList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = CORO0002AvailableSchoolList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void fill_CORO0002SelectedSchoolTextBox(String expectedValue, long millis) throws Exception {
 CORO0002SelectedSchoolTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -21209,6 +21273,64 @@ public void hoverover_CORO0002AvailableClientListTextBox(WebDriver driver, Prope
 Actions builder = new Actions(driver);
 builder.moveToElement(CORO0002AvailableClientListTextBox).perform();
 CORO0002AvailableClientListTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CORO0002AvailableClientListList(String attributeName, String expectedValue){
+if(CORO0002AvailableClientListList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CORO0002AvailableClientListList(WebDriver driver, Properties properties){
+if (getElement_CORO0002AvailableClientListList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IMM_Reports.PAGE, "CORO0002AvailableClientListList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CORO0002AvailableClientListList(driver, properties)==null) return null;
+}
+CORO0002AvailableClientListList.isDisplayed();
+return CORO0002AvailableClientListList;
+}
+
+public WebElement verifyEnabled_CORO0002AvailableClientListList(Properties properties) throws Exception {
+try{
+CORO0002AvailableClientListList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CORO0002AvailableClientListList.isEnabled()) {
+throw new Exception("CORO0002AvailableClientListList is not Enabled");
+}
+return CORO0002AvailableClientListList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CORO0002AvailableClientListList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IMM_Reports.PAGE, "CORO0002AvailableClientListList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_CORO0002AvailableClientListList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = CORO0002AvailableClientListList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_CORO0002AvailableClientListList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = CORO0002AvailableClientListList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
@@ -23987,6 +24109,12 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
+action = "IMM_Reports [CORO0002AvailableSchoolList]";
+if (verifyPresent_CORO0002AvailableSchoolList(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
 action = "IMM_Reports [CORO0002SelectedSchoolTextBox]";
 if (verifyPresent_CORO0002SelectedSchoolTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
@@ -24013,6 +24141,12 @@ test.pass(action + " - verified");
 }
 action = "IMM_Reports [CORO0002AvailableClientListTextBox]";
 if (verifyPresent_CORO0002AvailableClientListTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IMM_Reports [CORO0002AvailableClientListList]";
+if (verifyPresent_CORO0002AvailableClientListList(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
