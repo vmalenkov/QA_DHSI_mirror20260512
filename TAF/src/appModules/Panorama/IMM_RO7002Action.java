@@ -142,7 +142,7 @@ public class IMM_RO7002Action extends BaseAction{
 			  
 			  if(!userID.equals(""))
 			  {
-			    action = "Enter Client ID";
+			    action = "Enter User ID";
 			    if(reports.verifyPresent_RO7002UserIDTextBox(driver, properties)!= null) {
 				  reports.fill_RO7002UserIDTextBox(userID, 100);
 				  test.pass(action + " - entered");
@@ -188,10 +188,12 @@ public class IMM_RO7002Action extends BaseAction{
 			  {
 			    action = "Enter DOB from Date";
 			    if(reports.verifyPresent_DateFromTextBox(driver, properties)!= null) {
-			    	reports.getElement_DateFromTextBox(driver, properties).clear();
-			    	Thread.sleep(properties.waitShort);
-			    	reports.getElement_DateFromTextBox(driver, properties).sendKeys(startDate);
-					  test.pass(action + " - entered");
+//			    	reports.getElement_DateFromTextBox(driver, properties).clear();
+//			    	Thread.sleep(properties.waitShort);
+//			    	reports.getElement_DateFromTextBox(driver, properties).sendKeys(startDate);
+			    	
+			    	reports.fill_DateFromTextBox(startDate, 1000);
+					test.pass(action + " - entered");
 			    }else {
 			     test.fail(action + " - not present");
 		        } 
@@ -210,10 +212,12 @@ public class IMM_RO7002Action extends BaseAction{
 			  {
 			    action = "Enter End date";
 			    if(reports.verifyPresent_DateToTextBox(driver, properties)!= null) {
-			    	reports.getElement_DateToTextBox(driver, properties).clear();
-			    	Thread.sleep(properties.waitShort);
-			    	reports.getElement_DateToTextBox(driver, properties).sendKeys(endDate);
-				  test.pass(action + " - entered");
+//			    	reports.getElement_DateToTextBox(driver, properties).clear();
+//			    	Thread.sleep(properties.waitShort);
+//			    	reports.getElement_DateToTextBox(driver, properties).sendKeys(endDate);
+			    	
+			    	reports.fill_DateToTextBox(endDate, 1000);
+			    	test.pass(action + " - entered");
 			    }else {
 			    	test.fail(action + " - not present");
 		        } 
