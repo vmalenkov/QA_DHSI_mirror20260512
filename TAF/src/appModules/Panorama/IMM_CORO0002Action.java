@@ -137,7 +137,7 @@ public class IMM_CORO0002Action extends BaseAction {
 				test.fail(action + " - not present");
 			}
 
-			// Thread.sleep(Properties.waitLong);
+			//Thread.sleep(Properties.waitLong);
 			reports.getElement_CORO0002AvailableClientListTextBox(driver, properties);
 			action = "Verify Available Client Lists text box";
 			if (reports.verifyPresent_CORO0002AvailableClientListTextBox(driver, properties) != null) {
@@ -145,7 +145,7 @@ public class IMM_CORO0002Action extends BaseAction {
 			} else {
 				test.fail(action + " - not present");
 			}
-
+			
 			reports.getElement_CORO0002SelectedClientListTextBox(driver, properties);
 			action = "Verify Selected Client List text box";
 			if (reports.verifyPresent_CORO0002SelectedClientListTextBox(driver, properties) != null) {
@@ -164,8 +164,9 @@ public class IMM_CORO0002Action extends BaseAction {
 			reports.getElement_CORO0002AvailableClientListTextBox(driver, properties);	
 			
 			action = "Select Client list value";
-			if (reports.verifyPresent_CORO0002SelectSchoolList(driver, properties) != null
-					&& reports.verifyPresent_CORO0002SelectSchoolButton(driver, properties) != null) {
+			if (reports.verifyPresent_CORO0002SelectSchoolList(driver, properties) != null &&
+					reports.verifyPresent_CORO0002SelectSchoolButton(driver, properties) != null &&
+					reports.waitForElement(driver, reports.getElement_CORO0002AvailableClientListWebElement(driver, properties), properties) != null) {
 				
 				((JavascriptExecutor) driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				Thread.sleep(properties.waitShort);
