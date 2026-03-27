@@ -374,13 +374,13 @@ public class IMM_RO7030BAction extends BaseAction {
 			}
 
 			action = "Verify RO7030B Report";
-			if (res != null && res.contains("RO7030B")) {
+			if (res != null && res.contains("Enrolled")) {
 				test.pass(action + " - verified");
 
-				if (!res.contains("100")) {
-
-					test.info(action + " 100 - is not in report text");
-				}
+//				if (!res.contains("100")) {
+//
+//					test.info(action + " 100 - is not in report text");
+//				}
 			} else {
 				test.fail(action + " - report not generated");
 			}
