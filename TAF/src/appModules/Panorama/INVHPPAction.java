@@ -158,7 +158,21 @@ public class INVHPPAction extends BaseAction {
 			INV_HPPSearchPg.click_SearchButton(properties);
 			test.pass(action + " - clicked");
 			
-			Thread.sleep(properties.waitLong);
+			WebElement we = null;
+			int tryCnt = 0;
+			
+			while (we == null && tryCnt < 10) {
+			    tryCnt++;
+			    System.out.println("Smart Wait [" + tryCnt + "]");
+			    
+			    we = INV_HPPSearchPg.getElement_SearchResultsFirstRowDescWebElement(driver, properties);
+			    
+			    if (we == null) {
+			        Thread.sleep(properties.waitLong);
+			    }
+			}
+			
+			//INV_HPPSearchPg.waitForElement(driver, INV_HPPSearchPg.getElement_SearchResultsFirstRowDescWebElement(driver, properties), properties);			
 			
 			action = "HPP Search [Found Count]";
 			WebElement hppTable = INV_HPPSearchPg.verifyPresent_SearchResultsTableBodyWebElement(driver, properties);
