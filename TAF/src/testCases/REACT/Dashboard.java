@@ -20,9 +20,9 @@ public class Dashboard extends BaseTestCase{
 			// Thread.sleep(60000);
 			result = "Pass";
 
-			action = "Verify Dashboard";
+			action = "Validate Dashboard";
 											
-			appModules.REACT.DashboardActions.verifyDashboard(driver, properties, test);
+			appModules.REACT.DashboardActions.ValidateDashboard(driver, test, properties);//.verifyDashboard(driver, properties, test);
 
 			            
 			if (test.getStatus() != Status.PASS) {

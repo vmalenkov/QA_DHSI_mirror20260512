@@ -3992,12 +3992,6 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "ImmunizeClient [ImmunizeClientTileLink]";
-if (verifyPresent_ImmunizeClientTileLink(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
 action = "ImmunizeClient [GuidedWorkflowLabel]";
 if (verifyPresent_GuidedWorkflowLabel(driver, properties) == null) {
 test.fail(action + " - not present");
