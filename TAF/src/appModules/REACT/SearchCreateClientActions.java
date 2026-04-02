@@ -220,25 +220,5 @@ public class SearchCreateClientActions extends BaseAction {
 			throw e;
 		}
 	}
-	
-	private static void verifyElement(String action, ExtentTest test, String expectedVal,WebElement we) {
-		//action = "SearchCreateClient - Search Results [FirstName]";
-		String actualVal = "";
-		if (expectedVal.equalsIgnoreCase("NA")) {
-			test.pass(action + " - skipped");
-		} else {
-			if (we != null) {
-				actualVal = we.getText();
-				if (actualVal.equalsIgnoreCase(expectedVal)) {
-					test.pass(action + " - actual value verified [" + actualVal + "]");
-				} else {
-					test.fail(action + " - actual value [" + actualVal + "] doesn't match expected [" + expectedVal
-							+ "]");
-				}
-			} else {
-				test.fail(action + " - not present");
-			}
-		}
-	}
 
 }

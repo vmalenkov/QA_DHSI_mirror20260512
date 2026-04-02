@@ -49,6 +49,7 @@ import org.openqa.selenium.NoAlertPresentException;
 import org.openqa.selenium.NoSuchWindowException;
 import org.openqa.selenium.UnhandledAlertException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -1031,5 +1032,25 @@ public class BaseAction {
 	        pos = str.indexOf(substr, pos + 1);
 	    } while (n-- > 0 && pos != -1);
 	    return pos;
+	}
+	
+	protected static void verifyElement(String action, ExtentTest test, String expectedVal,WebElement we) {
+		//action = "SearchCreateClient - Search Results [FirstName]";
+		String actualVal = "";
+		if (expectedVal.equalsIgnoreCase("NA")) {
+			test.pass(action + " - skipped");
+		} else {
+			if (we != null) {
+				actualVal = we.getText();
+				if (actualVal.equalsIgnoreCase(expectedVal)) {
+					test.pass(action + " - actual value verified [" + actualVal + "]");
+				} else {
+					test.fail(action + " - actual value [" + actualVal + "] doesn't match expected [" + expectedVal
+							+ "]");
+				}
+			} else {
+				test.fail(action + " - not present");
+			}
+		}
 	}
 }

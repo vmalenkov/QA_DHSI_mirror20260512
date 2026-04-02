@@ -771,10 +771,25 @@ public class ClientsActions extends BaseAction {
 			pageObjects.REACT.ImmunizeClient immunizeClient = (pageObjects.REACT.ImmunizeClient) BasePage
 					.getWebPage(pageObjects.REACT.ImmunizeClient.PAGE, driver);
 
+			pageObjects.REACT.CreateClient CreateClient = (pageObjects.REACT.CreateClient) BasePage
+					.getWebPage(pageObjects.REACT.CreateClient.PAGE, driver);
+
 			if (gender.equals("!RANDOM!")) {
-				gender = (!ClientAutoGen.getGender().equalsIgnoreCase("M")
-						&& !ClientAutoGen.getGender().equalsIgnoreCase("F") ? "O" : ClientAutoGen.getGender());
-				Client.Sex_MFO = gender;
+//				gender = (!ClientAutoGen.getGender().equalsIgnoreCase("M")
+//						&& !ClientAutoGen.getGender().equalsIgnoreCase("F") ? "O" : ClientAutoGen.getGender());
+//				Client.Sex_MFO = gender;
+				switch (ClientAutoGen.getGender()) {
+				case "M":
+					Client.Sex_MFO = "Male";
+					break;
+				case "F":
+					Client.Sex_MFO = "Female";
+					break;
+				default:
+					Client.Sex_MFO = "Other";
+				}
+				
+				gender = Client.Sex_MFO;
 			}
 
 			if (lastName.equals("!RANDOM!")) {
@@ -802,6 +817,8 @@ public class ClientsActions extends BaseAction {
 				Client.DOB_YYYYMMDD = DOB;
 
 			}
+
+			Client.HCN = ClientAutoGen.getHealthCardNumber();
 
 			pageObjects.REACT.Dashboard dashboard = (pageObjects.REACT.Dashboard) BasePage
 					.getWebPage(pageObjects.REACT.Dashboard.PAGE, driver);
@@ -894,45 +911,74 @@ public class ClientsActions extends BaseAction {
 
 			Thread.sleep(properties.waitShort);
 
-			action = "Verify DOB text box present and DOB";
-			if (immunizeClient.verifyPresent_AdvSearchDOBTextBox(driver, properties) != null) {
-				DOB = DOB.replace('-', '/');
-				// Thread.sleep(properties.waitShort);
-				// immunizeClient.getElement_AdvSearchDOBTextBox(driver, properties).click();
-				// immunizeClient.fill_AdvSearchDOBTextBox(DOB,4000);
-				immunizeClient.getElement_AdvSearchDOBTextBox(driver, properties).click();
-				Thread.sleep(properties.waitShort);
-				immunizeClient.getElement_AdvSearchDOBTextBox(driver, properties).sendKeys(DOB);
-				Thread.sleep(properties.waitShort);
-				immunizeClient.getElement_AdvSearchDOBTextBox(driver, properties).click();
-				test.pass(action + " " + DOB + " - entered");
-			} else {
+			action = "Create Client [Date of Birth]";
+//			if (immunizeClient.verifyPresent_AdvSearchDOBTextBox(driver, properties) != null) {
+//				DOB = DOB.replace('-', '/');
+//				// Thread.sleep(properties.waitShort);
+//				// immunizeClient.getElement_AdvSearchDOBTextBox(driver, properties).click();
+//				// immunizeClient.fill_AdvSearchDOBTextBox(DOB,4000);
+//				immunizeClient.getElement_AdvSearchDOBTextBox(driver, properties).click();
+//				Thread.sleep(properties.waitShort);
+//				immunizeClient.getElement_AdvSearchDOBTextBox(driver, properties).sendKeys(DOB);
+//				Thread.sleep(properties.waitShort);
+//				immunizeClient.getElement_AdvSearchDOBTextBox(driver, properties).click();
+//				test.pass(action + " " + DOB + " - entered");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+			if (CreateClient.verifyPresent_DOBTextBox(driver, properties) == null) {
 				test.fail(action + " - not present");
+			} else {
+				CreateClient.fill_DOBTextBox(DOB.replace('-', '/'), 1000);
+				test.pass(action + " - filled [" + DOB + "]");
 			}
 
 			Thread.sleep(properties.waitShort);
 
-			action = "Select Gender";
-			if (immunizeClient.verifyPresent_GenderButton(driver, properties) != null) {
-				// ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0,
-				// -window.innerHeight / 2);", Clients.getElement_GenderLabel(driver,
-				// properties));
-				immunizeClient.click_GenderButton(properties);
-				Thread.sleep(properties.waitShort);
-				// clientSearchPage.select_GenderDropDown(gender);
-				if (gender.equalsIgnoreCase("F"))
-					immunizeClient.click_FemaleLabel(properties);
-				if (gender.equalsIgnoreCase("M"))
-					immunizeClient.click_MaleLabel(properties);
-				if (gender.equalsIgnoreCase("O"))
-					immunizeClient.click_OtherLabel(properties);
-				if (gender.equalsIgnoreCase("Unknown"))
-					immunizeClient.click_UnknownLabel(properties);
-				// Clients.click_DuplicateKeyTextBox(properties);
-				Thread.sleep(properties.waitShort);
-				test.pass(action + " " + gender + " - selected");
-			} else {
+			action = "Create Client [Gender]";
+//			if (immunizeClient.verifyPresent_GenderButton(driver, properties) != null) {
+//				// ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0,
+//				// -window.innerHeight / 2);", Clients.getElement_GenderLabel(driver,
+//				// properties));
+//				immunizeClient.click_GenderButton(properties);
+//				Thread.sleep(properties.waitShort);
+//				// clientSearchPage.select_GenderDropDown(gender);
+//				if (gender.equalsIgnoreCase("F"))
+//					immunizeClient.click_FemaleLabel(properties);
+//				if (gender.equalsIgnoreCase("M"))
+//					immunizeClient.click_MaleLabel(properties);
+//				if (gender.equalsIgnoreCase("O"))
+//					immunizeClient.click_OtherLabel(properties);
+//				if (gender.equalsIgnoreCase("Unknown"))
+//					immunizeClient.click_UnknownLabel(properties);
+//				// Clients.click_DuplicateKeyTextBox(properties);
+//				Thread.sleep(properties.waitShort);
+//				test.pass(action + " " + gender + " - selected");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+			
+			if(CreateClient.verifyPresent_GenderTextBox(driver, properties) == null) {
 				test.fail(action + " - not present");
+			}else {
+				CreateClient.fill_GenderTextBox(gender, 1000);
+				if (CreateClient.verifyAttribute_GenderTextBox("value", gender)) {
+					test.pass(action + " - actual value verified [" + gender + "]");
+				} else {
+					test.fail(action + " - actual value doesn't match expected [" + gender + "]");
+				}
+			}
+
+			action = "Create Client [HCN]";
+			if (CreateClient.verifyPresent_HCNTextBox(driver, properties) == null) {
+				test.fail(action + " - not present");
+			} else {
+				CreateClient.fill_HCNTextBox(Client.HCN, 0);
+				if (CreateClient.verifyAttribute_HCNTextBox("value", Client.HCN)) {
+					test.pass(action + " - actual value verified [" + Client.HCN + "]");
+				} else {
+					test.fail(action + " - actual value doesn't match expected [" + Client.HCN + "]");
+				}
 			}
 
 			Thread.sleep(properties.waitShort);
@@ -940,7 +986,7 @@ public class ClientsActions extends BaseAction {
 			action = "Click Next button";
 			if (immunizeClient.verifyPresent_NextButton(driver, properties) != null) {
 				immunizeClient.click_NextButton(properties);
-				test.pass(action + "-verified");
+				test.pass(action + " - verified and clicked");
 			} else {
 				test.fail(action + " - not present");
 			}
@@ -952,7 +998,7 @@ public class ClientsActions extends BaseAction {
 				test.pass(action);
 			} else {
 				test.fail("Search OIID text - not present");
-			}
+			}			
 
 		} catch (Exception e) {
 			// TODO Auto-generated catch block

@@ -6,6 +6,7 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
+//import ae.common.data.Client;
 import testCases.BaseTestCase;
 import utility.ExcelUtils;
 import utility.Properties;
@@ -191,6 +192,17 @@ public class Client extends BaseTestCase {
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3),
 					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
 
+			
+			action = "Client Details [Page]";
+			appModules.REACT.ClientDetailsActions.ValidateClientDetails(driver, test, properties);	
+			action = "Client Details - Personal Info [Page]";
+			appModules.REACT.CDPersonalInfoActions.ValidateCDPersonalInfo(driver, test, properties);
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Client Details [Client ID]";
+				ae.common.data.Client.ClientID = appModules.REACT.ClientDetailsActions.ExtractClientID(driver, test, properties);
+			}		
+			
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}

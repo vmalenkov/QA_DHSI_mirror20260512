@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 public class Client {
+	public static String ClientID;
 	public static String FirstName;
 	public static String LastName;
 	public static String MiddleName = "NA";
@@ -26,6 +27,7 @@ public class Client {
 	public static String ICONReferenceNumber = "Client static member test - NWHU-37ZAFM265";
 	
 	public static void reset(){
+		Client.ClientID = null;
 		Client.FirstName = null;
 		Client.LastName = null;
 		Client.MiddleName = null;
