@@ -1,11 +1,15 @@
 package testCases.REACT;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+
 import org.openqa.selenium.WebDriver;
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
+import appModules.REACT.DashboardActions;
 //import ae.common.data.Client;
 import testCases.BaseTestCase;
 import utility.ExcelUtils;
@@ -13,6 +17,8 @@ import utility.Properties;
 import utility.Util;
 
 public class Client extends BaseTestCase {
+
+	private boolean isClientSet = false;
 
 	public String validateSearchCreateClientPage(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
 			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder)
@@ -104,29 +110,75 @@ public class Client extends BaseTestCase {
 		try {
 			// Thread.sleep(60000);
 			result = "Pass";
+			String HCN = "";
+			String ClientID = "";
+			String ExpectedHCN = "";
+			String LastName = "";
+			String FirstName = "";
+			String MiddleName = "";
+			String Gender = "";
+			String DOB = "";
+			String PostalCode = "";
+			String PhoneNumber = "";
 
-			action = "Search/Create Client [HCN]";
+			if (dataRowNumber.equalsIgnoreCase("NA")) {
+				HCN = ae.common.data.Client.HCN;
+				ClientID = ae.common.data.Client.ClientID;
+				ExpectedHCN = "NA";
+				LastName = ae.common.data.Client.LastName;
+				FirstName = ae.common.data.Client.FirstName;
+				MiddleName = ae.common.data.Client.MiddleName;
+				Gender = ae.common.data.Client.Sex_MFO;
 
-			if (!ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).equalsIgnoreCase("NA")) {
-				appModules.REACT.SearchCreateClientActions.fillHCN(driver, properties, test,
-						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));
+				LocalDate date = LocalDate.parse(ae.common.data.Client.DOB_YYYYMMDD);
+				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy MMM dd");
+				DOB = date.format(formatter);
 
-				if (test.getStatus() == Status.PASS) {
-					appModules.REACT.SearchCreateClientActions.SearchByHCN(driver, properties, test);
-				}
-				
-				if (test.getStatus() == Status.PASS) {
-					appModules.REACT.SearchCreateClientActions.ValidateSearchByHCNResults(driver, test, properties,
-							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)
-							,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)
-							,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)
-							,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5)
-							,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6)
-							,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 7)
-							,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 8)
-							,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 9)
-							,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 10));
-				}
+				PostalCode = "NA";
+				PhoneNumber = "NA";
+
+			} else {
+				HCN = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1);
+				ClientID = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2);
+				ExpectedHCN = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3);
+				LastName = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4);
+				FirstName = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5);
+				MiddleName = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6);
+				Gender = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 7);
+				DOB = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 8);
+				PostalCode = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 9);
+				PhoneNumber = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 10);
+			}
+
+			action = "navigate To Dashboard";
+			appModules.REACT.DashboardActions.navigateToDashboard(driver, properties, test);
+
+			if (test.getStatus() == Status.PASS) {
+				action = "REACT Dashboard [navigate To ImmunizeClients]";
+				new Dashboard().navigateToImmunizeClients(driver, properties, ExcelUtils, dataRowNumber, report, test,
+						result, reportFolder);
+			}
+
+			if (test.getStatus() == Status.PASS) {
+				action = "Search/Create Client [validate Page]";
+				this.validateSearchCreateClientPage(driver, properties, ExcelUtils, dataRowNumber, report, test, result,
+						reportFolder);
+			}
+
+			if (test.getStatus() == Status.PASS) {
+				action = "Search/Create Client [fillHCN]";
+				appModules.REACT.SearchCreateClientActions.fillHCN(driver, properties, test, HCN);
+			}
+
+			if (test.getStatus() == Status.PASS) {
+				action = "Search/Create Client [SearchByHCN]";
+				appModules.REACT.SearchCreateClientActions.SearchByHCN(driver, properties, test);
+			}
+
+			if (test.getStatus() == Status.PASS) {
+				action = "Search/Create Client [ValidateSearchByHCNResults]";
+				appModules.REACT.SearchCreateClientActions.ValidateSearchByHCNResults(driver, test, properties,
+						ClientID, ExpectedHCN, LastName, FirstName, MiddleName, Gender, DOB, PostalCode, PhoneNumber);
 			}
 
 			if (test.getStatus() != Status.PASS) {
@@ -175,34 +227,103 @@ public class Client extends BaseTestCase {
 
 	}
 
-	public String createNewClient(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,
+	public String createClient(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,
 			ExtentReports report, ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
-		try {
-			// Thread.sleep(60000);
+		try {			
 			result = "Pass";
 
-			action = "Create new client";
-			// driver.get(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber)-1,
-			// 3));
+			action = "Set Client Object";
+			if (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6).equalsIgnoreCase("!DUPLICATE!")) {
+				test.pass(action + " - skipped");
+			} else {
+				isClientSet = appModules.REACT.ClientsActions.initClientObject(driver, properties, test,
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1),
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2),
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3),
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4),
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
 
-			appModules.REACT.ClientsActions.createNewClient(driver, properties, test,
-					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1),
-					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2),
-					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3),
-					ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4));
+				if (!isClientSet) {
+					test.fail(action + " - ERROR");
+					return "Fail";
+				}
+			}
 
+			action = "Navigate Dashboard";
+			appModules.REACT.DashboardActions.navigateToDashboard(driver, properties, test);
+
+			action = "Navigate SearchCreateClient";
+			appModules.REACT.DashboardActions.navigateToImmunizeClientsTile(driver, properties, test);
+
+			action = "Navigate Advance Search";
+			appModules.REACT.SearchCreateClientActions.NavigateAdvancedSearch(driver, properties, test);
+
+			action = "Fill Last/First Name Search Filters";
+			appModules.REACT.SearchCreateClientActions.FillLastName(driver, properties, test,
+					ae.common.data.Client.LastName);
+			appModules.REACT.SearchCreateClientActions.FillFirstName(driver, properties, test,
+					ae.common.data.Client.FirstName);
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
+
+			action = "Search Client";
+			appModules.REACT.SearchCreateClientActions.AdvancedSearch(driver, properties, test);
+			appModules.REACT.SearchCreateClientActions.AdvancedSearch(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
+
+			action = "Navigate Create Client";
+			appModules.REACT.SearchCreateClientActions.NavigateCreateClient(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
+
+			action = "Validate Create Client Page";
+			appModules.REACT.CreateClientActions.ValidateCreateClient(driver, test, properties);
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
+
+			action = "Fill Client Info";
+			appModules.REACT.CreateClientActions.FillClientDetails(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
+
+			action = "Save Client";
+			appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
 			
+			if (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6).equalsIgnoreCase("!DUPLICATE!")) {
+				action = "Validate Duplicate Client Modal";
+				appModules.REACT.DuplicateClientActions.ValidateDuplicateClient(driver, test, properties);
+				if (test.getStatus() != Status.PASS) {
+					return "Fail";
+				}
+				
+				action = "Confirm Duplicate Client Modal";
+				appModules.REACT.DuplicateClientActions.Confirm(driver, test, properties);
+				if (test.getStatus() != Status.PASS) {
+					return "Fail";
+				}
+			}
+
 			action = "Client Details [Page]";
-			appModules.REACT.ClientDetailsActions.ValidateClientDetails(driver, test, properties);	
+			appModules.REACT.ClientDetailsActions.ValidateClientDetails(driver, test, properties);
 			action = "Client Details - Personal Info [Page]";
 			appModules.REACT.CDPersonalInfoActions.ValidateCDPersonalInfo(driver, test, properties);
-			
+
 			if (test.getStatus() == Status.PASS) {
 				action = "Client Details [Client ID]";
-				ae.common.data.Client.ClientID = appModules.REACT.ClientDetailsActions.ExtractClientID(driver, test, properties);
-			}		
-			
+				ae.common.data.Client.ClientID = appModules.REACT.ClientDetailsActions.ExtractClientID(driver, test,
+						properties);
+			}
+
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}

@@ -172,8 +172,7 @@ public class SearchCreateClientActions extends BaseAction {
 			String ClientID, String ExpectedHCN, String LastName, String FirstName, String MiddleName, String Gender, String DOB, String PostalCode, String PhoneNumber)
 			throws Exception {
 		String action = "";
-		String actualVal = "";
-
+		
 		try {
 			pageObjects.REACT.SearchCreateClient SearchCreateClient = (pageObjects.REACT.SearchCreateClient) BasePage
 					.getWebPage(pageObjects.REACT.SearchCreateClient.PAGE, driver);
@@ -220,5 +219,106 @@ public class SearchCreateClientActions extends BaseAction {
 			throw e;
 		}
 	}
+	
+	public static void NavigateAdvancedSearch(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
 
+			pageObjects.REACT.SearchCreateClient SearchCreateClient = (pageObjects.REACT.SearchCreateClient) BasePage
+					.getWebPage(pageObjects.REACT.SearchCreateClient.PAGE, driver);
+
+			action = "Search/Create Client [Advanced Search Navigate]";
+			SearchCreateClient.click_AdvancedSearchLink(properties);
+			test.pass(action + " - clicked");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void FillLastName(WebDriver driver, Properties properties, ExtentTest test, String LastName) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.REACT.SearchCreateClient SearchCreateClient = (pageObjects.REACT.SearchCreateClient) BasePage
+					.getWebPage(pageObjects.REACT.SearchCreateClient.PAGE, driver);
+
+			action = "Search/Create Client [Last Name]";
+			SearchCreateClient.fill_LastNameTextBox(LastName, 0);
+			test.pass(action + " - filled");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void FillFirstName(WebDriver driver, Properties properties, ExtentTest test, String FirstName) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.REACT.SearchCreateClient SearchCreateClient = (pageObjects.REACT.SearchCreateClient) BasePage
+					.getWebPage(pageObjects.REACT.SearchCreateClient.PAGE, driver);
+
+			action = "Search/Create Client [First Name]";
+			SearchCreateClient.fill_FirstNameTextBox(FirstName, 0);
+			test.pass(action + " - filled");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void AdvancedSearch(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.REACT.SearchCreateClient SearchCreateClient = (pageObjects.REACT.SearchCreateClient) BasePage
+					.getWebPage(pageObjects.REACT.SearchCreateClient.PAGE, driver);
+
+			action = "Search/Create Client [AdvancedSearch]";
+			SearchCreateClient.click_AdvancedSearchButton(properties);
+			test.pass(action + " - clicked");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void NavigateCreateClient(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.REACT.SearchCreateClient SearchCreateClient = (pageObjects.REACT.SearchCreateClient) BasePage
+					.getWebPage(pageObjects.REACT.SearchCreateClient.PAGE, driver);
+
+			action = "Search/Create Client [Create Client]";
+			SearchCreateClient.click_CreateClientButton(properties);
+			test.pass(action + " - clicked");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void NavigateNext(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.REACT.SearchCreateClient SearchCreateClient = (pageObjects.REACT.SearchCreateClient) BasePage
+					.getWebPage(pageObjects.REACT.SearchCreateClient.PAGE, driver);
+
+			action = "Search/Create Client [Next Button]";
+			SearchCreateClient.click_NextButton(properties);
+			test.pass(action + " - clicked");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
 }

@@ -43,6 +43,9 @@ private WebElement RecordConsentLabel;
 @SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DoseInformationLabel")
 private WebElement DoseInformationLabel;
 
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PreviousButton")
+private WebElement PreviousButton;
+
 @SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "NextButton")
 private WebElement NextButton;
 
@@ -55,8 +58,50 @@ private WebElement HCNTextBox;
 @SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchButton")
 private WebElement SearchButton;
 
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AdvancedSearchLink")
+private WebElement AdvancedSearchLink;
+
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LastNameTextBox")
+private WebElement LastNameTextBox;
+
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FirstNameTextBox")
+private WebElement FirstNameTextBox;
+
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "MiddleNameTextBox")
+private WebElement MiddleNameTextBox;
+
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DOBTextBox")
+private WebElement DOBTextBox;
+
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "GenderTextBox")
+private WebElement GenderTextBox;
+
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PhoneCountryNameTextBox")
+private WebElement PhoneCountryNameTextBox;
+
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PhoneCountryCodeTextBox")
+private WebElement PhoneCountryCodeTextBox;
+
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PhoneNumberTextBox")
+private WebElement PhoneNumberTextBox;
+
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PhoneExtTextBox")
+private WebElement PhoneExtTextBox;
+
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PostalCodeTextBox")
+private WebElement PostalCodeTextBox;
+
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ClientIDTypeTextBox")
+private WebElement ClientIDTypeTextBox;
+
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "IdentifierTextBox")
+private WebElement IdentifierTextBox;
+
 @SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AdvancedSearchButton")
 private WebElement AdvancedSearchButton;
+
+@SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "CreateClientButton")
+private WebElement CreateClientButton;
 
 @SearchWith (inPage = SearchCreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SearchResultsLabel")
 private WebElement SearchResultsLabel;
@@ -755,6 +800,63 @@ DoseInformationLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void click_PreviousButton(Properties properties){
+PreviousButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PreviousButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PreviousButton).click(PreviousButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PreviousButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", PreviousButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_PreviousButton(String attributeName, String expectedValue){
+if(PreviousButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PreviousButton(WebDriver driver, Properties properties){
+if (getElement_PreviousButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "PreviousButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PreviousButton(driver, properties)==null) return null;
+}
+PreviousButton.isDisplayed();
+return PreviousButton;
+}
+
+public WebElement verifyEnabled_PreviousButton(Properties properties) throws Exception {
+try{
+PreviousButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PreviousButton.isEnabled()) {
+throw new Exception("PreviousButton is not Enabled");
+}
+return PreviousButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PreviousButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "PreviousButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
 public void click_NextButton(Properties properties){
 NextButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -1030,6 +1132,1058 @@ return null;
 }
 }
 
+public void click_AdvancedSearchLink(Properties properties){
+AdvancedSearchLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AdvancedSearchLink_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AdvancedSearchLink).click(AdvancedSearchLink).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AdvancedSearchLink_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AdvancedSearchLink);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AdvancedSearchLink(){
+return AdvancedSearchLink.getText();
+}
+
+public void assertText_AdvancedSearchLink(String expectedValue){
+Assert.assertEquals(expectedValue, AdvancedSearchLink.getText());
+}
+
+public boolean verifyText_AdvancedSearchLink(String expectedValue){
+if(AdvancedSearchLink.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AdvancedSearchLink(String attributeName, String expectedValue){
+if(AdvancedSearchLink.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AdvancedSearchLink(WebDriver driver, Properties properties){
+if (getElement_AdvancedSearchLink(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "AdvancedSearchLink");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AdvancedSearchLink(driver, properties)==null) return null;
+}
+AdvancedSearchLink.isDisplayed();
+return AdvancedSearchLink;
+}
+
+public WebElement verifyEnabled_AdvancedSearchLink(Properties properties) throws Exception {
+try{
+AdvancedSearchLink.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AdvancedSearchLink.isEnabled()) {
+throw new Exception("AdvancedSearchLink is not Enabled");
+}
+return AdvancedSearchLink;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AdvancedSearchLink(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "AdvancedSearchLink");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AdvancedSearchLink(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AdvancedSearchLink).perform();
+AdvancedSearchLink.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_LastNameTextBox(String expectedValue, long millis) throws Exception {
+LastNameTextBox.clear();
+if(expectedValue.trim().length()>0){
+LastNameTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_LastNameTextBox(Properties properties){
+LastNameTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_LastNameTextBox(Properties properties){
+LastNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_LastNameTextBox(){
+return LastNameTextBox.getAttribute("value");
+}
+
+public void assertText_LastNameTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, LastNameTextBox.getText());
+}
+
+public boolean verifyText_LastNameTextBox(String expectedValue){
+if(LastNameTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_LastNameTextBox(String attributeName, String expectedValue){
+if(LastNameTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_LastNameTextBox(WebDriver driver, Properties properties){
+if (getElement_LastNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "LastNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LastNameTextBox(driver, properties)==null) return null;
+}
+LastNameTextBox.isDisplayed();
+return LastNameTextBox;
+}
+
+public WebElement verifyEnabled_LastNameTextBox(Properties properties) throws Exception {
+try{
+LastNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!LastNameTextBox.isEnabled()) {
+throw new Exception("LastNameTextBox is not Enabled");
+}
+return LastNameTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_LastNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "LastNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_LastNameTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(LastNameTextBox).perform();
+LastNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_FirstNameTextBox(String expectedValue, long millis) throws Exception {
+FirstNameTextBox.clear();
+if(expectedValue.trim().length()>0){
+FirstNameTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_FirstNameTextBox(Properties properties){
+FirstNameTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FirstNameTextBox(Properties properties){
+FirstNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_FirstNameTextBox(){
+return FirstNameTextBox.getAttribute("value");
+}
+
+public void assertText_FirstNameTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, FirstNameTextBox.getText());
+}
+
+public boolean verifyText_FirstNameTextBox(String expectedValue){
+if(FirstNameTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_FirstNameTextBox(String attributeName, String expectedValue){
+if(FirstNameTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_FirstNameTextBox(WebDriver driver, Properties properties){
+if (getElement_FirstNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "FirstNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_FirstNameTextBox(driver, properties)==null) return null;
+}
+FirstNameTextBox.isDisplayed();
+return FirstNameTextBox;
+}
+
+public WebElement verifyEnabled_FirstNameTextBox(Properties properties) throws Exception {
+try{
+FirstNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!FirstNameTextBox.isEnabled()) {
+throw new Exception("FirstNameTextBox is not Enabled");
+}
+return FirstNameTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_FirstNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "FirstNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_FirstNameTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FirstNameTextBox).perform();
+FirstNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_MiddleNameTextBox(String expectedValue, long millis) throws Exception {
+MiddleNameTextBox.clear();
+if(expectedValue.trim().length()>0){
+MiddleNameTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_MiddleNameTextBox(Properties properties){
+MiddleNameTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_MiddleNameTextBox(Properties properties){
+MiddleNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_MiddleNameTextBox(){
+return MiddleNameTextBox.getAttribute("value");
+}
+
+public void assertText_MiddleNameTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, MiddleNameTextBox.getText());
+}
+
+public boolean verifyText_MiddleNameTextBox(String expectedValue){
+if(MiddleNameTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_MiddleNameTextBox(String attributeName, String expectedValue){
+if(MiddleNameTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_MiddleNameTextBox(WebDriver driver, Properties properties){
+if (getElement_MiddleNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "MiddleNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_MiddleNameTextBox(driver, properties)==null) return null;
+}
+MiddleNameTextBox.isDisplayed();
+return MiddleNameTextBox;
+}
+
+public WebElement verifyEnabled_MiddleNameTextBox(Properties properties) throws Exception {
+try{
+MiddleNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!MiddleNameTextBox.isEnabled()) {
+throw new Exception("MiddleNameTextBox is not Enabled");
+}
+return MiddleNameTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_MiddleNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "MiddleNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_MiddleNameTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(MiddleNameTextBox).perform();
+MiddleNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_DOBTextBox(String expectedValue, long millis) throws Exception {
+DOBTextBox.clear();
+if(expectedValue.trim().length()>0){
+DOBTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_DOBTextBox(Properties properties){
+DOBTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_DOBTextBox(Properties properties){
+DOBTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_DOBTextBox(){
+return DOBTextBox.getAttribute("value");
+}
+
+public void assertText_DOBTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, DOBTextBox.getText());
+}
+
+public boolean verifyText_DOBTextBox(String expectedValue){
+if(DOBTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_DOBTextBox(String attributeName, String expectedValue){
+if(DOBTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_DOBTextBox(WebDriver driver, Properties properties){
+if (getElement_DOBTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "DOBTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_DOBTextBox(driver, properties)==null) return null;
+}
+DOBTextBox.isDisplayed();
+return DOBTextBox;
+}
+
+public WebElement verifyEnabled_DOBTextBox(Properties properties) throws Exception {
+try{
+DOBTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!DOBTextBox.isEnabled()) {
+throw new Exception("DOBTextBox is not Enabled");
+}
+return DOBTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_DOBTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "DOBTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_DOBTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(DOBTextBox).perform();
+DOBTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_GenderTextBox(String expectedValue, long millis) throws Exception {
+GenderTextBox.clear();
+if(expectedValue.trim().length()>0){
+GenderTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_GenderTextBox(Properties properties){
+GenderTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_GenderTextBox(Properties properties){
+GenderTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_GenderTextBox(){
+return GenderTextBox.getAttribute("value");
+}
+
+public void assertText_GenderTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, GenderTextBox.getText());
+}
+
+public boolean verifyText_GenderTextBox(String expectedValue){
+if(GenderTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_GenderTextBox(String attributeName, String expectedValue){
+if(GenderTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_GenderTextBox(WebDriver driver, Properties properties){
+if (getElement_GenderTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "GenderTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_GenderTextBox(driver, properties)==null) return null;
+}
+GenderTextBox.isDisplayed();
+return GenderTextBox;
+}
+
+public WebElement verifyEnabled_GenderTextBox(Properties properties) throws Exception {
+try{
+GenderTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!GenderTextBox.isEnabled()) {
+throw new Exception("GenderTextBox is not Enabled");
+}
+return GenderTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_GenderTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "GenderTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_GenderTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(GenderTextBox).perform();
+GenderTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_PhoneCountryNameTextBox(String expectedValue, long millis) throws Exception {
+PhoneCountryNameTextBox.clear();
+if(expectedValue.trim().length()>0){
+PhoneCountryNameTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_PhoneCountryNameTextBox(Properties properties){
+PhoneCountryNameTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PhoneCountryNameTextBox(Properties properties){
+PhoneCountryNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PhoneCountryNameTextBox(){
+return PhoneCountryNameTextBox.getAttribute("value");
+}
+
+public void assertText_PhoneCountryNameTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, PhoneCountryNameTextBox.getText());
+}
+
+public boolean verifyText_PhoneCountryNameTextBox(String expectedValue){
+if(PhoneCountryNameTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PhoneCountryNameTextBox(String attributeName, String expectedValue){
+if(PhoneCountryNameTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PhoneCountryNameTextBox(WebDriver driver, Properties properties){
+if (getElement_PhoneCountryNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "PhoneCountryNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PhoneCountryNameTextBox(driver, properties)==null) return null;
+}
+PhoneCountryNameTextBox.isDisplayed();
+return PhoneCountryNameTextBox;
+}
+
+public WebElement verifyEnabled_PhoneCountryNameTextBox(Properties properties) throws Exception {
+try{
+PhoneCountryNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PhoneCountryNameTextBox.isEnabled()) {
+throw new Exception("PhoneCountryNameTextBox is not Enabled");
+}
+return PhoneCountryNameTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PhoneCountryNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "PhoneCountryNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PhoneCountryNameTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PhoneCountryNameTextBox).perform();
+PhoneCountryNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_PhoneCountryCodeTextBox(String expectedValue, long millis) throws Exception {
+PhoneCountryCodeTextBox.clear();
+if(expectedValue.trim().length()>0){
+PhoneCountryCodeTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_PhoneCountryCodeTextBox(Properties properties){
+PhoneCountryCodeTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PhoneCountryCodeTextBox(Properties properties){
+PhoneCountryCodeTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PhoneCountryCodeTextBox(){
+return PhoneCountryCodeTextBox.getAttribute("value");
+}
+
+public void assertText_PhoneCountryCodeTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, PhoneCountryCodeTextBox.getText());
+}
+
+public boolean verifyText_PhoneCountryCodeTextBox(String expectedValue){
+if(PhoneCountryCodeTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PhoneCountryCodeTextBox(String attributeName, String expectedValue){
+if(PhoneCountryCodeTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PhoneCountryCodeTextBox(WebDriver driver, Properties properties){
+if (getElement_PhoneCountryCodeTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "PhoneCountryCodeTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PhoneCountryCodeTextBox(driver, properties)==null) return null;
+}
+PhoneCountryCodeTextBox.isDisplayed();
+return PhoneCountryCodeTextBox;
+}
+
+public WebElement verifyEnabled_PhoneCountryCodeTextBox(Properties properties) throws Exception {
+try{
+PhoneCountryCodeTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PhoneCountryCodeTextBox.isEnabled()) {
+throw new Exception("PhoneCountryCodeTextBox is not Enabled");
+}
+return PhoneCountryCodeTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PhoneCountryCodeTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "PhoneCountryCodeTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PhoneCountryCodeTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PhoneCountryCodeTextBox).perform();
+PhoneCountryCodeTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_PhoneNumberTextBox(String expectedValue, long millis) throws Exception {
+PhoneNumberTextBox.clear();
+if(expectedValue.trim().length()>0){
+PhoneNumberTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_PhoneNumberTextBox(Properties properties){
+PhoneNumberTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PhoneNumberTextBox(Properties properties){
+PhoneNumberTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PhoneNumberTextBox(){
+return PhoneNumberTextBox.getAttribute("value");
+}
+
+public void assertText_PhoneNumberTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, PhoneNumberTextBox.getText());
+}
+
+public boolean verifyText_PhoneNumberTextBox(String expectedValue){
+if(PhoneNumberTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PhoneNumberTextBox(String attributeName, String expectedValue){
+if(PhoneNumberTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PhoneNumberTextBox(WebDriver driver, Properties properties){
+if (getElement_PhoneNumberTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "PhoneNumberTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PhoneNumberTextBox(driver, properties)==null) return null;
+}
+PhoneNumberTextBox.isDisplayed();
+return PhoneNumberTextBox;
+}
+
+public WebElement verifyEnabled_PhoneNumberTextBox(Properties properties) throws Exception {
+try{
+PhoneNumberTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PhoneNumberTextBox.isEnabled()) {
+throw new Exception("PhoneNumberTextBox is not Enabled");
+}
+return PhoneNumberTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PhoneNumberTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "PhoneNumberTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PhoneNumberTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PhoneNumberTextBox).perform();
+PhoneNumberTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_PhoneExtTextBox(String expectedValue, long millis) throws Exception {
+PhoneExtTextBox.clear();
+if(expectedValue.trim().length()>0){
+PhoneExtTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_PhoneExtTextBox(Properties properties){
+PhoneExtTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PhoneExtTextBox(Properties properties){
+PhoneExtTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PhoneExtTextBox(){
+return PhoneExtTextBox.getAttribute("value");
+}
+
+public void assertText_PhoneExtTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, PhoneExtTextBox.getText());
+}
+
+public boolean verifyText_PhoneExtTextBox(String expectedValue){
+if(PhoneExtTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PhoneExtTextBox(String attributeName, String expectedValue){
+if(PhoneExtTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PhoneExtTextBox(WebDriver driver, Properties properties){
+if (getElement_PhoneExtTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "PhoneExtTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PhoneExtTextBox(driver, properties)==null) return null;
+}
+PhoneExtTextBox.isDisplayed();
+return PhoneExtTextBox;
+}
+
+public WebElement verifyEnabled_PhoneExtTextBox(Properties properties) throws Exception {
+try{
+PhoneExtTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PhoneExtTextBox.isEnabled()) {
+throw new Exception("PhoneExtTextBox is not Enabled");
+}
+return PhoneExtTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PhoneExtTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "PhoneExtTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PhoneExtTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PhoneExtTextBox).perform();
+PhoneExtTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_PostalCodeTextBox(String expectedValue, long millis) throws Exception {
+PostalCodeTextBox.clear();
+if(expectedValue.trim().length()>0){
+PostalCodeTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_PostalCodeTextBox(Properties properties){
+PostalCodeTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PostalCodeTextBox(Properties properties){
+PostalCodeTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PostalCodeTextBox(){
+return PostalCodeTextBox.getAttribute("value");
+}
+
+public void assertText_PostalCodeTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, PostalCodeTextBox.getText());
+}
+
+public boolean verifyText_PostalCodeTextBox(String expectedValue){
+if(PostalCodeTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PostalCodeTextBox(String attributeName, String expectedValue){
+if(PostalCodeTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PostalCodeTextBox(WebDriver driver, Properties properties){
+if (getElement_PostalCodeTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "PostalCodeTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PostalCodeTextBox(driver, properties)==null) return null;
+}
+PostalCodeTextBox.isDisplayed();
+return PostalCodeTextBox;
+}
+
+public WebElement verifyEnabled_PostalCodeTextBox(Properties properties) throws Exception {
+try{
+PostalCodeTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PostalCodeTextBox.isEnabled()) {
+throw new Exception("PostalCodeTextBox is not Enabled");
+}
+return PostalCodeTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PostalCodeTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "PostalCodeTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PostalCodeTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PostalCodeTextBox).perform();
+PostalCodeTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_ClientIDTypeTextBox(String expectedValue, long millis) throws Exception {
+ClientIDTypeTextBox.clear();
+if(expectedValue.trim().length()>0){
+ClientIDTypeTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ClientIDTypeTextBox(Properties properties){
+ClientIDTypeTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ClientIDTypeTextBox(Properties properties){
+ClientIDTypeTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ClientIDTypeTextBox(){
+return ClientIDTypeTextBox.getAttribute("value");
+}
+
+public void assertText_ClientIDTypeTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ClientIDTypeTextBox.getText());
+}
+
+public boolean verifyText_ClientIDTypeTextBox(String expectedValue){
+if(ClientIDTypeTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ClientIDTypeTextBox(String attributeName, String expectedValue){
+if(ClientIDTypeTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ClientIDTypeTextBox(WebDriver driver, Properties properties){
+if (getElement_ClientIDTypeTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "ClientIDTypeTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ClientIDTypeTextBox(driver, properties)==null) return null;
+}
+ClientIDTypeTextBox.isDisplayed();
+return ClientIDTypeTextBox;
+}
+
+public WebElement verifyEnabled_ClientIDTypeTextBox(Properties properties) throws Exception {
+try{
+ClientIDTypeTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ClientIDTypeTextBox.isEnabled()) {
+throw new Exception("ClientIDTypeTextBox is not Enabled");
+}
+return ClientIDTypeTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ClientIDTypeTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "ClientIDTypeTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ClientIDTypeTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ClientIDTypeTextBox).perform();
+ClientIDTypeTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_IdentifierTextBox(String expectedValue, long millis) throws Exception {
+IdentifierTextBox.clear();
+if(expectedValue.trim().length()>0){
+IdentifierTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_IdentifierTextBox(Properties properties){
+IdentifierTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_IdentifierTextBox(Properties properties){
+IdentifierTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_IdentifierTextBox(){
+return IdentifierTextBox.getAttribute("value");
+}
+
+public void assertText_IdentifierTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, IdentifierTextBox.getText());
+}
+
+public boolean verifyText_IdentifierTextBox(String expectedValue){
+if(IdentifierTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_IdentifierTextBox(String attributeName, String expectedValue){
+if(IdentifierTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_IdentifierTextBox(WebDriver driver, Properties properties){
+if (getElement_IdentifierTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "IdentifierTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_IdentifierTextBox(driver, properties)==null) return null;
+}
+IdentifierTextBox.isDisplayed();
+return IdentifierTextBox;
+}
+
+public WebElement verifyEnabled_IdentifierTextBox(Properties properties) throws Exception {
+try{
+IdentifierTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!IdentifierTextBox.isEnabled()) {
+throw new Exception("IdentifierTextBox is not Enabled");
+}
+return IdentifierTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_IdentifierTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "IdentifierTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_IdentifierTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(IdentifierTextBox).perform();
+IdentifierTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void click_AdvancedSearchButton(Properties properties){
 AdvancedSearchButton.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -1082,6 +2236,63 @@ return null;
 public WebElement getElement_AdvancedSearchButton(WebDriver driver, Properties properties){
 try{
 return waitForObject(driver, properties, SearchCreateClient.PAGE, "AdvancedSearchButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_CreateClientButton(Properties properties){
+CreateClientButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CreateClientButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(CreateClientButton).click(CreateClientButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_CreateClientButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", CreateClientButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_CreateClientButton(String attributeName, String expectedValue){
+if(CreateClientButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_CreateClientButton(WebDriver driver, Properties properties){
+if (getElement_CreateClientButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SearchCreateClient.PAGE, "CreateClientButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_CreateClientButton(driver, properties)==null) return null;
+}
+CreateClientButton.isDisplayed();
+return CreateClientButton;
+}
+
+public WebElement verifyEnabled_CreateClientButton(Properties properties) throws Exception {
+try{
+CreateClientButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!CreateClientButton.isEnabled()) {
+throw new Exception("CreateClientButton is not Enabled");
+}
+return CreateClientButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_CreateClientButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SearchCreateClient.PAGE, "CreateClientButton");
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
@@ -2657,6 +3868,12 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
+action = "SearchCreateClient [PreviousButton]";
+if (verifyPresent_PreviousButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
 action = "SearchCreateClient [NextButton]";
 if (verifyPresent_NextButton(driver, properties) == null) {
 test.fail(action + " - not present");
@@ -2681,8 +3898,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "SearchCreateClient [AdvancedSearchButton]";
-if (verifyPresent_AdvancedSearchButton(driver, properties) == null) {
+action = "SearchCreateClient [AdvancedSearchLink]";
+if (verifyPresent_AdvancedSearchLink(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

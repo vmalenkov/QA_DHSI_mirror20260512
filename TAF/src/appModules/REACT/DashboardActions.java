@@ -402,6 +402,26 @@ public class DashboardActions extends BaseAction {
 			throw e;
 		}
 	}
+	
+	public static void navigateToDashboard(WebDriver driver, Properties properties, ExtentTest test)
+			throws Exception {
+		String action = "";
+		pageObjects.REACT.Dashboard dashboard = (pageObjects.REACT.Dashboard) BasePage
+				.getWebPage(pageObjects.REACT.Dashboard.PAGE, driver);
+
+		try {
+			// ((JavascriptExecutor)driver).executeScript("arguments[0].blur();",
+			// modules.getElement_SearchButton(driver, properties));
+			action = "Navigate [Dashboard]";
+
+			dashboard.click_DashboardMenuLink(properties);		
+			test.pass(action + " - clicked");			
+
+		} catch (Exception e) {
+			test.fail("Something went wrong while looking for Guided Work Flow label");
+			throw e;
+		}
+	}
 
 	public static void ValidateDashboard(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 		String action = "";

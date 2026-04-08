@@ -31,6 +31,15 @@ private WebElement GenderTextBox;
 @SearchWith (inPage = CreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "DOBTextBox")
 private WebElement DOBTextBox;
 
+@SearchWith (inPage = CreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LastNameTextBox")
+private WebElement LastNameTextBox;
+
+@SearchWith (inPage = CreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "FirstNameTextBox")
+private WebElement FirstNameTextBox;
+
+@SearchWith (inPage = CreateClient.PAGE, locatorsFile = ObjectRepositoryJSON, name = "MiddleNameTextBox")
+private WebElement MiddleNameTextBox;
+
 public void fill_HCNTextBox(String expectedValue, long millis) throws Exception {
 HCNTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -330,6 +339,249 @@ builder.moveToElement(DOBTextBox).perform();
 DOBTextBox.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void fill_LastNameTextBox(String expectedValue, long millis) throws Exception {
+LastNameTextBox.clear();
+if(expectedValue.trim().length()>0){
+LastNameTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_LastNameTextBox(Properties properties){
+LastNameTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_LastNameTextBox(Properties properties){
+LastNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_LastNameTextBox(){
+return LastNameTextBox.getAttribute("value");
+}
+
+public void assertText_LastNameTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, LastNameTextBox.getText());
+}
+
+public boolean verifyText_LastNameTextBox(String expectedValue){
+if(LastNameTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_LastNameTextBox(String attributeName, String expectedValue){
+if(LastNameTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_LastNameTextBox(WebDriver driver, Properties properties){
+if (getElement_LastNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(CreateClient.PAGE, "LastNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LastNameTextBox(driver, properties)==null) return null;
+}
+LastNameTextBox.isDisplayed();
+return LastNameTextBox;
+}
+
+public WebElement verifyEnabled_LastNameTextBox(Properties properties) throws Exception {
+try{
+LastNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!LastNameTextBox.isEnabled()) {
+throw new Exception("LastNameTextBox is not Enabled");
+}
+return LastNameTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_LastNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, CreateClient.PAGE, "LastNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_LastNameTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(LastNameTextBox).perform();
+LastNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_FirstNameTextBox(String expectedValue, long millis) throws Exception {
+FirstNameTextBox.clear();
+if(expectedValue.trim().length()>0){
+FirstNameTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_FirstNameTextBox(Properties properties){
+FirstNameTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_FirstNameTextBox(Properties properties){
+FirstNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_FirstNameTextBox(){
+return FirstNameTextBox.getAttribute("value");
+}
+
+public void assertText_FirstNameTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, FirstNameTextBox.getText());
+}
+
+public boolean verifyText_FirstNameTextBox(String expectedValue){
+if(FirstNameTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_FirstNameTextBox(String attributeName, String expectedValue){
+if(FirstNameTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_FirstNameTextBox(WebDriver driver, Properties properties){
+if (getElement_FirstNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(CreateClient.PAGE, "FirstNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_FirstNameTextBox(driver, properties)==null) return null;
+}
+FirstNameTextBox.isDisplayed();
+return FirstNameTextBox;
+}
+
+public WebElement verifyEnabled_FirstNameTextBox(Properties properties) throws Exception {
+try{
+FirstNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!FirstNameTextBox.isEnabled()) {
+throw new Exception("FirstNameTextBox is not Enabled");
+}
+return FirstNameTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_FirstNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, CreateClient.PAGE, "FirstNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_FirstNameTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(FirstNameTextBox).perform();
+FirstNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_MiddleNameTextBox(String expectedValue, long millis) throws Exception {
+MiddleNameTextBox.clear();
+if(expectedValue.trim().length()>0){
+MiddleNameTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_MiddleNameTextBox(Properties properties){
+MiddleNameTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_MiddleNameTextBox(Properties properties){
+MiddleNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_MiddleNameTextBox(){
+return MiddleNameTextBox.getAttribute("value");
+}
+
+public void assertText_MiddleNameTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, MiddleNameTextBox.getText());
+}
+
+public boolean verifyText_MiddleNameTextBox(String expectedValue){
+if(MiddleNameTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_MiddleNameTextBox(String attributeName, String expectedValue){
+if(MiddleNameTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_MiddleNameTextBox(WebDriver driver, Properties properties){
+if (getElement_MiddleNameTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(CreateClient.PAGE, "MiddleNameTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_MiddleNameTextBox(driver, properties)==null) return null;
+}
+MiddleNameTextBox.isDisplayed();
+return MiddleNameTextBox;
+}
+
+public WebElement verifyEnabled_MiddleNameTextBox(Properties properties) throws Exception {
+try{
+MiddleNameTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!MiddleNameTextBox.isEnabled()) {
+throw new Exception("MiddleNameTextBox is not Enabled");
+}
+return MiddleNameTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_MiddleNameTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, CreateClient.PAGE, "MiddleNameTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_MiddleNameTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(MiddleNameTextBox).perform();
+MiddleNameTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -353,6 +605,24 @@ test.pass(action + " - verified");
 }
 action = "CreateClient [DOBTextBox]";
 if (verifyPresent_DOBTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "CreateClient [LastNameTextBox]";
+if (verifyPresent_LastNameTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "CreateClient [FirstNameTextBox]";
+if (verifyPresent_FirstNameTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "CreateClient [MiddleNameTextBox]";
+if (verifyPresent_MiddleNameTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

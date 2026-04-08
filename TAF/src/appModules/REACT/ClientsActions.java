@@ -16,12 +16,12 @@ import com.aventstack.extentreports.Status;
 
 public class ClientsActions extends BaseAction {
 
-	private static ca.moh.panorama.client.Client ClientAutoGen = null;
+	public static ca.moh.panorama.client.Client ClientAutoGen = null;
 
 	public static void ValidateImmunizeClient(WebDriver driver, ExtentTest test, Properties properties)
 			throws Exception {
 		String action = "";
-		boolean isPass = true;
+
 		try {
 			pageObjects.REACT.ImmunizeClient ImmunizeClient = (pageObjects.REACT.ImmunizeClient) BasePage
 					.getWebPage(pageObjects.REACT.ImmunizeClient.PAGE, driver);
@@ -760,25 +760,17 @@ public class ClientsActions extends BaseAction {
 			throw e;
 		}
 	}
-
-	public static void createNewClient(WebDriver driver, Properties properties, ExtentTest test, String firstName,
-			String lastName, String DOB, String gender) {
-		ca.moh.panorama.client.ClientGenerator clientGen = new ca.moh.panorama.client.ClientGenerator();
-		ClientAutoGen = clientGen.getClient();
-		String action = "";
+	
+	public static boolean initClientObject(WebDriver driver, Properties properties, ExtentTest test, String firstName,
+			String lastName, String DOB, String gender, String HCN) {
+		
+		ca.moh.panorama.client.Client client = new ca.moh.panorama.client.ClientGenerator().getClient();
 
 		try {
-			pageObjects.REACT.ImmunizeClient immunizeClient = (pageObjects.REACT.ImmunizeClient) BasePage
-					.getWebPage(pageObjects.REACT.ImmunizeClient.PAGE, driver);
-
-			pageObjects.REACT.CreateClient CreateClient = (pageObjects.REACT.CreateClient) BasePage
-					.getWebPage(pageObjects.REACT.CreateClient.PAGE, driver);
-
-			if (gender.equals("!RANDOM!")) {
-//				gender = (!ClientAutoGen.getGender().equalsIgnoreCase("M")
-//						&& !ClientAutoGen.getGender().equalsIgnoreCase("F") ? "O" : ClientAutoGen.getGender());
-//				Client.Sex_MFO = gender;
-				switch (ClientAutoGen.getGender()) {
+			Client.reset();
+			
+			if (gender.equalsIgnoreCase("!RANDOM!")) {
+				switch (client.getGender()) {
 				case "M":
 					Client.Sex_MFO = "Male";
 					break;
@@ -788,21 +780,23 @@ public class ClientsActions extends BaseAction {
 				default:
 					Client.Sex_MFO = "Other";
 				}
-				
-				gender = Client.Sex_MFO;
+			}else {
+				Client.Sex_MFO = gender;
 			}
 
-			if (lastName.equals("!RANDOM!")) {
-				lastName = ClientAutoGen.getLastName().replaceAll("ON", "XXSupport");
+			if (lastName.equalsIgnoreCase("!RANDOM!")) {
+				Client.LastName = client.getLastName().replaceAll("ON", "XXSupport");
+			}else {
 				Client.LastName = lastName;
 			}
 
-			if (firstName.equals("!RANDOM!")) {
-				firstName = "XXSupport" + ClientAutoGen.getFirstName();
+			if (firstName.equalsIgnoreCase("!RANDOM!")) {
+				Client.FirstName = "XXSupport" + client.getFirstName();
+			}else {
 				Client.FirstName = firstName;
 			}
 
-			if (DOB.equals("!RANDOM!")) {
+			if (DOB.equalsIgnoreCase("!RANDOM!") ) {
 
 				LocalDate startDate = LocalDate.of(1960, 1, 1); // start date
 				long start = startDate.toEpochDay();
@@ -813,199 +807,24 @@ public class ClientsActions extends BaseAction {
 
 				long randomEpochDay = ThreadLocalRandom.current().longs(start, end).findAny().getAsLong();
 
-				DOB = String.valueOf(LocalDate.ofEpochDay(randomEpochDay));
-				Client.DOB_YYYYMMDD = DOB;
-
-			}
-
-			Client.HCN = ClientAutoGen.getHealthCardNumber();
-
-			pageObjects.REACT.Dashboard dashboard = (pageObjects.REACT.Dashboard) BasePage
-					.getWebPage(pageObjects.REACT.Dashboard.PAGE, driver);
-			action = "Click Dashboard link in top menu";
-			if (dashboard.verifyPresent_DashboardMenuLink(driver, properties) != null) {
-				dashboard.click_DashboardMenuLink_JavascriptExecutor(driver, properties);
-				test.pass(action);
-			} else {
-				test.fail(action + " - not present");
-			}
-			DashboardActions.navigateToImmunizeClientsTile(driver, properties, test);
-			action = "Click Advance Search button";
-			if (immunizeClient.verifyPresent_AdvancedSearchButton(driver, properties) != null) {
-				immunizeClient.click_AdvancedSearchButton_JavascriptExecutor(driver, properties);
-				test.pass(action);
-			} else {
-				test.fail("Advance Search button - not present");
-			}
-
-			Thread.sleep(properties.waitShort);
-
-			action = "Verify Last Name text box present and enter Last Name";
-			if (immunizeClient.verifyPresent_AdvSearchLastNameTextBox(driver, properties) != null) {
-				immunizeClient.fill_AdvSearchLastNameTextBox(lastName, 2000);
-				test.pass(action);
-			} else {
-				test.fail("Last Name text box - not present");
-			}
-
-			action = "Verify First Name text box present and enter First Name";
-			if (immunizeClient.verifyPresent_AdvSearchFirstNameTextBox(driver, properties) != null) {
-				immunizeClient.fill_AdvSearchFirstNameTextBox(firstName, 2000);
-				test.pass(action);
-			} else {
-				test.fail("First Name text box - not present");
-			}
-
-			action = "Click Search";
-			if (immunizeClient.verifyPresent_AdvSearchSearchButton(driver, properties) != null) {
-				immunizeClient.click_AdvSearchSearchButton_JavascriptExecutor(driver, properties);
-				test.pass(action);
-			} else {
-				test.fail("Search button - not present");
-			}
-
-			Thread.sleep(properties.waitShort);
-
-			action = "Click Search";
-			if (immunizeClient.verifyPresent_AdvSearchSearchButton(driver, properties) != null) {
-				immunizeClient.click_AdvSearchSearchButton_JavascriptExecutor(driver, properties);
-				test.pass(action);
-			} else {
-				test.fail("Search button - not present");
-			}
-
-			Thread.sleep(properties.waitShort);
-
-			action = "Click Create Client";
-			if (immunizeClient.verifyPresent_CreateClientButton(driver, properties) != null) {
-				immunizeClient.click_CreateClientButton_JavascriptExecutor(driver, properties);
-				test.pass(action);
-			} else {
-				test.fail("Create Client button - not present");
-			}
-
-			Thread.sleep(properties.waitShort);
-
-			action = "Verify Create Client display";
-			if (immunizeClient.verifyPresent_CreateClientLabel(driver, properties) != null) {
-				test.pass(action);
-			} else {
-				test.fail("Search Create Client - not present");
-			}
-
-			action = "Verify Last Name text box present and enter Last Name";
-			if (immunizeClient.verifyPresent_AdvSearchLastNameTextBox(driver, properties) != null) {
-				immunizeClient.fill_AdvSearchLastNameTextBox(lastName, 2000);
-				test.pass(action + " " + lastName + " - entered");
-			} else {
-				test.fail("Last Name text box - not present");
-			}
-
-			action = "Verify First Name text box present and enter First Name";
-			if (immunizeClient.verifyPresent_AdvSearchFirstNameTextBox(driver, properties) != null) {
-				immunizeClient.fill_AdvSearchFirstNameTextBox(firstName, 2000);
-				test.pass(action + " " + firstName + " - entered");
-			} else {
-				test.fail("First Name text box - not present");
-			}
-
-			Thread.sleep(properties.waitShort);
-
-			action = "Create Client [Date of Birth]";
-//			if (immunizeClient.verifyPresent_AdvSearchDOBTextBox(driver, properties) != null) {
-//				DOB = DOB.replace('-', '/');
-//				// Thread.sleep(properties.waitShort);
-//				// immunizeClient.getElement_AdvSearchDOBTextBox(driver, properties).click();
-//				// immunizeClient.fill_AdvSearchDOBTextBox(DOB,4000);
-//				immunizeClient.getElement_AdvSearchDOBTextBox(driver, properties).click();
-//				Thread.sleep(properties.waitShort);
-//				immunizeClient.getElement_AdvSearchDOBTextBox(driver, properties).sendKeys(DOB);
-//				Thread.sleep(properties.waitShort);
-//				immunizeClient.getElement_AdvSearchDOBTextBox(driver, properties).click();
-//				test.pass(action + " " + DOB + " - entered");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
-			if (CreateClient.verifyPresent_DOBTextBox(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				CreateClient.fill_DOBTextBox(DOB.replace('-', '/'), 1000);
-				test.pass(action + " - filled [" + DOB + "]");
-			}
-
-			Thread.sleep(properties.waitShort);
-
-			action = "Create Client [Gender]";
-//			if (immunizeClient.verifyPresent_GenderButton(driver, properties) != null) {
-//				// ((JavascriptExecutor)driver).executeScript("arguments[0].scrollIntoView();window.scrollBy(0,
-//				// -window.innerHeight / 2);", Clients.getElement_GenderLabel(driver,
-//				// properties));
-//				immunizeClient.click_GenderButton(properties);
-//				Thread.sleep(properties.waitShort);
-//				// clientSearchPage.select_GenderDropDown(gender);
-//				if (gender.equalsIgnoreCase("F"))
-//					immunizeClient.click_FemaleLabel(properties);
-//				if (gender.equalsIgnoreCase("M"))
-//					immunizeClient.click_MaleLabel(properties);
-//				if (gender.equalsIgnoreCase("O"))
-//					immunizeClient.click_OtherLabel(properties);
-//				if (gender.equalsIgnoreCase("Unknown"))
-//					immunizeClient.click_UnknownLabel(properties);
-//				// Clients.click_DuplicateKeyTextBox(properties);
-//				Thread.sleep(properties.waitShort);
-//				test.pass(action + " " + gender + " - selected");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
-			
-			if(CreateClient.verifyPresent_GenderTextBox(driver, properties) == null) {
-				test.fail(action + " - not present");
+				Client.DOB_YYYYMMDD = String.valueOf(LocalDate.ofEpochDay(randomEpochDay)).replace('-', '/');
 			}else {
-				CreateClient.fill_GenderTextBox(gender, 1000);
-				if (CreateClient.verifyAttribute_GenderTextBox("value", gender)) {
-					test.pass(action + " - actual value verified [" + gender + "]");
-				} else {
-					test.fail(action + " - actual value doesn't match expected [" + gender + "]");
-				}
+				Client.DOB_YYYYMMDD = DOB;
 			}
 
-			action = "Create Client [HCN]";
-			if (CreateClient.verifyPresent_HCNTextBox(driver, properties) == null) {
-				test.fail(action + " - not present");
-			} else {
-				CreateClient.fill_HCNTextBox(Client.HCN, 0);
-				if (CreateClient.verifyAttribute_HCNTextBox("value", Client.HCN)) {
-					test.pass(action + " - actual value verified [" + Client.HCN + "]");
-				} else {
-					test.fail(action + " - actual value doesn't match expected [" + Client.HCN + "]");
-				}
-			}
-
-			Thread.sleep(properties.waitShort);
-
-			action = "Click Next button";
-			if (immunizeClient.verifyPresent_NextButton(driver, properties) != null) {
-				immunizeClient.click_NextButton(properties);
-				test.pass(action + " - verified and clicked");
-			} else {
-				test.fail(action + " - not present");
-			}
-
-			Thread.sleep(properties.waitShort);
-
-			action = "Verify OIID text display";
-			if (immunizeClient.verifyPresent_OIIDLabel(driver, properties) != null) {
-				test.pass(action);
-			} else {
-				test.fail("Search OIID text - not present");
+			if (HCN.equalsIgnoreCase("!RANDOM!")) {
+				Client.HCN = client.getHealthCardNumber();
+			}else {
+				Client.HCN = HCN;
 			}			
-
+			
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			test.fail("New client not created");
 			e.printStackTrace();
+			return false;
 		}
-
+		return true;
 	}
 
 }
