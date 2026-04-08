@@ -8,3 +8,5 @@
 /.project
 /.settings/
 /TAF/test-output/
+/SeleniumCodeGenerator/generatedCode/*.java
+~$*.xlsx
