@@ -4,9 +4,10 @@
 /bin/
 /TAF/common/SeleniumResources/
 /TAF/common/testresults/
-/.classpath
-/.project
-/.settings/
+# Eclipse files
+.classpath
+.project
+.settings/
 /TAF/test-output/
 /SeleniumCodeGenerator/generatedCode/*.java
 ~$*.xlsx
