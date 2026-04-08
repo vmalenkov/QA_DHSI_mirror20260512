@@ -21,11 +21,11 @@ import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.reporter.ExtentHtmlReporter;
 
 import appModules.BaseAction;
-import appModules.OHISS.ClassListImportPgAction;
+//import appModules.OHISS.ClassListImportPgAction;
 
 import java.util.HashMap;
 import java.util.Hashtable;
-import java.util.Map;
+//import java.util.Map;
 
 public class TestEngine {
 
@@ -114,11 +114,10 @@ public class TestEngine {
 		System.out.println("Thread ID = " + Thread.currentThread().getId());
 		System.out.println("p.driver = " + properties.driver.toString());
 		ExcelUtils ExcelUtils = new ExcelUtils();
-//		int totalTCCount = ExcelUtils.setExcelFile(properties.testSuite, "TestCases");
+
 		int totalTCCount = ExcelUtils.setExcelFile(properties.testSuite, "TestCases") - 1;//JZ:remove 1st row(header) in testcases tab
 		
-		//while (i < ExcelUtils.setExcelFile(properties.testSuite, "TestCases")) {
-//		while (i < totalTCCount) {
+
 		while (i <= totalTCCount) {//JZ:remove 1st row(header) in testcases tab
 			ExcelUtils.setExcelSheet("TestCases");
 			Boolean dependOnFail = false;
@@ -134,19 +133,11 @@ public class TestEngine {
 			dependOn = ExcelUtils.getCellData(i, 3);
 			sessionNM = ExcelUtils.getCellData(i, 4).toLowerCase();
 			try {
-				  //if(ExcelUtils.getCellData(i, 5) != null || !ExcelUtils.getCellData(i, 5).equals(""))
 				  testScenario = ExcelUtils.getCellData(i, 5);
 				  testScenarioPreviuos = ExcelUtils.getCellData(i-1, 5);
 			    } catch (Exception e) {
 			}
-//			if (!testData.equalsIgnoreCase("NA")) {
-//				try {
-//					ExcelUtils.setExcelSheet(properties.environment);
-//				} catch (Exception e) {
-//					this.openReport = false;
-//					throw e;
-//				}
-//			}
+
 
 			if (!dependOn.toUpperCase().equals("NA")) {
 				if (dependOn.equalsIgnoreCase("!ABOVE!"))
