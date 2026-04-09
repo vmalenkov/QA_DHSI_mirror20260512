@@ -141,22 +141,6 @@ public class CreateClientActions extends BaseAction {
 			test.fail(action + " - failed");
 			throw e;
 		}
-	}
+	}	
 	
-	public static void AdvancedSearch(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
-		String action = "";
-		try {
-
-			pageObjects.REACT.CreateClient CreateClient = (pageObjects.REACT.CreateClient) BasePage
-					.getWebPage(pageObjects.REACT.CreateClient.PAGE, driver);
-
-			action = "Create Client [AdvancedSearch]";
-			//CreateClient.cli.click_AdvancedSearchButton(properties);
-			test.pass(action + " - clicked");
-
-		} catch (Exception e) {
-			test.fail(action + " - failed");
-			throw e;
-		}
-	}
 }

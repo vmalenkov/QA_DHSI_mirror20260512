@@ -91,5 +91,39 @@ public class ClientDetailsActions extends BaseAction {
 			throw e;
 		}
 	}
+	
+	public static void NavigateContactInformation(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.REACT.ClientDetails ClientDetails = (pageObjects.REACT.ClientDetails) BasePage
+					.getWebPage(pageObjects.REACT.ClientDetails.PAGE, driver);
+
+			action = "Create Details [Contact Information]";
+			ClientDetails.click_ContactInformationLink(properties);
+			test.pass(action + " - clicked");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void NavigatePersonalInformation(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.REACT.ClientDetails ClientDetails = (pageObjects.REACT.ClientDetails) BasePage
+					.getWebPage(pageObjects.REACT.ClientDetails.PAGE, driver);
+
+			action = "Create Details [Personal Information]";
+			ClientDetails.click_PersonalInformationLink(properties);
+			test.pass(action + " - clicked");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
 
 }

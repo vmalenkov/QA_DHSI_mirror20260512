@@ -9,6 +9,7 @@ public class Client {
 	public static String LastName;
 	public static String MiddleName = "NA";
 	public static String DOB_YYYYMMDD;
+	public static String DOB_YYYYMMDD_FORMAT;
 	public static String Sex_MFO;
 	public static String OIID = "NA";
 	public static String Email = "NA";
@@ -32,6 +33,7 @@ public class Client {
 		Client.LastName = null;
 		Client.MiddleName = null;
 		Client.DOB_YYYYMMDD = null;
+		Client.DOB_YYYYMMDD_FORMAT = null;
 		Client.Sex_MFO = null;
 		Client.OIID = null;
 		Client.Email = null;
@@ -48,5 +50,12 @@ public class Client {
 		Client.Immunizations = new ArrayList<Immunization> ();
 		Client.OverdueList = new ArrayList<String>();
 		Client.ICONReferenceNumber = null; //"NWHU-37ZAFM265"; //"NWHU-3RQBQYYQC";
+	}
+	
+	public static void resetToDefault(){
+		MiddleName = "NA";
+		OIID = "NA";
+		Email = "NA";
+		ICONReferenceNumber = "Client static member test - NWHU-37ZAFM265";
 	}
 }

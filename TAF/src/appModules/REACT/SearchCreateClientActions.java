@@ -109,7 +109,7 @@ public class SearchCreateClientActions extends BaseAction {
 			}
 
 			action = "SearchCreateClient [AdvancedSearchButton]";
-			if (SearchCreateClient.verifyPresent_AdvancedSearchButton(driver, properties) != null) {
+			if (SearchCreateClient.verifyPresent_AdvancedSearchLink(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");

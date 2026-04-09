@@ -130,9 +130,8 @@ public class Client extends BaseTestCase {
 				MiddleName = ae.common.data.Client.MiddleName;
 				Gender = ae.common.data.Client.Sex_MFO;
 
-				LocalDate date = LocalDate.parse(ae.common.data.Client.DOB_YYYYMMDD);
-				DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy MMM dd");
-				DOB = date.format(formatter);
+				DOB = LocalDate.parse(ae.common.data.Client.DOB_YYYYMMDD, DateTimeFormatter.ofPattern(ae.common.data.Client.DOB_YYYYMMDD_FORMAT))
+                        .format(DateTimeFormatter.ofPattern("yyyy MMM dd"));
 
 				PostalCode = "NA";
 				PhoneNumber = "NA";
@@ -327,6 +326,100 @@ public class Client extends BaseTestCase {
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
 			}
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+		}
+		Util.printLog(test, action + " - " + result, 5, properties);
+		return result;
+
+	}
+	
+	public String UpdateClientContactDetails(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,
+			ExtentReports report, ExtentTest test, String result, String reportFolder) throws IOException {
+		String action = "";
+		try {			
+			result = "Pass";
+
+			//Pre-requisit: Client is found
+
+			action = "Navigate Client Ditails";
+			appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
+			
+			action = "Validate Client Details Page";
+			appModules.REACT.ClientDetailsActions.ValidateClientDetails(driver, test, properties);
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
+			
+			action = "Navigate Contact Information";
+			appModules.REACT.ClientDetailsActions.NavigateContactInformation(driver, properties, test);
+
+			if (test.getStatus() != Status.PASS) {
+				result = "Fail";
+			}
+			
+			action = "Validate Client Contact Information Page";
+			appModules.REACT.CDContactInfoActions.ValidateCDContactInformation(driver, test, properties);
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
+			
+			action = "Navigate Add Address";
+			appModules.REACT.CDContactInfoActions.NavigateAddAddress(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
+			
+			action = "Validate Add/Update Address";
+			appModules.REACT.CDAddUpdateAddressActions.ValidateCDAddUpdateAddress(driver, test, properties);
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
+			
+			action = "Fill Address Info";
+			ca.moh.panorama.client.Client client = new ca.moh.panorama.client.ClientGenerator().getClient();
+			String AddressType = "Home/Residence";
+			if (client.getAddressType().equalsIgnoreCase("PST")){
+				AddressType = "Postal Address";
+			}
+			String Province = "Ontario";
+			if (client.getAddressProvince().equalsIgnoreCase("QC")){
+				//Province = "Quebec";
+			}
+			appModules.REACT.CDAddUpdateAddressActions.FillAddressDetails(driver, properties, test
+					, AddressType
+					, client.getAddressStreetNum()
+					, client.getAddressStreetName().replace("\"","")
+					, "Street"
+					,Province
+					, "Toronto" //client.getAddressCity().replace("\"","")
+					, client.getAddressPostalCode());
+			
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
+			
+			action = "Add Address";
+			appModules.REACT.CDAddUpdateAddressActions.AddEdit(driver, test, properties);
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
+			
+			action = "Navigate Next to Save Address";
+			appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
+			
+			action = "Validate ImmProfile Page";
+			appModules.REACT.ImmProfileActions.ValidateImmProfile(driver, test, properties);
+			if (test.getStatus() != Status.PASS) {
+				return "Fail";
+			}
+			
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}

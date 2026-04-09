@@ -768,6 +768,7 @@ public class ClientsActions extends BaseAction {
 
 		try {
 			Client.reset();
+			Client.resetToDefault();
 			
 			if (gender.equalsIgnoreCase("!RANDOM!")) {
 				switch (client.getGender()) {
@@ -808,6 +809,7 @@ public class ClientsActions extends BaseAction {
 				long randomEpochDay = ThreadLocalRandom.current().longs(start, end).findAny().getAsLong();
 
 				Client.DOB_YYYYMMDD = String.valueOf(LocalDate.ofEpochDay(randomEpochDay)).replace('-', '/');
+				Client.DOB_YYYYMMDD_FORMAT = "yyyy/MM/dd";
 			}else {
 				Client.DOB_YYYYMMDD = DOB;
 			}
