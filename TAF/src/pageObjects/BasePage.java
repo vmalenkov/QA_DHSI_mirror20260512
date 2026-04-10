@@ -4,6 +4,9 @@ import java.lang.reflect.Constructor;
 import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.NoSuchElementException;
@@ -373,5 +376,25 @@ public class BasePage {
 	//	}
 		
 		return page;
+	}
+	
+	public void select_ListByRegex(String inputdata, Properties properties, WebElement List) {
+	    if (inputdata.trim().length() == 0) return;
+
+	    List<WebElement> options = List.findElements(By.tagName("li"));
+
+	    Pattern pattern = Pattern.compile(inputdata, Pattern.CASE_INSENSITIVE);
+
+	    for (WebElement option : options) {
+	        String text = option.getText().trim();
+	        Matcher matcher = pattern.matcher(text);
+
+	        if (matcher.find()) {   // use matches() if you want full match instead
+	            option.click();
+	            break;
+	        }
+	    }
+
+	    try { Thread.sleep(properties.waitShort); } catch (Exception e) {}
 	}
 }

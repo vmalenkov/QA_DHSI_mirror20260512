@@ -51,24 +51,15 @@ public class Immunization extends BaseTestCase {
 			}
 			
 			if (test.getStatus() == Status.PASS) {
-				action = "Add Agent";
-				appModules.REACT.SpecifyAgentsActions.AddAgent(driver, properties, test);
+				action = "Add Agent #1 And Accept";
+				appModules.REACT.SpecifyAgentsActions.AddAgentAndAccept(driver, properties, test, "DTaP",
+						"DTAP-001");//DTAP-001 - Exp. 2028 Jan 04
 			}
 			
 			if (test.getStatus() == Status.PASS) {
-				action = "Validate Specify Agents";
-				appModules.REACT.SpecifyAgentsActions.ValidateSpecifyAgents(driver, test, properties);
-			}
-			
-			if (test.getStatus() == Status.PASS) {
-				action = "Fill Imm Details";
-				appModules.REACT.SpecifyAgentsActions.FillImmDetails(driver, properties, test, "DTaP",
-						"DTAP-001 - Exp. 2028 Jan 04");
-			}
-			
-			if (test.getStatus() == Status.PASS) {
-				action = "Accept Changes";
-				appModules.REACT.SpecifyAgentsActions.Accept(driver, properties, test);
+				action = "Add Agent #2 And Accept";
+				appModules.REACT.SpecifyAgentsActions.AddAgentAndAccept(driver, properties, test, "HB",
+						"X022120");
 			}
 			
 			if (test.getStatus() == Status.PASS) {
@@ -77,12 +68,51 @@ public class Immunization extends BaseTestCase {
 			}
 			
 			if (test.getStatus() == Status.PASS) {
-				action = "Chceck Pop Up";
+				action = "Check Pop Up";
 				popup = appModules.REACT.DashboardActions.CheckPopUpMessage(driver, properties, test);
 			}
 
 			if (!popup.isBlank()) {
 				test.fail(action + " - ERROR [" + popup + "]");
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate Record Consent Page";
+				appModules.REACT.RecordConsentActions.ValidateRecordConsent(driver, test, properties);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Grant Consent For Service";
+				appModules.REACT.RecordConsentActions.SelectGrantConsentForService(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Select Given By Client";
+				appModules.REACT.RecordConsentActions.SelectGivenByClient(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Grant Consent To All Agents";
+				appModules.REACT.RecordConsentActions.GrantConsentToAllAgents(driver, properties, test, true);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Save Changes";
+				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Check Pop Up";
+				popup = appModules.REACT.DashboardActions.CheckPopUpMessage(driver, properties, test);
+			}
+
+			if (!popup.isBlank()) {
+				test.fail(action + " - ERROR [" + popup + "]");
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate Record Dose Info Page";
+				appModules.REACT.RecordDoseInfoActions.ValidateRecordDoseInfo(driver, test, properties);
 			}
 
 			if (test.getStatus() != Status.PASS) {

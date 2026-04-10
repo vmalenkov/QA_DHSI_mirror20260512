@@ -214,12 +214,43 @@ public class SpecifyAgentsActions extends BaseAction {
 				if(SpecifyAgents.verifyPresent_LotNumberList(driver, properties)==null) {
 					test.fail(action + " - not present");
 				}else {
-					SpecifyAgents.select_LotNumberList(LotNumber, properties);
+					//SpecifyAgents.select_LotNumberList(LotNumber, properties);
+					SpecifyAgents.select_ListByRegex(LotNumber, properties, SpecifyAgents.verifyPresent_LotNumberList(driver, properties));
 					test.pass(action + " - filled ["
 							+ SpecifyAgents.getElement_LotNumberTextBox(driver, properties).getAttribute("value")
 							+ "]");
 				}
 				
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void AddAgentAndAccept(WebDriver driver, Properties properties, ExtentTest test
+			, String Agent, String LotNumber)
+			throws Exception {
+		String action = "";
+		try {
+
+			action = "Add Agent";
+			appModules.REACT.SpecifyAgentsActions.AddAgent(driver, properties, test);			
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate Specify Agents";
+				appModules.REACT.SpecifyAgentsActions.ValidateSpecifyAgents(driver, test, properties);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Fill Imm Details";
+				appModules.REACT.SpecifyAgentsActions.FillImmDetails(driver, properties, test, Agent, LotNumber);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Accept Changes";
+				appModules.REACT.SpecifyAgentsActions.Accept(driver, properties, test);
 			}
 
 		} catch (Exception e) {
