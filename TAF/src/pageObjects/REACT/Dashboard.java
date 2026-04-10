@@ -115,6 +115,9 @@ private WebElement AdjProductQuantityTileLink;
 @SearchWith (inPage = Dashboard.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SignOutButton")
 private WebElement SignOutButton;
 
+@SearchWith (inPage = Dashboard.PAGE, locatorsFile = ObjectRepositoryJSON, name = "PopupMessageLabel")
+private WebElement PopupMessageLabel;
+
 public void click_DashboardMenuLink(Properties properties){
 DashboardMenuLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -2251,6 +2254,86 @@ return waitForObject(driver, properties, Dashboard.PAGE, "SignOutButton");
 return null;
 }
 }
+
+public void click_PopupMessageLabel(Properties properties){
+PopupMessageLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PopupMessageLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PopupMessageLabel).click(PopupMessageLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_PopupMessageLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", PopupMessageLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_PopupMessageLabel(){
+return PopupMessageLabel.getText();
+}
+
+public void assertText_PopupMessageLabel(String expectedValue){
+Assert.assertEquals(expectedValue, PopupMessageLabel.getText());
+}
+
+public boolean verifyText_PopupMessageLabel(String expectedValue){
+if(PopupMessageLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_PopupMessageLabel(String attributeName, String expectedValue){
+if(PopupMessageLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_PopupMessageLabel(WebDriver driver, Properties properties){
+if (getElement_PopupMessageLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(Dashboard.PAGE, "PopupMessageLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_PopupMessageLabel(driver, properties)==null) return null;
+}
+PopupMessageLabel.isDisplayed();
+return PopupMessageLabel;
+}
+
+public WebElement verifyEnabled_PopupMessageLabel(Properties properties) throws Exception {
+try{
+PopupMessageLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!PopupMessageLabel.isEnabled()) {
+throw new Exception("PopupMessageLabel is not Enabled");
+}
+return PopupMessageLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_PopupMessageLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, Dashboard.PAGE, "PopupMessageLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_PopupMessageLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(PopupMessageLabel).perform();
+PopupMessageLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -2412,6 +2495,12 @@ test.pass(action + " - verified");
 }
 action = "Dashboard [SignOutButton]";
 if (verifyPresent_SignOutButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "Dashboard [PopupMessageLabel]";
+if (verifyPresent_PopupMessageLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
