@@ -634,5 +634,32 @@ public class DashboardActions extends BaseAction {
 			throw e;
 		}
 	}
+	
+	public static String  CheckPopUpMessage(WebDriver driver, Properties properties, ExtentTest test)
+			throws Exception {
+		String action = "";
+		String ret = "";
+		
+		pageObjects.REACT.Dashboard dashboard = (pageObjects.REACT.Dashboard) BasePage
+				.getWebPage(pageObjects.REACT.Dashboard.PAGE, driver);
 
+		try {
+			// ((JavascriptExecutor)driver).executeScript("arguments[0].blur();",
+			// modules.getElement_SearchButton(driver, properties));
+			action = "Pop Up Modal [Message]";
+			
+			if(dashboard.verifyPresent_PopupMessageLabel(driver, properties) == null) {
+				test.pass(action + " - not found");
+			}else {
+				ret = dashboard.getText_PopupMessageLabel();
+				test.pass(action + " - extracted [" + ret + "]");
+			}			
+
+		} catch (Exception e) {
+			test.fail("Something went wrong while looking for Guided Work Flow label");
+			throw e;
+		}
+		
+		return ret;
+	}
 }
