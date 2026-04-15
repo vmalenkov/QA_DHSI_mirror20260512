@@ -46,6 +46,12 @@ private WebElement GivenByOtherRelationRadioButton;
 @SearchWith (inPage = RecordConsent.PAGE, locatorsFile = ObjectRepositoryJSON, name = "GrantConsentToAllAgentsButton")
 private WebElement GrantConsentToAllAgentsButton;
 
+@SearchWith (inPage = RecordConsent.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgentCountLabel")
+private WebElement AgentCountLabel;
+
+@SearchWith (inPage = RecordConsent.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ConsentAlreadyGrantedLabel")
+private WebElement ConsentAlreadyGrantedLabel;
+
 public void click_AgentLabel(Properties properties){
 AgentLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -597,6 +603,166 @@ return waitForObject(driver, properties, RecordConsent.PAGE, "GrantConsentToAllA
 return null;
 }
 }
+
+public void click_AgentCountLabel(Properties properties){
+AgentCountLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgentCountLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AgentCountLabel).click(AgentCountLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgentCountLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AgentCountLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AgentCountLabel(){
+return AgentCountLabel.getText();
+}
+
+public void assertText_AgentCountLabel(String expectedValue){
+Assert.assertEquals(expectedValue, AgentCountLabel.getText());
+}
+
+public boolean verifyText_AgentCountLabel(String expectedValue){
+if(AgentCountLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AgentCountLabel(String attributeName, String expectedValue){
+if(AgentCountLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AgentCountLabel(WebDriver driver, Properties properties){
+if (getElement_AgentCountLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(RecordConsent.PAGE, "AgentCountLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AgentCountLabel(driver, properties)==null) return null;
+}
+AgentCountLabel.isDisplayed();
+return AgentCountLabel;
+}
+
+public WebElement verifyEnabled_AgentCountLabel(Properties properties) throws Exception {
+try{
+AgentCountLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AgentCountLabel.isEnabled()) {
+throw new Exception("AgentCountLabel is not Enabled");
+}
+return AgentCountLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AgentCountLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, RecordConsent.PAGE, "AgentCountLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AgentCountLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AgentCountLabel).perform();
+AgentCountLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConsentAlreadyGrantedLabel(Properties properties){
+ConsentAlreadyGrantedLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConsentAlreadyGrantedLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ConsentAlreadyGrantedLabel).click(ConsentAlreadyGrantedLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ConsentAlreadyGrantedLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ConsentAlreadyGrantedLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ConsentAlreadyGrantedLabel(){
+return ConsentAlreadyGrantedLabel.getText();
+}
+
+public void assertText_ConsentAlreadyGrantedLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ConsentAlreadyGrantedLabel.getText());
+}
+
+public boolean verifyText_ConsentAlreadyGrantedLabel(String expectedValue){
+if(ConsentAlreadyGrantedLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ConsentAlreadyGrantedLabel(String attributeName, String expectedValue){
+if(ConsentAlreadyGrantedLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ConsentAlreadyGrantedLabel(WebDriver driver, Properties properties){
+if (getElement_ConsentAlreadyGrantedLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(RecordConsent.PAGE, "ConsentAlreadyGrantedLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ConsentAlreadyGrantedLabel(driver, properties)==null) return null;
+}
+ConsentAlreadyGrantedLabel.isDisplayed();
+return ConsentAlreadyGrantedLabel;
+}
+
+public WebElement verifyEnabled_ConsentAlreadyGrantedLabel(Properties properties) throws Exception {
+try{
+ConsentAlreadyGrantedLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ConsentAlreadyGrantedLabel.isEnabled()) {
+throw new Exception("ConsentAlreadyGrantedLabel is not Enabled");
+}
+return ConsentAlreadyGrantedLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ConsentAlreadyGrantedLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, RecordConsent.PAGE, "ConsentAlreadyGrantedLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ConsentAlreadyGrantedLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ConsentAlreadyGrantedLabel).perform();
+ConsentAlreadyGrantedLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -618,20 +784,8 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "RecordConsent [GrantConsentForServiceRadioButton]";
-if (verifyPresent_GrantConsentForServiceRadioButton(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "RecordConsent [RefuseConsentForServiceRadioButton]";
-if (verifyPresent_RefuseConsentForServiceRadioButton(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "RecordConsent [SkipAgentRadioButton]";
-if (verifyPresent_SkipAgentRadioButton(driver, properties) == null) {
+action = "RecordConsent [AgentCountLabel]";
+if (verifyPresent_AgentCountLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

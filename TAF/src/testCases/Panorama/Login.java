@@ -39,11 +39,12 @@ public class Login extends BaseTestCase{
 				result  = Login_PPECl(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
 				break;
 			case "PRODCl":
-			case "TRAIN":
+			//case "TRAIN":
 				result  = Login_PRODCl(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
 				break;
 			case "PPE-MNL":
-			case "PROD-MNL":	
+			case "PROD-MNL":
+			case "TRAIN":
 				result  = Login_PRODMNL(driver, properties, ExcelUtils, dataRowNumber, report, test, result, reportFolder);
 				break;	
 			case "DTE":

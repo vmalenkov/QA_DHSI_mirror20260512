@@ -649,10 +649,10 @@ public class DashboardActions extends BaseAction {
 			action = "Pop Up Modal [Message]";
 			
 			if(dashboard.verifyPresent_PopupMessageLabel(driver, properties) == null) {
-				test.pass(action + " - not found");
+				test.info(action + " - not found");
 			}else {
 				ret = dashboard.getText_PopupMessageLabel();
-				test.pass(action + " - extracted [" + ret + "]");
+				test.info(action + " - extracted [" + ret + "]");
 			}			
 
 		} catch (Exception e) {

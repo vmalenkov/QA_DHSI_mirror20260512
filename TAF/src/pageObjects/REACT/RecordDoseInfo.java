@@ -52,6 +52,15 @@ private WebElement SiteButton;
 @SearchWith (inPage = RecordDoseInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SiteList")
 private WebElement SiteList;
 
+@SearchWith (inPage = RecordDoseInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReasonForImmunizationTextBox")
+private WebElement ReasonForImmunizationTextBox;
+
+@SearchWith (inPage = RecordDoseInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReasonForImmunizationButton")
+private WebElement ReasonForImmunizationButton;
+
+@SearchWith (inPage = RecordDoseInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ReasonForImmunizationList")
+private WebElement ReasonForImmunizationList;
+
 @SearchWith (inPage = RecordDoseInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProviderTextBox")
 private WebElement ProviderTextBox;
 
@@ -60,6 +69,18 @@ private WebElement ProviderButton;
 
 @SearchWith (inPage = RecordDoseInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ProviderList")
 private WebElement ProviderList;
+
+@SearchWith (inPage = RecordDoseInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SDLTextBox")
+private WebElement SDLTextBox;
+
+@SearchWith (inPage = RecordDoseInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SDLButton")
+private WebElement SDLButton;
+
+@SearchWith (inPage = RecordDoseInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SDLList")
+private WebElement SDLList;
+
+@SearchWith (inPage = RecordDoseInfo.PAGE, locatorsFile = ObjectRepositoryJSON, name = "SkipButton")
+private WebElement SkipButton;
 
 public void click_AgentLabel(Properties properties){
 AgentLabel.click();
@@ -853,6 +874,202 @@ options.get(inputdata).click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
+public void fill_ReasonForImmunizationTextBox(String expectedValue, long millis) throws Exception {
+ReasonForImmunizationTextBox.clear();
+if(expectedValue.trim().length()>0){
+ReasonForImmunizationTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_ReasonForImmunizationTextBox(Properties properties){
+ReasonForImmunizationTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReasonForImmunizationTextBox(Properties properties){
+ReasonForImmunizationTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ReasonForImmunizationTextBox(){
+return ReasonForImmunizationTextBox.getAttribute("value");
+}
+
+public void assertText_ReasonForImmunizationTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, ReasonForImmunizationTextBox.getText());
+}
+
+public boolean verifyText_ReasonForImmunizationTextBox(String expectedValue){
+if(ReasonForImmunizationTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ReasonForImmunizationTextBox(String attributeName, String expectedValue){
+if(ReasonForImmunizationTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ReasonForImmunizationTextBox(WebDriver driver, Properties properties){
+if (getElement_ReasonForImmunizationTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(RecordDoseInfo.PAGE, "ReasonForImmunizationTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReasonForImmunizationTextBox(driver, properties)==null) return null;
+}
+ReasonForImmunizationTextBox.isDisplayed();
+return ReasonForImmunizationTextBox;
+}
+
+public WebElement verifyEnabled_ReasonForImmunizationTextBox(Properties properties) throws Exception {
+try{
+ReasonForImmunizationTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ReasonForImmunizationTextBox.isEnabled()) {
+throw new Exception("ReasonForImmunizationTextBox is not Enabled");
+}
+return ReasonForImmunizationTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ReasonForImmunizationTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, RecordDoseInfo.PAGE, "ReasonForImmunizationTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ReasonForImmunizationTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ReasonForImmunizationTextBox).perform();
+ReasonForImmunizationTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReasonForImmunizationButton(Properties properties){
+ReasonForImmunizationButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReasonForImmunizationButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ReasonForImmunizationButton).click(ReasonForImmunizationButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ReasonForImmunizationButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ReasonForImmunizationButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_ReasonForImmunizationButton(String attributeName, String expectedValue){
+if(ReasonForImmunizationButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ReasonForImmunizationButton(WebDriver driver, Properties properties){
+if (getElement_ReasonForImmunizationButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(RecordDoseInfo.PAGE, "ReasonForImmunizationButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReasonForImmunizationButton(driver, properties)==null) return null;
+}
+ReasonForImmunizationButton.isDisplayed();
+return ReasonForImmunizationButton;
+}
+
+public WebElement verifyEnabled_ReasonForImmunizationButton(Properties properties) throws Exception {
+try{
+ReasonForImmunizationButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ReasonForImmunizationButton.isEnabled()) {
+throw new Exception("ReasonForImmunizationButton is not Enabled");
+}
+return ReasonForImmunizationButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ReasonForImmunizationButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, RecordDoseInfo.PAGE, "ReasonForImmunizationButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public boolean verifyAttribute_ReasonForImmunizationList(String attributeName, String expectedValue){
+if(ReasonForImmunizationList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ReasonForImmunizationList(WebDriver driver, Properties properties){
+if (getElement_ReasonForImmunizationList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(RecordDoseInfo.PAGE, "ReasonForImmunizationList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ReasonForImmunizationList(driver, properties)==null) return null;
+}
+ReasonForImmunizationList.isDisplayed();
+return ReasonForImmunizationList;
+}
+
+public WebElement verifyEnabled_ReasonForImmunizationList(Properties properties) throws Exception {
+try{
+ReasonForImmunizationList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ReasonForImmunizationList.isEnabled()) {
+throw new Exception("ReasonForImmunizationList is not Enabled");
+}
+return ReasonForImmunizationList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ReasonForImmunizationList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, RecordDoseInfo.PAGE, "ReasonForImmunizationList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_ReasonForImmunizationList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = ReasonForImmunizationList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_ReasonForImmunizationList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = ReasonForImmunizationList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
 public void fill_ProviderTextBox(String expectedValue, long millis) throws Exception {
 ProviderTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -1048,6 +1265,259 @@ if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata
 options.get(inputdata).click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void fill_SDLTextBox(String expectedValue, long millis) throws Exception {
+SDLTextBox.clear();
+if(expectedValue.trim().length()>0){
+SDLTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_SDLTextBox(Properties properties){
+SDLTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SDLTextBox(Properties properties){
+SDLTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_SDLTextBox(){
+return SDLTextBox.getAttribute("value");
+}
+
+public void assertText_SDLTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, SDLTextBox.getText());
+}
+
+public boolean verifyText_SDLTextBox(String expectedValue){
+if(SDLTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_SDLTextBox(String attributeName, String expectedValue){
+if(SDLTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SDLTextBox(WebDriver driver, Properties properties){
+if (getElement_SDLTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(RecordDoseInfo.PAGE, "SDLTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SDLTextBox(driver, properties)==null) return null;
+}
+SDLTextBox.isDisplayed();
+return SDLTextBox;
+}
+
+public WebElement verifyEnabled_SDLTextBox(Properties properties) throws Exception {
+try{
+SDLTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SDLTextBox.isEnabled()) {
+throw new Exception("SDLTextBox is not Enabled");
+}
+return SDLTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SDLTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, RecordDoseInfo.PAGE, "SDLTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_SDLTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SDLTextBox).perform();
+SDLTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SDLButton(Properties properties){
+SDLButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SDLButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SDLButton).click(SDLButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SDLButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SDLButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_SDLButton(String attributeName, String expectedValue){
+if(SDLButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SDLButton(WebDriver driver, Properties properties){
+if (getElement_SDLButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(RecordDoseInfo.PAGE, "SDLButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SDLButton(driver, properties)==null) return null;
+}
+SDLButton.isDisplayed();
+return SDLButton;
+}
+
+public WebElement verifyEnabled_SDLButton(Properties properties) throws Exception {
+try{
+SDLButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SDLButton.isEnabled()) {
+throw new Exception("SDLButton is not Enabled");
+}
+return SDLButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SDLButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, RecordDoseInfo.PAGE, "SDLButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public boolean verifyAttribute_SDLList(String attributeName, String expectedValue){
+if(SDLList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SDLList(WebDriver driver, Properties properties){
+if (getElement_SDLList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(RecordDoseInfo.PAGE, "SDLList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SDLList(driver, properties)==null) return null;
+}
+SDLList.isDisplayed();
+return SDLList;
+}
+
+public WebElement verifyEnabled_SDLList(Properties properties) throws Exception {
+try{
+SDLList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SDLList.isEnabled()) {
+throw new Exception("SDLList is not Enabled");
+}
+return SDLList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SDLList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, RecordDoseInfo.PAGE, "SDLList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_SDLList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = SDLList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_SDLList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = SDLList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SkipButton(Properties properties){
+SkipButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SkipButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(SkipButton).click(SkipButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_SkipButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", SkipButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_SkipButton(String attributeName, String expectedValue){
+if(SkipButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_SkipButton(WebDriver driver, Properties properties){
+if (getElement_SkipButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(RecordDoseInfo.PAGE, "SkipButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_SkipButton(driver, properties)==null) return null;
+}
+SkipButton.isDisplayed();
+return SkipButton;
+}
+
+public WebElement verifyEnabled_SkipButton(Properties properties) throws Exception {
+try{
+SkipButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!SkipButton.isEnabled()) {
+throw new Exception("SkipButton is not Enabled");
+}
+return SkipButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_SkipButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, RecordDoseInfo.PAGE, "SkipButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -1105,6 +1575,18 @@ test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
+action = "RecordDoseInfo [ReasonForImmunizationTextBox]";
+if (verifyPresent_ReasonForImmunizationTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "RecordDoseInfo [ReasonForImmunizationButton]";
+if (verifyPresent_ReasonForImmunizationButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
 action = "RecordDoseInfo [ProviderTextBox]";
 if (verifyPresent_ProviderTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
@@ -1113,6 +1595,24 @@ test.pass(action + " - verified");
 }
 action = "RecordDoseInfo [ProviderButton]";
 if (verifyPresent_ProviderButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "RecordDoseInfo [SDLTextBox]";
+if (verifyPresent_SDLTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "RecordDoseInfo [SDLButton]";
+if (verifyPresent_SDLButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "RecordDoseInfo [SkipButton]";
+if (verifyPresent_SkipButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

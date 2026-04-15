@@ -194,7 +194,7 @@ public class SpecifyAgentsActions extends BaseAction {
 			if (Agent.equalsIgnoreCase("NA")) {
 				test.pass(action + " - skipped");
 			} else {
-				SpecifyAgents.click_ImmunizingAgentButton(properties);
+				SpecifyAgents.click_ImmunizingAgentButton(properties);				
 				if(SpecifyAgents.verifyPresent_ImmunizingAgentList(driver, properties)==null) {
 					test.fail(action + " - not present");
 				}else {
@@ -205,7 +205,7 @@ public class SpecifyAgentsActions extends BaseAction {
 				}
 				
 			}
-			
+			Thread.sleep(properties.waitLong);
 			action = "Specify Agents [LotNumber]";
 			if (LotNumber.equalsIgnoreCase("NA")) {
 				test.pass(action + " - skipped");
