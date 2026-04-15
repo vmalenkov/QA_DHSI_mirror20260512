@@ -126,9 +126,8 @@ public class SpecifyAgentsActions extends BaseAction {
 			throw e;
 		}
 	}
-	
-	public static void AddAgent(WebDriver driver, Properties properties, ExtentTest test)
-			throws Exception {
+
+	public static void AddAgent(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 
@@ -145,8 +144,7 @@ public class SpecifyAgentsActions extends BaseAction {
 		}
 	}
 
-	public static void Accept(WebDriver driver, Properties properties, ExtentTest test)
-			throws Exception {
+	public static void Accept(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 
@@ -163,8 +161,7 @@ public class SpecifyAgentsActions extends BaseAction {
 		}
 	}
 
-	public static void Cancel(WebDriver driver, Properties properties, ExtentTest test)
-			throws Exception {
+	public static void Cancel(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		try {
 
@@ -180,10 +177,9 @@ public class SpecifyAgentsActions extends BaseAction {
 			throw e;
 		}
 	}
-	
-	public static void FillImmDetails(WebDriver driver, Properties properties, ExtentTest test
-			, String Agent, String LotNumber)
-			throws Exception {
+
+	public static void FillImmDetails(WebDriver driver, Properties properties, ExtentTest test, String Agent,
+			String LotNumber) throws Exception {
 		String action = "";
 		try {
 
@@ -192,35 +188,36 @@ public class SpecifyAgentsActions extends BaseAction {
 
 			action = "Specify Agents [Agent]";
 			if (Agent.equalsIgnoreCase("NA")) {
-				test.pass(action + " - skipped");
+				test.info(action + " - skipped");
 			} else {
-				SpecifyAgents.click_ImmunizingAgentButton(properties);				
-				if(SpecifyAgents.verifyPresent_ImmunizingAgentList(driver, properties)==null) {
+				SpecifyAgents.click_ImmunizingAgentButton(properties);
+				if (SpecifyAgents.verifyPresent_ImmunizingAgentList(driver, properties) == null) {
 					test.fail(action + " - not present");
-				}else {
+				} else {
 					SpecifyAgents.select_ImmunizingAgentList(Agent, properties);
 					test.pass(action + " - filled ["
 							+ SpecifyAgents.getElement_ImmunizingAgentTextBox(driver, properties).getAttribute("value")
 							+ "]");
 				}
-				
+
 			}
 			Thread.sleep(properties.waitLong);
 			action = "Specify Agents [LotNumber]";
 			if (LotNumber.equalsIgnoreCase("NA")) {
-				test.pass(action + " - skipped");
+				test.info(action + " - skipped");
 			} else {
 				SpecifyAgents.click_LotNumberButton(properties);
-				if(SpecifyAgents.verifyPresent_LotNumberList(driver, properties)==null) {
+				if (SpecifyAgents.verifyPresent_LotNumberList(driver, properties) == null) {
 					test.fail(action + " - not present");
-				}else {
-					//SpecifyAgents.select_LotNumberList(LotNumber, properties);
-					SpecifyAgents.select_ListByRegex(LotNumber, properties, SpecifyAgents.verifyPresent_LotNumberList(driver, properties));
+				} else {
+					// SpecifyAgents.select_LotNumberList(LotNumber, properties);
+					SpecifyAgents.select_ListByRegex(LotNumber, properties,
+							SpecifyAgents.verifyPresent_LotNumberList(driver, properties));
 					test.pass(action + " - filled ["
 							+ SpecifyAgents.getElement_LotNumberTextBox(driver, properties).getAttribute("value")
 							+ "]");
 				}
-				
+
 			}
 
 		} catch (Exception e) {
@@ -228,29 +225,32 @@ public class SpecifyAgentsActions extends BaseAction {
 			throw e;
 		}
 	}
-	
-	public static void AddAgentAndAccept(WebDriver driver, Properties properties, ExtentTest test
-			, String Agent, String LotNumber)
-			throws Exception {
+
+	public static void AddAgentAndAccept(WebDriver driver, Properties properties, ExtentTest test, String Agent,
+			String LotNumber) throws Exception {
 		String action = "";
 		try {
 
 			action = "Add Agent";
-			appModules.REACT.SpecifyAgentsActions.AddAgent(driver, properties, test);			
-			
-			if (test.getStatus() == Status.PASS) {
-				action = "Validate Specify Agents";
-				appModules.REACT.SpecifyAgentsActions.ValidateSpecifyAgents(driver, test, properties);
-			}
-			
-			if (test.getStatus() == Status.PASS) {
-				action = "Fill Imm Details";
-				appModules.REACT.SpecifyAgentsActions.FillImmDetails(driver, properties, test, Agent, LotNumber);
-			}
-			
-			if (test.getStatus() == Status.PASS) {
-				action = "Accept Changes";
-				appModules.REACT.SpecifyAgentsActions.Accept(driver, properties, test);
+			if (Agent.equalsIgnoreCase("NA")) {
+				test.info(action + " - skipped");
+			} else {
+				appModules.REACT.SpecifyAgentsActions.AddAgent(driver, properties, test);
+
+				if (test.getStatus() == Status.PASS) {
+					action = "Validate Specify Agents";
+					appModules.REACT.SpecifyAgentsActions.ValidateSpecifyAgents(driver, test, properties);
+				}
+
+				if (test.getStatus() == Status.PASS) {
+					action = "Fill Imm Details";
+					appModules.REACT.SpecifyAgentsActions.FillImmDetails(driver, properties, test, Agent, LotNumber);
+				}
+
+				if (test.getStatus() == Status.PASS) {
+					action = "Accept Changes";
+					appModules.REACT.SpecifyAgentsActions.Accept(driver, properties, test);
+				}
 			}
 
 		} catch (Exception e) {

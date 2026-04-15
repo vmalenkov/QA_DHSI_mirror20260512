@@ -1,5 +1,10 @@
 package appModules.REACT;
 
+import java.util.Hashtable;
+import java.util.List;
+
+import org.openqa.selenium.By;
+
 //import java.util.List;
 
 //import org.openqa.selenium.By;
@@ -8,6 +13,8 @@ package appModules.REACT;
 //import org.openqa.selenium.NoSuchElementException;
 //import org.junit.Assert;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+
 //import org.openqa.selenium.WebElement;
 //import org.openqa.selenium.interactions.Actions;
 import com.aventstack.extentreports.ExtentTest;
@@ -402,9 +409,8 @@ public class DashboardActions extends BaseAction {
 			throw e;
 		}
 	}
-	
-	public static void navigateToDashboard(WebDriver driver, Properties properties, ExtentTest test)
-			throws Exception {
+
+	public static void navigateToDashboard(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
 		pageObjects.REACT.Dashboard dashboard = (pageObjects.REACT.Dashboard) BasePage
 				.getWebPage(pageObjects.REACT.Dashboard.PAGE, driver);
@@ -414,8 +420,8 @@ public class DashboardActions extends BaseAction {
 			// modules.getElement_SearchButton(driver, properties));
 			action = "Navigate [Dashboard]";
 
-			dashboard.click_DashboardMenuLink(properties);		
-			test.pass(action + " - clicked");			
+			dashboard.click_DashboardMenuLink(properties);
+			test.pass(action + " - clicked");
 
 		} catch (Exception e) {
 			test.fail("Something went wrong while looking for Guided Work Flow label");
@@ -634,32 +640,47 @@ public class DashboardActions extends BaseAction {
 			throw e;
 		}
 	}
-	
-	public static String  CheckPopUpMessage(WebDriver driver, Properties properties, ExtentTest test)
+
+	public static Hashtable<String, String> CheckPopUpMessages(WebDriver driver, Properties properties, ExtentTest test)
 			throws Exception {
 		String action = "";
-		String ret = "";
-		
+		Hashtable<String, String> ret = new Hashtable<String, String>();
+
 		pageObjects.REACT.Dashboard dashboard = (pageObjects.REACT.Dashboard) BasePage
 				.getWebPage(pageObjects.REACT.Dashboard.PAGE, driver);
 
 		try {
-			// ((JavascriptExecutor)driver).executeScript("arguments[0].blur();",
-			// modules.getElement_SearchButton(driver, properties));
-			action = "Pop Up Modal [Message]";
-			
-			if(dashboard.verifyPresent_PopupMessageLabel(driver, properties) == null) {
+			action = "Pop Up Modals [Message]";
+
+			// List<WebElement> options =
+			// driver.findElements(By.xpath("//div[@class='p-toast-detail']"));
+
+			if (dashboard.verifyPresent_PopupMessageLabel(driver, properties) == null) {
 				test.info(action + " - not found");
-			}else {
-				ret = dashboard.getText_PopupMessageLabel();
-				test.info(action + " - extracted [" + ret + "]");
-			}			
+			} else {
+				List<WebElement> wel = driver.findElements(
+						By.xpath(dashboard.getXPATH(dashboard.verifyPresent_PopupMessageLabel(driver, properties))));
+
+				System.out.println(action + " - found count [" + wel.size() + "]");
+				test.info(action + " - found count [" + wel.size() + "]");
+				for (int j = 0; j < wel.size(); j++) {
+					System.out.println("[" + j + "] [" + wel.get(j).getText() + "]");
+					ret.put(String.valueOf(j), wel.get(j).getText());
+				}
+			}
+
+//			if(dashboard.verifyPresent_PopupMessageLabel(driver, properties) == null) {
+//				test.info(action + " - not found");
+//			}else {
+//				ret = dashboard.getText_PopupMessageLabel();
+//				test.info(action + " - extracted [" + ret + "]");
+//			}			
 
 		} catch (Exception e) {
 			test.fail("Something went wrong while looking for Guided Work Flow label");
 			throw e;
 		}
-		
+
 		return ret;
 	}
 }

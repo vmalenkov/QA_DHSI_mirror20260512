@@ -1,7 +1,13 @@
 package testCases.REACT;
 
 import java.io.IOException;
+import java.util.Hashtable;
+import java.util.List;
+
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
@@ -13,11 +19,12 @@ import utility.Util;
 
 public class Immunization extends BaseTestCase {
 
-	public String immunizeClientE2EFlow2(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
+	public String immunizeClientE2E(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
 			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder)
 			throws IOException {
 		String action = "";
-		String popup = "";
+		Hashtable <String,String> popups = null;
+		int agentCount = 1;
 		try {
 			result = "Pass";
 
@@ -57,6 +64,10 @@ public class Immunization extends BaseTestCase {
 						,ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)// "DTAP-001"
 						);
 			}
+			
+			if(!ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3).equalsIgnoreCase("NA")) {
+				agentCount=2;
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Add Agent #2 And Accept";
@@ -73,11 +84,13 @@ public class Immunization extends BaseTestCase {
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Check Pop Up";
-				popup = appModules.REACT.DashboardActions.CheckPopUpMessage(driver, properties, test);
+				popups = appModules.REACT.DashboardActions.CheckPopUpMessages(driver, properties, test);
 			}
-
-			if (popup != null && !popup.isBlank() && !popup.toLowerCase().contains("successfully")) {
-				test.fail(action + " - ERROR [" + popup + "]");
+			
+			for(int j=0; j < popups.size();j++) {
+				if(!popups.get(String.valueOf(j)).toLowerCase().contains("successfully")) {
+					test.fail(action + " - ERROR [" + popups.get(String.valueOf(j)) + "]");
+				}
 			}
 
 			if (test.getStatus() == Status.PASS) {
@@ -118,14 +131,18 @@ public class Immunization extends BaseTestCase {
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Check Pop Up";
-				popup = appModules.REACT.DashboardActions.CheckPopUpMessage(driver, properties, test);
+				popups = appModules.REACT.DashboardActions.CheckPopUpMessages(driver, properties, test);
 			}
 
-			if (popup != null && !popup.isBlank() && !popup.toLowerCase().contains("successfully")) {
-				test.fail(action + " - ERROR [" + popup + "]");
+			for(int j=0; j < popups.size();j++) {
+				if(!popups.get(String.valueOf(j)).toLowerCase().contains("successfully")) {
+					test.fail(action + " - ERROR [" + popups.get(String.valueOf(j)) + "]");
+				}
 			}
+			
+			agentCount++;
 
-			for (int i = 1; i < 3; i++) {
+			for (int i = 1; i < agentCount; i++) {
 				
 				test.info("Record Dose Info Page [ Agent #" + i + "]");
 
@@ -160,15 +177,30 @@ public class Immunization extends BaseTestCase {
 					action = "Save Changes [ Agent #" + i + "]";
 					appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 				}
-
+				
 				if (test.getStatus() == Status.PASS) {
 					action = "Check Pop Up [ Agent #" + i + "]";
-					popup = appModules.REACT.DashboardActions.CheckPopUpMessage(driver, properties, test);
+					popups = appModules.REACT.DashboardActions.CheckPopUpMessages(driver, properties, test);
 				}
-
-				if (popup != null && !popup.isBlank() && !popup.toLowerCase().contains("successfully")) {
-					test.fail(action + " - ERROR  [ Agent #" + i + "] [" + popup + "]");
+				
+				boolean isPopuupToGetFound = false;
+				String popuupToGet = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 8);
+				for(int j=0; j < popups.size();j++) {
+					if(!popups.get(String.valueOf(j)).toLowerCase().contains("successfully")) {
+						test.fail(action + " - ERROR [" + popups.get(String.valueOf(j)) + "]");
+					}
+					
+					if(!popuupToGet.equalsIgnoreCase("NA") && popups.get(String.valueOf(j)).indexOf(popuupToGet) > 0) {
+						isPopuupToGetFound = true;						
+					}
 				}
+				if(!popuupToGet.equalsIgnoreCase("NA") && !isPopuupToGetFound) {
+					for(int j=0; j < popups.size();j++) {
+						test.info(action + " [" + popups.get(String.valueOf(j)) + "]");
+					}
+					test.fail(action + " - missing expected [" + popuupToGet + "]");
+				}
+				
 				Thread.sleep(properties.waitImplicit);
 			}
 			
