@@ -23,7 +23,7 @@ public class Immunization extends BaseTestCase {
 			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder)
 			throws IOException {
 		String action = "";
-		Hashtable<String, String> popups = null;
+		Hashtable<String, String> popups = new Hashtable<String, String>();
 		int agentCount = 1;
 		try {
 			result = "Pass";
@@ -87,9 +87,11 @@ public class Immunization extends BaseTestCase {
 				popups = appModules.REACT.DashboardActions.CheckPopUpMessages(driver, properties, test);
 			}
 
-			for (int j = 0; j < popups.size(); j++) {
-				if (!popups.get(String.valueOf(j)).toLowerCase().contains("successfully")) {
-					test.fail(action + " - ERROR [" + popups.get(String.valueOf(j)) + "]");
+			if (test.getStatus() == Status.PASS) {
+				for (int j = 0; j < popups.size(); j++) {
+					if (!popups.get(String.valueOf(j)).toLowerCase().contains("successfully")) {
+						test.fail(action + " - ERROR [" + popups.get(String.valueOf(j)) + "]");
+					}
 				}
 			}
 
@@ -134,9 +136,11 @@ public class Immunization extends BaseTestCase {
 				popups = appModules.REACT.DashboardActions.CheckPopUpMessages(driver, properties, test);
 			}
 
-			for (int j = 0; j < popups.size(); j++) {
-				if (!popups.get(String.valueOf(j)).toLowerCase().contains("successfully")) {
-					test.fail(action + " - ERROR [" + popups.get(String.valueOf(j)) + "]");
+			if (test.getStatus() == Status.PASS) {
+				for (int j = 0; j < popups.size(); j++) {
+					if (!popups.get(String.valueOf(j)).toLowerCase().contains("successfully")) {
+						test.fail(action + " - ERROR [" + popups.get(String.valueOf(j)) + "]");
+					}
 				}
 			}
 
@@ -184,22 +188,25 @@ public class Immunization extends BaseTestCase {
 					popups = appModules.REACT.DashboardActions.CheckPopUpMessages(driver, properties, test);
 				}
 
-				boolean isPopuupToGetFound = false;
-				String popuupToGet = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 8);
-				for (int j = 0; j < popups.size(); j++) {
-					if (!popups.get(String.valueOf(j)).toLowerCase().contains("successfully")) {
-						test.fail(action + " - ERROR [" + popups.get(String.valueOf(j)) + "]");
-					}
-
-					if (!popuupToGet.equalsIgnoreCase("NA") && popups.get(String.valueOf(j)).indexOf(popuupToGet) > 0) {
-						isPopuupToGetFound = true;
-					}
-				}
-				if (!popuupToGet.equalsIgnoreCase("NA") && !isPopuupToGetFound) {
+				if (test.getStatus() == Status.PASS) {
+					boolean isPopuupToGetFound = false;
+					String popuupToGet = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 8);
 					for (int j = 0; j < popups.size(); j++) {
-						test.info(action + " [" + popups.get(String.valueOf(j)) + "]");
+						if (!popups.get(String.valueOf(j)).toLowerCase().contains("successfully")) {
+							test.fail(action + " - ERROR [" + popups.get(String.valueOf(j)) + "]");
+						}
+
+						if (!popuupToGet.equalsIgnoreCase("NA")
+								&& popups.get(String.valueOf(j)).indexOf(popuupToGet) > 0) {
+							isPopuupToGetFound = true;
+						}
 					}
-					test.fail(action + " - missing expected [" + popuupToGet + "]");
+					if (!popuupToGet.equalsIgnoreCase("NA") && !isPopuupToGetFound) {
+						for (int j = 0; j < popups.size(); j++) {
+							test.info(action + " [" + popups.get(String.valueOf(j)) + "]");
+						}
+						test.fail(action + " - missing expected [" + popuupToGet + "]");
+					}
 				}
 
 				Thread.sleep(properties.waitImplicit);
@@ -225,7 +232,7 @@ public class Immunization extends BaseTestCase {
 			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder)
 			throws IOException {
 		String action = "";
-		Hashtable<String, String> popups = null;
+		Hashtable<String, String> popups = new Hashtable<String, String>();
 
 		try {
 			result = "Pass";
@@ -260,6 +267,36 @@ public class Immunization extends BaseTestCase {
 					test.fail(action + " - nothing to expand");
 				}
 			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate Imm Summary Value [Agent #1]";
+				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Agent #1"
+						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));
+				
+				action = "Validate Imm Summary Value [Trade Name #1]";
+				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Trade Name #1"
+						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 9));
+				
+				action = "Validate Imm Summary Value [Dosage #1]";
+				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Dosage #1"
+						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 10));
+				
+				action = "Validate Imm Summary Value [Agent #2]";
+				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Agent #2"
+						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+				
+				action = "Validate Imm Summary Value [Trade Name #2]";
+				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Trade Name #2"
+						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 11));
+				
+				action = "Validate Imm Summary Value [Dosage #2]";
+				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Dosage #2"
+						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 12));
+				
+				action = "Validate Imm Summary Value [Site]";
+				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Site"
+						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6));
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Delete Imm Summary Row";
@@ -276,13 +313,16 @@ public class Immunization extends BaseTestCase {
 				popups = appModules.REACT.DashboardActions.CheckPopUpMessages(driver, properties, test);
 			}
 
-			if (popups.size() == 0) {
-				test.fail(action + " - no Imm Delete Confirmation PopuUp");
-			} else {
-				for (int j = 0; j < popups.size(); j++) {
-					if (popups.get(String.valueOf(j)).toLowerCase().contains("successfully deleted")) {
-						test.pass(action + " - Imm Delete Confirmation PopuUp [" + popups.get(String.valueOf(j)) + "]");
-						break;
+			if (test.getStatus() == Status.PASS) {
+				if (popups.size() == 0) {
+					test.fail(action + " - no Imm Delete Confirmation PopuUp");
+				} else {
+					for (int j = 0; j < popups.size(); j++) {
+						if (popups.get(String.valueOf(j)).toLowerCase().contains("successfully deleted")) {
+							test.pass(action + " - Imm Delete Confirmation PopuUp [" + popups.get(String.valueOf(j))
+									+ "]");
+							break;
+						}
 					}
 				}
 			}

@@ -22,6 +22,9 @@ public static final String ObjectRepositoryJSON = "../TAF/common/locators_REACTI
 @SearchWith (inPage = IPSummary.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmSummaryPanelWebElement")
 private WebElement ImmSummaryPanelWebElement;
 
+@SearchWith (inPage = IPSummary.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmSummaryPanelCellLabel")
+private WebElement ImmSummaryPanelCellLabel;
+
 @SearchWith (inPage = IPSummary.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ExpandImmRowButton")
 private WebElement ExpandImmRowButton;
 
@@ -102,6 +105,86 @@ return waitForObject(driver, properties, IPSummary.PAGE, "ImmSummaryPanelWebElem
 }catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
 return null;
 }
+}
+
+public void click_ImmSummaryPanelCellLabel(Properties properties){
+ImmSummaryPanelCellLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmSummaryPanelCellLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImmSummaryPanelCellLabel).click(ImmSummaryPanelCellLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmSummaryPanelCellLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ImmSummaryPanelCellLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ImmSummaryPanelCellLabel(){
+return ImmSummaryPanelCellLabel.getText();
+}
+
+public void assertText_ImmSummaryPanelCellLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ImmSummaryPanelCellLabel.getText());
+}
+
+public boolean verifyText_ImmSummaryPanelCellLabel(String expectedValue){
+if(ImmSummaryPanelCellLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ImmSummaryPanelCellLabel(String attributeName, String expectedValue){
+if(ImmSummaryPanelCellLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ImmSummaryPanelCellLabel(WebDriver driver, Properties properties){
+if (getElement_ImmSummaryPanelCellLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(IPSummary.PAGE, "ImmSummaryPanelCellLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ImmSummaryPanelCellLabel(driver, properties)==null) return null;
+}
+ImmSummaryPanelCellLabel.isDisplayed();
+return ImmSummaryPanelCellLabel;
+}
+
+public WebElement verifyEnabled_ImmSummaryPanelCellLabel(Properties properties) throws Exception {
+try{
+ImmSummaryPanelCellLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ImmSummaryPanelCellLabel.isEnabled()) {
+throw new Exception("ImmSummaryPanelCellLabel is not Enabled");
+}
+return ImmSummaryPanelCellLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ImmSummaryPanelCellLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, IPSummary.PAGE, "ImmSummaryPanelCellLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ImmSummaryPanelCellLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImmSummaryPanelCellLabel).perform();
+ImmSummaryPanelCellLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
 
 public void click_ExpandImmRowButton(Properties properties){
@@ -511,6 +594,12 @@ String action = "";
 try {
 action = "IPSummary [ImmSummaryPanelWebElement]";
 if (verifyPresent_ImmSummaryPanelWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "IPSummary [ImmSummaryPanelCellLabel]";
+if (verifyPresent_ImmSummaryPanelCellLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
