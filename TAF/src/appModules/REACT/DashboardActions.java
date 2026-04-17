@@ -652,9 +652,6 @@ public class DashboardActions extends BaseAction {
 		try {
 			action = "Pop Up Modals [Message]";
 
-			// List<WebElement> options =
-			// driver.findElements(By.xpath("//div[@class='p-toast-detail']"));
-
 			if (dashboard.verifyPresent_PopupMessageLabel(driver, properties) == null) {
 				test.info(action + " - not found");
 			} else {
@@ -665,19 +662,13 @@ public class DashboardActions extends BaseAction {
 				test.info(action + " - found count [" + wel.size() + "]");
 				for (int j = 0; j < wel.size(); j++) {
 					System.out.println("[" + j + "] [" + wel.get(j).getText() + "]");
+					test.info(action + " - [" + j + "] [" + wel.get(j).getText() + "]");
 					ret.put(String.valueOf(j), wel.get(j).getText());
 				}
-			}
-
-//			if(dashboard.verifyPresent_PopupMessageLabel(driver, properties) == null) {
-//				test.info(action + " - not found");
-//			}else {
-//				ret = dashboard.getText_PopupMessageLabel();
-//				test.info(action + " - extracted [" + ret + "]");
-//			}			
+			}	
 
 		} catch (Exception e) {
-			test.fail("Something went wrong while looking for Guided Work Flow label");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 
