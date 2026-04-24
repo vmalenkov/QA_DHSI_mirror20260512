@@ -674,4 +674,33 @@ public class DashboardActions extends BaseAction {
 
 		return ret;
 	}
+	
+	public static void NavigateToImmunizeClientMenu(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		pageObjects.REACT.Dashboard dashboard = (pageObjects.REACT.Dashboard) BasePage
+				.getWebPage(pageObjects.REACT.Dashboard.PAGE, driver);
+
+		try {			
+			action = "Navigate [Immunization Menu]";
+			
+			if(dashboard.verifyPresent_ImmunizationMenuLink(driver, properties)==null) {
+				test.fail(action + " - not present");
+			}else {
+				dashboard.click_ImmunizationMenuLink(properties);
+				test.pass(action + " - clicked");
+				
+				action = "Navigate [Immunize Client Sub-Menu]";
+				if(dashboard.verifyPresent_ImmunizeClientSubMenuLink(driver, properties)==null) {
+					test.fail(action + " - not present");
+				}else {
+					dashboard.click_ImmunizeClientSubMenuLink(properties);
+					test.pass(action + " - clicked");
+				}
+			}			
+
+		} catch (Exception e) {
+			test.fail("Something went wrong while looking for Guided Work Flow label");
+			throw e;
+		}
+	}
 }

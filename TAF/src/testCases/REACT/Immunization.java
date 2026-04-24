@@ -30,26 +30,56 @@ public class Immunization extends BaseTestCase {
 
 			// Pre-Requisit: Client is fount by HCN
 			action = "Navigate Client Ditails";
+			test.info(action);
 			appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Validate Client Details Page";
 				appModules.REACT.ClientDetailsActions.ValidateClientDetails(driver, test, properties);
-			}
+			}			
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Navigate Imm Profile";
+				test.info(action);
+				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+			}		
+			
+			//if the Client is in a valid MEI, extra page will be present
+			if (test.getStatus() == Status.PASS) {
+				action = "Navigate Select ImmEvent or Specify Agents Default";
+				test.info(action);
 				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 			}
-
+			
 			if (test.getStatus() == Status.PASS) {
-				action = "Validate Imm Profile";
-				appModules.REACT.ImmProfileActions.ValidateImmProfile(driver, test, properties);
-			}
-
-			if (test.getStatus() == Status.PASS) {
-				action = "Navigate  Specify Agents Default";
-				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+				action = "Validate Select ImmEvent";
+				if(appModules.REACT.IPSelectImmEventActions.IsIPSelectImmEventNavigated(driver, test, properties)) {
+					String MIEventID = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 13);
+					if(MIEventID.equalsIgnoreCase("NA")) {
+						action = "Select Immunize Client";
+						test.info(action);
+					}else {
+						action = "Select Immunize Client as part of a Mass Immunization Event";
+						test.info(action);
+						appModules.REACT.IPSelectImmEventActions.SelectImmClientByMIE(driver, properties, test);
+						
+						if (test.getStatus() == Status.PASS) {
+							action = "Validate Select Mass Immunization Event SubSection";
+							test.info(action);
+							appModules.REACT.IPSelectImmEventActions.ValidateSelectMassImmunizationEventSubSection(driver, test, properties);
+						}
+						
+						if (test.getStatus() == Status.PASS) {
+							action = "Select Event [" + MIEventID + "]";
+							test.info(action);
+							appModules.REACT.IPSelectImmEventActions.SelectMIEvent(driver, properties, test, MIEventID);
+						}
+					}
+					
+					action = "Navigate Specify Agents Default";
+					test.info(action);
+					appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+				}
 			}
 
 			if (test.getStatus() == Status.PASS) {
@@ -79,6 +109,7 @@ public class Immunization extends BaseTestCase {
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Save Changes";
+				test.info(action);
 				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 			}
 
@@ -128,6 +159,7 @@ public class Immunization extends BaseTestCase {
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Save Changes";
+				test.info(action);
 				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 			}
 
@@ -180,6 +212,7 @@ public class Immunization extends BaseTestCase {
 
 				if (test.getStatus() == Status.PASS) {
 					action = "Save Changes [ Agent #" + i + "]";
+					test.info(action);
 					appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 				}
 
