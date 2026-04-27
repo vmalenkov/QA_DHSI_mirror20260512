@@ -3561,30 +3561,30 @@ builder.moveToElement(RO9200BLink).perform();
 RO9200BLink.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
-public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
-String action = "";
-try {
-action = "INV_ReportsPg [PageTitleLabel]";
-if (verifyPresent_PageTitleLabel(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportsPg [InventorySectionLabel]";
-if (verifyPresent_InventorySectionLabel(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-action = "INV_ReportsPg [InventoryReportsButton]";
-if (verifyPresent_InventoryReportsButton(driver, properties) == null) {
-test.fail(action + " - not present");
-} else {
-test.pass(action + " - verified");
-}
-} catch (Exception e) {
-test.fail(action + " - failed");
-throw e;
-}}
+//public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
+//String action = "";
+//try {
+//action = "INV_ReportsPg [PageTitleLabel]";
+//if (verifyPresent_PageTitleLabel(driver, properties) == null) {
+//test.fail(action + " - not present");
+//} else {
+//test.pass(action + " - verified");
+//}
+//action = "INV_ReportsPg [InventorySectionLabel]";
+//if (verifyPresent_InventorySectionLabel(driver, properties) == null) {
+//test.fail(action + " - not present");
+//} else {
+//test.pass(action + " - verified");
+//}
+//action = "INV_ReportsPg [InventoryReportsButton]";
+//if (verifyPresent_InventoryReportsButton(driver, properties) == null) {
+//test.fail(action + " - not present");
+//} else {
+//test.pass(action + " - verified");
+//}
+//} catch (Exception e) {
+//test.fail(action + " - failed");
+//throw e;
+//}}
 
 }

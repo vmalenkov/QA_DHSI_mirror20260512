@@ -8,60 +8,30 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
+
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.Properties;
 import utility.Util;
 
-public class IMM_CORO0002Action extends BaseAction {
+public class IMM_CORO0002Action extends IMMAction {
 
 	public static void CORO0002(WebDriver driver, Properties properties, ExtentTest test, String school,
 			String clientList, String headerFooter, String address, String invalidStatus, String suspDate,
 			String returnDate, String consentBox, String OIID) throws Exception {
 		String action = "";
-		boolean isPass = true;
 
 		pageObjects.Panorama.IMM_Reports reports = (pageObjects.Panorama.IMM_Reports) BasePage
 				.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
-		pageObjects.Panorama.IMMPage iMMPage = (pageObjects.Panorama.IMMPage) BasePage
-				.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
-		pageObjects.Panorama.IMMPage258 iMMPage258 = (pageObjects.Panorama.IMMPage258) BasePage
-				.getWebPage(pageObjects.Panorama.IMMPage258.PAGE, driver);
+
 		Util.initResultSwitch(true);
 		try {
 
 			action = "Navigate to Standard Reports Page";
-			try {
-				iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
-			} catch (ElementNotVisibleException e1) {
-				iMMPage.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
-				Thread.sleep(properties.waitShort);
-				iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
-			} catch (NoSuchElementException e1) {
-				try {
-					iMMPage258.click_StandardReportsLink_JavascriptExecutor(driver, properties);
-				} catch (ElementNotVisibleException e2) {
-					iMMPage258.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
-					Thread.sleep(properties.waitShort);
-					iMMPage258.click_StandardReportsLink_JavascriptExecutor(driver, properties);
-				}
-			}
-
-			if (Util.isAlertPresent(driver)) {
-				System.out.println(Util.isAlertPresent(driver));
-				properties.driver.switchTo().alert().accept();
-				Thread.sleep(properties.waitLong * 2);
-			}
-
-			if (reports.verifyPresent_StandardReportsLabel(driver, properties) != null) {
-				if (reports.verifyText_StandardReportsLabel(reports.defaultvalue_StandardReportsLabel())) {
-					test.pass(action + " - verified");
-				} else {
-					test.fail(action + " - Title [" + reports.getText_StandardReportsLabel()
-							+ "] doesn't match expected [" + reports.defaultvalue_StandardReportsLabel() + "]");
-				}
-			} else {
-				test.fail(action + " - not present");
+			NavigateReports(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				return;
 			}
 
 			action = "Click Immunization Standard reports folder";
@@ -70,6 +40,7 @@ public class IMM_CORO0002Action extends BaseAction {
 				test.pass(action + " - clicked");
 			} else {
 				test.fail(action + " - not present");
+				return;
 			}
 
 			Thread.sleep(properties.waitShort);
@@ -119,25 +90,25 @@ public class IMM_CORO0002Action extends BaseAction {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
-			}	
-			
+			}
+
 			action = "Select Forecast Querie value";
 			if (reports.verifyPresent_CORO0002SelectSchoolList(driver, properties) != null
 					&& reports.verifyPresent_CORO0002SelectSchoolButton(driver, properties) != null) {
-				
+
 				((JavascriptExecutor) driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				Thread.sleep(properties.waitShort);
-				
+
 				reports.selectbyind_CORO0002AvailableSchoolList(0, properties);
-				
+
 				reports.click_CORO0002SelectSchoolButton(properties);
-				
+
 				test.pass(action + " - selected");
 			} else {
 				test.fail(action + " - not present");
 			}
 
-			//Thread.sleep(Properties.waitLong);
+			// Thread.sleep(Properties.waitLong);
 			reports.getElement_CORO0002AvailableClientListTextBox(driver, properties);
 			action = "Verify Available Client Lists text box";
 			if (reports.verifyPresent_CORO0002AvailableClientListTextBox(driver, properties) != null) {
@@ -145,7 +116,7 @@ public class IMM_CORO0002Action extends BaseAction {
 			} else {
 				test.fail(action + " - not present");
 			}
-			
+
 			reports.getElement_CORO0002SelectedClientListTextBox(driver, properties);
 			action = "Verify Selected Client List text box";
 			if (reports.verifyPresent_CORO0002SelectedClientListTextBox(driver, properties) != null) {
@@ -161,20 +132,22 @@ public class IMM_CORO0002Action extends BaseAction {
 			} else {
 				test.fail(action + " - not present");
 			}
-			reports.getElement_CORO0002AvailableClientListTextBox(driver, properties);	
-			
+			reports.getElement_CORO0002AvailableClientListTextBox(driver, properties);
+
 			action = "Select Client list value";
-			if (reports.verifyPresent_CORO0002SelectSchoolList(driver, properties) != null &&
-					reports.verifyPresent_CORO0002SelectSchoolButton(driver, properties) != null &&
-					reports.waitForElement(driver, reports.getElement_CORO0002AvailableClientListWebElement(driver, properties), properties) != null) {
-				
+			if (reports.verifyPresent_CORO0002SelectSchoolList(driver, properties) != null
+					&& reports.verifyPresent_CORO0002SelectSchoolButton(driver, properties) != null
+					&& reports.waitForElement(driver,
+							reports.getElement_CORO0002AvailableClientListWebElement(driver, properties),
+							properties) != null) {
+
 				((JavascriptExecutor) driver).executeScript("window.scrollTo(document.body.scrollHeight,0)");
 				Thread.sleep(properties.waitShort);
-				
+
 				reports.selectbyind_CORO0002AvailableClientListList(0, properties);
-				
+
 				reports.click_CORO0002SelectClientListButton(properties);
-				
+
 				test.pass(action + " - selected");
 			} else {
 				test.fail(action + " - not present");

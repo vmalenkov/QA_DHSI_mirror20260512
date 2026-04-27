@@ -12,60 +12,28 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
+
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.Properties;
 import utility.Util;
 
-public class IMM_RO7300BAction extends BaseAction {
+public class IMM_RO7300BAction extends IMMAction {
 
 	public static void RO7300B(WebDriver driver, Properties properties, ExtentTest test, String queryID, String HCN,
 			String clientID, String grade, String phone, String address, String parent, String disease, String history)
 			throws Exception {
-		String action = "";		
+		String action = "";
 
 		pageObjects.Panorama.IMM_Reports reports = (pageObjects.Panorama.IMM_Reports) BasePage
 				.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
-		pageObjects.Panorama.IMMPage iMMPage = (pageObjects.Panorama.IMMPage) BasePage
-				.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
-		pageObjects.Panorama.IMMPage258 iMMPage258 = (pageObjects.Panorama.IMMPage258) BasePage
-				.getWebPage(pageObjects.Panorama.IMMPage258.PAGE, driver);
 		Util.initResultSwitch(true);
 		try {
 			action = "Navigate to Standard Reports Page";
-			try {
-				iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
-			} catch (ElementNotVisibleException e1) {
-				iMMPage.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
-				Thread.sleep(properties.waitShort);
-				iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
-			} catch (NoSuchElementException e1) {
-				try {
-					iMMPage258.click_StandardReportsLink_JavascriptExecutor(driver, properties);
-				} catch (ElementNotVisibleException e2) {
-					iMMPage258.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
-					Thread.sleep(properties.waitShort);
-					iMMPage258.click_StandardReportsLink_JavascriptExecutor(driver, properties);
-				}
-			}
-
-			if (Util.isAlertPresent(driver)) {
-				System.out.println(Util.isAlertPresent(driver));
-				properties.driver.switchTo().alert().accept();
-				Thread.sleep(properties.waitLong * 2);
-			}
-			
-			BasePage.waitForPageLoaded(new WebDriverWait(driver, Duration.ofSeconds(30)));
-
-			if (reports.verifyPresent_StandardReportsLabel(driver, properties) != null) {
-				if (reports.verifyText_StandardReportsLabel(reports.defaultvalue_StandardReportsLabel())) {
-					test.pass(action + " - verified");
-				} else {
-					test.fail(action + " - Title [" + reports.getText_StandardReportsLabel()
-							+ "] doesn't match expected [" + reports.defaultvalue_StandardReportsLabel() + "]");
-				}
-			} else {
-				test.fail(action + " - not present");
+			NavigateReports(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				return;
 			}
 
 			action = "Click Immunization Standard reports folder";
@@ -74,6 +42,7 @@ public class IMM_RO7300BAction extends BaseAction {
 				test.pass(action + " - clicked");
 			} else {
 				test.fail(action + " - not present");
+				return;
 			}
 
 			Thread.sleep(properties.waitShort);
@@ -450,7 +419,7 @@ public class IMM_RO7300BAction extends BaseAction {
 
 			pageObjects.Panorama.IMM_Reports reports24 = (pageObjects.Panorama.IMM_Reports) BasePage
 					.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
-			
+
 			action = "Verify Include  Imms History and Meningococcal flag for ISPA drop down";
 			if (reports24.verifyPresent_RO7300BHistoryList(driver, properties) != null) {
 				test.pass(action + " - verified");

@@ -8,12 +8,14 @@ import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
+
 import appModules.BaseAction;
 import pageObjects.BasePage;
 import utility.Properties;
 import utility.Util;
 
-public class IMM_RO7030BAction extends BaseAction {
+public class IMM_RO7030BAction extends IMMAction {
 
 	public static void RO7030B(WebDriver driver, Properties properties, ExtentTest test, String school, String grade,
 			String dobFrom, String dobTo, String groupBy, String notCompliant, String showClientList) throws Exception {
@@ -21,44 +23,13 @@ public class IMM_RO7030BAction extends BaseAction {
 
 		pageObjects.Panorama.IMM_Reports reports = (pageObjects.Panorama.IMM_Reports) BasePage
 				.getWebPage(pageObjects.Panorama.IMM_Reports.PAGE, driver);
-		pageObjects.Panorama.IMMPage iMMPage = (pageObjects.Panorama.IMMPage) BasePage
-				.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
-		pageObjects.Panorama.IMMPage258 iMMPage258 = (pageObjects.Panorama.IMMPage258) BasePage
-				.getWebPage(pageObjects.Panorama.IMMPage258.PAGE, driver);
+
 		Util.initResultSwitch(true);
 		try {
 			action = "Navigate to Standard Reports Page";
-			try {
-				iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
-			} catch (ElementNotVisibleException e1) {
-				iMMPage.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
-				Thread.sleep(properties.waitShort);
-				iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
-			} catch (NoSuchElementException e1) {
-				try {
-					iMMPage258.click_StandardReportsLink_JavascriptExecutor(driver, properties);
-				} catch (ElementNotVisibleException e2) {
-					iMMPage258.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
-					Thread.sleep(properties.waitShort);
-					iMMPage258.click_StandardReportsLink_JavascriptExecutor(driver, properties);
-				}
-			}
-
-			if (Util.isAlertPresent(driver)) {
-				System.out.println(Util.isAlertPresent(driver));
-				properties.driver.switchTo().alert().accept();
-				Thread.sleep(properties.waitLong * 2);
-			}
-
-			if (reports.verifyPresent_StandardReportsLabel(driver, properties) != null) {
-				if (reports.verifyText_StandardReportsLabel(reports.defaultvalue_StandardReportsLabel())) {
-					test.pass(action + " - verified");
-				} else {
-					test.fail(action + " - Title [" + reports.getText_StandardReportsLabel()
-							+ "] doesn't match expected [" + reports.defaultvalue_StandardReportsLabel() + "]");
-				}
-			} else {
-				test.fail(action + " - not present");
+			NavigateReports(driver, properties, test);
+			if (test.getStatus() != Status.PASS) {
+				return;
 			}
 
 			action = "Click Immunization Standard reports folder";
@@ -67,6 +38,7 @@ public class IMM_RO7030BAction extends BaseAction {
 				test.pass(action + " - clicked");
 			} else {
 				test.fail(action + " - not present");
+				return;
 			}
 
 			Thread.sleep(properties.waitShort);
