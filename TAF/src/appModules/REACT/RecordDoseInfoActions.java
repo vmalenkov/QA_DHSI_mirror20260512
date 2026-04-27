@@ -144,7 +144,108 @@ public class RecordDoseInfoActions extends BaseAction {
 			throw e;
 		}
 	}
-	
+
+	public static void ValidateRecordDoseInfoViaEvent(WebDriver driver, ExtentTest test, Properties properties)
+			throws Exception {
+		String action = "";
+		boolean isPass = true;
+		try {
+			pageObjects.REACT.RecordDoseInfoViaEvent RecordDoseInfoViaEvent = (pageObjects.REACT.RecordDoseInfoViaEvent) BasePage
+					.getWebPage(pageObjects.REACT.RecordDoseInfoViaEvent.PAGE, driver);
+
+			action = "RecordDoseInfoViaEvent [AgentLabel]";
+			if (RecordDoseInfoViaEvent.verifyPresent_AgentLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "RecordDoseInfoViaEvent [TradeNameLabel]";
+			if (RecordDoseInfoViaEvent.verifyPresent_TradeNameLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "RecordDoseInfoViaEvent [LotNumberLabel]";
+			if (RecordDoseInfoViaEvent.verifyPresent_LotNumberLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "RecordDoseInfoViaEvent [RouteTextBox]";
+			if (RecordDoseInfoViaEvent.verifyPresent_RouteTextBox(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "RecordDoseInfoViaEvent [RouteButton]";
+			if (RecordDoseInfoViaEvent.verifyPresent_RouteButton(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "RecordDoseInfoViaEvent [SiteTextBox]";
+			if (RecordDoseInfoViaEvent.verifyPresent_SiteTextBox(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "RecordDoseInfoViaEvent [SiteButton]";
+			if (RecordDoseInfoViaEvent.verifyPresent_SiteButton(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "RecordDoseInfoViaEvent [ReasonForImmunizationTextBox]";
+			if (RecordDoseInfoViaEvent.verifyPresent_ReasonForImmunizationTextBox(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "RecordDoseInfoViaEvent [ReasonForImmunizationButton]";
+			if (RecordDoseInfoViaEvent.verifyPresent_ReasonForImmunizationButton(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "RecordDoseInfoViaEvent [ProviderTextBox]";
+			if (RecordDoseInfoViaEvent.verifyPresent_ProviderTextBox(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "RecordDoseInfoViaEvent [ProviderButton]";
+			if (RecordDoseInfoViaEvent.verifyPresent_ProviderButton(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "RecordDoseInfoViaEvent [SkipButton]";
+			if (RecordDoseInfoViaEvent.verifyPresent_SkipButton(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			if (test.getStatus() != Status.PASS) {
+				BaseAction.takeScreenShot(action, test, driver, reportFolder);
+			}
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+
 	public static void FillRoute(WebDriver driver, Properties properties, ExtentTest test, String Route)
 			throws Exception {
 		String action = "";
@@ -157,7 +258,7 @@ public class RecordDoseInfoActions extends BaseAction {
 			if (Route.equalsIgnoreCase("NA")) {
 				test.pass(action + " - skipped");
 			} else {
-				
+
 				if (RecordDoseInfo.verifyPresent_RouteTextBox(driver, properties) == null) {
 					test.fail(action + " - not present");
 				} else {
@@ -172,7 +273,7 @@ public class RecordDoseInfoActions extends BaseAction {
 			throw e;
 		}
 	}
-	
+
 	public static void SelectRoute(WebDriver driver, Properties properties, ExtentTest test, String Route)
 			throws Exception {
 		String action = "";
@@ -230,9 +331,9 @@ public class RecordDoseInfoActions extends BaseAction {
 			throw e;
 		}
 	}
-	
-	public static void SelectReasonForImmunization(WebDriver driver, Properties properties, ExtentTest test, String ReasonForImmunization)
-			throws Exception {
+
+	public static void SelectReasonForImmunization(WebDriver driver, Properties properties, ExtentTest test,
+			String ReasonForImmunization) throws Exception {
 		String action = "";
 		try {
 
@@ -249,8 +350,8 @@ public class RecordDoseInfoActions extends BaseAction {
 				} else {
 					RecordDoseInfo.select_ListByRegex(ReasonForImmunization, properties,
 							RecordDoseInfo.verifyPresent_ReasonForImmunizationList(driver, properties));
-					test.pass(action + " - filled ["
-							+ RecordDoseInfo.getElement_ReasonForImmunizationTextBox(driver, properties).getAttribute("value") + "]");
+					test.pass(action + " - filled [" + RecordDoseInfo
+							.getElement_ReasonForImmunizationTextBox(driver, properties).getAttribute("value") + "]");
 				}
 
 			}
@@ -284,6 +385,57 @@ public class RecordDoseInfoActions extends BaseAction {
 				}
 
 			}
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void Skip(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.REACT.RecordDoseInfoViaEvent RecordDoseInfoViaEvent = (pageObjects.REACT.RecordDoseInfoViaEvent) BasePage
+					.getWebPage(pageObjects.REACT.RecordDoseInfoViaEvent.PAGE, driver);
+
+			action = "Record Dose Info [Skip]";
+			RecordDoseInfoViaEvent.click_SkipButton(properties);
+			test.pass(action + " - clicked");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void SkipImmCancel(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.REACT.RecordDoseInfoViaEvent RecordDoseInfoViaEvent = (pageObjects.REACT.RecordDoseInfoViaEvent) BasePage
+					.getWebPage(pageObjects.REACT.RecordDoseInfoViaEvent.PAGE, driver);
+
+			action = "Record Dose Info [SkipImmCancel Button]";
+			RecordDoseInfoViaEvent.click_SkipImmCancelButton(properties);
+			test.pass(action + " - clicked");
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+	
+	public static void SkipImmContinue(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		try {
+
+			pageObjects.REACT.RecordDoseInfoViaEvent RecordDoseInfoViaEvent = (pageObjects.REACT.RecordDoseInfoViaEvent) BasePage
+					.getWebPage(pageObjects.REACT.RecordDoseInfoViaEvent.PAGE, driver);
+
+			action = "Record Dose Info [SkipImmContinue Button]";
+			RecordDoseInfoViaEvent.click_SkipImmContinueButton(properties);
+			test.pass(action + " - clicked");
+
 		} catch (Exception e) {
 			test.fail(action + " - failed");
 			throw e;

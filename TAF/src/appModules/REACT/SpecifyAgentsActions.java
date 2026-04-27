@@ -24,8 +24,49 @@ public class SpecifyAgentsActions extends BaseAction {
 			pageObjects.REACT.SpecifyAgents SpecifyAgents = (pageObjects.REACT.SpecifyAgents) BasePage
 					.getWebPage(pageObjects.REACT.SpecifyAgents.PAGE, driver);
 
-			action = "SpecifyAgents [DateAdministeredTextBox]";
-			if (SpecifyAgents.verifyPresent_DateAdministeredTextBox(driver, properties) != null) {
+//			action = "SpecifyAgents [DateAdministeredTextBox]";
+//			if (SpecifyAgents.verifyPresent_DateAdministeredTextBox(driver, properties) != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+			action = "SpecifyAgents [TradeNameHeaderLabel]";
+			if (SpecifyAgents.verifyPresent_TradeNameHeaderLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "SpecifyAgents [LotNumberHeaderLabel]";
+			if (SpecifyAgents.verifyPresent_LotNumberHeaderLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "SpecifyAgents [ImmunizingAgentHeaderLabel]";
+			if (SpecifyAgents.verifyPresent_ImmunizingAgentHeaderLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "SpecifyAgents [HoldingPointHeaderLabel]";
+			if (SpecifyAgents.verifyPresent_HoldingPointHeaderLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "SpecifyAgents [HoldingPointLocationHeaderLabel]";
+			if (SpecifyAgents.verifyPresent_HoldingPointLocationHeaderLabel(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			action = "SpecifyAgents [ActionHeaderLabel]";
+			if (SpecifyAgents.verifyPresent_ActionHeaderLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
@@ -113,6 +154,79 @@ public class SpecifyAgentsActions extends BaseAction {
 
 			action = "SpecifyAgents [AcceptButton]";
 			if (SpecifyAgents.verifyPresent_AcceptButton(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}
+
+			if (test.getStatus() != Status.PASS) {
+				BaseAction.takeScreenShot(action, test, driver, reportFolder);
+			}
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		}
+	}
+
+	public static void ValidateSpecifyAgentsByMEI(WebDriver driver, ExtentTest test, Properties properties)
+			throws Exception {
+		String action = "";
+		
+		try {
+			pageObjects.REACT.SpecifyAgents SpecifyAgents = (pageObjects.REACT.SpecifyAgents) BasePage
+					.getWebPage(pageObjects.REACT.SpecifyAgents.PAGE, driver);
+
+			action = "SpecifyAgents [AddAgentButton]";
+			if (SpecifyAgents.verifyPresent_AddAgentButton(driver, properties) != null) {
+				test.pass(action + " - verified");
+			} else {
+				test.fail(action + " - not present");
+			}			
+
+//			action = "SpecifyAgents [TradeNameHeaderLabel]";
+//			if (SpecifyAgents.verifyPresent_TradeNameHeaderLabel(driver, properties) != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+//
+//			action = "SpecifyAgents [LotNumberHeaderLabel]";
+//			if (SpecifyAgents.verifyPresent_LotNumberHeaderLabel(driver, properties) != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+//
+//			action = "SpecifyAgents [ImmunizingAgentHeaderLabel]";
+//			if (SpecifyAgents.verifyPresent_ImmunizingAgentHeaderLabel(driver, properties) != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+//
+//			action = "SpecifyAgents [HoldingPointHeaderLabel]";
+//			if (SpecifyAgents.verifyPresent_HoldingPointHeaderLabel(driver, properties) != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+//
+//			action = "SpecifyAgents [HoldingPointLocationHeaderLabel]";
+//			if (SpecifyAgents.verifyPresent_HoldingPointLocationHeaderLabel(driver, properties) != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+//
+//			action = "SpecifyAgents [ActionHeaderLabel]";
+//			if (SpecifyAgents.verifyPresent_ActionHeaderLabel(driver, properties) != null) {
+//				test.pass(action + " - verified");
+//			} else {
+//				test.fail(action + " - not present");
+//			}
+
+			action = "SpecifyAgents [AgentParameterLabel]";
+			if (SpecifyAgents.verifyPresent_AgentParameterLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");

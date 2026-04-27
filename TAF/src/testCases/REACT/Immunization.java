@@ -24,9 +24,10 @@ public class Immunization extends BaseTestCase {
 			throws IOException {
 		String action = "";
 		Hashtable<String, String> popups = new Hashtable<String, String>();
-		int agentCount = 1;
+		int agentCount = -1;
 		try {
 			result = "Pass";
+			agentCount = Integer.parseInt(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 14));
 
 			// Pre-Requisit: Client is fount by HCN
 			action = "Navigate Client Ditails";
@@ -36,46 +37,49 @@ public class Immunization extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				action = "Validate Client Details Page";
 				appModules.REACT.ClientDetailsActions.ValidateClientDetails(driver, test, properties);
-			}			
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Navigate Imm Profile";
 				test.info(action);
 				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
-			}		
-			
-			//if the Client is in a valid MEI, extra page will be present
+			}
+
+			// if the Client is in a valid MEI, extra page will be present
 			if (test.getStatus() == Status.PASS) {
 				action = "Navigate Select ImmEvent or Specify Agents Default";
 				test.info(action);
 				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 			}
-			
+
+			String MIEventID = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 13);
+
 			if (test.getStatus() == Status.PASS) {
 				action = "Validate Select ImmEvent";
-				if(appModules.REACT.IPSelectImmEventActions.IsIPSelectImmEventNavigated(driver, test, properties)) {
-					String MIEventID = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 13);
-					if(MIEventID.equalsIgnoreCase("NA")) {
+				if (appModules.REACT.IPSelectImmEventActions.IsIPSelectImmEventNavigated(driver, test, properties)) {
+
+					if (MIEventID.equalsIgnoreCase("NA")) {
 						action = "Select Immunize Client";
 						test.info(action);
-					}else {
+					} else {
 						action = "Select Immunize Client as part of a Mass Immunization Event";
 						test.info(action);
 						appModules.REACT.IPSelectImmEventActions.SelectImmClientByMIE(driver, properties, test);
-						
+
 						if (test.getStatus() == Status.PASS) {
 							action = "Validate Select Mass Immunization Event SubSection";
 							test.info(action);
-							appModules.REACT.IPSelectImmEventActions.ValidateSelectMassImmunizationEventSubSection(driver, test, properties);
+							appModules.REACT.IPSelectImmEventActions
+									.ValidateSelectMassImmunizationEventSubSection(driver, test, properties);
 						}
-						
+
 						if (test.getStatus() == Status.PASS) {
 							action = "Select Event [" + MIEventID + "]";
 							test.info(action);
 							appModules.REACT.IPSelectImmEventActions.SelectMIEvent(driver, properties, test, MIEventID);
 						}
 					}
-					
+
 					action = "Navigate Specify Agents Default";
 					test.info(action);
 					appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
@@ -84,27 +88,37 @@ public class Immunization extends BaseTestCase {
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Validate Specify Agents Default";
+				test.info(action);
 				appModules.REACT.SpecifyAgentsActions.ValidateSpecifyAgentsDefault(driver, test, properties);
 			}
 
-			if (test.getStatus() == Status.PASS) {
-				action = "Add Agent #1 And Accept";
-				appModules.REACT.SpecifyAgentsActions.AddAgentAndAccept(driver, properties, test,
-						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)// "DTaP"
-						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)// "DTAP-001"
-				);
-			}
+			if (MIEventID.equalsIgnoreCase("NA")) {
+				if (test.getStatus() == Status.PASS) {
+					action = "Add Agent #1 And Accept";
+					test.info(action);
+					appModules.REACT.SpecifyAgentsActions.AddAgentAndAccept(driver, properties, test,
+							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1)// "DTaP"
+							, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)// "DTAP-001"
+					);
+				}
 
-			if (!ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3).equalsIgnoreCase("NA")) {
-				agentCount = 2;
-			}
+//				if (!ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3).equalsIgnoreCase("NA")) {
+//					agentCount = 2;
+//				}
 
-			if (test.getStatus() == Status.PASS) {
-				action = "Add Agent #2 And Accept";
-				appModules.REACT.SpecifyAgentsActions.AddAgentAndAccept(driver, properties, test,
-						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)// "HB"
-						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)// "X022120"
-				);
+				if (test.getStatus() == Status.PASS) {
+					action = "Add Agent #2 And Accept";
+					appModules.REACT.SpecifyAgentsActions.AddAgentAndAccept(driver, properties, test,
+							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3)// "HB"
+							, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 4)// "X022120"
+					);
+				}
+			} else {
+				if (test.getStatus() == Status.PASS) {
+					action = "Validate Specify Agents By MEI";
+					test.info(action);
+					appModules.REACT.SpecifyAgentsActions.ValidateSpecifyAgentsByMEI(driver, test, properties);
+				}
 			}
 
 			if (test.getStatus() == Status.PASS) {
@@ -182,63 +196,84 @@ public class Immunization extends BaseTestCase {
 
 				test.info("Record Dose Info Page [ Agent #" + i + "]");
 
-				if (test.getStatus() == Status.PASS) {
-					action = "Validate Record Dose Info Page [ Agent #" + i + "]";
-					appModules.REACT.RecordDoseInfoActions.ValidateRecordDoseInfo(driver, test, properties);
-				}
+				if (MIEventID.equalsIgnoreCase("NA")) {
+					if (test.getStatus() == Status.PASS) {
+						action = "Validate Record Dose Info Page [ Agent #" + i + "]";
+						test.info(action);
+						appModules.REACT.RecordDoseInfoActions.ValidateRecordDoseInfo(driver, test, properties);
+					}
 
-				if (test.getStatus() == Status.PASS) {
-					action = "Select Route [ Agent #" + i + "]";
-					appModules.REACT.RecordDoseInfoActions.SelectRoute(driver, properties, test,
-							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5)// "Infiltrate"
-					);
-					// appModules.REACT.RecordDoseInfoActions.FillRoute(driver, properties, test,
-					// "Infiltrate");
-				}
+					if (test.getStatus() == Status.PASS) {
+						action = "Select Route [ Agent #" + i + "]";
+						appModules.REACT.RecordDoseInfoActions.SelectRoute(driver, properties, test,
+								ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5)// "Infiltrate"
+						);
+						// appModules.REACT.RecordDoseInfoActions.FillRoute(driver, properties, test,
+						// "Infiltrate");
+					}
 
-				if (test.getStatus() == Status.PASS) {
-					action = "Select Site [ Agent #" + i + "]";
-					appModules.REACT.RecordDoseInfoActions.SelectSite(driver, properties, test,
-							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6)// "Arm Lt"
-					);
-				}
+					if (test.getStatus() == Status.PASS) {
+						action = "Select Site [ Agent #" + i + "]";
+						appModules.REACT.RecordDoseInfoActions.SelectSite(driver, properties, test,
+								ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6)// "Arm Lt"
+						);
+					}
 
-				if (test.getStatus() == Status.PASS) {
-					action = "Select ReasonForImmunization [ Agent #" + i + "]";
-					appModules.REACT.RecordDoseInfoActions.SelectReasonForImmunization(driver, properties, test,
-							ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 7)// "Routine"
-					);
-				}
+					if (test.getStatus() == Status.PASS) {
+						action = "Select ReasonForImmunization [ Agent #" + i + "]";
+						appModules.REACT.RecordDoseInfoActions.SelectReasonForImmunization(driver, properties, test,
+								ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 7)// "Routine"
+						);
+					}
 
-				if (test.getStatus() == Status.PASS) {
-					action = "Save Changes [ Agent #" + i + "]";
-					test.info(action);
-					appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
-				}
+					if (test.getStatus() == Status.PASS) {
+						action = "Save Changes [ Agent #" + i + "]";
+						test.info(action);
+						appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+					}
 
-				if (test.getStatus() == Status.PASS) {
-					action = "Check Pop Up [ Agent #" + i + "]";
-					popups = appModules.REACT.DashboardActions.CheckPopUpMessages(driver, properties, test);
-				}
+					if (test.getStatus() == Status.PASS) {
+						action = "Check Pop Up [ Agent #" + i + "]";
+						popups = appModules.REACT.DashboardActions.CheckPopUpMessages(driver, properties, test);
+					}
 
-				if (test.getStatus() == Status.PASS) {
-					boolean isPopuupToGetFound = false;
-					String popuupToGet = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 8);
-					for (int j = 0; j < popups.size(); j++) {
-						if (!popups.get(String.valueOf(j)).toLowerCase().contains("successfully")) {
-							test.fail(action + " - ERROR [" + popups.get(String.valueOf(j)) + "]");
+					if (test.getStatus() == Status.PASS) {
+						boolean isPopuupToGetFound = false;
+						String popuupToGet = ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 8);
+						for (int j = 0; j < popups.size(); j++) {
+							if (!popups.get(String.valueOf(j)).toLowerCase().contains("successfully")) {
+								test.fail(action + " - ERROR [" + popups.get(String.valueOf(j)) + "]");
+							}
+
+							if (!popuupToGet.equalsIgnoreCase("NA")
+									&& popups.get(String.valueOf(j)).indexOf(popuupToGet) > 0) {
+								isPopuupToGetFound = true;
+							}
 						}
-
-						if (!popuupToGet.equalsIgnoreCase("NA")
-								&& popups.get(String.valueOf(j)).indexOf(popuupToGet) > 0) {
-							isPopuupToGetFound = true;
+						if (!popuupToGet.equalsIgnoreCase("NA") && !isPopuupToGetFound) {
+							for (int j = 0; j < popups.size(); j++) {
+								test.info(action + " [" + popups.get(String.valueOf(j)) + "]");
+							}
+							test.fail(action + " - missing expected [" + popuupToGet + "]");
 						}
 					}
-					if (!popuupToGet.equalsIgnoreCase("NA") && !isPopuupToGetFound) {
-						for (int j = 0; j < popups.size(); j++) {
-							test.info(action + " [" + popups.get(String.valueOf(j)) + "]");
-						}
-						test.fail(action + " - missing expected [" + popuupToGet + "]");
+				} else {
+					if (test.getStatus() == Status.PASS) {
+						action = "Validate Record Dose Info By Event Page [ Agent #" + i + "]";
+						test.info(action);
+						appModules.REACT.RecordDoseInfoActions.ValidateRecordDoseInfoViaEvent(driver, test, properties);
+					}
+					
+					if (test.getStatus() == Status.PASS) {
+						action = "Skip Record Dose Info By Event Page [ Agent #" + i + "]";
+						test.info(action);
+						appModules.REACT.RecordDoseInfoActions.Skip(driver, properties, test);
+					}
+					
+					if (test.getStatus() == Status.PASS) {
+						action = "Continue Skip Record Dose Info By Event Page [ Agent #" + i + "]";
+						test.info(action);
+						appModules.REACT.RecordDoseInfoActions.SkipImmContinue(driver, properties, test);
 					}
 				}
 
@@ -300,35 +335,35 @@ public class Immunization extends BaseTestCase {
 					test.fail(action + " - nothing to expand");
 				}
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
 				action = "Validate Imm Summary Value [Agent #1]";
-				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Agent #1"
-						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));
-				
+				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Agent #1",
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));
+
 				action = "Validate Imm Summary Value [Trade Name #1]";
-				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Trade Name #1"
-						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 9));
-				
+				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Trade Name #1",
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 9));
+
 				action = "Validate Imm Summary Value [Dosage #1]";
-				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Dosage #1"
-						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 10));
-				
+				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Dosage #1",
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 10));
+
 				action = "Validate Imm Summary Value [Agent #2]";
-				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Agent #2"
-						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
-				
+				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Agent #2",
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3));
+
 				action = "Validate Imm Summary Value [Trade Name #2]";
-				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Trade Name #2"
-						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 11));
-				
+				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Trade Name #2",
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 11));
+
 				action = "Validate Imm Summary Value [Dosage #2]";
-				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Dosage #2"
-						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 12));
-				
+				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Dosage #2",
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 12));
+
 				action = "Validate Imm Summary Value [Site]";
-				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Site"
-						, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6));
+				appModules.REACT.IPSummaryActions.ValidateTableCellValue(driver, properties, test, "Site",
+						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6));
 			}
 
 			if (test.getStatus() == Status.PASS) {

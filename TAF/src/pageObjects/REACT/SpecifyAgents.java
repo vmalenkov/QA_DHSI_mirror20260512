@@ -58,6 +58,27 @@ private WebElement CancelButton;
 @SearchWith (inPage = SpecifyAgents.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AcceptButton")
 private WebElement AcceptButton;
 
+@SearchWith (inPage = SpecifyAgents.PAGE, locatorsFile = ObjectRepositoryJSON, name = "TradeNameHeaderLabel")
+private WebElement TradeNameHeaderLabel;
+
+@SearchWith (inPage = SpecifyAgents.PAGE, locatorsFile = ObjectRepositoryJSON, name = "LotNumberHeaderLabel")
+private WebElement LotNumberHeaderLabel;
+
+@SearchWith (inPage = SpecifyAgents.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ImmunizingAgentHeaderLabel")
+private WebElement ImmunizingAgentHeaderLabel;
+
+@SearchWith (inPage = SpecifyAgents.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HoldingPointHeaderLabel")
+private WebElement HoldingPointHeaderLabel;
+
+@SearchWith (inPage = SpecifyAgents.PAGE, locatorsFile = ObjectRepositoryJSON, name = "HoldingPointLocationHeaderLabel")
+private WebElement HoldingPointLocationHeaderLabel;
+
+@SearchWith (inPage = SpecifyAgents.PAGE, locatorsFile = ObjectRepositoryJSON, name = "ActionHeaderLabel")
+private WebElement ActionHeaderLabel;
+
+@SearchWith (inPage = SpecifyAgents.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AgentParameterLabel")
+private WebElement AgentParameterLabel;
+
 public void fill_DateAdministeredTextBox(String expectedValue, long millis) throws Exception {
 DateAdministeredTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -944,6 +965,566 @@ return waitForObject(driver, properties, SpecifyAgents.PAGE, "AcceptButton");
 return null;
 }
 }
+
+public void click_TradeNameHeaderLabel(Properties properties){
+TradeNameHeaderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_TradeNameHeaderLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(TradeNameHeaderLabel).click(TradeNameHeaderLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_TradeNameHeaderLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", TradeNameHeaderLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_TradeNameHeaderLabel(){
+return TradeNameHeaderLabel.getText();
+}
+
+public void assertText_TradeNameHeaderLabel(String expectedValue){
+Assert.assertEquals(expectedValue, TradeNameHeaderLabel.getText());
+}
+
+public boolean verifyText_TradeNameHeaderLabel(String expectedValue){
+if(TradeNameHeaderLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_TradeNameHeaderLabel(String attributeName, String expectedValue){
+if(TradeNameHeaderLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_TradeNameHeaderLabel(WebDriver driver, Properties properties){
+if (getElement_TradeNameHeaderLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SpecifyAgents.PAGE, "TradeNameHeaderLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_TradeNameHeaderLabel(driver, properties)==null) return null;
+}
+TradeNameHeaderLabel.isDisplayed();
+return TradeNameHeaderLabel;
+}
+
+public WebElement verifyEnabled_TradeNameHeaderLabel(Properties properties) throws Exception {
+try{
+TradeNameHeaderLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!TradeNameHeaderLabel.isEnabled()) {
+throw new Exception("TradeNameHeaderLabel is not Enabled");
+}
+return TradeNameHeaderLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_TradeNameHeaderLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SpecifyAgents.PAGE, "TradeNameHeaderLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_TradeNameHeaderLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(TradeNameHeaderLabel).perform();
+TradeNameHeaderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_LotNumberHeaderLabel(Properties properties){
+LotNumberHeaderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_LotNumberHeaderLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(LotNumberHeaderLabel).click(LotNumberHeaderLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_LotNumberHeaderLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", LotNumberHeaderLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_LotNumberHeaderLabel(){
+return LotNumberHeaderLabel.getText();
+}
+
+public void assertText_LotNumberHeaderLabel(String expectedValue){
+Assert.assertEquals(expectedValue, LotNumberHeaderLabel.getText());
+}
+
+public boolean verifyText_LotNumberHeaderLabel(String expectedValue){
+if(LotNumberHeaderLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_LotNumberHeaderLabel(String attributeName, String expectedValue){
+if(LotNumberHeaderLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_LotNumberHeaderLabel(WebDriver driver, Properties properties){
+if (getElement_LotNumberHeaderLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SpecifyAgents.PAGE, "LotNumberHeaderLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_LotNumberHeaderLabel(driver, properties)==null) return null;
+}
+LotNumberHeaderLabel.isDisplayed();
+return LotNumberHeaderLabel;
+}
+
+public WebElement verifyEnabled_LotNumberHeaderLabel(Properties properties) throws Exception {
+try{
+LotNumberHeaderLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!LotNumberHeaderLabel.isEnabled()) {
+throw new Exception("LotNumberHeaderLabel is not Enabled");
+}
+return LotNumberHeaderLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_LotNumberHeaderLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SpecifyAgents.PAGE, "LotNumberHeaderLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_LotNumberHeaderLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(LotNumberHeaderLabel).perform();
+LotNumberHeaderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmunizingAgentHeaderLabel(Properties properties){
+ImmunizingAgentHeaderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmunizingAgentHeaderLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImmunizingAgentHeaderLabel).click(ImmunizingAgentHeaderLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ImmunizingAgentHeaderLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ImmunizingAgentHeaderLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ImmunizingAgentHeaderLabel(){
+return ImmunizingAgentHeaderLabel.getText();
+}
+
+public void assertText_ImmunizingAgentHeaderLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ImmunizingAgentHeaderLabel.getText());
+}
+
+public boolean verifyText_ImmunizingAgentHeaderLabel(String expectedValue){
+if(ImmunizingAgentHeaderLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ImmunizingAgentHeaderLabel(String attributeName, String expectedValue){
+if(ImmunizingAgentHeaderLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ImmunizingAgentHeaderLabel(WebDriver driver, Properties properties){
+if (getElement_ImmunizingAgentHeaderLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SpecifyAgents.PAGE, "ImmunizingAgentHeaderLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ImmunizingAgentHeaderLabel(driver, properties)==null) return null;
+}
+ImmunizingAgentHeaderLabel.isDisplayed();
+return ImmunizingAgentHeaderLabel;
+}
+
+public WebElement verifyEnabled_ImmunizingAgentHeaderLabel(Properties properties) throws Exception {
+try{
+ImmunizingAgentHeaderLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ImmunizingAgentHeaderLabel.isEnabled()) {
+throw new Exception("ImmunizingAgentHeaderLabel is not Enabled");
+}
+return ImmunizingAgentHeaderLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ImmunizingAgentHeaderLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SpecifyAgents.PAGE, "ImmunizingAgentHeaderLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ImmunizingAgentHeaderLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ImmunizingAgentHeaderLabel).perform();
+ImmunizingAgentHeaderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HoldingPointHeaderLabel(Properties properties){
+HoldingPointHeaderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HoldingPointHeaderLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(HoldingPointHeaderLabel).click(HoldingPointHeaderLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HoldingPointHeaderLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", HoldingPointHeaderLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_HoldingPointHeaderLabel(){
+return HoldingPointHeaderLabel.getText();
+}
+
+public void assertText_HoldingPointHeaderLabel(String expectedValue){
+Assert.assertEquals(expectedValue, HoldingPointHeaderLabel.getText());
+}
+
+public boolean verifyText_HoldingPointHeaderLabel(String expectedValue){
+if(HoldingPointHeaderLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_HoldingPointHeaderLabel(String attributeName, String expectedValue){
+if(HoldingPointHeaderLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_HoldingPointHeaderLabel(WebDriver driver, Properties properties){
+if (getElement_HoldingPointHeaderLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SpecifyAgents.PAGE, "HoldingPointHeaderLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HoldingPointHeaderLabel(driver, properties)==null) return null;
+}
+HoldingPointHeaderLabel.isDisplayed();
+return HoldingPointHeaderLabel;
+}
+
+public WebElement verifyEnabled_HoldingPointHeaderLabel(Properties properties) throws Exception {
+try{
+HoldingPointHeaderLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!HoldingPointHeaderLabel.isEnabled()) {
+throw new Exception("HoldingPointHeaderLabel is not Enabled");
+}
+return HoldingPointHeaderLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HoldingPointHeaderLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SpecifyAgents.PAGE, "HoldingPointHeaderLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_HoldingPointHeaderLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(HoldingPointHeaderLabel).perform();
+HoldingPointHeaderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HoldingPointLocationHeaderLabel(Properties properties){
+HoldingPointLocationHeaderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HoldingPointLocationHeaderLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(HoldingPointLocationHeaderLabel).click(HoldingPointLocationHeaderLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_HoldingPointLocationHeaderLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", HoldingPointLocationHeaderLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_HoldingPointLocationHeaderLabel(){
+return HoldingPointLocationHeaderLabel.getText();
+}
+
+public void assertText_HoldingPointLocationHeaderLabel(String expectedValue){
+Assert.assertEquals(expectedValue, HoldingPointLocationHeaderLabel.getText());
+}
+
+public boolean verifyText_HoldingPointLocationHeaderLabel(String expectedValue){
+if(HoldingPointLocationHeaderLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_HoldingPointLocationHeaderLabel(String attributeName, String expectedValue){
+if(HoldingPointLocationHeaderLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_HoldingPointLocationHeaderLabel(WebDriver driver, Properties properties){
+if (getElement_HoldingPointLocationHeaderLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SpecifyAgents.PAGE, "HoldingPointLocationHeaderLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_HoldingPointLocationHeaderLabel(driver, properties)==null) return null;
+}
+HoldingPointLocationHeaderLabel.isDisplayed();
+return HoldingPointLocationHeaderLabel;
+}
+
+public WebElement verifyEnabled_HoldingPointLocationHeaderLabel(Properties properties) throws Exception {
+try{
+HoldingPointLocationHeaderLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!HoldingPointLocationHeaderLabel.isEnabled()) {
+throw new Exception("HoldingPointLocationHeaderLabel is not Enabled");
+}
+return HoldingPointLocationHeaderLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_HoldingPointLocationHeaderLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SpecifyAgents.PAGE, "HoldingPointLocationHeaderLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_HoldingPointLocationHeaderLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(HoldingPointLocationHeaderLabel).perform();
+HoldingPointLocationHeaderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ActionHeaderLabel(Properties properties){
+ActionHeaderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ActionHeaderLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ActionHeaderLabel).click(ActionHeaderLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_ActionHeaderLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", ActionHeaderLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_ActionHeaderLabel(){
+return ActionHeaderLabel.getText();
+}
+
+public void assertText_ActionHeaderLabel(String expectedValue){
+Assert.assertEquals(expectedValue, ActionHeaderLabel.getText());
+}
+
+public boolean verifyText_ActionHeaderLabel(String expectedValue){
+if(ActionHeaderLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_ActionHeaderLabel(String attributeName, String expectedValue){
+if(ActionHeaderLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_ActionHeaderLabel(WebDriver driver, Properties properties){
+if (getElement_ActionHeaderLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SpecifyAgents.PAGE, "ActionHeaderLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_ActionHeaderLabel(driver, properties)==null) return null;
+}
+ActionHeaderLabel.isDisplayed();
+return ActionHeaderLabel;
+}
+
+public WebElement verifyEnabled_ActionHeaderLabel(Properties properties) throws Exception {
+try{
+ActionHeaderLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!ActionHeaderLabel.isEnabled()) {
+throw new Exception("ActionHeaderLabel is not Enabled");
+}
+return ActionHeaderLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_ActionHeaderLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SpecifyAgents.PAGE, "ActionHeaderLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_ActionHeaderLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(ActionHeaderLabel).perform();
+ActionHeaderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgentParameterLabel(Properties properties){
+AgentParameterLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgentParameterLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AgentParameterLabel).click(AgentParameterLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AgentParameterLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AgentParameterLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AgentParameterLabel(){
+return AgentParameterLabel.getText();
+}
+
+public void assertText_AgentParameterLabel(String expectedValue){
+Assert.assertEquals(expectedValue, AgentParameterLabel.getText());
+}
+
+public boolean verifyText_AgentParameterLabel(String expectedValue){
+if(AgentParameterLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AgentParameterLabel(String attributeName, String expectedValue){
+if(AgentParameterLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AgentParameterLabel(WebDriver driver, Properties properties){
+if (getElement_AgentParameterLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SpecifyAgents.PAGE, "AgentParameterLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AgentParameterLabel(driver, properties)==null) return null;
+}
+AgentParameterLabel.isDisplayed();
+return AgentParameterLabel;
+}
+
+public WebElement verifyEnabled_AgentParameterLabel(Properties properties) throws Exception {
+try{
+AgentParameterLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AgentParameterLabel.isEnabled()) {
+throw new Exception("AgentParameterLabel is not Enabled");
+}
+return AgentParameterLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AgentParameterLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SpecifyAgents.PAGE, "AgentParameterLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AgentParameterLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AgentParameterLabel).perform();
+AgentParameterLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -1021,6 +1602,48 @@ test.pass(action + " - verified");
 }
 action = "SpecifyAgents [AcceptButton]";
 if (verifyPresent_AcceptButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "SpecifyAgents [TradeNameHeaderLabel]";
+if (verifyPresent_TradeNameHeaderLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "SpecifyAgents [LotNumberHeaderLabel]";
+if (verifyPresent_LotNumberHeaderLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "SpecifyAgents [ImmunizingAgentHeaderLabel]";
+if (verifyPresent_ImmunizingAgentHeaderLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "SpecifyAgents [HoldingPointHeaderLabel]";
+if (verifyPresent_HoldingPointHeaderLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "SpecifyAgents [HoldingPointLocationHeaderLabel]";
+if (verifyPresent_HoldingPointLocationHeaderLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "SpecifyAgents [ActionHeaderLabel]";
+if (verifyPresent_ActionHeaderLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "SpecifyAgents [AgentParameterLabel]";
+if (verifyPresent_AgentParameterLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
