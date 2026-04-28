@@ -703,4 +703,33 @@ public class DashboardActions extends BaseAction {
 			throw e;
 		}
 	}
+	
+	public static void NavigateToMassImmsInvSummaryMenu(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		pageObjects.REACT.Dashboard dashboard = (pageObjects.REACT.Dashboard) BasePage
+				.getWebPage(pageObjects.REACT.Dashboard.PAGE, driver);
+
+		try {			
+			action = "Navigate [Immunization Menu]";
+			
+			if(dashboard.verifyPresent_ImmunizationMenuLink(driver, properties)==null) {
+				test.fail(action + " - not present");
+			}else {
+				dashboard.click_ImmunizationMenuLink(properties);
+				test.pass(action + " - clicked");
+				
+				action = "Navigate [Mass Imms Event Inventory Summary Sub-Menu]";
+				if(dashboard.verifyPresent_MassImmsInvSummarySubMenuLink(driver, properties)==null) {
+					test.fail(action + " - not present");
+				}else {
+					dashboard.click_MassImmsInvSummarySubMenuLink(properties);
+					test.pass(action + " - clicked");
+				}
+			}			
+
+		} catch (Exception e) {
+			test.fail("Something went wrong while looking for Guided Work Flow label");
+			throw e;
+		}
+	}
 }

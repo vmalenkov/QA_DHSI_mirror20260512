@@ -405,4 +405,59 @@ public class Immunization extends BaseTestCase {
 		return result;
 
 	}
+	
+	public String MassImmsEventInventorySummary(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
+			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder)
+			throws IOException {
+		String action = "";
+		Hashtable<String, String> popups = new Hashtable<String, String>();
+		int agentCount = -1;
+		try {
+			result = "Pass";
+			//agentCount = Integer.parseInt(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 14));
+
+			// Pre-Requisit: Client is fount by HCN
+			action = "Navigate MassImmsInvSummary";
+			test.info(action);
+			appModules.REACT.DashboardActions.NavigateToMassImmsInvSummaryMenu(driver, properties, test);
+
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate Select Mass Imm Event Page";
+				appModules.REACT.SelectMassImmEventActions.ValidateSelectMassImmEvent(driver, test, properties);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Select First Event";
+				test.info(action);
+				appModules.REACT.SelectMassImmEventActions.SelectFirstEvent(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Navigate First Event";
+				test.info(action);
+				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate Mass Immunization Event - Inventory Summary Page";
+				test.info(action);
+				appModules.REACT.SelectMIEInvSummaryActions.ValidateSelectMIEInvSummary(driver, test, properties);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Read Agents Info";
+				test.info(action);
+				appModules.REACT.SelectMIEInvSummaryActions.ReadAgentParameters(driver, properties, test, "NA");
+			}			
+
+			if (test.getStatus() != Status.PASS) {
+				result = "Fail";
+			}
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+		}
+		Util.printLog(test, action + " - " + result, 5, properties);
+		return result;
+
+	}
 }
