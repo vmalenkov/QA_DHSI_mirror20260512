@@ -82,6 +82,54 @@ public class IMMAction extends BaseAction {
 
 	public static void NavigateReports(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
 		String action = "";
+		driver.manage().timeouts().implicitlyWait(Duration.ofMillis(properties.waitShort));
+		try {
+			pageObjects.Panorama.IMMPage iMMPage = (pageObjects.Panorama.IMMPage) BasePage
+					.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
+
+			if (iMMPage.verifyPresent_StandardReportsLink(driver, properties) != null) {
+				action = "Left Navigation Menu [Standard Reports Link]";
+				iMMPage.click_StandardReportsLink(properties);
+				test.pass(action + " - clicked");
+			} else {
+				action = "Left Navigation Menu [Reporting & Analysis Link]";
+				if (iMMPage.verifyPresent_ReportingAnalysisLink(driver, properties) == null) {
+					test.fail(action + " - not present");
+				} else {
+					iMMPage.click_ReportingAnalysisLink(properties);
+					test.pass(action + " - clicked");
+
+					action = "Left Navigation Menu [Standard Reports Link]";
+					if (iMMPage.verifyPresent_StandardReportsLink(driver, properties) == null) {
+						test.fail(action + " - not present");
+					} else {
+						iMMPage.click_StandardReportsLink(properties);
+						test.pass(action + " - clicked");
+					}
+				}
+			}
+			
+			action = "Left Navigation Menu [isAlertPresent]";
+			if (Util.isAlertPresent(driver)) {
+				System.out.println(Util.isAlertPresent(driver));
+				properties.driver.switchTo().alert().accept();
+				Thread.sleep(properties.waitLong * 2);
+			}else {
+				test.info(action + " - not present");
+			}
+
+		} catch (Exception e) {
+			test.fail(action + " - failed");
+			throw e;
+		} finally {
+			// driver.manage().timeouts().implicitlyWait(properties.waitImplicit,
+			// TimeUnit.MILLISECONDS);
+			driver.manage().timeouts().implicitlyWait(Duration.ofMillis(properties.waitImplicit));
+		}
+	}
+
+	public static void NavigateReportsDepr(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
 		try {
 			pageObjects.Panorama.IMMPage iMMPage = (pageObjects.Panorama.IMMPage) BasePage
 					.getWebPage(pageObjects.Panorama.IMMPage.PAGE, driver);
@@ -89,22 +137,22 @@ public class IMMAction extends BaseAction {
 					.getWebPage(pageObjects.Panorama.IMMPage258.PAGE, driver);
 
 			try {
-			try {
-				action = "Left Navigation Menu [Standard Reports Link]";
-				iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
-				test.pass(action + " - clicked");
-			} catch (ElementNotVisibleException e1) {
-				test.info(action + " - not visible");
-				
-				action = "Left Navigation Menu [Reporting & Analysis Link]";
-				iMMPage.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
-				test.pass(action + " - clicked");
-				Thread.sleep(properties.waitShort);
-				action = "Left Navigation Menu [Standard Reports Link]";
-				iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
-				test.pass(action + " - clicked");
-			} 
-			}catch (NoSuchElementException e1) {
+				try {
+					action = "Left Navigation Menu [Standard Reports Link]";
+					iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
+					test.pass(action + " - clicked");
+				} catch (ElementNotVisibleException e1) {
+					test.info(action + " - not visible");
+
+					action = "Left Navigation Menu [Reporting & Analysis Link]";
+					iMMPage.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
+					test.pass(action + " - clicked");
+					Thread.sleep(properties.waitShort);
+					action = "Left Navigation Menu [Standard Reports Link]";
+					iMMPage.click_StandardReportsLink_JavascriptExecutor(driver, properties);
+					test.pass(action + " - clicked");
+				}
+			} catch (NoSuchElementException e1) {
 				test.info(action + " - not found");
 				try {
 					action = "iMMPage258 Left Navigation Menu [Standard Reports Link]";
@@ -112,7 +160,7 @@ public class IMMAction extends BaseAction {
 					test.pass(action + " - clicked");
 				} catch (ElementNotVisibleException e2) {
 					test.info(action + " - not visible");
-					
+
 					action = "iMMPage258 Left Navigation Menu [Reporting & Analysis Link]";
 					iMMPage258.click_ReportingAnalysisLink_JavascriptExecutor(driver, properties);
 					test.pass(action + " - clicked");
@@ -127,7 +175,7 @@ public class IMMAction extends BaseAction {
 				System.out.println(Util.isAlertPresent(driver));
 				properties.driver.switchTo().alert().accept();
 				Thread.sleep(properties.waitLong * 2);
-			}			
+			}
 
 		} catch (Exception e) {
 			test.fail(action + " - failed");

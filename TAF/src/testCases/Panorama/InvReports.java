@@ -57,13 +57,17 @@ public class InvReports extends BaseTestCase {
 			result = "Pass";
 
 			action = "Inventory Reports [Navigate]";
-			this.NavigateInventoryReports(driver, properties, test);			
+			this.NavigateInventoryReports(driver, properties, test);
 
-			action = "RO0010 [Navigate]";
-			appModules.Panorama.INV_RO0010Action.NavigateFilterPage(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0010 [Navigate]";
+				appModules.Panorama.INV_RO0010Action.NavigateFilterPage(driver, properties, test);
+			}
 
-			action = "RO0010 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0010Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0010 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0010Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0010 [Select HPC By Ind]";
@@ -112,12 +116,16 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0020 [Navigate]";
-			appModules.Panorama.INV_RO0020Action.NavigateFilterPage(driver, properties, test);
 
-			action = "RO0020 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0020Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0020 [Navigate]";
+				appModules.Panorama.INV_RO0020Action.NavigateFilterPage(driver, properties, test);
+			}
+
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0020 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0020Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0020 [Select Drill Down Order Details]";
@@ -154,12 +162,15 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0030 [Navigate]";
-			appModules.Panorama.INV_RO0030Action.NavigateFilterPage(driver, properties, test);
 
-			action = "RO0030 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0030Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0030 [Navigate]";
+				appModules.Panorama.INV_RO0030Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0030 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0030Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0030 [Enter Start Date]";
@@ -212,12 +223,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0040 [Navigate]";
-			appModules.Panorama.INV_RO0040Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0040 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0040Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0040 [Navigate]";
+				appModules.Panorama.INV_RO0040Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0040 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0040Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0040 [Select All Available CI]";
@@ -271,12 +284,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0050 [Navigate]";
-			appModules.Panorama.INV_RO0050Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0050 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0050Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0050 [Navigate]";
+				appModules.Panorama.INV_RO0050Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0050 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0050Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0050 [Select All Available CI]";
@@ -312,12 +327,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0060 [Navigate]";
-			appModules.Panorama.INV_RO0060Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0060 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0060Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0060 [Navigate]";
+				appModules.Panorama.INV_RO0060Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0060 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0060Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0060 [Select All Available SDL]";
@@ -363,12 +380,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0070 [Navigate]";
-			appModules.Panorama.INV_RO0070Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0070 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0070Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0070 [Navigate]";
+				appModules.Panorama.INV_RO0070Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0070 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0070Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0070 [Select All Available SDL]";
@@ -408,12 +427,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0090 [Navigate]";
-			appModules.Panorama.INV_RO0090Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0090 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0090Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0090 [Navigate]";
+				appModules.Panorama.INV_RO0090Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0090 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0090Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0090 [Select GroupBy]";
@@ -454,12 +475,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0100 [Navigate]";
-			appModules.Panorama.INV_RO0100Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0100 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0100Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0100 [Navigate]";
+				appModules.Panorama.INV_RO0100Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0100 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0100Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0100 [Select GroupBy]";
@@ -494,12 +517,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0120 [Navigate]";
-			appModules.Panorama.INV_RO0120Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0120 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0120Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0120 [Navigate]";
+				appModules.Panorama.INV_RO0120Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0120 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0120Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				// action = "RO0120 [Select All Catalogue Category]";
@@ -543,12 +568,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0150 [Navigate]";
-			appModules.Panorama.INV_RO0150Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0150 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0150Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0150 [Navigate]";
+				appModules.Panorama.INV_RO0150Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0150 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0150Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			action = "RO0150 [Select ReqType]";
 			appModules.Panorama.INV_RO0150Action.Select_ReqType(driver, properties, test,
@@ -602,12 +629,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0155 [Navigate]";
-			appModules.Panorama.INV_RO0155Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0155 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0155Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0155 [Navigate]";
+				appModules.Panorama.INV_RO0155Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0155 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0155Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				if (test.getStatus() == Status.PASS) {
@@ -639,13 +668,15 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0158 [Navigate]";
-			appModules.Panorama.INV_RO0158Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0158 [Validate Filter Page]";
-			// Thread.sleep(properties.waitLong);
-			appModules.Panorama.INV_RO0158Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0158 [Navigate]";
+				appModules.Panorama.INV_RO0158Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0158 [Validate Filter Page]";
+				// Thread.sleep(properties.waitLong);
+				appModules.Panorama.INV_RO0158Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			action = "RO0158 [Select DrilldownLevel]";
 			appModules.Panorama.INV_RO0158Action.Select_DrilldownLevel(driver, properties, test,
@@ -692,13 +723,15 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0160 [Navigate]";
-			appModules.Panorama.INV_RO0160Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0160 [Validate Filter Page]";
-			Thread.sleep(properties.waitLong);
-			appModules.Panorama.INV_RO0160Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0160 [Navigate]";
+				appModules.Panorama.INV_RO0160Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0160 [Validate Filter Page]";
+				Thread.sleep(properties.waitLong);
+				appModules.Panorama.INV_RO0160Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -760,12 +793,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0180 [Navigate]";
-			appModules.Panorama.INV_RO0180Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0180 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0180Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0180 [Navigate]";
+				appModules.Panorama.INV_RO0180Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0180 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0180Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0180 [Select Start]";
@@ -832,12 +867,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0190 [Navigate]";
-			appModules.Panorama.INV_RO0190Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0190 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0190Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0190 [Navigate]";
+				appModules.Panorama.INV_RO0190Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0190 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0190Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -881,12 +918,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0200 [Navigate]";
-			appModules.Panorama.INV_RO0200Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0200 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0200Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0200 [Navigate]";
+				appModules.Panorama.INV_RO0200Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0200 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0200Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -934,12 +973,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0210 [Navigate]";
-			appModules.Panorama.INV_RO0210Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0210 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0210Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0210 [Navigate]";
+				appModules.Panorama.INV_RO0210Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0210 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0210Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -992,12 +1033,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0219 [Navigate]";
-			appModules.Panorama.INV_RO0219Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0219 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0219Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0219 [Navigate]";
+				appModules.Panorama.INV_RO0219Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0219 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0219Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1044,12 +1087,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0230 [Navigate]";
-			appModules.Panorama.INV_RO0230Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0230 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0230Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0230 [Navigate]";
+				appModules.Panorama.INV_RO0230Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0230 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0230Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1104,12 +1149,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0260 [Navigate]";
-			appModules.Panorama.INV_RO0260Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0260 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0260Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0260 [Navigate]";
+				appModules.Panorama.INV_RO0260Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0260 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0260Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1146,12 +1193,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0290 [Navigate]";
-			appModules.Panorama.INV_RO0290Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0290 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0290Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0290 [Navigate]";
+				appModules.Panorama.INV_RO0290Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0290 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0290Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1194,12 +1243,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0295 [Navigate]";
-			appModules.Panorama.INV_RO0295Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0295 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0295Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0295 [Navigate]";
+				appModules.Panorama.INV_RO0295Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0295 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0295Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1235,12 +1286,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0300 [Navigate]";
-			appModules.Panorama.INV_RO0300Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0300 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0300Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0300 [Navigate]";
+				appModules.Panorama.INV_RO0300Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0300 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0300Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1285,12 +1338,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0315 [Navigate]";
-			appModules.Panorama.INV_RO0315Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0315 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0315Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0315 [Navigate]";
+				appModules.Panorama.INV_RO0315Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0315 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0315Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				Thread.sleep(properties.waitLong);
@@ -1337,12 +1392,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0350 [Navigate]";
-			appModules.Panorama.INV_RO0350Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0350 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0350Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0350 [Navigate]";
+				appModules.Panorama.INV_RO0350Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0350 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0350Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1383,12 +1440,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0365 [Navigate]";
-			appModules.Panorama.INV_RO0365Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0365 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0365Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0365 [Navigate]";
+				appModules.Panorama.INV_RO0365Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0365 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0365Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1435,12 +1494,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0370 [Navigate]";
-			appModules.Panorama.INV_RO0370Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0370 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0370Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0370 [Navigate]";
+				appModules.Panorama.INV_RO0370Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0370 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0370Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1480,13 +1541,15 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-		
 
-			action = "RO0374 [Navigate]";
-			appModules.Panorama.INV_RO0374Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0374 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0374Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0374 [Navigate]";
+				appModules.Panorama.INV_RO0374Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0374 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0374Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1525,12 +1588,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0380 [Navigate]";
-			appModules.Panorama.INV_RO0380Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0380 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0380Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0380 [Navigate]";
+				appModules.Panorama.INV_RO0380Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0380 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0380Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1567,12 +1632,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0385 [Navigate]";
-			appModules.Panorama.INV_RO0385Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0385 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0385Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0385 [Navigate]";
+				appModules.Panorama.INV_RO0385Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0385 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0385Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1622,12 +1689,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0387 [Navigate]";
-			appModules.Panorama.INV_RO0387Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0387 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0387Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0387 [Navigate]";
+				appModules.Panorama.INV_RO0387Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0387 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0387Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1669,12 +1738,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0390 [Navigate]";
-			appModules.Panorama.INV_RO0390Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0390 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0390Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0390 [Navigate]";
+				appModules.Panorama.INV_RO0390Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0390 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0390Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1720,12 +1791,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0400 [Navigate]";
-			appModules.Panorama.INV_RO0400Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0400 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0400Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0400 [Navigate]";
+				appModules.Panorama.INV_RO0400Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0400 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0400Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1764,12 +1837,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0410 [Navigate]";
-			appModules.Panorama.INV_RO0410Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0410 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0410Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0410 [Navigate]";
+				appModules.Panorama.INV_RO0410Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0410 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0410Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1808,12 +1883,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0420 [Navigate]";
-			appModules.Panorama.INV_RO0420Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0420 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0420Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0420 [Navigate]";
+				appModules.Panorama.INV_RO0420Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0420 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0420Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1852,12 +1929,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0430 [Navigate]";
-			appModules.Panorama.INV_RO0430Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0430 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0430Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0430 [Navigate]";
+				appModules.Panorama.INV_RO0430Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0430 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0430Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "RO0430 [Enter Start Date]";
@@ -1897,12 +1976,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO0440 [Navigate]";
-			appModules.Panorama.INV_RO0440Action.NavigateFilterPage(driver, properties, test);
-
-			action = "RO0440 [Validate Filter Page]";
-			appModules.Panorama.INV_RO0440Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0440 [Navigate]";
+				appModules.Panorama.INV_RO0440Action.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO0440 [Validate Filter Page]";
+				appModules.Panorama.INV_RO0440Action.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1939,12 +2020,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-			
-			action = "RO9200A [Navigate]";
-			appModules.Panorama.INV_RO9200AAction.NavigateFilterPage(driver, properties, test);
-
-			action = "RO9200A [Validate Filter Page]";
-			appModules.Panorama.INV_RO9200AAction.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO9200A [Navigate]";
+				appModules.Panorama.INV_RO9200AAction.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO9200A [Validate Filter Page]";
+				appModules.Panorama.INV_RO9200AAction.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
@@ -1985,12 +2068,14 @@ public class InvReports extends BaseTestCase {
 
 			action = "Inventory Reports [Navigate]";
 			this.NavigateInventoryReports(driver, properties, test);
-		
-			action = "RO9200B [Navigate]";
-			appModules.Panorama.INV_RO9200BAction.NavigateFilterPage(driver, properties, test);
-
-			action = "RO9200B [Validate Filter Page]";
-			appModules.Panorama.INV_RO9200BAction.ValidateINV_ReportFilterPg(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "RO9200B [Navigate]";
+				appModules.Panorama.INV_RO9200BAction.NavigateFilterPage(driver, properties, test);
+			}
+			if (test.getStatus() == Status.PASS) {
+				action = "RO9200B [Validate Filter Page]";
+				appModules.Panorama.INV_RO9200BAction.ValidateINV_ReportFilterPg(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 
