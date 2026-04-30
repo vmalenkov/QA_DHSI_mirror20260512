@@ -55,6 +55,48 @@ private WebElement ActionButton;
 @SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseButton")
 private WebElement AddOtherDoseButton;
 
+@SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseDateTextBox")
+private WebElement AddOtherDoseDateTextBox;
+
+@SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseAgentTextBox")
+private WebElement AddOtherDoseAgentTextBox;
+
+@SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseAgentButton")
+private WebElement AddOtherDoseAgentButton;
+
+@SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseAgentList")
+private WebElement AddOtherDoseAgentList;
+
+@SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseLotTextBox")
+private WebElement AddOtherDoseLotTextBox;
+
+@SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseLotButton")
+private WebElement AddOtherDoseLotButton;
+
+@SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseLotList")
+private WebElement AddOtherDoseLotList;
+
+@SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseProviderTextBox")
+private WebElement AddOtherDoseProviderTextBox;
+
+@SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseProviderButton")
+private WebElement AddOtherDoseProviderButton;
+
+@SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseProviderList")
+private WebElement AddOtherDoseProviderList;
+
+@SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseCommentTextBox")
+private WebElement AddOtherDoseCommentTextBox;
+
+@SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseDoseTextBox")
+private WebElement AddOtherDoseDoseTextBox;
+
+@SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseCancelButton")
+private WebElement AddOtherDoseCancelButton;
+
+@SearchWith (inPage = OtherDose.PAGE, locatorsFile = ObjectRepositoryJSON, name = "AddOtherDoseAcceptButton")
+private WebElement AddOtherDoseAcceptButton;
+
 public void click_DateHeaderLabel(Properties properties){
 DateHeaderLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
@@ -949,71 +991,1034 @@ return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseButton");
 return null;
 }
 }
+
+public void fill_AddOtherDoseDateTextBox(String expectedValue, long millis) throws Exception {
+AddOtherDoseDateTextBox.clear();
+if(expectedValue.trim().length()>0){
+AddOtherDoseDateTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_AddOtherDoseDateTextBox(Properties properties){
+AddOtherDoseDateTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseDateTextBox(Properties properties){
+AddOtherDoseDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AddOtherDoseDateTextBox(){
+return AddOtherDoseDateTextBox.getAttribute("value");
+}
+
+public void assertText_AddOtherDoseDateTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, AddOtherDoseDateTextBox.getText());
+}
+
+public boolean verifyText_AddOtherDoseDateTextBox(String expectedValue){
+if(AddOtherDoseDateTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AddOtherDoseDateTextBox(String attributeName, String expectedValue){
+if(AddOtherDoseDateTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddOtherDoseDateTextBox(WebDriver driver, Properties properties){
+if (getElement_AddOtherDoseDateTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(OtherDose.PAGE, "AddOtherDoseDateTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOtherDoseDateTextBox(driver, properties)==null) return null;
+}
+AddOtherDoseDateTextBox.isDisplayed();
+return AddOtherDoseDateTextBox;
+}
+
+public WebElement verifyEnabled_AddOtherDoseDateTextBox(Properties properties) throws Exception {
+try{
+AddOtherDoseDateTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddOtherDoseDateTextBox.isEnabled()) {
+throw new Exception("AddOtherDoseDateTextBox is not Enabled");
+}
+return AddOtherDoseDateTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOtherDoseDateTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseDateTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AddOtherDoseDateTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AddOtherDoseDateTextBox).perform();
+AddOtherDoseDateTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_AddOtherDoseAgentTextBox(String expectedValue, long millis) throws Exception {
+AddOtherDoseAgentTextBox.clear();
+if(expectedValue.trim().length()>0){
+AddOtherDoseAgentTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_AddOtherDoseAgentTextBox(Properties properties){
+AddOtherDoseAgentTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseAgentTextBox(Properties properties){
+AddOtherDoseAgentTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AddOtherDoseAgentTextBox(){
+return AddOtherDoseAgentTextBox.getAttribute("value");
+}
+
+public void assertText_AddOtherDoseAgentTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, AddOtherDoseAgentTextBox.getText());
+}
+
+public boolean verifyText_AddOtherDoseAgentTextBox(String expectedValue){
+if(AddOtherDoseAgentTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AddOtherDoseAgentTextBox(String attributeName, String expectedValue){
+if(AddOtherDoseAgentTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddOtherDoseAgentTextBox(WebDriver driver, Properties properties){
+if (getElement_AddOtherDoseAgentTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(OtherDose.PAGE, "AddOtherDoseAgentTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOtherDoseAgentTextBox(driver, properties)==null) return null;
+}
+AddOtherDoseAgentTextBox.isDisplayed();
+return AddOtherDoseAgentTextBox;
+}
+
+public WebElement verifyEnabled_AddOtherDoseAgentTextBox(Properties properties) throws Exception {
+try{
+AddOtherDoseAgentTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddOtherDoseAgentTextBox.isEnabled()) {
+throw new Exception("AddOtherDoseAgentTextBox is not Enabled");
+}
+return AddOtherDoseAgentTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOtherDoseAgentTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseAgentTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AddOtherDoseAgentTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AddOtherDoseAgentTextBox).perform();
+AddOtherDoseAgentTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseAgentButton(Properties properties){
+AddOtherDoseAgentButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseAgentButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AddOtherDoseAgentButton).click(AddOtherDoseAgentButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseAgentButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AddOtherDoseAgentButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_AddOtherDoseAgentButton(String attributeName, String expectedValue){
+if(AddOtherDoseAgentButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddOtherDoseAgentButton(WebDriver driver, Properties properties){
+if (getElement_AddOtherDoseAgentButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(OtherDose.PAGE, "AddOtherDoseAgentButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOtherDoseAgentButton(driver, properties)==null) return null;
+}
+AddOtherDoseAgentButton.isDisplayed();
+return AddOtherDoseAgentButton;
+}
+
+public WebElement verifyEnabled_AddOtherDoseAgentButton(Properties properties) throws Exception {
+try{
+AddOtherDoseAgentButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddOtherDoseAgentButton.isEnabled()) {
+throw new Exception("AddOtherDoseAgentButton is not Enabled");
+}
+return AddOtherDoseAgentButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOtherDoseAgentButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseAgentButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public boolean verifyAttribute_AddOtherDoseAgentList(String attributeName, String expectedValue){
+if(AddOtherDoseAgentList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddOtherDoseAgentList(WebDriver driver, Properties properties){
+if (getElement_AddOtherDoseAgentList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(OtherDose.PAGE, "AddOtherDoseAgentList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOtherDoseAgentList(driver, properties)==null) return null;
+}
+AddOtherDoseAgentList.isDisplayed();
+return AddOtherDoseAgentList;
+}
+
+public WebElement verifyEnabled_AddOtherDoseAgentList(Properties properties) throws Exception {
+try{
+AddOtherDoseAgentList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddOtherDoseAgentList.isEnabled()) {
+throw new Exception("AddOtherDoseAgentList is not Enabled");
+}
+return AddOtherDoseAgentList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOtherDoseAgentList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseAgentList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_AddOtherDoseAgentList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = AddOtherDoseAgentList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_AddOtherDoseAgentList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = AddOtherDoseAgentList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_AddOtherDoseLotTextBox(String expectedValue, long millis) throws Exception {
+AddOtherDoseLotTextBox.clear();
+if(expectedValue.trim().length()>0){
+AddOtherDoseLotTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_AddOtherDoseLotTextBox(Properties properties){
+AddOtherDoseLotTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseLotTextBox(Properties properties){
+AddOtherDoseLotTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AddOtherDoseLotTextBox(){
+return AddOtherDoseLotTextBox.getAttribute("value");
+}
+
+public void assertText_AddOtherDoseLotTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, AddOtherDoseLotTextBox.getText());
+}
+
+public boolean verifyText_AddOtherDoseLotTextBox(String expectedValue){
+if(AddOtherDoseLotTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AddOtherDoseLotTextBox(String attributeName, String expectedValue){
+if(AddOtherDoseLotTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddOtherDoseLotTextBox(WebDriver driver, Properties properties){
+if (getElement_AddOtherDoseLotTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(OtherDose.PAGE, "AddOtherDoseLotTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOtherDoseLotTextBox(driver, properties)==null) return null;
+}
+AddOtherDoseLotTextBox.isDisplayed();
+return AddOtherDoseLotTextBox;
+}
+
+public WebElement verifyEnabled_AddOtherDoseLotTextBox(Properties properties) throws Exception {
+try{
+AddOtherDoseLotTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddOtherDoseLotTextBox.isEnabled()) {
+throw new Exception("AddOtherDoseLotTextBox is not Enabled");
+}
+return AddOtherDoseLotTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOtherDoseLotTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseLotTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AddOtherDoseLotTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AddOtherDoseLotTextBox).perform();
+AddOtherDoseLotTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseLotButton(Properties properties){
+AddOtherDoseLotButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseLotButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AddOtherDoseLotButton).click(AddOtherDoseLotButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseLotButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AddOtherDoseLotButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_AddOtherDoseLotButton(String attributeName, String expectedValue){
+if(AddOtherDoseLotButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddOtherDoseLotButton(WebDriver driver, Properties properties){
+if (getElement_AddOtherDoseLotButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(OtherDose.PAGE, "AddOtherDoseLotButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOtherDoseLotButton(driver, properties)==null) return null;
+}
+AddOtherDoseLotButton.isDisplayed();
+return AddOtherDoseLotButton;
+}
+
+public WebElement verifyEnabled_AddOtherDoseLotButton(Properties properties) throws Exception {
+try{
+AddOtherDoseLotButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddOtherDoseLotButton.isEnabled()) {
+throw new Exception("AddOtherDoseLotButton is not Enabled");
+}
+return AddOtherDoseLotButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOtherDoseLotButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseLotButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public boolean verifyAttribute_AddOtherDoseLotList(String attributeName, String expectedValue){
+if(AddOtherDoseLotList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddOtherDoseLotList(WebDriver driver, Properties properties){
+if (getElement_AddOtherDoseLotList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(OtherDose.PAGE, "AddOtherDoseLotList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOtherDoseLotList(driver, properties)==null) return null;
+}
+AddOtherDoseLotList.isDisplayed();
+return AddOtherDoseLotList;
+}
+
+public WebElement verifyEnabled_AddOtherDoseLotList(Properties properties) throws Exception {
+try{
+AddOtherDoseLotList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddOtherDoseLotList.isEnabled()) {
+throw new Exception("AddOtherDoseLotList is not Enabled");
+}
+return AddOtherDoseLotList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOtherDoseLotList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseLotList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_AddOtherDoseLotList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = AddOtherDoseLotList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_AddOtherDoseLotList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = AddOtherDoseLotList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_AddOtherDoseProviderTextBox(String expectedValue, long millis) throws Exception {
+AddOtherDoseProviderTextBox.clear();
+if(expectedValue.trim().length()>0){
+AddOtherDoseProviderTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_AddOtherDoseProviderTextBox(Properties properties){
+AddOtherDoseProviderTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseProviderTextBox(Properties properties){
+AddOtherDoseProviderTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AddOtherDoseProviderTextBox(){
+return AddOtherDoseProviderTextBox.getAttribute("value");
+}
+
+public void assertText_AddOtherDoseProviderTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, AddOtherDoseProviderTextBox.getText());
+}
+
+public boolean verifyText_AddOtherDoseProviderTextBox(String expectedValue){
+if(AddOtherDoseProviderTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AddOtherDoseProviderTextBox(String attributeName, String expectedValue){
+if(AddOtherDoseProviderTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddOtherDoseProviderTextBox(WebDriver driver, Properties properties){
+if (getElement_AddOtherDoseProviderTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(OtherDose.PAGE, "AddOtherDoseProviderTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOtherDoseProviderTextBox(driver, properties)==null) return null;
+}
+AddOtherDoseProviderTextBox.isDisplayed();
+return AddOtherDoseProviderTextBox;
+}
+
+public WebElement verifyEnabled_AddOtherDoseProviderTextBox(Properties properties) throws Exception {
+try{
+AddOtherDoseProviderTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddOtherDoseProviderTextBox.isEnabled()) {
+throw new Exception("AddOtherDoseProviderTextBox is not Enabled");
+}
+return AddOtherDoseProviderTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOtherDoseProviderTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseProviderTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AddOtherDoseProviderTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AddOtherDoseProviderTextBox).perform();
+AddOtherDoseProviderTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseProviderButton(Properties properties){
+AddOtherDoseProviderButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseProviderButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AddOtherDoseProviderButton).click(AddOtherDoseProviderButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseProviderButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AddOtherDoseProviderButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_AddOtherDoseProviderButton(String attributeName, String expectedValue){
+if(AddOtherDoseProviderButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddOtherDoseProviderButton(WebDriver driver, Properties properties){
+if (getElement_AddOtherDoseProviderButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(OtherDose.PAGE, "AddOtherDoseProviderButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOtherDoseProviderButton(driver, properties)==null) return null;
+}
+AddOtherDoseProviderButton.isDisplayed();
+return AddOtherDoseProviderButton;
+}
+
+public WebElement verifyEnabled_AddOtherDoseProviderButton(Properties properties) throws Exception {
+try{
+AddOtherDoseProviderButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddOtherDoseProviderButton.isEnabled()) {
+throw new Exception("AddOtherDoseProviderButton is not Enabled");
+}
+return AddOtherDoseProviderButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOtherDoseProviderButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseProviderButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public boolean verifyAttribute_AddOtherDoseProviderList(String attributeName, String expectedValue){
+if(AddOtherDoseProviderList.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddOtherDoseProviderList(WebDriver driver, Properties properties){
+if (getElement_AddOtherDoseProviderList(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(OtherDose.PAGE, "AddOtherDoseProviderList");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOtherDoseProviderList(driver, properties)==null) return null;
+}
+AddOtherDoseProviderList.isDisplayed();
+return AddOtherDoseProviderList;
+}
+
+public WebElement verifyEnabled_AddOtherDoseProviderList(Properties properties) throws Exception {
+try{
+AddOtherDoseProviderList.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddOtherDoseProviderList.isEnabled()) {
+throw new Exception("AddOtherDoseProviderList is not Enabled");
+}
+return AddOtherDoseProviderList;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOtherDoseProviderList(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseProviderList");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void select_AddOtherDoseProviderList(String inputdata, Properties properties){
+if(inputdata.trim().length()==0)return;
+List<WebElement> options = AddOtherDoseProviderList.findElements(By.tagName("li"));
+for (WebElement option : options) {
+if (option.getText().equalsIgnoreCase(inputdata)) {
+option.click();
+break;}}
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void selectbyind_AddOtherDoseProviderList(int inputdata, Properties properties) throws Exception {
+if(inputdata < 0)return;
+List<WebElement> options = AddOtherDoseProviderList.findElements(By.tagName("li"));
+if (inputdata > options.size()-1) throw new Exception ("Inputdata [" + inputdata + "] is out of range [" + options.size() + "]");
+options.get(inputdata).click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_AddOtherDoseCommentTextBox(String expectedValue, long millis) throws Exception {
+AddOtherDoseCommentTextBox.clear();
+if(expectedValue.trim().length()>0){
+AddOtherDoseCommentTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_AddOtherDoseCommentTextBox(Properties properties){
+AddOtherDoseCommentTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseCommentTextBox(Properties properties){
+AddOtherDoseCommentTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AddOtherDoseCommentTextBox(){
+return AddOtherDoseCommentTextBox.getAttribute("value");
+}
+
+public void assertText_AddOtherDoseCommentTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, AddOtherDoseCommentTextBox.getText());
+}
+
+public boolean verifyText_AddOtherDoseCommentTextBox(String expectedValue){
+if(AddOtherDoseCommentTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AddOtherDoseCommentTextBox(String attributeName, String expectedValue){
+if(AddOtherDoseCommentTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddOtherDoseCommentTextBox(WebDriver driver, Properties properties){
+if (getElement_AddOtherDoseCommentTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(OtherDose.PAGE, "AddOtherDoseCommentTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOtherDoseCommentTextBox(driver, properties)==null) return null;
+}
+AddOtherDoseCommentTextBox.isDisplayed();
+return AddOtherDoseCommentTextBox;
+}
+
+public WebElement verifyEnabled_AddOtherDoseCommentTextBox(Properties properties) throws Exception {
+try{
+AddOtherDoseCommentTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddOtherDoseCommentTextBox.isEnabled()) {
+throw new Exception("AddOtherDoseCommentTextBox is not Enabled");
+}
+return AddOtherDoseCommentTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOtherDoseCommentTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseCommentTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AddOtherDoseCommentTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AddOtherDoseCommentTextBox).perform();
+AddOtherDoseCommentTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void fill_AddOtherDoseDoseTextBox(String expectedValue, long millis) throws Exception {
+AddOtherDoseDoseTextBox.clear();
+if(expectedValue.trim().length()>0){
+AddOtherDoseDoseTextBox.sendKeys(expectedValue);
+if(millis >0) {Thread.sleep(millis);}
+}
+}
+
+public  void clear_AddOtherDoseDoseTextBox(Properties properties){
+AddOtherDoseDoseTextBox.clear();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseDoseTextBox(Properties properties){
+AddOtherDoseDoseTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_AddOtherDoseDoseTextBox(){
+return AddOtherDoseDoseTextBox.getAttribute("value");
+}
+
+public void assertText_AddOtherDoseDoseTextBox(String expectedValue){
+Assert.assertEquals(expectedValue, AddOtherDoseDoseTextBox.getText());
+}
+
+public boolean verifyText_AddOtherDoseDoseTextBox(String expectedValue){
+if(AddOtherDoseDoseTextBox.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_AddOtherDoseDoseTextBox(String attributeName, String expectedValue){
+if(AddOtherDoseDoseTextBox.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddOtherDoseDoseTextBox(WebDriver driver, Properties properties){
+if (getElement_AddOtherDoseDoseTextBox(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(OtherDose.PAGE, "AddOtherDoseDoseTextBox");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOtherDoseDoseTextBox(driver, properties)==null) return null;
+}
+AddOtherDoseDoseTextBox.isDisplayed();
+return AddOtherDoseDoseTextBox;
+}
+
+public WebElement verifyEnabled_AddOtherDoseDoseTextBox(Properties properties) throws Exception {
+try{
+AddOtherDoseDoseTextBox.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddOtherDoseDoseTextBox.isEnabled()) {
+throw new Exception("AddOtherDoseDoseTextBox is not Enabled");
+}
+return AddOtherDoseDoseTextBox;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOtherDoseDoseTextBox(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseDoseTextBox");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_AddOtherDoseDoseTextBox(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AddOtherDoseDoseTextBox).perform();
+AddOtherDoseDoseTextBox.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseCancelButton(Properties properties){
+AddOtherDoseCancelButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseCancelButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AddOtherDoseCancelButton).click(AddOtherDoseCancelButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseCancelButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AddOtherDoseCancelButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_AddOtherDoseCancelButton(String attributeName, String expectedValue){
+if(AddOtherDoseCancelButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddOtherDoseCancelButton(WebDriver driver, Properties properties){
+if (getElement_AddOtherDoseCancelButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(OtherDose.PAGE, "AddOtherDoseCancelButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOtherDoseCancelButton(driver, properties)==null) return null;
+}
+AddOtherDoseCancelButton.isDisplayed();
+return AddOtherDoseCancelButton;
+}
+
+public WebElement verifyEnabled_AddOtherDoseCancelButton(Properties properties) throws Exception {
+try{
+AddOtherDoseCancelButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddOtherDoseCancelButton.isEnabled()) {
+throw new Exception("AddOtherDoseCancelButton is not Enabled");
+}
+return AddOtherDoseCancelButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOtherDoseCancelButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseCancelButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_AddOtherDoseAcceptButton(Properties properties){
+AddOtherDoseAcceptButton.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseAcceptButton_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(AddOtherDoseAcceptButton).click(AddOtherDoseAcceptButton).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_AddOtherDoseAcceptButton_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", AddOtherDoseAcceptButton);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public boolean verifyAttribute_AddOtherDoseAcceptButton(String attributeName, String expectedValue){
+if(AddOtherDoseAcceptButton.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_AddOtherDoseAcceptButton(WebDriver driver, Properties properties){
+if (getElement_AddOtherDoseAcceptButton(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(OtherDose.PAGE, "AddOtherDoseAcceptButton");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_AddOtherDoseAcceptButton(driver, properties)==null) return null;
+}
+AddOtherDoseAcceptButton.isDisplayed();
+return AddOtherDoseAcceptButton;
+}
+
+public WebElement verifyEnabled_AddOtherDoseAcceptButton(Properties properties) throws Exception {
+try{
+AddOtherDoseAcceptButton.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!AddOtherDoseAcceptButton.isEnabled()) {
+throw new Exception("AddOtherDoseAcceptButton is not Enabled");
+}
+return AddOtherDoseAcceptButton;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_AddOtherDoseAcceptButton(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, OtherDose.PAGE, "AddOtherDoseAcceptButton");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
-action = "OtherDose [DateHeaderLabel]";
-if (verifyPresent_DateHeaderLabel(driver, properties) == null) {
+action = "OtherDose [AddOtherDoseDateTextBox]";
+if (verifyPresent_AddOtherDoseDateTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "OtherDose [LotNumberHeaderLabel]";
-if (verifyPresent_LotNumberHeaderLabel(driver, properties) == null) {
+action = "OtherDose [AddOtherDoseAgentTextBox]";
+if (verifyPresent_AddOtherDoseAgentTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "OtherDose [ImmunizingAgentHeaderLabel]";
-if (verifyPresent_ImmunizingAgentHeaderLabel(driver, properties) == null) {
+action = "OtherDose [AddOtherDoseAgentButton]";
+if (verifyPresent_AddOtherDoseAgentButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "OtherDose [ProviderHeaderLabel]";
-if (verifyPresent_ProviderHeaderLabel(driver, properties) == null) {
+action = "OtherDose [AddOtherDoseAgentList]";
+if (verifyPresent_AddOtherDoseAgentList(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "OtherDose [CommentHeaderLabel]";
-if (verifyPresent_CommentHeaderLabel(driver, properties) == null) {
+action = "OtherDose [AddOtherDoseLotTextBox]";
+if (verifyPresent_AddOtherDoseLotTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "OtherDose [NumberOfDosesHeaderLabel]";
-if (verifyPresent_NumberOfDosesHeaderLabel(driver, properties) == null) {
+action = "OtherDose [AddOtherDoseLotButton]";
+if (verifyPresent_AddOtherDoseLotButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "OtherDose [ActionHeaderLabel]";
-if (verifyPresent_ActionHeaderLabel(driver, properties) == null) {
+action = "OtherDose [AddOtherDoseLotList]";
+if (verifyPresent_AddOtherDoseLotList(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "OtherDose [DoseRowWebElement]";
-if (verifyPresent_DoseRowWebElement(driver, properties) == null) {
+action = "OtherDose [AddOtherDoseProviderTextBox]";
+if (verifyPresent_AddOtherDoseProviderTextBox(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "OtherDose [DoseInfoHeaderLabel]";
-if (verifyPresent_DoseInfoHeaderLabel(driver, properties) == null) {
+action = "OtherDose [AddOtherDoseProviderButton]";
+if (verifyPresent_AddOtherDoseProviderButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "OtherDose [ActionButton]";
-if (verifyPresent_ActionButton(driver, properties) == null) {
+action = "OtherDose [AddOtherDoseProviderList]";
+if (verifyPresent_AddOtherDoseProviderList(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");
 }
-action = "OtherDose [AddOtherDoseButton]";
-if (verifyPresent_AddOtherDoseButton(driver, properties) == null) {
+action = "OtherDose [AddOtherDoseCommentTextBox]";
+if (verifyPresent_AddOtherDoseCommentTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "OtherDose [AddOtherDoseDoseTextBox]";
+if (verifyPresent_AddOtherDoseDoseTextBox(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "OtherDose [AddOtherDoseCancelButton]";
+if (verifyPresent_AddOtherDoseCancelButton(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "OtherDose [AddOtherDoseAcceptButton]";
+if (verifyPresent_AddOtherDoseAcceptButton(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

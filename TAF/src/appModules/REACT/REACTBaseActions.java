@@ -1,6 +1,7 @@
 package appModules.REACT;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -18,11 +19,12 @@ import org.openqa.selenium.WebElement;
 
 public class REACTBaseActions extends BaseAction {	
 	
-	public static void ReadWebTable(WebDriver driver, Properties properties, ExtentTest test
+	public static int ReadWebTable(WebDriver driver, Properties properties, ExtentTest test
 			, WebElement headerInfoLabel, WebElement rowWebElement, WebElement paramInfoLabel
 			, int rowIndex, String fieldFilter, String pageName)
 			throws Exception {
 		String action = "";
+		List<WebElement> rowl = new ArrayList <WebElement> ();
 
 		try {
 
@@ -44,7 +46,7 @@ public class REACTBaseActions extends BaseAction {
 			} else {
 				// get rows
 				action = pageName + " [Info Rows]";
-				List<WebElement> rowl = driver.findElements(By.xpath(BasePage.getXPATH(rowWebElement)));
+				rowl = driver.findElements(By.xpath(BasePage.getXPATH(rowWebElement)));
 
 				System.out.println(action + " - found count [" + rowl.size() + "]");
 				test.info(action + " - found count [" + rowl.size() + "]");
@@ -73,11 +75,14 @@ public class REACTBaseActions extends BaseAction {
 									break;
 								}
 							}
-							test.pass(action + " - are read");
+							test.info(action + " - are read");
 						}
 					}
 				}
+				test.pass(action + " - are read; total rows CNT [" + rowl.size() + "]");
 			}
+			
+			return rowl.size();
 
 		} catch (Exception e) {
 			test.fail(action + " - ERROR [" + e.getMessage() + "]");

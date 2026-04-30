@@ -494,11 +494,106 @@ public class Immunization extends BaseTestCase {
 				appModules.REACT.OtherDoseActions.ValidateOtherDose(driver, test, properties);
 			}
 			
+			int doseCnt = 0;
 			if (test.getStatus() == Status.PASS) {
 				action = "Read Agents Info";
 				test.info(action);
-				appModules.REACT.OtherDoseActions.ReadDoseParameters(driver, properties, test, -1);
-			}			
+				doseCnt = appModules.REACT.OtherDoseActions.ReadDoseParameters(driver, properties, test, -1);
+				test.info(action + " - rows CNT [" + doseCnt + "]");
+			}	
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Add Other Dose";
+				test.info(action);
+				appModules.REACT.OtherDoseActions.AddOtherDose(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate Other Dose New Row";
+				test.info(action);
+				appModules.REACT.OtherDoseActions.ValidateOtherDoseNewRow(driver, test, properties);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Select AddOtherDose Agent [" + "DTaP" + "]";
+				test.info(action);
+				appModules.REACT.OtherDoseActions.SelectAddOtherDoseAgent(driver, properties, test, "DTaP");
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Fill AddOtherDose Dose [" + "1" + "]";
+				test.info(action);
+				appModules.REACT.OtherDoseActions.FillAddOtherDoseDose(driver, properties, test, "1");
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Accept AddOtherDose";
+				test.info(action);
+				appModules.REACT.OtherDoseActions.AcceptAddOtherDose(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Save Other Dose";
+				test.info(action);
+				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Check Pop Up";
+				popups = appModules.REACT.DashboardActions.CheckPopUpMessages(driver, properties, test);
+			}
+
+			if (test.getStatus() == Status.PASS) {
+				if (popups.size() == 0) {
+					test.fail(action + " - NO AddOtherDose PopuUps");
+				} else {
+					for (int j = 0; j < popups.size(); j++) {
+						if (popups.get(String.valueOf(j)).toLowerCase().contains("successfully")) {
+							test.pass(action + " - AddOtherDose PopuUp [" + popups.get(String.valueOf(j))
+									+ "]");
+							break;
+						}
+					}
+				}
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate Select Mass Imm Event Page";
+				appModules.REACT.SelectMassImmEventActions.ValidateSelectMassImmEvent(driver, test, properties);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Select First Event";
+				test.info(action);
+				appModules.REACT.SelectMassImmEventActions.SelectFirstEvent(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Navigate First Event";
+				test.info(action);
+				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate Other Dose Page";
+				test.info(action);
+				appModules.REACT.OtherDoseActions.ValidateOtherDose(driver, test, properties);
+			}
+			
+			int doseCntNew = 0;
+			if (test.getStatus() == Status.PASS) {
+				action = "Read Agents Info";
+				test.info(action);
+				doseCntNew = appModules.REACT.OtherDoseActions.ReadDoseParameters(driver, properties, test, -1);
+				test.info(action + " - rows CNT [" + doseCntNew + "]");
+			}	
+			
+			action = "Compare Dose Count After Save - rows CNT before [" + doseCnt + "]; after [" + doseCntNew + "]";
+			if(doseCntNew - doseCnt == 1) {
+				test.pass(action );
+			}else {
+				test.fail(action);
+			}
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
