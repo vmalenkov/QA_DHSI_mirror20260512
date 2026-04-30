@@ -43,7 +43,7 @@ public class IPSelectImmEventActions extends BaseAction {
 				BaseAction.takeScreenShot(action, test, driver, reportFolder);
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -81,7 +81,7 @@ public class IPSelectImmEventActions extends BaseAction {
 				BaseAction.takeScreenShot(action, test, driver, reportFolder);
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -109,7 +109,7 @@ public class IPSelectImmEventActions extends BaseAction {
 				BaseAction.takeScreenShot(action, test, driver, reportFolder);
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 
@@ -129,7 +129,7 @@ public class IPSelectImmEventActions extends BaseAction {
 			test.pass(action + " - selected");
 
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -196,7 +196,7 @@ public class IPSelectImmEventActions extends BaseAction {
 			}
 
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -213,7 +213,7 @@ public class IPSelectImmEventActions extends BaseAction {
 			test.pass(action + " - selected");
 
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}

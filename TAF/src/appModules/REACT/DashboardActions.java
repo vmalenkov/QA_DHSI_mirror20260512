@@ -43,7 +43,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Dashboard link in top menu");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 
 		}
 
@@ -56,7 +56,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Immunization link in top menu");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -69,7 +69,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Inventory link in top menu");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -82,7 +82,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Immunize Client link in top menu");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -95,7 +95,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Vaccine Wastage link in top menu");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -108,7 +108,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Extra Doses link in top menu");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -121,7 +121,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Other Doses link in top menu");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -134,7 +134,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Mass Imms Event Inv Summary link in top menu");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -147,7 +147,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Maintain HP and View Inv link in top menu");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -160,7 +160,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Receive View Req link in top menu");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -173,7 +173,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Return Wastage link in top menu");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -186,7 +186,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Move Product link in top menu");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -199,7 +199,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Adjust Product Quantity link in top menu");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -212,7 +212,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Dashboard label");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -225,7 +225,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Immunization label");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -238,7 +238,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Inventory label");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -251,7 +251,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Immunize Client Tile");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -264,7 +264,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Vaccine Wastage Tile");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -277,7 +277,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Extra Doses Tile");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -303,7 +303,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Mass Imms Event Inv Summary Tile");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -316,7 +316,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Maintain HP Location / View Inv Tile");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -329,7 +329,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Receive and View Req Tile");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -342,7 +342,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Return Wastage Tile");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -355,7 +355,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Move Product Tile");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -368,7 +368,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Adjust Product Quantity Tile");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -381,7 +381,7 @@ public class DashboardActions extends BaseAction {
 			}
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
-			test.fail("Something went wrong while looking for Sign Out button");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			e.printStackTrace();
 		}
 
@@ -405,7 +405,7 @@ public class DashboardActions extends BaseAction {
 			// test.fail(action + " - Guided Work Flow label not found");
 
 		} catch (Exception e) {
-			test.fail("Something went wrong while looking for Guided Work Flow label");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -424,7 +424,7 @@ public class DashboardActions extends BaseAction {
 			test.pass(action + " - clicked");
 
 		} catch (Exception e) {
-			test.fail("Something went wrong while looking for Guided Work Flow label");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -636,7 +636,7 @@ public class DashboardActions extends BaseAction {
 				BaseAction.takeScreenShot(action, test, driver, reportFolder);
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -681,7 +681,7 @@ public class DashboardActions extends BaseAction {
 				.getWebPage(pageObjects.REACT.Dashboard.PAGE, driver);
 
 		try {			
-			action = "Navigate [Immunization Menu]";
+			action = "Dashboard [Immunization Menu]";
 			
 			if(dashboard.verifyPresent_ImmunizationMenuLink(driver, properties)==null) {
 				test.fail(action + " - not present");
@@ -689,7 +689,7 @@ public class DashboardActions extends BaseAction {
 				dashboard.click_ImmunizationMenuLink(properties);
 				test.pass(action + " - clicked");
 				
-				action = "Navigate [Immunize Client Sub-Menu]";
+				action = "Dashboard [Immunize Client Sub-Menu]";
 				if(dashboard.verifyPresent_ImmunizeClientSubMenuLink(driver, properties)==null) {
 					test.fail(action + " - not present");
 				}else {
@@ -699,7 +699,7 @@ public class DashboardActions extends BaseAction {
 			}			
 
 		} catch (Exception e) {
-			test.fail("Something went wrong while looking for Guided Work Flow label");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -710,7 +710,7 @@ public class DashboardActions extends BaseAction {
 				.getWebPage(pageObjects.REACT.Dashboard.PAGE, driver);
 
 		try {			
-			action = "Navigate [Immunization Menu]";
+			action = "Dashboard [Immunization Menu]";
 			
 			if(dashboard.verifyPresent_ImmunizationMenuLink(driver, properties)==null) {
 				test.fail(action + " - not present");
@@ -718,7 +718,7 @@ public class DashboardActions extends BaseAction {
 				dashboard.click_ImmunizationMenuLink(properties);
 				test.pass(action + " - clicked");
 				
-				action = "Navigate [Mass Imms Event Inventory Summary Sub-Menu]";
+				action = "Dashboard [Mass Imms Event Inventory Summary Sub-Menu]";
 				if(dashboard.verifyPresent_MassImmsInvSummarySubMenuLink(driver, properties)==null) {
 					test.fail(action + " - not present");
 				}else {
@@ -728,7 +728,36 @@ public class DashboardActions extends BaseAction {
 			}			
 
 		} catch (Exception e) {
-			test.fail("Something went wrong while looking for Guided Work Flow label");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
+			throw e;
+		}
+	}
+	
+	public static void NavigateToOtherDosesSubMenu(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		pageObjects.REACT.Dashboard dashboard = (pageObjects.REACT.Dashboard) BasePage
+				.getWebPage(pageObjects.REACT.Dashboard.PAGE, driver);
+
+		try {			
+			action = "Dashboard [Immunization Menu]";
+			
+			if(dashboard.verifyPresent_ImmunizationMenuLink(driver, properties)==null) {
+				test.fail(action + " - not present");
+			}else {
+				dashboard.click_ImmunizationMenuLink(properties);
+				test.pass(action + " - clicked");
+				
+				action = "Dashboard [Other Doses Sub-Menu]";
+				if(dashboard.verifyPresent_OtherDosesSubMenuLink(driver, properties) ==null) {
+					test.fail(action + " - not present");
+				}else {
+					dashboard.click_OtherDosesSubMenuLink(properties);
+					test.pass(action + " - clicked");
+				}
+			}			
+
+		} catch (Exception e) {
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}

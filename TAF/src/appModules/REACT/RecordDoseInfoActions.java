@@ -140,7 +140,7 @@ public class RecordDoseInfoActions extends BaseAction {
 				BaseAction.takeScreenShot(action, test, driver, reportFolder);
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -241,7 +241,7 @@ public class RecordDoseInfoActions extends BaseAction {
 				BaseAction.takeScreenShot(action, test, driver, reportFolder);
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -269,7 +269,7 @@ public class RecordDoseInfoActions extends BaseAction {
 
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -298,7 +298,7 @@ public class RecordDoseInfoActions extends BaseAction {
 
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -327,7 +327,7 @@ public class RecordDoseInfoActions extends BaseAction {
 
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -356,7 +356,7 @@ public class RecordDoseInfoActions extends BaseAction {
 
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -386,7 +386,7 @@ public class RecordDoseInfoActions extends BaseAction {
 
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -403,7 +403,7 @@ public class RecordDoseInfoActions extends BaseAction {
 			test.pass(action + " - clicked");
 
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -420,7 +420,7 @@ public class RecordDoseInfoActions extends BaseAction {
 			test.pass(action + " - clicked");
 
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -437,7 +437,7 @@ public class RecordDoseInfoActions extends BaseAction {
 			test.pass(action + " - clicked");
 
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}

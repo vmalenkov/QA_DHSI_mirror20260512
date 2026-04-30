@@ -84,7 +84,7 @@ public class SelectMassImmEventActions extends BaseAction {
 				BaseAction.takeScreenShot(action, test, driver, reportFolder);
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -106,7 +106,7 @@ public class SelectMassImmEventActions extends BaseAction {
 			}
 
 		} catch (Exception e) {
-			test.fail("Something went wrong while looking for Guided Work Flow label");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}

@@ -16,7 +16,7 @@ import utility.Properties;
 import com.aventstack.extentreports.Status;
 import org.openqa.selenium.WebElement;
 
-public class SelectMIEInvSummaryActions extends BaseAction {
+public class SelectMIEInvSummaryActions extends REACTBaseActions {
 	public static void ValidateSelectMIEInvSummary(WebDriver driver, ExtentTest test, Properties properties)
 			throws Exception {
 		String action = "";
@@ -113,7 +113,7 @@ public class SelectMIEInvSummaryActions extends BaseAction {
 				BaseAction.takeScreenShot(action, test, driver, reportFolder);
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -126,64 +126,70 @@ public class SelectMIEInvSummaryActions extends BaseAction {
 
 			pageObjects.REACT.SelectMIEInvSummary SelectMIEInvSummary = (pageObjects.REACT.SelectMIEInvSummary) BasePage
 					.getWebPage(pageObjects.REACT.SelectMIEInvSummary.PAGE, driver);
+			
+			REACTBaseActions.ReadWebTable(driver, properties, test
+					,SelectMIEInvSummary.verifyPresent_AgentInfoHeaderLabel(driver, properties)
+					,SelectMIEInvSummary.verifyPresent_AgentRowWebElement(driver, properties)
+					,SelectMIEInvSummary.verifyPresent_AgentParameterLabel(driver, properties)
+					,-1,"NA","Select MIE Inv Summary");
 
-			action = "Select MIE Inv Summary [Agents Info Headers]";
-			List<WebElement> headerl = null;
-			if (SelectMIEInvSummary.verifyPresent_AgentInfoHeaderLabel(driver, properties) == null) {
-				action = "Select MIE Inv Summary [Agents Info Headers]";
-				test.fail(action + " - not found");
-			} else {
-				headerl = driver.findElements(By.xpath(SelectMIEInvSummary
-						.getXPATH(SelectMIEInvSummary.verifyPresent_AgentInfoHeaderLabel(driver, properties))));
-				System.out.println(action + " - found count [" + headerl.size() + "]");
-				test.info(action + " - found count [" + headerl.size() + "]");
-			}
-
-			if (SelectMIEInvSummary.verifyPresent_AgentParameterLabel(driver, properties) == null) {
-				action = "Select MIE Inv Summary [Agents Info Labels]";
-				test.fail(action + " - not found");
-			} else {
-				// get rows
-				action = "Select MIE Inv Summary [Agents Info Rows]";
-				List<WebElement> rowl = driver.findElements(By.xpath(SelectMIEInvSummary
-						.getXPATH(SelectMIEInvSummary.verifyPresent_AgentRowWebElement(driver, properties))));
-
-				System.out.println(action + " - found count [" + rowl.size() + "]");
-				test.info(action + " - found count [" + rowl.size() + "]");
-
-				for (int i = 0; i < rowl.size(); i++) {
-
-					List<WebElement> wel = rowl.get(i).findElements(By.xpath(SelectMIEInvSummary
-							.getXPATH(SelectMIEInvSummary.verifyPresent_AgentParameterLabel(driver, properties))));
-
-					action = "Select MIE Inv Summary [Agents Info Fields] row [" + i + "]";
-					System.out.println(action + " - found count [" + wel.size() + "]");
-					test.info(action + " - found count [" + wel.size() + "]");
-
-					if (headerl.size() != wel.size()) {
-						test.fail(action + " - headers count [" + headerl.size() + "] doesn't match fiels count ["
-								+ wel.size() + "]");
-					} else {
-						for (int j = 0; j < wel.size(); j++) {
-							System.out.println("row [" + i + "] field [" + j + "-" + headerl.get(j).getText() + "] ["
-									+ wel.get(j).getText() + "]");
-							test.info(action + " - row [" + i + "] field [" + j + "-" + headerl.get(j).getText() + "] ["
-									+ wel.get(j).getText() + "]");
-
-							if (!Agent.equalsIgnoreCase("NA") && wel.get(j).getText().equalsIgnoreCase(Agent)) {
-								test.pass(action + " - found in row [" + i + "] field [" + j + "-"
-										+ headerl.get(j).getText() + "] [" + wel.get(j).getText() + "]");
-								break;
-							}
-						}
-						test.pass(action + " - are red");
-					}
-				}
-
-			}
+//			action = "Select MIE Inv Summary [Agents Info Headers]";
+//			List<WebElement> headerl = null;
+//			if (SelectMIEInvSummary.verifyPresent_AgentInfoHeaderLabel(driver, properties) == null) {
+//				action = "Select MIE Inv Summary [Agents Info Headers]";
+//				test.fail(action + " - not found");
+//			} else {
+//				headerl = driver.findElements(By.xpath(SelectMIEInvSummary
+//						.getXPATH(SelectMIEInvSummary.verifyPresent_AgentInfoHeaderLabel(driver, properties))));
+//				System.out.println(action + " - found count [" + headerl.size() + "]");
+//				test.info(action + " - found count [" + headerl.size() + "]");
+//			}
+//
+//			if (SelectMIEInvSummary.verifyPresent_AgentParameterLabel(driver, properties) == null) {
+//				action = "Select MIE Inv Summary [Agents Info Labels]";
+//				test.fail(action + " - not found");
+//			} else {
+//				// get rows
+//				action = "Select MIE Inv Summary [Agents Info Rows]";
+//				List<WebElement> rowl = driver.findElements(By.xpath(SelectMIEInvSummary
+//						.getXPATH(SelectMIEInvSummary.verifyPresent_AgentRowWebElement(driver, properties))));
+//
+//				System.out.println(action + " - found count [" + rowl.size() + "]");
+//				test.info(action + " - found count [" + rowl.size() + "]");
+//
+//				for (int i = 0; i < rowl.size(); i++) {
+//
+//					List<WebElement> wel = rowl.get(i).findElements(By.xpath(SelectMIEInvSummary
+//							.getXPATH(SelectMIEInvSummary.verifyPresent_AgentParameterLabel(driver, properties))));
+//
+//					action = "Select MIE Inv Summary [Agents Info Fields] row [" + i + "]";
+//					System.out.println(action + " - found count [" + wel.size() + "]");
+//					test.info(action + " - found count [" + wel.size() + "]");
+//
+//					if (headerl.size() != wel.size()) {
+//						test.fail(action + " - headers count [" + headerl.size() + "] doesn't match fiels count ["
+//								+ wel.size() + "]");
+//					} else {
+//						for (int j = 0; j < wel.size(); j++) {
+//							System.out.println("row [" + i + "] field [" + j + "-" + headerl.get(j).getText() + "] ["
+//									+ wel.get(j).getText() + "]");
+//							test.info(action + " - row [" + i + "] field [" + j + "-" + headerl.get(j).getText() + "] ["
+//									+ wel.get(j).getText() + "]");
+//
+//							if (!Agent.equalsIgnoreCase("NA") && wel.get(j).getText().equalsIgnoreCase(Agent)) {
+//								test.pass(action + " - found in row [" + i + "] field [" + j + "-"
+//										+ headerl.get(j).getText() + "] [" + wel.get(j).getText() + "]");
+//								break;
+//							}
+//						}
+//						test.pass(action + " - are read");
+//					}
+//				}
+//
+//			}
 
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}

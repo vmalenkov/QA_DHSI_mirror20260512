@@ -19,7 +19,7 @@ import utility.Util;
 
 public class Immunization extends BaseTestCase {
 
-	public String ImmunizeClientE2E(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
+	public String ImmunizeClientE2ETest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
 			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder)
 			throws IOException {
 		String action = "";
@@ -101,10 +101,6 @@ public class Immunization extends BaseTestCase {
 							, ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 2)// "DTAP-001"
 					);
 				}
-
-//				if (!ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 3).equalsIgnoreCase("NA")) {
-//					agentCount = 2;
-//				}
 
 				if (test.getStatus() == Status.PASS) {
 					action = "Add Agent #2 And Accept";
@@ -296,7 +292,7 @@ public class Immunization extends BaseTestCase {
 
 	}
 
-	public String ImmHistoryValidateAndDelete(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
+	public String ImmHistoryValidateAndDeleteTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
 			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder)
 			throws IOException {
 		String action = "";
@@ -406,12 +402,11 @@ public class Immunization extends BaseTestCase {
 
 	}
 	
-	public String MassImmsEventInventorySummary(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
+	public String MassImmsEventInventorySummaryTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
 			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder)
 			throws IOException {
 		String action = "";
-		Hashtable<String, String> popups = new Hashtable<String, String>();
-		int agentCount = -1;
+				
 		try {
 			result = "Pass";
 			//agentCount = Integer.parseInt(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 14));
@@ -448,6 +443,61 @@ public class Immunization extends BaseTestCase {
 				action = "Read Agents Info";
 				test.info(action);
 				appModules.REACT.SelectMIEInvSummaryActions.ReadAgentParameters(driver, properties, test, "NA");
+			}			
+
+			if (test.getStatus() != Status.PASS) {
+				result = "Fail";
+			}
+		} catch (Exception e) {
+			result = this.reportException(action, test, e, driver, properties, reportFolder);
+		}
+		Util.printLog(test, action + " - " + result, 5, properties);
+		return result;
+
+	}
+	
+	public String OtherDosesTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
+			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder)
+			throws IOException {
+		String action = "";
+		Hashtable<String, String> popups = new Hashtable<String, String>();
+		int agentCount = -1;
+		try {
+			result = "Pass";
+			//agentCount = Integer.parseInt(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 14));
+
+			// Pre-Requisit: Client is fount by HCN
+			action = "Navigate MassImmsInvSummary";
+			test.info(action);
+			appModules.REACT.DashboardActions.NavigateToOtherDosesSubMenu(driver, properties, test);
+
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate Select Mass Imm Event Page";
+				appModules.REACT.SelectMassImmEventActions.ValidateSelectMassImmEvent(driver, test, properties);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Select First Event";
+				test.info(action);
+				appModules.REACT.SelectMassImmEventActions.SelectFirstEvent(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Navigate First Event";
+				test.info(action);
+				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate Other Dose Page";
+				test.info(action);
+				appModules.REACT.OtherDoseActions.ValidateOtherDose(driver, test, properties);
+			}
+			
+			if (test.getStatus() == Status.PASS) {
+				action = "Read Agents Info";
+				test.info(action);
+				appModules.REACT.OtherDoseActions.ReadDoseParameters(driver, properties, test, -1);
 			}			
 
 			if (test.getStatus() != Status.PASS) {

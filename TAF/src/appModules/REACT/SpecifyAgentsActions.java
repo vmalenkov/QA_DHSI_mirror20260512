@@ -24,12 +24,7 @@ public class SpecifyAgentsActions extends BaseAction {
 			pageObjects.REACT.SpecifyAgents SpecifyAgents = (pageObjects.REACT.SpecifyAgents) BasePage
 					.getWebPage(pageObjects.REACT.SpecifyAgents.PAGE, driver);
 
-//			action = "SpecifyAgents [DateAdministeredTextBox]";
-//			if (SpecifyAgents.verifyPresent_DateAdministeredTextBox(driver, properties) != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
+
 			action = "SpecifyAgents [TradeNameHeaderLabel]";
 			if (SpecifyAgents.verifyPresent_TradeNameHeaderLabel(driver, properties) != null) {
 				test.pass(action + " - verified");
@@ -83,7 +78,7 @@ public class SpecifyAgentsActions extends BaseAction {
 				BaseAction.takeScreenShot(action, test, driver, reportFolder);
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -163,7 +158,7 @@ public class SpecifyAgentsActions extends BaseAction {
 				BaseAction.takeScreenShot(action, test, driver, reportFolder);
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -181,49 +176,7 @@ public class SpecifyAgentsActions extends BaseAction {
 				test.pass(action + " - verified");
 			} else {
 				test.fail(action + " - not present");
-			}			
-
-//			action = "SpecifyAgents [TradeNameHeaderLabel]";
-//			if (SpecifyAgents.verifyPresent_TradeNameHeaderLabel(driver, properties) != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
-//
-//			action = "SpecifyAgents [LotNumberHeaderLabel]";
-//			if (SpecifyAgents.verifyPresent_LotNumberHeaderLabel(driver, properties) != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
-//
-//			action = "SpecifyAgents [ImmunizingAgentHeaderLabel]";
-//			if (SpecifyAgents.verifyPresent_ImmunizingAgentHeaderLabel(driver, properties) != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
-//
-//			action = "SpecifyAgents [HoldingPointHeaderLabel]";
-//			if (SpecifyAgents.verifyPresent_HoldingPointHeaderLabel(driver, properties) != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
-//
-//			action = "SpecifyAgents [HoldingPointLocationHeaderLabel]";
-//			if (SpecifyAgents.verifyPresent_HoldingPointLocationHeaderLabel(driver, properties) != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
-//
-//			action = "SpecifyAgents [ActionHeaderLabel]";
-//			if (SpecifyAgents.verifyPresent_ActionHeaderLabel(driver, properties) != null) {
-//				test.pass(action + " - verified");
-//			} else {
-//				test.fail(action + " - not present");
-//			}
+			}	
 
 			action = "SpecifyAgents [AgentParameterLabel]";
 			if (SpecifyAgents.verifyPresent_AgentParameterLabel(driver, properties) != null) {
@@ -236,7 +189,7 @@ public class SpecifyAgentsActions extends BaseAction {
 				BaseAction.takeScreenShot(action, test, driver, reportFolder);
 			}
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -253,7 +206,7 @@ public class SpecifyAgentsActions extends BaseAction {
 			test.pass(action + " - clicked");
 
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -270,7 +223,7 @@ public class SpecifyAgentsActions extends BaseAction {
 			test.pass(action + " - clicked");
 
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -287,7 +240,7 @@ public class SpecifyAgentsActions extends BaseAction {
 			test.pass(action + " - clicked");
 
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -335,7 +288,7 @@ public class SpecifyAgentsActions extends BaseAction {
 			}
 
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
@@ -368,7 +321,7 @@ public class SpecifyAgentsActions extends BaseAction {
 			}
 
 		} catch (Exception e) {
-			test.fail(action + " - failed");
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
 		}
 	}
