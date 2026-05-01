@@ -2,6 +2,7 @@ package appModules.REACT;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
 import org.openqa.selenium.By;
@@ -118,21 +119,24 @@ public class SelectMIEInvSummaryActions extends REACTBaseActions {
 		}
 	}
 
-	public static int ReadAgentParameters(WebDriver driver, Properties properties, ExtentTest test, String Agent)
-			throws Exception {
-		String action = "";
+	public static int FilterDoseParameters(WebDriver driver, Properties properties, ExtentTest test, int AgentIndex,
+			String ColumnFilter, String FiledFilter, boolean doPutToReportFieldValue) throws Exception {
+		String action = "SelectMIEInvSummary [FilterDoseParameters]";
 
 		try {
 
 			pageObjects.REACT.SelectMIEInvSummary SelectMIEInvSummary = (pageObjects.REACT.SelectMIEInvSummary) BasePage
 					.getWebPage(pageObjects.REACT.SelectMIEInvSummary.PAGE, driver);
-			
-			return REACTBaseActions.ReadWebTable(driver, properties, test
-					,SelectMIEInvSummary.verifyPresent_AgentInfoHeaderLabel(driver, properties)
-					,SelectMIEInvSummary.verifyPresent_AgentRowWebElement(driver, properties)
-					,SelectMIEInvSummary.verifyPresent_AgentParameterLabel(driver, properties)
-					,-1,"NA","Select MIE Inv Summary");
 
+			List<Map<String, String>> webTableData = REACTBaseActions.ParseWebTable(driver, properties, test,
+					SelectMIEInvSummary.verifyPresent_AgentInfoHeaderLabel(driver, properties),
+					SelectMIEInvSummary.verifyPresent_AgentRowWebElement(driver, properties),
+					SelectMIEInvSummary.verifyPresent_AgentParameterLabel(driver, properties), "Select MIE Inv Summary", doPutToReportFieldValue);
+			
+			List<Map<String, String>> filteredTableData = REACTBaseActions.FilterWebTable(driver, properties, test,
+					webTableData, AgentIndex, ColumnFilter,
+					FiledFilter, "Select MIE Inv Summary", doPutToReportFieldValue);
+			return filteredTableData.size();
 		} catch (Exception e) {
 			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;

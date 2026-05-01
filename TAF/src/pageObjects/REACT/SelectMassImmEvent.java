@@ -43,6 +43,12 @@ private WebElement SelectEventRadioButton;
 @SearchWith (inPage = SelectMassImmEvent.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EventParameterLabel")
 private WebElement EventParameterLabel;
 
+@SearchWith (inPage = SelectMassImmEvent.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EventRowWebElement")
+private WebElement EventRowWebElement;
+
+@SearchWith (inPage = SelectMassImmEvent.PAGE, locatorsFile = ObjectRepositoryJSON, name = "EventInfoHeaderLabel")
+private WebElement EventInfoHeaderLabel;
+
 public void fill_SearchByColumnSetailsTextBox(String expectedValue, long millis) throws Exception {
 SearchByColumnSetailsTextBox.clear();
 if(expectedValue.trim().length()>0){
@@ -654,6 +660,147 @@ builder.moveToElement(EventParameterLabel).perform();
 EventParameterLabel.click();
 try{Thread.sleep(properties.waitShort);}catch(Exception e){}
 }
+
+public void click_EventRowWebElement(Properties properties){
+EventRowWebElement.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_EventRowWebElement(){
+return EventRowWebElement.getText();
+}
+
+public void assertText_EventRowWebElement(String expectedValue){
+Assert.assertEquals(expectedValue, EventRowWebElement.getText());
+}
+
+public boolean verifyText_EventRowWebElement(String expectedValue){
+if(EventRowWebElement.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_EventRowWebElement(String attributeName, String expectedValue){
+if(EventRowWebElement.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_EventRowWebElement(WebDriver driver, Properties properties){
+if (getElement_EventRowWebElement(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SelectMassImmEvent.PAGE, "EventRowWebElement");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EventRowWebElement(driver, properties)==null) return null;
+}
+EventRowWebElement.isDisplayed();
+return EventRowWebElement;
+}
+
+public WebElement verifyEnabled_EventRowWebElement(Properties properties) throws Exception {
+try{
+EventRowWebElement.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!EventRowWebElement.isEnabled()) {
+throw new Exception("EventRowWebElement is not Enabled");
+}
+return EventRowWebElement;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_EventRowWebElement(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SelectMassImmEvent.PAGE, "EventRowWebElement");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void click_EventInfoHeaderLabel(Properties properties){
+EventInfoHeaderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EventInfoHeaderLabel_Actions(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EventInfoHeaderLabel).click(EventInfoHeaderLabel).perform();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public void click_EventInfoHeaderLabel_JavascriptExecutor(WebDriver driver, Properties properties){
+JavascriptExecutor executor = (JavascriptExecutor) driver;
+executor.executeScript("arguments[0].click();window.focus();", EventInfoHeaderLabel);
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
+
+public String getText_EventInfoHeaderLabel(){
+return EventInfoHeaderLabel.getText();
+}
+
+public void assertText_EventInfoHeaderLabel(String expectedValue){
+Assert.assertEquals(expectedValue, EventInfoHeaderLabel.getText());
+}
+
+public boolean verifyText_EventInfoHeaderLabel(String expectedValue){
+if(EventInfoHeaderLabel.getText().equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public boolean verifyAttribute_EventInfoHeaderLabel(String attributeName, String expectedValue){
+if(EventInfoHeaderLabel.getAttribute(attributeName).equalsIgnoreCase(expectedValue) ){
+return true;
+}else{
+return false;
+}
+}
+
+public WebElement verifyPresent_EventInfoHeaderLabel(WebDriver driver, Properties properties){
+if (getElement_EventInfoHeaderLabel(driver, properties) == null) {
+if(properties.reportingLevel < 4) return null;
+ObjectRepository.updateRepository(SelectMassImmEvent.PAGE, "EventInfoHeaderLabel");
+PageFactory.initElements(new FileBasedElementLocatorFactory(driver), this);
+if (getElement_EventInfoHeaderLabel(driver, properties)==null) return null;
+}
+EventInfoHeaderLabel.isDisplayed();
+return EventInfoHeaderLabel;
+}
+
+public WebElement verifyEnabled_EventInfoHeaderLabel(Properties properties) throws Exception {
+try{
+EventInfoHeaderLabel.isDisplayed();
+Thread.sleep(properties.waitLong);
+if(!EventInfoHeaderLabel.isEnabled()) {
+throw new Exception("EventInfoHeaderLabel is not Enabled");
+}
+return EventInfoHeaderLabel;
+}catch (org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public WebElement getElement_EventInfoHeaderLabel(WebDriver driver, Properties properties){
+try{
+return waitForObject(driver, properties, SelectMassImmEvent.PAGE, "EventInfoHeaderLabel");
+}catch (org.openqa.selenium.TimeoutException | org.openqa.selenium.NoSuchElementException e){
+return null;
+}
+}
+
+public void hoverover_EventInfoHeaderLabel(WebDriver driver, Properties properties){
+Actions builder = new Actions(driver);
+builder.moveToElement(EventInfoHeaderLabel).perform();
+EventInfoHeaderLabel.click();
+try{Thread.sleep(properties.waitShort);}catch(Exception e){}
+}
 public void ValidatePage(WebDriver driver, ExtentTest test, Properties properties) throws Exception {
 String action = "";
 try {
@@ -701,6 +848,18 @@ test.pass(action + " - verified");
 }
 action = "SelectMassImmEvent [EventParameterLabel]";
 if (verifyPresent_EventParameterLabel(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "SelectMassImmEvent [EventRowWebElement]";
+if (verifyPresent_EventRowWebElement(driver, properties) == null) {
+test.fail(action + " - not present");
+} else {
+test.pass(action + " - verified");
+}
+action = "SelectMassImmEvent [EventInfoHeaderLabel]";
+if (verifyPresent_EventInfoHeaderLabel(driver, properties) == null) {
 test.fail(action + " - not present");
 } else {
 test.pass(action + " - verified");

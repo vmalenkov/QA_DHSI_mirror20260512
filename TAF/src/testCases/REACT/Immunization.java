@@ -3,6 +3,7 @@ package testCases.REACT;
 import java.io.IOException;
 import java.util.Hashtable;
 import java.util.List;
+import java.util.Map;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -12,6 +13,7 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.Status;
 
+import appModules.REACT.REACTBaseActions;
 import testCases.BaseTestCase;
 import utility.ExcelUtils;
 import utility.Properties;
@@ -411,7 +413,7 @@ public class Immunization extends BaseTestCase {
 			result = "Pass";
 			//agentCount = Integer.parseInt(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 14));
 
-			// Pre-Requisit: Client is fount by HCN
+			// Pre-Requisit: MIE exists for the ORG
 			action = "Navigate MassImmsInvSummary";
 			test.info(action);
 			appModules.REACT.DashboardActions.NavigateToMassImmsInvSummaryMenu(driver, properties, test);
@@ -442,7 +444,7 @@ public class Immunization extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				action = "Read Agents Info";
 				test.info(action);
-				appModules.REACT.SelectMIEInvSummaryActions.ReadAgentParameters(driver, properties, test, "NA");
+				appModules.REACT.SelectMIEInvSummaryActions.FilterDoseParameters(driver, properties, test,-1, "NA", "NA", false);
 			}			
 
 			if (test.getStatus() != Status.PASS) {
@@ -476,10 +478,31 @@ public class Immunization extends BaseTestCase {
 				appModules.REACT.SelectMassImmEventActions.ValidateSelectMassImmEvent(driver, test, properties);
 			}
 			
+			int eventCnt = 0;
+			String eventID = "NA";
+			if (test.getStatus() == Status.PASS) {
+				action = "Read Mass Immunization Event Info";
+				test.info(action);
+				List<Map<String, String>> eventsTable = appModules.REACT.SelectMassImmEventActions.ParseDoseParametersWebTable(driver, properties, test, false);
+				eventCnt = eventsTable.size();
+				
+				action +=" - rows CNT [" + eventCnt + "]";
+				if(eventCnt==0) {
+					test.fail(action);
+				}else {
+					test.pass(action);
+					//Event Id
+					Map<String, String> eventRow = REACTBaseActions.GetWebTableField(driver, properties, test, eventsTable, 0, "NA", "NA", "Select a Mass Immunization Event", false);
+					eventID = eventRow.get("Event Id");
+					
+					test.pass(action + " Event #1 [" + eventID + "]");
+				}
+			}
+			
 			if (test.getStatus() == Status.PASS) {
 				action = "Select First Event";
 				test.info(action);
-				appModules.REACT.SelectMassImmEventActions.SelectFirstEvent(driver, properties, test);
+				appModules.REACT.SelectMassImmEventActions.SelectEvent(driver, properties, test,eventID);
 			}
 			
 			if (test.getStatus() == Status.PASS) {
@@ -498,7 +521,7 @@ public class Immunization extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				action = "Read Agents Info";
 				test.info(action);
-				doseCnt = appModules.REACT.OtherDoseActions.ReadDoseParameters(driver, properties, test, -1);
+				doseCnt = appModules.REACT.OtherDoseActions.FilterDoseParameters(driver, properties, test, -1, "NA","NA", false);
 				test.info(action + " - rows CNT [" + doseCnt + "]");
 			}	
 			
@@ -548,7 +571,7 @@ public class Immunization extends BaseTestCase {
 					test.fail(action + " - NO AddOtherDose PopuUps");
 				} else {
 					for (int j = 0; j < popups.size(); j++) {
-						if (popups.get(String.valueOf(j)).toLowerCase().contains("successfully")) {
+						if (popups.get(String.valueOf(j)).toLowerCase().contains("Successfully decremented")) {
 							test.pass(action + " - AddOtherDose PopuUp [" + popups.get(String.valueOf(j))
 									+ "]");
 							break;
@@ -584,7 +607,7 @@ public class Immunization extends BaseTestCase {
 			if (test.getStatus() == Status.PASS) {
 				action = "Read Agents Info";
 				test.info(action);
-				doseCntNew = appModules.REACT.OtherDoseActions.ReadDoseParameters(driver, properties, test, -1);
+				doseCntNew = appModules.REACT.OtherDoseActions.FilterDoseParameters(driver, properties, test, -1, "NA","NA",false);
 				test.info(action + " - rows CNT [" + doseCntNew + "]");
 			}	
 			

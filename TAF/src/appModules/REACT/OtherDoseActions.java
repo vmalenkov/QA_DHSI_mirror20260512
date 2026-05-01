@@ -2,6 +2,7 @@ package appModules.REACT;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 
 import org.openqa.selenium.By;
@@ -204,20 +205,25 @@ public class OtherDoseActions extends REACTBaseActions {
 		}
 	}
 
-	public static int ReadDoseParameters(WebDriver driver, Properties properties, ExtentTest test, int DoseIndex)
-			throws Exception {
-		String action = "";
+	public static int FilterDoseParameters(WebDriver driver, Properties properties, ExtentTest test, int DoseIndex,
+			String ColumnFilter, String FiledFilter, boolean doPutToReportFieldValue) throws Exception {
+		String action = "OtherDose [FilterDoseParameters]";
 
 		try {
 
 			pageObjects.REACT.OtherDose OtherDose = (pageObjects.REACT.OtherDose) BasePage
 					.getWebPage(pageObjects.REACT.OtherDose.PAGE, driver);
 
-			return REACTBaseActions.ReadWebTable(driver, properties, test,
+			List<Map<String, String>> webTableData = REACTBaseActions.ParseWebTable(driver, properties, test,
 					OtherDose.verifyPresent_DoseInfoHeaderLabel(driver, properties),
 					OtherDose.verifyPresent_DoseRowWebElement(driver, properties),
-					OtherDose.verifyPresent_DoseParameterLabel(driver, properties), -1, "NA", "Other Dose");
-
+					OtherDose.verifyPresent_DoseParameterLabel(driver, properties), "Other Dose", doPutToReportFieldValue);
+			
+			List<Map<String, String>> filteredTableData = REACTBaseActions.FilterWebTable(driver, properties, test,
+					webTableData, DoseIndex, ColumnFilter,
+					FiledFilter, "Other Dose", doPutToReportFieldValue);
+			
+			return filteredTableData.size();
 		} catch (Exception e) {
 			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
@@ -336,7 +342,9 @@ public class OtherDoseActions extends REACTBaseActions {
 					test.fail(action + " - not present");
 				} else {
 					OtherDose.fill_AddOtherDoseDoseTextBox(Dose, 0);
-					test.pass(action + " - filled [" + OtherDose.getElement_AddOtherDoseDoseTextBox(driver, properties).getAttribute("value") + "]");
+					test.pass(action + " - filled ["
+							+ OtherDose.getElement_AddOtherDoseDoseTextBox(driver, properties).getAttribute("value")
+							+ "]");
 				}
 			}
 
