@@ -217,13 +217,35 @@ public class OtherDoseActions extends REACTBaseActions {
 			List<Map<String, String>> webTableData = REACTBaseActions.ParseWebTable(driver, properties, test,
 					OtherDose.verifyPresent_DoseInfoHeaderLabel(driver, properties),
 					OtherDose.verifyPresent_DoseRowWebElement(driver, properties),
-					OtherDose.verifyPresent_DoseParameterLabel(driver, properties), "Other Dose", doPutToReportFieldValue);
-			
+					OtherDose.verifyPresent_DoseParameterLabel(driver, properties), "Other Dose",
+					doPutToReportFieldValue);
+
 			List<Map<String, String>> filteredTableData = REACTBaseActions.FilterWebTable(driver, properties, test,
-					webTableData, DoseIndex, ColumnFilter,
-					FiledFilter, "Other Dose", doPutToReportFieldValue);
-			
+					webTableData, DoseIndex, ColumnFilter, FiledFilter, "Other Dose", doPutToReportFieldValue);
+
 			return filteredTableData.size();
+		} catch (Exception e) {
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
+			throw e;
+		}
+	}
+
+	public static void EditOtherDose(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+
+		try {
+			pageObjects.REACT.OtherDose OtherDose = (pageObjects.REACT.OtherDose) BasePage
+					.getWebPage(pageObjects.REACT.OtherDose.PAGE, driver);
+
+			action = "Other Dose [Edit Other Dose Button]";
+
+			if (OtherDose.verifyPresent_ActionButton(driver, properties) == null) {
+				test.fail(action + " - not present");
+			} else {
+				OtherDose.click_ActionButton(properties);
+				test.pass(action + " - clicked");
+			}
+
 		} catch (Exception e) {
 			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
@@ -347,6 +369,31 @@ public class OtherDoseActions extends REACTBaseActions {
 							+ "]");
 				}
 			}
+
+		} catch (Exception e) {
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
+			throw e;
+		}
+	}
+
+	public static String ExtractOtherDoseDose(WebDriver driver, Properties properties, ExtentTest test, String Dose)
+			throws Exception {
+		String action = "";
+		String ret = "";
+
+		try {
+			pageObjects.REACT.OtherDose OtherDose = (pageObjects.REACT.OtherDose) BasePage
+					.getWebPage(pageObjects.REACT.OtherDose.PAGE, driver);
+
+			action = "Other Dose [AddOtherDose Dose TextBox]";
+			WebElement we = OtherDose.verifyPresent_AddOtherDoseDoseTextBox(driver, properties);
+			if (we == null) {
+				test.fail(action + " - not present");
+			} else {
+				ret = we.getAttribute("value");
+				test.pass(action + " - Extracted [" + ret + "]");
+			}
+			return ret;
 
 		} catch (Exception e) {
 			test.fail(action + " - ERROR [" + e.getMessage() + "]");

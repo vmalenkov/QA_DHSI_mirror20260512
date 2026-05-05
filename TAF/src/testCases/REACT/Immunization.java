@@ -21,6 +21,10 @@ import utility.Util;
 
 public class Immunization extends BaseTestCase {
 
+	private String idMIE = "NA";
+	private String agentMIE = "NA";
+	private Map<String, String> rowMIEAgent = null;
+
 	public String ImmunizeClientE2ETest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
 			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder)
 			throws IOException {
@@ -261,13 +265,13 @@ public class Immunization extends BaseTestCase {
 						test.info(action);
 						appModules.REACT.RecordDoseInfoActions.ValidateRecordDoseInfoViaEvent(driver, test, properties);
 					}
-					
+
 					if (test.getStatus() == Status.PASS) {
 						action = "Skip Record Dose Info By Event Page [ Agent #" + i + "]";
 						test.info(action);
 						appModules.REACT.RecordDoseInfoActions.Skip(driver, properties, test);
 					}
-					
+
 					if (test.getStatus() == Status.PASS) {
 						action = "Continue Skip Record Dose Info By Event Page [ Agent #" + i + "]";
 						test.info(action);
@@ -403,15 +407,18 @@ public class Immunization extends BaseTestCase {
 		return result;
 
 	}
-	
+
 	public String MassImmsEventInventorySummaryTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
 			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder)
 			throws IOException {
 		String action = "";
-				
+		String page = "";
+
 		try {
 			result = "Pass";
-			//agentCount = Integer.parseInt(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 14));
+			// agentCount =
+			// Integer.parseInt(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1,
+			// 14));
 
 			// Pre-Requisit: MIE exists for the ORG
 			action = "Navigate MassImmsInvSummary";
@@ -422,30 +429,108 @@ public class Immunization extends BaseTestCase {
 				action = "Validate Select Mass Imm Event Page";
 				appModules.REACT.SelectMassImmEventActions.ValidateSelectMassImmEvent(driver, test, properties);
 			}
-			
+
+			int eventCnt = 0;
 			if (test.getStatus() == Status.PASS) {
-				action = "Select First Event";
+				action = "Read Mass Immunization Event Info";
 				test.info(action);
-				appModules.REACT.SelectMassImmEventActions.SelectFirstEvent(driver, properties, test);
+				List<Map<String, String>> eventsTable = appModules.REACT.SelectMassImmEventActions
+						.ParseDoseParametersWebTable(driver, properties, test, false);
+				eventCnt = eventsTable.size();
+
+				action += " - rows CNT [" + eventCnt + "]";
+				if (eventCnt == 0) {
+					test.fail(action);
+				} else {
+					test.pass(action);
+
+					Map<String, String> eventRow = null;
+					if (this.idMIE.equalsIgnoreCase("NA")) {
+						// Get the first [0] row for Event Id
+						eventRow = REACTBaseActions.GetWebTableField(driver, properties, test, eventsTable, 0, "NA",
+								"NA", "Select a Mass Immunization Event", false);
+					} else {
+						// Get the first [0] row for Event Id
+						eventRow = REACTBaseActions.GetWebTableField(driver, properties, test, eventsTable, -1,
+								"Event Id", idMIE, "Select a Mass Immunization Event", false);
+					}
+
+					if (eventRow == null) {
+						test.fail(action + " Event Row is not found");
+					} else {
+						idMIE = eventRow.get("Event Id");
+						test.pass(action + " Event #1 [" + idMIE + "]");
+					}
+				}
 			}
-			
+
+			if (test.getStatus() == Status.PASS) {
+				action = "Select Event [" + idMIE + "]";
+				test.info(action);
+				appModules.REACT.SelectMassImmEventActions.SelectEvent(driver, properties, test, idMIE);
+			}
+
 			if (test.getStatus() == Status.PASS) {
 				action = "Navigate First Event";
 				test.info(action);
 				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
 				action = "Validate Mass Immunization Event - Inventory Summary Page";
 				test.info(action);
 				appModules.REACT.SelectMIEInvSummaryActions.ValidateSelectMIEInvSummary(driver, test, properties);
 			}
-			
+
+			// read Agents Info and extract data
+//			if (test.getStatus() == Status.PASS) {
+//				action = "Read Agents Info";
+//				test.info(action);
+//				appModules.REACT.SelectMIEInvSummaryActions.FilterDoseParameters(driver, properties, test, -1, "NA",
+//						"NA", false);
+//			}
+
+			int agentsCnt = 0;
+			// String eventID = "NA";
 			if (test.getStatus() == Status.PASS) {
-				action = "Read Agents Info";
+				page = "Mass Immunization Event - Inventory Summary";
+				action = page + " [Read]";
 				test.info(action);
-				appModules.REACT.SelectMIEInvSummaryActions.FilterDoseParameters(driver, properties, test,-1, "NA", "NA", false);
-			}			
+				List<Map<String, String>> agentssTable = appModules.REACT.SelectMIEInvSummaryActions
+						.ParseAgentParametersWebTable(driver, properties, test, false);
+				agentsCnt = agentssTable.size();
+
+				action += " - rows CNT [" + agentsCnt + "]";
+				if (eventCnt == 0) {
+					test.fail(action);
+				} else {
+					test.pass(action);
+
+					if (agentMIE.equalsIgnoreCase("NA")) {
+						action = page + " Parse row [0]";
+						rowMIEAgent = REACTBaseActions.GetWebTableField(driver, properties, test, agentssTable, 0, "NA",
+								"NA", page, false);
+					} else {
+						action = page + " Parse row [" + agentMIE + "]";
+						rowMIEAgent = REACTBaseActions.GetWebTableField(driver, properties, test, agentssTable, -1,
+								"Agent", agentMIE, page, false);
+					}
+
+					if (rowMIEAgent == null) {
+						test.fail(action + " - not found");
+					} else {
+						for (Map.Entry<String, String> entry : rowMIEAgent.entrySet()) {
+							String key = entry.getKey();
+							String value = entry.getValue();
+							System.out.println(key + " = " + value);
+							test.info(action + " " + key + " [" + value + "]");
+						}
+
+						agentMIE = rowMIEAgent.get("Agent");
+						test.info(page + " Agent extracted [" + agentMIE + "]");
+					}
+				}
+			}
 
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
@@ -457,110 +542,172 @@ public class Immunization extends BaseTestCase {
 		return result;
 
 	}
-	
-	public String OtherDosesTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
-			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder)
-			throws IOException {
+
+	// Pre-Requisit: MIE exists for the ORG
+	public String OtherDosesTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,
+			ExtentReports report, ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
 		Hashtable<String, String> popups = new Hashtable<String, String>();
-		int agentCount = -1;
+		double dblAvailableDoses = -1;
+		double dblDosesAdministeredOtherDoses = -1;
+
+		boolean doAddOtherDose = true;
+		double dose = 0;
+
 		try {
 			result = "Pass";
-			//agentCount = Integer.parseInt(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 14));
+			
+			action = "OtherDosesTest - Read Test Data Parameters";
+			if(dataRowNumber.equalsIgnoreCase("NA")) {
+				test.fail(action + " - Test Data Parameters are required");
+			}else if (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).equalsIgnoreCase("!ADD!")) {
+				doAddOtherDose = true;
+				dose = 1;
+				test.pass(action + " - ADD");
+			} else if (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).equalsIgnoreCase("!EDIT!")) {
+				doAddOtherDose = false;
+				test.pass(action + " - EDIT");
+			} else {
+				test.fail(action + " - doAddOtherDose is missing");
+			}
 
-			// Pre-Requisit: Client is fount by HCN
-			action = "Navigate MassImmsInvSummary";
-			test.info(action);
-			appModules.REACT.DashboardActions.NavigateToOtherDosesSubMenu(driver, properties, test);
+			if (test.getStatus() == Status.PASS) {
+				action = "Extract MassImmsInvSummary Event Agent Info";
+				this.MassImmsEventInventorySummaryTest(driver, properties, ExcelUtils, dataRowNumber, report, test,
+						result, reportFolder);
+
+				if (this.idMIE.equalsIgnoreCase("NA") || this.rowMIEAgent == null) {
+					test.fail(action + " - not extracted");
+				} else {
+					String AvailableDoses = this.rowMIEAgent.get("Available Doses");
+					dblAvailableDoses = (AvailableDoses != null && AvailableDoses.matches("-?\\d+")
+							? Double.parseDouble(AvailableDoses)
+							: 0);
+					String DosesAdministeredOtherDoses = this.rowMIEAgent.get("Doses Administered (Other Doses)");
+					dblDosesAdministeredOtherDoses = (DosesAdministeredOtherDoses != null
+							&& DosesAdministeredOtherDoses.matches("-?\\d+")
+									? Double.parseDouble(DosesAdministeredOtherDoses)
+									: 0);
+				}
+			}
+
+			if (test.getStatus() == Status.PASS) {
+				action = "Navigate OtherDoses SubMenu";
+				test.info(action);
+				appModules.REACT.DashboardActions.NavigateToOtherDosesSubMenu(driver, properties, test);
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Validate Select Mass Imm Event Page";
 				appModules.REACT.SelectMassImmEventActions.ValidateSelectMassImmEvent(driver, test, properties);
 			}
-			
+
 			int eventCnt = 0;
 			String eventID = "NA";
 			if (test.getStatus() == Status.PASS) {
 				action = "Read Mass Immunization Event Info";
 				test.info(action);
-				List<Map<String, String>> eventsTable = appModules.REACT.SelectMassImmEventActions.ParseDoseParametersWebTable(driver, properties, test, false);
+				List<Map<String, String>> eventsTable = appModules.REACT.SelectMassImmEventActions
+						.ParseDoseParametersWebTable(driver, properties, test, false);
 				eventCnt = eventsTable.size();
-				
-				action +=" - rows CNT [" + eventCnt + "]";
-				if(eventCnt==0) {
+
+				action += " - rows CNT [" + eventCnt + "]";
+				if (eventCnt == 0) {
 					test.fail(action);
-				}else {
+				} else {
 					test.pass(action);
-					//Event Id
-					Map<String, String> eventRow = REACTBaseActions.GetWebTableField(driver, properties, test, eventsTable, 0, "NA", "NA", "Select a Mass Immunization Event", false);
-					eventID = eventRow.get("Event Id");
-					
-					test.pass(action + " Event #1 [" + eventID + "]");
+					// Event Id
+					Map<String, String> eventRow = REACTBaseActions.GetWebTableField(driver, properties, test,
+							eventsTable, -1, "Event Id", this.idMIE, "Select a Mass Immunization Event", false);
+
+					if (eventRow == null) {
+						test.fail(action + " Event not found [" + eventID + "]");
+					} else {
+						eventID = eventRow.get("Event Id");
+						test.pass(action + " Event #1 [" + eventID + "]");
+					}
 				}
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-				action = "Select First Event";
+				action = "Select Event [" + eventID + "]";
 				test.info(action);
-				appModules.REACT.SelectMassImmEventActions.SelectEvent(driver, properties, test,eventID);
+				appModules.REACT.SelectMassImmEventActions.SelectEvent(driver, properties, test, eventID);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-				action = "Navigate First Event";
+				action = "Navigate Event [" + eventID + "]";
 				test.info(action);
 				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
 				action = "Validate Other Dose Page";
 				test.info(action);
 				appModules.REACT.OtherDoseActions.ValidateOtherDose(driver, test, properties);
 			}
-			
+
 			int doseCnt = 0;
 			if (test.getStatus() == Status.PASS) {
 				action = "Read Agents Info";
 				test.info(action);
-				doseCnt = appModules.REACT.OtherDoseActions.FilterDoseParameters(driver, properties, test, -1, "NA","NA", false);
+				doseCnt = appModules.REACT.OtherDoseActions.FilterDoseParameters(driver, properties, test, -1, "NA",
+						"NA", false);
 				test.info(action + " - rows CNT [" + doseCnt + "]");
-			}	
-			
-			if (test.getStatus() == Status.PASS) {
-				action = "Add Other Dose";
-				test.info(action);
-				appModules.REACT.OtherDoseActions.AddOtherDose(driver, properties, test);
 			}
-			
+
+			if (test.getStatus() == Status.PASS) {
+				if (doAddOtherDose) {
+					action = "Add Other Dose";
+					test.info(action);
+					appModules.REACT.OtherDoseActions.AddOtherDose(driver, properties, test);
+				}else {
+					action = "Edit Other Dose";
+					test.info(action);
+					appModules.REACT.OtherDoseActions.EditOtherDose(driver, properties, test);
+				}
+			}
+
 			if (test.getStatus() == Status.PASS) {
 				action = "Validate Other Dose New Row";
 				test.info(action);
 				appModules.REACT.OtherDoseActions.ValidateOtherDoseNewRow(driver, test, properties);
 			}
 			
-			if (test.getStatus() == Status.PASS) {
-				action = "Select AddOtherDose Agent [" + "DTaP" + "]";
-				test.info(action);
-				appModules.REACT.OtherDoseActions.SelectAddOtherDoseAgent(driver, properties, test, "DTaP");
+			if (test.getStatus() == Status.PASS && doAddOtherDose) {
+				if (this.agentMIE.equalsIgnoreCase("NA")) {
+					test.fail("Select AddOtherDose Agent [" + agentMIE + "]");
+				} else {
+					action = "Select AddOtherDose Agent [" + agentMIE + "]";
+					test.info(action);
+					appModules.REACT.OtherDoseActions.SelectAddOtherDoseAgent(driver, properties, test, agentMIE);
+				}
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-				action = "Fill AddOtherDose Dose [" + "1" + "]";
+				if(!doAddOtherDose) {
+					action = "Get current  OtherDose Dose";
+					String sDose = appModules.REACT.OtherDoseActions.ExtractOtherDoseDose(driver, properties, test, eventID);
+					dose = (sDose != null && sDose.matches("-?\\d+(\\.\\d+)?")? Double.parseDouble(sDose) : 0) +1;
+					
+				}
+				action = "Fill AddOtherDose Dose [" + dose+ "]";
 				test.info(action);
-				appModules.REACT.OtherDoseActions.FillAddOtherDoseDose(driver, properties, test, "1");
+				appModules.REACT.OtherDoseActions.FillAddOtherDoseDose(driver, properties, test, String.valueOf(dose));
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
 				action = "Accept AddOtherDose";
 				test.info(action);
 				appModules.REACT.OtherDoseActions.AcceptAddOtherDose(driver, properties, test);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
 				action = "Save Other Dose";
 				test.info(action);
 				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
 				action = "Check Pop Up";
 				popups = appModules.REACT.DashboardActions.CheckPopUpMessages(driver, properties, test);
@@ -568,54 +715,91 @@ public class Immunization extends BaseTestCase {
 
 			if (test.getStatus() == Status.PASS) {
 				if (popups.size() == 0) {
-					test.fail(action + " - NO AddOtherDose PopuUps");
+					test.fail(action + " - No AddOtherDose PopuUps");
 				} else {
 					for (int j = 0; j < popups.size(); j++) {
 						if (popups.get(String.valueOf(j)).toLowerCase().contains("Successfully decremented")) {
-							test.pass(action + " - AddOtherDose PopuUp [" + popups.get(String.valueOf(j))
-									+ "]");
+							test.pass(action + " - AddOtherDose PopuUp [" + popups.get(String.valueOf(j)) + "]");
 							break;
 						}
 					}
 				}
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
 				action = "Validate Select Mass Imm Event Page";
 				appModules.REACT.SelectMassImmEventActions.ValidateSelectMassImmEvent(driver, test, properties);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-				action = "Select First Event";
+				action = "Select Event [" + this.idMIE + "]";
 				test.info(action);
-				appModules.REACT.SelectMassImmEventActions.SelectFirstEvent(driver, properties, test);
+				appModules.REACT.SelectMassImmEventActions.SelectEvent(driver, properties, test, idMIE);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-				action = "Navigate First Event";
+				action = "Navigate Event [" + this.idMIE + "]";
 				test.info(action);
 				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
 				action = "Validate Other Dose Page";
 				test.info(action);
 				appModules.REACT.OtherDoseActions.ValidateOtherDose(driver, test, properties);
 			}
-			
+
 			int doseCntNew = 0;
 			if (test.getStatus() == Status.PASS) {
 				action = "Read Agents Info";
 				test.info(action);
-				doseCntNew = appModules.REACT.OtherDoseActions.FilterDoseParameters(driver, properties, test, -1, "NA","NA",false);
+				doseCntNew = appModules.REACT.OtherDoseActions.FilterDoseParameters(driver, properties, test, -1, "NA",
+						"NA", false);
 				test.info(action + " - rows CNT [" + doseCntNew + "]");
-			}	
-			
-			action = "Compare Dose Count After Save - rows CNT before [" + doseCnt + "]; after [" + doseCntNew + "]";
-			if(doseCntNew - doseCnt == 1) {
-				test.pass(action );
-			}else {
-				test.fail(action);
+			}
+
+			if (test.getStatus() == Status.PASS && doAddOtherDose) {
+				action = "Compare Dose Count After Save - rows CNT before [" + doseCnt + "]; after [" + doseCntNew
+						+ "]";
+				if (doseCntNew - doseCnt == 1) {
+					test.pass(action);
+				} else {
+					test.fail(action);
+				}
+			}
+
+			if (test.getStatus() == Status.PASS) {
+				action = "Extract MassImmsInvSummary Event Agent Info After Change";
+				this.MassImmsEventInventorySummaryTest(driver, properties, ExcelUtils, dataRowNumber, report, test,
+						result, reportFolder);
+
+				if (test.getStatus() == Status.PASS) {
+					action = "Validate MassImmsInvSummary Event Agent Info After Change";
+					if (this.idMIE.equalsIgnoreCase("NA") || this.rowMIEAgent == null) {
+						test.fail(action + " - new data not extracted");
+					} else {
+						String AvailableDoses = this.rowMIEAgent.get("Available Doses");
+						double dblAvailableDosesNew = (AvailableDoses != null && AvailableDoses.matches("-?\\d+")
+								? Double.parseDouble(AvailableDoses)
+								: 0);
+						String DosesAdministeredOtherDoses = this.rowMIEAgent.get("Doses Administered (Other Doses)");
+						double dblDosesAdministeredOtherDosesNew = (DosesAdministeredOtherDoses != null
+								&& DosesAdministeredOtherDoses.matches("-?\\d+")
+										? Double.parseDouble(DosesAdministeredOtherDoses)
+										: 0);
+
+						action += " - AvailableDoses [" + dblAvailableDoses + "]; AvailableDoses New ["
+								+ dblAvailableDosesNew + "]";
+						action += "; DosesAdministeredOtherDoses [" + dblDosesAdministeredOtherDoses
+								+ "]; DosesAdministeredOtherDoses New [" + dblDosesAdministeredOtherDosesNew + "]";
+						if (dblAvailableDoses - dblAvailableDosesNew == 1
+								&& dblDosesAdministeredOtherDosesNew - dblDosesAdministeredOtherDoses == 1) {
+							test.pass(action);
+						} else {
+							test.fail(action);
+						}
+					}
+				}
 			}
 
 			if (test.getStatus() != Status.PASS) {

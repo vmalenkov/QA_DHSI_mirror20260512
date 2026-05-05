@@ -121,7 +121,7 @@ public class SelectMIEInvSummaryActions extends REACTBaseActions {
 
 	public static int FilterDoseParameters(WebDriver driver, Properties properties, ExtentTest test, int AgentIndex,
 			String ColumnFilter, String FiledFilter, boolean doPutToReportFieldValue) throws Exception {
-		String action = "SelectMIEInvSummary [FilterDoseParameters]";
+		String action = "SelectMIEInvSummary [Filter Dose Parameters]";
 
 		try {
 
@@ -137,6 +137,27 @@ public class SelectMIEInvSummaryActions extends REACTBaseActions {
 					webTableData, AgentIndex, ColumnFilter,
 					FiledFilter, "Select MIE Inv Summary", doPutToReportFieldValue);
 			return filteredTableData.size();
+		} catch (Exception e) {
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
+			throw e;
+		}
+	}
+	
+	public static List<Map<String, String>> ParseAgentParametersWebTable(WebDriver driver, Properties properties,
+			ExtentTest test, boolean doPutToReportFieldValue) throws Exception {
+		
+		String action = "SelectMIEInvSummary [Parse Agents WebTable]";
+		try {
+
+			pageObjects.REACT.SelectMIEInvSummary SelectMIEInvSummary = (pageObjects.REACT.SelectMIEInvSummary) BasePage
+					.getWebPage(pageObjects.REACT.SelectMIEInvSummary.PAGE, driver);
+
+			return REACTBaseActions.ParseWebTable(driver, properties, test,
+					SelectMIEInvSummary.verifyPresent_AgentInfoHeaderLabel(driver, properties),
+					SelectMIEInvSummary.verifyPresent_AgentRowWebElement(driver, properties),
+					SelectMIEInvSummary.verifyPresent_AgentParameterLabel(driver, properties), "SelectMIEInvSummary",
+					doPutToReportFieldValue);
+
 		} catch (Exception e) {
 			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;
