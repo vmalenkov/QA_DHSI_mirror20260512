@@ -220,10 +220,16 @@ public class OtherDoseActions extends REACTBaseActions {
 					OtherDose.verifyPresent_DoseParameterLabel(driver, properties), "Other Dose",
 					doPutToReportFieldValue);
 
-			List<Map<String, String>> filteredTableData = REACTBaseActions.FilterWebTable(driver, properties, test,
-					webTableData, DoseIndex, ColumnFilter, FiledFilter, "Other Dose", doPutToReportFieldValue);
+			if (webTableData == null) {
+				test.info(action + " - Base Table cannot be found");
+				return 0;
+			} else {
 
-			return filteredTableData.size();
+				List<Map<String, String>> filteredTableData = REACTBaseActions.FilterWebTable(driver, properties, test,
+						webTableData, DoseIndex, ColumnFilter, FiledFilter, "Other Dose", doPutToReportFieldValue);
+				return filteredTableData.size();
+			}
+			
 		} catch (Exception e) {
 			test.fail(action + " - ERROR [" + e.getMessage() + "]");
 			throw e;

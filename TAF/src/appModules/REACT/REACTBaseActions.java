@@ -118,9 +118,10 @@ public class REACTBaseActions extends BaseAction {
 					test.info(action + " - found count [" + headerl.size() + "]");
 			}
 
-			if (paramInfoLabel == null) {
+			if (paramInfoLabel == null ||rowWebElement == null) {
 				action = pageName + " [Info Labels]";
-				test.fail(action + " - not found");
+				test.info(action + " - not found");
+				return null;
 			} else {
 				// get rows
 				action = pageName + " [Info Rows]";

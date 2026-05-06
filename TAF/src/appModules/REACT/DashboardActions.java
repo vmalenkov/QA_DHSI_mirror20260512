@@ -761,4 +761,62 @@ public class DashboardActions extends BaseAction {
 			throw e;
 		}
 	}
+	
+	public static void NavigateToExtraDosesSubMenu(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		pageObjects.REACT.Dashboard dashboard = (pageObjects.REACT.Dashboard) BasePage
+				.getWebPage(pageObjects.REACT.Dashboard.PAGE, driver);
+
+		try {			
+			action = "Dashboard [Immunization Menu]";
+			
+			if(dashboard.verifyPresent_ImmunizationMenuLink(driver, properties)==null) {
+				test.fail(action + " - not present");
+			}else {
+				dashboard.click_ImmunizationMenuLink(properties);
+				test.pass(action + " - clicked");
+				
+				action = "Dashboard [Extra Doses Sub-Menu]";
+				if(dashboard.verifyPresent_ExtraDosesSubMenuLink(driver, properties) ==null) {
+					test.fail(action + " - not present");
+				}else {
+					dashboard.click_ExtraDosesSubMenuLink(properties);
+					test.pass(action + " - clicked");
+				}
+			}			
+
+		} catch (Exception e) {
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
+			throw e;
+		}
+	}
+	
+	public static void NavigateToVaccineWastageSubMenu(WebDriver driver, Properties properties, ExtentTest test) throws Exception {
+		String action = "";
+		pageObjects.REACT.Dashboard dashboard = (pageObjects.REACT.Dashboard) BasePage
+				.getWebPage(pageObjects.REACT.Dashboard.PAGE, driver);
+
+		try {			
+			action = "Dashboard [Immunization Menu]";
+			
+			if(dashboard.verifyPresent_ImmunizationMenuLink(driver, properties) == null) {
+				test.fail(action + " - not present");
+			}else {
+				dashboard.click_ImmunizationMenuLink(properties);
+				test.pass(action + " - clicked");
+				
+				action = "Dashboard [Vaccine Wastage Sub-Menu]";
+				if(dashboard.verifyPresent_VaccineWastageSubMenuLink(driver, properties) ==null) {
+					test.fail(action + " - not present");
+				}else {
+					dashboard.click_VaccineWastageSubMenuLink(properties);
+					test.pass(action + " - clicked");
+				}
+			}			
+
+		} catch (Exception e) {
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
+			throw e;
+		}
+	}
 }
