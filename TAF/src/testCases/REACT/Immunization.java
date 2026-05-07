@@ -5,9 +5,7 @@ import java.util.Hashtable;
 import java.util.List;
 import java.util.Map;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 
 import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
@@ -543,57 +541,95 @@ public class Immunization extends BaseTestCase {
 
 	}
 
+	private boolean EvaluateAddDoseTestParam(ExcelUtils ExcelUtils, String dataRowNumber, int dataColNumber,
+			ExtentTest test, String action) throws Exception {
+		boolean doAddDose = false;
+
+		try {
+			action += " - Read Test Data Parameters";
+
+			if (dataRowNumber.equalsIgnoreCase("NA")) {
+				test.fail(action + " - Test Data Parameters are required");
+			} else if (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, dataColNumber)
+					.equalsIgnoreCase("!ADD!")) {
+				doAddDose = true;
+				test.pass(action + " - ADD");
+			} else if (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, dataColNumber)
+					.equalsIgnoreCase("!EDIT!")) {
+				doAddDose = false;
+				test.pass(action + " - EDIT");
+			} else {
+				test.fail(action + " - doAddDose is missing");
+			}
+			return doAddDose;
+		} catch (Exception e) {
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
+			throw e;
+		}
+
+	}
+
+	private double dblAvailableDoses = -1;
+	private double dblActionDoses = -1;
+
+	private Immunization ExtractMIEAgentInfo(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
+			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder,
+			String action, String ActionDosesColumnName, Immunization immBefore) throws Exception {
+		Immunization imm = new Immunization();
+		try {
+			if (immBefore != null) {
+				action = "Preset MIE ID";
+				imm.idMIE = immBefore.idMIE;
+				imm.agentMIE = immBefore.agentMIE;
+			}
+			action = "Extract MassImmsInvSummary Event Agent Info";
+			imm.MassImmsEventInventorySummaryTest(driver, properties, ExcelUtils, dataRowNumber, report, test, result,
+					reportFolder);
+
+			if (imm.idMIE.equalsIgnoreCase("NA") || imm.rowMIEAgent == null) {
+				test.fail(action + " - not extracted");
+			} else {
+				String AvailableDoses = imm.rowMIEAgent.get("Available Doses");
+				imm.dblAvailableDoses = (AvailableDoses != null && AvailableDoses.matches("-?\\d+")
+						? Double.parseDouble(AvailableDoses)
+						: 0);
+				String ActionDoses = imm.rowMIEAgent.get(ActionDosesColumnName);
+				imm.dblActionDoses = (ActionDoses != null && ActionDoses.matches("-?\\d+")
+						? Double.parseDouble(ActionDoses)
+						: 0);
+			}
+
+			return imm;
+		} catch (Exception e) {
+			test.fail(action + " - ERROR [" + e.getMessage() + "]");
+			throw e;
+		}
+	}
+
 	// Pre-Requisit: MIE exists for the ORG
 	public String OtherDosesTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,
 			ExtentReports report, ExtentTest test, String result, String reportFolder) throws IOException {
 
-		idMIE = "NA";
-		agentMIE = "NA";
-		rowMIEAgent = null;
+		result = "Pass";
+
+		Immunization immBefore = null;
+		Immunization immAfter = null;
+		String actionColumnName = "Doses Administered (Other Doses)";
 
 		String action = "";
 		Hashtable<String, String> popups = new Hashtable<String, String>();
-		double dblAvailableDoses = -1;
-		double dblDosesAdministeredOtherDoses = -1;
 
-		boolean doAddOtherDose = true;
-		double dose = 0;
+		double dose = 1;
 
 		try {
-			result = "Pass";
 
-			action = "OtherDosesTest - Read Test Data Parameters";
-			if (dataRowNumber.equalsIgnoreCase("NA")) {
-				test.fail(action + " - Test Data Parameters are required");
-			} else if (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).equalsIgnoreCase("!ADD!")) {
-				doAddOtherDose = true;
-				dose = 1;
-				test.pass(action + " - ADD");
-			} else if (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).equalsIgnoreCase("!EDIT!")) {
-				doAddOtherDose = false;
-				test.pass(action + " - EDIT");
-			} else {
-				test.fail(action + " - doAddOtherDose is missing");
-			}
+			boolean doAddOtherDose = this.EvaluateAddDoseTestParam(ExcelUtils, dataRowNumber, 1, test,
+					"OtherDosesTest");
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Extract MassImmsInvSummary Event Agent Info";
-				this.MassImmsEventInventorySummaryTest(driver, properties, ExcelUtils, dataRowNumber, report, test,
-						result, reportFolder);
-
-				if (this.idMIE.equalsIgnoreCase("NA") || this.rowMIEAgent == null) {
-					test.fail(action + " - not extracted");
-				} else {
-					String AvailableDoses = this.rowMIEAgent.get("Available Doses");
-					dblAvailableDoses = (AvailableDoses != null && AvailableDoses.matches("-?\\d+")
-							? Double.parseDouble(AvailableDoses)
-							: 0);
-					String DosesAdministeredOtherDoses = this.rowMIEAgent.get("Doses Administered (Other Doses)");
-					dblDosesAdministeredOtherDoses = (DosesAdministeredOtherDoses != null
-							&& DosesAdministeredOtherDoses.matches("-?\\d+")
-									? Double.parseDouble(DosesAdministeredOtherDoses)
-									: 0);
-				}
+				immBefore = this.ExtractMIEAgentInfo(driver, properties, ExcelUtils, dataRowNumber, report, test,
+						result, reportFolder, action, actionColumnName, null);
 			}
 
 			if (test.getStatus() == Status.PASS) {
@@ -623,7 +659,7 @@ public class Immunization extends BaseTestCase {
 					test.pass(action);
 					// Event Id
 					Map<String, String> eventRow = REACTBaseActions.GetWebTableField(driver, properties, test,
-							eventsTable, -1, "Event Id", this.idMIE, "Select a Mass Immunization Event", false);
+							eventsTable, -1, "Event Id", immBefore.idMIE, "Select a Mass Immunization Event", false);
 
 					if (eventRow == null) {
 						test.fail(action + " Event not found [" + eventID + "]");
@@ -680,12 +716,13 @@ public class Immunization extends BaseTestCase {
 			}
 
 			if (test.getStatus() == Status.PASS && doAddOtherDose) {
-				if (this.agentMIE.equalsIgnoreCase("NA")) {
-					test.fail("Select AddOtherDose Agent [" + agentMIE + "]");
+				if (immBefore.agentMIE.equalsIgnoreCase("NA")) {
+					test.fail("Select AddOtherDose Agent [" + immBefore.agentMIE + "]");
 				} else {
-					action = "Select AddOtherDose Agent [" + agentMIE + "]";
+					action = "Select AddOtherDose Agent [" + immBefore.agentMIE + "]";
 					test.info(action);
-					appModules.REACT.OtherDoseActions.SelectAddOtherDoseAgent(driver, properties, test, agentMIE);
+					appModules.REACT.OtherDoseActions.SelectAddOtherDoseAgent(driver, properties, test,
+							immBefore.agentMIE);
 				}
 			}
 
@@ -738,13 +775,13 @@ public class Immunization extends BaseTestCase {
 			}
 
 			if (test.getStatus() == Status.PASS) {
-				action = "Select Event [" + this.idMIE + "]";
+				action = "Select Event [" + immBefore.idMIE + "]";
 				test.info(action);
-				appModules.REACT.SelectMassImmEventActions.SelectEvent(driver, properties, test, idMIE);
+				appModules.REACT.SelectMassImmEventActions.SelectEvent(driver, properties, test, immBefore.idMIE);
 			}
 
 			if (test.getStatus() == Status.PASS) {
-				action = "Navigate Event [" + this.idMIE + "]";
+				action = "Navigate Event [" + immBefore.idMIE + "]";
 				test.info(action);
 				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 			}
@@ -776,36 +813,23 @@ public class Immunization extends BaseTestCase {
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Extract MassImmsInvSummary Event Agent Info After Change";
-				this.MassImmsEventInventorySummaryTest(driver, properties, ExcelUtils, dataRowNumber, report, test,
-						result, reportFolder);
+				immAfter = this.ExtractMIEAgentInfo(driver, properties, ExcelUtils, dataRowNumber, report, test, result,
+						reportFolder, action, actionColumnName, immBefore);
+			}
 
-				if (test.getStatus() == Status.PASS) {
-					action = "Validate MassImmsInvSummary Event Agent Info After Change";
-					if (this.idMIE.equalsIgnoreCase("NA") || this.rowMIEAgent == null) {
-						test.fail(action + " - new data not extracted");
-					} else {
-						String AvailableDoses = this.rowMIEAgent.get("Available Doses");
-						double dblAvailableDosesNew = (AvailableDoses != null && AvailableDoses.matches("-?\\d+")
-								? Double.parseDouble(AvailableDoses)
-								: 0);
-						String DosesAdministeredOtherDoses = this.rowMIEAgent.get("Doses Administered (Other Doses)");
-						double dblDosesAdministeredOtherDosesNew = (DosesAdministeredOtherDoses != null
-								&& DosesAdministeredOtherDoses.matches("-?\\d+")
-										? Double.parseDouble(DosesAdministeredOtherDoses)
-										: 0);
-
-						action += " - AvailableDoses [" + dblAvailableDoses + "]; AvailableDoses New ["
-								+ dblAvailableDosesNew + "]";
-						action += "; DosesAdministeredOtherDoses [" + dblDosesAdministeredOtherDoses
-								+ "]; DosesAdministeredOtherDoses New [" + dblDosesAdministeredOtherDosesNew + "]";
-						if (dblAvailableDoses - dblAvailableDosesNew == 1
-								&& dblDosesAdministeredOtherDosesNew - dblDosesAdministeredOtherDoses == 1) {
-							test.pass(action);
-						} else {
-							test.fail(action);
-						}
-					}
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate MassImmsInvSummary Event Agent Info After Change";
+				action += " - AvailableDoses [" + immBefore.dblAvailableDoses + "]; AvailableDoses New ["
+						+ immAfter.dblAvailableDoses + "]";
+				action += "; DosesAdministeredOtherDoses [" + immBefore.dblActionDoses
+						+ "]; DosesAdministeredOtherDoses New [" + immAfter.dblActionDoses + "]";
+				if (immBefore.dblAvailableDoses - immAfter.dblAvailableDoses == 1
+						&& immAfter.dblActionDoses - immBefore.dblActionDoses == 1) {
+					test.pass(action);
+				} else {
+					test.fail(action);
 				}
+
 			}
 
 			if (test.getStatus() != Status.PASS) {
@@ -823,51 +847,23 @@ public class Immunization extends BaseTestCase {
 	public String ExtraDosesTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,
 			ExtentReports report, ExtentTest test, String result, String reportFolder) throws IOException {
 
-		idMIE = "NA";
-		agentMIE = "NA";
-		rowMIEAgent = null;
+		Immunization immBefore = null;
+		Immunization immAfter = null;
+		String actionColumnName = "Extra Doses from Vial";
 
 		result = "Pass";
 		String action = "";
 		Hashtable<String, String> popups = new Hashtable<String, String>();
-		double dblAvailableDoses = -1;
-		double dblExtraDoses = -1;
-
-		boolean doAddDose = true;
-		double dose = 0;
+		double dose = 1;
 
 		try {
 
-			action = "ExtraDosesTest - Read Test Data Parameters";
-			if (dataRowNumber.equalsIgnoreCase("NA")) {
-				test.fail(action + " - Test Data Parameters are required");
-			} else if (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).equalsIgnoreCase("!ADD!")) {
-				doAddDose = true;
-				dose = 1;
-				test.pass(action + " - ADD");
-			} else if (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).equalsIgnoreCase("!EDIT!")) {
-				doAddDose = false;
-				test.pass(action + " - EDIT");
-			} else {
-				test.fail(action + " - doAddExtraDose is missing");
-			}
+			boolean doAddDose = this.EvaluateAddDoseTestParam(ExcelUtils, dataRowNumber, 1, test, "ExtraDosesTest");
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Extract MassImmsInvSummary Event Agent Info";
-				this.MassImmsEventInventorySummaryTest(driver, properties, ExcelUtils, dataRowNumber, report, test,
-						result, reportFolder);
-
-				if (this.idMIE.equalsIgnoreCase("NA") || this.rowMIEAgent == null) {
-					test.fail(action + " - not extracted");
-				} else {
-					String AvailableDoses = this.rowMIEAgent.get("Available Doses");
-					dblAvailableDoses = (AvailableDoses != null && AvailableDoses.matches("-?\\d+")
-							? Double.parseDouble(AvailableDoses)
-							: 0);
-					String ExtraDoses = this.rowMIEAgent.get("Extra Doses from Vial");
-					dblExtraDoses = (ExtraDoses != null && ExtraDoses.matches("-?\\d+") ? Double.parseDouble(ExtraDoses)
-							: 0);
-				}
+				immBefore = this.ExtractMIEAgentInfo(driver, properties, ExcelUtils, dataRowNumber, report, test,
+						result, reportFolder, action, actionColumnName, null);
 			}
 
 			if (test.getStatus() == Status.PASS) {
@@ -897,7 +893,7 @@ public class Immunization extends BaseTestCase {
 					test.pass(action);
 					// Event Id
 					Map<String, String> eventRow = REACTBaseActions.GetWebTableField(driver, properties, test,
-							eventsTable, -1, "Event Id", this.idMIE, "Select a Mass Immunization Event", false);
+							eventsTable, -1, "Event Id", immBefore.idMIE, "Select a Mass Immunization Event", false);
 
 					if (eventRow == null) {
 						test.fail(action + " Event not found [" + eventID + "]");
@@ -954,12 +950,12 @@ public class Immunization extends BaseTestCase {
 			}
 
 			if (test.getStatus() == Status.PASS && doAddDose) {
-				if (this.agentMIE.equalsIgnoreCase("NA")) {
-					test.fail("Select AddDose Agent [" + agentMIE + "]");
+				if (immBefore.agentMIE.equalsIgnoreCase("NA")) {
+					test.fail("Select AddDose Agent [" + immBefore.agentMIE + "]");
 				} else {
-					action = "Select AddDose Agent [" + agentMIE + "]";
+					action = "Select AddDose Agent [" + immBefore.agentMIE + "]";
 					test.info(action);
-					appModules.REACT.ExtraDoseActions.SelectAddDoseAgent(driver, properties, test, agentMIE);
+					appModules.REACT.ExtraDoseActions.SelectAddDoseAgent(driver, properties, test, immBefore.agentMIE);
 				}
 			}
 
@@ -1011,13 +1007,13 @@ public class Immunization extends BaseTestCase {
 			}
 
 			if (test.getStatus() == Status.PASS) {
-				action = "Select Event [" + this.idMIE + "]";
+				action = "Select Event [" + immBefore.idMIE + "]";
 				test.info(action);
-				appModules.REACT.SelectMassImmEventActions.SelectEvent(driver, properties, test, idMIE);
+				appModules.REACT.SelectMassImmEventActions.SelectEvent(driver, properties, test, immBefore.idMIE);
 			}
 
 			if (test.getStatus() == Status.PASS) {
-				action = "Navigate Event [" + this.idMIE + "]";
+				action = "Navigate Event [" + immBefore.idMIE + "]";
 				test.info(action);
 				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 			}
@@ -1049,33 +1045,23 @@ public class Immunization extends BaseTestCase {
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Extract MassImmsInvSummary Event Agent Info After Change";
-				this.MassImmsEventInventorySummaryTest(driver, properties, ExcelUtils, dataRowNumber, report, test,
-						result, reportFolder);
+				immAfter = this.ExtractMIEAgentInfo(driver, properties, ExcelUtils, dataRowNumber, report, test, result,
+						reportFolder, action, actionColumnName, immBefore);
+			}
 
-				if (test.getStatus() == Status.PASS) {
-					action = "Validate MassImmsInvSummary Event Agent Info After Change";
-					if (this.idMIE.equalsIgnoreCase("NA") || this.rowMIEAgent == null) {
-						test.fail(action + " - new data not extracted");
-					} else {
-						String AvailableDoses = this.rowMIEAgent.get("Available Doses");
-						double dblAvailableDosesNew = (AvailableDoses != null && AvailableDoses.matches("-?\\d+")
-								? Double.parseDouble(AvailableDoses)
-								: 0);
-						String ExtraDoses = this.rowMIEAgent.get("Extra Doses from Vial");
-						double dblExtraDosesNew = (ExtraDoses != null && ExtraDoses.matches("-?\\d+")
-								? Double.parseDouble(ExtraDoses)
-								: 0);
-
-						action += " - AvailableDoses [" + dblAvailableDoses + "]; AvailableDoses New ["
-								+ dblAvailableDosesNew + "]";
-						action += "; ExtraDoses [" + dblExtraDoses + "]; ExtraDoses New [" + dblExtraDosesNew + "]";
-						if (dblAvailableDosesNew - dblAvailableDoses == 1 && dblExtraDosesNew - dblExtraDoses == 1) {
-							test.pass(action);
-						} else {
-							test.fail(action);
-						}
-					}
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate MassImmsInvSummary Event Agent Info After Change";
+				action += " - AvailableDoses [" + immBefore.dblAvailableDoses + "]; AvailableDoses New ["
+						+ immAfter.dblAvailableDoses + "]";
+				action += "; ExtraDoses [" + immBefore.dblActionDoses + "]; ExtraDoses New [" + immAfter.dblActionDoses
+						+ "]";
+				if (immAfter.dblAvailableDoses - immBefore.dblAvailableDoses == 1
+						&& immAfter.dblActionDoses - immBefore.dblActionDoses == 1) {
+					test.pass(action);
+				} else {
+					test.fail(action);
 				}
+
 			}
 
 			if (test.getStatus() != Status.PASS) {
@@ -1090,56 +1076,28 @@ public class Immunization extends BaseTestCase {
 	}
 
 	// Pre-Requisit: MIE exists for the ORG
-	public String VaccineWastageTestREFACTOR(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
+	public String VaccineWastageTest(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
 			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder)
 			throws IOException {
 
-		idMIE = "NA";
-		agentMIE = "NA";
-		rowMIEAgent = null;
+		Immunization immBefore = null;
+		Immunization immAfter = null;
+		String actionColumnName = "Doses Wasted";
 
 		result = "Pass";
 		String action = "";
 		Hashtable<String, String> popups = new Hashtable<String, String>();
-		double dblAvailableDoses = -1;
-		double dblDosesWasted = -1;
 
-		boolean doAddRecord = true;
-		double dose = 0;
+		double dose = 1;
 
 		try {
-
-			action = "VaccineWastageTest - Read Test Data Parameters";
-			if (dataRowNumber.equalsIgnoreCase("NA")) {
-				test.fail(action + " - Test Data Parameters are required");
-			} else if (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).equalsIgnoreCase("!ADD!")) {
-				doAddRecord = true;
-				dose = 1;
-				test.pass(action + " - ADD");
-			} else if (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1).equalsIgnoreCase("!EDIT!")) {
-				doAddRecord = false;
-				test.pass(action + " - EDIT");
-			} else {
-				test.fail(action + " - doAddRecord is missing");
-			}
+			boolean doAddRecord = this.EvaluateAddDoseTestParam(ExcelUtils, dataRowNumber, 1, test,
+					"VaccineWastageTest");
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Extract MassImmsInvSummary Event Agent Info";
-				this.MassImmsEventInventorySummaryTest(driver, properties, ExcelUtils, dataRowNumber, report, test,
-						result, reportFolder);
-
-				if (this.idMIE.equalsIgnoreCase("NA") || this.rowMIEAgent == null) {
-					test.fail(action + " - not extracted");
-				} else {
-					String AvailableDoses = this.rowMIEAgent.get("Available Doses");
-					dblAvailableDoses = (AvailableDoses != null && AvailableDoses.matches("-?\\d+")
-							? Double.parseDouble(AvailableDoses)
-							: 0);
-					String DosesWasted = this.rowMIEAgent.get("Doses Wasted");
-					dblDosesWasted = (DosesWasted != null && DosesWasted.matches("-?\\d+")
-							? Double.parseDouble(DosesWasted)
-							: 0);
-				}
+				immBefore = this.ExtractMIEAgentInfo(driver, properties, ExcelUtils, dataRowNumber, report, test,
+						result, reportFolder, action, actionColumnName, null);
 			}
 
 			if (test.getStatus() == Status.PASS) {
@@ -1169,7 +1127,7 @@ public class Immunization extends BaseTestCase {
 					test.pass(action);
 					// Event Id
 					Map<String, String> eventRow = REACTBaseActions.GetWebTableField(driver, properties, test,
-							eventsTable, -1, "Event Id", this.idMIE, "Select a Mass Immunization Event", false);
+							eventsTable, -1, "Event Id", immBefore.idMIE, "Select a Mass Immunization Event", false);
 
 					if (eventRow == null) {
 						test.fail(action + " Event not found [" + eventID + "]");
@@ -1225,34 +1183,35 @@ public class Immunization extends BaseTestCase {
 				appModules.REACT.VaccineWastageActions.ValidateVaccineWastageNewRow(driver, test, properties);
 			}
 
-			if (test.getStatus() == Status.PASS && doAddRecord) {
-				if (this.agentMIE.equalsIgnoreCase("NA")) {
-					test.fail("Select Agent [" + agentMIE + "]");
-				} else {
-					action = "Select Agent [" + agentMIE + "]";
-					test.info(action);
-					appModules.REACT.VaccineWastageActions.SelectAgent(driver, properties, test, agentMIE);
+			if (doAddRecord) {
+				if (test.getStatus() == Status.PASS) {
+					if (immBefore.agentMIE.equalsIgnoreCase("NA")) {
+						test.fail("Select Agent [" + immBefore.agentMIE + "]");
+					} else {
+						action = "Select Agent [" + immBefore.agentMIE + "]";
+						test.info(action);
+						appModules.REACT.VaccineWastageActions.SelectAgent(driver, properties, test,
+								immBefore.agentMIE);
+					}
 				}
-			}
-			// TODO: select date
-			if (test.getStatus() == Status.PASS && doAddRecord) {
-				action = "Select Date [SelectFirst]";
-				test.info(action);
-				appModules.REACT.VaccineWastageActions.SelectDate(driver, properties, test, "SelectFirst", true);
-			}
 
-			// TODO: select reason
-			if (test.getStatus() == Status.PASS && doAddRecord) {
-				action = "Select Reason [SelectFirst]";
-				test.info(action);
-				appModules.REACT.VaccineWastageActions.SelectReason(driver, properties, test, "SelectFirst", true);
-			}
+				if (test.getStatus() == Status.PASS) {
+					action = "Select Date [SelectFirst]";
+					test.info(action);
+					appModules.REACT.VaccineWastageActions.SelectDate(driver, properties, test, "SelectFirst", true);
+				}
 
-			// TODO: fill comments
-			if (test.getStatus() == Status.PASS && doAddRecord) {
-				action = "Select Reason [SelectFirst]";
-				test.info(action);
-				appModules.REACT.VaccineWastageActions.FillComment(driver, properties, test, "Smoke Test Comments");
+				if (test.getStatus() == Status.PASS) {
+					action = "Select Reason [SelectFirst]";
+					test.info(action);
+					appModules.REACT.VaccineWastageActions.SelectReason(driver, properties, test, "SelectFirst", true);
+				}
+
+				if (test.getStatus() == Status.PASS) {
+					action = "Select Reason [SelectFirst]";
+					test.info(action);
+					appModules.REACT.VaccineWastageActions.FillComment(driver, properties, test, "Smoke Test Comments");
+				}
 			}
 
 			if (test.getStatus() == Status.PASS) {
@@ -1304,13 +1263,13 @@ public class Immunization extends BaseTestCase {
 			}
 
 			if (test.getStatus() == Status.PASS) {
-				action = "Select Event [" + this.idMIE + "]";
+				action = "Select Event [" + immBefore.idMIE + "]";
 				test.info(action);
-				appModules.REACT.SelectMassImmEventActions.SelectEvent(driver, properties, test, idMIE);
+				appModules.REACT.SelectMassImmEventActions.SelectEvent(driver, properties, test, immBefore.idMIE);
 			}
 
 			if (test.getStatus() == Status.PASS) {
-				action = "Navigate Event [" + this.idMIE + "]";
+				action = "Navigate Event [" + immBefore.idMIE + "]";
 				test.info(action);
 				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 			}
@@ -1342,32 +1301,21 @@ public class Immunization extends BaseTestCase {
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Extract MassImmsInvSummary Event Agent Info After Change";
-				this.MassImmsEventInventorySummaryTest(driver, properties, ExcelUtils, dataRowNumber, report, test,
-						result, reportFolder);
+				immAfter = this.ExtractMIEAgentInfo(driver, properties, ExcelUtils, dataRowNumber, report, test, result,
+						reportFolder, action, actionColumnName, immBefore);
+			}
 
-				if (test.getStatus() == Status.PASS) {
-					action = "Validate MassImmsInvSummary Event Agent Info After Change";
-					if (this.idMIE.equalsIgnoreCase("NA") || this.rowMIEAgent == null) {
-						test.fail(action + " - new data not extracted");
-					} else {
-						String AvailableDoses = this.rowMIEAgent.get("Available Doses");
-						double dblAvailableDosesNew = (AvailableDoses != null && AvailableDoses.matches("-?\\d+")
-								? Double.parseDouble(AvailableDoses)
-								: 0);
-						String DosesWasted = this.rowMIEAgent.get("Doses Wasted");
-						double dblDosesWastedNew = (DosesWasted != null && DosesWasted.matches("-?\\d+")
-								? Double.parseDouble(DosesWasted)
-								: 0);
-
-						action += " - AvailableDoses [" + dblAvailableDoses + "]; AvailableDoses New ["
-								+ dblAvailableDosesNew + "]";
-						action += "; ExtraDoses [" + dblDosesWasted + "]; ExtraDoses New [" + dblDosesWastedNew + "]";
-						if (dblAvailableDoses - dblAvailableDosesNew == 1 && dblDosesWastedNew - dblDosesWasted == 1) {
-							test.pass(action);
-						} else {
-							test.fail(action);
-						}
-					}
+			if (test.getStatus() == Status.PASS) {
+				action = "Validate MassImmsInvSummary Event Agent Info After Change";
+				action += " - AvailableDoses [" + immBefore.dblAvailableDoses + "]; AvailableDoses New ["
+						+ immAfter.dblAvailableDoses + "]";
+				action += "; ExtraDoses [" + immBefore.dblActionDoses + "]; ExtraDoses New [" + immAfter.dblActionDoses
+						+ "]";
+				if (immBefore.dblAvailableDoses - immAfter.dblAvailableDoses == 1
+						&& immAfter.dblActionDoses - immBefore.dblActionDoses == 1) {
+					test.pass(action);
+				} else {
+					test.fail(action);
 				}
 			}
 
@@ -1378,306 +1326,6 @@ public class Immunization extends BaseTestCase {
 			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}
 		Util.printLog(test, action + " - " + result, 5, properties);
-		return result;
-
-	}
-//TODO: REFACTOR *********************************************************
-	private void resetState() {
-		this.idMIE = "NA";
-		this.agentMIE = "NA";
-		this.rowMIEAgent = null;
-	}
-
-	enum TestMode {
-		ADD, EDIT, INVALID
-	}
-
-	private TestMode readMode(ExcelUtils excel, String row, ExtentTest test, String val) {
-		if ("!ADD!".equalsIgnoreCase(val)) {
-			test.pass("Mode: ADD");
-			return TestMode.ADD;
-		}
-		if ("!EDIT!".equalsIgnoreCase(val)) {
-			test.pass("Mode: EDIT");
-			return TestMode.EDIT;
-		}
-
-		test.fail("Invalid mode");
-		return TestMode.INVALID;
-	}
-
-	private String fail(ExtentTest test, String message) {
-		test.fail(message);
-		return "Fail";
-	}
-
-	class MIEContext {
-		String eventId;
-		String agent;
-		Map<String, String> row;
-	}
-
-	private MIEContext extractMIEContext(WebDriver driver, Properties properties, ExcelUtils excel,
-			String dataRowNumber, ExtentReports report, ExtentTest test, String reportFolder) throws IOException {
-
-		MIEContext ctx = new MIEContext();
-
-		// Run existing flow that populates class-level fields
-		this.MassImmsEventInventorySummaryTest(driver, properties, excel, dataRowNumber, report, test, "Pass",
-				reportFolder);
-
-		// Validate extraction
-		if (this.idMIE.equalsIgnoreCase("NA") || this.rowMIEAgent == null) {
-			test.fail("MIE context not extracted");
-			return null;
-		}
-
-		// Copy into local context (important refactor step)
-		ctx.eventId = this.idMIE;
-		ctx.row = this.rowMIEAgent;
-		ctx.agent = this.rowMIEAgent.get("Agent");
-
-		return ctx;
-	}
-
-	private double parseDouble(String value) {
-		if (value == null)
-			return 0;
-		try {
-			return Double.parseDouble(value.trim());
-		} catch (NumberFormatException e) {
-			return 0;
-		}
-	}
-
-	@FunctionalInterface
-	public interface StepAction {
-		void run() throws Exception;
-	}
-
-	private boolean step(ExtentTest test, String action, StepAction task) {
-		if (test.getStatus() != Status.PASS) {
-			return false;
-		}
-
-		try {
-			test.info(action);
-			task.run();
-			return true;
-		} catch (Exception e) {
-			test.fail(action + " - " + e.getMessage());
-			return false;
-		}
-	}
-
-	private void navigateToWastagePage(WebDriver d, Properties p, ExtentTest t, String eventId) {
-
-		step(t, "Navigate Vaccine Wastage",
-				() -> appModules.REACT.DashboardActions.NavigateToVaccineWastageSubMenu(d, p, t));
-
-		step(t, "Validate Event Page",
-				() -> appModules.REACT.SelectMassImmEventActions.ValidateSelectMassImmEvent(d, t, p));
-
-		step(t, "Select Event", () -> appModules.REACT.SelectMassImmEventActions.SelectEvent(d, p, t, eventId));
-
-		step(t, "Navigate Next", () -> appModules.REACT.SearchCreateClientActions.NavigateNext(d, p, t));
-
-		step(t, "Validate Wastage Page", () -> appModules.REACT.VaccineWastageActions.ValidateVaccineWastage(d, t, p));
-	}
-
-	private void performAddOrEdit(WebDriver d, Properties p, ExtentTest t, TestMode mode, MIEContext ctx) {
-
-		if (mode == TestMode.ADD) {
-			step(t, "Add Wastage", () -> appModules.REACT.VaccineWastageActions.AddVaccineWastage(d, p, t));
-
-			step(t, "Select Agent", () -> appModules.REACT.VaccineWastageActions.SelectAgent(d, p, t, ctx.agent));
-
-			step(t, "Select Date",
-					() -> appModules.REACT.VaccineWastageActions.SelectDate(d, p, t, "SelectFirst", true));
-
-			step(t, "Select Reason",
-					() -> appModules.REACT.VaccineWastageActions.SelectReason(d, p, t, "SelectFirst", true));
-
-			step(t, "Fill Comment",
-					() -> appModules.REACT.VaccineWastageActions.FillComment(d, p, t, "Smoke Test Comments"));
-
-		} else {
-			step(t, "Edit Wastage", () -> appModules.REACT.VaccineWastageActions.EditVaccineWastage(d, p, t));
-		}
-	}
-
-	private int readWastageCount(WebDriver driver, Properties properties, ExtentTest test) {
-		try {
-			test.info("Read Vaccine Wastage Count");
-
-			int count = appModules.REACT.VaccineWastageActions.FilterVaccineWastageParameters(driver, properties, test,
-					-1, "NA", "NA", false);
-
-			test.info("Wastage rows count [" + count + "]");
-			return count;
-
-		} catch (Exception e) {
-			test.fail("Read Wastage Count failed - " + e.getMessage());
-			return -1;
-		}
-	}
-
-	private double resolveDose(WebDriver d, Properties p, ExtentTest t, TestMode mode, String eventId) {
-
-		if (mode == TestMode.ADD)
-			return 1;
-
-		try {
-			String sDose = appModules.REACT.VaccineWastageActions.ExtractDose(d, p, t, eventId);
-
-			return parseDouble(sDose) + 1;
-
-		} catch (Exception e) {
-			t.fail("Failed to resolve dose - " + e.getMessage());
-			return 0;
-		}
-	}
-
-	private void fillAndSave(WebDriver d, Properties p, ExtentTest t, double dose) {
-
-		step(t, "Fill Dose", () -> appModules.REACT.VaccineWastageActions.FillDose(d, p, t, String.valueOf(dose)));
-
-		step(t, "Accept", () -> appModules.REACT.VaccineWastageActions.Accept(d, p, t));
-
-		step(t, "Save", () -> appModules.REACT.SearchCreateClientActions.NavigateNext(d, p, t));
-	}
-
-	private Hashtable<String, String> getPopups(WebDriver driver, Properties properties, ExtentTest test) {
-		try {
-			test.info("Checking popup messages");
-
-			Hashtable<String, String> popups = appModules.REACT.DashboardActions.CheckPopUpMessages(driver, properties,
-					test);
-
-			if (popups == null) {
-				test.info("No popups returned (null)");
-				return new Hashtable<>();
-			}
-
-			test.info("Popup count [" + popups.size() + "]");
-			return popups;
-
-		} catch (Exception e) {
-			test.fail("Failed to read popups - " + e.getMessage());
-			return new Hashtable<>();
-		}
-	}
-
-	private boolean validatePopup(ExtentTest test, Hashtable<String, String> popups, String expectedText) {
-
-		try {
-			test.info("Validating popup messages");
-
-			if (popups == null || popups.isEmpty()) {
-				test.fail("No popups found");
-				return false;
-			}
-
-			boolean found = false;
-
-			for (String msg : popups.values()) {
-				test.info("Popup: [" + msg + "]");
-
-				if (expectedText == null || expectedText.equalsIgnoreCase("NA")) {
-					if (msg.toLowerCase().contains("successfully")) {
-						found = true;
-					}
-				} else {
-					if (msg.toLowerCase().contains(expectedText.toLowerCase())) {
-						found = true;
-					}
-				}
-			}
-
-			if (found) {
-				test.pass("Expected popup found: [" + expectedText + "]");
-				return true;
-			} else {
-				test.fail("Expected popup NOT found: [" + expectedText + "]");
-				return false;
-			}
-
-		} catch (Exception e) {
-			test.fail("Popup validation failed - " + e.getMessage());
-			return false;
-		}
-	}
-
-	private void validateRowCount(ExtentTest t, int before, int after, TestMode mode) {
-		if (mode == TestMode.ADD && after - before != 1) {
-			t.fail("Row count mismatch");
-		} else {
-			t.pass("Row count OK");
-		}
-	}
-
-	private void validateInventoryChange(ExtentTest t, MIEContext ctx, double beforeAvailable, double beforeWasted) {
-
-		double afterAvailable = parseDouble(ctx.row.get("Available Doses"));
-		double afterWasted = parseDouble(ctx.row.get("Doses Wasted"));
-
-		boolean ok = Math.abs((beforeAvailable - afterAvailable) - 1) < 1e-9
-				&& Math.abs((afterWasted - beforeWasted) - 1) < 1e-9;
-
-		if (ok)
-			t.pass("Inventory updated correctly");
-		else
-			t.fail("Inventory mismatch");
-	}
-
-	public String VaccineWastageTest(WebDriver driver, Properties properties, ExcelUtils excel, String dataRowNumber,
-			ExtentReports report, ExtentTest test, String result, String reportFolder) throws IOException {
-
-		resetState();
-
-		try {
-			result = "Pass";
-
-			TestMode mode = readMode(excel, dataRowNumber, test,
-					excel.getCellData(Integer.parseInt(dataRowNumber) - 1, 1));
-			if (mode == TestMode.INVALID)
-				return fail(test, "Invalid test mode");
-
-			MIEContext ctx = extractMIEContext(driver, properties, excel, dataRowNumber, report, test, reportFolder);
-			if (ctx == null)
-				return fail(test, "MIE context not found");
-
-			double beforeAvailable = parseDouble(ctx.row.get("Available Doses"));
-			double beforeWasted = parseDouble(ctx.row.get("Doses Wasted"));
-
-			navigateToWastagePage(driver, properties, test, ctx.eventId);
-
-			int beforeCount = readWastageCount(driver, properties, test);
-
-			performAddOrEdit(driver, properties, test, mode, ctx);
-
-			double dose = resolveDose(driver, properties, test, mode, ctx.eventId);
-
-			fillAndSave(driver, properties, test, dose);
-
-			validatePopup(test, getPopups(driver, properties, test), "Successfully decremented");
-
-			int afterCount = readWastageCount(driver, properties, test);
-			validateRowCount(test, beforeCount, afterCount, mode);
-
-			MIEContext ctxAfter = extractMIEContext(driver, properties, excel, dataRowNumber, report, test,
-					reportFolder);
-
-			validateInventoryChange(test, ctxAfter, beforeAvailable, beforeWasted);
-
-			if (test.getStatus() != Status.PASS)
-				result = "Fail";
-
-		} catch (Exception e) {
-			result = reportException("VaccineWastageTest", test, e, driver, properties, reportFolder);
-		}
-
-		Util.printLog(test, "VaccineWastageTest - " + result, 5, properties);
 		return result;
 	}
 }
