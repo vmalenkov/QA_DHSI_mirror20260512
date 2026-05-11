@@ -1037,6 +1037,9 @@ public class BaseAction {
 	protected static void verifyElement(String action, ExtentTest test, String expectedVal,WebElement we) {
 		//action = "SearchCreateClient - Search Results [FirstName]";
 		String actualVal = "";
+		
+		if(expectedVal == null) expectedVal = "";
+		
 		if (expectedVal.equalsIgnoreCase("NA")) {
 			test.pass(action + " - skipped");
 		} else {

@@ -130,8 +130,10 @@ public class Client extends BaseTestCase {
 				MiddleName = ae.common.data.Client.MiddleName;
 				Gender = ae.common.data.Client.Sex_MFO;
 
-				DOB = LocalDate.parse(ae.common.data.Client.DOB_YYYYMMDD, DateTimeFormatter.ofPattern(ae.common.data.Client.DOB_YYYYMMDD_FORMAT))
-                        .format(DateTimeFormatter.ofPattern("yyyy MMM dd"));
+				DOB = LocalDate
+						.parse(ae.common.data.Client.DOB_YYYYMMDD,
+								DateTimeFormatter.ofPattern(ae.common.data.Client.DOB_YYYYMMDD_FORMAT))
+						.format(DateTimeFormatter.ofPattern("yyyy MMM dd"));
 
 				PostalCode = "NA";
 				PhoneNumber = "NA";
@@ -229,12 +231,13 @@ public class Client extends BaseTestCase {
 	public String createClient(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,
 			ExtentReports report, ExtentTest test, String result, String reportFolder) throws IOException {
 		String action = "";
-		try {			
+		try {
 			result = "Pass";
 
 			action = "Set Client Object";
 			if (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6).equalsIgnoreCase("!DUPLICATE!")) {
-				test.pass(action + " - skipped");
+				test.pass(action + " - remove [Client.HCN]");
+				ae.common.data.Client.HCN = null;
 			} else {
 				isClientSet = appModules.REACT.ClientsActions.initClientObject(driver, properties, test,
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 1),
@@ -244,68 +247,73 @@ public class Client extends BaseTestCase {
 						ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 5));
 
 				if (!isClientSet) {
-					test.fail(action + " - ERROR");					
+					test.fail(action + " - ERROR");
 				}
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Navigate Dashboard";
-			appModules.REACT.DashboardActions.navigateToDashboard(driver, properties, test);
+				action = "Navigate Dashboard";
+				appModules.REACT.DashboardActions.navigateToDashboard(driver, properties, test);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Navigate SearchCreateClient";
-			appModules.REACT.DashboardActions.navigateToImmunizeClientsTile(driver, properties, test);
+				action = "Navigate SearchCreateClient";
+				appModules.REACT.DashboardActions.navigateToImmunizeClientsTile(driver, properties, test);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Navigate Advance Search";
-			appModules.REACT.SearchCreateClientActions.NavigateAdvancedSearch(driver, properties, test);
+				action = "Navigate Advance Search";
+				appModules.REACT.SearchCreateClientActions.NavigateAdvancedSearch(driver, properties, test);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Fill Last/First Name Search Filters";
-			appModules.REACT.SearchCreateClientActions.FillLastName(driver, properties, test,
-					ae.common.data.Client.LastName);
-			appModules.REACT.SearchCreateClientActions.FillFirstName(driver, properties, test,
-					ae.common.data.Client.FirstName);			
+				action = "Fill Last/First Name Search Filters";
+				appModules.REACT.SearchCreateClientActions.FillLastName(driver, properties, test,
+						ae.common.data.Client.LastName);
+				appModules.REACT.SearchCreateClientActions.FillFirstName(driver, properties, test,
+						ae.common.data.Client.FirstName);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Search Client";
-			appModules.REACT.SearchCreateClientActions.AdvancedSearch(driver, properties, test);
-			appModules.REACT.SearchCreateClientActions.AdvancedSearch(driver, properties, test);			
+				action = "Search Client";
+				appModules.REACT.SearchCreateClientActions.AdvancedSearch(driver, properties, test);
+				appModules.REACT.SearchCreateClientActions.AdvancedSearch(driver, properties, test);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Navigate Create Client";
-			appModules.REACT.SearchCreateClientActions.NavigateCreateClient(driver, properties, test);			
+				action = "Navigate Create Client";
+				appModules.REACT.SearchCreateClientActions.NavigateCreateClient(driver, properties, test);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Validate Create Client Page";
-			appModules.REACT.CreateClientActions.ValidateCreateClient(driver, test, properties);			
+				action = "Validate Create Client Page";
+				appModules.REACT.CreateClientActions.ValidateCreateClient(driver, test, properties);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Fill Client Info";
-			appModules.REACT.CreateClientActions.FillClientDetails(driver, properties, test);			
+				action = "Fill Client Info";
+				appModules.REACT.CreateClientActions.FillClientDetails(driver, properties, test);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Save Client";
-			appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);			
+				action = "Save Client";
+				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 			}
-			
+
 			if (ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 6).equalsIgnoreCase("!DUPLICATE!")) {
 				if (test.getStatus() == Status.PASS) {
-				action = "Validate Duplicate Client Modal";
-				appModules.REACT.DuplicateClientActions.ValidateDuplicateClient(driver, test, properties);				
+					action = "Validate Duplicate Client Modal";
+					appModules.REACT.DuplicateClientActions.ValidateDuplicateClient(driver, test, properties);
 				}
-				
+
 				if (test.getStatus() == Status.PASS) {
-				action = "Confirm Duplicate Client Modal";
-				appModules.REACT.DuplicateClientActions.Confirm(driver, test, properties);				
+					action = "Confirm Duplicate Client Modal";
+					appModules.REACT.DuplicateClientActions.Confirm(driver, test, properties);
+				}
+
+				if (test.getStatus() == Status.PASS) {
+					action = "Save Duplicated Client";
+					appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 				}
 			}
 
@@ -330,83 +338,80 @@ public class Client extends BaseTestCase {
 		return result;
 
 	}
-	
-	public String UpdateClientContactDetails(WebDriver driver, Properties properties, ExcelUtils ExcelUtils, String dataRowNumber,
-			ExtentReports report, ExtentTest test, String result, String reportFolder) throws IOException {
+
+	public String UpdateClientContactDetails(WebDriver driver, Properties properties, ExcelUtils ExcelUtils,
+			String dataRowNumber, ExtentReports report, ExtentTest test, String result, String reportFolder)
+			throws IOException {
 		String action = "";
-		try {			
+		try {
 			result = "Pass";
 
-			//Pre-requisit: Client is found
+			// Pre-requisit: Client is found
 
 			action = "Navigate Client Ditails";
-			appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);			
-			
+			appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Validate Client Details Page";
-			appModules.REACT.ClientDetailsActions.ValidateClientDetails(driver, test, properties);			
+				action = "Validate Client Details Page";
+				appModules.REACT.ClientDetailsActions.ValidateClientDetails(driver, test, properties);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Navigate Contact Information";
-			appModules.REACT.ClientDetailsActions.NavigateContactInformation(driver, properties, test);
+				action = "Navigate Contact Information";
+				appModules.REACT.ClientDetailsActions.NavigateContactInformation(driver, properties, test);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Validate Client Contact Information Page";
-			appModules.REACT.CDContactInfoActions.ValidateCDContactInformation(driver, test, properties);			
+				action = "Validate Client Contact Information Page";
+				appModules.REACT.CDContactInfoActions.ValidateCDContactInformation(driver, test, properties);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Navigate Add Address";
-			appModules.REACT.CDContactInfoActions.NavigateAddAddress(driver, properties, test);			
+				action = "Navigate Add Address";
+				appModules.REACT.CDContactInfoActions.NavigateAddAddress(driver, properties, test);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Validate Add/Update Address";
-			appModules.REACT.CDAddUpdateAddressActions.ValidateCDAddUpdateAddress(driver, test, properties);			
+				action = "Validate Add/Update Address";
+				appModules.REACT.CDAddUpdateAddressActions.ValidateCDAddUpdateAddress(driver, test, properties);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Fill Address Info";
-			ca.moh.panorama.client.Client client = new ca.moh.panorama.client.ClientGenerator().getClient();
-			String AddressType = "Home/Residence";
-			if (client.getAddressType().equalsIgnoreCase("PST")){
-				AddressType = "Postal Address";
+				action = "Fill Address Info";
+				ca.moh.panorama.client.Client client = new ca.moh.panorama.client.ClientGenerator().getClient();
+				String AddressType = "Home/Residence";
+				if (client.getAddressType().equalsIgnoreCase("PST")) {
+					AddressType = "Postal Address";
+				}
+				String Province = "Ontario";
+				if (client.getAddressProvince().equalsIgnoreCase("QC")) {
+					// Province = "Quebec";
+				}
+				appModules.REACT.CDAddUpdateAddressActions.FillAddressDetails(driver, properties, test, AddressType,
+						client.getAddressStreetNum(), client.getAddressStreetName().replace("\"", ""), "Street",
+						Province, "Toronto" // client.getAddressCity().replace("\"","")
+						, client.getAddressPostalCode());
+
 			}
-			String Province = "Ontario";
-			if (client.getAddressProvince().equalsIgnoreCase("QC")){
-				//Province = "Quebec";
-			}
-			appModules.REACT.CDAddUpdateAddressActions.FillAddressDetails(driver, properties, test
-					, AddressType
-					, client.getAddressStreetNum()
-					, client.getAddressStreetName().replace("\"","")
-					, "Street"
-					,Province
-					, "Toronto" //client.getAddressCity().replace("\"","")
-					, client.getAddressPostalCode());			
-			
-			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Add Address";
-			appModules.REACT.CDAddUpdateAddressActions.AddEdit(driver, test, properties);			
+				action = "Add Address";
+				appModules.REACT.CDAddUpdateAddressActions.AddEdit(driver, test, properties);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Navigate Next to Save Address";
-			appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);			
+				action = "Navigate Next to Save Address";
+				appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
 			}
-			
+
 			if (test.getStatus() == Status.PASS) {
-			action = "Validate ImmProfile Page";
-			appModules.REACT.ImmProfileActions.ValidateImmProfile(driver, test, properties);			
+				action = "Validate ImmProfile Page";
+				appModules.REACT.ImmProfileActions.ValidateImmProfile(driver, test, properties);
 			}
-			
+
 			if (test.getStatus() != Status.PASS) {
 				result = "Fail";
-			}			
+			}
 		} catch (Exception e) {
 			result = this.reportException(action, test, e, driver, properties, reportFolder);
 		}

@@ -53,7 +53,7 @@ public class Client {
 	}
 	
 	public static void resetToDefault(){
-		MiddleName = "NA";
+		//MiddleName = "NA";
 		OIID = "NA";
 		Email = "NA";
 		ICONReferenceNumber = "Client static member test - NWHU-37ZAFM265";

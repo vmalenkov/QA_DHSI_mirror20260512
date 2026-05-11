@@ -29,6 +29,7 @@ public class Immunization extends BaseTestCase {
 		String action = "";
 		Hashtable<String, String> popups = new Hashtable<String, String>();
 		int agentCount = -1;
+		String ClientID = "";
 		try {
 			result = "Pass";
 			agentCount = Integer.parseInt(ExcelUtils.getCellData(Integer.parseInt(dataRowNumber) - 1, 14));
@@ -37,6 +38,12 @@ public class Immunization extends BaseTestCase {
 			action = "Navigate Client Ditails";
 			test.info(action);
 			appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+
+			if (test.getStatus() == Status.PASS) {
+				action = "Client Details [Extract Client ID]";
+				ClientID = appModules.REACT.ClientDetailsActions.ExtractClientID(driver, test, properties);
+				test.info(action + " - [" + ClientID + "]");
+			}
 
 			if (test.getStatus() == Status.PASS) {
 				action = "Validate Client Details Page";
@@ -87,6 +94,10 @@ public class Immunization extends BaseTestCase {
 					action = "Navigate Specify Agents Default";
 					test.info(action);
 					appModules.REACT.SearchCreateClientActions.NavigateNext(driver, properties, test);
+				} else {
+					if (!MIEventID.equalsIgnoreCase("NA")) {
+						test.fail(action + " - MIE [" + MIEventID + "] not available for Client [" + ClientID + "]");
+					}
 				}
 			}
 

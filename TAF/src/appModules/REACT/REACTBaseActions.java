@@ -20,11 +20,11 @@ import com.aventstack.extentreports.Status;
 import org.openqa.selenium.WebElement;
 
 public class REACTBaseActions extends BaseAction {
-	
-	public static Map<String, String> GetWebTableField(WebDriver driver, Properties properties, ExtentTest test, List<Map<String, String>> tableData
-			, int rowIndex, String ColumnFilter, String fieldFilter,
-			String pageName, boolean doPutToReportFieldValue) throws Exception {
-		String action = pageName + " [GetWebTableField]";		
+
+	public static Map<String, String> GetWebTableField(WebDriver driver, Properties properties, ExtentTest test,
+			List<Map<String, String>> tableData, int rowIndex, String ColumnFilter, String fieldFilter, String pageName,
+			boolean doPutToReportFieldValue) throws Exception {
+		String action = pageName + " [GetWebTableField]";
 
 		try {
 			for (int i = 0; i < tableData.size(); i++) {
@@ -39,9 +39,9 @@ public class REACTBaseActions extends BaseAction {
 								|| (!fieldFilter.equalsIgnoreCase("NA") && fieldFilter.equalsIgnoreCase(value))) {
 							if (ColumnFilter.equalsIgnoreCase("NA")
 									|| (!ColumnFilter.equalsIgnoreCase("NA") && ColumnFilter.equalsIgnoreCase(key))) {
-								return rowMap;								
+								return rowMap;
 							}
-						}						
+						}
 					}
 				}
 			}
@@ -54,9 +54,9 @@ public class REACTBaseActions extends BaseAction {
 		}
 	}
 
-	public static List<Map<String, String>> FilterWebTable(WebDriver driver, Properties properties, ExtentTest test, List<Map<String, String>> tableData
-			, int rowIndex, String ColumnFilter, String fieldFilter,
-			String pageName, boolean doPutToReportFieldValue) throws Exception {
+	public static List<Map<String, String>> FilterWebTable(WebDriver driver, Properties properties, ExtentTest test,
+			List<Map<String, String>> tableData, int rowIndex, String ColumnFilter, String fieldFilter, String pageName,
+			boolean doPutToReportFieldValue) throws Exception {
 		String action = "";
 		boolean isFound = false;
 		List<Map<String, String>> filteredTableData = new ArrayList<>();
@@ -76,12 +76,12 @@ public class REACTBaseActions extends BaseAction {
 							if (ColumnFilter.equalsIgnoreCase("NA")
 									|| (!ColumnFilter.equalsIgnoreCase("NA") && ColumnFilter.equalsIgnoreCase(key))) {
 								isFound = true;
-								break;								
+								break;
 							}
-						}						
+						}
 					}
-					
-					if(isFound) {
+
+					if (isFound) {
 						filteredTableData.add(rowMap);
 					}
 				}
@@ -113,12 +113,13 @@ public class REACTBaseActions extends BaseAction {
 				test.fail(action + " - not found");
 			} else {
 				headerl = driver.findElements(By.xpath(new BasePage().getXPATH(headerInfoLabel)));
-				System.out.println(action + " - found count [" + headerl.size() + "]");
+				if (properties.reportingLevel <= 1)
+					System.out.println(action + " - found count [" + headerl.size() + "]");
 				if (doPutToReportFieldValue)
 					test.info(action + " - found count [" + headerl.size() + "]");
 			}
 
-			if (paramInfoLabel == null ||rowWebElement == null) {
+			if (paramInfoLabel == null || rowWebElement == null) {
 				action = pageName + " [Info Labels]";
 				test.info(action + " - not found");
 				return null;
@@ -127,7 +128,8 @@ public class REACTBaseActions extends BaseAction {
 				action = pageName + " [Info Rows]";
 				rowl = driver.findElements(By.xpath(BasePage.getXPATH(rowWebElement)));
 
-				System.out.println(action + " - found count [" + rowl.size() + "]");
+				if (properties.reportingLevel <= 1)
+					System.out.println(action + " - found count [" + rowl.size() + "]");
 				if (doPutToReportFieldValue)
 					test.info(action + " - found count [" + rowl.size() + "]");
 
@@ -136,7 +138,8 @@ public class REACTBaseActions extends BaseAction {
 					List<WebElement> wel = rowl.get(i).findElements(By.xpath(BasePage.getXPATH(paramInfoLabel)));
 
 					action = pageName + " [Info Fields] row [" + i + "]";
-					System.out.println(action + " - found count [" + wel.size() + "]");
+					if (properties.reportingLevel <= 1)
+						System.out.println(action + " - found count [" + wel.size() + "]");
 					if (doPutToReportFieldValue)
 						test.info(action + " - found count [" + wel.size() + "]");
 
@@ -146,8 +149,9 @@ public class REACTBaseActions extends BaseAction {
 
 					} else {
 						for (int j = 0; j < wel.size(); j++) {
-							System.out.println("row [" + i + "] field [" + j + "-" + headerl.get(j).getText() + "] ["
-									+ wel.get(j).getText() + "]");
+							if (properties.reportingLevel <= 1)
+								System.out.println("row [" + i + "] field [" + j + "-" + headerl.get(j).getText()
+										+ "] [" + wel.get(j).getText() + "]");
 
 							if (doPutToReportFieldValue) {
 								test.info(action + " - row [" + i + "] field [" + j + "-" + headerl.get(j).getText()
