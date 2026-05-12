@@ -1219,7 +1219,7 @@ public class Immunization extends BaseTestCase {
 				}
 
 				if (test.getStatus() == Status.PASS) {
-					action = "Select Reason [SelectFirst]";
+					action = "Fill Comment";
 					test.info(action);
 					appModules.REACT.VaccineWastageActions.FillComment(driver, properties, test, "Smoke Test Comments");
 				}

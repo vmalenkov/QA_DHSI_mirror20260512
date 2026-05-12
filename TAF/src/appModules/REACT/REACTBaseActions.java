@@ -113,7 +113,7 @@ public class REACTBaseActions extends BaseAction {
 				test.fail(action + " - not found");
 			} else {
 				headerl = driver.findElements(By.xpath(new BasePage().getXPATH(headerInfoLabel)));
-				if (properties.reportingLevel <= 1)
+				if (properties.reportingLevel >=2)
 					System.out.println(action + " - found count [" + headerl.size() + "]");
 				if (doPutToReportFieldValue)
 					test.info(action + " - found count [" + headerl.size() + "]");
@@ -128,7 +128,7 @@ public class REACTBaseActions extends BaseAction {
 				action = pageName + " [Info Rows]";
 				rowl = driver.findElements(By.xpath(BasePage.getXPATH(rowWebElement)));
 
-				if (properties.reportingLevel <= 1)
+				if (properties.reportingLevel >=2)
 					System.out.println(action + " - found count [" + rowl.size() + "]");
 				if (doPutToReportFieldValue)
 					test.info(action + " - found count [" + rowl.size() + "]");
@@ -138,7 +138,7 @@ public class REACTBaseActions extends BaseAction {
 					List<WebElement> wel = rowl.get(i).findElements(By.xpath(BasePage.getXPATH(paramInfoLabel)));
 
 					action = pageName + " [Info Fields] row [" + i + "]";
-					if (properties.reportingLevel <= 1)
+					if (properties.reportingLevel >=2)
 						System.out.println(action + " - found count [" + wel.size() + "]");
 					if (doPutToReportFieldValue)
 						test.info(action + " - found count [" + wel.size() + "]");
@@ -149,7 +149,7 @@ public class REACTBaseActions extends BaseAction {
 
 					} else {
 						for (int j = 0; j < wel.size(); j++) {
-							if (properties.reportingLevel <= 1)
+							if (properties.reportingLevel >=2)
 								System.out.println("row [" + i + "] field [" + j + "-" + headerl.get(j).getText()
 										+ "] [" + wel.get(j).getText() + "]");
 
